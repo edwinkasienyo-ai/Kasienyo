@@ -1,0 +1,520 @@
+/* IMIS mobile responsive — index + dashboard (≤768px) rev432 */
+
+@media (max-width: 768px) {
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  button,
+  .btn {
+    min-height: 36px;
+    font-size: 12px;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+    width: 100%;
+  }
+
+  .desktop-only {
+    display: none !important;
+  }
+}
+
+/* ——— INDEX LOGIN (stacked layout, no transform scale) ——— */
+html.imis-mobile-stack body.login-page {
+  overflow-x: hidden;
+  overflow-y: auto;
+  height: auto;
+  min-height: 100dvh;
+}
+
+html.imis-mobile-stack #imis-fit-shell {
+  position: static !important;
+  width: 100% !important;
+  max-width: 100vw !important;
+  height: auto !important;
+  transform: none !important;
+  overflow: visible !important;
+}
+
+html.imis-mobile-stack .main-container {
+  display: flex !important;
+  flex-direction: column !important;
+  flex-wrap: nowrap !important;
+  width: 100% !important;
+  max-width: 100vw !important;
+  height: auto !important;
+  min-height: 100dvh;
+  overflow: visible !important;
+}
+
+html.imis-mobile-stack body.login-page .left-panel,
+html.imis-mobile-stack body.login-page .right-panel {
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+
+html.imis-mobile-stack body.login-page .left-panel {
+  display: none !important;
+}
+
+html.imis-mobile-stack body.login-page .right-panel {
+  flex: 1 1 100% !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: 100dvh;
+  padding: 22px 18px 28px !important;
+}
+
+html.imis-mobile-stack body.login-page .login-form-card,
+html.imis-mobile-stack body.login-page .login-box {
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+html.imis-mobile-stack body.login-page .right-portal-grid .portal-tab--tile {
+  font-size: 13px !important;
+  padding: 12px 10px !important;
+  min-height: 50px !important;
+}
+
+html.imis-mobile-stack body.login-page .login-box label,
+html.imis-mobile-stack body.login-page .login-form-card label {
+  font-size: 14px !important;
+}
+
+html.imis-mobile-stack body.login-page .login-box input,
+html.imis-mobile-stack body.login-page .login-box select,
+html.imis-mobile-stack body.login-page .login-form-card input,
+html.imis-mobile-stack body.login-page .login-form-card select {
+  padding: 12px 14px !important;
+  font-size: 16px !important;
+  min-height: 48px;
+}
+
+html.imis-mobile-stack body.login-page .login-submit-btn {
+  min-height: 50px !important;
+  font-size: 16px !important;
+}
+
+html.imis-mobile-stack .brand-logo-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+html.imis-mobile-stack .brand-cap {
+  font-size: 36px;
+  line-height: 1;
+}
+
+html.imis-mobile-stack .brand-wordmark {
+  font-size: 28px !important;
+  color: #ffa500 !important;
+  font-family: Rajdhani, "Segoe UI", sans-serif !important;
+  font-weight: 700 !important;
+}
+
+html.imis-mobile-stack .brand-line,
+html.imis-mobile-stack .brand-lines {
+  font-size: 11px !important;
+  color: #ccc !important;
+  margin-bottom: 12px;
+}
+
+html.imis-mobile-stack .brand-tagline {
+  font-size: 22px !important;
+  color: #fff !important;
+  font-weight: 700 !important;
+}
+
+html.imis-mobile-stack .brand-tagline__imis {
+  color: #ffa500 !important;
+}
+
+html.imis-mobile-stack .brand-lead {
+  font-size: 13px !important;
+  color: #ccc !important;
+  margin-bottom: 14px !important;
+}
+
+html.imis-mobile-stack .login-scene__img,
+html.imis-mobile-stack .hero-image {
+  width: 100% !important;
+  max-height: 200px;
+  border-radius: 8px;
+  object-fit: cover;
+  display: block !important;
+  visibility: visible !important;
+}
+
+html.imis-mobile-stack .persona-tiles {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  margin-top: 14px !important;
+  grid-template-columns: unset !important;
+}
+
+html.imis-mobile-stack .persona-tile {
+  flex: 1 1 calc(50% - 4px) !important;
+  max-width: calc(50% - 4px);
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-radius: 20px !important;
+  padding: 8px 10px !important;
+  font-size: 11px !important;
+  color: #ffa500 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  min-height: auto !important;
+  flex-direction: row !important;
+  border: none !important;
+}
+
+html.imis-mobile-stack .persona-tile__label {
+  color: #ffa500 !important;
+  font-size: 11px !important;
+}
+
+html.imis-mobile-stack .persona-tile__hint {
+  display: none !important;
+}
+
+html.imis-mobile-stack .login-scene {
+  min-height: 120px;
+  background: rgba(0, 26, 51, 0.5);
+  border-radius: 8px;
+}
+
+html.imis-mobile-stack .right-panel {
+  padding: 16px 20px;
+  background: #001a33;
+}
+
+html.imis-mobile-stack .right-portal-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 6px !important;
+}
+
+html.imis-mobile-stack .right-portal-grid .portal-tab--tile {
+  font-size: 10px !important;
+  padding: 7px 6px !important;
+  border-radius: 4px !important;
+  text-align: center;
+  background: #1a2a4a !important;
+  color: #ffa500 !important;
+  border: 1px solid #2a3a5a !important;
+  width: 100%;
+}
+
+html.imis-mobile-stack .portal-tab__glyph {
+  font-size: 12px;
+  margin-right: 4px;
+}
+
+html.imis-mobile-stack .login-form-card,
+html.imis-mobile-stack .login-box {
+  width: 100%;
+}
+
+html.imis-mobile-stack .portal-meta-row,
+html.imis-mobile-stack .credential-row {
+  display: block !important;
+  width: 100%;
+}
+
+html.imis-mobile-stack .portal-meta-row__cell,
+html.imis-mobile-stack .field-with-icon {
+  width: 100% !important;
+  margin-bottom: 10px;
+}
+
+html.imis-mobile-stack .login-box label,
+html.imis-mobile-stack .login-form-card label {
+  font-size: 11px !important;
+  color: #ccc !important;
+  display: block;
+  margin-bottom: 4px;
+}
+
+html.imis-mobile-stack .login-box input,
+html.imis-mobile-stack .login-box select,
+html.imis-mobile-stack .login-form-card input,
+html.imis-mobile-stack .login-form-card select {
+  width: 100% !important;
+  padding: 8px 10px !important;
+  border-radius: 4px !important;
+  background: #0d1b2e !important;
+  border: 1px solid #2a3a5a !important;
+  color: #fff !important;
+  box-sizing: border-box;
+}
+
+html.imis-mobile-stack .otp-channel-row,
+html.imis-mobile-stack .otp-btn-row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 4px !important;
+}
+
+html.imis-mobile-stack .otp-btn {
+  flex: 1 1 auto !important;
+  font-size: 10px !important;
+  padding: 6px 4px !important;
+}
+
+html.imis-mobile-stack .otp-actions-row {
+  display: flex !important;
+  gap: 6px !important;
+  align-items: stretch;
+}
+
+html.imis-mobile-stack .otp-actions-row input {
+  flex: 1 1 auto !important;
+}
+
+html.imis-mobile-stack .login-submit-btn {
+  width: 100% !important;
+  padding: 12px !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  background: #ffa500 !important;
+  color: #0d1b2e !important;
+  border: none !important;
+  border-radius: 6px !important;
+  margin-top: 8px !important;
+}
+
+html.imis-mobile-stack .bottom-links--recovery {
+  display: flex !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+  margin-top: 10px !important;
+  font-size: 10px !important;
+}
+
+html.imis-mobile-stack .left-footer,
+html.imis-mobile-stack .right-footer {
+  font-size: 10px !important;
+  text-align: center;
+  padding: 12px 16px;
+  color: #aaa !important;
+  flex-wrap: wrap;
+}
+
+/* ——— DASHBOARD ——— */
+@media (max-width: 768px) {
+  html:not(.imis-mobile-fit) .dashboard-page .imis-header__row--primary {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  html:not(.imis-mobile-fit) .dashboard-page .enterprise-sidebar-toggle,
+  html:not(.imis-mobile-fit) .dashboard-page #sidebarMenuToggle {
+    font-size: 28px !important;
+    color: #ffa500 !important;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  html:not(.imis-mobile-fit) .dashboard-page .imis-header__row--secondary {
+    overflow-x: auto;
+    flex-wrap: nowrap !important;
+    gap: 6px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  html:not(.imis-mobile-fit) .dashboard-page .imis-header__right--labeled {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    gap: 4px;
+    max-width: 100%;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .dashboard-page .imis-header__icon-btn {
+    min-width: 36px;
+    height: 36px;
+    font-size: 11px;
+    flex: 0 0 auto;
+  }
+
+  .dashboard-page .imis-header__search-stack {
+    width: 100%;
+    order: 10;
+  }
+
+  .dashboard-page .imis-header__toolbar-inline {
+    width: 100%;
+    flex-wrap: nowrap;
+  }
+
+  .dashboard-page .imis-header__toolbar-pill--install {
+    display: inline-flex !important;
+    flex: 0 0 auto;
+  }
+
+  .dashboard-page .imis-header__search--inline {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .dashboard-page .sidebar-backdrop {
+    z-index: 9998;
+  }
+
+  html:not(.imis-mobile-fit) .dashboard-page .sidebar,
+  html:not(.imis-mobile-fit) .dashboard-page #enterpriseSidebarNav {
+    z-index: 9999 !important;
+    top: 0 !important;
+    height: 100vh !important;
+    width: min(280px, 88vw) !important;
+    max-width: 280px !important;
+    background: linear-gradient(180deg, #001428 0%, #001a33 48%, #002244 100%) !important;
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.5);
+  }
+
+  .dashboard-page .imis-nav-module,
+  .dashboard-page .sidebar button[data-module] {
+    color: #f1f5f9 !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  }
+
+  .dashboard-page .imis-nav-group-divider {
+    color: #ffcc00 !important;
+    background: rgba(0, 40, 80, 0.85) !important;
+  }
+
+  .dashboard-page #enterpriseSidebarNav.sidebar-scroll {
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+    max-height: calc(100vh - 64px);
+  }
+
+  html:not(.imis-mobile-fit) .dashboard-page .main-content,
+  html:not(.imis-mobile-fit) .dashboard-page .imis-main {
+    margin-left: 0 !important;
+    width: 100% !important;
+    padding: 12px !important;
+  }
+
+  .dashboard-page #moduleTitle {
+    font-size: 18px !important;
+    font-weight: 700;
+    color: #fff;
+    font-family: Rajdhani, sans-serif;
+  }
+
+  .admission-alert-ribbon {
+    font-size: 11px !important;
+    padding: 8px 12px !important;
+    white-space: normal !important;
+    line-height: 1.4 !important;
+  }
+
+  .cards,
+  #cards {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8px !important;
+  }
+
+  .cards .card,
+  #cards .card,
+  .stats-card {
+    padding: 10px 12px !important;
+    border-radius: 6px !important;
+    background: #1a2a4a !important;
+  }
+
+  .cards .card h4,
+  #cards .card h4 {
+    font-size: 10px !important;
+    color: #aaa !important;
+    text-transform: uppercase;
+  }
+
+  .cards .card p,
+  #cards .card p {
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    color: #ffa500 !important;
+    font-family: Rajdhani, sans-serif;
+  }
+
+  .d-kpi-strip {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8px !important;
+  }
+
+  .d-chart-row {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+
+  .d-chart-row > * {
+    width: 100% !important;
+    min-height: 200px;
+  }
+
+  .imis-header__row--secondary {
+    overflow-x: auto;
+    flex-wrap: nowrap !important;
+    gap: 6px;
+  }
+
+  .imis-header__welcome-slot,
+  .imis-header__welcome-slot--stacked {
+    font-size: 11px;
+    padding: 4px 8px;
+    max-width: min(72vw, 420px) !important;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: unset;
+  }
+
+  #dashboardWelcomeMeta.imis-header__welcome-meta--visible {
+    font-size: 9px;
+    line-height: 1.3;
+  }
+
+  .sidebar.imis-sidebar .sidebar-close-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    color: #ffa500;
+    font-size: 20px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 2;
+  }
+}

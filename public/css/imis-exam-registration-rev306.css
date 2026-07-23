@@ -1,0 +1,73 @@
+/* IMIS Examination Registration — horizontal layout (Rev 306) */
+.imis-exam-registration,
+.imis-exam-creation-hub-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.imis-exam-reg-horizontal .ex-sub-nav,
+.imis-exam-creation-session-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.imis-exam-reg-subnav .ex-sub-nav__btn,
+.imis-exam-reg-filters select,
+.imis-exam-reg-filters input,
+.imis-exam-creation-context label,
+.imis-exam-creation-session-bar select {
+  margin: 0;
+}
+
+.imis-exam-reg-body,
+.imis-exam-creation-panels,
+.imis-exam-creation-context {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.imis-exam-reg-reports,
+.ex-action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.ex-ws-panel-row.imis-exam-creation-panels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+@media (max-width: 960px) {
+  .ex-ws-panel-row.imis-exam-creation-panels {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ex-sub-nav__btn.is-active {
+  background: #F5A623;
+  color: #0F2242;
+}
+
+.imis-exam-creation-context {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.imis-exam-creation-context label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 10rem;
+}
+
+.imis-exam-creation-context input[readonly] {
+  background: #f3f4f6;
+  cursor: not-allowed;
+}

@@ -1,0 +1,12 @@
+# Copy ONE line at a time into Hostinger Web Terminal (bash only — no Windows commands).
+
+reboot
+
+# After VPS comes back (~1 min), reconnect to Web Terminal, then paste these two lines:
+
+cd /var/www/imis
+bash VPS-FIX-NOW.sh
+
+# Optional — skip reboot if you prefer (script stops host nginx/PM2 for you):
+# cd /var/www/imis
+# bash VPS-FIX-NOW.sh

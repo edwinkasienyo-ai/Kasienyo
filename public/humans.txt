@@ -1,5 +1,5 @@
 /* TEAM */
-Organization: MWENDEGU ENTERPRISE LIMITED
+Organization: THE IMIS ENTERPRISE LIMITED
 Product: INTEGRATED MANAGEMENT INFORMATION SYSTEM (IMIS)
 Contact: mwendeguenterpriseltd@gmail.com
 Phone: +254725757767

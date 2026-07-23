@@ -41,6 +41,14 @@ const SUBJECT_LIBRARY = {
       Geometry: ["Shapes", "Angles", "Spatial Reasoning"],
       "Data Handling": ["Collection and Recording", "Representation", "Interpretation"]
     }
+  },
+  SSTRE: {
+    strands: ["Core Concepts", "Application", "Assessment"],
+    subStrandsByStrand: {
+      "Core Concepts": ["Foundational Knowledge", "Key Skills"],
+      Application: ["Daily Life Application", "Project Work"],
+      Assessment: ["Formative Assessment", "Summative Assessment"]
+    }
   }
 };
 
@@ -212,14 +220,147 @@ const SOCIAL_STUDIES_JSS_LIBRARY = {
   }
 };
 
+function collectLevelLearningAreas(level = {}) {
+  return [
+    ...(Array.isArray(level.learningAreas) ? level.learningAreas : []),
+    ...Object.values(level.pathways || {}).flatMap((areas) => (Array.isArray(areas) ? areas : []))
+  ]
+    .map((area) => String(area || "").trim())
+    .filter(Boolean);
+}
+
+function buildLearningAreasByLevel() {
+  if (!Array.isArray(CBC_LEVELS)) return {};
+  return CBC_LEVELS.reduce((acc, level) => {
+    acc[level.key] = Array.from(new Set(collectLevelLearningAreas(level)));
+    return acc;
+  }, {});
+}
+
+const LEARNING_AREAS_BY_LEVEL = buildLearningAreasByLevel();
+
 function getAllCbcLearningAreas() {
   const levelAreas = Array.isArray(CBC_LEVELS)
-    ? CBC_LEVELS.flatMap((level) => [
-      ...(Array.isArray(level.learningAreas) ? level.learningAreas : []),
-      ...Object.values(level.pathways || {}).flatMap((areas) => (Array.isArray(areas) ? areas : []))
-    ])
+    ? CBC_LEVELS.flatMap((level) => collectLevelLearningAreas(level))
     : [];
   return Array.from(new Set([...Object.keys(SUBJECT_LIBRARY), ...levelAreas]));
+}
+
+const LEARNING_AREAS = getAllCbcLearningAreas();
+
+function getCbcLevelForGrade(grade = "") {
+  const chosenKey = normalizeKey(grade);
+  if (!chosenKey || !Array.isArray(CBC_LEVELS)) return null;
+  return (
+    CBC_LEVELS.find(
+      (level) =>
+        Array.isArray(level.grades)
+        && level.grades.some((item) => normalizeKey(item) === chosenKey)
+    ) || null
+  );
+}
+
+function getLearningAreasForGrade(grade = "") {
+  const level = getCbcLevelForGrade(grade);
+  if (!level) return [];
+  return Array.from(new Set(collectLevelLearningAreas(level)));
+}
+
+function getLearningAreasForLevelKey(levelKey = "") {
+  const key = normalizeKey(levelKey);
+  if (!key) return [];
+  const match = Object.entries(LEARNING_AREAS_BY_LEVEL).find(
+    ([candidate]) => normalizeKey(candidate) === key
+  );
+  return match ? [...match[1]] : [];
+}
+
+/** Institution registration level codes (P, CMS/CS, JS, SS) → grade/form options. */
+const INSTITUTION_LEVEL_CBC_KEYS = {
+  P: ["pre-primary", "lower-primary", "upper-primary"],
+  CS: ["pre-primary", "lower-primary", "upper-primary", "junior-secondary"],
+  PJ: ["pre-primary", "lower-primary", "upper-primary", "junior-secondary"],
+  CMS: ["pre-primary", "lower-primary", "upper-primary", "junior-secondary", "senior-secondary"],
+  JS: ["junior-secondary"],
+  SS: ["senior-secondary"]
+};
+
+const PLAYGROUP_AND_PP = ["Play Group", "PP1", "PP2"];
+const GRADES_1_6 = Array.from({ length: 6 }, (_, index) => `Grade ${index + 1}`);
+const GRADES_1_9 = Array.from({ length: 9 }, (_, index) => `Grade ${index + 1}`);
+const JSS_JUNIOR = ["Grade 7", "Grade 8", "Grade 9"];
+const JSS_SENIOR = ["Grade 10", "Grade 11", "Grade 12"];
+const SENIOR_FORMS = ["Form 3", "Form 4"];
+
+const INSTITUTION_GRADE_OPTIONS = {
+  P: [...PLAYGROUP_AND_PP, ...GRADES_1_6],
+  CS: [...PLAYGROUP_AND_PP, ...GRADES_1_9],
+  PJ: [...PLAYGROUP_AND_PP, ...GRADES_1_9],
+  CMS: [...PLAYGROUP_AND_PP, ...GRADES_1_9, ...JSS_SENIOR, ...SENIOR_FORMS],
+  JS: [...JSS_JUNIOR],
+  SS: [...JSS_SENIOR, ...SENIOR_FORMS]
+};
+
+function getCbcLevelKeysForInstitutionLevelCode(levelCode = "") {
+  const code = String(levelCode || "").trim().toUpperCase();
+  if (code === "PJ" || code === "CS") return INSTITUTION_LEVEL_CBC_KEYS.CS;
+  return INSTITUTION_LEVEL_CBC_KEYS[code] || null;
+}
+
+function getGradesForInstitutionLevelCode(levelCode = "") {
+  const code = String(levelCode || "").trim().toUpperCase();
+  const mapped = code === "PJ" || code === "CS" ? "CS" : code;
+  if (INSTITUTION_GRADE_OPTIONS[mapped]) {
+    return [...INSTITUTION_GRADE_OPTIONS[mapped]];
+  }
+  const levelKeys = getCbcLevelKeysForInstitutionLevelCode(levelCode);
+  if (!levelKeys || !Array.isArray(CBC_LEVELS)) return null;
+  const grades = [];
+  CBC_LEVELS.forEach((level) => {
+    if (levelKeys.includes(String(level.key || ""))) {
+      (level.grades || []).forEach((grade) => grades.push(grade));
+    }
+  });
+  return Array.from(new Set(grades));
+}
+
+function getFormsForInstitutionLevelCode(levelCode = "") {
+  const code = String(levelCode || "").trim().toUpperCase();
+  if (code === "CS" || code === "PJ") return [];
+  const mapped = code;
+  if (mapped === "SS" || mapped === "CMS") return [...SENIOR_FORMS];
+  return [];
+}
+
+function getLearningAreasForInstitutionLevelCode(levelCode = "") {
+  const levelKeys = getCbcLevelKeysForInstitutionLevelCode(levelCode);
+  if (!levelKeys?.length) return null;
+  const areas = [];
+  levelKeys.forEach((key) => {
+    areas.push(...getLearningAreasForLevelKey(key));
+  });
+  return Array.from(new Set(areas.map((item) => String(item || "").trim()).filter(Boolean)));
+}
+
+/** Normalizes registration labels (CS/PJ, Primary/Junior, etc.) to P | CS | JS | SS (stored as CS for comprehensive). */
+function normalizeInstitutionLevelCode(value = "", categoryLabel = "") {
+  const raw = String(value || "").trim().toUpperCase();
+  if (raw === "P" || raw === "JS" || raw === "SS") return raw;
+  if (raw === "PJ" || raw === "CS" || raw === "CMS") return "CS";
+  if (raw.includes("COMPREHENSIVE")) return "CS";
+  if (raw.includes("PRIMARY") && raw.includes("JUNIOR")) return "CS";
+  if (raw.includes("JUNIOR") && raw.includes("SECONDARY")) return "JS";
+  if (raw.includes("SENIOR") && raw.includes("SECONDARY")) return "SS";
+  if (raw.includes("PRIMARY") || raw.includes("PRE")) return "P";
+  if (raw.includes("JUNIOR")) return "JS";
+  if (raw.includes("SENIOR")) return "SS";
+  const cat = String(categoryLabel || "").trim().toUpperCase();
+  if (cat.includes("PRIMARY") && cat.includes("JUNIOR")) return "CS";
+  if (cat.includes("COMPREHENSIVE")) return "CS";
+  if (cat.includes("SENIOR") && cat.includes("SECONDARY")) return "SS";
+  if (cat.includes("JUNIOR") && cat.includes("SECONDARY")) return "JS";
+  if (cat === "PRIMARY" || (cat.includes("PRIMARY") && !cat.includes("JUNIOR"))) return "P";
+  return "";
 }
 
 function normalize(value) {
@@ -366,6 +507,54 @@ function buildCbcSuggestion({ grade, formName, learningArea, mappingRows = [] })
   };
 }
 
+function normalizeLearningAreaKey(value = "") {
+  return String(value || "")
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "");
+}
+
+function getStrandsForLearningArea(learningArea = "", grade = "") {
+  const area = String(learningArea || "").trim();
+  const gradeKey = String(grade || "").trim();
+  if (!area) return [];
+  if (SUBJECT_LIBRARY[area]?.strands?.length) {
+    return [...SUBJECT_LIBRARY[area].strands];
+  }
+  const areaKey = normalizeLearningAreaKey(area);
+  if (areaKey.includes("pretechnical") && gradeKey && PRE_TECHNICAL_JSS_LIBRARY[gradeKey]) {
+    return Object.keys(PRE_TECHNICAL_JSS_LIBRARY[gradeKey]);
+  }
+  if (areaKey.includes("socialstudies") && gradeKey && SOCIAL_STUDIES_JSS_LIBRARY[gradeKey]) {
+    return Object.keys(SOCIAL_STUDIES_JSS_LIBRARY[gradeKey]);
+  }
+  const level = getCbcLevelForGrade(gradeKey);
+  if (level) {
+    const fromLevel = collectLevelLearningAreas(level);
+    if (fromLevel.includes(area)) return DEFAULT_STRANDS;
+  }
+  return DEFAULT_STRANDS;
+}
+
+function getSubStrandsForStrand(learningArea = "", strand = "", grade = "") {
+  const area = String(learningArea || "").trim();
+  const strandKey = String(strand || "").trim();
+  const gradeKey = String(grade || "").trim();
+  if (!area || !strandKey) return [];
+  const subject = SUBJECT_LIBRARY[area];
+  if (subject?.subStrandsByStrand?.[strandKey]?.length) {
+    return [...subject.subStrandsByStrand[strandKey]];
+  }
+  const areaKey = normalizeLearningAreaKey(area);
+  if (areaKey.includes("pretechnical") && gradeKey && PRE_TECHNICAL_JSS_LIBRARY[gradeKey]?.[strandKey]) {
+    return [...PRE_TECHNICAL_JSS_LIBRARY[gradeKey][strandKey]];
+  }
+  if (areaKey.includes("socialstudies") && gradeKey && SOCIAL_STUDIES_JSS_LIBRARY[gradeKey]?.[strandKey]) {
+    return [...SOCIAL_STUDIES_JSS_LIBRARY[gradeKey][strandKey]];
+  }
+  return buildDefaultSubStrands(area);
+}
+
 function getPreTechnicalSeedRows() {
   const rows = [];
   const describeStrand = (strand) => `Focuses on ${strand.replace(/^\d+(\.\d+)?\s*/g, "").trim()} competencies, practical skills, and safe application in real-world contexts.`;
@@ -425,11 +614,11 @@ function getJuniorSecondaryCoreSeedRows() {
 }
 
 function buildSuggestionFromMappings({ grade, formName, learningArea, mappings = [] }) {
-  const subjectKey = normalize(learningArea);
+  const subjectKey = normalizeKey(learningArea);
   const selectedGrade = normalize(grade);
   const selectedForm = normalize(formName);
   const filtered = mappings.filter((row) => {
-    if (normalize(row.learning_area) !== subjectKey) return false;
+    if (normalizeKey(row.learning_area) !== subjectKey) return false;
     const rowGrade = normalize(row.grade);
     const rowForm = normalize(row.form_name);
     if (selectedGrade && rowGrade && rowGrade !== selectedGrade) return false;
@@ -516,12 +705,25 @@ function buildBulkCbcEntries({ grade, formName, term, year, learningAreas = [] }
 }
 
 module.exports = {
+  PRE_TECHNICAL_JSS_LIBRARY,
+  LEARNING_AREAS,
+  LEARNING_AREAS_BY_LEVEL,
   buildCbcSuggestion,
   buildSuggestionFromMappings,
   makeNotes,
   getAllCbcLearningAreas,
+  getCbcLevelForGrade,
+  getLearningAreasForGrade,
+  getLearningAreasForLevelKey,
+  getCbcLevelKeysForInstitutionLevelCode,
+  getGradesForInstitutionLevelCode,
+  getFormsForInstitutionLevelCode,
+  getLearningAreasForInstitutionLevelCode,
+  normalizeInstitutionLevelCode,
   buildBulkCbcEntries,
   getPreTechnicalSeedRows,
   getSocialStudiesSeedRows,
-  getJuniorSecondaryCoreSeedRows
+  getJuniorSecondaryCoreSeedRows,
+  getStrandsForLearningArea,
+  getSubStrandsForStrand
 };

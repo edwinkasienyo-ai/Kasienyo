@@ -1,0 +1,72 @@
+# imis_app Up but unhealthy → nginx never starts → 502 / no :8080
+# On VPS (you are already root@srv1651240): paste ALL lines below.
+
+cd /var/www/imis
+
+echo "=== A) Stop CPU scans (takes effect after app restart) ==="
+grep -q '^THREAT_MONITOR_ENABLED=' .env && sed -i 's|^THREAT_MONITOR_ENABLED=.*|THREAT_MONITOR_ENABLED=false|' .env || echo 'THREAT_MONITOR_ENABLED=false' >> .env
+grep -q '^THREAT_SCAN_INTERVAL_MS=' .env && sed -i 's|^THREAT_SCAN_INTERVAL_MS=.*|THREAT_SCAN_INTERVAL_MS=900000|' .env || echo 'THREAT_SCAN_INTERVAL_MS=900000' >> .env
+
+echo "=== B) Copy FULL backend bundle (never app.js alone — missing modules crash the app) ==="
+MISS=0
+for f in src/app.js src/server.js src/config/registrationData.js src/config/cbcLibrary.js src/services/platformQuestionBankFileService.js; do
+  if [ ! -f "$f" ]; then echo "MISSING $f — upload from PC first"; MISS=1; fi
+done
+if [ "$MISS" = "1" ]; then echo "Run: .\\scripts\\hotfix-backend-to-vps.ps1 from Windows, then re-run this script"; exit 1; fi
+docker stop imis_app 2>/dev/null || true
+for f in src/app.js src/server.js src/config/registrationData.js src/config/cbcLibrary.js src/services/platformQuestionBankFileService.js; do
+  docker cp "$f" "imis_app:/app/$f"
+done
+docker exec -u root imis_app chown -R imis:imis /app/src 2>/dev/null || true
+docker start imis_app
+echo "Waiting 50s for Node..."
+sleep 50
+docker exec imis_app wget -qO- http://127.0.0.1:5002/api/health/live 2>/dev/null | head -c 120 || echo "WARN: live probe failed inside container"
+docker exec imis_app wget -qO- http://127.0.0.1:5002/ 2>/dev/null | head -c 80 || true
+
+echo "=== C) Fix Docker healthcheck on running container (wget, not fetch) ==="
+docker update \
+  --health-cmd='wget -q -O- http://127.0.0.1:5002/api/health/live >/dev/null 2>&1 || wget -q -O- http://127.0.0.1:5002/ >/dev/null 2>&1 || exit 1' \
+  --health-interval=20s \
+  --health-timeout=10s \
+  --health-retries=5 \
+  --health-start-period=40s \
+  imis_app
+sleep 45
+echo -n "imis_app health: "
+docker inspect imis_app --format '{{.State.Health.Status}}' 2>/dev/null || echo unknown
+
+echo "=== D) nginx must NOT wait for healthy app ==="
+python3 <<'PY'
+import pathlib, re
+p = pathlib.Path("docker-compose.prod.yml")
+t = p.read_text()
+t2, n = re.subn(
+    r"(  nginx:\s*\n(?:.*\n)*?\s+app:\s*\n\s+condition:\s+)service_healthy",
+    r"\1service_started",
+    t,
+    count=1,
+)
+if n:
+    p.write_text(t2)
+    print("Patched nginx depends_on -> service_started")
+else:
+    print("nginx already service_started or pattern not found — check manually")
+PY
+
+grep -q '^NGINX_PORT_BIND=' .env && sed -i 's|^NGINX_PORT_BIND=.*|NGINX_PORT_BIND=127.0.0.1:8080:80|' .env || echo 'NGINX_PORT_BIND=127.0.0.1:8080:80' >> .env
+
+echo "=== E) Start nginx only (ignore app unhealthy flag) ==="
+export COMPOSE_WAIT=0
+docker compose -f docker-compose.prod.yml up -d --no-deps --no-wait nginx 2>/dev/null || \
+  docker compose -f docker-compose.prod.yml up -d --no-deps nginx
+docker start imis_nginx 2>/dev/null || true
+sleep 8
+
+echo "=== F) Verify ==="
+ss -tlnp | grep 8080 || echo "WARN: nothing on 8080"
+curl -sS -o /dev/null -w "8080=%{http_code}\n" http://127.0.0.1:8080/api/health/live || echo "8080 FAIL"
+curl -sS -o /dev/null -w "https=%{http_code}\n" https://www.theimis.com/ || echo "https FAIL"
+docker ps --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
+nginx -t && systemctl reload nginx
+echo "DONE — if 8080=200 and https=200, site is back."

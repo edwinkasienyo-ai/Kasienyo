@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# Fix global is not defined + Comprehensive CS institution code (not placeholder "Auto")
+set -euo pipefail
+cd /var/www/imis
+
+echo "=== 1) Sync public + backend into container ==="
+for f in \
+  public/dashboard.html \
+  public/dashboard.js \
+  public/dashboard-photo-layout.js \
+  public/imis-browser-polyfill.js \
+  public/imis-frontend-guard.js \
+  src/app.js \
+  src/config/registrationData.js; do
+  if [[ -f "$f" ]]; then
+    docker cp "$f" "imis_app:/app/$f"
+  fi
+done
+docker exec -u root imis_app chown -R imis:imis /app/public /app/src 2>/dev/null || true
+
+echo "=== 2) Verify global fix in container ==="
+docker exec imis_app head -1 /app/public/dashboard.html | grep -q 'var global=typeof globalThis' && echo "inline polyfill: OK" || echo "WARN: missing inline polyfill"
+docker exec imis_app grep -c 'const root' /app/public/dashboard-photo-layout.js && echo "photo-layout: OK" || true
+
+echo "=== 3) Full backend bundle (avoid crash from app.js-only cp) ==="
+for f in src/app.js src/server.js src/config/registrationData.js src/services/platformQuestionBankFileService.js; do
+  [[ -f "$f" ]] && docker cp "$f" "imis_app:/app/$f" || echo "WARN missing $f"
+done
+docker exec -u root imis_app chown -R imis:imis /app/src 2>/dev/null || true
+
+echo "=== 4) Restart app + nginx ==="
+docker compose -f docker-compose.prod.yml up -d app
+sleep 50
+if ! docker exec imis_app wget -qO- http://127.0.0.1:5002/api/health/live >/dev/null 2>&1; then
+  echo "ERROR: app not up — run: bash PASTE-FIX-502-QUICK-NOW.txt"
+  exit 1
+fi
+docker compose -f docker-compose.prod.yml up -d nginx
+sleep 8
+
+echo "=== 5) Live checks ==="
+curl -sS http://127.0.0.1:8080/dashboard.html | grep -o 'dashboard.js?v=[0-9]*' | head -1
+curl -sS http://127.0.0.1:8080/dashboard-photo-layout.js | grep -E 'const root|global\.' | head -2
+echo ""
+echo "Browser: Ctrl+Shift+R https://www.theimis.com/dashboard.html"
+echo "Registration: select County + Level Comprehensive (CS) -> Institution Code shows e.g. 047/CS/001"
+echo "DONE"

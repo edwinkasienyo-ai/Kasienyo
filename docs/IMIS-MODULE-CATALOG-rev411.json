@@ -1,0 +1,1992 @@
+{
+  "generated": "2026-06-20T12:22:02.827Z",
+  "bundle": "rev411-module-catalog-restore",
+  "parentModuleCount": 54,
+  "totalSubmoduleCount": 283,
+  "modules": [
+    {
+      "index": 1,
+      "id": "dashboard-enterprise",
+      "label": "Enterprise Dashboard",
+      "group": "Dashboard",
+      "roles": [
+        "SUPER_SYSTEM_DEVELOPER"
+      ],
+      "submoduleCount": 0,
+      "submodules": []
+    },
+    {
+      "index": 2,
+      "id": "dashboard-moe",
+      "label": "Ministry of Education Dashboard",
+      "group": "Dashboard",
+      "roles": [
+        "MOD"
+      ],
+      "submoduleCount": 0,
+      "submodules": []
+    },
+    {
+      "index": 3,
+      "id": "dashboard-tsc",
+      "label": "TSC Dashboard",
+      "group": "Dashboard",
+      "roles": [
+        "TSC"
+      ],
+      "submoduleCount": 0,
+      "submodules": []
+    },
+    {
+      "index": 4,
+      "id": "dashboard-institution",
+      "label": "Institution Dashboard",
+      "group": "Dashboard",
+      "roles": [
+        "HEAD_OF_INSTITUTION",
+        "DEPUTY_HEAD_OF_INSTITUTION",
+        "ICT_MANAGER"
+      ],
+      "submoduleCount": 0,
+      "submodules": []
+    },
+    {
+      "index": 5,
+      "id": "dashboard-finance",
+      "label": "Finance Dashboard",
+      "group": "Dashboard",
+      "roles": [],
+      "submoduleCount": 0,
+      "submodules": []
+    },
+    {
+      "index": 6,
+      "id": "dashboard-hr",
+      "label": "HR Dashboard",
+      "group": "Dashboard",
+      "roles": [],
+      "submoduleCount": 0,
+      "submodules": []
+    },
+    {
+      "index": 7,
+      "id": "dashboard-teacher",
+      "label": "Teacher Dashboard",
+      "group": "Dashboard",
+      "roles": [
+        "TEACHER",
+        "SENIOR_TEACHER",
+        "HEAD_OF_DEPARTMENT",
+        "DIRECTOR_OF_STUDIES"
+      ],
+      "submoduleCount": 0,
+      "submodules": []
+    },
+    {
+      "index": 8,
+      "id": "dashboard-parent",
+      "label": "Parent / Guardian Dashboard",
+      "group": "Dashboard",
+      "roles": [
+        "PARENT",
+        "GUARDIAN"
+      ],
+      "submoduleCount": 0,
+      "submodules": []
+    },
+    {
+      "index": 9,
+      "id": "dashboard-bom",
+      "label": "BoM & PA Dashboard",
+      "group": "Dashboard",
+      "roles": [
+        "BOM",
+        "BOARD_MEMBER",
+        "PERSONAL_ASSISTANT"
+      ],
+      "submoduleCount": 0,
+      "submodules": []
+    },
+    {
+      "index": 10,
+      "id": "dashboard-learner",
+      "label": "Learner Dashboard",
+      "group": "Dashboard",
+      "roles": [
+        "LEARNER"
+      ],
+      "submoduleCount": 0,
+      "submodules": []
+    },
+    {
+      "index": 11,
+      "id": "dashboard-support-staff",
+      "label": "Support Staff Dashboard",
+      "group": "Dashboard",
+      "roles": [
+        "NON_TEACHING_STAFF"
+      ],
+      "submoduleCount": 0,
+      "submodules": []
+    },
+    {
+      "index": 12,
+      "id": "dashboard-service-provider",
+      "label": "Service Provider Dashboard",
+      "group": "Dashboard",
+      "roles": [
+        "SERVICE_PROVIDER"
+      ],
+      "submoduleCount": 0,
+      "submodules": []
+    },
+    {
+      "index": 13,
+      "id": "service-providers-hub",
+      "label": "Service Providers",
+      "group": "Service Providers",
+      "roles": [
+        "HEAD_OF_INSTITUTION",
+        "ADMIN",
+        "ICT_MANAGER",
+        "SUPER_SYSTEM_DEVELOPER",
+        "SERVICE_PROVIDER"
+      ],
+      "submoduleCount": 4,
+      "submodules": [
+        {
+          "id": "sp-bio",
+          "label": "Bio Data",
+          "targetModule": "service-providers-bio"
+        },
+        {
+          "id": "sp-tenders-active",
+          "label": "Tender Advertisement",
+          "targetModule": "service-provider-tenders"
+        },
+        {
+          "id": "sp-tenders-past",
+          "label": "Past Advertisements",
+          "targetModule": "service-provider-tenders-past"
+        },
+        {
+          "id": "sp-tender-apply",
+          "label": "Tender Application",
+          "targetModule": "service-provider-tender-apply"
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "id": "enterprise-security",
+      "label": "Security & Audit",
+      "group": "Security",
+      "roles": [],
+      "submoduleCount": 10,
+      "submodules": [
+        {
+          "id": "sec-users-institution",
+          "label": "Institution Users Directory",
+          "targetModule": "system-users-directory"
+        },
+        {
+          "id": "sec-users",
+          "label": "Users",
+          "targetModule": "system-users-directory"
+        },
+        {
+          "id": "sec-auth-institution",
+          "label": "Institution Authentication & Permissions",
+          "targetModule": "system-access-control"
+        },
+        {
+          "id": "sec-auth-enterprise",
+          "label": "Enterprise Authentication & Permissions",
+          "targetModule": "system-access-control"
+        },
+        {
+          "id": "sec-credentials",
+          "label": "Username & Password Reset",
+          "targetModule": "system-credentials-reset"
+        },
+        {
+          "id": "sec-threat",
+          "label": "Threat Detection",
+          "targetModule": "system-incident-response"
+        },
+        {
+          "id": "sec-session",
+          "label": "Session Monitoring",
+          "targetModule": "system-ops-center"
+        },
+        {
+          "id": "sec-intrusion",
+          "label": "Intrusion Detection",
+          "targetModule": "system-incident-response"
+        },
+        {
+          "id": "sec-login-logs",
+          "label": "Logs Audit & Account Reset",
+          "targetModule": "system-audit"
+        },
+        {
+          "id": "sec-demo-data",
+          "label": "Demo Data",
+          "targetModule": "system-demo-data"
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "id": "enterprise-control",
+      "label": "Control Center",
+      "group": "Security",
+      "roles": [],
+      "submoduleCount": 8,
+      "submodules": [
+        {
+          "id": "control-requests-institution",
+          "label": "Institution Requests",
+          "targetModule": "control-requests"
+        },
+        {
+          "id": "control-requests-enterprise",
+          "label": "Enterprise Requests",
+          "targetModule": "control-requests"
+        },
+        {
+          "id": "control-live-monitor",
+          "label": "Live & Server Monitoring",
+          "targetModule": "system-ops-center"
+        },
+        {
+          "id": "control-ai-monitor",
+          "label": "AI Monitoring Console",
+          "targetModule": "ai-settings"
+        },
+        {
+          "id": "control-notifications",
+          "label": "Notifications Center",
+          "targetModule": "communication-announcements"
+        },
+        {
+          "id": "control-api",
+          "label": "API Monitoring",
+          "targetModule": "enterprise-cloud"
+        },
+        {
+          "id": "control-analytics",
+          "label": "Analytics Center",
+          "targetModule": "system-cbc-editor"
+        },
+        {
+          "id": "control-system-config",
+          "label": "System Configuration",
+          "targetModule": "system-config"
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "id": "enterprise-ai",
+      "label": "AI Intelligence Center",
+      "group": "AI Center",
+      "roles": [
+        "SUPER_SYSTEM_DEVELOPER"
+      ],
+      "submoduleCount": 6,
+      "submodules": [
+        {
+          "id": "ai-copilot",
+          "label": "AI Copilot",
+          "targetModule": "system-cbc-editor"
+        },
+        {
+          "id": "ai-predictive",
+          "label": "Predictive Analytics",
+          "targetModule": "system-cbc-editor"
+        },
+        {
+          "id": "ai-heatmaps",
+          "label": "Heatmaps",
+          "targetModule": "enterprise-ai"
+        },
+        {
+          "id": "ai-forecast",
+          "label": "Forecasting",
+          "targetModule": "enterprise-ai"
+        },
+        {
+          "id": "ai-recommend",
+          "label": "AI Recommendations",
+          "targetModule": "ai-settings"
+        },
+        {
+          "id": "ai-settings",
+          "label": "AI Settings",
+          "targetModule": "ai-settings"
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "id": "enterprise-cloud",
+      "label": "Cloud & API Systems",
+      "group": "Security",
+      "roles": [],
+      "submoduleCount": 7,
+      "submodules": [
+        {
+          "id": "cloud-api",
+          "label": "API Management",
+          "targetModule": "enterprise-cloud"
+        },
+        {
+          "id": "cloud-openai",
+          "label": "OpenAI APIs",
+          "targetModule": "ai-settings"
+        },
+        {
+          "id": "cloud-sms",
+          "label": "SMS APIs",
+          "targetModule": "communication-messages"
+        },
+        {
+          "id": "cloud-email",
+          "label": "Email APIs",
+          "targetModule": "communication-messages"
+        },
+        {
+          "id": "cloud-backup",
+          "label": "Backup Systems",
+          "targetModule": "system-recycle-bin"
+        },
+        {
+          "id": "cloud-sync",
+          "label": "Cloud Synchronization",
+          "targetModule": "enterprise-cloud"
+        },
+        {
+          "id": "cloud-tokens",
+          "label": "API Token Generation",
+          "targetModule": "enterprise-cloud"
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "id": "system-recycle-bin",
+      "label": "Archives & Recovery",
+      "group": "Archives",
+      "roles": [],
+      "submoduleCount": 6,
+      "submodules": [
+        {
+          "id": "arch-recycle-institution",
+          "label": "Institution Recycle & Restore",
+          "targetModule": "system-recycle-bin"
+        },
+        {
+          "id": "arch-recycle-enterprise",
+          "label": "Enterprise Recycle & Restore",
+          "targetModule": "system-recycle-bin"
+        },
+        {
+          "id": "arch-historical",
+          "label": "Historical Archives",
+          "targetModule": "system-recycle-bin"
+        },
+        {
+          "id": "arch-deleted",
+          "label": "Deleted Records",
+          "targetModule": "system-recycle-bin"
+        },
+        {
+          "id": "arch-permanent",
+          "label": "Permanent Delete Logs",
+          "targetModule": "system-recycle-bin"
+        },
+        {
+          "id": "arch-backup",
+          "label": "Backup Restoration",
+          "targetModule": "system-recycle-bin"
+        }
+      ]
+    },
+    {
+      "index": 19,
+      "id": "enterprise-registration",
+      "label": "Users & Institution Registration",
+      "group": "Users & Institution Registration",
+      "roles": [],
+      "submoduleCount": 9,
+      "submodules": [
+        {
+          "id": "reg-institution",
+          "label": "Institution Registration",
+          "targetModule": "system-register"
+        },
+        {
+          "id": "reg-developers",
+          "label": "SSD Registration",
+          "targetModule": "system-register"
+        },
+        {
+          "id": "reg-hoi-admin",
+          "label": "Principal/HOI & ICT Manager Registration",
+          "targetModule": "system-register"
+        },
+        {
+          "id": "reg-user",
+          "label": "User Registration",
+          "targetModule": "system-register"
+        },
+        {
+          "id": "reg-registry",
+          "label": "Users & Institution Registry",
+          "targetModule": "system-registry"
+        },
+        {
+          "id": "reg-registry-enterprise",
+          "label": "Enterprise Institutions & Users Registry",
+          "targetModule": "system-registry"
+        },
+        {
+          "id": "reg-upgrade",
+          "label": "Institution Upgrade",
+          "targetModule": "system-institution-edit"
+        },
+        {
+          "id": "reg-uploads",
+          "label": "Institution Uploads",
+          "targetModule": "system-institution-uploads"
+        },
+        {
+          "id": "reg-approval",
+          "label": "Institution Approval Workflow",
+          "targetModule": "enterprise-registration"
+        }
+      ]
+    },
+    {
+      "index": 20,
+      "id": "admission",
+      "label": "Learner Admission Hub",
+      "group": "Admissions, Learners Registration & Data",
+      "roles": [],
+      "submoduleCount": 15,
+      "submodules": [
+        {
+          "id": "admission-learners-registration",
+          "label": "Learners Registration",
+          "targetModule": "admission"
+        },
+        {
+          "id": "admission-register",
+          "label": "Admission Register",
+          "targetModule": "admission"
+        },
+        {
+          "id": "admission-form",
+          "label": "Admission Form",
+          "targetModule": "admission"
+        },
+        {
+          "id": "admission-letter",
+          "label": "Admission Letter",
+          "targetModule": "admission"
+        },
+        {
+          "id": "admission-online-processing",
+          "label": "Admission Processing Hub",
+          "targetModule": "admission"
+        },
+        {
+          "id": "admission-parent-guardian",
+          "label": "Parent/Guardian Register",
+          "targetModule": "admission"
+        },
+        {
+          "id": "admission-stream-registration",
+          "label": "Stream Registration",
+          "targetModule": "admission"
+        },
+        {
+          "id": "admission-learners-progression",
+          "label": "Learners Progression",
+          "targetModule": "admission"
+        },
+        {
+          "id": "admission-application-hub",
+          "label": "Admission Application Hub",
+          "targetModule": "admission"
+        },
+        {
+          "id": "admission-application-process",
+          "label": "Admission Application Process",
+          "targetModule": "admission"
+        },
+        {
+          "id": "admission-inactive-learners",
+          "label": "Inactive Learners",
+          "targetModule": "admission"
+        },
+        {
+          "id": "admission-biometric",
+          "label": "Learner Biometric",
+          "targetModule": "admission"
+        },
+        {
+          "id": "admission-learners-transition",
+          "label": "Learners Transition",
+          "targetModule": "admission"
+        },
+        {
+          "id": "admission-alumni-management",
+          "label": "Alumni Management",
+          "targetModule": "admission"
+        },
+        {
+          "id": "admission-learner-exit",
+          "label": "Learner Exit",
+          "targetModule": "admission"
+        }
+      ]
+    },
+    {
+      "index": 21,
+      "id": "parent-management",
+      "label": "Parent Management",
+      "group": "Admissions, Learners Registration & Data",
+      "roles": [],
+      "submoduleCount": 6,
+      "submodules": [
+        {
+          "id": "parent-portal",
+          "label": "Parent Portal",
+          "targetModule": "parent-management"
+        },
+        {
+          "id": "parent-register",
+          "label": "Parent Register",
+          "targetModule": "parent-management"
+        },
+        {
+          "id": "parent-communication",
+          "label": "Parent Communication",
+          "targetModule": "parent-management"
+        },
+        {
+          "id": "parent-meetings",
+          "label": "Parent Meetings",
+          "targetModule": "parent-management"
+        },
+        {
+          "id": "parent-engagement",
+          "label": "Parent Engagement",
+          "targetModule": "parent-management"
+        },
+        {
+          "id": "parent-notifications",
+          "label": "Parent Notifications",
+          "targetModule": "parent-management"
+        }
+      ]
+    },
+    {
+      "index": 22,
+      "id": "management-staff-service",
+      "label": "Users Profile and Bio Data Management",
+      "group": "Users Profile and Bio Data",
+      "roles": [],
+      "submoduleCount": 12,
+      "submodules": [
+        {
+          "id": "staff-hub-home",
+          "label": "Users Profile and Bio Data Management",
+          "targetModule": "management-staff-service"
+        },
+        {
+          "id": "staff-teacher-bio",
+          "label": "Teacher Bio Data",
+          "targetModule": "management-staff-service"
+        },
+        {
+          "id": "staff-support-bio",
+          "label": "Support Staff Bio Data",
+          "targetModule": "management-staff-service"
+        },
+        {
+          "id": "staff-tp-bio",
+          "label": "TSC/VL Bio Data",
+          "targetModule": "management-staff-service"
+        },
+        {
+          "id": "staff-bom-bio",
+          "label": "BoM Bio Data",
+          "targetModule": "management-staff-service"
+        },
+        {
+          "id": "staff-pa-bio",
+          "label": "PA Bio Data",
+          "targetModule": "management-staff-service"
+        },
+        {
+          "id": "staff-sponsors-bio",
+          "label": "Sponsors Bio Data",
+          "targetModule": "management-staff-service"
+        },
+        {
+          "id": "staff-sp-bio",
+          "label": "Service Providers Bio Data",
+          "targetModule": "management-staff-service"
+        },
+        {
+          "id": "staff-profile-teacher",
+          "label": "Teacher Profile",
+          "targetModule": "management-staff-service"
+        },
+        {
+          "id": "staff-database-teacher",
+          "label": "Teacher Database",
+          "targetModule": "management-staff-service"
+        },
+        {
+          "id": "staff-profile-support-staff",
+          "label": "Support Staff Profile",
+          "targetModule": "management-staff-service"
+        },
+        {
+          "id": "staff-database-support",
+          "label": "Support Staff Database",
+          "targetModule": "management-staff-service"
+        }
+      ]
+    },
+    {
+      "index": 23,
+      "id": "timetable-hub",
+      "label": "Lesson Allocation and Timetable",
+      "group": "Lesson Allocation and Professional Documents",
+      "roles": [],
+      "submoduleCount": 7,
+      "submodules": [
+        {
+          "id": "tt-allocation",
+          "label": "Lesson Allocation",
+          "targetModule": "timetable-hub"
+        },
+        {
+          "id": "tt-ai",
+          "label": "AI Timetable Generation",
+          "targetModule": "timetable-hub"
+        },
+        {
+          "id": "tt-teacher",
+          "label": "Teacher Timetable",
+          "targetModule": "timetable-hub"
+        },
+        {
+          "id": "tt-class",
+          "label": "Class Timetable",
+          "targetModule": "timetable-hub"
+        },
+        {
+          "id": "tt-exam",
+          "label": "Examination Timetable",
+          "targetModule": "timetable-hub"
+        },
+        {
+          "id": "tt-rooms",
+          "label": "Room Allocation",
+          "targetModule": "timetable-hub"
+        },
+        {
+          "id": "tt-clash",
+          "label": "Clash Detection",
+          "targetModule": "timetable-hub"
+        }
+      ]
+    },
+    {
+      "index": 24,
+      "id": "teacher-professional",
+      "label": "Teacher Professional Documents",
+      "group": "Lesson Allocation and Professional Documents",
+      "roles": [],
+      "submoduleCount": 1,
+      "submodules": [
+        {
+          "id": "tp-workspace",
+          "label": "Professional Documents",
+          "targetModule": "teacher-professional"
+        }
+      ]
+    },
+    {
+      "index": 25,
+      "id": "hr-staff-hub",
+      "label": "HR Staff Hub",
+      "group": "HR",
+      "roles": [],
+      "submoduleCount": 12,
+      "submodules": [
+        {
+          "id": "hr-staff-dashboard",
+          "label": "HR Staff Dashboard",
+          "targetModule": "hr-staff-hub"
+        },
+        {
+          "id": "hr-recruitment",
+          "label": "HR Recruitment",
+          "targetModule": "hr-staff-hub"
+        },
+        {
+          "id": "hr-interviews",
+          "label": "Interviews",
+          "targetModule": "hr-staff-hub"
+        },
+        {
+          "id": "hr-appointment",
+          "label": "Appointment",
+          "targetModule": "hr-staff-hub"
+        },
+        {
+          "id": "hr-deployment",
+          "label": "Deployment",
+          "targetModule": "hr-staff-hub"
+        },
+        {
+          "id": "hr-promotions",
+          "label": "Promotions",
+          "targetModule": "hr-staff-hub"
+        },
+        {
+          "id": "hr-transfers",
+          "label": "Transfers",
+          "targetModule": "hr-staff-hub"
+        },
+        {
+          "id": "hr-staff-discipline",
+          "label": "Staff Discipline",
+          "targetModule": "hr-staff-hub"
+        },
+        {
+          "id": "hr-staff-development",
+          "label": "Staff Development",
+          "targetModule": "hr-staff-hub"
+        },
+        {
+          "id": "hr-succession-planning",
+          "label": "Succession Planning",
+          "targetModule": "hr-staff-hub"
+        },
+        {
+          "id": "hr-workforce-analytics",
+          "label": "Workforce Analytics",
+          "targetModule": "hr-staff-hub"
+        },
+        {
+          "id": "hr-staff-exit",
+          "label": "Staff Exit",
+          "targetModule": "hr-staff-hub"
+        }
+      ]
+    },
+    {
+      "index": 26,
+      "id": "vacancies-hub",
+      "label": "HR Vacancies",
+      "group": "HR",
+      "roles": [],
+      "submoduleCount": 10,
+      "submodules": [
+        {
+          "id": "vac-dashboard",
+          "label": "Vacancies Dashboard",
+          "targetModule": "vacancies-hub"
+        },
+        {
+          "id": "vac-declare",
+          "label": "Declaring Vacancies",
+          "targetModule": "vacancies-hub"
+        },
+        {
+          "id": "vac-advertisement",
+          "label": "Vacancy Advertisement",
+          "targetModule": "vacancies-hub"
+        },
+        {
+          "id": "vac-application-hub",
+          "label": "Applications Received",
+          "targetModule": "vacancies-hub"
+        },
+        {
+          "id": "vac-shortlisting",
+          "label": "Shortlisting",
+          "targetModule": "vacancies-hub"
+        },
+        {
+          "id": "vac-vetting",
+          "label": "Vetting",
+          "targetModule": "vacancies-hub"
+        },
+        {
+          "id": "vac-approving",
+          "label": "Approving",
+          "targetModule": "vacancies-hub"
+        },
+        {
+          "id": "vac-awarding",
+          "label": "Awarding of Letters",
+          "targetModule": "vacancies-hub"
+        },
+        {
+          "id": "vac-application-process",
+          "label": "Application Processing",
+          "targetModule": "vacancies-hub"
+        },
+        {
+          "id": "vac-audit",
+          "label": "Audit & Correspondence",
+          "targetModule": "vacancies-hub"
+        }
+      ]
+    },
+    {
+      "index": 27,
+      "id": "leave-recovery-hub",
+      "label": "Leave & Time Off Management",
+      "group": "HR",
+      "roles": [],
+      "submoduleCount": 6,
+      "submodules": [
+        {
+          "id": "lto-leave-dashboard",
+          "label": "Leave Dashboard",
+          "targetModule": "leave-recovery-hub"
+        },
+        {
+          "id": "lto-leave-applications",
+          "label": "Leave Applications",
+          "targetModule": "leave-recovery-hub"
+        },
+        {
+          "id": "lto-leave-approvals",
+          "label": "Leave Approval Centre",
+          "targetModule": "leave-recovery-hub"
+        },
+        {
+          "id": "lto-leave-calendar",
+          "label": "Calendar",
+          "targetModule": "leave-recovery-hub"
+        },
+        {
+          "id": "lto-leave-balances",
+          "label": "Balance Management",
+          "targetModule": "leave-recovery-hub"
+        },
+        {
+          "id": "lto-leave-analytics",
+          "label": "Analytics & Reports",
+          "targetModule": "leave-recovery-hub"
+        }
+      ]
+    },
+    {
+      "index": 28,
+      "id": "system-cbc-editor",
+      "label": "Examination & Assessment",
+      "group": "Examinations & Academic",
+      "roles": [],
+      "submoduleCount": 0,
+      "submodules": []
+    },
+    {
+      "index": 29,
+      "id": "system-academic-engine",
+      "label": "Academic Engine",
+      "group": "Examinations & Academic",
+      "roles": [],
+      "submoduleCount": 0,
+      "submodules": []
+    },
+    {
+      "index": 30,
+      "id": "assignments-hub",
+      "label": "Assignments & Learning Resources",
+      "group": "Examinations & Academic",
+      "roles": [],
+      "submoduleCount": 7,
+      "submodules": [
+        {
+          "id": "assignments-dashboard",
+          "label": "Assignment Dashboard",
+          "targetModule": "assignments-hub"
+        },
+        {
+          "id": "assignments-centre",
+          "label": "Assignment Centre",
+          "targetModule": "assignments-hub"
+        },
+        {
+          "id": "assignments-homework",
+          "label": "Homework Assignments",
+          "targetModule": "assignments-hub"
+        },
+        {
+          "id": "assignments-submissions",
+          "label": "Assignment Submissions",
+          "targetModule": "assignments-hub"
+        },
+        {
+          "id": "assignments-marking",
+          "label": "Assignment Marking Centre",
+          "targetModule": "assignments-hub"
+        },
+        {
+          "id": "assignments-reports",
+          "label": "Assignment Reports",
+          "targetModule": "assignments-hub"
+        },
+        {
+          "id": "assignments-analytics",
+          "label": "Assignment Analytics",
+          "targetModule": "assignments-hub"
+        }
+      ]
+    },
+    {
+      "index": 31,
+      "id": "learner-attendance-management",
+      "label": "Learner Attendance & Daily Register",
+      "group": "Attendance",
+      "roles": [],
+      "submoduleCount": 12,
+      "submodules": [
+        {
+          "id": "lam-dashboard",
+          "label": "Attendance Dashboard",
+          "targetModule": "learner-attendance-management"
+        },
+        {
+          "id": "daily-register",
+          "label": "Daily Register",
+          "targetModule": "learner-attendance-management"
+        },
+        {
+          "id": "attendance-database",
+          "label": "Learner Attendance Database",
+          "targetModule": "learner-attendance-management"
+        },
+        {
+          "id": "lesson-attendance",
+          "label": "Lesson Attendance Register",
+          "targetModule": "learner-attendance-management"
+        },
+        {
+          "id": "exam-attendance",
+          "label": "Examination Attendance",
+          "targetModule": "learner-attendance-management"
+        },
+        {
+          "id": "cocurricular",
+          "label": "Co-Curricular Attendance",
+          "targetModule": "learner-attendance-management"
+        },
+        {
+          "id": "biometric-centre",
+          "label": "Biometric Attendance Centre",
+          "targetModule": "learner-attendance-management"
+        },
+        {
+          "id": "command-centre",
+          "label": "Attendance Command Centre",
+          "targetModule": "learner-attendance-management"
+        },
+        {
+          "id": "parent-notifications",
+          "label": "Parent Notification Centre",
+          "targetModule": "learner-attendance-management"
+        },
+        {
+          "id": "corrections",
+          "label": "Attendance Corrections Centre",
+          "targetModule": "learner-attendance-management"
+        },
+        {
+          "id": "analytics",
+          "label": "Attendance Analytics",
+          "targetModule": "learner-attendance-management"
+        },
+        {
+          "id": "audit",
+          "label": "Attendance Audit Centre",
+          "targetModule": "learner-attendance-management"
+        }
+      ]
+    },
+    {
+      "index": 32,
+      "id": "staff-workforce-management",
+      "label": "Staff Attendance & Workforce Management",
+      "group": "Attendance",
+      "roles": [],
+      "submoduleCount": 10,
+      "submodules": [
+        {
+          "id": "swm-dashboard",
+          "label": "Attendance Dashboard",
+          "targetModule": "staff-workforce-management"
+        },
+        {
+          "id": "teacher-clock",
+          "label": "Teacher Daily Clock-In & Clock-Out",
+          "targetModule": "staff-workforce-management"
+        },
+        {
+          "id": "support-clock",
+          "label": "Support Staff Clock-In & Clock-Out",
+          "targetModule": "staff-workforce-management"
+        },
+        {
+          "id": "swm-attendance-database",
+          "label": "Attendance Database",
+          "targetModule": "staff-workforce-management"
+        },
+        {
+          "id": "swm-biometric-centre",
+          "label": "Biometric Management Centre",
+          "targetModule": "staff-workforce-management"
+        },
+        {
+          "id": "swm-command-centre",
+          "label": "Attendance Command Centre",
+          "targetModule": "staff-workforce-management"
+        },
+        {
+          "id": "swm-corrections",
+          "label": "Attendance Corrections Centre",
+          "targetModule": "staff-workforce-management"
+        },
+        {
+          "id": "swm-analytics",
+          "label": "Workforce Analytics",
+          "targetModule": "staff-workforce-management"
+        },
+        {
+          "id": "swm-devices",
+          "label": "Device Monitoring Centre",
+          "targetModule": "staff-workforce-management"
+        },
+        {
+          "id": "swm-audit",
+          "label": "Attendance Audit Centre",
+          "targetModule": "staff-workforce-management"
+        }
+      ]
+    },
+    {
+      "index": 33,
+      "id": "attendance-ecosystem",
+      "label": "Attendance Ecosystem",
+      "group": "Attendance",
+      "roles": [],
+      "submoduleCount": 12,
+      "submodules": [
+        {
+          "id": "att-eco-command",
+          "label": "Attendance Command Center",
+          "targetModule": "attendance-ecosystem"
+        },
+        {
+          "id": "att-eco-class",
+          "label": "Class Attendance Register",
+          "targetModule": "attendance-ecosystem"
+        },
+        {
+          "id": "att-eco-lesson",
+          "label": "Lesson Attendance Register",
+          "targetModule": "attendance-ecosystem"
+        },
+        {
+          "id": "att-eco-teacher-lesson",
+          "label": "Teacher Lesson Attendance",
+          "targetModule": "attendance-ecosystem"
+        },
+        {
+          "id": "att-eco-biometric",
+          "label": "Biometric Compliance Dashboard",
+          "targetModule": "attendance-ecosystem"
+        },
+        {
+          "id": "att-eco-devices",
+          "label": "Device Operations Dashboard",
+          "targetModule": "attendance-ecosystem"
+        },
+        {
+          "id": "att-eco-visitors",
+          "label": "Visitor Attendance Management",
+          "targetModule": "attendance-ecosystem"
+        },
+        {
+          "id": "att-eco-workflow",
+          "label": "Attendance Workflow Center",
+          "targetModule": "attendance-ecosystem"
+        },
+        {
+          "id": "att-eco-exceptions",
+          "label": "Attendance Exceptions Management",
+          "targetModule": "attendance-ecosystem"
+        },
+        {
+          "id": "att-eco-gov-compliance",
+          "label": "Attendance Compliance Center",
+          "targetModule": "attendance-ecosystem"
+        },
+        {
+          "id": "att-eco-gov-executive",
+          "label": "Attendance Executive Dashboard",
+          "targetModule": "attendance-ecosystem"
+        },
+        {
+          "id": "att-eco-gov-ai",
+          "label": "AI Attendance Intelligence",
+          "targetModule": "attendance-ecosystem"
+        }
+      ]
+    },
+    {
+      "index": 34,
+      "id": "learner-daily-register",
+      "label": "Learner Daily Register",
+      "group": "Attendance",
+      "roles": [],
+      "submoduleCount": 2,
+      "submodules": [
+        {
+          "id": "learner-daily-mark",
+          "label": "Daily Mark Register",
+          "targetModule": "attendance"
+        },
+        {
+          "id": "learner-daily-history",
+          "label": "Register Data",
+          "targetModule": "attendance"
+        }
+      ]
+    },
+    {
+      "index": 35,
+      "id": "staff-daily-register",
+      "label": "Staff Daily Register",
+      "group": "Attendance",
+      "roles": [],
+      "submoduleCount": 2,
+      "submodules": [
+        {
+          "id": "staff-daily-mark",
+          "label": "Daily Mark Register",
+          "targetModule": "attendance"
+        },
+        {
+          "id": "staff-daily-history",
+          "label": "Register History",
+          "targetModule": "attendance"
+        }
+      ]
+    },
+    {
+      "index": 36,
+      "id": "misconduct-track",
+      "label": "Misconduct & Indiscipline",
+      "group": "Attendance & Discipline",
+      "roles": [],
+      "submoduleCount": 2,
+      "submodules": [
+        {
+          "id": "misconduct-entry",
+          "label": "Misconduct & Indiscipline Entry",
+          "targetModule": "misconduct-track"
+        },
+        {
+          "id": "misconduct-database",
+          "label": "Misconduct & Indiscipline Database",
+          "targetModule": "misconduct-track"
+        }
+      ]
+    },
+    {
+      "index": 37,
+      "id": "hr-leave",
+      "label": "HR Management",
+      "group": "HR",
+      "roles": [],
+      "submoduleCount": 3,
+      "submodules": [
+        {
+          "id": "hr-leave-sub",
+          "label": "HR Management",
+          "targetModule": "hr-leave"
+        },
+        {
+          "id": "hr-recruitment-sub",
+          "label": "HR Recruitment",
+          "targetModule": "hr-recruitment"
+        },
+        {
+          "id": "hr-institutional-letters-sub",
+          "label": "Institutional Letters",
+          "targetModule": "hr-institutional-letters"
+        }
+      ]
+    },
+    {
+      "index": 38,
+      "id": "finance-fee-status",
+      "label": "Finance",
+      "group": "Finance",
+      "roles": [],
+      "submoduleCount": 7,
+      "submodules": [
+        {
+          "id": "finance-fee-status-sub",
+          "label": "Fee Status",
+          "targetModule": "finance-fee-status"
+        },
+        {
+          "id": "finance-capitation-upload-sub",
+          "label": "Capitation Upload",
+          "targetModule": "finance-capitation-upload"
+        },
+        {
+          "id": "finance-fee-structure-sub",
+          "label": "Fee Structure",
+          "targetModule": "finance-fee-structure"
+        },
+        {
+          "id": "finance-fee-payments-sub",
+          "label": "Fee Payments",
+          "targetModule": "finance-fee-payments"
+        },
+        {
+          "id": "finance-payroll-sub",
+          "label": "Payroll",
+          "targetModule": "finance-payroll"
+        },
+        {
+          "id": "finance-salary-advance-sub",
+          "label": "Salary Advances",
+          "targetModule": "finance-salary-advance"
+        },
+        {
+          "id": "finance-procurement-sub",
+          "label": "Procurement",
+          "targetModule": "finance-procurement"
+        }
+      ]
+    },
+    {
+      "index": 39,
+      "id": "procurement-hub",
+      "label": "Procurement Hub",
+      "group": "Finance",
+      "roles": [],
+      "submoduleCount": 17,
+      "submodules": [
+        {
+          "id": "proc-dashboard",
+          "label": "Procurement Dashboard",
+          "targetModule": "procurement-hub"
+        },
+        {
+          "id": "proc-planning",
+          "label": "Planning",
+          "targetModule": "procurement-hub"
+        },
+        {
+          "id": "proc-requests",
+          "label": "Requests",
+          "targetModule": "procurement-hub"
+        },
+        {
+          "id": "proc-quotations",
+          "label": "Quotations",
+          "targetModule": "procurement-hub"
+        },
+        {
+          "id": "proc-tenders",
+          "label": "Tender Management",
+          "targetModule": "procurement-hub"
+        },
+        {
+          "id": "proc-contracts",
+          "label": "Contract Management",
+          "targetModule": "procurement-hub"
+        },
+        {
+          "id": "proc-suppliers",
+          "label": "Supplier Management",
+          "targetModule": "procurement-hub"
+        },
+        {
+          "id": "proc-purchase-orders",
+          "label": "Purchase Orders",
+          "targetModule": "procurement-hub"
+        },
+        {
+          "id": "proc-grn",
+          "label": "Goods Received Notes",
+          "targetModule": "procurement-hub"
+        },
+        {
+          "id": "proc-evaluation",
+          "label": "Evaluation Committee",
+          "targetModule": "procurement-hub"
+        },
+        {
+          "id": "proc-reports",
+          "label": "Reports",
+          "targetModule": "procurement-hub"
+        },
+        {
+          "id": "proc-audit",
+          "label": "Audit",
+          "targetModule": "procurement-hub"
+        },
+        {
+          "id": "proc-approvals",
+          "label": "Approvals",
+          "targetModule": "procurement-hub"
+        },
+        {
+          "id": "proc-prequalified",
+          "label": "Prequalified Suppliers Registry",
+          "targetModule": "procurement-hub"
+        },
+        {
+          "id": "proc-budget-allocation",
+          "label": "Budget Allocation",
+          "targetModule": "procurement-hub"
+        },
+        {
+          "id": "proc-delivery-tracking",
+          "label": "Delivery Tracking",
+          "targetModule": "procurement-hub"
+        },
+        {
+          "id": "proc-payments",
+          "label": "Payments",
+          "targetModule": "procurement-hub"
+        }
+      ]
+    },
+    {
+      "index": 40,
+      "id": "stores-inventory-management",
+      "label": "Stores & Inventory Management",
+      "group": "Finance",
+      "roles": [],
+      "submoduleCount": 6,
+      "submodules": [
+        {
+          "id": "stores-store-register",
+          "label": "Store Register",
+          "targetModule": "stores-inventory-management"
+        },
+        {
+          "id": "stores-stock-in",
+          "label": "Stock In",
+          "targetModule": "stores-inventory-management"
+        },
+        {
+          "id": "stores-stock-out",
+          "label": "Stock Out",
+          "targetModule": "stores-inventory-management"
+        },
+        {
+          "id": "stores-transfer",
+          "label": "Stock Transfer",
+          "targetModule": "stores-inventory-management"
+        },
+        {
+          "id": "stores-adjustment",
+          "label": "Stock Adjustment",
+          "targetModule": "stores-inventory-management"
+        },
+        {
+          "id": "stores-disposal",
+          "label": "Stock Disposal",
+          "targetModule": "stores-inventory-management"
+        }
+      ]
+    },
+    {
+      "index": 41,
+      "id": "institutional-registers",
+      "label": "Registers & Records",
+      "group": "Registers & Reports",
+      "roles": [],
+      "submoduleCount": 2,
+      "submodules": [
+        {
+          "id": "inst-reg-records",
+          "label": "Register & Records",
+          "targetModule": "institutional-registers"
+        },
+        {
+          "id": "inst-reg-upload",
+          "label": "Upload Register Document",
+          "targetModule": "institutional-registers"
+        }
+      ]
+    },
+    {
+      "index": 42,
+      "id": "reporting-centre",
+      "label": "Reporting Centre",
+      "group": "Registers & Reports",
+      "roles": [
+        "SUPER_SYSTEM_DEVELOPER"
+      ],
+      "submoduleCount": 6,
+      "submodules": [
+        {
+          "id": "report-academic",
+          "label": "Academic Reports",
+          "targetModule": "reporting-centre"
+        },
+        {
+          "id": "report-attendance",
+          "label": "Attendance Reports",
+          "targetModule": "reporting-centre"
+        },
+        {
+          "id": "report-financial",
+          "label": "Financial Reports",
+          "targetModule": "reporting-centre"
+        },
+        {
+          "id": "report-hr",
+          "label": "HR Reports",
+          "targetModule": "reporting-centre"
+        },
+        {
+          "id": "report-security",
+          "label": "Security Reports",
+          "targetModule": "reporting-centre"
+        },
+        {
+          "id": "report-executive",
+          "label": "Executive Reports",
+          "targetModule": "reporting-centre"
+        }
+      ]
+    },
+    {
+      "index": 43,
+      "id": "library-management",
+      "label": "Library Management",
+      "group": "Library · ICT · Boarding · Transport",
+      "roles": [],
+      "submoduleCount": 12,
+      "submodules": [
+        {
+          "id": "lib-dashboard",
+          "label": "Library Dashboard",
+          "targetModule": "library-management"
+        },
+        {
+          "id": "lib-catalog",
+          "label": "Library Catalog",
+          "targetModule": "library-management"
+        },
+        {
+          "id": "lib-borrowing",
+          "label": "Borrowing",
+          "targetModule": "library-management"
+        },
+        {
+          "id": "lib-returns",
+          "label": "Returns",
+          "targetModule": "library-management"
+        },
+        {
+          "id": "lib-reports",
+          "label": "Library Reports",
+          "targetModule": "library-management"
+        },
+        {
+          "id": "lib-reservations",
+          "label": "Reservations",
+          "targetModule": "library-management"
+        },
+        {
+          "id": "lib-fines",
+          "label": "Fines",
+          "targetModule": "library-management"
+        },
+        {
+          "id": "lib-digital-library",
+          "label": "Digital Library",
+          "targetModule": "library-management"
+        },
+        {
+          "id": "lib-ebooks",
+          "label": "E-Books",
+          "targetModule": "library-management"
+        },
+        {
+          "id": "lib-journals",
+          "label": "Journals",
+          "targetModule": "library-management"
+        },
+        {
+          "id": "lib-resource-tracking",
+          "label": "Resource Tracking",
+          "targetModule": "library-management"
+        },
+        {
+          "id": "lib-library-analytics",
+          "label": "Library Analytics",
+          "targetModule": "library-management"
+        }
+      ]
+    },
+    {
+      "index": 44,
+      "id": "laboratory-management",
+      "label": "Laboratory Management",
+      "group": "Library · ICT · Boarding · Transport",
+      "roles": [],
+      "submoduleCount": 5,
+      "submodules": [
+        {
+          "id": "lab-dashboard",
+          "label": "Laboratory Dashboard",
+          "targetModule": "laboratory-management"
+        },
+        {
+          "id": "lab-resource-register",
+          "label": "Laboratory Resource Register",
+          "targetModule": "laboratory-management"
+        },
+        {
+          "id": "lab-practical-requests",
+          "label": "Practical Resource Requests",
+          "targetModule": "laboratory-management"
+        },
+        {
+          "id": "lab-stock-movements",
+          "label": "Stock Movement Register",
+          "targetModule": "laboratory-management"
+        },
+        {
+          "id": "lab-reports",
+          "label": "Laboratory Reports",
+          "targetModule": "laboratory-management"
+        }
+      ]
+    },
+    {
+      "index": 45,
+      "id": "ict-management",
+      "label": "ICT Management",
+      "group": "Library · ICT · Boarding · Transport",
+      "roles": [],
+      "submoduleCount": 13,
+      "submodules": [
+        {
+          "id": "ict-dashboard",
+          "label": "ICT Dashboard",
+          "targetModule": "ict-management"
+        },
+        {
+          "id": "ict-assets",
+          "label": "ICT Assets",
+          "targetModule": "ict-management"
+        },
+        {
+          "id": "ict-tickets",
+          "label": "ICT Tickets",
+          "targetModule": "ict-management"
+        },
+        {
+          "id": "ict-maintenance",
+          "label": "ICT Maintenance",
+          "targetModule": "ict-management"
+        },
+        {
+          "id": "ict-reports",
+          "label": "ICT Reports",
+          "targetModule": "ict-management"
+        },
+        {
+          "id": "ict-device-register",
+          "label": "Device Register",
+          "targetModule": "ict-management"
+        },
+        {
+          "id": "ict-software-register",
+          "label": "Software Register",
+          "targetModule": "ict-management"
+        },
+        {
+          "id": "ict-license-management",
+          "label": "License Management",
+          "targetModule": "ict-management"
+        },
+        {
+          "id": "ict-network-monitoring",
+          "label": "Network Monitoring",
+          "targetModule": "ict-management"
+        },
+        {
+          "id": "ict-ict-approval",
+          "label": "ICT Approval",
+          "targetModule": "ict-management"
+        },
+        {
+          "id": "ict-helpdesk",
+          "label": "Helpdesk",
+          "targetModule": "ict-management"
+        },
+        {
+          "id": "ict-ict-security",
+          "label": "ICT Security",
+          "targetModule": "ict-management"
+        },
+        {
+          "id": "ict-ict-analytics",
+          "label": "ICT Analytics",
+          "targetModule": "ict-management"
+        }
+      ]
+    },
+    {
+      "index": 46,
+      "id": "hostel-management",
+      "label": "Hostel Management",
+      "group": "Library · ICT · Boarding · Transport",
+      "roles": [],
+      "submoduleCount": 10,
+      "submodules": [
+        {
+          "id": "hostel-dashboard",
+          "label": "Hostel Dashboard",
+          "targetModule": "hostel-management"
+        },
+        {
+          "id": "hostel-beds",
+          "label": "Bed Allocation",
+          "targetModule": "hostel-management"
+        },
+        {
+          "id": "hostel-requests",
+          "label": "Hostel Requests",
+          "targetModule": "hostel-management"
+        },
+        {
+          "id": "hostel-checkin",
+          "label": "Check-In",
+          "targetModule": "hostel-management"
+        },
+        {
+          "id": "hostel-reports",
+          "label": "Hostel Reports",
+          "targetModule": "hostel-management"
+        },
+        {
+          "id": "hostel-dormitory-management",
+          "label": "Dormitory Management",
+          "targetModule": "hostel-management"
+        },
+        {
+          "id": "hostel-hostel-attendance",
+          "label": "Hostel Attendance",
+          "targetModule": "hostel-management"
+        },
+        {
+          "id": "hostel-hostel-welfare",
+          "label": "Hostel Welfare",
+          "targetModule": "hostel-management"
+        },
+        {
+          "id": "hostel-hostel-discipline",
+          "label": "Hostel Discipline",
+          "targetModule": "hostel-management"
+        },
+        {
+          "id": "hostel-hostel-visitors",
+          "label": "Hostel Visitors",
+          "targetModule": "hostel-management"
+        }
+      ]
+    },
+    {
+      "index": 47,
+      "id": "transport-management",
+      "label": "Transport Management",
+      "group": "Library · ICT · Boarding · Transport",
+      "roles": [],
+      "submoduleCount": 10,
+      "submodules": [
+        {
+          "id": "transport-dashboard",
+          "label": "Transport Dashboard",
+          "targetModule": "transport-management"
+        },
+        {
+          "id": "transport-routes",
+          "label": "Route Management",
+          "targetModule": "transport-management"
+        },
+        {
+          "id": "transport-buses",
+          "label": "Bus Allocation",
+          "targetModule": "transport-management"
+        },
+        {
+          "id": "transport-requests",
+          "label": "Transport Requests",
+          "targetModule": "transport-management"
+        },
+        {
+          "id": "transport-reports",
+          "label": "Transport Reports",
+          "targetModule": "transport-management"
+        },
+        {
+          "id": "transport-vehicle-register",
+          "label": "Vehicle Register",
+          "targetModule": "transport-management"
+        },
+        {
+          "id": "transport-driver-register",
+          "label": "Driver Register",
+          "targetModule": "transport-management"
+        },
+        {
+          "id": "transport-vehicle-tracking",
+          "label": "Vehicle Tracking",
+          "targetModule": "transport-management"
+        },
+        {
+          "id": "transport-fuel-management",
+          "label": "Fuel Management",
+          "targetModule": "transport-management"
+        },
+        {
+          "id": "transport-transport-analytics",
+          "label": "Transport Analytics",
+          "targetModule": "transport-management"
+        }
+      ]
+    },
+    {
+      "index": 48,
+      "id": "communication-announcements",
+      "label": "Communication",
+      "group": "Communication",
+      "roles": [],
+      "submoduleCount": 5,
+      "submodules": [
+        {
+          "id": "communication-announcements-sub",
+          "label": "Announcements",
+          "targetModule": "communication-announcements"
+        },
+        {
+          "id": "communication-messages-sub",
+          "label": "SMS/Communication",
+          "targetModule": "communication-messages"
+        },
+        {
+          "id": "comm-requests",
+          "label": "Requests / Communication",
+          "targetModule": "communication-requests"
+        },
+        {
+          "id": "parents-results-sub",
+          "label": "Parents/BOM Results",
+          "targetModule": "parents-results"
+        },
+        {
+          "id": "learner-materials-sub",
+          "label": "Learner Materials",
+          "targetModule": "learner-materials"
+        }
+      ]
+    },
+    {
+      "index": 49,
+      "id": "event-management",
+      "label": "Event Management",
+      "group": "Communication",
+      "roles": [],
+      "submoduleCount": 5,
+      "submodules": [
+        {
+          "id": "event-meetings",
+          "label": "Meetings",
+          "targetModule": "event-management"
+        },
+        {
+          "id": "event-sports",
+          "label": "Sports Events",
+          "targetModule": "event-management"
+        },
+        {
+          "id": "event-prize-giving",
+          "label": "Prize Giving",
+          "targetModule": "event-management"
+        },
+        {
+          "id": "event-trips",
+          "label": "Educational Trips",
+          "targetModule": "event-management"
+        },
+        {
+          "id": "event-functions",
+          "label": "Functions",
+          "targetModule": "event-management"
+        }
+      ]
+    },
+    {
+      "index": 50,
+      "id": "welfare-members",
+      "label": "Welfare",
+      "group": "Welfare",
+      "roles": [],
+      "submoduleCount": 3,
+      "submodules": [
+        {
+          "id": "welfare-members-sub",
+          "label": "Welfare Members",
+          "targetModule": "welfare-members"
+        },
+        {
+          "id": "welfare-contributions-sub",
+          "label": "Welfare Contributions",
+          "targetModule": "welfare-contributions"
+        },
+        {
+          "id": "welfare-loans-sub",
+          "label": "Welfare Loans",
+          "targetModule": "welfare-loans"
+        }
+      ]
+    },
+    {
+      "index": 51,
+      "id": "enterprise-subscription",
+      "label": "Subscription & Billing",
+      "group": "Billing",
+      "roles": [
+        "SUPER_SYSTEM_DEVELOPER"
+      ],
+      "submoduleCount": 5,
+      "submodules": [
+        {
+          "id": "sub-free",
+          "label": "Free Plans",
+          "targetModule": "enterprise-subscription"
+        },
+        {
+          "id": "sub-premium",
+          "label": "Premium Plans",
+          "targetModule": "enterprise-subscription"
+        },
+        {
+          "id": "sub-enterprise",
+          "label": "Enterprise Licensing",
+          "targetModule": "enterprise-subscription"
+        },
+        {
+          "id": "sub-billing",
+          "label": "Institution Billing",
+          "targetModule": "finance-fee-status"
+        },
+        {
+          "id": "sub-renewal",
+          "label": "Renewal Management",
+          "targetModule": "enterprise-subscription"
+        }
+      ]
+    },
+    {
+      "index": 52,
+      "id": "governance-hub",
+      "label": "Governance",
+      "group": "Settings & Governance",
+      "roles": [],
+      "submoduleCount": 4,
+      "submodules": [
+        {
+          "id": "gov-laws-docs",
+          "label": "Laws & Policies",
+          "targetModule": "laws"
+        },
+        {
+          "id": "gov-templates",
+          "label": "Institution Templates",
+          "targetModule": "institution-templates"
+        },
+        {
+          "id": "gov-system-config",
+          "label": "System Configuration",
+          "targetModule": "system-config"
+        },
+        {
+          "id": "gov-uploads",
+          "label": "Institution Uploads",
+          "targetModule": "system-institution-uploads"
+        }
+      ]
+    },
+    {
+      "index": 53,
+      "id": "content-management",
+      "label": "Circulars & School Rules",
+      "group": "Settings & Governance",
+      "roles": [],
+      "submoduleCount": 2,
+      "submodules": [
+        {
+          "id": "gov-circulars",
+          "label": "Circulars & School Rules",
+          "targetModule": "content-management"
+        },
+        {
+          "id": "gov-curriculum-content",
+          "label": "Curriculum Content",
+          "targetModule": "content-management"
+        }
+      ]
+    },
+    {
+      "index": 54,
+      "id": "system-config",
+      "label": "System Configuration",
+      "group": "Settings & Governance",
+      "roles": [
+        "SUPER_SYSTEM_DEVELOPER",
+        "SYSTEM_DEVELOPER"
+      ],
+      "submoduleCount": 2,
+      "submodules": [
+        {
+          "id": "sys-config-main",
+          "label": "System Configuration",
+          "targetModule": "system-config"
+        },
+        {
+          "id": "sys-config-diagnostics",
+          "label": "Diagnostics",
+          "targetModule": "system-config"
+        }
+      ]
+    }
+  ]
+}

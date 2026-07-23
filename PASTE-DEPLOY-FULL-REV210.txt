@@ -1,0 +1,33 @@
+# THE-IMIS — Full deploy rev210 (spec batch)
+# VPS: ssh root@46.202.135.220
+# Path: /var/www/imis
+
+cd /var/www/imis
+
+# --- From Windows (PowerShell), copy TO server then into container ---
+# scp -r "public" root@46.202.135.220:/var/www/imis/
+# scp "src/app.js" root@46.202.135.220:/var/www/imis/src/
+# scp "src/server.js" root@46.202.135.220:/var/www/imis/src/
+# scp "src/auth/effectiveAuthContext.js" root@46.202.135.220:/var/www/imis/src/auth/
+# scp "src/utils/examinationSerial.js" root@46.202.135.220:/var/www/imis/src/utils/
+# scp "src/services/demoDataService.js" root@46.202.135.220:/var/www/imis/src/services/
+
+# --- On VPS ---
+docker cp src/app.js imis_app:/app/src/app.js
+docker cp src/server.js imis_app:/app/src/server.js
+docker cp src/auth/effectiveAuthContext.js imis_app:/app/src/auth/effectiveAuthContext.js
+docker cp src/utils/examinationSerial.js imis_app:/app/src/utils/examinationSerial.js
+docker cp src/services/demoDataService.js imis_app:/app/src/services/demoDataService.js
+docker cp public/. imis_app:/app/public/
+
+docker compose -f docker-compose.prod.yml restart app
+sleep 25
+
+docker logs imis_app --tail 50
+docker exec imis_app wget -qO- http://127.0.0.1:5002/api/health 2>/dev/null | head -c 400
+echo ""
+
+# Browser: Ctrl+Shift+R
+# Footer bundle: rev210-spec-batch
+# dashboard.js?v=220  theimis-login.css?v=220
+# On first boot: audit_logs table created + backfilled from activity_logs; examination_serial backfilled

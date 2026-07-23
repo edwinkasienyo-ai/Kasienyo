@@ -15,6 +15,7 @@ CREATE TABLE IF NOT EXISTS institutions (
   suspension_reason VARCHAR(255) NULL,
   county VARCHAR(100) NULL,
   category VARCHAR(100) NULL,
+  institution_level VARCHAR(32) NULL,
   sub_county VARCHAR(100) NULL,
   location VARCHAR(100) NULL,
   postal_address VARCHAR(255) NULL,
@@ -519,6 +520,30 @@ CREATE TABLE IF NOT EXISTS academic_exams (
   CONSTRAINT fk_exams_institution FOREIGN KEY (institution_id) REFERENCES institutions(id)
 );
 
+CREATE TABLE IF NOT EXISTS exam_database_archive (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  institution_id BIGINT NOT NULL,
+  academic_exam_id BIGINT NULL,
+  created_by_user_id BIGINT NULL,
+  title VARCHAR(255) NOT NULL,
+  subject VARCHAR(150) NULL,
+  grade_level VARCHAR(60) NULL,
+  stream VARCHAR(60) NULL,
+  class_name VARCHAR(120) NULL,
+  exam_body LONGTEXT NULL,
+  exam_html LONGTEXT NULL,
+  marking_scheme LONGTEXT NULL,
+  section_allocation VARCHAR(512) NULL,
+  metadata JSON NULL,
+  source_event VARCHAR(40) NOT NULL DEFAULT 'process',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_exam_db_archive_inst_created (institution_id, created_at),
+  INDEX idx_exam_db_archive_exam (institution_id, academic_exam_id),
+  INDEX idx_exam_db_archive_filters (institution_id, grade_level, subject),
+  CONSTRAINT fk_exam_db_archive_institution FOREIGN KEY (institution_id) REFERENCES institutions(id)
+);
+
 CREATE TABLE IF NOT EXISTS academic_marks (
   id BIGINT PRIMARY KEY AUTO_INCREMENT,
   institution_id BIGINT NOT NULL,
@@ -539,10 +564,118 @@ CREATE TABLE IF NOT EXISTS academic_marks (
   created_by_user_id VARCHAR(100) NULL,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  workflow_status VARCHAR(40) NULL DEFAULT 'entered',
+  workflow_locked TINYINT(1) NOT NULL DEFAULT 0,
+  results_batch_id BIGINT NULL,
   INDEX idx_marks_inst_learner (institution_id, learner_id),
   INDEX idx_marks_inst_grade (institution_id, grade, stream),
   CONSTRAINT fk_marks_institution FOREIGN KEY (institution_id) REFERENCES institutions(id),
   CONSTRAINT fk_marks_learner FOREIGN KEY (learner_id) REFERENCES learners(id)
+);
+
+CREATE TABLE IF NOT EXISTS exam_results_batches (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  institution_id BIGINT NOT NULL,
+  title VARCHAR(255) NOT NULL,
+  grade VARCHAR(60) NULL,
+  stream VARCHAR(80) NULL,
+  subject VARCHAR(150) NULL,
+  exam_type VARCHAR(80) NULL,
+  term VARCHAR(40) NULL,
+  year INT NULL,
+  workflow_status VARCHAR(40) NOT NULL DEFAULT 'entered',
+  marks_count INT NOT NULL DEFAULT 0,
+  mean_percentage DECIMAL(6,2) NULL,
+  integrity_passed TINYINT(1) NOT NULL DEFAULT 0,
+  summary_json JSON NULL,
+  validated_at DATETIME NULL,
+  moderated_at DATETIME NULL,
+  verified_at DATETIME NULL,
+  processed_at DATETIME NULL,
+  released_at DATETIME NULL,
+  validated_by_user_id VARCHAR(100) NULL,
+  moderated_by_user_id VARCHAR(100) NULL,
+  verified_by_user_id VARCHAR(100) NULL,
+  processed_by_user_id VARCHAR(100) NULL,
+  released_by_user_id VARCHAR(100) NULL,
+  created_by_user_id VARCHAR(100) NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_results_batches_inst_status (institution_id, workflow_status),
+  CONSTRAINT fk_results_batches_institution FOREIGN KEY (institution_id) REFERENCES institutions(id)
+);
+
+CREATE TABLE IF NOT EXISTS exam_results_batch_marks (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  institution_id BIGINT NOT NULL,
+  batch_id BIGINT NOT NULL,
+  mark_id BIGINT NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_batch_mark (batch_id, mark_id),
+  CONSTRAINT fk_batch_marks_batch FOREIGN KEY (batch_id) REFERENCES exam_results_batches(id) ON DELETE CASCADE,
+  CONSTRAINT fk_batch_marks_mark FOREIGN KEY (mark_id) REFERENCES academic_marks(id) ON DELETE CASCADE,
+  CONSTRAINT fk_batch_marks_institution FOREIGN KEY (institution_id) REFERENCES institutions(id)
+);
+
+CREATE TABLE IF NOT EXISTS exam_results_batch_events (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  institution_id BIGINT NOT NULL,
+  batch_id BIGINT NOT NULL,
+  from_status VARCHAR(40) NULL,
+  to_status VARCHAR(40) NULL,
+  action VARCHAR(60) NOT NULL,
+  actor_user_id VARCHAR(100) NULL,
+  actor_role VARCHAR(60) NULL,
+  remarks TEXT NULL,
+  details_json JSON NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_batch_events_inst_batch (institution_id, batch_id, created_at),
+  CONSTRAINT fk_batch_events_batch FOREIGN KEY (batch_id) REFERENCES exam_results_batches(id) ON DELETE CASCADE,
+  CONSTRAINT fk_batch_events_institution FOREIGN KEY (institution_id) REFERENCES institutions(id)
+);
+
+CREATE TABLE IF NOT EXISTS promotion_decisions (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  institution_id BIGINT NOT NULL,
+  learner_id BIGINT NOT NULL,
+  grade VARCHAR(60) NULL,
+  academic_year INT NULL,
+  term VARCHAR(40) NULL,
+  decision VARCHAR(40) NOT NULL DEFAULT 'promoted',
+  remarks TEXT NULL,
+  teacher_recommendation TEXT NULL,
+  hod_recommendation TEXT NULL,
+  principal_approval VARCHAR(40) NULL,
+  performance_summary_json JSON NULL,
+  workflow_status VARCHAR(40) NOT NULL DEFAULT 'recorded',
+  decided_by_user_id VARCHAR(100) NULL,
+  decided_at DATETIME NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_promotion_inst_learner (institution_id, learner_id),
+  CONSTRAINT fk_promotion_institution FOREIGN KEY (institution_id) REFERENCES institutions(id),
+  CONSTRAINT fk_promotion_learner FOREIGN KEY (learner_id) REFERENCES learners(id)
+);
+
+CREATE TABLE IF NOT EXISTS graduation_decisions (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  institution_id BIGINT NOT NULL,
+  learner_id BIGINT NOT NULL,
+  grade VARCHAR(60) NULL,
+  academic_year INT NULL,
+  term VARCHAR(40) NULL,
+  eligible TINYINT(1) NOT NULL DEFAULT 1,
+  decision VARCHAR(40) NOT NULL DEFAULT 'graduated',
+  remarks TEXT NULL,
+  competencies_summary_json JSON NULL,
+  workflow_status VARCHAR(40) NOT NULL DEFAULT 'recorded',
+  decided_by_user_id VARCHAR(100) NULL,
+  decided_at DATETIME NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_graduation_inst_learner (institution_id, learner_id),
+  CONSTRAINT fk_graduation_institution FOREIGN KEY (institution_id) REFERENCES institutions(id),
+  CONSTRAINT fk_graduation_learner FOREIGN KEY (learner_id) REFERENCES learners(id)
 );
 
 CREATE TABLE IF NOT EXISTS exam_question_bank (

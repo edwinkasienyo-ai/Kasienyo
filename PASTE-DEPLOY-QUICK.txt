@@ -1,0 +1,10 @@
+=== PASTE ON WINDOWS (PowerShell) ===
+
+cd "C:\Users\PSC-0013\Desktop\BASIC EDUCATION"
+powershell -ExecutionPolicy Bypass -File .\PASTE-WINDOWS-DEPLOY-NOW.ps1
+
+=== PASTE ON VPS (after Windows finishes) ===
+
+# You are already on the VPS if prompt shows root@srv1651240 — do NOT ssh again.
+sed -i 's/\r$//' /tmp/PASTE-VPS-DEPLOY-NOW.sh
+bash /tmp/PASTE-VPS-DEPLOY-NOW.sh

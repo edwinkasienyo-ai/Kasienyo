@@ -1,0 +1,1242 @@
+{
+  "grade": "Grade 9",
+  "strand": "3.0 Materials for Production",
+  "sub_strand": "3.1 Wood",
+  "learning_area": "Pre-Technical Studies",
+  "section_a_count": 80,
+  "section_b_count": 45,
+  "section_a": [
+    {
+      "number": 1,
+      "stem": "Timber term: Hardwood",
+      "options": [
+        "Grain",
+        "Knot",
+        "Hardwood",
+        "Softwood"
+      ],
+      "correct": "Hardwood",
+      "answer_letter": "C"
+    },
+    {
+      "number": 2,
+      "stem": "Timber term: Softwood",
+      "options": [
+        "Softwood",
+        "Hardwood",
+        "Grain",
+        "Knot"
+      ],
+      "correct": "Softwood",
+      "answer_letter": "A"
+    },
+    {
+      "number": 3,
+      "stem": "Timber term: Grain",
+      "options": [
+        "Grain",
+        "Softwood",
+        "Knot",
+        "Hardwood"
+      ],
+      "correct": "Grain",
+      "answer_letter": "A"
+    },
+    {
+      "number": 4,
+      "stem": "Timber term: Knot",
+      "options": [
+        "Knot",
+        "Grain",
+        "Softwood",
+        "Hardwood"
+      ],
+      "correct": "Knot",
+      "answer_letter": "A"
+    },
+    {
+      "number": 5,
+      "stem": "Timber term: Seasoning",
+      "options": [
+        "Softwood",
+        "Seasoning",
+        "Grain",
+        "Hardwood"
+      ],
+      "correct": "Seasoning",
+      "answer_letter": "B"
+    },
+    {
+      "number": 6,
+      "stem": "In Pre-Technical Studies, timber term: Hardwood",
+      "options": [
+        "Knot",
+        "Grain",
+        "Hardwood",
+        "Softwood"
+      ],
+      "correct": "Hardwood",
+      "answer_letter": "C"
+    },
+    {
+      "number": 7,
+      "stem": "In Pre-Technical Studies, timber term: Softwood",
+      "options": [
+        "Grain",
+        "Knot",
+        "Softwood",
+        "Hardwood"
+      ],
+      "correct": "Softwood",
+      "answer_letter": "C"
+    },
+    {
+      "number": 8,
+      "stem": "In Pre-Technical Studies, timber term: Grain",
+      "options": [
+        "Grain",
+        "Softwood",
+        "Knot",
+        "Hardwood"
+      ],
+      "correct": "Grain",
+      "answer_letter": "A"
+    },
+    {
+      "number": 9,
+      "stem": "In Pre-Technical Studies, timber term: Knot",
+      "options": [
+        "Knot",
+        "Grain",
+        "Hardwood",
+        "Softwood"
+      ],
+      "correct": "Knot",
+      "answer_letter": "A"
+    },
+    {
+      "number": 10,
+      "stem": "In Pre-Technical Studies, timber term: Seasoning",
+      "options": [
+        "Grain",
+        "Seasoning",
+        "Hardwood",
+        "Softwood"
+      ],
+      "correct": "Seasoning",
+      "answer_letter": "B"
+    },
+    {
+      "number": 11,
+      "stem": "During a practical lesson, timber term: Hardwood",
+      "options": [
+        "Grain",
+        "Hardwood",
+        "Knot",
+        "Softwood"
+      ],
+      "correct": "Hardwood",
+      "answer_letter": "B"
+    },
+    {
+      "number": 12,
+      "stem": "During a practical lesson, timber term: Hardwood",
+      "options": [
+        "Hardwood",
+        "Softwood",
+        "Knot",
+        "Grain"
+      ],
+      "correct": "Grain",
+      "answer_letter": "D"
+    },
+    {
+      "number": 13,
+      "stem": "During a practical lesson, timber term: Softwood",
+      "options": [
+        "Hardwood",
+        "Grain",
+        "Knot",
+        "Softwood"
+      ],
+      "correct": "Softwood",
+      "answer_letter": "D"
+    },
+    {
+      "number": 14,
+      "stem": "During a practical lesson, timber term: Softwood",
+      "options": [
+        "Knot",
+        "Softwood",
+        "Hardwood",
+        "Grain"
+      ],
+      "correct": "Knot",
+      "answer_letter": "A"
+    },
+    {
+      "number": 15,
+      "stem": "During a practical lesson, timber term: Grain",
+      "options": [
+        "Grain",
+        "Hardwood",
+        "Softwood",
+        "Knot"
+      ],
+      "correct": "Grain",
+      "answer_letter": "A"
+    },
+    {
+      "number": 16,
+      "stem": "During a practical lesson, timber term: Grain",
+      "options": [
+        "Softwood",
+        "Knot",
+        "Grain",
+        "Hardwood"
+      ],
+      "correct": "Hardwood",
+      "answer_letter": "D"
+    },
+    {
+      "number": 17,
+      "stem": "During a practical lesson, timber term: Knot",
+      "options": [
+        "Hardwood",
+        "Grain",
+        "Knot",
+        "Softwood"
+      ],
+      "correct": "Knot",
+      "answer_letter": "C"
+    },
+    {
+      "number": 18,
+      "stem": "During a practical lesson, timber term: Knot",
+      "options": [
+        "Hardwood",
+        "Knot",
+        "Softwood",
+        "Grain"
+      ],
+      "correct": "Hardwood",
+      "answer_letter": "A"
+    },
+    {
+      "number": 19,
+      "stem": "During a practical lesson, timber term: Seasoning",
+      "options": [
+        "Grain",
+        "Softwood",
+        "Seasoning",
+        "Hardwood"
+      ],
+      "correct": "Seasoning",
+      "answer_letter": "C"
+    },
+    {
+      "number": 20,
+      "stem": "During a practical lesson, timber term: Seasoning",
+      "options": [
+        "Softwood",
+        "Hardwood",
+        "Seasoning",
+        "Grain"
+      ],
+      "correct": "Softwood",
+      "answer_letter": "A"
+    },
+    {
+      "number": 21,
+      "stem": "According to CBC expectations, timber term: Hardwood",
+      "options": [
+        "Softwood",
+        "Grain",
+        "Knot",
+        "Hardwood"
+      ],
+      "correct": "Hardwood",
+      "answer_letter": "D"
+    },
+    {
+      "number": 22,
+      "stem": "According to CBC expectations, timber term: Softwood",
+      "options": [
+        "Hardwood",
+        "Knot",
+        "Grain",
+        "Softwood"
+      ],
+      "correct": "Softwood",
+      "answer_letter": "D"
+    },
+    {
+      "number": 23,
+      "stem": "According to CBC expectations, timber term: Grain",
+      "options": [
+        "Softwood",
+        "Hardwood",
+        "Knot",
+        "Grain"
+      ],
+      "correct": "Grain",
+      "answer_letter": "D"
+    },
+    {
+      "number": 24,
+      "stem": "According to CBC expectations, timber term: Knot",
+      "options": [
+        "Grain",
+        "Hardwood",
+        "Softwood",
+        "Knot"
+      ],
+      "correct": "Knot",
+      "answer_letter": "D"
+    },
+    {
+      "number": 25,
+      "stem": "According to CBC expectations, timber term: Seasoning",
+      "options": [
+        "Seasoning",
+        "Softwood",
+        "Hardwood",
+        "Grain"
+      ],
+      "correct": "Seasoning",
+      "answer_letter": "A"
+    },
+    {
+      "number": 26,
+      "stem": "Which statement is correct? timber term: Hardwood",
+      "options": [
+        "Knot",
+        "Hardwood",
+        "Grain",
+        "Softwood"
+      ],
+      "correct": "Hardwood",
+      "answer_letter": "B"
+    },
+    {
+      "number": 27,
+      "stem": "Which statement is correct? timber term: Softwood",
+      "options": [
+        "Hardwood",
+        "Knot",
+        "Grain",
+        "Softwood"
+      ],
+      "correct": "Softwood",
+      "answer_letter": "D"
+    },
+    {
+      "number": 28,
+      "stem": "Which statement is correct? timber term: Grain",
+      "options": [
+        "Knot",
+        "Grain",
+        "Hardwood",
+        "Softwood"
+      ],
+      "correct": "Grain",
+      "answer_letter": "B"
+    },
+    {
+      "number": 29,
+      "stem": "Which statement is correct? timber term: Knot",
+      "options": [
+        "Grain",
+        "Hardwood",
+        "Softwood",
+        "Knot"
+      ],
+      "correct": "Knot",
+      "answer_letter": "D"
+    },
+    {
+      "number": 30,
+      "stem": "Which statement is correct? timber term: Seasoning",
+      "options": [
+        "Hardwood",
+        "Seasoning",
+        "Grain",
+        "Softwood"
+      ],
+      "correct": "Seasoning",
+      "answer_letter": "B"
+    },
+    {
+      "number": 31,
+      "stem": "timber term: Hardwood",
+      "options": [
+        "Knot",
+        "Grain",
+        "Softwood",
+        "Hardwood"
+      ],
+      "correct": "Hardwood",
+      "answer_letter": "D"
+    },
+    {
+      "number": 32,
+      "stem": "timber term: Hardwood",
+      "options": [
+        "Grain",
+        "Knot",
+        "Hardwood",
+        "Softwood"
+      ],
+      "correct": "Softwood",
+      "answer_letter": "D"
+    },
+    {
+      "number": 33,
+      "stem": "timber term: Softwood",
+      "options": [
+        "Softwood",
+        "Hardwood",
+        "Knot",
+        "Grain"
+      ],
+      "correct": "Softwood",
+      "answer_letter": "A"
+    },
+    {
+      "number": 34,
+      "stem": "timber term: Softwood",
+      "options": [
+        "Knot",
+        "Grain",
+        "Softwood",
+        "Hardwood"
+      ],
+      "correct": "Grain",
+      "answer_letter": "B"
+    },
+    {
+      "number": 35,
+      "stem": "timber term: Grain",
+      "options": [
+        "Hardwood",
+        "Knot",
+        "Grain",
+        "Softwood"
+      ],
+      "correct": "Grain",
+      "answer_letter": "C"
+    },
+    {
+      "number": 36,
+      "stem": "timber term: Grain",
+      "options": [
+        "Knot",
+        "Grain",
+        "Softwood",
+        "Hardwood"
+      ],
+      "correct": "Hardwood",
+      "answer_letter": "D"
+    },
+    {
+      "number": 37,
+      "stem": "timber term: Knot",
+      "options": [
+        "Knot",
+        "Grain",
+        "Softwood",
+        "Hardwood"
+      ],
+      "correct": "Knot",
+      "answer_letter": "A"
+    },
+    {
+      "number": 38,
+      "stem": "timber term: Knot",
+      "options": [
+        "Hardwood",
+        "Knot",
+        "Softwood",
+        "Grain"
+      ],
+      "correct": "Softwood",
+      "answer_letter": "C"
+    },
+    {
+      "number": 39,
+      "stem": "timber term: Seasoning",
+      "options": [
+        "Softwood",
+        "Grain",
+        "Hardwood",
+        "Seasoning"
+      ],
+      "correct": "Seasoning",
+      "answer_letter": "D"
+    },
+    {
+      "number": 40,
+      "stem": "timber term: Seasoning",
+      "options": [
+        "Seasoning",
+        "Softwood",
+        "Hardwood",
+        "Grain"
+      ],
+      "correct": "Softwood",
+      "answer_letter": "B"
+    },
+    {
+      "number": 41,
+      "stem": "In Pre-Technical Studies, timber term: Hardwood",
+      "options": [
+        "Hardwood",
+        "Grain",
+        "Softwood",
+        "Knot"
+      ],
+      "correct": "Hardwood",
+      "answer_letter": "A"
+    },
+    {
+      "number": 42,
+      "stem": "In Pre-Technical Studies, timber term: Softwood",
+      "options": [
+        "Knot",
+        "Hardwood",
+        "Grain",
+        "Softwood"
+      ],
+      "correct": "Softwood",
+      "answer_letter": "D"
+    },
+    {
+      "number": 43,
+      "stem": "In Pre-Technical Studies, timber term: Grain",
+      "options": [
+        "Hardwood",
+        "Softwood",
+        "Grain",
+        "Knot"
+      ],
+      "correct": "Grain",
+      "answer_letter": "C"
+    },
+    {
+      "number": 44,
+      "stem": "In Pre-Technical Studies, timber term: Knot",
+      "options": [
+        "Softwood",
+        "Knot",
+        "Grain",
+        "Hardwood"
+      ],
+      "correct": "Knot",
+      "answer_letter": "B"
+    },
+    {
+      "number": 45,
+      "stem": "In Pre-Technical Studies, timber term: Seasoning",
+      "options": [
+        "Softwood",
+        "Hardwood",
+        "Seasoning",
+        "Grain"
+      ],
+      "correct": "Seasoning",
+      "answer_letter": "C"
+    },
+    {
+      "number": 46,
+      "stem": "During a practical lesson, timber term: Hardwood",
+      "options": [
+        "Hardwood",
+        "Grain",
+        "Knot",
+        "Softwood"
+      ],
+      "correct": "Hardwood",
+      "answer_letter": "A"
+    },
+    {
+      "number": 47,
+      "stem": "During a practical lesson, timber term: Softwood",
+      "options": [
+        "Softwood",
+        "Grain",
+        "Hardwood",
+        "Knot"
+      ],
+      "correct": "Softwood",
+      "answer_letter": "A"
+    },
+    {
+      "number": 48,
+      "stem": "During a practical lesson, timber term: Grain",
+      "options": [
+        "Softwood",
+        "Grain",
+        "Knot",
+        "Hardwood"
+      ],
+      "correct": "Grain",
+      "answer_letter": "B"
+    },
+    {
+      "number": 49,
+      "stem": "During a practical lesson, timber term: Knot",
+      "options": [
+        "Grain",
+        "Hardwood",
+        "Knot",
+        "Softwood"
+      ],
+      "correct": "Knot",
+      "answer_letter": "C"
+    },
+    {
+      "number": 50,
+      "stem": "According to CBC expectations, timber term: Hardwood",
+      "options": [
+        "Grain",
+        "Softwood",
+        "Hardwood",
+        "Knot"
+      ],
+      "correct": "Hardwood",
+      "answer_letter": "C"
+    },
+    {
+      "number": 51,
+      "stem": "According to CBC expectations, timber term: Hardwood",
+      "options": [
+        "Hardwood",
+        "Softwood",
+        "Knot",
+        "Grain"
+      ],
+      "correct": "Grain",
+      "answer_letter": "D"
+    },
+    {
+      "number": 52,
+      "stem": "According to CBC expectations, timber term: Softwood",
+      "options": [
+        "Grain",
+        "Hardwood",
+        "Softwood",
+        "Knot"
+      ],
+      "correct": "Softwood",
+      "answer_letter": "C"
+    },
+    {
+      "number": 53,
+      "stem": "According to CBC expectations, timber term: Softwood",
+      "options": [
+        "Knot",
+        "Softwood",
+        "Grain",
+        "Hardwood"
+      ],
+      "correct": "Grain",
+      "answer_letter": "C"
+    },
+    {
+      "number": 54,
+      "stem": "According to CBC expectations, timber term: Grain",
+      "options": [
+        "Softwood",
+        "Knot",
+        "Grain",
+        "Hardwood"
+      ],
+      "correct": "Grain",
+      "answer_letter": "C"
+    },
+    {
+      "number": 55,
+      "stem": "According to CBC expectations, timber term: Grain",
+      "options": [
+        "Hardwood",
+        "Grain",
+        "Softwood",
+        "Knot"
+      ],
+      "correct": "Knot",
+      "answer_letter": "D"
+    },
+    {
+      "number": 56,
+      "stem": "According to CBC expectations, timber term: Knot",
+      "options": [
+        "Hardwood",
+        "Softwood",
+        "Knot",
+        "Grain"
+      ],
+      "correct": "Knot",
+      "answer_letter": "C"
+    },
+    {
+      "number": 57,
+      "stem": "According to CBC expectations, timber term: Knot",
+      "options": [
+        "Hardwood",
+        "Grain",
+        "Knot",
+        "Softwood"
+      ],
+      "correct": "Hardwood",
+      "answer_letter": "A"
+    },
+    {
+      "number": 58,
+      "stem": "According to CBC expectations, timber term: Seasoning",
+      "options": [
+        "Seasoning",
+        "Hardwood",
+        "Softwood",
+        "Grain"
+      ],
+      "correct": "Seasoning",
+      "answer_letter": "A"
+    },
+    {
+      "number": 59,
+      "stem": "According to CBC expectations, timber term: Seasoning",
+      "options": [
+        "Seasoning",
+        "Grain",
+        "Softwood",
+        "Hardwood"
+      ],
+      "correct": "Softwood",
+      "answer_letter": "C"
+    },
+    {
+      "number": 60,
+      "stem": "Which statement is correct? timber term: Hardwood",
+      "options": [
+        "Grain",
+        "Hardwood",
+        "Softwood",
+        "Knot"
+      ],
+      "correct": "Hardwood",
+      "answer_letter": "B"
+    },
+    {
+      "number": 61,
+      "stem": "Which statement is correct? timber term: Softwood",
+      "options": [
+        "Hardwood",
+        "Grain",
+        "Knot",
+        "Softwood"
+      ],
+      "correct": "Softwood",
+      "answer_letter": "D"
+    },
+    {
+      "number": 62,
+      "stem": "Which statement is correct? timber term: Knot",
+      "options": [
+        "Hardwood",
+        "Softwood",
+        "Grain",
+        "Knot"
+      ],
+      "correct": "Knot",
+      "answer_letter": "D"
+    },
+    {
+      "number": 63,
+      "stem": "Which statement is correct? timber term: Seasoning",
+      "options": [
+        "Hardwood",
+        "Grain",
+        "Seasoning",
+        "Softwood"
+      ],
+      "correct": "Seasoning",
+      "answer_letter": "C"
+    },
+    {
+      "number": 64,
+      "stem": "timber term: Hardwood",
+      "options": [
+        "Grain",
+        "Hardwood",
+        "Softwood",
+        "Knot"
+      ],
+      "correct": "Hardwood",
+      "answer_letter": "B"
+    },
+    {
+      "number": 65,
+      "stem": "timber term: Softwood",
+      "options": [
+        "Knot",
+        "Softwood",
+        "Hardwood",
+        "Grain"
+      ],
+      "correct": "Softwood",
+      "answer_letter": "B"
+    },
+    {
+      "number": 66,
+      "stem": "timber term: Grain",
+      "options": [
+        "Grain",
+        "Knot",
+        "Hardwood",
+        "Softwood"
+      ],
+      "correct": "Grain",
+      "answer_letter": "A"
+    },
+    {
+      "number": 67,
+      "stem": "timber term: Knot",
+      "options": [
+        "Softwood",
+        "Knot",
+        "Hardwood",
+        "Grain"
+      ],
+      "correct": "Knot",
+      "answer_letter": "B"
+    },
+    {
+      "number": 68,
+      "stem": "timber term: Seasoning",
+      "options": [
+        "Grain",
+        "Hardwood",
+        "Seasoning",
+        "Softwood"
+      ],
+      "correct": "Seasoning",
+      "answer_letter": "C"
+    },
+    {
+      "number": 69,
+      "stem": "In Pre-Technical Studies, timber term: Hardwood",
+      "options": [
+        "Softwood",
+        "Hardwood",
+        "Knot",
+        "Grain"
+      ],
+      "correct": "Hardwood",
+      "answer_letter": "B"
+    },
+    {
+      "number": 70,
+      "stem": "In Pre-Technical Studies, timber term: Hardwood",
+      "options": [
+        "Hardwood",
+        "Grain",
+        "Knot",
+        "Softwood"
+      ],
+      "correct": "Softwood",
+      "answer_letter": "D"
+    },
+    {
+      "number": 71,
+      "stem": "In Pre-Technical Studies, timber term: Softwood",
+      "options": [
+        "Hardwood",
+        "Knot",
+        "Softwood",
+        "Grain"
+      ],
+      "correct": "Softwood",
+      "answer_letter": "C"
+    },
+    {
+      "number": 72,
+      "stem": "In Pre-Technical Studies, timber term: Softwood",
+      "options": [
+        "Grain",
+        "Softwood",
+        "Hardwood",
+        "Knot"
+      ],
+      "correct": "Grain",
+      "answer_letter": "A"
+    },
+    {
+      "number": 73,
+      "stem": "In Pre-Technical Studies, timber term: Grain",
+      "options": [
+        "Hardwood",
+        "Knot",
+        "Softwood",
+        "Grain"
+      ],
+      "correct": "Grain",
+      "answer_letter": "D"
+    },
+    {
+      "number": 74,
+      "stem": "In Pre-Technical Studies, timber term: Grain",
+      "options": [
+        "Knot",
+        "Softwood",
+        "Grain",
+        "Hardwood"
+      ],
+      "correct": "Hardwood",
+      "answer_letter": "D"
+    },
+    {
+      "number": 75,
+      "stem": "In Pre-Technical Studies, timber term: Knot",
+      "options": [
+        "Softwood",
+        "Knot",
+        "Hardwood",
+        "Grain"
+      ],
+      "correct": "Knot",
+      "answer_letter": "B"
+    },
+    {
+      "number": 76,
+      "stem": "In Pre-Technical Studies, timber term: Seasoning",
+      "options": [
+        "Hardwood",
+        "Seasoning",
+        "Grain",
+        "Softwood"
+      ],
+      "correct": "Seasoning",
+      "answer_letter": "B"
+    },
+    {
+      "number": 77,
+      "stem": "In Pre-Technical Studies, timber term: Seasoning",
+      "options": [
+        "Grain",
+        "Softwood",
+        "Seasoning",
+        "Hardwood"
+      ],
+      "correct": "Grain",
+      "answer_letter": "A"
+    },
+    {
+      "number": 78,
+      "stem": "During a practical lesson, timber term: Hardwood",
+      "options": [
+        "Hardwood",
+        "Knot",
+        "Grain",
+        "Softwood"
+      ],
+      "correct": "Hardwood",
+      "answer_letter": "A"
+    },
+    {
+      "number": 79,
+      "stem": "During a practical lesson, timber term: Softwood",
+      "options": [
+        "Grain",
+        "Softwood",
+        "Hardwood",
+        "Knot"
+      ],
+      "correct": "Softwood",
+      "answer_letter": "B"
+    },
+    {
+      "number": 80,
+      "stem": "During a practical lesson, timber term: Grain",
+      "options": [
+        "Grain",
+        "Knot",
+        "Softwood",
+        "Hardwood"
+      ],
+      "correct": "Grain",
+      "answer_letter": "A"
+    }
+  ],
+  "section_b": [
+    {
+      "number": 1,
+      "stem": "List two properties of wood. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Grain direction\nb. Workability"
+    },
+    {
+      "number": 2,
+      "stem": "Explain key concepts in 3.1 Wood. (3 marks)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 3,
+      "stem": "List three facts learners should know about 3.1 Wood. (3 marks)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 4,
+      "stem": "Describe one practical activity for 3.1 Wood. (2 marks)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 5,
+      "stem": "State two assessment strategies for 3.1 Wood. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 6,
+      "stem": "Give two real-life applications of 3.1 Wood. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 7,
+      "stem": "Outline two safety practices related to 3.1 Wood. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 8,
+      "stem": "List two properties of wood. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Grain direction\nb. Workability"
+    },
+    {
+      "number": 9,
+      "stem": "Explain key concepts in 3.1 Wood. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 10,
+      "stem": "List three facts learners should know about 3.1 Wood. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 11,
+      "stem": "Describe one practical activity for 3.1 Wood. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 12,
+      "stem": "State two assessment strategies for 3.1 Wood. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 13,
+      "stem": "Give two real-life applications of 3.1 Wood. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 14,
+      "stem": "Outline two safety practices related to 3.1 Wood. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 15,
+      "stem": "List two properties of wood. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Grain direction\nb. Workability"
+    },
+    {
+      "number": 16,
+      "stem": "Explain key concepts in 3.1 Wood. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 17,
+      "stem": "List three facts learners should know about 3.1 Wood. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 18,
+      "stem": "Describe one practical activity for 3.1 Wood. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 19,
+      "stem": "State two assessment strategies for 3.1 Wood. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 20,
+      "stem": "Give two real-life applications of 3.1 Wood. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 21,
+      "stem": "Outline two safety practices related to 3.1 Wood. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 22,
+      "stem": "List two properties of wood. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Grain direction\nb. Workability"
+    },
+    {
+      "number": 23,
+      "stem": "Explain key concepts in 3.1 Wood. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 24,
+      "stem": "List three facts learners should know about 3.1 Wood. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 25,
+      "stem": "Describe one practical activity for 3.1 Wood. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 26,
+      "stem": "State two assessment strategies for 3.1 Wood. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 27,
+      "stem": "Give two real-life applications of 3.1 Wood. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 28,
+      "stem": "Outline two safety practices related to 3.1 Wood. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 29,
+      "stem": "List two properties of wood. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Grain direction\nb. Workability"
+    },
+    {
+      "number": 30,
+      "stem": "Explain key concepts in 3.1 Wood. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 31,
+      "stem": "List three facts learners should know about 3.1 Wood. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 32,
+      "stem": "Describe one practical activity for 3.1 Wood. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 33,
+      "stem": "State two assessment strategies for 3.1 Wood. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 34,
+      "stem": "Give two real-life applications of 3.1 Wood. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 35,
+      "stem": "Outline two safety practices related to 3.1 Wood. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 36,
+      "stem": "List two properties of wood. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Grain direction\nb. Workability"
+    },
+    {
+      "number": 37,
+      "stem": "Explain key concepts in 3.1 Wood. (3 marks — item 6)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 38,
+      "stem": "List three facts learners should know about 3.1 Wood. (3 marks — item 6)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 39,
+      "stem": "Describe one practical activity for 3.1 Wood. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 40,
+      "stem": "State two assessment strategies for 3.1 Wood. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 41,
+      "stem": "Give two real-life applications of 3.1 Wood. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 42,
+      "stem": "Outline two safety practices related to 3.1 Wood. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 43,
+      "stem": "List two properties of wood. (2 marks — item 7)",
+      "marks": 2,
+      "model_answer": "a. Grain direction\nb. Workability"
+    },
+    {
+      "number": 44,
+      "stem": "Explain key concepts in 3.1 Wood. (3 marks — item 7)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 45,
+      "stem": "List three facts learners should know about 3.1 Wood. (3 marks — item 7)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    }
+  ]
+}

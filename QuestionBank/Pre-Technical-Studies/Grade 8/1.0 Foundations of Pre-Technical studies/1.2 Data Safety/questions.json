@@ -1,0 +1,1242 @@
+{
+  "grade": "Grade 8",
+  "strand": "1.0 Foundations of Pre-Technical studies",
+  "sub_strand": "1.2 Data Safety",
+  "learning_area": "Pre-Technical Studies",
+  "section_a_count": 80,
+  "section_b_count": 45,
+  "section_a": [
+    {
+      "number": 1,
+      "stem": "Which is an example of malware risk?",
+      "options": [
+        "Malware",
+        "Using a try square",
+        "Sketching cubes",
+        "Wearing safety goggles"
+      ],
+      "correct": "Malware",
+      "answer_letter": "A"
+    },
+    {
+      "number": 2,
+      "stem": "To improve data safety learners should:",
+      "options": [
+        "Use strong passwords and backups",
+        "Disable updates always",
+        "Share passwords publicly",
+        "Click unknown links"
+      ],
+      "correct": "Use strong passwords and backups",
+      "answer_letter": "A"
+    },
+    {
+      "number": 3,
+      "stem": "Which is an example of phishing risk?",
+      "options": [
+        "Sketching cubes",
+        "Phishing",
+        "Wearing safety goggles",
+        "Using a try square"
+      ],
+      "correct": "Phishing",
+      "answer_letter": "B"
+    },
+    {
+      "number": 4,
+      "stem": "To improve data safety learners should:",
+      "options": [
+        "Click unknown links",
+        "Use strong passwords and backups",
+        "Disable updates always",
+        "Share passwords publicly"
+      ],
+      "correct": "Use strong passwords and backups",
+      "answer_letter": "B"
+    },
+    {
+      "number": 5,
+      "stem": "Which is an example of weak passwords risk?",
+      "options": [
+        "Weak passwords",
+        "Using a try square",
+        "Wearing safety goggles",
+        "Sketching cubes"
+      ],
+      "correct": "Weak passwords",
+      "answer_letter": "A"
+    },
+    {
+      "number": 6,
+      "stem": "To improve data safety learners should:",
+      "options": [
+        "Click unknown links",
+        "Disable updates always",
+        "Use strong passwords and backups",
+        "Share passwords publicly"
+      ],
+      "correct": "Use strong passwords and backups",
+      "answer_letter": "C"
+    },
+    {
+      "number": 7,
+      "stem": "Which is an example of unsecured wi-fi risk?",
+      "options": [
+        "Unsecured Wi-Fi",
+        "Wearing safety goggles",
+        "Using a try square",
+        "Sketching cubes"
+      ],
+      "correct": "Unsecured Wi-Fi",
+      "answer_letter": "A"
+    },
+    {
+      "number": 8,
+      "stem": "To improve data safety learners should:",
+      "options": [
+        "Use strong passwords and backups",
+        "Click unknown links",
+        "Disable updates always",
+        "Share passwords publicly"
+      ],
+      "correct": "Use strong passwords and backups",
+      "answer_letter": "A"
+    },
+    {
+      "number": 9,
+      "stem": "Which is an example of data breach risk?",
+      "options": [
+        "Data breach",
+        "Sketching cubes",
+        "Using a try square",
+        "Wearing safety goggles"
+      ],
+      "correct": "Data breach",
+      "answer_letter": "A"
+    },
+    {
+      "number": 10,
+      "stem": "Which is an example of malware risk?",
+      "options": [
+        "Wearing safety goggles",
+        "Malware",
+        "Sketching cubes",
+        "Using a try square"
+      ],
+      "correct": "Malware",
+      "answer_letter": "B"
+    },
+    {
+      "number": 11,
+      "stem": "In Pre-Technical Studies, to improve data safety learners should:",
+      "options": [
+        "Disable updates always",
+        "Click unknown links",
+        "Share passwords publicly",
+        "Use strong passwords and backups"
+      ],
+      "correct": "Use strong passwords and backups",
+      "answer_letter": "D"
+    },
+    {
+      "number": 12,
+      "stem": "Which is an example of phishing risk?",
+      "options": [
+        "Sketching cubes",
+        "Wearing safety goggles",
+        "Using a try square",
+        "Phishing"
+      ],
+      "correct": "Phishing",
+      "answer_letter": "D"
+    },
+    {
+      "number": 13,
+      "stem": "In Pre-Technical Studies, to improve data safety learners should:",
+      "options": [
+        "Share passwords publicly",
+        "Click unknown links",
+        "Disable updates always",
+        "Use strong passwords and backups"
+      ],
+      "correct": "Use strong passwords and backups",
+      "answer_letter": "D"
+    },
+    {
+      "number": 14,
+      "stem": "Which is an example of weak passwords risk?",
+      "options": [
+        "Wearing safety goggles",
+        "Sketching cubes",
+        "Using a try square",
+        "Weak passwords"
+      ],
+      "correct": "Weak passwords",
+      "answer_letter": "D"
+    },
+    {
+      "number": 15,
+      "stem": "In Pre-Technical Studies, to improve data safety learners should:",
+      "options": [
+        "Click unknown links",
+        "Share passwords publicly",
+        "Disable updates always",
+        "Use strong passwords and backups"
+      ],
+      "correct": "Use strong passwords and backups",
+      "answer_letter": "D"
+    },
+    {
+      "number": 16,
+      "stem": "Which is an example of unsecured wi-fi risk?",
+      "options": [
+        "Sketching cubes",
+        "Wearing safety goggles",
+        "Using a try square",
+        "Unsecured Wi-Fi"
+      ],
+      "correct": "Unsecured Wi-Fi",
+      "answer_letter": "D"
+    },
+    {
+      "number": 17,
+      "stem": "In Pre-Technical Studies, to improve data safety learners should:",
+      "options": [
+        "Use strong passwords and backups",
+        "Click unknown links",
+        "Share passwords publicly",
+        "Disable updates always"
+      ],
+      "correct": "Use strong passwords and backups",
+      "answer_letter": "A"
+    },
+    {
+      "number": 18,
+      "stem": "Which is an example of data breach risk?",
+      "options": [
+        "Sketching cubes",
+        "Data breach",
+        "Using a try square",
+        "Wearing safety goggles"
+      ],
+      "correct": "Data breach",
+      "answer_letter": "B"
+    },
+    {
+      "number": 19,
+      "stem": "In Pre-Technical Studies, to improve data safety learners should:",
+      "options": [
+        "Share passwords publicly",
+        "Disable updates always",
+        "Click unknown links",
+        "Use strong passwords and backups"
+      ],
+      "correct": "Use strong passwords and backups",
+      "answer_letter": "D"
+    },
+    {
+      "number": 20,
+      "stem": "Which is an example of malware risk?",
+      "options": [
+        "Sketching cubes",
+        "Wearing safety goggles",
+        "Malware",
+        "Using a try square"
+      ],
+      "correct": "Malware",
+      "answer_letter": "C"
+    },
+    {
+      "number": 21,
+      "stem": "Which is an example of malware risk — which option is LEAST appropriate?",
+      "options": [
+        "Malware",
+        "Using a try square",
+        "Sketching cubes",
+        "Wearing safety goggles"
+      ],
+      "correct": "Using a try square",
+      "answer_letter": "B"
+    },
+    {
+      "number": 22,
+      "stem": "During a practical lesson, to improve data safety learners should:",
+      "options": [
+        "Disable updates always",
+        "Use strong passwords and backups",
+        "Share passwords publicly",
+        "Click unknown links"
+      ],
+      "correct": "Use strong passwords and backups",
+      "answer_letter": "B"
+    },
+    {
+      "number": 23,
+      "stem": "During a practical lesson, to improve data safety learners should:",
+      "options": [
+        "Use strong passwords and backups",
+        "Click unknown links",
+        "Disable updates always",
+        "Share passwords publicly"
+      ],
+      "correct": "Disable updates always",
+      "answer_letter": "C"
+    },
+    {
+      "number": 24,
+      "stem": "Which is an example of phishing risk?",
+      "options": [
+        "Phishing",
+        "Using a try square",
+        "Sketching cubes",
+        "Wearing safety goggles"
+      ],
+      "correct": "Phishing",
+      "answer_letter": "A"
+    },
+    {
+      "number": 25,
+      "stem": "Which is an example of phishing risk — which option is LEAST appropriate?",
+      "options": [
+        "Phishing",
+        "Wearing safety goggles",
+        "Sketching cubes",
+        "Using a try square"
+      ],
+      "correct": "Wearing safety goggles",
+      "answer_letter": "B"
+    },
+    {
+      "number": 26,
+      "stem": "During a practical lesson, to improve data safety learners should:",
+      "options": [
+        "Click unknown links",
+        "Disable updates always",
+        "Use strong passwords and backups",
+        "Share passwords publicly"
+      ],
+      "correct": "Use strong passwords and backups",
+      "answer_letter": "C"
+    },
+    {
+      "number": 27,
+      "stem": "During a practical lesson, to improve data safety learners should:",
+      "options": [
+        "Share passwords publicly",
+        "Click unknown links",
+        "Disable updates always",
+        "Use strong passwords and backups"
+      ],
+      "correct": "Click unknown links",
+      "answer_letter": "B"
+    },
+    {
+      "number": 28,
+      "stem": "Which is an example of weak passwords risk?",
+      "options": [
+        "Sketching cubes",
+        "Weak passwords",
+        "Using a try square",
+        "Wearing safety goggles"
+      ],
+      "correct": "Weak passwords",
+      "answer_letter": "B"
+    },
+    {
+      "number": 29,
+      "stem": "Which is an example of weak passwords risk — which option is LEAST appropriate?",
+      "options": [
+        "Weak passwords",
+        "Sketching cubes",
+        "Using a try square",
+        "Wearing safety goggles"
+      ],
+      "correct": "Wearing safety goggles",
+      "answer_letter": "D"
+    },
+    {
+      "number": 30,
+      "stem": "During a practical lesson, to improve data safety learners should:",
+      "options": [
+        "Click unknown links",
+        "Use strong passwords and backups",
+        "Disable updates always",
+        "Share passwords publicly"
+      ],
+      "correct": "Click unknown links",
+      "answer_letter": "A"
+    },
+    {
+      "number": 31,
+      "stem": "Which is an example of unsecured wi-fi risk — which option is LEAST appropriate?",
+      "options": [
+        "Unsecured Wi-Fi",
+        "Using a try square",
+        "Sketching cubes",
+        "Wearing safety goggles"
+      ],
+      "correct": "Sketching cubes",
+      "answer_letter": "C"
+    },
+    {
+      "number": 32,
+      "stem": "During a practical lesson, to improve data safety learners should:",
+      "options": [
+        "Share passwords publicly",
+        "Use strong passwords and backups",
+        "Disable updates always",
+        "Click unknown links"
+      ],
+      "correct": "Use strong passwords and backups",
+      "answer_letter": "B"
+    },
+    {
+      "number": 33,
+      "stem": "During a practical lesson, to improve data safety learners should:",
+      "options": [
+        "Disable updates always",
+        "Click unknown links",
+        "Share passwords publicly",
+        "Use strong passwords and backups"
+      ],
+      "correct": "Share passwords publicly",
+      "answer_letter": "C"
+    },
+    {
+      "number": 34,
+      "stem": "Which is an example of data breach risk — which option is LEAST appropriate?",
+      "options": [
+        "Data breach",
+        "Using a try square",
+        "Sketching cubes",
+        "Wearing safety goggles"
+      ],
+      "correct": "Wearing safety goggles",
+      "answer_letter": "D"
+    },
+    {
+      "number": 35,
+      "stem": "During a practical lesson, to improve data safety learners should:",
+      "options": [
+        "Click unknown links",
+        "Share passwords publicly",
+        "Use strong passwords and backups",
+        "Disable updates always"
+      ],
+      "correct": "Use strong passwords and backups",
+      "answer_letter": "C"
+    },
+    {
+      "number": 36,
+      "stem": "During a practical lesson, to improve data safety learners should:",
+      "options": [
+        "Disable updates always",
+        "Click unknown links",
+        "Use strong passwords and backups",
+        "Share passwords publicly"
+      ],
+      "correct": "Click unknown links",
+      "answer_letter": "B"
+    },
+    {
+      "number": 37,
+      "stem": "According to CBC expectations, to improve data safety learners should:",
+      "options": [
+        "Share passwords publicly",
+        "Click unknown links",
+        "Disable updates always",
+        "Use strong passwords and backups"
+      ],
+      "correct": "Use strong passwords and backups",
+      "answer_letter": "D"
+    },
+    {
+      "number": 38,
+      "stem": "Which is an example of weak passwords risk?",
+      "options": [
+        "Using a try square",
+        "Sketching cubes",
+        "Wearing safety goggles",
+        "Weak passwords"
+      ],
+      "correct": "Weak passwords",
+      "answer_letter": "D"
+    },
+    {
+      "number": 39,
+      "stem": "According to CBC expectations, to improve data safety learners should:",
+      "options": [
+        "Share passwords publicly",
+        "Disable updates always",
+        "Click unknown links",
+        "Use strong passwords and backups"
+      ],
+      "correct": "Use strong passwords and backups",
+      "answer_letter": "D"
+    },
+    {
+      "number": 40,
+      "stem": "Which is an example of unsecured wi-fi risk?",
+      "options": [
+        "Wearing safety goggles",
+        "Using a try square",
+        "Sketching cubes",
+        "Unsecured Wi-Fi"
+      ],
+      "correct": "Unsecured Wi-Fi",
+      "answer_letter": "D"
+    },
+    {
+      "number": 41,
+      "stem": "Which is an example of data breach risk?",
+      "options": [
+        "Using a try square",
+        "Wearing safety goggles",
+        "Sketching cubes",
+        "Data breach"
+      ],
+      "correct": "Data breach",
+      "answer_letter": "D"
+    },
+    {
+      "number": 42,
+      "stem": "According to CBC expectations, to improve data safety learners should:",
+      "options": [
+        "Share passwords publicly",
+        "Click unknown links",
+        "Use strong passwords and backups",
+        "Disable updates always"
+      ],
+      "correct": "Use strong passwords and backups",
+      "answer_letter": "C"
+    },
+    {
+      "number": 43,
+      "stem": "Which is an example of malware risk?",
+      "options": [
+        "Malware",
+        "Using a try square",
+        "Wearing safety goggles",
+        "Sketching cubes"
+      ],
+      "correct": "Malware",
+      "answer_letter": "A"
+    },
+    {
+      "number": 44,
+      "stem": "Which statement is correct? to improve data safety learners should:",
+      "options": [
+        "Click unknown links",
+        "Use strong passwords and backups",
+        "Share passwords publicly",
+        "Disable updates always"
+      ],
+      "correct": "Use strong passwords and backups",
+      "answer_letter": "B"
+    },
+    {
+      "number": 45,
+      "stem": "Which statement is correct? to improve data safety learners should:",
+      "options": [
+        "Click unknown links",
+        "Share passwords publicly",
+        "Use strong passwords and backups",
+        "Disable updates always"
+      ],
+      "correct": "Use strong passwords and backups",
+      "answer_letter": "C"
+    },
+    {
+      "number": 46,
+      "stem": "Which is an example of weak passwords risk?",
+      "options": [
+        "Using a try square",
+        "Wearing safety goggles",
+        "Sketching cubes",
+        "Weak passwords"
+      ],
+      "correct": "Weak passwords",
+      "answer_letter": "D"
+    },
+    {
+      "number": 47,
+      "stem": "Which statement is correct? to improve data safety learners should:",
+      "options": [
+        "Use strong passwords and backups",
+        "Click unknown links",
+        "Share passwords publicly",
+        "Disable updates always"
+      ],
+      "correct": "Use strong passwords and backups",
+      "answer_letter": "A"
+    },
+    {
+      "number": 48,
+      "stem": "Which is an example of unsecured wi-fi risk?",
+      "options": [
+        "Sketching cubes",
+        "Using a try square",
+        "Unsecured Wi-Fi",
+        "Wearing safety goggles"
+      ],
+      "correct": "Unsecured Wi-Fi",
+      "answer_letter": "C"
+    },
+    {
+      "number": 49,
+      "stem": "Which is an example of malware risk?",
+      "options": [
+        "Wearing safety goggles",
+        "Sketching cubes",
+        "Using a try square",
+        "Malware"
+      ],
+      "correct": "Malware",
+      "answer_letter": "D"
+    },
+    {
+      "number": 50,
+      "stem": "Which is an example of malware risk — which option is LEAST appropriate?",
+      "options": [
+        "Malware",
+        "Wearing safety goggles",
+        "Using a try square",
+        "Sketching cubes"
+      ],
+      "correct": "Using a try square",
+      "answer_letter": "C"
+    },
+    {
+      "number": 51,
+      "stem": "to improve data safety learners should:",
+      "options": [
+        "Disable updates always",
+        "Use strong passwords and backups",
+        "Share passwords publicly",
+        "Click unknown links"
+      ],
+      "correct": "Use strong passwords and backups",
+      "answer_letter": "B"
+    },
+    {
+      "number": 52,
+      "stem": "to improve data safety learners should:",
+      "options": [
+        "Share passwords publicly",
+        "Use strong passwords and backups",
+        "Disable updates always",
+        "Click unknown links"
+      ],
+      "correct": "Share passwords publicly",
+      "answer_letter": "A"
+    },
+    {
+      "number": 53,
+      "stem": "Which is an example of phishing risk?",
+      "options": [
+        "Sketching cubes",
+        "Wearing safety goggles",
+        "Phishing",
+        "Using a try square"
+      ],
+      "correct": "Phishing",
+      "answer_letter": "C"
+    },
+    {
+      "number": 54,
+      "stem": "Which is an example of phishing risk — which option is LEAST appropriate?",
+      "options": [
+        "Sketching cubes",
+        "Using a try square",
+        "Phishing",
+        "Wearing safety goggles"
+      ],
+      "correct": "Using a try square",
+      "answer_letter": "B"
+    },
+    {
+      "number": 55,
+      "stem": "to improve data safety learners should:",
+      "options": [
+        "Click unknown links",
+        "Disable updates always",
+        "Use strong passwords and backups",
+        "Share passwords publicly"
+      ],
+      "correct": "Use strong passwords and backups",
+      "answer_letter": "C"
+    },
+    {
+      "number": 56,
+      "stem": "to improve data safety learners should:",
+      "options": [
+        "Share passwords publicly",
+        "Click unknown links",
+        "Disable updates always",
+        "Use strong passwords and backups"
+      ],
+      "correct": "Disable updates always",
+      "answer_letter": "C"
+    },
+    {
+      "number": 57,
+      "stem": "Which is an example of weak passwords risk?",
+      "options": [
+        "Wearing safety goggles",
+        "Using a try square",
+        "Sketching cubes",
+        "Weak passwords"
+      ],
+      "correct": "Weak passwords",
+      "answer_letter": "D"
+    },
+    {
+      "number": 58,
+      "stem": "Which is an example of weak passwords risk — which option is LEAST appropriate?",
+      "options": [
+        "Sketching cubes",
+        "Weak passwords",
+        "Using a try square",
+        "Wearing safety goggles"
+      ],
+      "correct": "Wearing safety goggles",
+      "answer_letter": "D"
+    },
+    {
+      "number": 59,
+      "stem": "to improve data safety learners should:",
+      "options": [
+        "Click unknown links",
+        "Share passwords publicly",
+        "Use strong passwords and backups",
+        "Disable updates always"
+      ],
+      "correct": "Use strong passwords and backups",
+      "answer_letter": "C"
+    },
+    {
+      "number": 60,
+      "stem": "to improve data safety learners should:",
+      "options": [
+        "Click unknown links",
+        "Use strong passwords and backups",
+        "Share passwords publicly",
+        "Disable updates always"
+      ],
+      "correct": "Share passwords publicly",
+      "answer_letter": "C"
+    },
+    {
+      "number": 61,
+      "stem": "Which is an example of unsecured wi-fi risk — which option is LEAST appropriate?",
+      "options": [
+        "Unsecured Wi-Fi",
+        "Using a try square",
+        "Wearing safety goggles",
+        "Sketching cubes"
+      ],
+      "correct": "Using a try square",
+      "answer_letter": "B"
+    },
+    {
+      "number": 62,
+      "stem": "to improve data safety learners should:",
+      "options": [
+        "Use strong passwords and backups",
+        "Click unknown links",
+        "Share passwords publicly",
+        "Disable updates always"
+      ],
+      "correct": "Use strong passwords and backups",
+      "answer_letter": "A"
+    },
+    {
+      "number": 63,
+      "stem": "Which is an example of data breach risk?",
+      "options": [
+        "Wearing safety goggles",
+        "Sketching cubes",
+        "Data breach",
+        "Using a try square"
+      ],
+      "correct": "Data breach",
+      "answer_letter": "C"
+    },
+    {
+      "number": 64,
+      "stem": "Which is an example of data breach risk — which option is LEAST appropriate?",
+      "options": [
+        "Sketching cubes",
+        "Wearing safety goggles",
+        "Data breach",
+        "Using a try square"
+      ],
+      "correct": "Using a try square",
+      "answer_letter": "D"
+    },
+    {
+      "number": 65,
+      "stem": "to improve data safety learners should:",
+      "options": [
+        "Use strong passwords and backups",
+        "Click unknown links",
+        "Disable updates always",
+        "Share passwords publicly"
+      ],
+      "correct": "Use strong passwords and backups",
+      "answer_letter": "A"
+    },
+    {
+      "number": 66,
+      "stem": "to improve data safety learners should:",
+      "options": [
+        "Disable updates always",
+        "Use strong passwords and backups",
+        "Click unknown links",
+        "Share passwords publicly"
+      ],
+      "correct": "Click unknown links",
+      "answer_letter": "C"
+    },
+    {
+      "number": 67,
+      "stem": "Which is an example of malware risk?",
+      "options": [
+        "Using a try square",
+        "Sketching cubes",
+        "Malware",
+        "Wearing safety goggles"
+      ],
+      "correct": "Malware",
+      "answer_letter": "C"
+    },
+    {
+      "number": 68,
+      "stem": "In Pre-Technical Studies, to improve data safety learners should:",
+      "options": [
+        "Use strong passwords and backups",
+        "Disable updates always",
+        "Share passwords publicly",
+        "Click unknown links"
+      ],
+      "correct": "Use strong passwords and backups",
+      "answer_letter": "A"
+    },
+    {
+      "number": 69,
+      "stem": "Which is an example of phishing risk?",
+      "options": [
+        "Phishing",
+        "Wearing safety goggles",
+        "Using a try square",
+        "Sketching cubes"
+      ],
+      "correct": "Phishing",
+      "answer_letter": "A"
+    },
+    {
+      "number": 70,
+      "stem": "In Pre-Technical Studies, to improve data safety learners should:",
+      "options": [
+        "Use strong passwords and backups",
+        "Share passwords publicly",
+        "Click unknown links",
+        "Disable updates always"
+      ],
+      "correct": "Use strong passwords and backups",
+      "answer_letter": "A"
+    },
+    {
+      "number": 71,
+      "stem": "Which is an example of weak passwords risk?",
+      "options": [
+        "Wearing safety goggles",
+        "Weak passwords",
+        "Sketching cubes",
+        "Using a try square"
+      ],
+      "correct": "Weak passwords",
+      "answer_letter": "B"
+    },
+    {
+      "number": 72,
+      "stem": "Which is an example of unsecured wi-fi risk?",
+      "options": [
+        "Sketching cubes",
+        "Using a try square",
+        "Wearing safety goggles",
+        "Unsecured Wi-Fi"
+      ],
+      "correct": "Unsecured Wi-Fi",
+      "answer_letter": "D"
+    },
+    {
+      "number": 73,
+      "stem": "In Pre-Technical Studies, to improve data safety learners should:",
+      "options": [
+        "Disable updates always",
+        "Use strong passwords and backups",
+        "Click unknown links",
+        "Share passwords publicly"
+      ],
+      "correct": "Use strong passwords and backups",
+      "answer_letter": "B"
+    },
+    {
+      "number": 74,
+      "stem": "Which is an example of phishing risk?",
+      "options": [
+        "Wearing safety goggles",
+        "Sketching cubes",
+        "Using a try square",
+        "Phishing"
+      ],
+      "correct": "Phishing",
+      "answer_letter": "D"
+    },
+    {
+      "number": 75,
+      "stem": "In Pre-Technical Studies, to improve data safety learners should:",
+      "options": [
+        "Disable updates always",
+        "Use strong passwords and backups",
+        "Share passwords publicly",
+        "Click unknown links"
+      ],
+      "correct": "Use strong passwords and backups",
+      "answer_letter": "B"
+    },
+    {
+      "number": 76,
+      "stem": "Which is an example of weak passwords risk?",
+      "options": [
+        "Sketching cubes",
+        "Wearing safety goggles",
+        "Using a try square",
+        "Weak passwords"
+      ],
+      "correct": "Weak passwords",
+      "answer_letter": "D"
+    },
+    {
+      "number": 77,
+      "stem": "In Pre-Technical Studies, to improve data safety learners should:",
+      "options": [
+        "Share passwords publicly",
+        "Use strong passwords and backups",
+        "Disable updates always",
+        "Click unknown links"
+      ],
+      "correct": "Use strong passwords and backups",
+      "answer_letter": "B"
+    },
+    {
+      "number": 78,
+      "stem": "In Pre-Technical Studies, to improve data safety learners should:",
+      "options": [
+        "Disable updates always",
+        "Share passwords publicly",
+        "Click unknown links",
+        "Use strong passwords and backups"
+      ],
+      "correct": "Use strong passwords and backups",
+      "answer_letter": "D"
+    },
+    {
+      "number": 79,
+      "stem": "Which is an example of data breach risk?",
+      "options": [
+        "Wearing safety goggles",
+        "Using a try square",
+        "Sketching cubes",
+        "Data breach"
+      ],
+      "correct": "Data breach",
+      "answer_letter": "D"
+    },
+    {
+      "number": 80,
+      "stem": "In Pre-Technical Studies, in Pre-Technical Studies, to improve data safety learners should:",
+      "options": [
+        "Click unknown links",
+        "Use strong passwords and backups",
+        "Disable updates always",
+        "Share passwords publicly"
+      ],
+      "correct": "Use strong passwords and backups",
+      "answer_letter": "B"
+    }
+  ],
+  "section_b": [
+    {
+      "number": 1,
+      "stem": "List two data safety practices. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Strong passwords\nb. Regular backups"
+    },
+    {
+      "number": 2,
+      "stem": "Explain phishing. (2 marks)",
+      "marks": 2,
+      "model_answer": "Trick messages to steal personal or financial information."
+    },
+    {
+      "number": 3,
+      "stem": "Explain key concepts in 1.2 Data Safety. (3 marks)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 4,
+      "stem": "List three facts learners should know about 1.2 Data Safety. (3 marks)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 5,
+      "stem": "Describe one practical activity for 1.2 Data Safety. (2 marks)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 6,
+      "stem": "State two assessment strategies for 1.2 Data Safety. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 7,
+      "stem": "Give two real-life applications of 1.2 Data Safety. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 8,
+      "stem": "Outline two safety practices related to 1.2 Data Safety. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 9,
+      "stem": "List two data safety practices. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Strong passwords\nb. Regular backups"
+    },
+    {
+      "number": 10,
+      "stem": "Explain phishing. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "Trick messages to steal personal or financial information."
+    },
+    {
+      "number": 11,
+      "stem": "Explain key concepts in 1.2 Data Safety. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 12,
+      "stem": "List three facts learners should know about 1.2 Data Safety. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 13,
+      "stem": "Describe one practical activity for 1.2 Data Safety. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 14,
+      "stem": "State two assessment strategies for 1.2 Data Safety. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 15,
+      "stem": "Give two real-life applications of 1.2 Data Safety. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 16,
+      "stem": "Outline two safety practices related to 1.2 Data Safety. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 17,
+      "stem": "List two data safety practices. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Strong passwords\nb. Regular backups"
+    },
+    {
+      "number": 18,
+      "stem": "Explain phishing. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "Trick messages to steal personal or financial information."
+    },
+    {
+      "number": 19,
+      "stem": "Explain key concepts in 1.2 Data Safety. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 20,
+      "stem": "List three facts learners should know about 1.2 Data Safety. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 21,
+      "stem": "Describe one practical activity for 1.2 Data Safety. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 22,
+      "stem": "State two assessment strategies for 1.2 Data Safety. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 23,
+      "stem": "Give two real-life applications of 1.2 Data Safety. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 24,
+      "stem": "Outline two safety practices related to 1.2 Data Safety. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 25,
+      "stem": "List two data safety practices. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Strong passwords\nb. Regular backups"
+    },
+    {
+      "number": 26,
+      "stem": "Explain phishing. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "Trick messages to steal personal or financial information."
+    },
+    {
+      "number": 27,
+      "stem": "Explain key concepts in 1.2 Data Safety. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 28,
+      "stem": "List three facts learners should know about 1.2 Data Safety. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 29,
+      "stem": "Describe one practical activity for 1.2 Data Safety. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 30,
+      "stem": "State two assessment strategies for 1.2 Data Safety. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 31,
+      "stem": "Give two real-life applications of 1.2 Data Safety. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 32,
+      "stem": "Outline two safety practices related to 1.2 Data Safety. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 33,
+      "stem": "List two data safety practices. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Strong passwords\nb. Regular backups"
+    },
+    {
+      "number": 34,
+      "stem": "Explain phishing. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "Trick messages to steal personal or financial information."
+    },
+    {
+      "number": 35,
+      "stem": "Explain key concepts in 1.2 Data Safety. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 36,
+      "stem": "List three facts learners should know about 1.2 Data Safety. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 37,
+      "stem": "Describe one practical activity for 1.2 Data Safety. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 38,
+      "stem": "State two assessment strategies for 1.2 Data Safety. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 39,
+      "stem": "Give two real-life applications of 1.2 Data Safety. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 40,
+      "stem": "Outline two safety practices related to 1.2 Data Safety. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 41,
+      "stem": "List two data safety practices. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Strong passwords\nb. Regular backups"
+    },
+    {
+      "number": 42,
+      "stem": "Explain phishing. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "Trick messages to steal personal or financial information."
+    },
+    {
+      "number": 43,
+      "stem": "Explain key concepts in 1.2 Data Safety. (3 marks — item 6)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 44,
+      "stem": "List three facts learners should know about 1.2 Data Safety. (3 marks — item 6)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 45,
+      "stem": "Describe one practical activity for 1.2 Data Safety. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    }
+  ]
+}

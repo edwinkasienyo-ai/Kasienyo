@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "THE-IMIS security test accounts — STAGING ONLY. Do not create on production with real data.",
+  "environment": "staging",
+  "base_url": "https://staging.theimis.com",
+  "accounts": [
+    { "role": "SUPER_SYSTEM_DEVELOPER", "label": "Super Administrator", "username": "sec_super_admin", "permissions": ["system_all"] },
+    { "role": "ENTERPRISE_ADMIN", "label": "Enterprise Administrator", "username": "sec_enterprise_admin", "permissions": ["enterprise_scope"] },
+    { "role": "MINISTRY_ADMIN", "label": "MoE Administrator", "username": "sec_moe_admin", "permissions": ["ministry_scope"] },
+    { "role": "TSC_ADMIN", "label": "TSC Administrator", "username": "sec_tsc_admin", "permissions": ["tsc_scope"] },
+    { "role": "ICT_MANAGER", "label": "Institution Administrator", "username": "sec_inst_admin", "permissions": ["institution_settings"] },
+    { "role": "HEAD_OF_INSTITUTION", "label": "Principal", "username": "sec_principal", "permissions": ["institution_leadership"] },
+    { "role": "HEAD_OF_INSTITUTION_2", "label": "Deputy Principal", "username": "sec_deputy", "permissions": ["institution_leadership"] },
+    { "role": "HOD", "label": "HOD", "username": "sec_hod", "permissions": ["department_scope"] },
+    { "role": "TEACHER", "label": "Teacher", "username": "sec_teacher", "permissions": ["class_marks_entry"] },
+    { "role": "CLASS_TEACHER", "label": "Class Teacher", "username": "sec_class_teacher", "permissions": ["class_leadership"] },
+    { "role": "FINANCE_OFFICER", "label": "Finance Officer", "username": "sec_finance", "permissions": ["finance_module"] },
+    { "role": "ACCOUNTS_CLERK", "label": "Accounts Clerk", "username": "sec_accounts", "permissions": ["finance_entry"] },
+    { "role": "PROCUREMENT_OFFICER", "label": "Procurement Officer", "username": "sec_procurement", "permissions": ["procurement"] },
+    { "role": "STORE_KEEPER", "label": "Store Keeper", "username": "sec_store", "permissions": ["inventory"] },
+    { "role": "EXAMINATIONS_OFFICER", "label": "Examinations Officer", "username": "sec_exams", "permissions": ["exam_workflow"] },
+    { "role": "LIBRARY_OFFICER", "label": "Library Officer", "username": "sec_library", "permissions": ["library"] },
+    { "role": "LABORATORY_OFFICER", "label": "Laboratory Officer", "username": "sec_lab", "permissions": ["lab"] },
+    { "role": "NURSE", "label": "Nurse", "username": "sec_nurse", "permissions": ["health"] },
+    { "role": "BOARD_MEMBER", "label": "Board Member", "username": "sec_board", "permissions": ["governance_read"] },
+    { "role": "PARENT", "label": "Parent", "username": "sec_parent", "permissions": ["parent_portal"] },
+    { "role": "STUDENT", "label": "Student", "username": "sec_student", "permissions": ["learner_portal"] },
+    { "role": "SUPPORT_STAFF", "label": "Support Staff", "username": "sec_support", "permissions": ["limited"] },
+    { "role": "GUEST", "label": "Guest", "username": "sec_guest", "permissions": ["public_only"] }
+  ],
+  "notes": "Passwords must be set via staging seed script — never commit passwords. institution_id is always from JWT, never client-supplied."
+}

@@ -1,0 +1,311 @@
+/**
+ * IMIS readable panels rev312 — light workspace on dark dashboard shell.
+ * Fixes dark-on-dark text in Security, Control Centre, SEO, Self-Healing hubs.
+ */
+
+.dashboard-page .form-area :is(
+  .imis-readable-panel,
+  .imis-sec306-hub,
+  .imis-sec-hub,
+  .imis-sh306-hub,
+  .imis-seo-hub,
+  .imis-platform-hub,
+  .sec-audit-hub,
+  .sec-threat-panel,
+  .module-header-card:not(.security-panel-dark),
+  .cc-req-layout,
+  .cc-req-list-panel,
+  .cc-req-detail-panel,
+  .imis-hub-parent-view
+) {
+  background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%) !important;
+  color: #1e293b !important;
+  border: 1px solid rgba(15, 56, 96, 0.14) !important;
+  border-left: 5px solid var(--imis-gold, #d4af37) !important;
+  border-radius: 12px !important;
+  padding: 12px 14px !important;
+  box-shadow: 0 4px 18px rgba(15, 56, 96, 0.08) !important;
+}
+
+.dashboard-page .form-area :is(
+  .imis-readable-panel,
+  .imis-sec306-hub,
+  .imis-sec-hub,
+  .imis-sh306-hub,
+  .imis-seo-hub,
+  .imis-platform-hub,
+  .sec-audit-hub,
+  .sec-threat-panel
+) :is(h3, h4, h5, h6) {
+  color: #0a2540 !important;
+}
+
+.dashboard-page .form-area :is(
+  .imis-readable-panel,
+  .imis-sec306-hub,
+  .imis-sec-hub,
+  .imis-sh306-hub,
+  .imis-seo-hub,
+  .imis-platform-hub,
+  .sec-audit-hub,
+  .sec-threat-panel
+) :is(p, li, span, label, .description, .small-note, .imis-sec-meta, .imis-sec306-meta, .imis-sh306-meta, .imis-seo-detail) {
+  color: #475569 !important;
+}
+
+.dashboard-page .form-area :is(
+  .imis-sec306-log,
+  .imis-sec306-detail,
+  .imis-sh306-log,
+  .imis-sh306-rules,
+  .imis-sh306-analysis,
+  .imis-seo-list
+) {
+  color: #334155 !important;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(15, 56, 96, 0.1);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.dashboard-page .form-area .sec-audit-panel {
+  background: #ffffff !important;
+  border: 1px solid rgba(15, 56, 96, 0.12) !important;
+  color: #1e293b !important;
+}
+
+.dashboard-page .form-area .sec-audit-panel h4 {
+  color: #0f3860 !important;
+}
+
+.dashboard-page .form-area .sec-blocked-row {
+  background: #f8fafc !important;
+  border: 1px solid rgba(15, 56, 96, 0.14) !important;
+  color: #1e293b !important;
+}
+
+.dashboard-page .form-area .sec-blocked-label {
+  color: #64748b !important;
+}
+
+.dashboard-page .form-area .sec-blocked-empty,
+.dashboard-page .form-area .sec-login-empty {
+  color: #64748b !important;
+  background: #f8fafc !important;
+  border-color: rgba(15, 56, 96, 0.16) !important;
+}
+
+.dashboard-page .form-area .section-card-header.hub-section-title h3 {
+  color: #0a2540 !important;
+}
+
+.dashboard-page .form-area .section-card-header.hub-section-title .small-note {
+  color: #475569 !important;
+}
+
+.imis-sec-action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 8px 10px;
+  background: rgba(201, 162, 39, 0.1);
+  border: 1px solid rgba(201, 162, 39, 0.35);
+  border-radius: 8px;
+}
+
+.imis-sec-audit-note-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #0f3860 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.imis-sec-audit-note-input {
+  flex: 1 1 200px;
+  min-width: 160px;
+  height: 30px;
+  padding: 4px 8px;
+  font-size: 12px;
+  border: 1px solid rgba(15, 56, 96, 0.2);
+  border-radius: 6px;
+  background: #fff !important;
+  color: #0f172a !important;
+}
+
+.imis-sec-action-status {
+  font-size: 12px;
+  font-weight: 600;
+  color: #15803d !important;
+}
+
+.imis-sec-action-status.is-error {
+  color: #b91c1c !important;
+}
+
+.imis-sms-check-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.imis-sms-check {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(15, 56, 96, 0.12);
+  background: #fff;
+}
+
+.imis-sms-check--ok .imis-sms-check__icon { color: #15803d; font-weight: 700; }
+.imis-sms-check--bad .imis-sms-check__icon { color: #b91c1c; font-weight: 700; }
+.imis-sms-check__label { font-weight: 600; color: #0f3860 !important; }
+.imis-sms-check__detail { font-size: 11px; color: #64748b !important; width: 100%; }
+
+.imis-sms-test-form {
+  display: grid;
+  gap: 6px;
+  max-width: 480px;
+}
+
+.imis-sms-test-form label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #0f3860 !important;
+  text-transform: uppercase;
+}
+
+.imis-sms-test-form input,
+.imis-sms-test-form textarea {
+  background: #fff !important;
+  color: #0f172a !important;
+  border: 1px solid rgba(15, 56, 96, 0.2);
+  border-radius: 6px;
+  padding: 6px 8px;
+}
+
+.imis-sms-test-result--ok { color: #15803d !important; font-weight: 600; margin-top: 8px; }
+.imis-sms-test-result--bad { color: #b91c1c !important; font-weight: 600; margin-top: 8px; }
+
+.imis-sms-env-ref {
+  font-size: 11px;
+  background: #f8fafc;
+  border: 1px solid rgba(15, 56, 96, 0.12);
+  border-radius: 8px;
+  padding: 10px;
+  color: #334155 !important;
+  overflow-x: auto;
+}
+
+.imis-sms-errors,
+.imis-sms-warn {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.imis-sms-errors {
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  color: #991b1b !important;
+}
+
+.imis-sms-warn {
+  background: rgba(251, 191, 36, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  color: #92400e !important;
+}
+
+.imis-sec306-demo,
+.imis-sh306-demo {
+  color: #92400e !important;
+  background: rgba(251, 191, 36, 0.15);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+
+/* Lesson Attendance & Teaching Compliance — readable tables and panels */
+.dashboard-page .form-area :is(
+  .imis-latc-card,
+  .imis-latc-panel-header,
+  .imis-latc-section,
+  .imis-latc-table-wrap,
+  .imis-latc-readable,
+  .imis-latc-kpi,
+  .submodule-hub-workspace .imis-latc-toolbar
+) {
+  color: #1e293b !important;
+}
+
+.dashboard-page .form-area .imis-latc-readable .dashboard-table td,
+.dashboard-page .form-area .imis-latc-readable .dashboard-table th {
+  color: #1e293b !important;
+}
+
+.dashboard-page .form-area .imis-latc-readable .dashboard-table th {
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+}
+
+.dashboard-page .form-area .imis-latc-panel-header h3,
+.dashboard-page .form-area .imis-latc-section h4 {
+  color: #0f3860 !important;
+}
+
+.dashboard-page .form-area .small-note {
+  color: #475569 !important;
+}
+
+/* Examination & Academic workspace hub (rev297) */
+.dashboard-page .form-area .imis-exam-hub-panel {
+  margin-bottom: 12px;
+}
+.dashboard-page .form-area .imis-exam-hub-panel__head h4 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  color: #0a2540 !important;
+}
+.dashboard-page .form-area .imis-exam-hub-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.dashboard-page .form-area .imis-exam-hub-meta {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  margin: 8px 0 0;
+  font-size: 0.9rem;
+}
+.dashboard-page .form-area .imis-exam-hub-meta dt {
+  font-weight: 600;
+  color: #0f3860 !important;
+}
+.dashboard-page .form-area .imis-exam-hub-pre,
+.dashboard-page .form-area .imis-exam-hub-code {
+  display: block;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 0.82rem;
+  color: #334155 !important;
+  word-break: break-all;
+}
+.dashboard-page .form-area .imis-exam-curriculum-tree {
+  margin: 8px 0 0;
+  padding-left: 1.2rem;
+  font-size: 0.9rem;
+}
+.dashboard-page .form-area .imis-exam-hub-slot {
+  margin-bottom: 14px;
+}

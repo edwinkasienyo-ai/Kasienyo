@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Fix: docker compose "unexpected character \ufeff in variable name" in .env
+# Run: cd /var/www/imis && bash PASTE-FIX-ENV-BOM-NOW.txt
+
+set -euo pipefail
+cd /var/www/imis
+
+python3 <<'PY'
+import pathlib
+p = pathlib.Path(".env")
+raw = p.read_bytes()
+if raw.startswith(b"\xef\xbb\xbf"):
+    raw = raw[3:]
+text = raw.decode("utf-8", errors="replace")
+lines = []
+for line in text.splitlines():
+    if line.startswith("\ufeff"):
+        line = line.lstrip("\ufeff")
+    lines.append(line)
+p.write_bytes(("\n".join(lines) + "\n").encode("utf-8"))
+print("[fix-bom] .env cleaned (UTF-8, no BOM)")
+PY
+
+chmod 600 .env
+# restart does NOT reload env_file — must recreate container
+docker compose -f docker-compose.prod.yml up -d --force-recreate app
+sleep 45
+curl -sS http://127.0.0.1:8080/api/health/messaging | python3 -m json.tool 2>/dev/null || curl -sS http://127.0.0.1:8080/api/health/messaging
+echo ""
+docker logs imis_app --tail 15 2>&1 | grep -iE 'Email provider|SMS provider' || true

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pre-Technical Studies — Structured Paper (Sections A, B &amp; C)</title>
+  <style>
+    @page { size: A4; margin: 12mm 14mm 16mm 14mm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 11pt;
+      line-height: 1.35;
+      color: #111;
+      margin: 0;
+      background: #fff;
+    }
+    .exam-sheet { max-width: 210mm; margin: 0 auto; padding: 8mm 10mm 14mm; }
+    .exam-top-rule { border-top: 3px solid #0f3860; margin-bottom: 6px; }
+    .exam-header { text-align: center; border-bottom: 2px solid #0f3860; padding-bottom: 8px; margin-bottom: 10px; }
+    .exam-header__logo-row { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 6px; }
+    .exam-header__logo { width: 72px; height: 72px; object-fit: contain; }
+    .exam-header__logo-ph {
+      width: 72px; height: 72px; border: 1px dashed #94a3b8; display: flex; align-items: center;
+      justify-content: center; font-size: 9pt; color: #64748b; background: #f8fafc;
+    }
+    .exam-header__kjse { font-size: 10pt; font-weight: 700; letter-spacing: 0.04em; color: #0f3860; text-transform: uppercase; }
+    .exam-header__school { font-size: 14pt; font-weight: 700; margin: 4px 0; color: #0f172a; }
+    .exam-header__sba { font-size: 12pt; font-weight: 700; letter-spacing: 0.06em; margin: 2px 0; }
+    .exam-header__subject { font-size: 12pt; font-weight: 700; text-transform: uppercase; margin-top: 4px; }
+    .exam-header__grade { font-size: 11pt; font-weight: 600; margin-top: 2px; }
+    .exam-meta {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; border: 1.5px solid #0f3860;
+      margin: 10px 0 8px; font-size: 9.5pt;
+    }
+    .exam-meta__cell { border-right: 1px solid #0f3860; padding: 5px 6px; text-align: center; }
+    .exam-meta__cell:last-child { border-right: none; }
+    .exam-meta__label { display: block; font-size: 8pt; font-weight: 700; text-transform: uppercase; color: #0f3860; }
+    .exam-meta__value { display: block; margin-top: 2px; font-weight: 600; }
+    .exam-structure-bar {
+      border: 1.5px solid #0f3860; padding: 5px 8px; font-size: 10pt; font-weight: 700;
+      text-align: center; margin-bottom: 8px; background: #f0f6fc;
+    }
+    .exam-dual {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1.5px solid #0f3860; margin-bottom: 8px;
+    }
+    .exam-dual__col { padding: 8px 10px; min-height: 120px; }
+    .exam-dual__col + .exam-dual__col { border-left: 1.5px solid #0f3860; }
+    .exam-dual__title { font-size: 9.5pt; font-weight: 700; text-transform: uppercase; margin-bottom: 6px; color: #0f3860; }
+    .exam-dual__line { margin: 5px 0; font-size: 10pt; }
+    .exam-dual__blank { display: inline-block; min-width: 140px; border-bottom: 1px solid #111; }
+    .exam-instructions {
+      display: grid; grid-template-columns: 88px 1fr; gap: 10px; border: 1.5px solid #0f3860;
+      padding: 8px 10px; margin-bottom: 12px; align-items: start;
+    }
+    .exam-instructions__qr {
+      width: 80px; height: 80px; border: 1px solid #cbd5e1; display: flex; align-items: center;
+      justify-content: center; font-size: 8pt; color: #64748b; text-align: center; background: #f8fafc;
+    }
+    .exam-instructions__qr img { width: 100%; height: 100%; object-fit: contain; }
+    .exam-instructions__title { font-weight: 700; font-size: 10pt; margin-bottom: 4px; text-transform: uppercase; }
+    .exam-instructions ol { margin: 0; padding-left: 18px; font-size: 10pt; }
+    .exam-section { margin-top: 14px; page-break-inside: avoid; }
+    .exam-section__head {
+      font-size: 11pt; font-weight: 700; border-bottom: 1px solid #0f3860; padding-bottom: 3px;
+      margin-bottom: 8px; text-transform: uppercase;
+    }
+    .exam-section__hint { font-style: italic; font-size: 10pt; margin-bottom: 8px; }
+    .exam-q { margin: 8px 0 10px; }
+    .exam-q__no { font-weight: 700; margin-right: 4px; }
+    .exam-q__opts { display: block; margin: 4px 0 0 18px; }
+    .exam-q__stem { display: block; margin: 4px 0 6px 18px; font-style: italic; }
+    .exam-footer {
+      margin-top: 18px; padding-top: 6px; border-top: 1px solid #94a3b8;
+      display: flex; justify-content: space-between; font-size: 9pt; color: #475569;
+    }
+    .exam-design-tag {
+      font-size: 8pt; color: #64748b; text-align: right; margin-top: 4px;
+    }
+    .exam-page-break { page-break-after: always; }
+    @media print {
+      .exam-sheet { padding: 0; max-width: none; }
+      .exam-page-break { page-break-after: always; }
+    }
+  </style>
+</head>
+<body>
+  <article class="exam-sheet">
+    <div class="exam-top-rule"></div>
+    <header class="exam-header">
+      <div class="exam-header__logo-row">
+        <div class="exam-header__logo-ph">LOGO</div>
+        <div>
+          <div class="exam-header__kjse">The Kenya Junior School Examination</div>
+          <div class="exam-header__school">Joel Omino Comprehensive School</div>
+        </div>
+      </div>
+      <div class="exam-header__sba">School Based Assessment</div>
+      <div class="exam-header__subject">Pre-Technical Studies</div>
+      <div class="exam-header__grade">Grade 8</div>
+    </header>
+
+    <div class="exam-meta">
+      <div class="exam-meta__cell"><span class="exam-meta__label">Duration</span><span class="exam-meta__value">1 hr 30 Min</span></div>
+      <div class="exam-meta__cell"><span class="exam-meta__label">Session</span><span class="exam-meta__value">Midterm</span></div>
+      <div class="exam-meta__cell"><span class="exam-meta__label">Year</span><span class="exam-meta__value">2026/2027</span></div>
+      <div class="exam-meta__cell"><span class="exam-meta__label">Term</span><span class="exam-meta__value">Term One</span></div>
+      <div class="exam-meta__cell"><span class="exam-meta__label">IC Code</span><span class="exam-meta__value">IC-001</span></div>
+    </div>
+
+    <div class="exam-structure-bar">Structure: Structured Paper (Sections A, B &amp; C)</div>
+
+    <div class="exam-dual">
+      <div class="exam-dual__col">
+        <div class="exam-dual__title">Candidate Details</div>
+        <div class="exam-dual__line">Name: <span class="exam-dual__blank">&nbsp;</span></div>
+        <div class="exam-dual__line">Admission No: <span class="exam-dual__blank">&nbsp;</span></div>
+        <div class="exam-dual__line">Serial No: <span class="exam-dual__blank">________________</span></div>
+        <div class="exam-dual__line">Date / Time: <span class="exam-dual__blank">&nbsp;</span></div>
+        <div class="exam-dual__line">Learner Signature: <span class="exam-dual__blank">&nbsp;</span></div>
+      </div>
+      <div class="exam-dual__col">
+        <div class="exam-dual__title">For Official Use Only</div>
+        <div class="exam-dual__line">Section A Marks: <span class="exam-dual__blank">&nbsp;</span></div>
+        <div class="exam-dual__line">Section B Marks: <span class="exam-dual__blank">&nbsp;</span></div>
+        <div class="exam-dual__line">Section C Marks: <span class="exam-dual__blank">&nbsp;</span></div>
+        <div class="exam-dual__line">Total: <span class="exam-dual__blank">&nbsp;</span></div>
+        <div class="exam-dual__line">Percentage: <span class="exam-dual__blank">&nbsp;</span></div>
+        <div class="exam-dual__line">Examiner: <span class="exam-dual__blank">&nbsp;</span></div>
+      </div>
+    </div>
+
+    <div class="exam-instructions">
+      <div class="exam-instructions__qr">QR<br/>CODE</div>
+      <div>
+        <div class="exam-instructions__title">Instructions to Candidates</div>
+        <ol>
+          <li>Follow all directions on this paper.</li>
+          <li>Write your name, admission number and sign in the spaces provided.</li>
+          <li>Section A: select one letter (A–D) per question unless otherwise stated.</li>
+          <li>Section B/C: answer define, describe, state, explain and identify prompts clearly.</li>
+          <li>Mobile phones and unauthorised materials are not allowed in the examination room.</li>
+        </ol>
+      </div>
+    </div>
+
+    
+      <section class="exam-section">
+        <div class="exam-section__head">Section A — Objective ({{section_a_marks}} Marks)</div>
+        <div class="exam-section__hint">Answer all questions in this section. Each question carries one (1) mark.</div>
+        <div class="exam-dual exam-dual--mcq">
+  <div class="exam-dual__col">
+    <div class="exam-q"><span class="exam-q__no">1.</span> The tool used to cut wood is: <em>(1 mark)</em><br/>
+    <span class="exam-q__opts">A. Hammer<br/>B. Saw<br/>C. Chisel<br/>D. File</span></div>
+    <div class="exam-q"><span class="exam-q__no">2.</span> Which of the following is a natural material? <em>(1 mark)</em><br/>
+    <span class="exam-q__opts">A. Plastic<br/>B. Wood<br/>C. Rubber<br/>D. Concrete</span></div>
+  </div>
+  <div class="exam-dual__col">
+    <div class="exam-q"><span class="exam-q__no">6.</span> Which of the following describes fire safety? <em>(1 mark)</em><br/>
+    <span class="exam-q__opts">A. ...<br/>B. ...<br/>C. ...<br/>D. ...</span></div>
+  </div>
+</div>
+      </section>
+      <section class="exam-section">
+        <div class="exam-section__head">Section B — Structured ({{section_b_marks}} Marks)</div>
+        <div class="exam-section__hint">Answer all questions in this section.</div>
+        <div class="exam-q"><span class="exam-q__no">9.</span> List any two computer hardware components. <em>(2 mks)</em><br/>a. ................................................<br/>b. ................................................</div>
+<div class="exam-q"><span class="exam-q__no">10.</span> State three examples of safety in the workshop. <em>(3 mks)</em><br/>a. ................................................<br/>b. ................................................<br/>c. ................................................</div>
+<div class="exam-q"><span class="exam-q__no">14.</span> Name the tools shown below. <em>(4 mks)</em></div>
+      </section>
+      <section class="exam-section">
+        <div class="exam-section__head">Section C — Application ({{section_c_marks}} Marks)</div>
+        <div class="exam-section__hint">Answer all questions in this section.</div>
+        <div class="exam-q"><span class="exam-q__no">7.</span> Read the scenario below and answer the questions that follow.<br/>
+<span class="exam-q__stem">A learner is preparing a simple project using basic materials...</span>
+(a) State two safety precautions. <em>(2 marks)</em><br/>
+(b) Explain how the learner can improve the outcome. <em>(4 marks)</em></div>
+      </section>
+
+    <footer class="exam-footer">
+      <span>Joel Omino Comprehensive School · Pre-Technical Studies · Grade 8</span>
+      <span>Page 1 of ___</span>
+      <span>2026-07-17</span>
+    </footer>
+    <div class="exam-design-tag">STRUCTURED PAPER (SECTIONS A, B &amp; C) · IMIS Exam Design Template</div>
+  </article>
+</body>
+</html>

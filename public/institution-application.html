@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Institution Application - IMIS</title>
+    <link rel="stylesheet" href="/portals-shared.css?v=10" />
+    <script src="/imis-browser-polyfill.js?v=3"></script>
+    <script src="/imis-frontend-guard.js?v=1"></script>
+  </head>
+  <body class="portal-page">
+    <main class="portal-shell">
+      <header class="portal-header">
+        <h1>Institution Application</h1>
+        <a class="portal-back-login" href="/" data-portal-home>← Back to Main Index</a>
+      </header>
+
+      <div id="iaGlobalStatus" class="portal-status portal-status--pinned" hidden></div>
+
+      <div id="iaSignupCard" class="portal-card">
+        <h3>Sign Up</h3>
+        <p class="portal-note-muted">Create an applicant account, verify email, then log in to submit.</p>
+        <div class="portal-grid">
+          <div class="portal-field"><label for="iaFullName">Full Name</label><input id="iaFullName" /></div>
+          <div class="portal-field"><label for="iaInstitutionName">Institution Name</label><input id="iaInstitutionName" /></div>
+          <div class="portal-field"><label for="iaPosition">Position</label><input id="iaPosition" /></div>
+          <div class="portal-field"><label for="iaMobile">Mobile</label><input id="iaMobile" /></div>
+          <div class="portal-field"><label for="iaEmail">Email</label><input id="iaEmail" type="email" /></div>
+          <div class="portal-field"><label for="iaPassword">Password</label><input id="iaPassword" type="password" autocomplete="new-password" minlength="8" /></div>
+          <p id="iaPasswordHint" class="portal-password-hint warn"></p>
+          <div class="portal-field portal-field--full"><label for="iaConfirmPassword">Confirm Password</label><input id="iaConfirmPassword" type="password" autocomplete="new-password" minlength="8" /></div>
+          <button id="iaRegisterBtn" class="portal-btn" type="button">Register</button>
+        </div>
+      </div>
+
+      <div id="iaLoginCard" class="portal-card">
+        <h3>Log In</h3>
+        <div class="portal-grid">
+          <div class="portal-field"><label for="iaLoginEmail">Email</label><input id="iaLoginEmail" type="email" autocomplete="username" /></div>
+          <div class="portal-field"><label for="iaLoginPassword">Password</label><input id="iaLoginPassword" type="password" autocomplete="current-password" /></div>
+          <button id="iaLoginBtn" class="portal-btn" type="button">Log In</button>
+        </div>
+      </div>
+
+      <div id="iaForgotCard" class="portal-card">
+        <h3>Forgot Password</h3>
+        <div class="portal-grid">
+          <div class="portal-field portal-field--full"><label for="iaForgotEmail">Registered Email</label><input id="iaForgotEmail" type="email" /></div>
+          <div class="portal-field"><label for="iaForgotNewPassword">New Password</label><input id="iaForgotNewPassword" type="password" autocomplete="new-password" /></div>
+          <div class="portal-field"><label for="iaForgotConfirm">Confirm New Password</label><input id="iaForgotConfirm" type="password" autocomplete="new-password" /></div>
+          <button id="iaForgotRequestBtn" class="portal-btn secondary" type="button">Send Reset OTP</button>
+          <div class="portal-field portal-field--full"><label for="iaForgotMobile">Mobile (for SMS OTP via Africa's Talking)</label><input id="iaForgotMobile" type="tel" placeholder="+2547XXXXXXXX" /></div>
+          <div id="iaForgotOtpWidget" class="portal-field portal-field--full"></div>
+          <div class="portal-field portal-field--full"><label for="iaForgotOtp">OTP Code (legacy email field)</label><input id="iaForgotOtp" inputmode="numeric" autocomplete="one-time-code" /></div>
+          <button id="iaForgotResetBtn" class="portal-btn" type="button">Reset Password</button>
+        </div>
+      </div>
+
+      <div id="iaApplicationCard" class="portal-card hidden">
+        <div class="portal-steps">
+          <span class="portal-step active" id="iaStep1">1. Application</span>
+          <span class="portal-step" id="iaStep2">2. Review</span>
+          <span class="portal-step" id="iaStep3">3. Submit</span>
+        </div>
+        <h3>Submit Institution Application</h3>
+        <div id="iaPersistentActionBar" class="portal-btn-row portal-action-bar" hidden>
+          <button id="iaBarNewBtn" class="portal-btn" type="button">Submit New Application</button>
+          <button id="iaBarReapplyBtn" class="portal-btn secondary" type="button">Re-apply / Resubmit</button>
+        </div>
+        <div id="iaFormPanel" class="portal-grid">
+          <div class="portal-field"><label for="iaDate">Date of Application</label><input id="iaDate" type="date" /></div>
+          <div class="portal-field">
+            <label for="iaApplicationType">Application Type</label>
+            <select id="iaApplicationType">
+              <option value="">Select application</option>
+              <option>New Institution Onboarding</option>
+              <option>Institution Upgrade</option>
+              <option>Additional Modules</option>
+              <option>Data Migration Support</option>
+              <option>Module Reconfiguration</option>
+              <option>Multi-Campus Expansion</option>
+              <option>ICT Infrastructure Setup</option>
+              <option>Training and Capacity Building</option>
+              <option>Compliance and Audit Support</option>
+              <option>Partnership / Sponsorship Link</option>
+              <option>System Integration</option>
+              <option>API Access</option>
+              <option>Billing / Subscription</option>
+              <option>Security Audit</option>
+              <option>Custom Report Development</option>
+              <option>Others</option>
+            </select>
+          </div>
+          <div id="iaApplicationTypeOtherWrap" class="portal-field portal-field--full hidden">
+            <label for="iaApplicationTypeOther">Specify application type</label>
+            <input id="iaApplicationTypeOther" type="text" placeholder="Enter your application type…" />
+          </div>
+          <div class="portal-field portal-field--full">
+            <label for="iaSchoolLevel">Institution Level</label>
+            <select id="iaSchoolLevel">
+              <option value="">Select level</option>
+              <option>Primary</option>
+              <option>Junior Secondary</option>
+              <option>Senior Secondary</option>
+              <option>International School</option>
+              <option>Comprehensive School</option>
+            </select>
+          </div>
+          <div class="portal-field portal-field--full">
+            <label for="iaDescription">Description of Request</label>
+            <textarea id="iaDescription" rows="3" placeholder="Describe modules, learner population, and rollout needs…"></textarea>
+          </div>
+          <button id="iaViewBtn" class="portal-btn secondary" type="button">View Information</button>
+        </div>
+        <div id="iaReviewPanel" class="portal-grid hidden">
+          <pre id="iaReviewText" class="portal-status portal-pre-span2"></pre>
+          <div class="portal-btn-row">
+            <button id="iaBackBtn" class="portal-btn secondary" type="button">← Edit</button>
+            <button id="iaSubmitBtn" class="portal-btn" type="button">Submit Application</button>
+          </div>
+        </div>
+        <div id="iaConfirmPanel" class="hidden">
+          <div class="portal-status success" id="iaConfirmMsg">Application submitted successfully.</div>
+          <div class="portal-btn-row" style="margin-top:10px;">
+            <button id="iaConfirmNewBtn" class="portal-btn" type="button">Submit New Application</button>
+            <button id="iaConfirmReapplyBtn" class="portal-btn secondary" type="button">Re-apply / Resubmit</button>
+          </div>
+        </div>
+        <div id="iaStatusSection" class="portal-card portal-status-section hidden">
+          <h3>Application Status</h3>
+          <div id="iaStatusBadge" class="portal-status-badge portal-status-badge--pending">Pending</div>
+          <dl id="iaStatusDetails" class="portal-status-details">
+            <div><dt>Reference</dt><dd id="iaStatusRef">—</dd></div>
+            <div><dt>Submitted</dt><dd id="iaStatusSubmitted">—</dd></div>
+            <div><dt>Reviewed</dt><dd id="iaStatusReviewed">—</dd></div>
+            <div><dt>Response</dt><dd id="iaStatusComment">—</dd></div>
+          </dl>
+          <button id="iaRefreshStatusBtn" class="portal-btn secondary" type="button">Refresh Status</button>
+          <div class="portal-btn-row" style="margin-top:10px;">
+            <button id="iaNewApplicationBtn" class="portal-btn" type="button">Submit New Application</button>
+            <button id="iaReapplyBtn" class="portal-btn secondary" type="button">Re-apply / Resubmit</button>
+          </div>
+          <p class="portal-note-muted">You may submit unlimited new applications — including after rejection or technical errors.</p>
+        </div>
+      </div>
+    </main>
+    <script src="/portals-shared.js?v=261"></script>
+    <script src="/institution-application.js?v=261"></script>
+  </body>
+</html>

@@ -1,0 +1,417 @@
+/* Grade Merit List Analytics — appended below each grade list (does not alter merit tables) */
+.iml-analytics {
+  padding: 0 14px 16px;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.iml-analytics-head {
+  background: linear-gradient(135deg, #0d1b2e 0%, #1e3a5f 100%);
+  color: #ffa500;
+  font-family: Rajdhani, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  padding: 8px 14px;
+  margin: 12px 0 10px;
+  border-left: none;
+  border-bottom: 3px solid #ffa500;
+  border-radius: 0;
+  text-align: center;
+}
+.iml-analytics-section {
+  margin-bottom: 14px;
+  page-break-inside: avoid;
+}
+.iml-analytics-section-title {
+  font-family: Rajdhani, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  color: #0d1b2e;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0 0 8px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+}
+.iml-analytics-section-title i {
+  color: #2563eb;
+  font-size: 11px;
+}
+.iml-analytics-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: 5px;
+}
+@media (min-width: 900px) {
+  .iml-analytics-cards { grid-template-columns: repeat(auto-fill, minmax(68px, 1fr)); }
+}
+@media (max-width: 640px) {
+  .iml-analytics-cards { grid-template-columns: repeat(2, 1fr); }
+}
+.iml-analytics-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 5px 5px 4px;
+  min-height: 52px;
+  max-height: 72px;
+  position: relative;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  cursor: default;
+  overflow: hidden;
+}
+.iml-analytics-card.is-clickable { cursor: pointer; }
+.iml-analytics-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(13, 27, 46, 0.08);
+}
+.iml-analytics-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--iml-ac-accent, #2563eb);
+  border-radius: 8px 8px 0 0;
+}
+.iml-analytics-card--green { --iml-ac-accent: #16a34a; }
+.iml-analytics-card--blue { --iml-ac-accent: #2563eb; }
+.iml-analytics-card--amber { --iml-ac-accent: #d97706; }
+.iml-analytics-card--red { --iml-ac-accent: #dc2626; }
+.iml-analytics-card--purple { --iml-ac-accent: #7c3aed; }
+.iml-analytics-card--teal { --iml-ac-accent: #0d9488; }
+.iml-analytics-card-icon {
+  font-size: 9px;
+  color: var(--iml-ac-accent, #2563eb);
+  margin-bottom: 1px;
+  opacity: 0.9;
+}
+.iml-analytics-card-title {
+  font-size: 5.5px;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  font-weight: 600;
+  line-height: 1.15;
+  margin-bottom: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.iml-analytics-card-value {
+  font-family: Rajdhani, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: #0d1b2e;
+  line-height: 1.05;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.iml-analytics-card-trend {
+  font-size: 6.5px;
+  margin-top: 3px;
+  font-weight: 600;
+}
+.iml-analytics-card-trend.up { color: #16a34a; }
+.iml-analytics-card-trend.down { color: #dc2626; }
+.iml-analytics-card-trend.flat { color: #64748b; }
+.iml-analytics-card.is-loading .iml-analytics-card-value {
+  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+  background-size: 200% 100%;
+  animation: iml-ac-shimmer 1.2s infinite;
+  color: transparent;
+  border-radius: 4px;
+  min-height: 14px;
+}
+@keyframes iml-ac-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+.iml-analytics-table-wrap {
+  overflow-x: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  margin-top: 4px;
+}
+.iml-analytics-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 7px;
+}
+.iml-analytics-table th {
+  background: #0d1b2e;
+  color: #ffa500;
+  padding: 5px 4px;
+  text-align: center;
+  font-family: Rajdhani, sans-serif;
+  font-size: 7px;
+  white-space: nowrap;
+}
+.iml-analytics-table td {
+  padding: 4px;
+  border: 1px solid #e2e8f0;
+  text-align: center;
+  vertical-align: middle;
+}
+.iml-analytics-table tbody tr:nth-child(even) td { background: #f8fafc; }
+.iml-analytics-table td.iml-ac-left { text-align: left; font-weight: 600; }
+.iml-ac-perf-excellent { background: #dcfce7 !important; color: #166534; font-weight: 700; }
+.iml-ac-perf-good { background: #dbeafe !important; color: #1e40af; font-weight: 600; }
+.iml-ac-perf-average { background: #fef3c7 !important; color: #92400e; }
+.iml-ac-perf-weak { background: #fee2e2 !important; color: #991b1b; font-weight: 700; }
+.iml-ac-spark {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 1px;
+  height: 14px;
+  vertical-align: middle;
+}
+.iml-ac-spark span {
+  width: 3px;
+  background: #2563eb;
+  border-radius: 1px;
+  min-height: 2px;
+}
+.iml-ac-matrix {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 6px;
+  overflow-x: auto;
+}
+.iml-ac-matrix-row {
+  display: grid;
+  gap: 3px;
+  align-items: stretch;
+  min-width: min-content;
+}
+.iml-ac-matrix-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.iml-ac-matrix-stream-hdr,
+.iml-ac-matrix-stream {
+  font-size: 7px;
+  font-weight: 700;
+  color: #0d1b2e;
+  display: flex;
+  align-items: center;
+  padding: 4px 3px;
+  background: #f1f5f9;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.iml-ac-matrix-la-hdr {
+  font-size: 6.5px;
+  font-weight: 700;
+  color: #fff;
+  background: #0d1b2e;
+  text-align: center;
+  padding: 4px 2px;
+  border-radius: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.iml-ac-matrix-la {
+  font-size: 7px;
+  font-weight: 700;
+  color: #0d1b2e;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+}
+.iml-ac-matrix-cell {
+  font-size: 7px;
+  font-weight: 700;
+  text-align: center;
+  padding: 4px 2px;
+  border-radius: 4px;
+  border: 1px solid #e2e8f0;
+  min-width: 28px;
+}
+.iml-analytics-card--chart .iml-analytics-card-value {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 18px;
+  font-size: 14px;
+}
+.iml-analytics-card--chart .iml-ac-spark span {
+  background: var(--iml-ac-accent, #2563eb);
+}
+.iml-ac-insights {
+  display: grid;
+  gap: 6px;
+}
+.iml-ac-insight {
+  background: #f0f9ff;
+  border-left: 3px solid #2563eb;
+  padding: 6px 10px;
+  font-size: 8px;
+  color: #0f172a;
+  border-radius: 0 6px 6px 0;
+}
+.iml-ac-insight strong { color: #1d4ed8; }
+.iml-ac-rank-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 8px;
+}
+.iml-ac-rank-block {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.iml-ac-rank-block-head {
+  background: #1e293b;
+  color: #fff;
+  font-size: 7px;
+  font-weight: 700;
+  padding: 4px 8px;
+  text-transform: uppercase;
+}
+.iml-ac-rank-block ol {
+  margin: 0;
+  padding: 6px 8px 6px 22px;
+  font-size: 7px;
+}
+.iml-ac-rank-block li { margin-bottom: 2px; }
+.iml-ac-chart-placeholder {
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 8px;
+  padding: 12px;
+  text-align: center;
+  font-size: 7px;
+  color: #64748b;
+  min-height: 48px;
+}
+.iml-analytics .small-note {
+  font-size: 7px;
+  color: #64748b;
+  margin: 6px 0 0;
+}
+@media print {
+  .iml-analytics { padding: 0 8px 10px; }
+  .iml-analytics-head {
+    background: #eee !important;
+    color: #000 !important;
+    border: 2px solid #000 !important;
+    page-break-after: avoid;
+  }
+  .iml-analytics-section { page-break-inside: avoid; }
+  .iml-analytics-card {
+    border: 1px solid #333 !important;
+    box-shadow: none !important;
+    page-break-inside: avoid;
+  }
+  .iml-analytics-card::before { background: #000 !important; }
+  .iml-analytics-card-value { color: #000 !important; }
+  .iml-analytics-table th { background: #eee !important; color: #000 !important; }
+  .iml-ac-perf-excellent, .iml-ac-perf-good, .iml-ac-perf-average, .iml-ac-perf-weak {
+    background: #f5f5f5 !important;
+    color: #000 !important;
+  }
+}
+.iml-ac-growth-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  min-height: 120px;
+  padding: 8px 4px;
+  margin: 8px 0;
+}
+.iml-ac-growth-bar {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 48px;
+}
+.iml-ac-growth-fill {
+  width: 100%;
+  max-width: 36px;
+  background: linear-gradient(180deg, #2563eb, #1d4ed8);
+  border-radius: 4px 4px 0 0;
+  min-height: 8px;
+}
+.iml-ac-growth-lbl, .iml-ac-growth-val {
+  font-size: 7px;
+  color: #64748b;
+  margin-top: 2px;
+  text-align: center;
+}
+.iml-ac-growth-table { width: 100%; margin-top: 8px; font-size: 8px; }
+.iml-ac-formative-note, .iml-ac-flag {
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  font-size: 8px;
+  color: #1e3a8a;
+  margin-bottom: 8px;
+}
+.iml-ac-narratives { font-size: 8px; }
+.iml-ac-narrative-block {
+  padding: 8px;
+  margin-bottom: 8px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  background: #f8fafc;
+}
+.iml-ac-uptake-head {
+  font-weight: 700;
+  color: #b45309;
+  margin: 10px 0 6px;
+  font-size: 8px;
+}
+.iml-ac-alert-critical td { background: #fef2f2; color: #991b1b; }
+.iml-ac-alert-warning td { background: #fffbeb; color: #92400e; }
+.iml-ac-section-sub {
+  font-weight: 700;
+  font-size: 8px;
+  margin: 10px 0 4px;
+  color: #334155;
+}
+.iml-ac-stream-la-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+.iml-ac-stream-la-block {
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #fff;
+}
+.iml-ac-stream-la-head {
+  background: #0d5e6e;
+  color: #fff;
+  font-size: 7px;
+  font-weight: 700;
+  padding: 4px 6px;
+  text-transform: uppercase;
+}
+.iml-ac-stream-la-table {
+  width: 100%;
+  font-size: 7px;
+}
+.iml-ac-stream-la-table th,
+.iml-ac-stream-la-table td {
+  padding: 3px 5px;
+  border-bottom: 1px solid #f1f5f9;
+}

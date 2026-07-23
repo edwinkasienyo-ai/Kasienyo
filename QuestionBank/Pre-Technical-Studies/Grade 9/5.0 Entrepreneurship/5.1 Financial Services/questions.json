@@ -1,0 +1,1242 @@
+{
+  "grade": "Grade 9",
+  "strand": "5.0 Entrepreneurship",
+  "sub_strand": "5.1 Financial Services",
+  "learning_area": "Pre-Technical Studies",
+  "section_a_count": 80,
+  "section_b_count": 45,
+  "section_a": [
+    {
+      "number": 1,
+      "stem": "Financial service: Banking",
+      "options": [
+        "Mobile money",
+        "SACCO",
+        "Insurance",
+        "Banking"
+      ],
+      "correct": "Banking",
+      "answer_letter": "D"
+    },
+    {
+      "number": 2,
+      "stem": "Financial service: Insurance",
+      "options": [
+        "SACCO",
+        "Mobile money",
+        "Banking",
+        "Insurance"
+      ],
+      "correct": "Insurance",
+      "answer_letter": "D"
+    },
+    {
+      "number": 3,
+      "stem": "Financial service: Mobile money",
+      "options": [
+        "Banking",
+        "Mobile money",
+        "Insurance",
+        "SACCO"
+      ],
+      "correct": "Mobile money",
+      "answer_letter": "B"
+    },
+    {
+      "number": 4,
+      "stem": "Financial service: SACCO",
+      "options": [
+        "Insurance",
+        "SACCO",
+        "Mobile money",
+        "Banking"
+      ],
+      "correct": "SACCO",
+      "answer_letter": "B"
+    },
+    {
+      "number": 5,
+      "stem": "In Pre-Technical Studies, financial service: Banking",
+      "options": [
+        "Banking",
+        "SACCO",
+        "Mobile money",
+        "Insurance"
+      ],
+      "correct": "Banking",
+      "answer_letter": "A"
+    },
+    {
+      "number": 6,
+      "stem": "In Pre-Technical Studies, financial service: Insurance",
+      "options": [
+        "Banking",
+        "Mobile money",
+        "Insurance",
+        "SACCO"
+      ],
+      "correct": "Insurance",
+      "answer_letter": "C"
+    },
+    {
+      "number": 7,
+      "stem": "In Pre-Technical Studies, financial service: Mobile money",
+      "options": [
+        "Mobile money",
+        "SACCO",
+        "Insurance",
+        "Banking"
+      ],
+      "correct": "Mobile money",
+      "answer_letter": "A"
+    },
+    {
+      "number": 8,
+      "stem": "In Pre-Technical Studies, financial service: SACCO",
+      "options": [
+        "Insurance",
+        "SACCO",
+        "Banking",
+        "Mobile money"
+      ],
+      "correct": "SACCO",
+      "answer_letter": "B"
+    },
+    {
+      "number": 9,
+      "stem": "During a practical lesson, financial service: Banking",
+      "options": [
+        "Insurance",
+        "SACCO",
+        "Banking",
+        "Mobile money"
+      ],
+      "correct": "Banking",
+      "answer_letter": "C"
+    },
+    {
+      "number": 10,
+      "stem": "During a practical lesson, financial service: Banking",
+      "options": [
+        "Mobile money",
+        "Insurance",
+        "Banking",
+        "SACCO"
+      ],
+      "correct": "Insurance",
+      "answer_letter": "B"
+    },
+    {
+      "number": 11,
+      "stem": "During a practical lesson, financial service: Insurance",
+      "options": [
+        "Insurance",
+        "SACCO",
+        "Mobile money",
+        "Banking"
+      ],
+      "correct": "Insurance",
+      "answer_letter": "A"
+    },
+    {
+      "number": 12,
+      "stem": "During a practical lesson, financial service: Insurance",
+      "options": [
+        "Insurance",
+        "Mobile money",
+        "SACCO",
+        "Banking"
+      ],
+      "correct": "Mobile money",
+      "answer_letter": "B"
+    },
+    {
+      "number": 13,
+      "stem": "During a practical lesson, financial service: Mobile money",
+      "options": [
+        "Insurance",
+        "SACCO",
+        "Banking",
+        "Mobile money"
+      ],
+      "correct": "Mobile money",
+      "answer_letter": "D"
+    },
+    {
+      "number": 14,
+      "stem": "During a practical lesson, financial service: Mobile money",
+      "options": [
+        "Banking",
+        "Insurance",
+        "SACCO",
+        "Mobile money"
+      ],
+      "correct": "Insurance",
+      "answer_letter": "B"
+    },
+    {
+      "number": 15,
+      "stem": "During a practical lesson, financial service: SACCO",
+      "options": [
+        "SACCO",
+        "Insurance",
+        "Banking",
+        "Mobile money"
+      ],
+      "correct": "SACCO",
+      "answer_letter": "A"
+    },
+    {
+      "number": 16,
+      "stem": "During a practical lesson, financial service: SACCO",
+      "options": [
+        "Insurance",
+        "Mobile money",
+        "Banking",
+        "SACCO"
+      ],
+      "correct": "Mobile money",
+      "answer_letter": "B"
+    },
+    {
+      "number": 17,
+      "stem": "According to CBC expectations, financial service: Banking",
+      "options": [
+        "Insurance",
+        "Mobile money",
+        "Banking",
+        "SACCO"
+      ],
+      "correct": "Banking",
+      "answer_letter": "C"
+    },
+    {
+      "number": 18,
+      "stem": "According to CBC expectations, financial service: Insurance",
+      "options": [
+        "Mobile money",
+        "Insurance",
+        "SACCO",
+        "Banking"
+      ],
+      "correct": "Insurance",
+      "answer_letter": "B"
+    },
+    {
+      "number": 19,
+      "stem": "According to CBC expectations, financial service: Mobile money",
+      "options": [
+        "Insurance",
+        "Banking",
+        "Mobile money",
+        "SACCO"
+      ],
+      "correct": "Mobile money",
+      "answer_letter": "C"
+    },
+    {
+      "number": 20,
+      "stem": "According to CBC expectations, financial service: SACCO",
+      "options": [
+        "SACCO",
+        "Insurance",
+        "Mobile money",
+        "Banking"
+      ],
+      "correct": "SACCO",
+      "answer_letter": "A"
+    },
+    {
+      "number": 21,
+      "stem": "Which statement is correct? financial service: Banking",
+      "options": [
+        "Insurance",
+        "SACCO",
+        "Mobile money",
+        "Banking"
+      ],
+      "correct": "Banking",
+      "answer_letter": "D"
+    },
+    {
+      "number": 22,
+      "stem": "Which statement is correct? financial service: Insurance",
+      "options": [
+        "Mobile money",
+        "Banking",
+        "SACCO",
+        "Insurance"
+      ],
+      "correct": "Insurance",
+      "answer_letter": "D"
+    },
+    {
+      "number": 23,
+      "stem": "Which statement is correct? financial service: Mobile money",
+      "options": [
+        "SACCO",
+        "Insurance",
+        "Banking",
+        "Mobile money"
+      ],
+      "correct": "Mobile money",
+      "answer_letter": "D"
+    },
+    {
+      "number": 24,
+      "stem": "Which statement is correct? financial service: SACCO",
+      "options": [
+        "Mobile money",
+        "Insurance",
+        "Banking",
+        "SACCO"
+      ],
+      "correct": "SACCO",
+      "answer_letter": "D"
+    },
+    {
+      "number": 25,
+      "stem": "financial service: Banking",
+      "options": [
+        "Banking",
+        "SACCO",
+        "Mobile money",
+        "Insurance"
+      ],
+      "correct": "Banking",
+      "answer_letter": "A"
+    },
+    {
+      "number": 26,
+      "stem": "financial service: Banking",
+      "options": [
+        "Insurance",
+        "Banking",
+        "SACCO",
+        "Mobile money"
+      ],
+      "correct": "SACCO",
+      "answer_letter": "C"
+    },
+    {
+      "number": 27,
+      "stem": "financial service: Insurance",
+      "options": [
+        "Banking",
+        "Insurance",
+        "Mobile money",
+        "SACCO"
+      ],
+      "correct": "Insurance",
+      "answer_letter": "B"
+    },
+    {
+      "number": 28,
+      "stem": "financial service: Insurance",
+      "options": [
+        "Mobile money",
+        "Banking",
+        "Insurance",
+        "SACCO"
+      ],
+      "correct": "Banking",
+      "answer_letter": "B"
+    },
+    {
+      "number": 29,
+      "stem": "financial service: Mobile money",
+      "options": [
+        "Banking",
+        "Insurance",
+        "Mobile money",
+        "SACCO"
+      ],
+      "correct": "Mobile money",
+      "answer_letter": "C"
+    },
+    {
+      "number": 30,
+      "stem": "financial service: Mobile money",
+      "options": [
+        "Insurance",
+        "Banking",
+        "SACCO",
+        "Mobile money"
+      ],
+      "correct": "Insurance",
+      "answer_letter": "A"
+    },
+    {
+      "number": 31,
+      "stem": "financial service: SACCO",
+      "options": [
+        "Banking",
+        "SACCO",
+        "Insurance",
+        "Mobile money"
+      ],
+      "correct": "SACCO",
+      "answer_letter": "B"
+    },
+    {
+      "number": 32,
+      "stem": "financial service: SACCO",
+      "options": [
+        "Mobile money",
+        "Insurance",
+        "Banking",
+        "SACCO"
+      ],
+      "correct": "Banking",
+      "answer_letter": "C"
+    },
+    {
+      "number": 33,
+      "stem": "In Pre-Technical Studies, financial service: Banking",
+      "options": [
+        "SACCO",
+        "Insurance",
+        "Banking",
+        "Mobile money"
+      ],
+      "correct": "Banking",
+      "answer_letter": "C"
+    },
+    {
+      "number": 34,
+      "stem": "In Pre-Technical Studies, financial service: Insurance",
+      "options": [
+        "Banking",
+        "SACCO",
+        "Mobile money",
+        "Insurance"
+      ],
+      "correct": "Insurance",
+      "answer_letter": "D"
+    },
+    {
+      "number": 35,
+      "stem": "In Pre-Technical Studies, financial service: Mobile money",
+      "options": [
+        "SACCO",
+        "Mobile money",
+        "Banking",
+        "Insurance"
+      ],
+      "correct": "Mobile money",
+      "answer_letter": "B"
+    },
+    {
+      "number": 36,
+      "stem": "In Pre-Technical Studies, financial service: SACCO",
+      "options": [
+        "Banking",
+        "SACCO",
+        "Insurance",
+        "Mobile money"
+      ],
+      "correct": "SACCO",
+      "answer_letter": "B"
+    },
+    {
+      "number": 37,
+      "stem": "During a practical lesson, financial service: Insurance",
+      "options": [
+        "SACCO",
+        "Banking",
+        "Insurance",
+        "Mobile money"
+      ],
+      "correct": "Insurance",
+      "answer_letter": "C"
+    },
+    {
+      "number": 38,
+      "stem": "During a practical lesson, financial service: Mobile money",
+      "options": [
+        "Mobile money",
+        "Insurance",
+        "Banking",
+        "SACCO"
+      ],
+      "correct": "Mobile money",
+      "answer_letter": "A"
+    },
+    {
+      "number": 39,
+      "stem": "During a practical lesson, financial service: SACCO",
+      "options": [
+        "Mobile money",
+        "Banking",
+        "Insurance",
+        "SACCO"
+      ],
+      "correct": "SACCO",
+      "answer_letter": "D"
+    },
+    {
+      "number": 40,
+      "stem": "According to CBC expectations, financial service: Banking",
+      "options": [
+        "Mobile money",
+        "SACCO",
+        "Insurance",
+        "Banking"
+      ],
+      "correct": "Banking",
+      "answer_letter": "D"
+    },
+    {
+      "number": 41,
+      "stem": "According to CBC expectations, financial service: Banking",
+      "options": [
+        "Banking",
+        "Insurance",
+        "Mobile money",
+        "SACCO"
+      ],
+      "correct": "Insurance",
+      "answer_letter": "B"
+    },
+    {
+      "number": 42,
+      "stem": "According to CBC expectations, financial service: Insurance",
+      "options": [
+        "Mobile money",
+        "Banking",
+        "Insurance",
+        "SACCO"
+      ],
+      "correct": "Insurance",
+      "answer_letter": "C"
+    },
+    {
+      "number": 43,
+      "stem": "According to CBC expectations, financial service: Insurance",
+      "options": [
+        "Banking",
+        "Insurance",
+        "Mobile money",
+        "SACCO"
+      ],
+      "correct": "Mobile money",
+      "answer_letter": "C"
+    },
+    {
+      "number": 44,
+      "stem": "According to CBC expectations, financial service: Mobile money",
+      "options": [
+        "SACCO",
+        "Banking",
+        "Mobile money",
+        "Insurance"
+      ],
+      "correct": "Mobile money",
+      "answer_letter": "C"
+    },
+    {
+      "number": 45,
+      "stem": "According to CBC expectations, financial service: Mobile money",
+      "options": [
+        "Insurance",
+        "Banking",
+        "SACCO",
+        "Mobile money"
+      ],
+      "correct": "SACCO",
+      "answer_letter": "C"
+    },
+    {
+      "number": 46,
+      "stem": "According to CBC expectations, financial service: SACCO",
+      "options": [
+        "Insurance",
+        "Mobile money",
+        "SACCO",
+        "Banking"
+      ],
+      "correct": "SACCO",
+      "answer_letter": "C"
+    },
+    {
+      "number": 47,
+      "stem": "According to CBC expectations, financial service: SACCO",
+      "options": [
+        "Mobile money",
+        "Banking",
+        "Insurance",
+        "SACCO"
+      ],
+      "correct": "Banking",
+      "answer_letter": "B"
+    },
+    {
+      "number": 48,
+      "stem": "Which statement is correct? financial service: Banking",
+      "options": [
+        "Banking",
+        "Mobile money",
+        "SACCO",
+        "Insurance"
+      ],
+      "correct": "Banking",
+      "answer_letter": "A"
+    },
+    {
+      "number": 49,
+      "stem": "Which statement is correct? financial service: Insurance",
+      "options": [
+        "Insurance",
+        "SACCO",
+        "Mobile money",
+        "Banking"
+      ],
+      "correct": "Insurance",
+      "answer_letter": "A"
+    },
+    {
+      "number": 50,
+      "stem": "Which statement is correct? financial service: Mobile money",
+      "options": [
+        "Insurance",
+        "Mobile money",
+        "SACCO",
+        "Banking"
+      ],
+      "correct": "Mobile money",
+      "answer_letter": "B"
+    },
+    {
+      "number": 51,
+      "stem": "Which statement is correct? financial service: SACCO",
+      "options": [
+        "Mobile money",
+        "Insurance",
+        "SACCO",
+        "Banking"
+      ],
+      "correct": "SACCO",
+      "answer_letter": "C"
+    },
+    {
+      "number": 52,
+      "stem": "financial service: Banking",
+      "options": [
+        "Banking",
+        "SACCO",
+        "Insurance",
+        "Mobile money"
+      ],
+      "correct": "Banking",
+      "answer_letter": "A"
+    },
+    {
+      "number": 53,
+      "stem": "financial service: Insurance",
+      "options": [
+        "Banking",
+        "SACCO",
+        "Mobile money",
+        "Insurance"
+      ],
+      "correct": "Insurance",
+      "answer_letter": "D"
+    },
+    {
+      "number": 54,
+      "stem": "financial service: Mobile money",
+      "options": [
+        "Banking",
+        "Mobile money",
+        "Insurance",
+        "SACCO"
+      ],
+      "correct": "Mobile money",
+      "answer_letter": "B"
+    },
+    {
+      "number": 55,
+      "stem": "financial service: SACCO",
+      "options": [
+        "Mobile money",
+        "Banking",
+        "Insurance",
+        "SACCO"
+      ],
+      "correct": "SACCO",
+      "answer_letter": "D"
+    },
+    {
+      "number": 56,
+      "stem": "In Pre-Technical Studies, financial service: Banking",
+      "options": [
+        "Banking",
+        "Mobile money",
+        "Insurance",
+        "SACCO"
+      ],
+      "correct": "Banking",
+      "answer_letter": "A"
+    },
+    {
+      "number": 57,
+      "stem": "In Pre-Technical Studies, financial service: Insurance",
+      "options": [
+        "SACCO",
+        "Insurance",
+        "Banking",
+        "Mobile money"
+      ],
+      "correct": "Insurance",
+      "answer_letter": "B"
+    },
+    {
+      "number": 58,
+      "stem": "In Pre-Technical Studies, financial service: Insurance",
+      "options": [
+        "Insurance",
+        "Banking",
+        "SACCO",
+        "Mobile money"
+      ],
+      "correct": "Banking",
+      "answer_letter": "B"
+    },
+    {
+      "number": 59,
+      "stem": "In Pre-Technical Studies, financial service: Mobile money",
+      "options": [
+        "Mobile money",
+        "Insurance",
+        "SACCO",
+        "Banking"
+      ],
+      "correct": "Mobile money",
+      "answer_letter": "A"
+    },
+    {
+      "number": 60,
+      "stem": "In Pre-Technical Studies, financial service: Mobile money",
+      "options": [
+        "Banking",
+        "Insurance",
+        "SACCO",
+        "Mobile money"
+      ],
+      "correct": "Insurance",
+      "answer_letter": "B"
+    },
+    {
+      "number": 61,
+      "stem": "In Pre-Technical Studies, financial service: SACCO",
+      "options": [
+        "Banking",
+        "Mobile money",
+        "Insurance",
+        "SACCO"
+      ],
+      "correct": "SACCO",
+      "answer_letter": "D"
+    },
+    {
+      "number": 62,
+      "stem": "In Pre-Technical Studies, financial service: SACCO",
+      "options": [
+        "Mobile money",
+        "Banking",
+        "Insurance",
+        "SACCO"
+      ],
+      "correct": "Banking",
+      "answer_letter": "B"
+    },
+    {
+      "number": 63,
+      "stem": "During a practical lesson, financial service: Banking",
+      "options": [
+        "Insurance",
+        "SACCO",
+        "Mobile money",
+        "Banking"
+      ],
+      "correct": "Banking",
+      "answer_letter": "D"
+    },
+    {
+      "number": 64,
+      "stem": "During a practical lesson, financial service: Insurance",
+      "options": [
+        "Mobile money",
+        "Banking",
+        "SACCO",
+        "Insurance"
+      ],
+      "correct": "Insurance",
+      "answer_letter": "D"
+    },
+    {
+      "number": 65,
+      "stem": "During a practical lesson, financial service: Mobile money",
+      "options": [
+        "Banking",
+        "Insurance",
+        "Mobile money",
+        "SACCO"
+      ],
+      "correct": "Mobile money",
+      "answer_letter": "C"
+    },
+    {
+      "number": 66,
+      "stem": "During a practical lesson, financial service: SACCO",
+      "options": [
+        "Insurance",
+        "Mobile money",
+        "SACCO",
+        "Banking"
+      ],
+      "correct": "SACCO",
+      "answer_letter": "C"
+    },
+    {
+      "number": 67,
+      "stem": "According to CBC expectations, financial service: Banking",
+      "options": [
+        "Mobile money",
+        "Banking",
+        "SACCO",
+        "Insurance"
+      ],
+      "correct": "Banking",
+      "answer_letter": "B"
+    },
+    {
+      "number": 68,
+      "stem": "According to CBC expectations, financial service: Insurance",
+      "options": [
+        "Insurance",
+        "Mobile money",
+        "Banking",
+        "SACCO"
+      ],
+      "correct": "Insurance",
+      "answer_letter": "A"
+    },
+    {
+      "number": 69,
+      "stem": "According to CBC expectations, financial service: Mobile money",
+      "options": [
+        "Insurance",
+        "SACCO",
+        "Mobile money",
+        "Banking"
+      ],
+      "correct": "Mobile money",
+      "answer_letter": "C"
+    },
+    {
+      "number": 70,
+      "stem": "According to CBC expectations, financial service: SACCO",
+      "options": [
+        "SACCO",
+        "Banking",
+        "Insurance",
+        "Mobile money"
+      ],
+      "correct": "SACCO",
+      "answer_letter": "A"
+    },
+    {
+      "number": 71,
+      "stem": "Which statement is correct? financial service: Banking",
+      "options": [
+        "Insurance",
+        "Banking",
+        "SACCO",
+        "Mobile money"
+      ],
+      "correct": "Banking",
+      "answer_letter": "B"
+    },
+    {
+      "number": 72,
+      "stem": "Which statement is correct? financial service: Banking",
+      "options": [
+        "Mobile money",
+        "Banking",
+        "Insurance",
+        "SACCO"
+      ],
+      "correct": "Insurance",
+      "answer_letter": "C"
+    },
+    {
+      "number": 73,
+      "stem": "Which statement is correct? financial service: Insurance",
+      "options": [
+        "Mobile money",
+        "Insurance",
+        "SACCO",
+        "Banking"
+      ],
+      "correct": "Insurance",
+      "answer_letter": "B"
+    },
+    {
+      "number": 74,
+      "stem": "Which statement is correct? financial service: Insurance",
+      "options": [
+        "SACCO",
+        "Mobile money",
+        "Insurance",
+        "Banking"
+      ],
+      "correct": "Mobile money",
+      "answer_letter": "B"
+    },
+    {
+      "number": 75,
+      "stem": "Which statement is correct? financial service: Mobile money",
+      "options": [
+        "Banking",
+        "SACCO",
+        "Insurance",
+        "Mobile money"
+      ],
+      "correct": "Mobile money",
+      "answer_letter": "D"
+    },
+    {
+      "number": 76,
+      "stem": "Which statement is correct? financial service: Mobile money",
+      "options": [
+        "Insurance",
+        "SACCO",
+        "Banking",
+        "Mobile money"
+      ],
+      "correct": "Insurance",
+      "answer_letter": "A"
+    },
+    {
+      "number": 77,
+      "stem": "Which statement is correct? financial service: SACCO",
+      "options": [
+        "SACCO",
+        "Banking",
+        "Insurance",
+        "Mobile money"
+      ],
+      "correct": "SACCO",
+      "answer_letter": "A"
+    },
+    {
+      "number": 78,
+      "stem": "Which statement is correct? financial service: SACCO",
+      "options": [
+        "Insurance",
+        "Banking",
+        "Mobile money",
+        "SACCO"
+      ],
+      "correct": "Mobile money",
+      "answer_letter": "C"
+    },
+    {
+      "number": 79,
+      "stem": "financial service: Banking",
+      "options": [
+        "Banking",
+        "Insurance",
+        "Mobile money",
+        "SACCO"
+      ],
+      "correct": "Banking",
+      "answer_letter": "A"
+    },
+    {
+      "number": 80,
+      "stem": "financial service: Insurance",
+      "options": [
+        "SACCO",
+        "Insurance",
+        "Mobile money",
+        "Banking"
+      ],
+      "correct": "Insurance",
+      "answer_letter": "B"
+    }
+  ],
+  "section_b": [
+    {
+      "number": 1,
+      "stem": "Explain mobile money service. (2 marks)",
+      "marks": 2,
+      "model_answer": "Electronic transfer and payments using registered SIM/account."
+    },
+    {
+      "number": 2,
+      "stem": "Explain key concepts in 5.1 Financial Services. (3 marks)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 3,
+      "stem": "List three facts learners should know about 5.1 Financial Services. (3 marks)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 4,
+      "stem": "Describe one practical activity for 5.1 Financial Services. (2 marks)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 5,
+      "stem": "State two assessment strategies for 5.1 Financial Services. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 6,
+      "stem": "Give two real-life applications of 5.1 Financial Services. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 7,
+      "stem": "Outline two safety practices related to 5.1 Financial Services. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 8,
+      "stem": "Explain mobile money service. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "Electronic transfer and payments using registered SIM/account."
+    },
+    {
+      "number": 9,
+      "stem": "Explain key concepts in 5.1 Financial Services. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 10,
+      "stem": "List three facts learners should know about 5.1 Financial Services. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 11,
+      "stem": "Describe one practical activity for 5.1 Financial Services. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 12,
+      "stem": "State two assessment strategies for 5.1 Financial Services. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 13,
+      "stem": "Give two real-life applications of 5.1 Financial Services. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 14,
+      "stem": "Outline two safety practices related to 5.1 Financial Services. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 15,
+      "stem": "Explain mobile money service. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "Electronic transfer and payments using registered SIM/account."
+    },
+    {
+      "number": 16,
+      "stem": "Explain key concepts in 5.1 Financial Services. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 17,
+      "stem": "List three facts learners should know about 5.1 Financial Services. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 18,
+      "stem": "Describe one practical activity for 5.1 Financial Services. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 19,
+      "stem": "State two assessment strategies for 5.1 Financial Services. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 20,
+      "stem": "Give two real-life applications of 5.1 Financial Services. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 21,
+      "stem": "Outline two safety practices related to 5.1 Financial Services. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 22,
+      "stem": "Explain mobile money service. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "Electronic transfer and payments using registered SIM/account."
+    },
+    {
+      "number": 23,
+      "stem": "Explain key concepts in 5.1 Financial Services. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 24,
+      "stem": "List three facts learners should know about 5.1 Financial Services. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 25,
+      "stem": "Describe one practical activity for 5.1 Financial Services. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 26,
+      "stem": "State two assessment strategies for 5.1 Financial Services. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 27,
+      "stem": "Give two real-life applications of 5.1 Financial Services. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 28,
+      "stem": "Outline two safety practices related to 5.1 Financial Services. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 29,
+      "stem": "Explain mobile money service. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "Electronic transfer and payments using registered SIM/account."
+    },
+    {
+      "number": 30,
+      "stem": "Explain key concepts in 5.1 Financial Services. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 31,
+      "stem": "List three facts learners should know about 5.1 Financial Services. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 32,
+      "stem": "Describe one practical activity for 5.1 Financial Services. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 33,
+      "stem": "State two assessment strategies for 5.1 Financial Services. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 34,
+      "stem": "Give two real-life applications of 5.1 Financial Services. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 35,
+      "stem": "Outline two safety practices related to 5.1 Financial Services. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 36,
+      "stem": "Explain mobile money service. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "Electronic transfer and payments using registered SIM/account."
+    },
+    {
+      "number": 37,
+      "stem": "Explain key concepts in 5.1 Financial Services. (3 marks — item 6)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 38,
+      "stem": "List three facts learners should know about 5.1 Financial Services. (3 marks — item 6)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 39,
+      "stem": "Describe one practical activity for 5.1 Financial Services. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 40,
+      "stem": "State two assessment strategies for 5.1 Financial Services. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 41,
+      "stem": "Give two real-life applications of 5.1 Financial Services. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 42,
+      "stem": "Outline two safety practices related to 5.1 Financial Services. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 43,
+      "stem": "Explain mobile money service. (2 marks — item 7)",
+      "marks": 2,
+      "model_answer": "Electronic transfer and payments using registered SIM/account."
+    },
+    {
+      "number": 44,
+      "stem": "Explain key concepts in 5.1 Financial Services. (3 marks — item 7)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 45,
+      "stem": "List three facts learners should know about 5.1 Financial Services. (3 marks — item 7)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    }
+  ]
+}

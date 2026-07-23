@@ -1,0 +1,32 @@
+# THE-IMIS — Full deploy rev209 (localhost verified first)
+# VPS: ssh root@46.202.135.220
+# Path: /var/www/imis
+
+cd /var/www/imis
+
+# --- From Windows (PowerShell), copy TO server then into container ---
+# scp -r "public" root@46.202.135.220:/var/www/imis/
+# scp "src/app.js" root@46.202.135.220:/var/www/imis/src/
+# scp "src/config/constants.js" root@46.202.135.220:/var/www/imis/src/config/
+
+# --- On VPS ---
+docker cp src/app.js imis_app:/app/src/app.js
+docker cp src/config/constants.js imis_app:/app/src/config/constants.js
+docker cp public/. imis_app:/app/public/
+
+docker compose -f docker-compose.prod.yml restart app
+sleep 25
+
+docker logs imis_app --tail 50
+docker exec imis_app wget -qO- http://127.0.0.1:5002/api/health 2>/dev/null | head -c 400
+echo ""
+
+# Site timeout (ERR_CONNECTION_TIMED_OUT) — check host, not only app:
+systemctl status nginx --no-pager
+curl -sI http://127.0.0.1/ | head -5
+ufw status 2>/dev/null || true
+docker ps --filter name=imis
+
+# Browser: Ctrl+Shift+R
+# Footer bundle: rev209-exam-full
+# dashboard.js?v=219  main.js?v=219  theimis-login.css?v=218

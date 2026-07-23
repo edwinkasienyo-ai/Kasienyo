@@ -1,0 +1,30 @@
+## IMIS private SMS relay (android-sms-gateway server)
+## Copied to /opt/sms-relay/config.yml by setup-sms-relay-vps.sh
+
+gateway:
+  mode: private
+  private_token: "REPLACE_PRIVATE_TOKEN"
+  upstream_url: https://api.sms-gate.app/upstream/v1
+
+database:
+  host: imis_db
+  port: 3306
+  user: smsrelay
+  password: "REPLACE_DB_PASSWORD"
+  database: sms_gateway
+  timezone: UTC
+
+http:
+  listen: 0.0.0.0:3000
+  proxies:
+    - "127.0.0.1"
+    - "172.16.0.0/12"
+  api:
+    host: www.theimis.com
+    path: /api
+
+cache:
+  url: memory://
+
+pubsub:
+  url: memory://

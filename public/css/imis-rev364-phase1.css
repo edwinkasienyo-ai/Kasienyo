@@ -1,0 +1,77 @@
+/* Hide legacy enterprise filter shell on rev348/349 workflow tabs */
+.imis-exam-phase-standalone--workflow .imis-exam-os__filters,
+.imis-exam-phase-standalone--workflow .imis-exam-os-filters,
+.imis-exam-phase-module .imis-exam-os__filters {
+  display: none !important;
+}
+
+   Loaded last so these rules win without !important wars where avoidable. */
+
+/* ── 1. Remove the duplicate white runtime clock on the meta row ──
+   The live date/time now lives on the welcome line next to the developer name.
+   The meta-row clock is redundant, so keep it permanently hidden. */
+.dashboard-header-meta #dashboardRuntimeClock,
+.imis-header__row--meta #dashboardRuntimeClock {
+  display: none !important;
+}
+
+/* ── 2. Header utility icons: shorter vertically, label beside the icon ──
+   Previously the icon + caption stacked vertically (tall pills). Lay them out
+   horizontally so the buttons grow sideways, never downward. */
+.imis-header__right--labeled .imis-header__icon-btn[data-header-label] {
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  min-height: 22px !important;
+  max-height: 24px !important;
+  height: 24px !important;
+  padding: 0 8px !important;
+  border-radius: 12px !important;
+}
+
+.imis-header__right--labeled .imis-header__icon-btn[data-header-label] i {
+  font-size: 12px !important;
+  line-height: 1 !important;
+}
+
+.imis-header__right--labeled .imis-header__icon-btn[data-header-label]::after {
+  margin-top: 0 !important;
+  font-size: 8px !important;
+  line-height: 1 !important;
+}
+
+/* Profile button stays compact and circular; the "E" initial is gone (icon only). */
+.imis-header__right--labeled .imis-header__icon-btn--profile {
+  flex-direction: row !important;
+  min-height: 22px !important;
+  max-height: 24px !important;
+  height: 24px !important;
+  padding: 0 !important;
+  width: 24px !important;
+  min-width: 24px !important;
+  border-radius: 50% !important;
+}
+.imis-header__profile-initial { display: none !important; }
+
+/* ── 3. Exam registration ribbon must blink while the window is open ── */
+@keyframes imisExamRegBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+@keyframes imisExamRegDotPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.5); opacity: 0.4; }
+}
+.exam-registration-ribbon.exam-registration-ribbon--open {
+  animation: imisExamRegBlink 1.1s ease-in-out infinite;
+}
+.exam-registration-ribbon.exam-registration-ribbon--open .admission-alert-ribbon__dot {
+  animation: imisExamRegDotPulse 1.1s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .exam-registration-ribbon.exam-registration-ribbon--open,
+  .exam-registration-ribbon.exam-registration-ribbon--open .admission-alert-ribbon__dot {
+    animation: none;
+  }
+}

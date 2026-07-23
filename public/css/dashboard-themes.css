@@ -1,0 +1,73 @@
+/* ============================================================
+   IMIS DASHBOARD DESIGN TOKENS
+   Do not modify these values. All dashboard colours derive
+   from these tokens.
+   ============================================================ */
+
+:root {
+  /* Brand */
+  --imis-navy:        #0f3860;
+  --imis-navy-dark:   #0a2645;
+  --imis-navy-deep:   #0d1b2e;
+  --imis-gold:        #d4af37;
+  --imis-gold-light:  #f9e07a;
+  --imis-gold-dim:    rgba(212,175,55,0.15);
+
+  /* Status */
+  --imis-green:       #5db87a;
+  --imis-green-dark:  #16A34A;
+  --imis-amber:       #e07b3a;
+  --imis-red:         #e05555;
+  --imis-red-dark:    #E24B4A;
+  --imis-blue:        #5b8fc9;
+  --imis-blue-dark:   #185FA5;
+  --imis-teal:        #0D5E6E;
+  --imis-teal-light:  #40c9a2;
+
+  /* Portal themes */
+  --portal-institution-bg:    #0f3860;
+  --portal-institution-card:  #1a4a7a;
+  --portal-institution-text:  #8ab0cc;
+
+  --portal-teacher-bg:        #0d3040;
+  --portal-teacher-card:      #1a4d5c;
+  --portal-teacher-accent:    #40c9a2;
+  --portal-teacher-text:      #7ab8c8;
+
+  --portal-tsc-bg:            #1a2744;
+  --portal-tsc-card:          #243050;
+  --portal-tsc-accent:        #ffa500;
+  --portal-tsc-text:          #8a9cc8;
+
+  --portal-moe-bg:            #1c2340;
+  --portal-moe-card:          #283060;
+  --portal-moe-accent:        #4ecdc4;
+  --portal-moe-text:          #8a9cc8;
+
+  --portal-finance-bg:        #1a2e1a;
+  --portal-finance-card:      #243524;
+  --portal-finance-accent:    #5db87a;
+  --portal-finance-text:      #7ab87a;
+
+  --portal-hr-bg:             #2c1a2e;
+  --portal-hr-card:           #3d2440;
+  --portal-hr-accent:         #c77dff;
+  --portal-hr-text:           #b89ac8;
+
+  --portal-bom-header:        #2c3e50;
+
+  --portal-learner-bg:        #12203a;
+  --portal-learner-card:      #1a3050;
+  --portal-learner-accent:    #4fc3f7;
+  --portal-learner-text:      #7ab8cc;
+
+  --portal-sp-bg:             #1a1f2e;
+  --portal-sp-card:           #242b3d;
+  --portal-sp-accent:         #ffa500;
+  --portal-sp-text:           #8a9cc8;
+
+  --portal-enterprise-bg:     #0a1020;
+  --portal-enterprise-card:   #141e30;
+  --portal-enterprise-accent: #d4af37;
+  --portal-enterprise-text:   #8a9cc8;
+}

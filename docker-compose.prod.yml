@@ -1,11 +1,13 @@
-version: "3.9"
-
-# rev54 production stack: app + MySQL + nginx (TLS termination) on a single VPS.
-# Bring up with:  docker compose -f docker-compose.prod.yml up -d --build
+# Production Docker stack: app + MySQL + Redis + nginx.
+# Bring up:  docker compose -f docker-compose.prod.yml up -d --build
+# Safe reload (preserve volumes): docker compose -f docker-compose.prod.yml up -d --no-recreate
 #
-# Required .env keys (see HOSTING.md for full list):
-#   MYSQL_ROOT_PASSWORD, IMIS_DB_PASS, JWT_SECRET, OPENAI_API_KEY,
-#   SMTP_*, TWILIO_*, AT_*, IMIS_DOMAIN, IIMS_BUILD_STAMP
+# Port modes (set USE_HOST_SSL=1 in .env or run ENABLE-HTTPS-NOW.sh):
+#   Default:     nginx "80:80"           - Docker serves HTTP directly (no host SSL)
+#   USE_HOST_SSL=1: nginx "127.0.0.1:8080:80" - host nginx on :80/:443 terminates TLS
+#                     (deploy/nginx-host-ssl-proxy.conf + certbot)
+#
+# Required .env keys: MYSQL_ROOT_PASSWORD, IMIS_DB_PASS, JWT_SECRET, REDIS_URL (optional override)
 
 services:
   app:
@@ -16,32 +18,45 @@ services:
     env_file: .env
     environment:
       NODE_ENV: production
+      HOST: "0.0.0.0"
+      PORT: "5002"
+      FORCE_HTTPS: "${FORCE_HTTPS:-false}"
+      FRONTEND_ORIGIN: "${FRONTEND_ORIGIN:-http://46.202.135.220}"
       DB_HOST: db
+      DATABASE_HOST: db
       DB_PORT: "3306"
       DB_USER: imis_app
-      DB_PASS: "${IMIS_DB_PASS:-change-me}"
+      DB_PASS: "${DB_PASS:-${IMIS_DB_PASS:-change-me}}"
       DB_NAME: iims_school_system
       IIMS_CSRF_ENABLED: "true"
       IIMS_APPROVAL_GATE: "true"
       IIMS_AI_QUEUE_BACKEND: "redis"
       REDIS_URL: "redis://redis:6379"
+      REDIS_OP_TIMEOUT_MS: "${REDIS_OP_TIMEOUT_MS:-2000}"
       AI_QUEUE_NAME: "imis-ai"
     depends_on:
       db:
         condition: service_healthy
       redis:
-        condition: service_started
+        condition: service_healthy
     expose:
       - "5002"
     volumes:
       - ./uploads:/app/uploads
       - ./logs:/app/logs
+      # public/ hotfixes: use scripts/sync-public-into-docker-on-vps.sh (do not mount ./public here — incomplete host copy breaks health)
+    networks:
+      - imis_network
     healthcheck:
-      test: ["CMD", "wget", "--quiet", "--tries=1", "-O", "-", "http://127.0.0.1:5002/api/health"]
+      test:
+        [
+          "CMD-SHELL",
+          "wget -q -O- http://127.0.0.1:5002/api/health/live >/dev/null 2>&1 || wget -q -O- http://127.0.0.1:5002/ >/dev/null 2>&1 || exit 1",
+        ]
       interval: 30s
-      timeout: 5s
-      retries: 5
-      start_period: 30s
+      timeout: 15s
+      retries: 6
+      start_period: 90s
 
   db:
     image: mysql:8.4
@@ -51,16 +66,20 @@ services:
       MYSQL_ROOT_PASSWORD: "${MYSQL_ROOT_PASSWORD:-change-me}"
       MYSQL_DATABASE: iims_school_system
       MYSQL_USER: imis_app
-      MYSQL_PASSWORD: "${IMIS_DB_PASS:-change-me}"
+      MYSQL_PASSWORD: "${IMIS_DB_PASS:-${DB_PASS:-change-me}}"
     command:
-      - --default-authentication-plugin=caching_sha2_password
-      - --innodb-buffer-pool-size=512M
+      - --innodb-buffer-pool-size=${MYSQL_INNODB_BUFFER_POOL:-768M}
       - --max-connections=200
+      - --innodb-flush-log-at-trx-commit=2
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
     volumes:
       - imis_db_data:/var/lib/mysql
       - ./sql/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    networks:
+      - imis_network
     healthcheck:
-      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p\"$$MYSQL_ROOT_PASSWORD\""]
+      test: ["CMD-SHELL", "mysql -h localhost -uroot -p\"$$MYSQL_ROOT_PASSWORD\" -e \"SELECT 1\" >/dev/null 2>&1 || exit 1"]
       interval: 15s
       timeout: 5s
       retries: 8
@@ -73,20 +92,39 @@ services:
     command: ["redis-server", "--appendonly", "yes", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
     volumes:
       - imis_redis_data:/data
+    networks:
+      - imis_network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
 
   nginx:
     image: nginx:1.27-alpine
     container_name: imis_nginx
     restart: unless-stopped
     depends_on:
-      - app
+      app:
+        condition: service_started
     ports:
-      - "80:80"
-      - "443:443"
+      # Default: "80:80". After ENABLE-HTTPS-NOW.sh (USE_HOST_SSL=1): "127.0.0.1:8080:80"
+      - "${NGINX_PORT_BIND:-80:80}"
     volumes:
-      - ./scripts/nginx-imis.conf:/etc/nginx/conf.d/default.conf:ro
-      - ./scripts/letsencrypt:/etc/letsencrypt:ro
-      - ./scripts/letsencrypt-www:/var/www/certbot:ro
+      - ./deploy/nginx-docker.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      - imis_network
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O- http://127.0.0.1/api/health/live >/dev/null 2>&1 || exit 1"]
+      interval: 30s
+      timeout: 15s
+      retries: 6
+      start_period: 90s
+
+networks:
+  imis_network:
+    driver: bridge
 
 volumes:
   imis_db_data:

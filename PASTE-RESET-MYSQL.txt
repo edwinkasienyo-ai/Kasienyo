@@ -1,0 +1,51 @@
+# IMIS MySQL auth reset — Hostinger Web Terminal
+# Paste the block below as ONE unit (or line-by-line). NEVER use source .env or ${DB_PASS} alone.
+# Requires: cd /var/www/imis && .env with DB_PASS, IMIS_DB_PASS, MYSQL_ROOT_PASSWORD
+#
+# MySQL 8.4: use IDENTIFIED BY only (default caching_sha2_password; mysql_native_password removed).
+# CRITICAL (MySQL 8 skip-grant-tables): FLUSH PRIVILEGES re-enables authentication.
+# Each `docker exec ... mysql` is a NEW client session. After FLUSH, root without password
+# gets ERROR 1045 — so FLUSH + ALTER/CREATE/GRANT + final FLUSH MUST be ONE -e string.
+
+cd /var/www/imis
+
+DB_PASS="$(grep -E '^DB_PASS=' .env 2>/dev/null | cut -d= -f2- | tr -d ' \r')"
+IMIS_DB_PASS="$(grep -E '^IMIS_DB_PASS=' .env 2>/dev/null | cut -d= -f2- | tr -d ' \r')"
+MYSQL_ROOT_PASSWORD="$(grep -E '^MYSQL_ROOT_PASSWORD=' .env 2>/dev/null | cut -d= -f2- | tr -d ' \r')"
+DB_USER="$(grep -E '^DB_USER=' .env 2>/dev/null | cut -d= -f2- | tr -d ' \r')"
+DB_NAME="iims_school_system"
+DB_VOLUME="imis_imis_db_data"
+RECOVERY="imis_mysql_recovery"
+
+[ -z "$DB_PASS" ] && DB_PASS="$IMIS_DB_PASS"
+[ -z "$DB_USER" ] && DB_USER="imis_app"
+
+echo "=== password lengths (grep+cut from .env) ==="
+echo "DB_PASS=${#DB_PASS} chars"
+echo "IMIS_DB_PASS=${#IMIS_DB_PASS} chars"
+echo "MYSQL_ROOT_PASSWORD=${#MYSQL_ROOT_PASSWORD} chars"
+[ "${#DB_PASS}" -eq 0 ] || [ "${#MYSQL_ROOT_PASSWORD}" -eq 0 ] && echo "ABORT: empty password — fix .env" && exit 1
+
+docker compose -f docker-compose.prod.yml stop app nginx db 2>/dev/null || true
+docker stop imis_db 2>/dev/null || true
+docker rm -f "$RECOVERY" 2>/dev/null || true
+
+docker run -d --name "$RECOVERY" -v "${DB_VOLUME}:/var/lib/mysql" mysql:8.4 --skip-grant-tables --skip-networking --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+
+echo "Waiting for recovery MySQL..."
+for i in $(seq 1 45); do docker exec "$RECOVERY" mysql -uroot -e "SELECT 1" >/dev/null 2>&1 && echo "ready after $((i*2))s" && break; sleep 2; done
+docker exec "$RECOVERY" mysql -uroot -e "SELECT 1" || { echo "ABORT: recovery not ready — container left running"; exit 1; }
+
+docker exec "$RECOVERY" mysql -uroot -e "FLUSH PRIVILEGES; DROP USER IF EXISTS '${DB_USER}'@'%'; DROP USER IF EXISTS '${DB_USER}'@'localhost'; DROP USER IF EXISTS 'root'@'%'; ALTER USER IF EXISTS 'root'@'localhost' IDENTIFIED BY '${MYSQL_ROOT_PASSWORD}'; CREATE USER IF NOT EXISTS 'root'@'localhost' IDENTIFIED BY '${MYSQL_ROOT_PASSWORD}'; CREATE USER 'root'@'%' IDENTIFIED BY '${MYSQL_ROOT_PASSWORD}'; CREATE USER '${DB_USER}'@'%' IDENTIFIED BY '${DB_PASS}'; CREATE USER '${DB_USER}'@'localhost' IDENTIFIED BY '${DB_PASS}'; GRANT ALL PRIVILEGES ON \`${DB_NAME}\`.* TO '${DB_USER}'@'%'; GRANT ALL PRIVILEGES ON \`${DB_NAME}\`.* TO '${DB_USER}'@'localhost'; FLUSH PRIVILEGES;"
+
+docker exec "$RECOVERY" mysql -u"${DB_USER}" -p"${DB_PASS}" -e "SELECT 1 AS imis_app_ok;" || { echo "ABORT: imis_app auth failed — recovery NOT removed, stack NOT started"; exit 1; }
+
+docker rm -f "$RECOVERY"
+docker compose -f docker-compose.prod.yml up -d --force-recreate db
+sleep 8
+docker exec imis_db mysql -uroot -p"${MYSQL_ROOT_PASSWORD}" -e "SELECT 1 AS root_ok;"
+docker exec imis_db mysql -u"${DB_USER}" -p"${DB_PASS}" -e "SELECT 1 AS app_user_ok;"
+docker compose -f docker-compose.prod.yml up -d --force-recreate app
+sleep 10
+docker compose -f docker-compose.prod.yml up -d nginx redis 2>/dev/null || true
+curl -sf --connect-timeout 15 http://127.0.0.1/api/health | head -c 500; echo

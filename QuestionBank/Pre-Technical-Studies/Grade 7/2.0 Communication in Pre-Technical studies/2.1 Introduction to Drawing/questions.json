@@ -1,0 +1,1242 @@
+{
+  "grade": "Grade 7",
+  "strand": "2.0 Communication in Pre-Technical studies",
+  "sub_strand": "2.1 Introduction to Drawing",
+  "learning_area": "Pre-Technical Studies",
+  "section_a_count": 80,
+  "section_b_count": 45,
+  "section_a": [
+    {
+      "number": 1,
+      "stem": "Which technical drawing line is used to show Object outline?",
+      "options": [
+        "Break line only",
+        "Colour fill",
+        "Random scribble",
+        "Outline"
+      ],
+      "correct": "Outline",
+      "answer_letter": "D"
+    },
+    {
+      "number": 2,
+      "stem": "A drawing line used for Object outline is called:",
+      "options": [
+        "Hammer line",
+        "Outline",
+        "Saw line",
+        "Glue line"
+      ],
+      "correct": "Outline",
+      "answer_letter": "B"
+    },
+    {
+      "number": 3,
+      "stem": "Which technical drawing line is used to show Size of features?",
+      "options": [
+        "Colour fill",
+        "Break line only",
+        "Random scribble",
+        "Dimension line"
+      ],
+      "correct": "Dimension line",
+      "answer_letter": "D"
+    },
+    {
+      "number": 4,
+      "stem": "A drawing line used for Size of features is called:",
+      "options": [
+        "Glue line",
+        "Hammer line",
+        "Dimension",
+        "Saw line"
+      ],
+      "correct": "Dimension",
+      "answer_letter": "C"
+    },
+    {
+      "number": 5,
+      "stem": "Which technical drawing line is used to show Symmetry and holes?",
+      "options": [
+        "Break line only",
+        "Colour fill",
+        "Random scribble",
+        "Centre line"
+      ],
+      "correct": "Centre line",
+      "answer_letter": "D"
+    },
+    {
+      "number": 6,
+      "stem": "A drawing line used for Symmetry and holes is called:",
+      "options": [
+        "Glue line",
+        "Centre line",
+        "Hammer line",
+        "Saw line"
+      ],
+      "correct": "Centre line",
+      "answer_letter": "B"
+    },
+    {
+      "number": 7,
+      "stem": "Which technical drawing line is used to show Features not visible?",
+      "options": [
+        "Break line only",
+        "Hidden line",
+        "Random scribble",
+        "Colour fill"
+      ],
+      "correct": "Hidden line",
+      "answer_letter": "B"
+    },
+    {
+      "number": 8,
+      "stem": "A drawing line used for Features not visible is called:",
+      "options": [
+        "Hammer line",
+        "Hidden line",
+        "Glue line",
+        "Saw line"
+      ],
+      "correct": "Hidden line",
+      "answer_letter": "B"
+    },
+    {
+      "number": 9,
+      "stem": "Which technical drawing line is used to show Alternate position?",
+      "options": [
+        "Break line only",
+        "Phantom line",
+        "Colour fill",
+        "Random scribble"
+      ],
+      "correct": "Phantom line",
+      "answer_letter": "B"
+    },
+    {
+      "number": 10,
+      "stem": "A drawing line used for Alternate position is called:",
+      "options": [
+        "Saw line",
+        "Hammer line",
+        "Phantom line",
+        "Glue line"
+      ],
+      "correct": "Phantom line",
+      "answer_letter": "C"
+    },
+    {
+      "number": 11,
+      "stem": "Which technical drawing line is used to show Shortened long parts?",
+      "options": [
+        "Colour fill",
+        "Break line",
+        "Break line only",
+        "Random scribble"
+      ],
+      "correct": "Break line",
+      "answer_letter": "B"
+    },
+    {
+      "number": 12,
+      "stem": "A drawing line used for Shortened long parts is called:",
+      "options": [
+        "Break line",
+        "Glue line",
+        "Hammer line",
+        "Saw line"
+      ],
+      "correct": "Break line",
+      "answer_letter": "A"
+    },
+    {
+      "number": 13,
+      "stem": "Technical drawing helps learners to:",
+      "options": [
+        "Avoid all measurements",
+        "Skip labels",
+        "Hide dimensions",
+        "Communicate size and shape clearly"
+      ],
+      "correct": "Communicate size and shape clearly",
+      "answer_letter": "D"
+    },
+    {
+      "number": 14,
+      "stem": "Which instrument draws circles in technical drawing?",
+      "options": [
+        "Protractor",
+        "Compass",
+        "Ruler",
+        "Set square"
+      ],
+      "correct": "Compass",
+      "answer_letter": "B"
+    },
+    {
+      "number": 15,
+      "stem": "Which technical drawing line is used to show Object outline?",
+      "options": [
+        "Random scribble",
+        "Outline",
+        "Break line only",
+        "Colour fill"
+      ],
+      "correct": "Outline",
+      "answer_letter": "B"
+    },
+    {
+      "number": 16,
+      "stem": "In Pre-Technical Studies, a drawing line used for Object outline is called:",
+      "options": [
+        "Outline",
+        "Glue line",
+        "Saw line",
+        "Hammer line"
+      ],
+      "correct": "Outline",
+      "answer_letter": "A"
+    },
+    {
+      "number": 17,
+      "stem": "Which technical drawing line is used to show Size of features?",
+      "options": [
+        "Dimension line",
+        "Random scribble",
+        "Colour fill",
+        "Break line only"
+      ],
+      "correct": "Dimension line",
+      "answer_letter": "A"
+    },
+    {
+      "number": 18,
+      "stem": "In Pre-Technical Studies, a drawing line used for Size of features is called:",
+      "options": [
+        "Dimension",
+        "Glue line",
+        "Saw line",
+        "Hammer line"
+      ],
+      "correct": "Dimension",
+      "answer_letter": "A"
+    },
+    {
+      "number": 19,
+      "stem": "Which technical drawing line is used to show Symmetry and holes?",
+      "options": [
+        "Centre line",
+        "Random scribble",
+        "Colour fill",
+        "Break line only"
+      ],
+      "correct": "Centre line",
+      "answer_letter": "A"
+    },
+    {
+      "number": 20,
+      "stem": "In Pre-Technical Studies, a drawing line used for Symmetry and holes is called:",
+      "options": [
+        "Centre line",
+        "Glue line",
+        "Saw line",
+        "Hammer line"
+      ],
+      "correct": "Centre line",
+      "answer_letter": "A"
+    },
+    {
+      "number": 21,
+      "stem": "Which technical drawing line is used to show Features not visible?",
+      "options": [
+        "Colour fill",
+        "Hidden line",
+        "Random scribble",
+        "Break line only"
+      ],
+      "correct": "Hidden line",
+      "answer_letter": "B"
+    },
+    {
+      "number": 22,
+      "stem": "In Pre-Technical Studies, a drawing line used for Features not visible is called:",
+      "options": [
+        "Hidden line",
+        "Hammer line",
+        "Glue line",
+        "Saw line"
+      ],
+      "correct": "Hidden line",
+      "answer_letter": "A"
+    },
+    {
+      "number": 23,
+      "stem": "Which technical drawing line is used to show Alternate position?",
+      "options": [
+        "Colour fill",
+        "Break line only",
+        "Phantom line",
+        "Random scribble"
+      ],
+      "correct": "Phantom line",
+      "answer_letter": "C"
+    },
+    {
+      "number": 24,
+      "stem": "In Pre-Technical Studies, a drawing line used for Alternate position is called:",
+      "options": [
+        "Phantom line",
+        "Glue line",
+        "Saw line",
+        "Hammer line"
+      ],
+      "correct": "Phantom line",
+      "answer_letter": "A"
+    },
+    {
+      "number": 25,
+      "stem": "Which technical drawing line is used to show Shortened long parts?",
+      "options": [
+        "Break line only",
+        "Random scribble",
+        "Break line",
+        "Colour fill"
+      ],
+      "correct": "Break line",
+      "answer_letter": "C"
+    },
+    {
+      "number": 26,
+      "stem": "In Pre-Technical Studies, a drawing line used for Shortened long parts is called:",
+      "options": [
+        "Break line",
+        "Glue line",
+        "Saw line",
+        "Hammer line"
+      ],
+      "correct": "Break line",
+      "answer_letter": "A"
+    },
+    {
+      "number": 27,
+      "stem": "In Pre-Technical Studies, technical drawing helps learners to:",
+      "options": [
+        "Hide dimensions",
+        "Communicate size and shape clearly",
+        "Avoid all measurements",
+        "Skip labels"
+      ],
+      "correct": "Communicate size and shape clearly",
+      "answer_letter": "B"
+    },
+    {
+      "number": 28,
+      "stem": "Which instrument draws circles in technical drawing?",
+      "options": [
+        "Compass",
+        "Set square",
+        "Ruler",
+        "Protractor"
+      ],
+      "correct": "Compass",
+      "answer_letter": "A"
+    },
+    {
+      "number": 29,
+      "stem": "Which technical drawing line is used to show Object outline?",
+      "options": [
+        "Colour fill",
+        "Break line only",
+        "Random scribble",
+        "Outline"
+      ],
+      "correct": "Outline",
+      "answer_letter": "D"
+    },
+    {
+      "number": 30,
+      "stem": "Which technical drawing line is used to show Object outline — which option is LEAST appropriate?",
+      "options": [
+        "Outline",
+        "Break line only",
+        "Colour fill",
+        "Random scribble"
+      ],
+      "correct": "Colour fill",
+      "answer_letter": "C"
+    },
+    {
+      "number": 31,
+      "stem": "During a practical lesson, a drawing line used for Object outline is called:",
+      "options": [
+        "Saw line",
+        "Hammer line",
+        "Glue line",
+        "Outline"
+      ],
+      "correct": "Outline",
+      "answer_letter": "D"
+    },
+    {
+      "number": 32,
+      "stem": "During a practical lesson, a drawing line used for Object outline is called:",
+      "options": [
+        "Outline",
+        "Saw line",
+        "Glue line",
+        "Hammer line"
+      ],
+      "correct": "Hammer line",
+      "answer_letter": "D"
+    },
+    {
+      "number": 33,
+      "stem": "Which technical drawing line is used to show Size of features?",
+      "options": [
+        "Random scribble",
+        "Break line only",
+        "Colour fill",
+        "Dimension line"
+      ],
+      "correct": "Dimension line",
+      "answer_letter": "D"
+    },
+    {
+      "number": 34,
+      "stem": "Which technical drawing line is used to show Size of features — which option is LEAST appropriate?",
+      "options": [
+        "Break line only",
+        "Random scribble",
+        "Dimension line",
+        "Colour fill"
+      ],
+      "correct": "Random scribble",
+      "answer_letter": "B"
+    },
+    {
+      "number": 35,
+      "stem": "During a practical lesson, a drawing line used for Size of features is called:",
+      "options": [
+        "Glue line",
+        "Hammer line",
+        "Dimension",
+        "Saw line"
+      ],
+      "correct": "Dimension",
+      "answer_letter": "C"
+    },
+    {
+      "number": 36,
+      "stem": "During a practical lesson, a drawing line used for Size of features is called:",
+      "options": [
+        "Dimension",
+        "Hammer line",
+        "Saw line",
+        "Glue line"
+      ],
+      "correct": "Hammer line",
+      "answer_letter": "B"
+    },
+    {
+      "number": 37,
+      "stem": "Which technical drawing line is used to show Symmetry and holes?",
+      "options": [
+        "Centre line",
+        "Break line only",
+        "Colour fill",
+        "Random scribble"
+      ],
+      "correct": "Centre line",
+      "answer_letter": "A"
+    },
+    {
+      "number": 38,
+      "stem": "Which technical drawing line is used to show Symmetry and holes — which option is LEAST appropriate?",
+      "options": [
+        "Random scribble",
+        "Break line only",
+        "Colour fill",
+        "Centre line"
+      ],
+      "correct": "Random scribble",
+      "answer_letter": "A"
+    },
+    {
+      "number": 39,
+      "stem": "During a practical lesson, a drawing line used for Symmetry and holes is called:",
+      "options": [
+        "Centre line",
+        "Saw line",
+        "Glue line",
+        "Hammer line"
+      ],
+      "correct": "Centre line",
+      "answer_letter": "A"
+    },
+    {
+      "number": 40,
+      "stem": "During a practical lesson, a drawing line used for Symmetry and holes is called:",
+      "options": [
+        "Centre line",
+        "Saw line",
+        "Hammer line",
+        "Glue line"
+      ],
+      "correct": "Glue line",
+      "answer_letter": "D"
+    },
+    {
+      "number": 41,
+      "stem": "Which technical drawing line is used to show Features not visible?",
+      "options": [
+        "Break line only",
+        "Colour fill",
+        "Random scribble",
+        "Hidden line"
+      ],
+      "correct": "Hidden line",
+      "answer_letter": "D"
+    },
+    {
+      "number": 42,
+      "stem": "Which technical drawing line is used to show Features not visible — which option is LEAST appropriate?",
+      "options": [
+        "Colour fill",
+        "Hidden line",
+        "Break line only",
+        "Random scribble"
+      ],
+      "correct": "Break line only",
+      "answer_letter": "C"
+    },
+    {
+      "number": 43,
+      "stem": "During a practical lesson, a drawing line used for Features not visible is called:",
+      "options": [
+        "Hidden line",
+        "Hammer line",
+        "Saw line",
+        "Glue line"
+      ],
+      "correct": "Hidden line",
+      "answer_letter": "A"
+    },
+    {
+      "number": 44,
+      "stem": "During a practical lesson, a drawing line used for Features not visible is called:",
+      "options": [
+        "Hidden line",
+        "Hammer line",
+        "Glue line",
+        "Saw line"
+      ],
+      "correct": "Hammer line",
+      "answer_letter": "B"
+    },
+    {
+      "number": 45,
+      "stem": "Which technical drawing line is used to show Alternate position?",
+      "options": [
+        "Random scribble",
+        "Colour fill",
+        "Break line only",
+        "Phantom line"
+      ],
+      "correct": "Phantom line",
+      "answer_letter": "D"
+    },
+    {
+      "number": 46,
+      "stem": "Which technical drawing line is used to show Alternate position — which option is LEAST appropriate?",
+      "options": [
+        "Colour fill",
+        "Random scribble",
+        "Break line only",
+        "Phantom line"
+      ],
+      "correct": "Random scribble",
+      "answer_letter": "B"
+    },
+    {
+      "number": 47,
+      "stem": "During a practical lesson, a drawing line used for Alternate position is called:",
+      "options": [
+        "Phantom line",
+        "Hammer line",
+        "Saw line",
+        "Glue line"
+      ],
+      "correct": "Phantom line",
+      "answer_letter": "A"
+    },
+    {
+      "number": 48,
+      "stem": "During a practical lesson, a drawing line used for Alternate position is called:",
+      "options": [
+        "Phantom line",
+        "Saw line",
+        "Glue line",
+        "Hammer line"
+      ],
+      "correct": "Hammer line",
+      "answer_letter": "D"
+    },
+    {
+      "number": 49,
+      "stem": "Which technical drawing line is used to show Shortened long parts?",
+      "options": [
+        "Break line",
+        "Colour fill",
+        "Break line only",
+        "Random scribble"
+      ],
+      "correct": "Break line",
+      "answer_letter": "A"
+    },
+    {
+      "number": 50,
+      "stem": "Which technical drawing line is used to show Shortened long parts — which option is LEAST appropriate?",
+      "options": [
+        "Random scribble",
+        "Break line",
+        "Break line only",
+        "Colour fill"
+      ],
+      "correct": "Random scribble",
+      "answer_letter": "A"
+    },
+    {
+      "number": 51,
+      "stem": "During a practical lesson, a drawing line used for Shortened long parts is called:",
+      "options": [
+        "Glue line",
+        "Break line",
+        "Saw line",
+        "Hammer line"
+      ],
+      "correct": "Break line",
+      "answer_letter": "B"
+    },
+    {
+      "number": 52,
+      "stem": "During a practical lesson, a drawing line used for Shortened long parts is called:",
+      "options": [
+        "Break line",
+        "Saw line",
+        "Hammer line",
+        "Glue line"
+      ],
+      "correct": "Saw line",
+      "answer_letter": "B"
+    },
+    {
+      "number": 53,
+      "stem": "During a practical lesson, technical drawing helps learners to:",
+      "options": [
+        "Skip labels",
+        "Avoid all measurements",
+        "Hide dimensions",
+        "Communicate size and shape clearly"
+      ],
+      "correct": "Communicate size and shape clearly",
+      "answer_letter": "D"
+    },
+    {
+      "number": 54,
+      "stem": "During a practical lesson, technical drawing helps learners to:",
+      "options": [
+        "Communicate size and shape clearly",
+        "Avoid all measurements",
+        "Skip labels",
+        "Hide dimensions"
+      ],
+      "correct": "Skip labels",
+      "answer_letter": "C"
+    },
+    {
+      "number": 55,
+      "stem": "Which instrument draws circles in technical drawing?",
+      "options": [
+        "Ruler",
+        "Protractor",
+        "Set square",
+        "Compass"
+      ],
+      "correct": "Compass",
+      "answer_letter": "D"
+    },
+    {
+      "number": 56,
+      "stem": "Which instrument draws circles in technical drawing — which option is LEAST appropriate?",
+      "options": [
+        "Compass",
+        "Ruler",
+        "Set square",
+        "Protractor"
+      ],
+      "correct": "Protractor",
+      "answer_letter": "D"
+    },
+    {
+      "number": 57,
+      "stem": "Which technical drawing line is used to show Object outline?",
+      "options": [
+        "Outline",
+        "Break line only",
+        "Random scribble",
+        "Colour fill"
+      ],
+      "correct": "Outline",
+      "answer_letter": "A"
+    },
+    {
+      "number": 58,
+      "stem": "According to CBC expectations, a drawing line used for Object outline is called:",
+      "options": [
+        "Outline",
+        "Saw line",
+        "Glue line",
+        "Hammer line"
+      ],
+      "correct": "Outline",
+      "answer_letter": "A"
+    },
+    {
+      "number": 59,
+      "stem": "Which technical drawing line is used to show Size of features?",
+      "options": [
+        "Random scribble",
+        "Break line only",
+        "Dimension line",
+        "Colour fill"
+      ],
+      "correct": "Dimension line",
+      "answer_letter": "C"
+    },
+    {
+      "number": 60,
+      "stem": "According to CBC expectations, a drawing line used for Size of features is called:",
+      "options": [
+        "Glue line",
+        "Saw line",
+        "Dimension",
+        "Hammer line"
+      ],
+      "correct": "Dimension",
+      "answer_letter": "C"
+    },
+    {
+      "number": 61,
+      "stem": "Which technical drawing line is used to show Symmetry and holes?",
+      "options": [
+        "Colour fill",
+        "Random scribble",
+        "Centre line",
+        "Break line only"
+      ],
+      "correct": "Centre line",
+      "answer_letter": "C"
+    },
+    {
+      "number": 62,
+      "stem": "According to CBC expectations, a drawing line used for Symmetry and holes is called:",
+      "options": [
+        "Saw line",
+        "Glue line",
+        "Centre line",
+        "Hammer line"
+      ],
+      "correct": "Centre line",
+      "answer_letter": "C"
+    },
+    {
+      "number": 63,
+      "stem": "According to CBC expectations, a drawing line used for Features not visible is called:",
+      "options": [
+        "Hidden line",
+        "Saw line",
+        "Glue line",
+        "Hammer line"
+      ],
+      "correct": "Hidden line",
+      "answer_letter": "A"
+    },
+    {
+      "number": 64,
+      "stem": "Which technical drawing line is used to show Alternate position?",
+      "options": [
+        "Colour fill",
+        "Random scribble",
+        "Phantom line",
+        "Break line only"
+      ],
+      "correct": "Phantom line",
+      "answer_letter": "C"
+    },
+    {
+      "number": 65,
+      "stem": "According to CBC expectations, a drawing line used for Alternate position is called:",
+      "options": [
+        "Hammer line",
+        "Glue line",
+        "Phantom line",
+        "Saw line"
+      ],
+      "correct": "Phantom line",
+      "answer_letter": "C"
+    },
+    {
+      "number": 66,
+      "stem": "Which technical drawing line is used to show Shortened long parts?",
+      "options": [
+        "Break line",
+        "Break line only",
+        "Colour fill",
+        "Random scribble"
+      ],
+      "correct": "Break line",
+      "answer_letter": "A"
+    },
+    {
+      "number": 67,
+      "stem": "According to CBC expectations, a drawing line used for Shortened long parts is called:",
+      "options": [
+        "Saw line",
+        "Glue line",
+        "Break line",
+        "Hammer line"
+      ],
+      "correct": "Break line",
+      "answer_letter": "C"
+    },
+    {
+      "number": 68,
+      "stem": "According to CBC expectations, technical drawing helps learners to:",
+      "options": [
+        "Communicate size and shape clearly",
+        "Avoid all measurements",
+        "Hide dimensions",
+        "Skip labels"
+      ],
+      "correct": "Communicate size and shape clearly",
+      "answer_letter": "A"
+    },
+    {
+      "number": 69,
+      "stem": "Which instrument draws circles in technical drawing?",
+      "options": [
+        "Compass",
+        "Ruler",
+        "Set square",
+        "Protractor"
+      ],
+      "correct": "Compass",
+      "answer_letter": "A"
+    },
+    {
+      "number": 70,
+      "stem": "Which technical drawing line is used to show Object outline?",
+      "options": [
+        "Break line only",
+        "Random scribble",
+        "Colour fill",
+        "Outline"
+      ],
+      "correct": "Outline",
+      "answer_letter": "D"
+    },
+    {
+      "number": 71,
+      "stem": "Which statement is correct? a drawing line used for Object outline is called:",
+      "options": [
+        "Hammer line",
+        "Glue line",
+        "Saw line",
+        "Outline"
+      ],
+      "correct": "Outline",
+      "answer_letter": "D"
+    },
+    {
+      "number": 72,
+      "stem": "Which statement is correct? a drawing line used for Size of features is called:",
+      "options": [
+        "Hammer line",
+        "Saw line",
+        "Dimension",
+        "Glue line"
+      ],
+      "correct": "Dimension",
+      "answer_letter": "C"
+    },
+    {
+      "number": 73,
+      "stem": "Which technical drawing line is used to show Symmetry and holes?",
+      "options": [
+        "Random scribble",
+        "Colour fill",
+        "Centre line",
+        "Break line only"
+      ],
+      "correct": "Centre line",
+      "answer_letter": "C"
+    },
+    {
+      "number": 74,
+      "stem": "Which statement is correct? a drawing line used for Symmetry and holes is called:",
+      "options": [
+        "Hammer line",
+        "Saw line",
+        "Glue line",
+        "Centre line"
+      ],
+      "correct": "Centre line",
+      "answer_letter": "D"
+    },
+    {
+      "number": 75,
+      "stem": "Which technical drawing line is used to show Features not visible?",
+      "options": [
+        "Colour fill",
+        "Break line only",
+        "Hidden line",
+        "Random scribble"
+      ],
+      "correct": "Hidden line",
+      "answer_letter": "C"
+    },
+    {
+      "number": 76,
+      "stem": "Which statement is correct? a drawing line used for Features not visible is called:",
+      "options": [
+        "Hammer line",
+        "Saw line",
+        "Glue line",
+        "Hidden line"
+      ],
+      "correct": "Hidden line",
+      "answer_letter": "D"
+    },
+    {
+      "number": 77,
+      "stem": "Which technical drawing line is used to show Alternate position?",
+      "options": [
+        "Colour fill",
+        "Phantom line",
+        "Break line only",
+        "Random scribble"
+      ],
+      "correct": "Phantom line",
+      "answer_letter": "B"
+    },
+    {
+      "number": 78,
+      "stem": "Which statement is correct? a drawing line used for Alternate position is called:",
+      "options": [
+        "Hammer line",
+        "Saw line",
+        "Glue line",
+        "Phantom line"
+      ],
+      "correct": "Phantom line",
+      "answer_letter": "D"
+    },
+    {
+      "number": 79,
+      "stem": "Which technical drawing line is used to show Shortened long parts?",
+      "options": [
+        "Random scribble",
+        "Colour fill",
+        "Break line only",
+        "Break line"
+      ],
+      "correct": "Break line",
+      "answer_letter": "D"
+    },
+    {
+      "number": 80,
+      "stem": "Which statement is correct? a drawing line used for Shortened long parts is called:",
+      "options": [
+        "Hammer line",
+        "Glue line",
+        "Saw line",
+        "Break line"
+      ],
+      "correct": "Break line",
+      "answer_letter": "D"
+    }
+  ],
+  "section_b": [
+    {
+      "number": 1,
+      "stem": "Name two types of lines used in technical drawing. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Outline\nb. Dimension\nc. Centre line"
+    },
+    {
+      "number": 2,
+      "stem": "State the purpose of dimension lines. (2 marks)",
+      "marks": 2,
+      "model_answer": "Show size and distances between features."
+    },
+    {
+      "number": 3,
+      "stem": "List two drawing instruments used in the classroom. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Ruler\nb. Compass\nc. Protractor"
+    },
+    {
+      "number": 4,
+      "stem": "Explain key concepts in 2.1 Introduction to Drawing. (3 marks)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 5,
+      "stem": "List three facts learners should know about 2.1 Introduction to Drawing. (3 marks)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 6,
+      "stem": "Describe one practical activity for 2.1 Introduction to Drawing. (2 marks)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 7,
+      "stem": "State two assessment strategies for 2.1 Introduction to Drawing. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 8,
+      "stem": "Give two real-life applications of 2.1 Introduction to Drawing. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 9,
+      "stem": "Outline two safety practices related to 2.1 Introduction to Drawing. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 10,
+      "stem": "Name two types of lines used in technical drawing. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Outline\nb. Dimension\nc. Centre line"
+    },
+    {
+      "number": 11,
+      "stem": "State the purpose of dimension lines. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "Show size and distances between features."
+    },
+    {
+      "number": 12,
+      "stem": "List two drawing instruments used in the classroom. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Ruler\nb. Compass\nc. Protractor"
+    },
+    {
+      "number": 13,
+      "stem": "Explain key concepts in 2.1 Introduction to Drawing. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 14,
+      "stem": "List three facts learners should know about 2.1 Introduction to Drawing. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 15,
+      "stem": "Describe one practical activity for 2.1 Introduction to Drawing. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 16,
+      "stem": "State two assessment strategies for 2.1 Introduction to Drawing. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 17,
+      "stem": "Give two real-life applications of 2.1 Introduction to Drawing. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 18,
+      "stem": "Outline two safety practices related to 2.1 Introduction to Drawing. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 19,
+      "stem": "Name two types of lines used in technical drawing. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Outline\nb. Dimension\nc. Centre line"
+    },
+    {
+      "number": 20,
+      "stem": "State the purpose of dimension lines. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "Show size and distances between features."
+    },
+    {
+      "number": 21,
+      "stem": "List two drawing instruments used in the classroom. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Ruler\nb. Compass\nc. Protractor"
+    },
+    {
+      "number": 22,
+      "stem": "Explain key concepts in 2.1 Introduction to Drawing. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 23,
+      "stem": "List three facts learners should know about 2.1 Introduction to Drawing. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 24,
+      "stem": "Describe one practical activity for 2.1 Introduction to Drawing. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 25,
+      "stem": "State two assessment strategies for 2.1 Introduction to Drawing. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 26,
+      "stem": "Give two real-life applications of 2.1 Introduction to Drawing. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 27,
+      "stem": "Outline two safety practices related to 2.1 Introduction to Drawing. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 28,
+      "stem": "Name two types of lines used in technical drawing. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Outline\nb. Dimension\nc. Centre line"
+    },
+    {
+      "number": 29,
+      "stem": "State the purpose of dimension lines. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "Show size and distances between features."
+    },
+    {
+      "number": 30,
+      "stem": "List two drawing instruments used in the classroom. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Ruler\nb. Compass\nc. Protractor"
+    },
+    {
+      "number": 31,
+      "stem": "Explain key concepts in 2.1 Introduction to Drawing. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 32,
+      "stem": "List three facts learners should know about 2.1 Introduction to Drawing. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 33,
+      "stem": "Describe one practical activity for 2.1 Introduction to Drawing. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 34,
+      "stem": "State two assessment strategies for 2.1 Introduction to Drawing. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 35,
+      "stem": "Give two real-life applications of 2.1 Introduction to Drawing. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 36,
+      "stem": "Outline two safety practices related to 2.1 Introduction to Drawing. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 37,
+      "stem": "Name two types of lines used in technical drawing. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Outline\nb. Dimension\nc. Centre line"
+    },
+    {
+      "number": 38,
+      "stem": "State the purpose of dimension lines. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "Show size and distances between features."
+    },
+    {
+      "number": 39,
+      "stem": "List two drawing instruments used in the classroom. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Ruler\nb. Compass\nc. Protractor"
+    },
+    {
+      "number": 40,
+      "stem": "Explain key concepts in 2.1 Introduction to Drawing. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 41,
+      "stem": "List three facts learners should know about 2.1 Introduction to Drawing. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 42,
+      "stem": "Describe one practical activity for 2.1 Introduction to Drawing. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 43,
+      "stem": "State two assessment strategies for 2.1 Introduction to Drawing. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 44,
+      "stem": "Give two real-life applications of 2.1 Introduction to Drawing. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 45,
+      "stem": "Outline two safety practices related to 2.1 Introduction to Drawing. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    }
+  ]
+}

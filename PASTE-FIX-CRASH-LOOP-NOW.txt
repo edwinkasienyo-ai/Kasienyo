@@ -1,0 +1,77 @@
+# imis_app Restarting (1) → nginx 502 on :8080
+# Cause: partial docker cp (app.js without new modules) and/or root-owned files imis user cannot read.
+# Paste on VPS as root:
+
+cd /var/www/imis
+
+echo "=== 1) Last crash reason ==="
+docker logs imis_app --tail 60 2>&1 | tail -40
+
+echo "=== 2) Stop restart storm ==="
+docker update --restart=no imis_app 2>/dev/null || true
+docker stop imis_app 2>/dev/null || true
+
+echo "=== 3) Restore known-good app.js FROM IMAGE (gets site up immediately) ==="
+IMG="${IMIS_IMAGE:-imis-basic-learning:rev56}"
+CID=$(docker create "$IMG" 2>/dev/null) || { echo "ERROR: image $IMG missing — run: docker images | grep imis"; exit 1; }
+docker cp "$CID:/app/src/app.js" ./src/app.js.from-image
+docker rm "$CID" >/dev/null
+docker cp ./src/app.js.from-image imis_app:/app/src/app.js
+docker exec -u root imis_app chown imis:imis /app/src/app.js 2>/dev/null || true
+
+echo "=== 4) Start app and wait ==="
+docker update --restart=unless-stopped imis_app
+docker start imis_app
+sleep 55
+docker logs imis_app --tail 25
+echo -n "status: "; docker inspect imis_app --format '{{.State.Status}} (health {{.State.Health.Status}})'
+
+if ! docker exec imis_app wget -qO- http://127.0.0.1:5002/ >/dev/null 2>&1; then
+  echo "ERROR: app still not listening — paste docker logs imis_app --tail 80"
+  exit 1
+fi
+
+echo "=== 5) Optional: apply backend hotfix bundle (only if all files exist on host) ==="
+BUNDLE_OK=1
+for f in \
+  src/app.js \
+  src/server.js \
+  src/config/registrationData.js \
+  src/config/cbcLibrary.js \
+  src/services/platformQuestionBankFileService.js; do
+  if [ ! -f "$f" ]; then echo "SKIP bundle — missing $f"; BUNDLE_OK=0; break; fi
+done
+if [ "$BUNDLE_OK" = "1" ]; then
+  echo "Applying full bundle into container..."
+  docker stop imis_app
+  for f in src/app.js src/server.js src/config/registrationData.js src/config/cbcLibrary.js src/services/platformQuestionBankFileService.js; do
+    dest="/app/${f}"
+    docker cp "$f" "imis_app:${dest}"
+  done
+  docker exec -u root imis_app chown -R imis:imis /app/src 2>/dev/null || true
+  docker start imis_app
+  sleep 55
+  docker logs imis_app --tail 15
+fi
+
+echo "=== 6) Healthcheck + nginx ==="
+docker update \
+  --health-cmd='wget -q -O- http://127.0.0.1:5002/ >/dev/null 2>&1 || exit 1' \
+  --health-interval=25s --health-timeout=10s --health-retries=4 --health-start-period=50s \
+  imis_app 2>/dev/null || true
+
+export COMPOSE_WAIT=0
+docker compose -f docker-compose.prod.yml up -d --no-deps --no-wait nginx 2>/dev/null || true
+docker start imis_nginx 2>/dev/null || true
+sleep 5
+
+curl -sS -o /dev/null -w "8080=%{http_code}\n" http://127.0.0.1:8080/ || echo 8080_FAIL
+curl -sS -o /dev/null -w "https=%{http_code}\n" https://www.theimis.com/ || echo https_FAIL
+docker ps --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
+nginx -t && systemctl reload nginx
+
+echo "=== 7) Sync frontend (prevents global is not defined after restore) ==="
+if [ -x scripts/sync-public-into-docker-on-vps.sh ] && [ -d public ]; then
+  ./scripts/sync-public-into-docker-on-vps.sh || true
+fi
+echo "DONE"

@@ -1,0 +1,1732 @@
+{
+  "batch_number": "26-27-02-ET-SEL-001",
+  "institution_id": 3,
+  "sections": [
+    {
+      "grade": "Grade 9",
+      "stream": "Blue",
+      "subject": "creative_arts",
+      "learners": [
+        {
+          "name": "Ashley Adhiambo",
+          "mark": 48
+        },
+        {
+          "name": "Arnold Odhiambo",
+          "mark": 73
+        },
+        {
+          "name": "Branam Brightone",
+          "mark": 51
+        },
+        {
+          "name": "Bravin Obama",
+          "mark": 86
+        },
+        {
+          "name": "Brian Ochieng",
+          "mark": 74
+        },
+        {
+          "name": "Beatrice Angel",
+          "mark": 61
+        },
+        {
+          "name": "Babra Atieno",
+          "mark": 18
+        },
+        {
+          "name": "Clyde Antony",
+          "mark": 45
+        },
+        {
+          "name": "Chris Owino",
+          "mark": 60
+        },
+        {
+          "name": "Chrisphine Omondi",
+          "mark": 39
+        },
+        {
+          "name": "Daniel Philip",
+          "mark": 93
+        },
+        {
+          "name": "Dwayne Jamal",
+          "mark": 58
+        },
+        {
+          "name": "Derrick Okoth",
+          "mark": 48
+        },
+        {
+          "name": "Esau Ochieng",
+          "mark": 54
+        },
+        {
+          "name": "Erick Junior Obilo",
+          "mark": 30
+        },
+        {
+          "name": "Eugine Otieno",
+          "mark": 82
+        },
+        {
+          "name": "Evance Vallary",
+          "mark": 56
+        },
+        {
+          "name": "Elizabeth Awino",
+          "mark": 60
+        },
+        {
+          "name": "Frankline Abrahams",
+          "mark": 74
+        },
+        {
+          "name": "Fidelis Omullo",
+          "mark": 14
+        },
+        {
+          "name": "Frezia Akinyi",
+          "mark": 44
+        },
+        {
+          "name": "Gloria Brenda",
+          "mark": 51
+        },
+        {
+          "name": "Grannis Nyambeki",
+          "mark": 52
+        },
+        {
+          "name": "Hillary Ooko",
+          "mark": 69
+        },
+        {
+          "name": "Harun Ramsey",
+          "mark": 34
+        },
+        {
+          "name": "Job Odhiambo",
+          "mark": 79
+        },
+        {
+          "name": "Justus Barbonza",
+          "mark": 64
+        },
+        {
+          "name": "Kimberly Rhoda",
+          "mark": 90
+        },
+        {
+          "name": "Khan Otieno",
+          "mark": 24
+        },
+        {
+          "name": "Kennedy Ochieng",
+          "mark": 48
+        },
+        {
+          "name": "Leonhenry Omondi",
+          "mark": 50
+        },
+        {
+          "name": "Liza Christine",
+          "mark": 72
+        },
+        {
+          "name": "Laura Achrambo",
+          "mark": 73
+        },
+        {
+          "name": "Maryline Anyango",
+          "mark": 85
+        },
+        {
+          "name": "Monicah Akinyi",
+          "mark": 51
+        },
+        {
+          "name": "Micheal Benoni",
+          "mark": 58
+        },
+        {
+          "name": "Mark Mandela",
+          "mark": 68
+        },
+        {
+          "name": "Naomi Tanisha",
+          "mark": 48
+        },
+        {
+          "name": "Nicole Atieno",
+          "mark": 76
+        },
+        {
+          "name": "Naphtali Otieno",
+          "mark": 67
+        },
+        {
+          "name": "Precious Nyadida",
+          "mark": 77
+        },
+        {
+          "name": "Palek Mou",
+          "mark": 42
+        },
+        {
+          "name": "Quency Winslet",
+          "mark": 78
+        },
+        {
+          "name": "Rael Achieng",
+          "mark": 84
+        },
+        {
+          "name": "Rachel Akoth",
+          "mark": 48
+        },
+        {
+          "name": "Ruth Akinyi",
+          "mark": 49
+        },
+        {
+          "name": "Rutherford Imani",
+          "mark": 89
+        },
+        {
+          "name": "Sheldon Okello",
+          "mark": 64
+        },
+        {
+          "name": "Stanley Ochieng",
+          "mark": 58
+        },
+        {
+          "name": "Shenan Portia",
+          "mark": 86
+        },
+        {
+          "name": "Sheryl Chrisphine",
+          "mark": 76
+        },
+        {
+          "name": "Staicy Akinyi",
+          "mark": 27
+        },
+        {
+          "name": "Shantel Akinyi",
+          "mark": 86
+        },
+        {
+          "name": "Shannel Martha",
+          "mark": 66
+        },
+        {
+          "name": "Sheila Akinyi",
+          "mark": 73
+        },
+        {
+          "name": "Sharon Wavinya",
+          "mark": 53
+        },
+        {
+          "name": "Trizah Agutu",
+          "mark": 73
+        },
+        {
+          "name": "Trizah Makungu",
+          "mark": 51
+        },
+        {
+          "name": "Tamira Siambe",
+          "mark": 61
+        },
+        {
+          "name": "Violet Akinyi",
+          "mark": 50
+        },
+        {
+          "name": "Victor Ndege",
+          "mark": 78
+        },
+        {
+          "name": "Vallary Achieng",
+          "mark": 70
+        },
+        {
+          "name": "Wendy Atieno",
+          "mark": 57
+        },
+        {
+          "name": "Wesley Omondi",
+          "mark": 71
+        },
+        {
+          "name": "William Onyango",
+          "mark": 65
+        }
+      ]
+    },
+    {
+      "grade": "Grade 9",
+      "stream": "Orange",
+      "subject": "creative_arts",
+      "learners": [
+        {
+          "name": "Agness Angila",
+          "mark": 40
+        },
+        {
+          "name": "Angela Valencia",
+          "mark": 42
+        },
+        {
+          "name": "Ann Lincy",
+          "mark": 63
+        },
+        {
+          "name": "Alexander Peter",
+          "mark": 60
+        },
+        {
+          "name": "Alex Otieno",
+          "mark": 52
+        },
+        {
+          "name": "Anselm Kizia",
+          "mark": 39
+        },
+        {
+          "name": "Beamy Warren",
+          "mark": 67
+        },
+        {
+          "name": "Brenda Adhiambo",
+          "mark": 79
+        },
+        {
+          "name": "Bravia Nicole",
+          "mark": 61
+        },
+        {
+          "name": "Byron Odhiambo",
+          "mark": 43
+        },
+        {
+          "name": "Chelsea Achieng",
+          "mark": 65
+        },
+        {
+          "name": "Cindy Beryl",
+          "mark": 69
+        },
+        {
+          "name": "Collinse Ochieng",
+          "mark": 45
+        },
+        {
+          "name": "Elizabeth Atieno",
+          "mark": 76
+        },
+        {
+          "name": "Euphemia Achieng",
+          "mark": 40
+        },
+        {
+          "name": "Emmy Achieng",
+          "mark": 67
+        },
+        {
+          "name": "Evans Odhiambo",
+          "mark": 55
+        },
+        {
+          "name": "Evans Orano",
+          "mark": 53
+        },
+        {
+          "name": "Emmanuel Ochieng",
+          "mark": 72
+        },
+        {
+          "name": "Elshama Peter",
+          "mark": 80
+        },
+        {
+          "name": "Florence Achieng",
+          "mark": 50
+        },
+        {
+          "name": "Frank Odhiambo",
+          "mark": 89
+        },
+        {
+          "name": "Glorine Anyango",
+          "mark": 53
+        },
+        {
+          "name": "George Austine",
+          "mark": 52
+        },
+        {
+          "name": "Judith Moraa",
+          "mark": 84
+        },
+        {
+          "name": "Joyce Amondi",
+          "mark": 52
+        },
+        {
+          "name": "Joan Pendo",
+          "mark": 71
+        },
+        {
+          "name": "John Brooks",
+          "mark": 77
+        },
+        {
+          "name": "Joseph Kelly",
+          "mark": 56
+        },
+        {
+          "name": "Kelly Ogutu",
+          "mark": 86
+        },
+        {
+          "name": "Koffi Arago",
+          "mark": 84
+        },
+        {
+          "name": "Kevin Oindo",
+          "mark": 82
+        },
+        {
+          "name": "Leila Pavine",
+          "mark": 77
+        },
+        {
+          "name": "Lavenda Atieno",
+          "mark": 61
+        },
+        {
+          "name": "Lincoln Sebastian",
+          "mark": 52
+        },
+        {
+          "name": "Margret Jael",
+          "mark": 70
+        },
+        {
+          "name": "Maria Achieng",
+          "mark": 46
+        },
+        {
+          "name": "Miguel Omondi",
+          "mark": 83
+        },
+        {
+          "name": "Mike Omondi",
+          "mark": 69
+        },
+        {
+          "name": "Princess Achieng",
+          "mark": 67
+        },
+        {
+          "name": "Policap Ochieng",
+          "mark": 77
+        },
+        {
+          "name": "Paul Okinyi",
+          "mark": 55
+        },
+        {
+          "name": "Rita Atieno",
+          "mark": 60
+        },
+        {
+          "name": "Ronny Odulur",
+          "mark": 50
+        },
+        {
+          "name": "Selfry Akinyi",
+          "mark": 80
+        },
+        {
+          "name": "Sharon Akinyi",
+          "mark": 60
+        },
+        {
+          "name": "Sharon Atieno",
+          "mark": 54
+        },
+        {
+          "name": "Sharlet Achieng",
+          "mark": 64
+        },
+        {
+          "name": "Shalate Akinyi",
+          "mark": 52
+        },
+        {
+          "name": "Sheila Akinyi",
+          "mark": 62
+        },
+        {
+          "name": "Sylvia Spencer",
+          "mark": 57
+        },
+        {
+          "name": "Samuel Bazibo",
+          "mark": 46
+        },
+        {
+          "name": "Teddy Jecks",
+          "mark": 61
+        },
+        {
+          "name": "Timothy Owiti",
+          "mark": 47
+        },
+        {
+          "name": "Vivien Rozy",
+          "mark": 62
+        },
+        {
+          "name": "Victorine Amondi",
+          "mark": 78
+        },
+        {
+          "name": "Yardical Oteri",
+          "mark": 46
+        },
+        {
+          "name": "Winnie Akinyi",
+          "mark": 33
+        },
+        {
+          "name": "Walter Owiro",
+          "mark": 74
+        },
+        {
+          "name": "Hans Godwin",
+          "mark": 68
+        },
+        {
+          "name": "Wayne Juma",
+          "mark": 53
+        },
+        {
+          "name": "Lenox Bildad",
+          "mark": 72
+        },
+        {
+          "name": "Diare Precious",
+          "mark": 81
+        }
+      ]
+    },
+    {
+      "grade": "Grade 9",
+      "stream": "Yellow",
+      "subject": "creative_arts",
+      "learners": [
+        {
+          "name": "Ashley Tim",
+          "mark": 71
+        },
+        {
+          "name": "Avril Cate",
+          "mark": 53
+        },
+        {
+          "name": "Alison Adhiambo",
+          "mark": 68
+        },
+        {
+          "name": "Arion Mose",
+          "mark": 46
+        },
+        {
+          "name": "Agorot Mou",
+          "mark": 33
+        },
+        {
+          "name": "Amelina Adhiambo",
+          "mark": 61
+        },
+        {
+          "name": "Arthur Allan",
+          "mark": 86
+        },
+        {
+          "name": "Brian Muchuma",
+          "mark": 48
+        },
+        {
+          "name": "Ben Fortune",
+          "mark": 67
+        },
+        {
+          "name": "Bob Ralph",
+          "mark": 78
+        },
+        {
+          "name": "Byron Dachi",
+          "mark": 37
+        },
+        {
+          "name": "Cecil John",
+          "mark": 68
+        },
+        {
+          "name": "Charlotte Akinyi",
+          "mark": 45
+        },
+        {
+          "name": "Christine Lavender",
+          "mark": 88
+        },
+        {
+          "name": "Cecile Tabitha",
+          "mark": 88
+        },
+        {
+          "name": "Doreen Ochuodho",
+          "mark": 58
+        },
+        {
+          "name": "Doreen Oketch",
+          "mark": 69
+        },
+        {
+          "name": "David Ochieng",
+          "mark": 43
+        },
+        {
+          "name": "Emmanuel Odhiambo",
+          "mark": 56
+        },
+        {
+          "name": "Faith Anyango",
+          "mark": 45
+        },
+        {
+          "name": "Faith Achieng",
+          "mark": 48
+        },
+        {
+          "name": "Fredrick Batuke",
+          "mark": 56
+        },
+        {
+          "name": "Fidel Otieno",
+          "mark": 43
+        },
+        {
+          "name": "George Otieno",
+          "mark": 80
+        },
+        {
+          "name": "Glory Achieng",
+          "mark": 77
+        },
+        {
+          "name": "Hope Gloria",
+          "mark": 84
+        },
+        {
+          "name": "Hilgard Atieno",
+          "mark": 66
+        },
+        {
+          "name": "Ivet Crystal",
+          "mark": 73
+        },
+        {
+          "name": "Johanes Otieno",
+          "mark": 90
+        },
+        {
+          "name": "Justine Randy",
+          "mark": 78
+        },
+        {
+          "name": "Joyce Awour",
+          "mark": 63
+        },
+        {
+          "name": "Kelly Dickson",
+          "mark": 78
+        },
+        {
+          "name": "James Terence",
+          "mark": 53
+        },
+        {
+          "name": "Lizi Ann",
+          "mark": 70
+        },
+        {
+          "name": "Lenox Odhiambo",
+          "mark": 71
+        },
+        {
+          "name": "Miguel Otieno",
+          "mark": 88
+        },
+        {
+          "name": "Mitichelle Khendy",
+          "mark": 78
+        },
+        {
+          "name": "Maxwell Odhiambo",
+          "mark": 52
+        },
+        {
+          "name": "Precious Naomi",
+          "mark": 74
+        },
+        {
+          "name": "Peace Neville",
+          "mark": 85
+        },
+        {
+          "name": "Purity Awour",
+          "mark": 61
+        },
+        {
+          "name": "Patience Awinja",
+          "mark": 42
+        },
+        {
+          "name": "Rosemary Atieno",
+          "mark": 56
+        },
+        {
+          "name": "Raymond Peter",
+          "mark": 77
+        },
+        {
+          "name": "Rose Harriet",
+          "mark": 64
+        },
+        {
+          "name": "Ronny Ogutu",
+          "mark": 36
+        },
+        {
+          "name": "Samuel Awounda",
+          "mark": 91
+        },
+        {
+          "name": "Stanley Mark",
+          "mark": 66
+        },
+        {
+          "name": "Sarah Kwamboka",
+          "mark": 67
+        },
+        {
+          "name": "Shailet Lohan",
+          "mark": 79
+        },
+        {
+          "name": "Stanley Darius",
+          "mark": 71
+        },
+        {
+          "name": "Terah Omondi",
+          "mark": 61
+        },
+        {
+          "name": "Tobby Renny",
+          "mark": 86
+        },
+        {
+          "name": "Telma Adhiambo",
+          "mark": 54
+        },
+        {
+          "name": "Tashley Atieno",
+          "mark": 48
+        },
+        {
+          "name": "Talia Bitengo",
+          "mark": 55
+        },
+        {
+          "name": "Vivian Atieno",
+          "mark": 57
+        },
+        {
+          "name": "Vickney Smith",
+          "mark": 73
+        },
+        {
+          "name": "Vonrai Velear",
+          "mark": 65
+        },
+        {
+          "name": "Victor Adidi",
+          "mark": 62
+        },
+        {
+          "name": "Wendy Achieng",
+          "mark": 52
+        },
+        {
+          "name": "Wayne Rooney",
+          "mark": 81
+        },
+        {
+          "name": "Zadock Otieno",
+          "mark": 73
+        }
+      ]
+    },
+    {
+      "grade": "Grade 9",
+      "stream": "Blue",
+      "subject": "agriculture",
+      "learners": [
+        {
+          "name": "Arnold Odhiambo",
+          "mark": 84
+        },
+        {
+          "name": "Ashley Adhiambo",
+          "mark": 89
+        },
+        {
+          "name": "Bravin Obama",
+          "mark": 84
+        },
+        {
+          "name": "Brian Ochieng",
+          "mark": 81
+        },
+        {
+          "name": "Branam Brightone",
+          "mark": 68
+        },
+        {
+          "name": "Beatrice Angel",
+          "mark": 84
+        },
+        {
+          "name": "Babra Atieno",
+          "mark": 27
+        },
+        {
+          "name": "Clide Antony",
+          "mark": 46
+        },
+        {
+          "name": "Chris Owino",
+          "mark": 84
+        },
+        {
+          "name": "Chrisphine Omondi",
+          "mark": 43
+        },
+        {
+          "name": "Daniel Phillip",
+          "mark": 96
+        },
+        {
+          "name": "Derrick Okoth",
+          "mark": 68
+        },
+        {
+          "name": "Dwayne Jamal",
+          "mark": 64
+        },
+        {
+          "name": "Evance Vallary",
+          "mark": 84
+        },
+        {
+          "name": "Elizabeth Awino",
+          "mark": 71
+        },
+        {
+          "name": "Eugine Otieno",
+          "mark": 90
+        },
+        {
+          "name": "Erick Obillo",
+          "mark": 34
+        },
+        {
+          "name": "Esau Ochieng",
+          "mark": 67
+        },
+        {
+          "name": "Fidellis Omullo",
+          "mark": null
+        },
+        {
+          "name": "Frankline Abraham",
+          "mark": 84
+        },
+        {
+          "name": "Gloria Brenda",
+          "mark": 74
+        },
+        {
+          "name": "Grannis Nyamboki",
+          "mark": 77
+        },
+        {
+          "name": "Hillary Ooko",
+          "mark": 87
+        },
+        {
+          "name": "Harun Ramsey",
+          "mark": 55
+        },
+        {
+          "name": "Job Odhiambo",
+          "mark": 81
+        },
+        {
+          "name": "Justus Barbonza",
+          "mark": 70
+        },
+        {
+          "name": "Kimberly Rhoda",
+          "mark": 92
+        },
+        {
+          "name": "Khan Otieno",
+          "mark": 61
+        },
+        {
+          "name": "Kennedy Ochieng",
+          "mark": 76
+        },
+        {
+          "name": "Liza Christine",
+          "mark": 89
+        },
+        {
+          "name": "Laura Adhiambo",
+          "mark": 86
+        },
+        {
+          "name": "Leon Henry",
+          "mark": 70
+        },
+        {
+          "name": "Monicah Akinyi",
+          "mark": 65
+        },
+        {
+          "name": "Maryline Anyango",
+          "mark": 81
+        },
+        {
+          "name": "Michael Benoni",
+          "mark": 83
+        },
+        {
+          "name": "Mark Mandela",
+          "mark": 80
+        },
+        {
+          "name": "Nicole Atieno J",
+          "mark": 81
+        },
+        {
+          "name": "Naomi Tanisha",
+          "mark": 71
+        },
+        {
+          "name": "Naphtali Otieno",
+          "mark": 87
+        },
+        {
+          "name": "Precious Nyodida",
+          "mark": 81
+        },
+        {
+          "name": "Phraxia Akinyi",
+          "mark": 56
+        },
+        {
+          "name": "Palex Mou Atem",
+          "mark": 36
+        },
+        {
+          "name": "Queency Winslet",
+          "mark": 90
+        },
+        {
+          "name": "Rutherford Imani",
+          "mark": 98
+        },
+        {
+          "name": "Rachael Akoth",
+          "mark": 81
+        },
+        {
+          "name": "Rael Achieng",
+          "mark": 90
+        },
+        {
+          "name": "Ruth Akinyi",
+          "mark": 78
+        },
+        {
+          "name": "Stanley Ochieng",
+          "mark": 71
+        },
+        {
+          "name": "Sheldon Okello",
+          "mark": 77
+        },
+        {
+          "name": "Tamira Shenan Portia",
+          "mark": 92
+        },
+        {
+          "name": "Sheryl Christine",
+          "mark": 81
+        },
+        {
+          "name": "Sheila Akinyi",
+          "mark": 90
+        },
+        {
+          "name": "Shannel Martha",
+          "mark": 81
+        },
+        {
+          "name": "Shantel Akinyi",
+          "mark": 91
+        },
+        {
+          "name": "Staicy Akinyi",
+          "mark": 33
+        },
+        {
+          "name": "Sharon Wavinya",
+          "mark": 76
+        },
+        {
+          "name": "Trizah Agutu",
+          "mark": 83
+        },
+        {
+          "name": "Trizah Makungu",
+          "mark": 70
+        },
+        {
+          "name": "Tamira Siambe",
+          "mark": 84
+        },
+        {
+          "name": "Victor Ndege",
+          "mark": 85
+        },
+        {
+          "name": "Vallary Achieng",
+          "mark": 83
+        },
+        {
+          "name": "Violet Akinyi",
+          "mark": 74
+        },
+        {
+          "name": "Wendy Atieno",
+          "mark": 89
+        },
+        {
+          "name": "William Onyango",
+          "mark": 90
+        },
+        {
+          "name": "Wesley Omondi",
+          "mark": 86
+        }
+      ]
+    },
+    {
+      "grade": "Grade 9",
+      "stream": "Yellow",
+      "subject": "integrated_science",
+      "learners": [
+        {
+          "name": "Ashley Tim",
+          "pp1": 43,
+          "pp2": 13
+        },
+        {
+          "name": "Avril Cate",
+          "pp1": 30,
+          "pp2": 9
+        },
+        {
+          "name": "Alison Adhiambo",
+          "pp1": 48,
+          "pp2": 15
+        },
+        {
+          "name": "Arion Mose",
+          "pp1": 26,
+          "pp2": "9.5"
+        },
+        {
+          "name": "Agorat Mou",
+          "pp1": 13,
+          "pp2": 6
+        },
+        {
+          "name": "Amelina Adhiambo",
+          "pp1": 21,
+          "pp2": 8
+        },
+        {
+          "name": "Arthur Allan",
+          "pp1": 63,
+          "pp2": "18.5"
+        },
+        {
+          "name": "Brian Muchuma",
+          "pp1": 24,
+          "pp2": 17
+        },
+        {
+          "name": "Ben fortune",
+          "pp1": 43,
+          "pp2": 9
+        },
+        {
+          "name": "Bob Ralph",
+          "pp1": 61,
+          "pp2": 21
+        },
+        {
+          "name": "Byron Dachi",
+          "pp1": 28,
+          "pp2": "13.5"
+        },
+        {
+          "name": "Cecil John",
+          "pp1": 59,
+          "pp2": "10.5"
+        },
+        {
+          "name": "Charlotte Akinyi",
+          "pp1": 31,
+          "pp2": 6
+        },
+        {
+          "name": "Christine Lavender",
+          "pp1": 52,
+          "pp2": 14
+        },
+        {
+          "name": "Cecile Tabitha",
+          "pp1": 54,
+          "pp2": "13.5"
+        },
+        {
+          "name": "Doreen Ochuodho",
+          "pp1": 47,
+          "pp2": 14
+        },
+        {
+          "name": "Doreen Oketch",
+          "pp1": 49,
+          "pp2": 14
+        },
+        {
+          "name": "David Ochieng",
+          "pp1": 35,
+          "pp2": 8
+        },
+        {
+          "name": "Emmanuel Odhiambo",
+          "pp1": 42,
+          "pp2": 10
+        },
+        {
+          "name": "Faith Anyango",
+          "pp1": 28,
+          "pp2": 2
+        },
+        {
+          "name": "Faith Achieng",
+          "pp1": 39,
+          "pp2": 12
+        },
+        {
+          "name": "Fredrick Batuke",
+          "pp1": 47,
+          "pp2": 10
+        },
+        {
+          "name": "Fidel Otieno",
+          "pp1": 36,
+          "pp2": "5.5"
+        },
+        {
+          "name": "George Otieno",
+          "pp1": 63,
+          "pp2": 7
+        },
+        {
+          "name": "Glory Achieng",
+          "pp1": 47,
+          "pp2": 14
+        },
+        {
+          "name": "Hope Gloria",
+          "pp1": 60,
+          "pp2": 23
+        },
+        {
+          "name": "Hilgard Atieno",
+          "pp1": 40,
+          "pp2": "12.5"
+        },
+        {
+          "name": "Ivet Crystal",
+          "pp1": 52,
+          "pp2": "11.5"
+        },
+        {
+          "name": "Johannes Otieno",
+          "pp1": 70,
+          "pp2": 23
+        },
+        {
+          "name": "Justine Randy",
+          "pp1": 64,
+          "pp2": 14
+        },
+        {
+          "name": "Joyce Awuor",
+          "pp1": 46,
+          "pp2": 18
+        },
+        {
+          "name": "Kelly Dickson",
+          "pp1": 56,
+          "pp2": 11
+        },
+        {
+          "name": "Lizi James Terence",
+          "pp1": 35,
+          "pp2": 9
+        },
+        {
+          "name": "Lizi Ann",
+          "pp1": 53,
+          "pp2": 17
+        },
+        {
+          "name": "Lenox Odhiambo",
+          "pp1": 55,
+          "pp2": 14
+        },
+        {
+          "name": "Miguel Otieno",
+          "pp1": 66,
+          "pp2": 16
+        },
+        {
+          "name": "Mitchelle Khendy Odhiambo",
+          "pp1": 54,
+          "pp2": 22
+        },
+        {
+          "name": "Maxwell Odhiambo",
+          "pp1": 37,
+          "pp2": "8.5"
+        },
+        {
+          "name": "Precious Naomi",
+          "pp1": 59,
+          "pp2": 10
+        },
+        {
+          "name": "Peace Neville",
+          "pp1": 43,
+          "pp2": 11
+        },
+        {
+          "name": "Purity Awuor",
+          "pp1": 44,
+          "pp2": 9
+        },
+        {
+          "name": "Patience Atieno",
+          "pp1": 34,
+          "pp2": "4.5"
+        },
+        {
+          "name": "Rosemary Atieno",
+          "pp1": 43,
+          "pp2": 17
+        },
+        {
+          "name": "Raymond Peter",
+          "pp1": 39,
+          "pp2": 9
+        },
+        {
+          "name": "Rose Harriet",
+          "pp1": 40,
+          "pp2": "11.5"
+        },
+        {
+          "name": "Ronny Ogutu",
+          "pp1": 21,
+          "pp2": "7.5"
+        },
+        {
+          "name": "Samuel Awuonda",
+          "pp1": 64,
+          "pp2": 12
+        },
+        {
+          "name": "Stanley Mark",
+          "pp1": 53,
+          "pp2": 18
+        },
+        {
+          "name": "Stanley Dirus",
+          "pp1": 52,
+          "pp2": "14.5"
+        },
+        {
+          "name": "Sarah Kwamboka",
+          "pp1": 36,
+          "pp2": "11.5"
+        },
+        {
+          "name": "Sharlet Lohan",
+          "pp1": 40,
+          "pp2": "15.5"
+        },
+        {
+          "name": "Terah Omondi",
+          "pp1": 36,
+          "pp2": "6.5"
+        },
+        {
+          "name": "Telma Odhiambo",
+          "pp1": 34,
+          "pp2": "6.5"
+        },
+        {
+          "name": "Tashley Atieno",
+          "pp1": 39,
+          "pp2": "6.5"
+        },
+        {
+          "name": "Talia Bitengo",
+          "pp1": 33,
+          "pp2": "8.5"
+        },
+        {
+          "name": "Vivian Atieno",
+          "pp1": 39,
+          "pp2": 8
+        },
+        {
+          "name": "Vidney Smith",
+          "pp1": 52,
+          "pp2": 19
+        },
+        {
+          "name": "Vonia Velear",
+          "pp1": 45,
+          "pp2": 11
+        },
+        {
+          "name": "Victor Adidi",
+          "pp1": 50,
+          "pp2": "16.5"
+        },
+        {
+          "name": "Wendy Achieng",
+          "pp1": 37,
+          "pp2": 12
+        },
+        {
+          "name": "Wayne Rooney",
+          "pp1": 49,
+          "pp2": "19.5"
+        },
+        {
+          "name": "Zadock Otieno",
+          "pp1": 50,
+          "pp2": "18.5"
+        },
+        {
+          "name": "Christian Omusina",
+          "pp1": 29,
+          "pp2": null
+        }
+      ]
+    },
+    {
+      "grade": "Grade 9",
+      "stream": "Violet",
+      "subject": "english",
+      "learners": [
+        {
+          "name": "Angel Atieno",
+          "pp1": 25,
+          "pp2": 29
+        },
+        {
+          "name": "Angline Adhiambo",
+          "pp1": 17,
+          "pp2": 22
+        },
+        {
+          "name": "Amabel Anyango",
+          "pp1": 32,
+          "pp2": 32
+        },
+        {
+          "name": "Brandy Otieno",
+          "pp1": 35,
+          "pp2": 25
+        },
+        {
+          "name": "Brian Odhiambo",
+          "pp1": 29,
+          "pp2": 24
+        },
+        {
+          "name": "Briana Kageha",
+          "pp1": 32,
+          "pp2": 28
+        },
+        {
+          "name": "Blessing Natasha",
+          "pp1": 22,
+          "pp2": 20
+        },
+        {
+          "name": "Bahati Florence",
+          "pp1": 31,
+          "pp2": 34
+        },
+        {
+          "name": "Benita Martina",
+          "pp1": 39,
+          "pp2": 39
+        },
+        {
+          "name": "Beryl Akinyi",
+          "pp1": 23,
+          "pp2": 23
+        },
+        {
+          "name": "Clinton Ochieng",
+          "pp1": 27,
+          "pp2": 22
+        },
+        {
+          "name": "Clinton Omoro",
+          "pp1": 29,
+          "pp2": 18
+        },
+        {
+          "name": "Daniel Oaiti",
+          "pp1": 34,
+          "pp2": 29
+        },
+        {
+          "name": "Dennis Otieno",
+          "pp1": 23,
+          "pp2": 12
+        },
+        {
+          "name": "Everline Adhiambo",
+          "pp1": 27,
+          "pp2": 29
+        },
+        {
+          "name": "Ivy Marian",
+          "pp1": 35,
+          "pp2": 32
+        },
+        {
+          "name": "Emmanuel Soneia",
+          "pp1": 30,
+          "pp2": 30
+        },
+        {
+          "name": "Emmanuel Claude",
+          "pp1": 37,
+          "pp2": 33
+        },
+        {
+          "name": "Ezakiel Oketch",
+          "pp1": 25,
+          "pp2": 23
+        },
+        {
+          "name": "Faith Awino",
+          "pp1": 30,
+          "pp2": 24
+        },
+        {
+          "name": "Fidel Ogoda",
+          "pp1": 25,
+          "pp2": 18
+        },
+        {
+          "name": "Ferdinand Otuyi",
+          "pp1": 28,
+          "pp2": 21
+        },
+        {
+          "name": "Fabrigras Omandi",
+          "pp1": 38,
+          "pp2": 20
+        },
+        {
+          "name": "Hillary Ojiwa",
+          "pp1": 26,
+          "pp2": 23
+        },
+        {
+          "name": "Hezzy Odhiambo",
+          "pp1": 40,
+          "pp2": 37
+        },
+        {
+          "name": "Hail Ryan",
+          "pp1": 22,
+          "pp2": 23
+        },
+        {
+          "name": "Juliet Monet",
+          "pp1": 31,
+          "pp2": 23
+        },
+        {
+          "name": "Jenifer Atieno",
+          "pp1": 33,
+          "pp2": 26
+        },
+        {
+          "name": "Jimmy Owen",
+          "pp1": 30,
+          "pp2": 26
+        },
+        {
+          "name": "James Ooko Omandi",
+          "pp1": 22,
+          "pp2": 22
+        },
+        {
+          "name": "Joseph Oduor",
+          "pp1": 24,
+          "pp2": 26
+        },
+        {
+          "name": "Joseph Elvis",
+          "pp1": 22,
+          "pp2": 28
+        },
+        {
+          "name": "Joseph Onyango",
+          "pp1": 24,
+          "pp2": 15
+        },
+        {
+          "name": "John Otieno",
+          "pp1": null,
+          "pp2": null
+        },
+        {
+          "name": "Jacob Otieno",
+          "pp1": 27,
+          "pp2": 27
+        },
+        {
+          "name": "Job Ochieng",
+          "pp1": 40,
+          "pp2": 42
+        },
+        {
+          "name": "Kayla Angie",
+          "pp1": 40,
+          "pp2": 35
+        },
+        {
+          "name": "Keishia Minagi",
+          "pp1": 32,
+          "pp2": 40
+        },
+        {
+          "name": "Kimberly Odhiambo",
+          "pp1": 32,
+          "pp2": 21
+        },
+        {
+          "name": "Kach Nyok",
+          "pp1": 15,
+          "pp2": 5
+        },
+        {
+          "name": "Lachritian Atieno",
+          "pp1": 32,
+          "pp2": 34
+        },
+        {
+          "name": "Mitchell Atieno",
+          "pp1": 34,
+          "pp2": 30
+        },
+        {
+          "name": "Marvel Atieno",
+          "pp1": 20,
+          "pp2": 18
+        },
+        {
+          "name": "Marion Muniz",
+          "pp1": 28,
+          "pp2": 23
+        },
+        {
+          "name": "Maurian Atieno",
+          "pp1": 24,
+          "pp2": 30
+        },
+        {
+          "name": "Mary Adhiambo",
+          "pp1": 24,
+          "pp2": 21
+        },
+        {
+          "name": "Mary Achieng",
+          "pp1": 27,
+          "pp2": 27
+        },
+        {
+          "name": "Martin Owondi",
+          "pp1": 37,
+          "pp2": 36
+        },
+        {
+          "name": "Nelly Davine",
+          "pp1": 39,
+          "pp2": 35
+        },
+        {
+          "name": "Nicole Atieno",
+          "pp1": 39,
+          "pp2": 42
+        },
+        {
+          "name": "Precious Avilia",
+          "pp1": 28,
+          "pp2": 22
+        },
+        {
+          "name": "Phemia Akinyi",
+          "pp1": 34,
+          "pp2": 35
+        },
+        {
+          "name": "Paulina Boyani",
+          "pp1": 23,
+          "pp2": 27
+        },
+        {
+          "name": "Rose Aoma",
+          "pp1": 38,
+          "pp2": 43
+        },
+        {
+          "name": "Rihana Achieng",
+          "pp1": 33,
+          "pp2": 20
+        },
+        {
+          "name": "Romick Kleyley",
+          "pp1": 28,
+          "pp2": 27
+        },
+        {
+          "name": "Ryan Odhiambo",
+          "pp1": 32,
+          "pp2": 30
+        },
+        {
+          "name": "Shantel Scarlet",
+          "pp1": 39,
+          "pp2": 40
+        },
+        {
+          "name": "Sheryl Akinyi",
+          "pp1": 37,
+          "pp2": 38
+        },
+        {
+          "name": "Stanley Mulupi",
+          "pp1": 25,
+          "pp2": 19
+        },
+        {
+          "name": "Tevia Ashley",
+          "pp1": 18,
+          "pp2": 17
+        },
+        {
+          "name": "Tracyne Valina",
+          "pp1": 33,
+          "pp2": 35
+        },
+        {
+          "name": "Violet Kamene",
+          "pp1": 11,
+          "pp2": 7
+        },
+        {
+          "name": "Viola Akinyi",
+          "pp1": 25,
+          "pp2": 24
+        },
+        {
+          "name": "Violette Awoira",
+          "pp1": 32,
+          "pp2": 36
+        },
+        {
+          "name": "Victor Angatia",
+          "pp1": 33,
+          "pp2": 24
+        },
+        {
+          "name": "Vincent Otieno",
+          "pp1": 33,
+          "pp2": 28
+        },
+        {
+          "name": "Wesley Francis",
+          "pp1": 28,
+          "pp2": 23
+        },
+        {
+          "name": "Trizer Achieng",
+          "pp1": 24,
+          "pp2": 22
+        }
+      ]
+    }
+  ]
+}

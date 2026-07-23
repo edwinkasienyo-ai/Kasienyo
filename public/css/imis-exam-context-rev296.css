@@ -1,0 +1,176 @@
+/* IMIS Examination Engine — compact academic context bar (rev296) */
+
+.imis-exam-context-bar {
+  padding: 0.4rem 0.6rem;
+  margin-bottom: 0.5rem;
+  background: rgba(15, 35, 65, 0.85);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 8px;
+}
+
+.imis-exam-context-bar__scroll {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.5rem;
+  align-items: flex-end;
+}
+
+.imis-exam-context-bar__scroll--primary {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding-bottom: 0.1rem;
+}
+
+.imis-exam-context-bar__field {
+  display: flex;
+  flex-direction: column;
+  flex: 0 1 auto;
+  min-width: 72px;
+  max-width: 130px;
+  margin: 0;
+}
+
+.imis-exam-context-bar__field--institution {
+  max-width: 120px;
+}
+
+.imis-exam-context-bar__field--institution input {
+  max-width: 120px;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.imis-exam-context-bar__field--month {
+  min-width: 64px;
+  max-width: 90px;
+}
+
+.imis-exam-context-bar__field span {
+  font-size: 0.65rem;
+  color: #d4af37;
+  line-height: 1.1;
+}
+
+.imis-exam-context-bar__field input,
+.imis-exam-context-bar__field select {
+  font-size: 0.75rem;
+  padding: 0.2rem 0.35rem;
+  height: 1.75rem;
+  min-width: 0;
+  width: 100%;
+}
+
+.imis-exam-context-bar__apply {
+  flex: 0 0 auto;
+  align-self: flex-end;
+  height: 1.75rem;
+  font-size: 0.75rem;
+  padding: 0.2rem 0.55rem;
+}
+
+.imis-exam-context-bar__more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.5rem;
+  align-items: flex-end;
+  margin-top: 0.35rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.imis-exam-context-bar__more[hidden] {
+  display: none !important;
+}
+
+.imis-exam-context-bar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-top: 0.35rem;
+  align-items: center;
+}
+
+.imis-exam-context-bar.is-more-open .imis-exam-context-bar__more {
+  display: flex;
+}
+
+/* Workspace grid — content visible below context bar */
+.imis-exam-os__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+  min-height: 0;
+}
+
+@media (min-width: 960px) {
+  .imis-exam-os__grid {
+    grid-template-columns: 1fr minmax(14rem, 22rem);
+  }
+
+  .imis-exam-os--core .imis-exam-os__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Horizontal compact workspace filters */
+.imis-exam-workspace-filter,
+.imis-exam-os-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.5rem;
+  align-items: flex-end;
+}
+
+.imis-exam-workspace-filter label,
+.imis-exam-os-filters label {
+  display: flex;
+  flex-direction: column;
+  flex: 0 1 auto;
+  min-width: 72px;
+  max-width: 130px;
+  margin: 0;
+  font-size: 0.75rem;
+}
+
+.imis-exam-workspace-filter label input,
+.imis-exam-workspace-filter label select,
+.imis-exam-os-filters label input,
+.imis-exam-os-filters label select {
+  font-size: 0.75rem;
+  padding: 0.2rem 0.35rem;
+  height: 1.75rem;
+  min-width: 0;
+  max-width: 130px;
+}
+
+.imis-exam-os--core .imis-exam-os__filters {
+  padding: 0.4rem 0.6rem;
+  margin-bottom: 0.35rem;
+}
+
+.imis-exam-os--core .imis-exam-os__role {
+  display: none;
+}
+
+.imis-exam-os--core .imis-exam-os__header {
+  padding: 0.45rem 0.65rem;
+}
+
+.imis-exam-os--core .imis-exam-os__header h3 {
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+.imis-exam-os--core .imis-exam-os__rail--compact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.25rem;
+}
+
+.imis-exam-os--core .imis-exam-os__rail--compact .imis-exam-os__actions {
+  flex: 1 1 auto;
+  padding: 0.4rem 0.55rem;
+}

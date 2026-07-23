@@ -1,0 +1,1242 @@
+{
+  "grade": "Grade 9",
+  "strand": "1.0 Foundations of Pre-Technical Studies",
+  "sub_strand": "1.3 Self-Exploration and Career Development",
+  "learning_area": "Pre-Technical Studies",
+  "section_a_count": 80,
+  "section_b_count": 45,
+  "section_a": [
+    {
+      "number": 1,
+      "stem": "Pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Construction",
+        "ICT",
+        "Engineering",
+        "Entrepreneurship"
+      ],
+      "correct": "Engineering",
+      "answer_letter": "C"
+    },
+    {
+      "number": 2,
+      "stem": "Pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Engineering",
+        "Entrepreneurship",
+        "Construction",
+        "ICT"
+      ],
+      "correct": "ICT",
+      "answer_letter": "D"
+    },
+    {
+      "number": 3,
+      "stem": "Pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Construction",
+        "Entrepreneurship",
+        "Engineering",
+        "ICT"
+      ],
+      "correct": "Entrepreneurship",
+      "answer_letter": "B"
+    },
+    {
+      "number": 4,
+      "stem": "Pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Engineering",
+        "ICT",
+        "Entrepreneurship",
+        "Construction"
+      ],
+      "correct": "Construction",
+      "answer_letter": "D"
+    },
+    {
+      "number": 5,
+      "stem": "Pre-Technical Studies can lead to a career in:",
+      "options": [
+        "ICT",
+        "Entrepreneurship",
+        "Engineering",
+        "Automotive"
+      ],
+      "correct": "Automotive",
+      "answer_letter": "D"
+    },
+    {
+      "number": 6,
+      "stem": "In Pre-Technical Studies, pre-Technical Studies can lead to a career in:",
+      "options": [
+        "ICT",
+        "Construction",
+        "Entrepreneurship",
+        "Engineering"
+      ],
+      "correct": "Engineering",
+      "answer_letter": "D"
+    },
+    {
+      "number": 7,
+      "stem": "In Pre-Technical Studies, pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Engineering",
+        "Entrepreneurship",
+        "Construction",
+        "ICT"
+      ],
+      "correct": "ICT",
+      "answer_letter": "D"
+    },
+    {
+      "number": 8,
+      "stem": "In Pre-Technical Studies, pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Engineering",
+        "Construction",
+        "ICT",
+        "Entrepreneurship"
+      ],
+      "correct": "Entrepreneurship",
+      "answer_letter": "D"
+    },
+    {
+      "number": 9,
+      "stem": "In Pre-Technical Studies, pre-Technical Studies can lead to a career in:",
+      "options": [
+        "ICT",
+        "Engineering",
+        "Entrepreneurship",
+        "Construction"
+      ],
+      "correct": "Construction",
+      "answer_letter": "D"
+    },
+    {
+      "number": 10,
+      "stem": "In Pre-Technical Studies, pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Engineering",
+        "ICT",
+        "Automotive",
+        "Entrepreneurship"
+      ],
+      "correct": "Automotive",
+      "answer_letter": "C"
+    },
+    {
+      "number": 11,
+      "stem": "During a practical lesson, pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Entrepreneurship",
+        "Construction",
+        "Engineering",
+        "ICT"
+      ],
+      "correct": "Engineering",
+      "answer_letter": "C"
+    },
+    {
+      "number": 12,
+      "stem": "During a practical lesson, pre-Technical Studies can lead to a career in:",
+      "options": [
+        "ICT",
+        "Entrepreneurship",
+        "Construction",
+        "Engineering"
+      ],
+      "correct": "Entrepreneurship",
+      "answer_letter": "B"
+    },
+    {
+      "number": 13,
+      "stem": "During a practical lesson, pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Construction",
+        "ICT",
+        "Entrepreneurship",
+        "Engineering"
+      ],
+      "correct": "ICT",
+      "answer_letter": "B"
+    },
+    {
+      "number": 14,
+      "stem": "During a practical lesson, pre-Technical Studies can lead to a career in:",
+      "options": [
+        "ICT",
+        "Construction",
+        "Entrepreneurship",
+        "Engineering"
+      ],
+      "correct": "Engineering",
+      "answer_letter": "D"
+    },
+    {
+      "number": 15,
+      "stem": "During a practical lesson, pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Engineering",
+        "ICT",
+        "Construction",
+        "Entrepreneurship"
+      ],
+      "correct": "Entrepreneurship",
+      "answer_letter": "D"
+    },
+    {
+      "number": 16,
+      "stem": "During a practical lesson, pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Construction",
+        "Engineering",
+        "ICT",
+        "Entrepreneurship"
+      ],
+      "correct": "Construction",
+      "answer_letter": "A"
+    },
+    {
+      "number": 17,
+      "stem": "During a practical lesson, pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Engineering",
+        "Automotive",
+        "Entrepreneurship",
+        "ICT"
+      ],
+      "correct": "Automotive",
+      "answer_letter": "B"
+    },
+    {
+      "number": 18,
+      "stem": "During a practical lesson, pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Entrepreneurship",
+        "ICT",
+        "Engineering",
+        "Automotive"
+      ],
+      "correct": "Engineering",
+      "answer_letter": "C"
+    },
+    {
+      "number": 19,
+      "stem": "According to CBC expectations, pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Construction",
+        "Engineering",
+        "Entrepreneurship",
+        "ICT"
+      ],
+      "correct": "Engineering",
+      "answer_letter": "B"
+    },
+    {
+      "number": 20,
+      "stem": "According to CBC expectations, pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Engineering",
+        "ICT",
+        "Construction",
+        "Entrepreneurship"
+      ],
+      "correct": "Entrepreneurship",
+      "answer_letter": "D"
+    },
+    {
+      "number": 21,
+      "stem": "According to CBC expectations, pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Engineering",
+        "Entrepreneurship",
+        "ICT",
+        "Construction"
+      ],
+      "correct": "Construction",
+      "answer_letter": "D"
+    },
+    {
+      "number": 22,
+      "stem": "According to CBC expectations, pre-Technical Studies can lead to a career in:",
+      "options": [
+        "ICT",
+        "Engineering",
+        "Entrepreneurship",
+        "Automotive"
+      ],
+      "correct": "Automotive",
+      "answer_letter": "D"
+    },
+    {
+      "number": 23,
+      "stem": "Which statement is correct? pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Construction",
+        "ICT",
+        "Entrepreneurship",
+        "Engineering"
+      ],
+      "correct": "Engineering",
+      "answer_letter": "D"
+    },
+    {
+      "number": 24,
+      "stem": "Which statement is correct? pre-Technical Studies can lead to a career in:",
+      "options": [
+        "ICT",
+        "Entrepreneurship",
+        "Engineering",
+        "Construction"
+      ],
+      "correct": "ICT",
+      "answer_letter": "A"
+    },
+    {
+      "number": 25,
+      "stem": "Which statement is correct? pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Construction",
+        "Entrepreneurship",
+        "ICT",
+        "Engineering"
+      ],
+      "correct": "Entrepreneurship",
+      "answer_letter": "B"
+    },
+    {
+      "number": 26,
+      "stem": "Which statement is correct? pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Engineering",
+        "Entrepreneurship",
+        "ICT",
+        "Construction"
+      ],
+      "correct": "Construction",
+      "answer_letter": "D"
+    },
+    {
+      "number": 27,
+      "stem": "Which statement is correct? pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Entrepreneurship",
+        "Automotive",
+        "Engineering",
+        "ICT"
+      ],
+      "correct": "Automotive",
+      "answer_letter": "B"
+    },
+    {
+      "number": 28,
+      "stem": "pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Construction",
+        "ICT",
+        "Entrepreneurship",
+        "Engineering"
+      ],
+      "correct": "Engineering",
+      "answer_letter": "D"
+    },
+    {
+      "number": 29,
+      "stem": "pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Entrepreneurship",
+        "ICT",
+        "Engineering",
+        "Construction"
+      ],
+      "correct": "Construction",
+      "answer_letter": "D"
+    },
+    {
+      "number": 30,
+      "stem": "pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Entrepreneurship",
+        "Engineering",
+        "ICT",
+        "Construction"
+      ],
+      "correct": "ICT",
+      "answer_letter": "C"
+    },
+    {
+      "number": 31,
+      "stem": "pre-Technical Studies can lead to a career in:",
+      "options": [
+        "ICT",
+        "Entrepreneurship",
+        "Engineering",
+        "Construction"
+      ],
+      "correct": "Engineering",
+      "answer_letter": "C"
+    },
+    {
+      "number": 32,
+      "stem": "pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Engineering",
+        "Entrepreneurship",
+        "Construction",
+        "ICT"
+      ],
+      "correct": "Entrepreneurship",
+      "answer_letter": "B"
+    },
+    {
+      "number": 33,
+      "stem": "pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Entrepreneurship",
+        "Construction",
+        "Engineering",
+        "ICT"
+      ],
+      "correct": "Engineering",
+      "answer_letter": "C"
+    },
+    {
+      "number": 34,
+      "stem": "pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Construction",
+        "Entrepreneurship",
+        "ICT",
+        "Engineering"
+      ],
+      "correct": "Construction",
+      "answer_letter": "A"
+    },
+    {
+      "number": 35,
+      "stem": "pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Entrepreneurship",
+        "ICT",
+        "Engineering",
+        "Automotive"
+      ],
+      "correct": "Automotive",
+      "answer_letter": "D"
+    },
+    {
+      "number": 36,
+      "stem": "pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Automotive",
+        "Engineering",
+        "Entrepreneurship",
+        "ICT"
+      ],
+      "correct": "Engineering",
+      "answer_letter": "B"
+    },
+    {
+      "number": 37,
+      "stem": "In Pre-Technical Studies, pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Entrepreneurship",
+        "ICT",
+        "Engineering",
+        "Construction"
+      ],
+      "correct": "Engineering",
+      "answer_letter": "C"
+    },
+    {
+      "number": 38,
+      "stem": "In Pre-Technical Studies, pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Construction",
+        "Engineering",
+        "ICT",
+        "Entrepreneurship"
+      ],
+      "correct": "ICT",
+      "answer_letter": "C"
+    },
+    {
+      "number": 39,
+      "stem": "In Pre-Technical Studies, pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Entrepreneurship",
+        "Engineering",
+        "ICT",
+        "Construction"
+      ],
+      "correct": "Construction",
+      "answer_letter": "D"
+    },
+    {
+      "number": 40,
+      "stem": "During a practical lesson, pre-Technical Studies can lead to a career in:",
+      "options": [
+        "ICT",
+        "Engineering",
+        "Construction",
+        "Entrepreneurship"
+      ],
+      "correct": "ICT",
+      "answer_letter": "A"
+    },
+    {
+      "number": 41,
+      "stem": "During a practical lesson, pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Construction",
+        "ICT",
+        "Engineering",
+        "Entrepreneurship"
+      ],
+      "correct": "Entrepreneurship",
+      "answer_letter": "D"
+    },
+    {
+      "number": 42,
+      "stem": "During a practical lesson, pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Engineering",
+        "Entrepreneurship",
+        "Construction",
+        "ICT"
+      ],
+      "correct": "Construction",
+      "answer_letter": "C"
+    },
+    {
+      "number": 43,
+      "stem": "During a practical lesson, pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Engineering",
+        "Entrepreneurship",
+        "ICT",
+        "Automotive"
+      ],
+      "correct": "Automotive",
+      "answer_letter": "D"
+    },
+    {
+      "number": 44,
+      "stem": "According to CBC expectations, pre-Technical Studies can lead to a career in:",
+      "options": [
+        "ICT",
+        "Engineering",
+        "Entrepreneurship",
+        "Construction"
+      ],
+      "correct": "Entrepreneurship",
+      "answer_letter": "C"
+    },
+    {
+      "number": 45,
+      "stem": "According to CBC expectations, pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Construction",
+        "Entrepreneurship",
+        "Engineering",
+        "ICT"
+      ],
+      "correct": "ICT",
+      "answer_letter": "D"
+    },
+    {
+      "number": 46,
+      "stem": "According to CBC expectations, pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Entrepreneurship",
+        "Engineering",
+        "Construction",
+        "ICT"
+      ],
+      "correct": "ICT",
+      "answer_letter": "D"
+    },
+    {
+      "number": 47,
+      "stem": "According to CBC expectations, pre-Technical Studies can lead to a career in:",
+      "options": [
+        "ICT",
+        "Engineering",
+        "Construction",
+        "Entrepreneurship"
+      ],
+      "correct": "Construction",
+      "answer_letter": "C"
+    },
+    {
+      "number": 48,
+      "stem": "According to CBC expectations, pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Entrepreneurship",
+        "Construction",
+        "ICT",
+        "Engineering"
+      ],
+      "correct": "ICT",
+      "answer_letter": "C"
+    },
+    {
+      "number": 49,
+      "stem": "According to CBC expectations, pre-Technical Studies can lead to a career in:",
+      "options": [
+        "ICT",
+        "Entrepreneurship",
+        "Automotive",
+        "Engineering"
+      ],
+      "correct": "Automotive",
+      "answer_letter": "C"
+    },
+    {
+      "number": 50,
+      "stem": "According to CBC expectations, pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Engineering",
+        "Automotive",
+        "ICT",
+        "Entrepreneurship"
+      ],
+      "correct": "Entrepreneurship",
+      "answer_letter": "D"
+    },
+    {
+      "number": 51,
+      "stem": "Which statement is correct? pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Entrepreneurship",
+        "Construction",
+        "ICT",
+        "Engineering"
+      ],
+      "correct": "ICT",
+      "answer_letter": "C"
+    },
+    {
+      "number": 52,
+      "stem": "Which statement is correct? pre-Technical Studies can lead to a career in:",
+      "options": [
+        "ICT",
+        "Construction",
+        "Entrepreneurship",
+        "Engineering"
+      ],
+      "correct": "Construction",
+      "answer_letter": "B"
+    },
+    {
+      "number": 53,
+      "stem": "Which statement is correct? pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Automotive",
+        "ICT",
+        "Engineering",
+        "Entrepreneurship"
+      ],
+      "correct": "Automotive",
+      "answer_letter": "A"
+    },
+    {
+      "number": 54,
+      "stem": "pre-Technical Studies can lead to a career in:",
+      "options": [
+        "ICT",
+        "Engineering",
+        "Entrepreneurship",
+        "Construction"
+      ],
+      "correct": "ICT",
+      "answer_letter": "A"
+    },
+    {
+      "number": 55,
+      "stem": "pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Entrepreneurship",
+        "ICT",
+        "Construction",
+        "Engineering"
+      ],
+      "correct": "Entrepreneurship",
+      "answer_letter": "A"
+    },
+    {
+      "number": 56,
+      "stem": "pre-Technical Studies can lead to a career in:",
+      "options": [
+        "ICT",
+        "Automotive",
+        "Entrepreneurship",
+        "Engineering"
+      ],
+      "correct": "Automotive",
+      "answer_letter": "B"
+    },
+    {
+      "number": 57,
+      "stem": "In Pre-Technical Studies, pre-Technical Studies can lead to a career in:",
+      "options": [
+        "ICT",
+        "Construction",
+        "Engineering",
+        "Entrepreneurship"
+      ],
+      "correct": "Entrepreneurship",
+      "answer_letter": "D"
+    },
+    {
+      "number": 58,
+      "stem": "In Pre-Technical Studies, pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Entrepreneurship",
+        "Construction",
+        "ICT",
+        "Engineering"
+      ],
+      "correct": "ICT",
+      "answer_letter": "C"
+    },
+    {
+      "number": 59,
+      "stem": "In Pre-Technical Studies, pre-Technical Studies can lead to a career in:",
+      "options": [
+        "ICT",
+        "Entrepreneurship",
+        "Construction",
+        "Engineering"
+      ],
+      "correct": "Construction",
+      "answer_letter": "C"
+    },
+    {
+      "number": 60,
+      "stem": "In Pre-Technical Studies, pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Engineering",
+        "ICT",
+        "Entrepreneurship",
+        "Construction"
+      ],
+      "correct": "Entrepreneurship",
+      "answer_letter": "C"
+    },
+    {
+      "number": 61,
+      "stem": "In Pre-Technical Studies, pre-Technical Studies can lead to a career in:",
+      "options": [
+        "ICT",
+        "Automotive",
+        "Engineering",
+        "Entrepreneurship"
+      ],
+      "correct": "Automotive",
+      "answer_letter": "B"
+    },
+    {
+      "number": 62,
+      "stem": "In Pre-Technical Studies, pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Automotive",
+        "Engineering",
+        "Entrepreneurship",
+        "ICT"
+      ],
+      "correct": "Engineering",
+      "answer_letter": "B"
+    },
+    {
+      "number": 63,
+      "stem": "During a practical lesson, pre-Technical Studies can lead to a career in:",
+      "options": [
+        "ICT",
+        "Automotive",
+        "Engineering",
+        "Entrepreneurship"
+      ],
+      "correct": "Automotive",
+      "answer_letter": "B"
+    },
+    {
+      "number": 64,
+      "stem": "According to CBC expectations, pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Engineering",
+        "Entrepreneurship",
+        "Construction",
+        "ICT"
+      ],
+      "correct": "Entrepreneurship",
+      "answer_letter": "B"
+    },
+    {
+      "number": 65,
+      "stem": "According to CBC expectations, pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Construction",
+        "Engineering",
+        "ICT",
+        "Entrepreneurship"
+      ],
+      "correct": "Construction",
+      "answer_letter": "A"
+    },
+    {
+      "number": 66,
+      "stem": "According to CBC expectations, pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Entrepreneurship",
+        "ICT",
+        "Engineering",
+        "Automotive"
+      ],
+      "correct": "Automotive",
+      "answer_letter": "D"
+    },
+    {
+      "number": 67,
+      "stem": "Which statement is correct? pre-Technical Studies can lead to a career in:",
+      "options": [
+        "ICT",
+        "Entrepreneurship",
+        "Construction",
+        "Engineering"
+      ],
+      "correct": "Entrepreneurship",
+      "answer_letter": "B"
+    },
+    {
+      "number": 68,
+      "stem": "Which statement is correct? pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Engineering",
+        "Construction",
+        "ICT",
+        "Entrepreneurship"
+      ],
+      "correct": "Engineering",
+      "answer_letter": "A"
+    },
+    {
+      "number": 69,
+      "stem": "Which statement is correct? pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Entrepreneurship",
+        "Engineering",
+        "ICT",
+        "Construction"
+      ],
+      "correct": "Entrepreneurship",
+      "answer_letter": "A"
+    },
+    {
+      "number": 70,
+      "stem": "In Pre-Technical Studies, in Pre-Technical Studies, pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Engineering",
+        "Entrepreneurship",
+        "ICT",
+        "Construction"
+      ],
+      "correct": "Engineering",
+      "answer_letter": "A"
+    },
+    {
+      "number": 71,
+      "stem": "In Pre-Technical Studies, in Pre-Technical Studies, pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Entrepreneurship",
+        "ICT",
+        "Engineering",
+        "Construction"
+      ],
+      "correct": "ICT",
+      "answer_letter": "B"
+    },
+    {
+      "number": 72,
+      "stem": "In Pre-Technical Studies, in Pre-Technical Studies, pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Construction",
+        "Entrepreneurship",
+        "Engineering",
+        "ICT"
+      ],
+      "correct": "Entrepreneurship",
+      "answer_letter": "B"
+    },
+    {
+      "number": 73,
+      "stem": "In Pre-Technical Studies, in Pre-Technical Studies, pre-Technical Studies can lead to a career in:",
+      "options": [
+        "ICT",
+        "Engineering",
+        "Construction",
+        "Entrepreneurship"
+      ],
+      "correct": "Construction",
+      "answer_letter": "C"
+    },
+    {
+      "number": 74,
+      "stem": "In Pre-Technical Studies, in Pre-Technical Studies, pre-Technical Studies can lead to a career in:",
+      "options": [
+        "ICT",
+        "Engineering",
+        "Entrepreneurship",
+        "Automotive"
+      ],
+      "correct": "Automotive",
+      "answer_letter": "D"
+    },
+    {
+      "number": 75,
+      "stem": "In Pre-Technical Studies, during a practical lesson, pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Engineering",
+        "Entrepreneurship",
+        "ICT",
+        "Construction"
+      ],
+      "correct": "Engineering",
+      "answer_letter": "A"
+    },
+    {
+      "number": 76,
+      "stem": "In Pre-Technical Studies, during a practical lesson, pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Construction",
+        "Entrepreneurship",
+        "Engineering",
+        "ICT"
+      ],
+      "correct": "Entrepreneurship",
+      "answer_letter": "B"
+    },
+    {
+      "number": 77,
+      "stem": "In Pre-Technical Studies, during a practical lesson, pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Engineering",
+        "Entrepreneurship",
+        "Construction",
+        "ICT"
+      ],
+      "correct": "Engineering",
+      "answer_letter": "A"
+    },
+    {
+      "number": 78,
+      "stem": "In Pre-Technical Studies, during a practical lesson, pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Entrepreneurship",
+        "Construction",
+        "ICT",
+        "Engineering"
+      ],
+      "correct": "Entrepreneurship",
+      "answer_letter": "A"
+    },
+    {
+      "number": 79,
+      "stem": "In Pre-Technical Studies, during a practical lesson, pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Construction",
+        "Engineering",
+        "Entrepreneurship",
+        "ICT"
+      ],
+      "correct": "ICT",
+      "answer_letter": "D"
+    },
+    {
+      "number": 80,
+      "stem": "In Pre-Technical Studies, during a practical lesson, pre-Technical Studies can lead to a career in:",
+      "options": [
+        "Entrepreneurship",
+        "ICT",
+        "Engineering",
+        "Construction"
+      ],
+      "correct": "Construction",
+      "answer_letter": "D"
+    }
+  ],
+  "section_b": [
+    {
+      "number": 1,
+      "stem": "Name two career paths from Pre-Technical Studies. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Technician\nb. Entrepreneur"
+    },
+    {
+      "number": 2,
+      "stem": "Explain key concepts in 1.3 Self-Exploration and Career Development. (3 marks)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 3,
+      "stem": "List three facts learners should know about 1.3 Self-Exploration and Career Development. (3 marks)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 4,
+      "stem": "Describe one practical activity for 1.3 Self-Exploration and Career Development. (2 marks)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 5,
+      "stem": "State two assessment strategies for 1.3 Self-Exploration and Career Development. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 6,
+      "stem": "Give two real-life applications of 1.3 Self-Exploration and Career Development. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 7,
+      "stem": "Outline two safety practices related to 1.3 Self-Exploration and Career Development. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 8,
+      "stem": "Name two career paths from Pre-Technical Studies. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Technician\nb. Entrepreneur"
+    },
+    {
+      "number": 9,
+      "stem": "Explain key concepts in 1.3 Self-Exploration and Career Development. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 10,
+      "stem": "List three facts learners should know about 1.3 Self-Exploration and Career Development. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 11,
+      "stem": "Describe one practical activity for 1.3 Self-Exploration and Career Development. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 12,
+      "stem": "State two assessment strategies for 1.3 Self-Exploration and Career Development. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 13,
+      "stem": "Give two real-life applications of 1.3 Self-Exploration and Career Development. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 14,
+      "stem": "Outline two safety practices related to 1.3 Self-Exploration and Career Development. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 15,
+      "stem": "Name two career paths from Pre-Technical Studies. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Technician\nb. Entrepreneur"
+    },
+    {
+      "number": 16,
+      "stem": "Explain key concepts in 1.3 Self-Exploration and Career Development. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 17,
+      "stem": "List three facts learners should know about 1.3 Self-Exploration and Career Development. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 18,
+      "stem": "Describe one practical activity for 1.3 Self-Exploration and Career Development. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 19,
+      "stem": "State two assessment strategies for 1.3 Self-Exploration and Career Development. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 20,
+      "stem": "Give two real-life applications of 1.3 Self-Exploration and Career Development. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 21,
+      "stem": "Outline two safety practices related to 1.3 Self-Exploration and Career Development. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 22,
+      "stem": "Name two career paths from Pre-Technical Studies. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Technician\nb. Entrepreneur"
+    },
+    {
+      "number": 23,
+      "stem": "Explain key concepts in 1.3 Self-Exploration and Career Development. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 24,
+      "stem": "List three facts learners should know about 1.3 Self-Exploration and Career Development. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 25,
+      "stem": "Describe one practical activity for 1.3 Self-Exploration and Career Development. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 26,
+      "stem": "State two assessment strategies for 1.3 Self-Exploration and Career Development. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 27,
+      "stem": "Give two real-life applications of 1.3 Self-Exploration and Career Development. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 28,
+      "stem": "Outline two safety practices related to 1.3 Self-Exploration and Career Development. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 29,
+      "stem": "Name two career paths from Pre-Technical Studies. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Technician\nb. Entrepreneur"
+    },
+    {
+      "number": 30,
+      "stem": "Explain key concepts in 1.3 Self-Exploration and Career Development. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 31,
+      "stem": "List three facts learners should know about 1.3 Self-Exploration and Career Development. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 32,
+      "stem": "Describe one practical activity for 1.3 Self-Exploration and Career Development. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 33,
+      "stem": "State two assessment strategies for 1.3 Self-Exploration and Career Development. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 34,
+      "stem": "Give two real-life applications of 1.3 Self-Exploration and Career Development. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 35,
+      "stem": "Outline two safety practices related to 1.3 Self-Exploration and Career Development. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 36,
+      "stem": "Name two career paths from Pre-Technical Studies. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Technician\nb. Entrepreneur"
+    },
+    {
+      "number": 37,
+      "stem": "Explain key concepts in 1.3 Self-Exploration and Career Development. (3 marks — item 6)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 38,
+      "stem": "List three facts learners should know about 1.3 Self-Exploration and Career Development. (3 marks — item 6)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 39,
+      "stem": "Describe one practical activity for 1.3 Self-Exploration and Career Development. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 40,
+      "stem": "State two assessment strategies for 1.3 Self-Exploration and Career Development. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 41,
+      "stem": "Give two real-life applications of 1.3 Self-Exploration and Career Development. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 42,
+      "stem": "Outline two safety practices related to 1.3 Self-Exploration and Career Development. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 43,
+      "stem": "Name two career paths from Pre-Technical Studies. (2 marks — item 7)",
+      "marks": 2,
+      "model_answer": "a. Technician\nb. Entrepreneur"
+    },
+    {
+      "number": 44,
+      "stem": "Explain key concepts in 1.3 Self-Exploration and Career Development. (3 marks — item 7)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 45,
+      "stem": "List three facts learners should know about 1.3 Self-Exploration and Career Development. (3 marks — item 7)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    }
+  ]
+}

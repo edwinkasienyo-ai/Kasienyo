@@ -1,0 +1,1242 @@
+{
+  "grade": "Grade 8",
+  "strand": "5.0 Entrepreneurship",
+  "sub_strand": "5.2 Income and Budgeting",
+  "learning_area": "Pre-Technical Studies",
+  "section_a_count": 80,
+  "section_b_count": 45,
+  "section_a": [
+    {
+      "number": 1,
+      "stem": "Income is:",
+      "options": [
+        "Only loans always",
+        "Only expenses",
+        "Money received",
+        "Only drawings"
+      ],
+      "correct": "Money received",
+      "answer_letter": "C"
+    },
+    {
+      "number": 2,
+      "stem": "A budget helps to:",
+      "options": [
+        "Increase waste",
+        "Plan income and expenditure",
+        "Hide all records",
+        "Avoid saving"
+      ],
+      "correct": "Plan income and expenditure",
+      "answer_letter": "B"
+    },
+    {
+      "number": 3,
+      "stem": "In Pre-Technical Studies, income is:",
+      "options": [
+        "Money received",
+        "Only drawings",
+        "Only loans always",
+        "Only expenses"
+      ],
+      "correct": "Money received",
+      "answer_letter": "A"
+    },
+    {
+      "number": 4,
+      "stem": "In Pre-Technical Studies, a budget helps to:",
+      "options": [
+        "Hide all records",
+        "Avoid saving",
+        "Plan income and expenditure",
+        "Increase waste"
+      ],
+      "correct": "Plan income and expenditure",
+      "answer_letter": "C"
+    },
+    {
+      "number": 5,
+      "stem": "During a practical lesson, income is:",
+      "options": [
+        "Only expenses",
+        "Only loans always",
+        "Only drawings",
+        "Money received"
+      ],
+      "correct": "Money received",
+      "answer_letter": "D"
+    },
+    {
+      "number": 6,
+      "stem": "During a practical lesson, income is:",
+      "options": [
+        "Only loans always",
+        "Only expenses",
+        "Only drawings",
+        "Money received"
+      ],
+      "correct": "Only expenses",
+      "answer_letter": "B"
+    },
+    {
+      "number": 7,
+      "stem": "During a practical lesson, a budget helps to:",
+      "options": [
+        "Avoid saving",
+        "Plan income and expenditure",
+        "Hide all records",
+        "Increase waste"
+      ],
+      "correct": "Plan income and expenditure",
+      "answer_letter": "B"
+    },
+    {
+      "number": 8,
+      "stem": "During a practical lesson, a budget helps to:",
+      "options": [
+        "Increase waste",
+        "Plan income and expenditure",
+        "Hide all records",
+        "Avoid saving"
+      ],
+      "correct": "Avoid saving",
+      "answer_letter": "D"
+    },
+    {
+      "number": 9,
+      "stem": "According to CBC expectations, income is:",
+      "options": [
+        "Only expenses",
+        "Only drawings",
+        "Money received",
+        "Only loans always"
+      ],
+      "correct": "Money received",
+      "answer_letter": "C"
+    },
+    {
+      "number": 10,
+      "stem": "According to CBC expectations, a budget helps to:",
+      "options": [
+        "Plan income and expenditure",
+        "Hide all records",
+        "Increase waste",
+        "Avoid saving"
+      ],
+      "correct": "Plan income and expenditure",
+      "answer_letter": "A"
+    },
+    {
+      "number": 11,
+      "stem": "Which statement is correct? income is:",
+      "options": [
+        "Only expenses",
+        "Only loans always",
+        "Only drawings",
+        "Money received"
+      ],
+      "correct": "Money received",
+      "answer_letter": "D"
+    },
+    {
+      "number": 12,
+      "stem": "Which statement is correct? a budget helps to:",
+      "options": [
+        "Avoid saving",
+        "Increase waste",
+        "Hide all records",
+        "Plan income and expenditure"
+      ],
+      "correct": "Plan income and expenditure",
+      "answer_letter": "D"
+    },
+    {
+      "number": 13,
+      "stem": "income is:",
+      "options": [
+        "Money received",
+        "Only loans always",
+        "Only expenses",
+        "Only drawings"
+      ],
+      "correct": "Money received",
+      "answer_letter": "A"
+    },
+    {
+      "number": 14,
+      "stem": "income is:",
+      "options": [
+        "Only expenses",
+        "Only loans always",
+        "Only drawings",
+        "Money received"
+      ],
+      "correct": "Only drawings",
+      "answer_letter": "C"
+    },
+    {
+      "number": 15,
+      "stem": "a budget helps to:",
+      "options": [
+        "Plan income and expenditure",
+        "Increase waste",
+        "Hide all records",
+        "Avoid saving"
+      ],
+      "correct": "Plan income and expenditure",
+      "answer_letter": "A"
+    },
+    {
+      "number": 16,
+      "stem": "a budget helps to:",
+      "options": [
+        "Increase waste",
+        "Plan income and expenditure",
+        "Avoid saving",
+        "Hide all records"
+      ],
+      "correct": "Hide all records",
+      "answer_letter": "D"
+    },
+    {
+      "number": 17,
+      "stem": "In Pre-Technical Studies, income is:",
+      "options": [
+        "Only drawings",
+        "Only loans always",
+        "Only expenses",
+        "Money received"
+      ],
+      "correct": "Money received",
+      "answer_letter": "D"
+    },
+    {
+      "number": 18,
+      "stem": "In Pre-Technical Studies, a budget helps to:",
+      "options": [
+        "Hide all records",
+        "Increase waste",
+        "Plan income and expenditure",
+        "Avoid saving"
+      ],
+      "correct": "Plan income and expenditure",
+      "answer_letter": "C"
+    },
+    {
+      "number": 19,
+      "stem": "During a practical lesson, income is:",
+      "options": [
+        "Only loans always",
+        "Money received",
+        "Only expenses",
+        "Only drawings"
+      ],
+      "correct": "Money received",
+      "answer_letter": "B"
+    },
+    {
+      "number": 20,
+      "stem": "According to CBC expectations, income is:",
+      "options": [
+        "Only loans always",
+        "Money received",
+        "Only expenses",
+        "Only drawings"
+      ],
+      "correct": "Money received",
+      "answer_letter": "B"
+    },
+    {
+      "number": 21,
+      "stem": "According to CBC expectations, income is:",
+      "options": [
+        "Only expenses",
+        "Only drawings",
+        "Only loans always",
+        "Money received"
+      ],
+      "correct": "Only expenses",
+      "answer_letter": "A"
+    },
+    {
+      "number": 22,
+      "stem": "According to CBC expectations, a budget helps to:",
+      "options": [
+        "Avoid saving",
+        "Increase waste",
+        "Plan income and expenditure",
+        "Hide all records"
+      ],
+      "correct": "Plan income and expenditure",
+      "answer_letter": "C"
+    },
+    {
+      "number": 23,
+      "stem": "According to CBC expectations, a budget helps to:",
+      "options": [
+        "Hide all records",
+        "Increase waste",
+        "Plan income and expenditure",
+        "Avoid saving"
+      ],
+      "correct": "Avoid saving",
+      "answer_letter": "D"
+    },
+    {
+      "number": 24,
+      "stem": "Which statement is correct? income is:",
+      "options": [
+        "Money received",
+        "Only drawings",
+        "Only expenses",
+        "Only loans always"
+      ],
+      "correct": "Money received",
+      "answer_letter": "A"
+    },
+    {
+      "number": 25,
+      "stem": "Which statement is correct? a budget helps to:",
+      "options": [
+        "Plan income and expenditure",
+        "Hide all records",
+        "Avoid saving",
+        "Increase waste"
+      ],
+      "correct": "Plan income and expenditure",
+      "answer_letter": "A"
+    },
+    {
+      "number": 26,
+      "stem": "income is:",
+      "options": [
+        "Money received",
+        "Only drawings",
+        "Only expenses",
+        "Only loans always"
+      ],
+      "correct": "Money received",
+      "answer_letter": "A"
+    },
+    {
+      "number": 27,
+      "stem": "a budget helps to:",
+      "options": [
+        "Hide all records",
+        "Increase waste",
+        "Avoid saving",
+        "Plan income and expenditure"
+      ],
+      "correct": "Plan income and expenditure",
+      "answer_letter": "D"
+    },
+    {
+      "number": 28,
+      "stem": "In Pre-Technical Studies, income is:",
+      "options": [
+        "Only drawings",
+        "Only expenses",
+        "Only loans always",
+        "Money received"
+      ],
+      "correct": "Only expenses",
+      "answer_letter": "B"
+    },
+    {
+      "number": 29,
+      "stem": "In Pre-Technical Studies, a budget helps to:",
+      "options": [
+        "Hide all records",
+        "Increase waste",
+        "Avoid saving",
+        "Plan income and expenditure"
+      ],
+      "correct": "Plan income and expenditure",
+      "answer_letter": "D"
+    },
+    {
+      "number": 30,
+      "stem": "In Pre-Technical Studies, a budget helps to:",
+      "options": [
+        "Increase waste",
+        "Plan income and expenditure",
+        "Avoid saving",
+        "Hide all records"
+      ],
+      "correct": "Hide all records",
+      "answer_letter": "D"
+    },
+    {
+      "number": 31,
+      "stem": "During a practical lesson, income is:",
+      "options": [
+        "Only expenses",
+        "Money received",
+        "Only loans always",
+        "Only drawings"
+      ],
+      "correct": "Money received",
+      "answer_letter": "B"
+    },
+    {
+      "number": 32,
+      "stem": "During a practical lesson, a budget helps to:",
+      "options": [
+        "Hide all records",
+        "Plan income and expenditure",
+        "Increase waste",
+        "Avoid saving"
+      ],
+      "correct": "Plan income and expenditure",
+      "answer_letter": "B"
+    },
+    {
+      "number": 33,
+      "stem": "According to CBC expectations, income is:",
+      "options": [
+        "Only loans always",
+        "Only drawings",
+        "Money received",
+        "Only expenses"
+      ],
+      "correct": "Money received",
+      "answer_letter": "C"
+    },
+    {
+      "number": 34,
+      "stem": "According to CBC expectations, a budget helps to:",
+      "options": [
+        "Plan income and expenditure",
+        "Hide all records",
+        "Avoid saving",
+        "Increase waste"
+      ],
+      "correct": "Plan income and expenditure",
+      "answer_letter": "A"
+    },
+    {
+      "number": 35,
+      "stem": "Which statement is correct? income is:",
+      "options": [
+        "Only expenses",
+        "Only drawings",
+        "Only loans always",
+        "Money received"
+      ],
+      "correct": "Money received",
+      "answer_letter": "D"
+    },
+    {
+      "number": 36,
+      "stem": "Which statement is correct? income is:",
+      "options": [
+        "Only loans always",
+        "Only drawings",
+        "Only expenses",
+        "Money received"
+      ],
+      "correct": "Only expenses",
+      "answer_letter": "C"
+    },
+    {
+      "number": 37,
+      "stem": "Which statement is correct? a budget helps to:",
+      "options": [
+        "Hide all records",
+        "Plan income and expenditure",
+        "Increase waste",
+        "Avoid saving"
+      ],
+      "correct": "Avoid saving",
+      "answer_letter": "D"
+    },
+    {
+      "number": 38,
+      "stem": "a budget helps to:",
+      "options": [
+        "Increase waste",
+        "Plan income and expenditure",
+        "Hide all records",
+        "Avoid saving"
+      ],
+      "correct": "Plan income and expenditure",
+      "answer_letter": "B"
+    },
+    {
+      "number": 39,
+      "stem": "In Pre-Technical Studies, income is:",
+      "options": [
+        "Only expenses",
+        "Only drawings",
+        "Only loans always",
+        "Money received"
+      ],
+      "correct": "Money received",
+      "answer_letter": "D"
+    },
+    {
+      "number": 40,
+      "stem": "In Pre-Technical Studies, a budget helps to:",
+      "options": [
+        "Avoid saving",
+        "Hide all records",
+        "Increase waste",
+        "Plan income and expenditure"
+      ],
+      "correct": "Plan income and expenditure",
+      "answer_letter": "D"
+    },
+    {
+      "number": 41,
+      "stem": "During a practical lesson, income is:",
+      "options": [
+        "Only loans always",
+        "Only expenses",
+        "Money received",
+        "Only drawings"
+      ],
+      "correct": "Money received",
+      "answer_letter": "C"
+    },
+    {
+      "number": 42,
+      "stem": "During a practical lesson, income is:",
+      "options": [
+        "Only drawings",
+        "Only loans always",
+        "Only expenses",
+        "Money received"
+      ],
+      "correct": "Only drawings",
+      "answer_letter": "A"
+    },
+    {
+      "number": 43,
+      "stem": "During a practical lesson, a budget helps to:",
+      "options": [
+        "Hide all records",
+        "Increase waste",
+        "Plan income and expenditure",
+        "Avoid saving"
+      ],
+      "correct": "Plan income and expenditure",
+      "answer_letter": "C"
+    },
+    {
+      "number": 44,
+      "stem": "During a practical lesson, a budget helps to:",
+      "options": [
+        "Avoid saving",
+        "Increase waste",
+        "Plan income and expenditure",
+        "Hide all records"
+      ],
+      "correct": "Hide all records",
+      "answer_letter": "D"
+    },
+    {
+      "number": 45,
+      "stem": "According to CBC expectations, income is:",
+      "options": [
+        "Only drawings",
+        "Only expenses",
+        "Only loans always",
+        "Money received"
+      ],
+      "correct": "Money received",
+      "answer_letter": "D"
+    },
+    {
+      "number": 46,
+      "stem": "According to CBC expectations, a budget helps to:",
+      "options": [
+        "Hide all records",
+        "Plan income and expenditure",
+        "Increase waste",
+        "Avoid saving"
+      ],
+      "correct": "Plan income and expenditure",
+      "answer_letter": "B"
+    },
+    {
+      "number": 47,
+      "stem": "Which statement is correct? income is:",
+      "options": [
+        "Money received",
+        "Only expenses",
+        "Only loans always",
+        "Only drawings"
+      ],
+      "correct": "Money received",
+      "answer_letter": "A"
+    },
+    {
+      "number": 48,
+      "stem": "income is:",
+      "options": [
+        "Only expenses",
+        "Money received",
+        "Only loans always",
+        "Only drawings"
+      ],
+      "correct": "Money received",
+      "answer_letter": "B"
+    },
+    {
+      "number": 49,
+      "stem": "income is:",
+      "options": [
+        "Only loans always",
+        "Only expenses",
+        "Only drawings",
+        "Money received"
+      ],
+      "correct": "Only expenses",
+      "answer_letter": "B"
+    },
+    {
+      "number": 50,
+      "stem": "a budget helps to:",
+      "options": [
+        "Avoid saving",
+        "Plan income and expenditure",
+        "Increase waste",
+        "Hide all records"
+      ],
+      "correct": "Plan income and expenditure",
+      "answer_letter": "B"
+    },
+    {
+      "number": 51,
+      "stem": "a budget helps to:",
+      "options": [
+        "Hide all records",
+        "Plan income and expenditure",
+        "Increase waste",
+        "Avoid saving"
+      ],
+      "correct": "Avoid saving",
+      "answer_letter": "D"
+    },
+    {
+      "number": 52,
+      "stem": "In Pre-Technical Studies, income is:",
+      "options": [
+        "Only drawings",
+        "Only expenses",
+        "Money received",
+        "Only loans always"
+      ],
+      "correct": "Money received",
+      "answer_letter": "C"
+    },
+    {
+      "number": 53,
+      "stem": "In Pre-Technical Studies, a budget helps to:",
+      "options": [
+        "Avoid saving",
+        "Hide all records",
+        "Plan income and expenditure",
+        "Increase waste"
+      ],
+      "correct": "Plan income and expenditure",
+      "answer_letter": "C"
+    },
+    {
+      "number": 54,
+      "stem": "During a practical lesson, income is:",
+      "options": [
+        "Only expenses",
+        "Only drawings",
+        "Money received",
+        "Only loans always"
+      ],
+      "correct": "Money received",
+      "answer_letter": "C"
+    },
+    {
+      "number": 55,
+      "stem": "During a practical lesson, a budget helps to:",
+      "options": [
+        "Avoid saving",
+        "Hide all records",
+        "Increase waste",
+        "Plan income and expenditure"
+      ],
+      "correct": "Plan income and expenditure",
+      "answer_letter": "D"
+    },
+    {
+      "number": 56,
+      "stem": "According to CBC expectations, income is:",
+      "options": [
+        "Money received",
+        "Only loans always",
+        "Only drawings",
+        "Only expenses"
+      ],
+      "correct": "Money received",
+      "answer_letter": "A"
+    },
+    {
+      "number": 57,
+      "stem": "According to CBC expectations, income is:",
+      "options": [
+        "Only drawings",
+        "Only loans always",
+        "Only expenses",
+        "Money received"
+      ],
+      "correct": "Only expenses",
+      "answer_letter": "C"
+    },
+    {
+      "number": 58,
+      "stem": "According to CBC expectations, a budget helps to:",
+      "options": [
+        "Increase waste",
+        "Avoid saving",
+        "Hide all records",
+        "Plan income and expenditure"
+      ],
+      "correct": "Plan income and expenditure",
+      "answer_letter": "D"
+    },
+    {
+      "number": 59,
+      "stem": "According to CBC expectations, a budget helps to:",
+      "options": [
+        "Avoid saving",
+        "Plan income and expenditure",
+        "Increase waste",
+        "Hide all records"
+      ],
+      "correct": "Hide all records",
+      "answer_letter": "D"
+    },
+    {
+      "number": 60,
+      "stem": "Which statement is correct? income is:",
+      "options": [
+        "Only loans always",
+        "Money received",
+        "Only expenses",
+        "Only drawings"
+      ],
+      "correct": "Money received",
+      "answer_letter": "B"
+    },
+    {
+      "number": 61,
+      "stem": "Which statement is correct? a budget helps to:",
+      "options": [
+        "Increase waste",
+        "Hide all records",
+        "Plan income and expenditure",
+        "Avoid saving"
+      ],
+      "correct": "Plan income and expenditure",
+      "answer_letter": "C"
+    },
+    {
+      "number": 62,
+      "stem": "income is:",
+      "options": [
+        "Only loans always",
+        "Money received",
+        "Only drawings",
+        "Only expenses"
+      ],
+      "correct": "Money received",
+      "answer_letter": "B"
+    },
+    {
+      "number": 63,
+      "stem": "a budget helps to:",
+      "options": [
+        "Plan income and expenditure",
+        "Avoid saving",
+        "Hide all records",
+        "Increase waste"
+      ],
+      "correct": "Plan income and expenditure",
+      "answer_letter": "A"
+    },
+    {
+      "number": 64,
+      "stem": "In Pre-Technical Studies, a budget helps to:",
+      "options": [
+        "Increase waste",
+        "Hide all records",
+        "Plan income and expenditure",
+        "Avoid saving"
+      ],
+      "correct": "Avoid saving",
+      "answer_letter": "D"
+    },
+    {
+      "number": 65,
+      "stem": "During a practical lesson, income is:",
+      "options": [
+        "Money received",
+        "Only expenses",
+        "Only drawings",
+        "Only loans always"
+      ],
+      "correct": "Money received",
+      "answer_letter": "A"
+    },
+    {
+      "number": 66,
+      "stem": "During a practical lesson, a budget helps to:",
+      "options": [
+        "Increase waste",
+        "Hide all records",
+        "Plan income and expenditure",
+        "Avoid saving"
+      ],
+      "correct": "Plan income and expenditure",
+      "answer_letter": "C"
+    },
+    {
+      "number": 67,
+      "stem": "According to CBC expectations, a budget helps to:",
+      "options": [
+        "Increase waste",
+        "Hide all records",
+        "Avoid saving",
+        "Plan income and expenditure"
+      ],
+      "correct": "Plan income and expenditure",
+      "answer_letter": "D"
+    },
+    {
+      "number": 68,
+      "stem": "Which statement is correct? a budget helps to:",
+      "options": [
+        "Avoid saving",
+        "Plan income and expenditure",
+        "Increase waste",
+        "Hide all records"
+      ],
+      "correct": "Hide all records",
+      "answer_letter": "D"
+    },
+    {
+      "number": 69,
+      "stem": "In Pre-Technical Studies, income is:",
+      "options": [
+        "Only loans always",
+        "Only expenses",
+        "Money received",
+        "Only drawings"
+      ],
+      "correct": "Money received",
+      "answer_letter": "C"
+    },
+    {
+      "number": 70,
+      "stem": "During a practical lesson, income is:",
+      "options": [
+        "Only expenses",
+        "Only loans always",
+        "Money received",
+        "Only drawings"
+      ],
+      "correct": "Money received",
+      "answer_letter": "C"
+    },
+    {
+      "number": 71,
+      "stem": "In Pre-Technical Studies, income is:",
+      "options": [
+        "Only drawings",
+        "Money received",
+        "Only loans always",
+        "Only expenses"
+      ],
+      "correct": "Money received",
+      "answer_letter": "B"
+    },
+    {
+      "number": 72,
+      "stem": "In Pre-Technical Studies, a budget helps to:",
+      "options": [
+        "Plan income and expenditure",
+        "Avoid saving",
+        "Increase waste",
+        "Hide all records"
+      ],
+      "correct": "Plan income and expenditure",
+      "answer_letter": "A"
+    },
+    {
+      "number": 73,
+      "stem": "In Pre-Technical Studies, in Pre-Technical Studies, income is:",
+      "options": [
+        "Only drawings",
+        "Only expenses",
+        "Money received",
+        "Only loans always"
+      ],
+      "correct": "Money received",
+      "answer_letter": "C"
+    },
+    {
+      "number": 74,
+      "stem": "In Pre-Technical Studies, in Pre-Technical Studies, a budget helps to:",
+      "options": [
+        "Hide all records",
+        "Avoid saving",
+        "Increase waste",
+        "Plan income and expenditure"
+      ],
+      "correct": "Plan income and expenditure",
+      "answer_letter": "D"
+    },
+    {
+      "number": 75,
+      "stem": "In Pre-Technical Studies, during a practical lesson, income is:",
+      "options": [
+        "Only loans always",
+        "Only expenses",
+        "Money received",
+        "Only drawings"
+      ],
+      "correct": "Money received",
+      "answer_letter": "C"
+    },
+    {
+      "number": 76,
+      "stem": "In Pre-Technical Studies, during a practical lesson, income is:",
+      "options": [
+        "Only drawings",
+        "Only loans always",
+        "Money received",
+        "Only expenses"
+      ],
+      "correct": "Only expenses",
+      "answer_letter": "D"
+    },
+    {
+      "number": 77,
+      "stem": "In Pre-Technical Studies, during a practical lesson, a budget helps to:",
+      "options": [
+        "Hide all records",
+        "Plan income and expenditure",
+        "Increase waste",
+        "Avoid saving"
+      ],
+      "correct": "Plan income and expenditure",
+      "answer_letter": "B"
+    },
+    {
+      "number": 78,
+      "stem": "In Pre-Technical Studies, during a practical lesson, a budget helps to:",
+      "options": [
+        "Avoid saving",
+        "Hide all records",
+        "Plan income and expenditure",
+        "Increase waste"
+      ],
+      "correct": "Avoid saving",
+      "answer_letter": "A"
+    },
+    {
+      "number": 79,
+      "stem": "In Pre-Technical Studies, according to CBC expectations, income is:",
+      "options": [
+        "Only loans always",
+        "Money received",
+        "Only drawings",
+        "Only expenses"
+      ],
+      "correct": "Money received",
+      "answer_letter": "B"
+    },
+    {
+      "number": 80,
+      "stem": "In Pre-Technical Studies, according to CBC expectations, a budget helps to:",
+      "options": [
+        "Avoid saving",
+        "Increase waste",
+        "Hide all records",
+        "Plan income and expenditure"
+      ],
+      "correct": "Plan income and expenditure",
+      "answer_letter": "D"
+    }
+  ],
+  "section_b": [
+    {
+      "number": 1,
+      "stem": "List two items in a personal budget. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. School fees\nb. Food"
+    },
+    {
+      "number": 2,
+      "stem": "Explain key concepts in 5.2 Income and Budgeting. (3 marks)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 3,
+      "stem": "List three facts learners should know about 5.2 Income and Budgeting. (3 marks)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 4,
+      "stem": "Describe one practical activity for 5.2 Income and Budgeting. (2 marks)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 5,
+      "stem": "State two assessment strategies for 5.2 Income and Budgeting. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 6,
+      "stem": "Give two real-life applications of 5.2 Income and Budgeting. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 7,
+      "stem": "Outline two safety practices related to 5.2 Income and Budgeting. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 8,
+      "stem": "List two items in a personal budget. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. School fees\nb. Food"
+    },
+    {
+      "number": 9,
+      "stem": "Explain key concepts in 5.2 Income and Budgeting. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 10,
+      "stem": "List three facts learners should know about 5.2 Income and Budgeting. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 11,
+      "stem": "Describe one practical activity for 5.2 Income and Budgeting. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 12,
+      "stem": "State two assessment strategies for 5.2 Income and Budgeting. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 13,
+      "stem": "Give two real-life applications of 5.2 Income and Budgeting. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 14,
+      "stem": "Outline two safety practices related to 5.2 Income and Budgeting. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 15,
+      "stem": "List two items in a personal budget. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. School fees\nb. Food"
+    },
+    {
+      "number": 16,
+      "stem": "Explain key concepts in 5.2 Income and Budgeting. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 17,
+      "stem": "List three facts learners should know about 5.2 Income and Budgeting. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 18,
+      "stem": "Describe one practical activity for 5.2 Income and Budgeting. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 19,
+      "stem": "State two assessment strategies for 5.2 Income and Budgeting. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 20,
+      "stem": "Give two real-life applications of 5.2 Income and Budgeting. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 21,
+      "stem": "Outline two safety practices related to 5.2 Income and Budgeting. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 22,
+      "stem": "List two items in a personal budget. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. School fees\nb. Food"
+    },
+    {
+      "number": 23,
+      "stem": "Explain key concepts in 5.2 Income and Budgeting. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 24,
+      "stem": "List three facts learners should know about 5.2 Income and Budgeting. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 25,
+      "stem": "Describe one practical activity for 5.2 Income and Budgeting. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 26,
+      "stem": "State two assessment strategies for 5.2 Income and Budgeting. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 27,
+      "stem": "Give two real-life applications of 5.2 Income and Budgeting. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 28,
+      "stem": "Outline two safety practices related to 5.2 Income and Budgeting. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 29,
+      "stem": "List two items in a personal budget. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. School fees\nb. Food"
+    },
+    {
+      "number": 30,
+      "stem": "Explain key concepts in 5.2 Income and Budgeting. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 31,
+      "stem": "List three facts learners should know about 5.2 Income and Budgeting. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 32,
+      "stem": "Describe one practical activity for 5.2 Income and Budgeting. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 33,
+      "stem": "State two assessment strategies for 5.2 Income and Budgeting. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 34,
+      "stem": "Give two real-life applications of 5.2 Income and Budgeting. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 35,
+      "stem": "Outline two safety practices related to 5.2 Income and Budgeting. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 36,
+      "stem": "List two items in a personal budget. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. School fees\nb. Food"
+    },
+    {
+      "number": 37,
+      "stem": "Explain key concepts in 5.2 Income and Budgeting. (3 marks — item 6)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 38,
+      "stem": "List three facts learners should know about 5.2 Income and Budgeting. (3 marks — item 6)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 39,
+      "stem": "Describe one practical activity for 5.2 Income and Budgeting. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 40,
+      "stem": "State two assessment strategies for 5.2 Income and Budgeting. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 41,
+      "stem": "Give two real-life applications of 5.2 Income and Budgeting. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 42,
+      "stem": "Outline two safety practices related to 5.2 Income and Budgeting. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 43,
+      "stem": "List two items in a personal budget. (2 marks — item 7)",
+      "marks": 2,
+      "model_answer": "a. School fees\nb. Food"
+    },
+    {
+      "number": 44,
+      "stem": "Explain key concepts in 5.2 Income and Budgeting. (3 marks — item 7)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 45,
+      "stem": "List three facts learners should know about 5.2 Income and Budgeting. (3 marks — item 7)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    }
+  ]
+}

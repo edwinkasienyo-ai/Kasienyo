@@ -1,0 +1,1457 @@
+{
+  "generated_at": "2026-07-17T09:51:56.136Z",
+  "phase": 1,
+  "summary": {
+    "tables_discovered": 67,
+    "tenant_likely_tables": 37,
+    "tenant_tables_missing_institution_id": 0,
+    "institution_id_references_in_codebase": 7360,
+    "scope_resolver_references": 141,
+    "query_findings_high": 21,
+    "query_findings_medium": 182,
+    "route_review_items": 4,
+    "phase1_gate": "GAPS_FOUND"
+  },
+  "tables_missing_institution_id": [],
+  "query_findings": [
+    {
+      "severity": "medium",
+      "file": "routes\\attendance-ecosystem.js",
+      "table": "imis_attendance_visitors",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE imis_attendance_visitors SET status ="
+    },
+    {
+      "severity": "medium",
+      "file": "routes\\content-management.js",
+      "table": "curriculum_content",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE curriculum_content SET status ="
+    },
+    {
+      "severity": "medium",
+      "file": "routes\\content-management.js",
+      "table": "curriculum_content",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE curriculum_content SET status ="
+    },
+    {
+      "severity": "medium",
+      "file": "routes\\dashboard-intelligence.js",
+      "table": "finance_fee_payments",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT COALESCE(SUM(amount_paid), 0) total FROM finance_fee_payments WHERE payment_type LIKE"
+    },
+    {
+      "severity": "medium",
+      "file": "routes\\dashboard-intelligence.js",
+      "table": "users",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT COUNT(*) c FROM users WHERE role ="
+    },
+    {
+      "severity": "medium",
+      "file": "routes\\dashboard-intelligence.js",
+      "table": "academic_marks",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT ROUND(AVG(marks), 1) mean_score FROM academic_marks WHERE learner_id = ?"
+    },
+    {
+      "severity": "medium",
+      "file": "routes\\dashboard-intelligence.js",
+      "table": "academic_marks",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT term AS label, ROUND(AVG(marks), 1) AS value FROM academic_marks WHERE learner_id = ? AND term IS NOT NULL AND TRIM(term) <>"
+    },
+    {
+      "severity": "medium",
+      "file": "routes\\dashboard-intelligence.js",
+      "table": "academic_marks",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT CAST(year AS CHAR) AS label, ROUND(AVG(marks), 1) AS value FROM academic_marks WHERE learner_id = ? AND year IS NOT NULL GROUP BY year ORDER BY year"
+    },
+    {
+      "severity": "medium",
+      "file": "routes\\dashboard-intelligence.js",
+      "table": "academic_marks",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT subject AS label, ROUND(AVG(marks), 1) AS value FROM academic_marks WHERE learner_id = ? GROUP BY subject ORDER BY subject"
+    },
+    {
+      "severity": "medium",
+      "file": "routes\\dashboard-intelligence.js",
+      "table": "teacher_class_assignments",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT COUNT(DISTINCT grade) c FROM teacher_class_assignments WHERE teacher_user_id = ?"
+    },
+    {
+      "severity": "medium",
+      "file": "routes\\dashboard-intelligence.js",
+      "table": "academic_marks",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT ROUND(AVG(marks), 1) mean_score FROM academic_marks WHERE learner_id = ?"
+    },
+    {
+      "severity": "medium",
+      "file": "routes\\dashboard-intelligence.js",
+      "table": "academic_marks",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT term AS label, ROUND(AVG(marks), 1) AS value FROM academic_marks WHERE learner_id = ? AND term IS NOT NULL AND TRIM(term) <>"
+    },
+    {
+      "severity": "medium",
+      "file": "routes\\dashboard-intelligence.js",
+      "table": "academic_marks",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT subject AS label, ROUND(AVG(marks), 1) AS value FROM academic_marks WHERE learner_id = ? GROUP BY subject ORDER BY subject"
+    },
+    {
+      "severity": "medium",
+      "file": "routes\\dashboard-intelligence.js",
+      "table": "non_teaching_staff_profiles",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT id FROM non_teaching_staff_profiles WHERE user_id = ? OR id = ? LIMIT 1"
+    },
+    {
+      "severity": "medium",
+      "file": "routes\\dashboard-intelligence.js",
+      "table": "learners",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT grade, gender, COUNT(*) AS total FROM learners WHERE ${learnerClause} GROUP BY grade, gender"
+    },
+    {
+      "severity": "medium",
+      "file": "routes\\dashboard-intelligence.js",
+      "table": "learners",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT COUNT(*) AS c FROM learners WHERE ${learnerClause}"
+    },
+    {
+      "severity": "medium",
+      "file": "routes\\dashboard-intelligence.js",
+      "table": "academic_marks",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT subject AS label, ROUND(AVG(COALESCE(percentage, marks)), 1) AS value FROM academic_marks WHERE ${markClause} GROUP BY subject ORDER BY value DESC"
+    },
+    {
+      "severity": "medium",
+      "file": "routes\\dashboard-intelligence.js",
+      "table": "academic_marks",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT grade AS label, ROUND(AVG(COALESCE(percentage, marks)), 1) AS value FROM academic_marks WHERE ${markClause} GROUP BY grade ORDER BY grade"
+    },
+    {
+      "severity": "medium",
+      "file": "routes\\exam-creation-extended.js",
+      "table": "exam_papers",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE exam_papers SET serial_number=? WHERE id=?"
+    },
+    {
+      "severity": "medium",
+      "file": "routes\\exam-engine-config-store.js",
+      "table": "exam_config_sessions",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE exam_config_sessions SET session_name = ?, session_type = ?, status = ?, policy_json = ?, published_at = ?, updated_at = NOW() WHERE id = ?"
+    },
+    {
+      "severity": "medium",
+      "file": "routes\\exam-results.js",
+      "table": "results_batches",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE results_batches SET status="
+    },
+    {
+      "severity": "medium",
+      "file": "routes\\learner-attendance-management.js",
+      "table": "imis_attendance_class_register",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE imis_attendance_class_register SET lsin=?, admission_no=?, person_name=?, photo_url=?, grade=?, stream=?, time_in=?, time_out=?, status=?, method=?, rema"
+    },
+    {
+      "severity": "medium",
+      "file": "routes\\learner-attendance-management.js",
+      "table": "imis_lam_parent_notifications",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE imis_lam_parent_notifications SET status ="
+    },
+    {
+      "severity": "medium",
+      "file": "routes\\learners-progression.js",
+      "table": "learners",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE learners SET grade = ?, form_name = ?, status = ?, reason_for_leaving = CASE WHEN ? <>"
+    },
+    {
+      "severity": "medium",
+      "file": "routes\\professional-documents-engine.js",
+      "table": "imis_pd_curriculum_nodes",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT * FROM imis_pd_curriculum_nodes WHERE ${base.join("
+    },
+    {
+      "severity": "medium",
+      "file": "routes\\professional-documents-engine.js",
+      "table": "imis_pd_curriculum_nodes",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE imis_pd_curriculum_nodes SET ${sets.join("
+    },
+    {
+      "severity": "medium",
+      "file": "routes\\security-emergency.js",
+      "table": "activity_logs",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT COUNT(*) AS n FROM activity_logs WHERE action LIKE"
+    },
+    {
+      "severity": "medium",
+      "file": "routes\\security-users.js",
+      "table": "activity_logs",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT a.actor_user_id, a.action, a.details_json, a.created_at FROM activity_logs a ${logWhere}a.action IN ("
+    },
+    {
+      "severity": "medium",
+      "file": "routes\\staff-workforce-management.js",
+      "table": "imis_swf_attendance_daily",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE imis_swf_attendance_daily SET clock_in_time=?, clock_out_time=?, hours_worked=?, late_minutes=?, overtime_minutes=?, undertime_minutes=?, status=?, metho"
+    },
+    {
+      "severity": "high",
+      "file": "src\\app.js",
+      "table": "users",
+      "reason": "ID-only filter on tenant table — verify ID is institution-scoped",
+      "snippet": "SELECT full_name FROM users WHERE id = ? LIMIT 1"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "users",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT id FROM users WHERE LOWER(username) = LOWER(?) AND is_active = 1 LIMIT 1"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "users",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT COUNT(*) AS total FROM users WHERE role = ?"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "users",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT COUNT(*) AS total FROM users WHERE role = ?"
+    },
+    {
+      "severity": "high",
+      "file": "src\\app.js",
+      "table": "users",
+      "reason": "ID-only filter on tenant table — verify ID is institution-scoped",
+      "snippet": "UPDATE users SET failed_login_attempts = 0, locked_until = NULL WHERE id = ?"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "recycle_bin_items",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE recycle_bin_items SET status ="
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "recycle_bin_items",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "DELETE FROM recycle_bin_items WHERE status ="
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "recycle_bin_items",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE recycle_bin_items SET hidden_for_roles_json = JSON_ARRAY("
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "communication_messages",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE communication_messages SET status ="
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "communication_messages",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE communication_messages SET status = ?, sent_at = ?, updated_at = NOW() WHERE id = ?"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "users",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT * FROM users WHERE LOWER(username) = LOWER(?) LIMIT 1"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "users",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT COUNT(*) c FROM users WHERE is_active = 1"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "users",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT id, username FROM users WHERE username = ? AND role IN (?, ?) ORDER BY id ASC LIMIT 1"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "users",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT id FROM users WHERE username = ? LIMIT 1"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "users",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE users SET ${updates.join("
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "users",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT email, phone FROM users WHERE role IN (?, ?) AND is_active = 1 AND email IS NOT NULL"
+    },
+    {
+      "severity": "high",
+      "file": "src\\app.js",
+      "table": "users",
+      "reason": "ID-only filter on tenant table — verify ID is institution-scoped",
+      "snippet": "UPDATE users SET password_hash = ?, password_last_changed_at = NOW(), password_expires_at = DATE_ADD(NOW(), INTERVAL ? DAY), must_change_password = 0, failed_lo"
+    },
+    {
+      "severity": "high",
+      "file": "src\\app.js",
+      "table": "users",
+      "reason": "ID-only filter on tenant table — verify ID is institution-scoped",
+      "snippet": "SELECT id, role FROM users WHERE id = ? LIMIT 1"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "online_admission_requests",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT COUNT(*) pending_count FROM online_admission_requests WHERE status ="
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "online_admission_requests",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT COUNT(*) pending_count FROM online_admission_requests WHERE status ="
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "finance_session_sync",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE finance_session_sync SET capitation_received = ?, fee_paid = ?, grant_other = ?, available_balance = ?, outstanding_balance = ?, liabilities = ?, updated"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "teacher_timetable",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT * FROM teacher_timetable WHERE ${where} ORDER BY day_of_week, start_time, lesson_order"
+    },
+    {
+      "severity": "high",
+      "file": "src\\app.js",
+      "table": "users",
+      "reason": "ID-only filter on tenant table — verify ID is institution-scoped",
+      "snippet": "UPDATE users SET password_hash = ?, password_last_changed_at = NOW(), password_expires_at = DATE_ADD(NOW(), INTERVAL ? DAY), must_change_password = 1, failed_lo"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "activity_logs",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT a.id FROM activity_logs a ${legacyJsonWhere} LIMIT 50"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "activity_logs",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT COUNT(*) total FROM activity_logs a ${whereClause ?"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "activity_logs",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT COUNT(*) total FROM activity_logs a ${whereClause ?"
+    },
+    {
+      "severity": "high",
+      "file": "src\\app.js",
+      "table": "users",
+      "reason": "ID-only filter on tenant table — verify ID is institution-scoped",
+      "snippet": "UPDATE users SET password_hash = ?, password_last_changed_at = NOW(), password_expires_at = DATE_ADD(NOW(), INTERVAL ? DAY), must_change_password = 1, failed_lo"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "users",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE users SET ${userUpdatePairs.join("
+    },
+    {
+      "severity": "high",
+      "file": "src\\app.js",
+      "table": "users",
+      "reason": "ID-only filter on tenant table — verify ID is institution-scoped",
+      "snippet": "UPDATE users SET full_name = COALESCE(?, full_name), username = COALESCE(?, username), email = COALESCE(?, email), phone = COALESCE(?, phone), password_hash = ?"
+    },
+    {
+      "severity": "high",
+      "file": "src\\app.js",
+      "table": "users",
+      "reason": "ID-only filter on tenant table — verify ID is institution-scoped",
+      "snippet": "UPDATE users SET full_name = COALESCE(?, full_name), username = COALESCE(?, username), email = COALESCE(?, email), phone = COALESCE(?, phone) WHERE id = ?"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "users",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE users SET ${updatePairs.join("
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "recycle_bin_items",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT * FROM recycle_bin_items WHERE id = ? LIMIT 1"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "recycle_bin_items",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE recycle_bin_items SET status ="
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "recycle_bin_items",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE recycle_bin_items SET status ="
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "recycle_bin_items",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE recycle_bin_items SET status = CASE WHEN status ="
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "activity_logs",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT COUNT(*) AS total FROM activity_logs ${whereClause ?"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "activity_logs",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT COUNT(*) AS total FROM activity_logs ${whereClause ?"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "communication_messages",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT COUNT(*) AS total FROM communication_messages ${whereClause ?"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "cbc_curriculum_entries",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "INSERT INTO cbc_curriculum_entries (${columns.join("
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "cbc_curriculum_entries",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE cbc_curriculum_entries SET ${columns.map((column) =>"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "teacher_resources",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE teacher_resources SET ${columns.map((column) =>"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "cbc_structure_mappings",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT id, learning_area, strand, sub_strand, notes, grade, form_name, source_label, created_at, updated_at FROM cbc_structure_mappings WHERE ${whereParts.join("
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "cbc_structure_mappings",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE cbc_structure_mappings SET ${columns.map((column) =>"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "cbc_curriculum_entries",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE cbc_curriculum_entries SET specific_learning_outcomes = COALESCE(?, specific_learning_outcomes), learning_experiences = COALESCE(?, learning_experiences)"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "cbc_curriculum_entries",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE cbc_curriculum_entries SET specific_learning_outcomes = COALESCE(NULLIF(?,"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "cbc_structure_mappings",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE cbc_structure_mappings SET notes = COALESCE(NULLIF(?,"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "cbc_curriculum_entries",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE cbc_curriculum_entries SET specific_learning_outcomes = COALESCE(?, specific_learning_outcomes), learning_experiences = COALESCE(?, learning_experiences)"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "users",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE users SET ${updates.join("
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "users",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE users SET ${updates.join("
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "exam_question_bank",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE exam_question_bank SET ${sets.join("
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "online_admission_requests",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT * FROM online_admission_requests WHERE id = ? LIMIT 1"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "online_admission_requests",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT * FROM online_admission_requests WHERE id = ? LIMIT 1"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "online_admission_requests",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE online_admission_requests SET status = ?, review_comment = ?, reviewed_at = NOW(), reviewed_by_user_id = ? WHERE id = ?"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "attendance_records",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT id, attendance_type, person_id, person_name, grade, stream, attendance_date, time_in, time_out, status, reason, comments FROM attendance_records WHERE ${"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "exam_archives",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE exam_archives SET ${updates.join("
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "hr_leave_requests",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE hr_leave_requests SET status = ?, approval_stage ="
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "cbc_curriculum_entries",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT learning_area, grade, form_name, COUNT(*) AS rows_count, COUNT(DISTINCT strand) AS distinct_strands, COUNT(DISTINCT sub_strand) AS distinct_sub_strands F"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "cbc_structure_mappings",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT learning_area, grade, form_name, COUNT(*) AS rows_count, COUNT(DISTINCT strand) AS distinct_strands FROM cbc_structure_mappings WHERE ${where} GROUP BY l"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "cbc_curriculum_entries",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT DISTINCT learning_area FROM cbc_curriculum_entries ${isDev ?"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "institution_templates",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE institution_templates SET is_active = 1 WHERE id = ?"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "admission_applicants",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT id FROM admission_applicants WHERE email_verification_token = ? AND email_verification_expires_at > NOW() AND email_verified = 0 LIMIT 1"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "admission_applicants",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE admission_applicants SET email_verified = 1, email_verification_token = NULL, email_verification_expires_at = NULL WHERE id = ?"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "admission_applicants",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT id, password_hash, email_verified, is_active, full_name FROM admission_applicants WHERE email = ? LIMIT 1"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "admission_applicants",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT id FROM admission_applicants WHERE email = ? LIMIT 1"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "admission_applicants",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE admission_applicants SET password_reset_token = ?, password_reset_expires_at = ? WHERE id = ?"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "admission_applicants",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT id FROM admission_applicants WHERE password_reset_token = ? AND password_reset_expires_at > NOW() LIMIT 1"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\app.js",
+      "table": "admission_applicants",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE admission_applicants SET password_hash = ?, password_reset_token = NULL, password_reset_expires_at = NULL WHERE id = ?"
+    },
+    {
+      "severity": "high",
+      "file": "src\\middleware\\auth.js",
+      "table": "users",
+      "reason": "ID-only filter on tenant table — verify ID is institution-scoped",
+      "snippet": "SELECT is_active, is_suspended, suspended_reason FROM users WHERE id = ? LIMIT 1"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\server.js",
+      "table": "learners",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE learners SET status ="
+    },
+    {
+      "severity": "high",
+      "file": "src\\server.js",
+      "table": "users",
+      "reason": "ID-only filter on tenant table — verify ID is institution-scoped",
+      "snippet": "UPDATE users SET password_last_changed_at = COALESCE(password_last_changed_at, NOW()), password_expires_at = COALESCE(password_expires_at, ?) WHERE id = ?"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\server.js",
+      "table": "users",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE users SET role = ? WHERE is_active = 1 AND UPPER(TRIM(role)) ="
+    },
+    {
+      "severity": "medium",
+      "file": "src\\server.js",
+      "table": "users",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE users SET is_active = 0, is_suspended = 1 WHERE is_active = 1 AND ( LOWER(TRIM(COALESCE(full_name,"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\server.js",
+      "table": "users",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE users SET role = ? WHERE is_active = 1 AND role <> ? AND ( UPPER(REPLACE(REPLACE(REPLACE(role,"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\server.js",
+      "table": "users",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT id FROM users WHERE username = ? ORDER BY id ASC"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\server.js",
+      "table": "users",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT COUNT(*) AS total FROM users WHERE role = ?"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\server.js",
+      "table": "users",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE users SET failed_login_attempts = 0, locked_until = NULL, last_failed_login_at = NULL WHERE role = ? AND (failed_login_attempts > 0 OR locked_until IS NO"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\server.js",
+      "table": "users",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE users SET suspension_reason = NULLIF(TRIM(CAST(suspended_reason AS CHAR)),"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\server.js",
+      "table": "finance_session_sync",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE finance_session_sync SET academic_year = academic_year_label WHERE academic_year IS NULL OR academic_year ="
+    },
+    {
+      "severity": "medium",
+      "file": "src\\server.js",
+      "table": "finance_session_sync",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE finance_session_sync SET academic_year_label = academic_year WHERE academic_year_label IS NULL OR academic_year_label ="
+    },
+    {
+      "severity": "medium",
+      "file": "src\\server.js",
+      "table": "learners",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT id FROM learners WHERE learner_serial_number IS NULL ORDER BY id ASC"
+    },
+    {
+      "severity": "high",
+      "file": "src\\server.js",
+      "table": "learners",
+      "reason": "ID-only filter on tenant table — verify ID is institution-scoped",
+      "snippet": "UPDATE learners SET learner_serial_number = ? WHERE id = ? AND learner_serial_number IS NULL"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\server.js",
+      "table": "learners",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT learner_serial_number FROM learners WHERE learner_serial_number IS NOT NULL GROUP BY learner_serial_number HAVING COUNT(*) > 1"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\server.js",
+      "table": "learners",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT id FROM learners ORDER BY id ASC"
+    },
+    {
+      "severity": "high",
+      "file": "src\\server.js",
+      "table": "learners",
+      "reason": "ID-only filter on tenant table — verify ID is institution-scoped",
+      "snippet": "UPDATE learners SET learner_serial_number = ? WHERE id = ?"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\accessIssuesService.js",
+      "table": "activity_logs",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT id FROM activity_logs WHERE id IN (${recentIds.map(() =>"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\biometricPlatformService.js",
+      "table": "imis_swf_attendance_daily",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE imis_swf_attendance_daily SET clock_in_time = ?, clock_out_time = ?, staff_name = ?, staff_category = ?, status = ?, method_primary ="
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\biometricPlatformService.js",
+      "table": "biometric_attendance",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE biometric_attendance SET clock_out_time = ?, hours_worked = ?, verification_score = ?, updated_at = NOW() WHERE id = ?"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\classTeacherRegisterService.js",
+      "table": "users",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE users SET assigned_grade = ?, assigned_stream = ?, role = CASE WHEN UPPER(REPLACE(COALESCE(role,"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\csg\\csgRepository.js",
+      "table": "csg_institution_quota",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE csg_institution_quota SET sent_today = IF(quota_date = CURDATE(), sent_today + 1, 1), sent_month = IF(quota_month = DATE_FORMAT(CURDATE(),"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\demoDataService.js",
+      "table": "learners",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "INSERT INTO learners (${cols.join("
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\demoDataService.js",
+      "table": "users",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "INSERT INTO users (${cols.join("
+    },
+    {
+      "severity": "high",
+      "file": "src\\services\\demoDataService.js",
+      "table": "learners",
+      "reason": "ID-only filter on tenant table — verify ID is institution-scoped",
+      "snippet": "DELETE FROM learners WHERE id = ?"
+    },
+    {
+      "severity": "high",
+      "file": "src\\services\\demoDataService.js",
+      "table": "users",
+      "reason": "ID-only filter on tenant table — verify ID is institution-scoped",
+      "snippet": "DELETE FROM users WHERE id = ?"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\examEnterpriseDepthService.js",
+      "table": "exam_question_bank",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE exam_question_bank SET status = ?, updated_at = CURRENT_TIMESTAMP, reviewed_at = CASE WHEN ? IN ("
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\examMarksWorkflowService.js",
+      "table": "exam_results_batch_events",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "INSERT INTO exam_results_batch_events (${cols.join("
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\examMarksWorkflowService.js",
+      "table": "exam_results_batches",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE exam_results_batches SET ${sets.join("
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\examMarksWorkflowService.js",
+      "table": "academic_marks",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT id FROM academic_marks WHERE ${where}"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\examMarksWorkflowService.js",
+      "table": "exam_results_batches",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "INSERT INTO exam_results_batches (${cols.join("
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\examMarksWorkflowService.js",
+      "table": "exam_results_batch_marks",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "INSERT IGNORE INTO exam_results_batch_marks (${lcols.join("
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\examPaperGenerationService.js",
+      "table": "exam_workflow_generated_papers",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE exam_workflow_generated_papers SET exam_code = ?, grade = ?, batch_number = ?, pdf_path = ?, zip_path = ?, paper_json = ?, question_count = ?, status ="
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\examWorkflowPipelineService.js",
+      "table": "exam_assessment_mappings",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE exam_assessment_mappings SET status="
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\examWorkflowPipelineService.js",
+      "table": "exam_assessment_mappings",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE exam_assessment_mappings SET status="
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\examWorkflowPipelineService.js",
+      "table": "exam_assessment_mappings",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE exam_assessment_mappings SET status="
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\examWorkflowPipelineService.js",
+      "table": "exam_assessment_mappings",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE exam_assessment_mappings SET mapping_json=?, status="
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\examWorkflowPipelineService.js",
+      "table": "exam_assessment_mappings",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE exam_assessment_mappings SET mapping_json=?, status="
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\examWorkflowPipelineService.js",
+      "table": "exam_batch_numbers",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE exam_batch_numbers SET status="
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\examWorkflowPipelineService.js",
+      "table": "exam_batch_numbers",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE exam_batch_numbers SET status="
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\examWorkflowPipelineService.js",
+      "table": "exam_batch_numbers",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE exam_batch_numbers SET status="
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\examWorkflowPipelineService.js",
+      "table": "exam_candidate_registrations",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE exam_candidate_registrations SET batch_id=0, metadata_json=JSON_MERGE_PATCH(COALESCE(metadata_json,"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\examWorkflowPipelineService.js",
+      "table": "exam_marks_records",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE exam_marks_records SET batch_id=0, metadata_json=JSON_MERGE_PATCH(COALESCE(metadata_json,"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\examWorkflowPipelineService.js",
+      "table": "exam_entry_authorizations",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE exam_entry_authorizations SET batch_id=NULL, metadata_json=JSON_MERGE_PATCH(COALESCE(metadata_json,"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\examWorkflowPipelineService.js",
+      "table": "exam_marking_authorizations",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE exam_marking_authorizations SET batch_id=NULL, metadata_json=JSON_MERGE_PATCH(COALESCE(metadata_json,"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\examWorkflowPipelineService.js",
+      "table": "exam_timetable_schedules",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE exam_timetable_schedules SET status="
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\examWorkflowPipelineService.js",
+      "table": "exam_entry_authorizations",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE exam_entry_authorizations SET learning_areas_json="
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\examWorkflowPipelineService.js",
+      "table": "exam_registration_windows",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE exam_registration_windows SET window_status="
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\examWorkflowPipelineService.js",
+      "table": "exam_registration_windows",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE exam_registration_windows SET window_end=?, window_status="
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\examWorkflowPipelineService.js",
+      "table": "exam_candidate_registrations",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE exam_candidate_registrations SET status="
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\examWorkflowPipelineService.js",
+      "table": "exam_moderation_batches",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE exam_moderation_batches SET marks_json=?, updated_at=NOW() WHERE id=?"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\examWorkflowPipelineService.js",
+      "table": "exam_candidate_registrations",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE exam_candidate_registrations SET status="
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\examWorkflowPipelineService.js",
+      "table": "exam_moderation_batches",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE exam_moderation_batches SET marks_json=?, updated_at=NOW() WHERE id=?"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\examWorkflowPipelineService.js",
+      "table": "exam_moderation_batches",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE exam_moderation_batches SET marks_json=?, updated_at=NOW() WHERE id=?"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\examWorkflowPipelineService.js",
+      "table": "exam_candidate_registrations",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE exam_candidate_registrations SET status="
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\examWorkflowPipelineService.js",
+      "table": "exam_moderation_batches",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT * FROM exam_moderation_batches WHERE id IN (${placeholders}) ORDER BY id DESC"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\examWorkflowPipelineService.js",
+      "table": "exam_marks_records",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE exam_marks_records SET status="
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\examWorkflowPipelineService.js",
+      "table": "exam_marks_records",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE exam_marks_records SET status="
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\examWorkflowPipelineService.js",
+      "table": "exam_verification_records",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE exam_verification_records SET verified_by=?, verified_at=NOW(), status="
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\examWorkflowPipelineService.js",
+      "table": "exam_marks_records",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE exam_marks_records SET status="
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\examWorkflowPipelineService.js",
+      "table": "exam_marks_records",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE exam_marks_records SET special_code=NULL, status="
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\examWorkflowPipelineService.js",
+      "table": "exam_marks_records",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE exam_marks_records SET special_code=NULL, status="
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\examWorkflowPipelineService.js",
+      "table": "exam_marks_records",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE exam_marks_records SET batch_id=?, status=IF(status="
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\joelOminoBatchSeedService.js",
+      "table": "exam_batch_numbers",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE exam_batch_numbers SET mapping_id=?, grade=?, academic_year=?, term=?, exam_session=?, batch_json=?, status=? WHERE id=?"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\joelOminoExamImportService.js",
+      "table": "learners",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "INSERT INTO learners (${cols.join("
+    },
+    {
+      "severity": "high",
+      "file": "src\\services\\joelOminoExamImportService.js",
+      "table": "learners",
+      "reason": "ID-only filter on tenant table — verify ID is institution-scoped",
+      "snippet": "UPDATE learners SET learner_serial_number = COALESCE(learner_serial_number, ?) WHERE id = ?"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\joelOminoExamImportService.js",
+      "table": "academic_marks",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "INSERT INTO academic_marks (${cols.join("
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\joelOminoExamImportService.js",
+      "table": "exam_results_batches",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE exam_results_batches SET marks_count = ?, mean_percentage = ?, summary_json = ? WHERE id = ?"
+    },
+    {
+      "severity": "high",
+      "file": "src\\services\\joelOminoExamImportService.js",
+      "table": "learners",
+      "reason": "ID-only filter on tenant table — verify ID is institution-scoped",
+      "snippet": "UPDATE learners SET full_name = ?, first_name = ?, middle_name = ?, last_name = ? WHERE id = ? AND UPPER(REPLACE(full_name,"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\joelOminoExamImportService.js",
+      "table": "academic_marks",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "INSERT INTO academic_marks (${cols.join("
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\joelOminoHeadStartImportService.js",
+      "table": "learners",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "INSERT INTO learners (${cols.join("
+    },
+    {
+      "severity": "high",
+      "file": "src\\services\\joelOminoHeadStartImportService.js",
+      "table": "learners",
+      "reason": "ID-only filter on tenant table — verify ID is institution-scoped",
+      "snippet": "UPDATE learners SET learner_serial_number = COALESCE(learner_serial_number, ?) WHERE id = ?"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\joelOminoHeadStartImportService.js",
+      "table": "academic_marks",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "INSERT INTO academic_marks (${cols.join("
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\joelOminoHeadStartImportService.js",
+      "table": "exam_results_batches",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE exam_results_batches SET marks_count = ?, mean_percentage = ?, summary_json = ? WHERE id = ?"
+    },
+    {
+      "severity": "high",
+      "file": "src\\services\\joelOminoHeadStartImportService.js",
+      "table": "learners",
+      "reason": "ID-only filter on tenant table — verify ID is institution-scoped",
+      "snippet": "UPDATE learners SET full_name = ?, first_name = ?, middle_name = ?, last_name = ? WHERE id = ? AND UPPER(REPLACE(full_name,"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\joelOminoHeadStartImportService.js",
+      "table": "academic_marks",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "INSERT INTO academic_marks (${cols.join("
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\joelOminoHeadStartImportService.js",
+      "table": "exam_moderation_batches",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE exam_moderation_batches SET marks_json = ?, updated_at = NOW() WHERE id = ?"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\joelOminoHeadStartImportService.js",
+      "table": "exam_merit_lists",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE exam_merit_lists SET list_json = ?, generated_at = NOW(), generated_by = ? WHERE id = ?"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\joelOminoLearnersSeed.js",
+      "table": "learners",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "INSERT INTO learners (${cols.join("
+    },
+    {
+      "severity": "high",
+      "file": "src\\services\\joelOminoLearnersSeed.js",
+      "table": "learners",
+      "reason": "ID-only filter on tenant table — verify ID is institution-scoped",
+      "snippet": "UPDATE learners SET learner_serial_number = COALESCE(learner_serial_number, ?) WHERE id = ?"
+    },
+    {
+      "severity": "high",
+      "file": "src\\services\\joelOminoStaffSeed.js",
+      "table": "users",
+      "reason": "ID-only filter on tenant table — verify ID is institution-scoped",
+      "snippet": "UPDATE users SET full_name = ?, role = ? WHERE id = ?"
+    },
+    {
+      "severity": "high",
+      "file": "src\\services\\joelOminoStaffSeed.js",
+      "table": "users",
+      "reason": "ID-only filter on tenant table — verify ID is institution-scoped",
+      "snippet": "UPDATE users SET full_name = ?, role = ? WHERE id = ?"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\leaveRecoveryService.js",
+      "table": "hr_leave_requests",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE hr_leave_requests SET applicant_name = staff_name WHERE (applicant_name IS NULL OR TRIM(applicant_name) ="
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\leaveRecoveryService.js",
+      "table": "hr_leave_requests",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE hr_leave_requests SET applicant_user_id = applied_by_user_id WHERE applicant_user_id IS NULL AND applied_by_user_id IS NOT NULL"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\leaveRecoveryService.js",
+      "table": "hr_leave_requests",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE hr_leave_requests SET created_by = CAST(created_by_user_id AS UNSIGNED) WHERE created_by IS NULL AND created_by_user_id IS NOT NULL AND created_by_user_i"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\leaveRecoveryService.js",
+      "table": "hr_leave_requests",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE hr_leave_requests SET request_number = CONCAT("
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\leaveRecoveryService.js",
+      "table": "hr_leave_requests",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE hr_leave_requests SET days_requested = GREATEST(1, DATEDIFF(end_date, start_date) + 1) WHERE (days_requested IS NULL OR days_requested = 0) AND start_dat"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\leaveRecoveryService.js",
+      "table": "hr_leave_requests",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE hr_leave_requests SET staff_profile_type = COALESCE(NULLIF(staff_profile_type,"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\leaveRecoveryService.js",
+      "table": "hr_leave_requests",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE hr_leave_requests SET deleted_at = NOW(), deleted_by = ?, status ="
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\leaveRecoveryService.js",
+      "table": "hr_leave_requests",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE hr_leave_requests SET status="
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\leaveRecoveryService.js",
+      "table": "hr_leave_approvals",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE hr_leave_approvals SET decision="
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\leaveRecoveryService.js",
+      "table": "hr_leave_requests",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE hr_leave_requests SET status="
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\leaveRecoveryService.js",
+      "table": "hr_leave_approvals",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE hr_leave_approvals SET decision="
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\leaveRecoveryService.js",
+      "table": "hr_leave_requests",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE hr_leave_requests SET status="
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\meritDocumentSerialService.js",
+      "table": "merit_document_serials",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE merit_document_serials SET status="
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\platformQuestionBankFileService.js",
+      "table": "exam_question_bank",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE exam_question_bank SET grade_or_form = ?, strand = ?, sub_strand = ?, question_type = ?, mcq_json = ?, status ="
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\portalModuleAccessService.js",
+      "table": "portal_module_grants",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT id, read_only FROM portal_module_grants WHERE user_id = ? AND module_key = ? AND is_active = 1 ${institutionId ?"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\recycleBinService.js",
+      "table": "recycle_bin_items",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE recycle_bin_items SET hidden_for_roles_json = JSON_ARRAY("
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\recycleBinService.js",
+      "table": "recycle_bin_items",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "UPDATE recycle_bin_items SET status ="
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\securityAlertService.js",
+      "table": "activity_logs",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT COUNT(*) total FROM activity_logs WHERE action = ? AND created_at >= DATE_SUB(NOW(), INTERVAL ? MINUTE)"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\securityAlertService.js",
+      "table": "users",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT email, phone FROM users WHERE role ="
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\securityAuditLedgerService.js",
+      "table": "security_audit_immutable",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT entry_hash FROM security_audit_immutable WHERE entry_hash IS NOT NULL ORDER BY id DESC LIMIT 1"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\securityAuditLedgerService.js",
+      "table": "security_audit_immutable",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT id, action, actor_user_id, actor_role, resource, ip_address, result, severity, prev_hash, entry_hash, detail_json, created_at FROM security_audit_immutab"
+    },
+    {
+      "severity": "medium",
+      "file": "src\\services\\securityComplianceService.js",
+      "table": "users",
+      "reason": "Tenant-likely table query without institution_id filter",
+      "snippet": "SELECT COUNT(*) AS n FROM users u WHERE UPPER(u.role) IN ("
+    }
+  ],
+  "route_review": [
+    {
+      "severity": "review",
+      "file": "routes\\joel-omino-exam.js",
+      "endpoint": "/api/exam-engine/joel-omino/teachers",
+      "reason": "Authenticated route on tenant data path — manual scope review required"
+    },
+    {
+      "severity": "review",
+      "file": "routes\\joel-omino-exam.js",
+      "endpoint": "/api/exam-engine/joel-omino/teachers/match",
+      "reason": "Authenticated route on tenant data path — manual scope review required"
+    },
+    {
+      "severity": "review",
+      "file": "routes\\joel-omino-exam.js",
+      "endpoint": "/api/exam-engine/joel-omino/sync-results",
+      "reason": "Authenticated route on tenant data path — manual scope review required"
+    },
+    {
+      "severity": "review",
+      "file": "routes\\security-emergency.js",
+      "endpoint": "/api/admission/portal-staff-roles",
+      "reason": "Authenticated route on tenant data path — manual scope review required"
+    }
+  ],
+  "protections_present": [
+    "resolvePlatformServiceInstitutionScope() in app.js",
+    "assertInstitutionScopeAccess() for cross-institution blocks",
+    "hoiPeerIsolationService.js for dual-HOI peer isolation",
+    "examRouteRoleGuard.js for exam workflow roles",
+    "cacheService uses institution-scoped namespaces for merit reports"
+  ],
+  "recommendations": [
+    "Review high-severity query findings — ID-only filters must verify institution ownership.",
+    "Enable Redis (Phase 0) before horizontal scaling — sessions/cache must be shared across PM2 instances.",
+    "Do not onboard beyond pilot (5-10 schools) until Phase 3 load test passes.",
+    "Run this audit again after each major schema change."
+  ]
+}

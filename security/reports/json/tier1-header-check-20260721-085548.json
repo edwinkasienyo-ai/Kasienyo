@@ -1,0 +1,86 @@
+﻿{
+    "generated_at":  "2026-07-21T05:55:50.7415008Z",
+    "finding_count":  13,
+    "findings":  [
+                     {
+                         "detail":  "max-age=31536000; includeSubDomains,max-age=31536000; includeSubDomains; preload",
+                         "url":  "https://www.theimis.com/",
+                         "check":  "HSTS duplicate",
+                         "severity":  "Low"
+                     },
+                     {
+                         "detail":  "nginx/1.24.0 (Ubuntu)",
+                         "url":  "https://www.theimis.com/",
+                         "check":  "Server version leak",
+                         "severity":  "Low"
+                     },
+                     {
+                         "detail":  "max-age=31536000; includeSubDomains,max-age=31536000; includeSubDomains; preload",
+                         "url":  "https://www.theimis.com/institution-application.html",
+                         "check":  "HSTS duplicate",
+                         "severity":  "Low"
+                     },
+                     {
+                         "detail":  "nginx/1.24.0 (Ubuntu)",
+                         "url":  "https://www.theimis.com/institution-application.html",
+                         "check":  "Server version leak",
+                         "severity":  "Low"
+                     },
+                     {
+                         "detail":  "max-age=31536000; includeSubDomains,max-age=31536000; includeSubDomains; preload",
+                         "url":  "https://www.theimis.com/icon.svg",
+                         "check":  "HSTS duplicate",
+                         "severity":  "Low"
+                     },
+                     {
+                         "detail":  "nginx/1.24.0 (Ubuntu)",
+                         "url":  "https://www.theimis.com/icon.svg",
+                         "check":  "Server version leak",
+                         "severity":  "Low"
+                     },
+                     {
+                         "url":  "https://www.theimis.com/uploads/index-hero.jpg",
+                         "check":  "HSTS missing",
+                         "severity":  "Medium"
+                     },
+                     {
+                         "url":  "https://www.theimis.com/uploads/index-hero.jpg",
+                         "check":  "X-Content-Type-Options missing",
+                         "severity":  "Low"
+                     },
+                     {
+                         "detail":  "nginx/1.24.0 (Ubuntu)",
+                         "url":  "https://www.theimis.com/uploads/index-hero.jpg",
+                         "check":  "Server version leak",
+                         "severity":  "Low"
+                     },
+                     {
+                         "detail":  "max-age=31536000; includeSubDomains,max-age=31536000; includeSubDomains; preload",
+                         "url":  "https://www.theimis.com/site.webmanifest",
+                         "check":  "HSTS duplicate",
+                         "severity":  "Low"
+                     },
+                     {
+                         "detail":  "nginx/1.24.0 (Ubuntu)",
+                         "url":  "https://www.theimis.com/site.webmanifest",
+                         "check":  "Server version leak",
+                         "severity":  "Low"
+                     },
+                     {
+                         "detail":  "max-age=31536000; includeSubDomains,max-age=31536000; includeSubDomains; preload",
+                         "url":  "https://www.theimis.com/main.js?v=575",
+                         "check":  "HSTS duplicate",
+                         "severity":  "Low"
+                     },
+                     {
+                         "detail":  "nginx/1.24.0 (Ubuntu)",
+                         "url":  "https://www.theimis.com/main.js?v=575",
+                         "check":  "Server version leak",
+                         "severity":  "Low"
+                     }
+                 ],
+    "tier":  1,
+    "pass":  false,
+    "medium_or_high":  1,
+    "base_url":  "https://www.theimis.com"
+}

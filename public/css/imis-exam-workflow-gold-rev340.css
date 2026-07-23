@@ -1,0 +1,1807 @@
+/* IMIS Examination & Assessment — gold theme with always-visible text (Rev 341) */
+
+.imis-exam-wf-rev323,
+.imis-exam-phase-standalone--workflow .imis-exam-phase-module {
+  --wf-gold-shine: linear-gradient(135deg, #ffe566 0%, #f5a623 45%, #c9960a 100%);
+  --wf-gold-text: #1a0f00;
+  --wf-gold-border: #b8860b;
+  --wf-gold-soft: #fffbeb;
+  --wf-gold-row: #fffdf5;
+}
+
+/* Small workflow icons */
+.imis-exam-wf-rev323 .ex-wf-icon-xs {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.55rem;
+  height: 1.55rem;
+  min-width: 1.55rem;
+  padding: 0;
+  border-radius: 5px;
+  font-size: 0.68rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.imis-exam-wf-rev323 .ex-wf-workflow-icons {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0.65rem 0 0;
+  padding: 0.45rem 0.6rem;
+  background: var(--wf-gold-soft);
+  border: 2px solid var(--wf-gold-border);
+  border-radius: 8px;
+}
+
+.imis-exam-wf-rev323 .ex-wf-wf-arrow {
+  color: #7a5200;
+  font-size: 0.6rem;
+  opacity: 1;
+}
+
+.imis-exam-wf-rev323 .ex-wf-batch-toolbar {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.75rem;
+  padding: 0.4rem 0.55rem;
+  background: var(--wf-gold-soft);
+  border: 2px solid var(--wf-gold-border);
+  border-radius: 8px;
+}
+
+.imis-exam-wf-rev323 .ex-wf-archived-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--wf-gold-shine);
+  border: 2px solid var(--wf-gold-border);
+  cursor: pointer;
+}
+
+.imis-exam-wf-rev323 .ex-wf-archived-toggle input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.imis-exam-wf-rev323 .ex-wf-inline-actions {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.25rem;
+  white-space: nowrap;
+}
+
+.imis-exam-wf-rev323 .ex-wf-inline-meta {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #5c4a00;
+  margin-right: 0.15rem;
+}
+
+.imis-exam-wf-rev323 .ex-wf-batch-group {
+  margin-bottom: 1rem;
+  border: 2px solid #f5a623;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.imis-exam-wf-rev323 .ex-wf-batch-group-hdr {
+  margin: 0;
+  padding: 0.45rem 0.65rem;
+  background: var(--wf-gold-shine);
+  color: var(--wf-gold-text);
+  font-size: 0.78rem;
+  font-weight: 800;
+  border-bottom: 2px solid var(--wf-gold-border);
+}
+
+/* Toolbar & labels — always dark on light */
+.imis-exam-wf-rev323 .ex-wf-toolbar {
+  background: var(--wf-gold-soft);
+  border-color: var(--wf-gold-border);
+}
+
+.imis-exam-wf-rev323 .ex-wf-toolbar-label,
+.imis-exam-wf-rev323 .ex-wf-section-title,
+.imis-exam-wf-rev323 .ex-wf-field,
+.imis-exam-wf-rev323 .ex-wf-mini {
+  color: var(--wf-gold-text) !important;
+  font-weight: 800 !important;
+}
+
+.imis-exam-wf-rev323 .ex-wf-la-name,
+.imis-exam-wf-rev323 .ex-wf-batch-code {
+  color: #7a5200 !important;
+  font-weight: 800 !important;
+}
+
+/* Gold buttons */
+.imis-exam-wf-rev323 .ex-btn-gold,
+.imis-exam-phase-standalone--workflow .ex-btn-sm,
+.imis-exam-phase-standalone--workflow .ex-btn-accent {
+  background: var(--wf-gold-shine) !important;
+  color: var(--wf-gold-text) !important;
+  border: 2px solid var(--wf-gold-border) !important;
+  font-weight: 800 !important;
+}
+
+.imis-exam-wf-rev323 .ex-btn-gold-icon,
+.imis-exam-phase-standalone--workflow .ex-btn-icon {
+  background: var(--wf-gold-shine) !important;
+  color: var(--wf-gold-text) !important;
+  border: 2px solid var(--wf-gold-border) !important;
+}
+
+.imis-exam-wf-rev323 .ex-btn-gold-icon--danger {
+  background: linear-gradient(135deg, #ffcc80 0%, #f5a623 50%, #e65100 100%) !important;
+}
+
+.imis-exam-wf-rev323 .ex-btn-gold-icon:disabled,
+.imis-exam-wf-rev323 .ex-wf-icon-xs:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: grayscale(0.35);
+}
+
+/* Badges */
+.imis-exam-wf-rev323 .ex-badge,
+.imis-exam-wf-rev323 .ex-badge-gold,
+.imis-exam-wf-rev323 .ex-badge-gold-mid,
+.imis-exam-wf-rev323 .ex-badge-gold-strong,
+.imis-exam-wf-rev323 .ex-badge-gold-muted {
+  background: var(--wf-gold-shine) !important;
+  color: var(--wf-gold-text) !important;
+  border: 2px solid var(--wf-gold-border) !important;
+  font-weight: 800 !important;
+}
+
+/* Tables — visible without hover */
+.imis-exam-wf-rev323 .ex-wf-gold-table thead th,
+.imis-exam-phase-standalone--workflow .ex-table thead th {
+  background: var(--wf-gold-shine) !important;
+  color: var(--wf-gold-text) !important;
+  font-weight: 800 !important;
+  border-bottom: 2px solid var(--wf-gold-border) !important;
+}
+
+.imis-exam-wf-rev323 .ex-wf-gold-table tbody td,
+.imis-exam-phase-standalone--workflow .ex-table tbody td {
+  color: var(--wf-gold-text) !important;
+  font-weight: 700 !important;
+  background: var(--wf-gold-row) !important;
+}
+
+.imis-exam-wf-rev323 .ex-wf-gold-table tbody tr:nth-child(even) td {
+  background: #fff8e1 !important;
+}
+
+.imis-exam-wf-rev323 .ex-wf-gold-table tbody tr:hover td {
+  background: #ffe082 !important;
+}
+
+.imis-exam-wf-rev323 .ex-wf-la-line.is-active {
+  background: #fffbeb;
+  border-left: 3px solid #f5a623;
+}
+
+.imis-exam-wf-rev323 .ex-wf-total-display {
+  background: var(--wf-gold-shine);
+  color: var(--wf-gold-text);
+  border: 2px solid var(--wf-gold-border);
+  font-weight: 800;
+}
+
+.imis-exam-wf-rev323 .ex-wf-strand-slim,
+.imis-exam-wf-rev323 .ex-wf-ss-slim {
+  background: #fff8e1;
+  border-color: #f5a623;
+  color: var(--wf-gold-text);
+  font-weight: 700;
+}
+
+.imis-exam-wf-rev323 .small-note {
+  color: #5c4a00 !important;
+  font-weight: 600;
+}
+
+.imis-exam-phase-standalone--workflow .ex-kpi {
+  border-top-color: #f5a623 !important;
+}
+
+.imis-exam-phase-standalone--workflow .ex-kpi__val {
+  color: #7a5200 !important;
+}
+
+/* Distinct action icon colors — module-wide */
+.imis-exam-wf-rev323 .ex-wf-icon-xs.ex-icon-view,
+.imis-exam-wf-rev323 .ex-btn-icon.ex-icon-view {
+  background: #dbeafe !important;
+  color: #1d4ed8 !important;
+  border-color: #93c5fd !important;
+}
+
+.imis-exam-wf-rev323 .ex-wf-icon-xs.ex-icon-edit,
+.imis-exam-wf-rev323 .ex-btn-icon.ex-icon-edit {
+  background: #e0e7ff !important;
+  color: #4338ca !important;
+  border-color: #a5b4fc !important;
+}
+
+.imis-exam-wf-rev323 .ex-wf-icon-xs.ex-icon-save,
+.imis-exam-wf-rev323 .ex-btn-icon.ex-icon-save {
+  background: #dcfce7 !important;
+  color: #15803d !important;
+  border-color: #86efac !important;
+}
+
+.imis-exam-wf-rev323 .ex-wf-icon-xs.ex-icon-name-save,
+.imis-exam-wf-rev323 .ex-btn-icon.ex-icon-name-save {
+  background: #cffafe !important;
+  color: #0e7490 !important;
+  border-color: #67e8f9 !important;
+}
+
+.imis-exam-wf-rev323 .ex-wf-icon-xs.ex-icon-delete,
+.imis-exam-wf-rev323 .ex-btn-icon.ex-icon-delete {
+  background: #fee2e2 !important;
+  color: #b91c1c !important;
+  border-color: #fca5a5 !important;
+}
+
+.imis-exam-wf-rev323 .ex-wf-icon-xs.ex-icon-archive,
+.imis-exam-wf-rev323 .ex-btn-icon.ex-icon-archive {
+  background: #ffedd5 !important;
+  color: #c2410c !important;
+  border-color: #fdba74 !important;
+}
+
+.imis-exam-wf-rev323 .ex-wf-icon-xs.ex-icon-restore,
+.imis-exam-wf-rev323 .ex-btn-icon.ex-icon-restore {
+  background: #cffafe !important;
+  color: #0e7490 !important;
+  border-color: #67e8f9 !important;
+}
+
+.imis-exam-wf-rev323 .ex-wf-icon-xs.ex-icon-print,
+.imis-exam-wf-rev323 .ex-btn-icon.ex-icon-print {
+  background: #f3e8ff !important;
+  color: #7c3aed !important;
+  border-color: #d8b4fe !important;
+}
+
+.imis-exam-wf-rev323 .ex-wf-icon-xs.ex-icon-download,
+.imis-exam-wf-rev323 .ex-btn-icon.ex-icon-download {
+  background: #cffafe !important;
+  color: #0e7490 !important;
+  border-color: #67e8f9 !important;
+}
+
+.imis-exam-wf-rev323 .ex-wf-icon-xs.ex-icon-seed,
+.imis-exam-wf-rev323 .ex-btn-icon.ex-icon-seed {
+  background: #fef9c3 !important;
+  color: #a16207 !important;
+  border-color: #fde047 !important;
+}
+
+.imis-exam-wf-rev323 .ex-wf-icon-xs.ex-icon-refresh,
+.imis-exam-wf-rev323 .ex-btn-icon.ex-icon-refresh {
+  background: #f1f5f9 !important;
+  color: #475569 !important;
+  border-color: #cbd5e1 !important;
+}
+
+.imis-exam-wf-rev323 .ex-wf-icon-xs.ex-icon-confirm,
+.imis-exam-wf-rev323 .ex-btn-icon.ex-icon-confirm {
+  background: #fef3c7 !important;
+  color: #b45309 !important;
+  border-color: #fcd34d !important;
+}
+
+.imis-exam-wf-rev323 .ex-wf-icon-xs.ex-icon-batch,
+.imis-exam-wf-rev323 .ex-btn-icon.ex-icon-batch {
+  background: #fce7f3 !important;
+  color: #be185d !important;
+  border-color: #f9a8d4 !important;
+}
+
+.imis-exam-wf-rev323 .ex-wf-icon-xs.ex-icon-add,
+.imis-exam-wf-rev323 .ex-btn-icon.ex-icon-add {
+  background: #d1fae5 !important;
+  color: #047857 !important;
+  border-color: #6ee7b7 !important;
+}
+
+/* Timetabling & authorization — readable text on light panels */
+.imis-exam-wf-rev323 .ex-wf-section h4,
+.imis-exam-wf-rev323 .ex-wf-ma-panel h4,
+.imis-exam-wf-rev323 .ex-wf-tt-db-note,
+.imis-exam-wf-rev323 .ex-wf-ma-panel label,
+.imis-exam-wf-rev323 .ex-wf-ma-panel strong,
+.imis-exam-wf-rev323 .ex-wf-ma-scope-grid,
+.imis-exam-wf-rev323 .ex-wf-draft-slots h4 {
+  color: #1a0f00 !important;
+}
+
+.imis-exam-wf-rev323 .ex-wf-ma-panel {
+  margin: 1rem 0;
+  padding: 1rem;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.imis-exam-wf-rev323 .ex-wf-ma-scope-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin: 0.75rem 0;
+}
+
+.imis-exam-wf-rev323 .ex-wf-ma-scope-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.imis-exam-wf-rev323 .ex-wf-ma-scope-col label {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 600;
+  color: #1a0f00 !important;
+}
+
+.imis-exam-wf-rev323 .ex-wf-la-tab.is-locked {
+  opacity: 0.65;
+  border-style: dashed;
+}
+
+.imis-exam-wf-rev323 .ex-wf-mark-readonly {
+  background: #f8fafc;
+  color: #64748b;
+}
+
+.imis-exam-wf-rev323 .ex-wf-icon-labeled {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  min-width: 3.25rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: 8px;
+  border: 2px solid #cbd5e1;
+  background: #fff;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.imis-exam-wf-rev323 .ex-wf-icon-labeled__lbl {
+  font-size: 0.62rem;
+  line-height: 1.1;
+  color: #1a0f00 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.imis-exam-wf-rev323 .ex-wf-icon-labeled__ico {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.imis-exam-wf-rev323 .ex-wf-workflow-icons--labeled {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+}
+
+.imis-exam-wf-rev323 .ex-wf-toolbar .ex-wf-workflow-icons--inline {
+  display: inline-flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center;
+  margin: 0 !important;
+  padding: 0;
+  gap: 0.35rem;
+  vertical-align: middle;
+}
+
+.imis-exam-wf-rev323 .ex-wf-tt-staff-col {
+  min-width: 140px;
+  vertical-align: top;
+}
+
+.imis-exam-wf-rev323 .ex-wf-tt-count {
+  width: 3rem;
+  margin-right: 0.25rem;
+}
+
+.imis-exam-wf-rev323 .ex-wf-tt-staff-chks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  max-height: 120px;
+  overflow-y: auto;
+  margin-top: 0.25rem;
+}
+
+.imis-exam-wf-rev323 .ex-wf-tt-staff-chk {
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.imis-exam-wf-rev323 .ex-wf-mini-lbl {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #5c4a00;
+  margin-bottom: 0.15rem;
+}
+
+.imis-exam-wf-rev323 .ex-wf-tt-header-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.35rem;
+}
+
+.imis-exam-wf-rev323 .ex-wf-tt-header-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 0.65rem 0.75rem;
+  background: #f8fafc;
+  min-width: 0;
+}
+
+.imis-exam-wf-rev323 .ex-wf-tt-header-card__grade {
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: #0d5e6e;
+  margin-bottom: 0.45rem;
+}
+
+.imis-exam-wf-rev323 .ex-wf-tt-header-card .ex-wf-tt-exam-title,
+.imis-exam-wf-rev323 .ex-wf-tt-header-card .ex-wf-tt-grade-sup {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin-bottom: 0.45rem;
+}
+
+.imis-exam-wf-rev323 .ex-wf-tt-header-card .ex-wf-tt-title-input,
+.imis-exam-wf-rev323 .ex-wf-tt-header-card .ex-wf-tt-input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.imis-exam-wf-rev323 .ex-wf-la-struct-badge {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0.08rem 0.35rem;
+  border-radius: 999px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  background: #fff7e6;
+  border: 1px solid #fbbf24;
+  color: #7a4a00;
+  vertical-align: middle;
+}
+
+.imis-exam-wf-rev323 .ex-wf-ma-unified td {
+  vertical-align: middle;
+}
+
+.imis-exam-wf-rev323 .ex-wf-rs-alloc input {
+  width: 100%;
+  min-width: 0;
+}
+
+.imis-exam-wf-rev323 .ex-wf-dur-input {
+  width: 2.5rem;
+}
+
+.imis-exam-wf-rev323 .ex-wf-strand-alert {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b !important;
+  padding: 0.35rem 0.6rem;
+  border-radius: 6px;
+  margin-bottom: 0.35rem;
+  font-size: 0.78rem;
+}
+
+.imis-exam-wf-rev323 .ex-wf-la-line.ex-wf-la-no-strands {
+  border-left: 3px solid #dc2626;
+}
+
+.imis-exam-wf-rev323 .ex-wf-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.imis-exam-wf-rev323 .ex-wf-modal {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.25rem;
+  max-width: 520px;
+  width: 100%;
+  border: 2px solid #f5a623;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+}
+
+.imis-exam-wf-rev323 .ex-wf-la-review {
+  margin: 0.5rem 0 1rem;
+  padding-left: 1.25rem;
+  color: #1a0f00 !important;
+}
+
+.imis-exam-wf-rev323 .ex-wf-blocked-la {
+  color: #b91c1c !important;
+}
+
+.imis-exam-wf-rev323 .ex-wf-mean-chip {
+  display: inline-block;
+  margin: 0.15rem 0.5rem 0.15rem 0;
+  padding: 0.2rem 0.5rem;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  color: #1a0f00 !important;
+}
+
+.imis-exam-wf-rev323 .ex-wf-mal-learner-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 0.35rem;
+  margin: 0.75rem 0;
+  max-height: 220px;
+  overflow: auto;
+}
+
+.imis-exam-wf-rev323 .ex-wf-mal-cancelled {
+  color: #b91c1c;
+  font-size: 1.1rem;
+}
+
+.ex-wf-mod-merit-hub {
+  margin: 0.5rem 0 0.75rem;
+  padding: 0.5rem 0.65rem;
+  background: #fffbeb;
+  border: 1px solid rgba(245, 166, 35, 0.35);
+  border-radius: 8px;
+}
+
+.ex-wf-mod-merit-row-six {
+  display: grid !important;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px 6px;
+  padding: 4px 6px;
+  margin-bottom: 0.35rem;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #0d5e6e 0%, #0a4a56 100%);
+  border: 1px solid #0a4a56;
+  align-items: stretch;
+}
+
+.ex-wf-mod-merit-row-six:last-child {
+  margin-bottom: 0;
+}
+
+.ex-wf-mod-merit-row-six .ex-wf-mod-tab-btn--labeled,
+.ex-wf-mod-merit-row-six .ex-btn-xs {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 9px;
+  padding: 3px 5px;
+  min-height: 26px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.ex-wf-mod-merit-row-six .ex-wf-mod-tab-btn--labeled.ex-btn-accent,
+.ex-wf-mod-merit-row-six .ex-btn-xs.ex-btn-accent {
+  background: #f5a623;
+  color: #0f3860;
+  border-color: #d97706;
+}
+
+.ex-wf-mod-merit-row-six .ex-wf-mod-tab-btn i,
+.ex-wf-mod-merit-row-six .ex-btn-xs i {
+  font-size: 10px;
+  margin: 0;
+  flex: 0 0 auto;
+}
+
+.ex-wf-mod-merit-row-six .ex-wf-btn-lbl {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  clip: auto;
+  white-space: nowrap;
+  border: 0;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.ex-wf-mod-merit-unified-row,
+.ex-wf-mod-merit-primary-row,
+.ex-wf-mod-merit-nav-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 3px 4px;
+  padding: 3px 5px;
+  margin-bottom: 0.2rem;
+  border-radius: 6px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-height: 1cm;
+  min-height: 0.85cm;
+}
+
+.ex-wf-mod-merit-unified-row .ex-wf-mod-tab-btn--labeled,
+.ex-wf-mod-merit-unified-row .ex-btn-xs,
+.ex-wf-mod-merit-primary-row .ex-wf-mod-tab-btn--labeled,
+.ex-wf-mod-merit-primary-row .ex-btn-xs {
+  flex: 0 0 auto;
+  min-height: 0.75cm !important;
+  max-height: 0.9cm !important;
+  height: auto !important;
+  padding: 2px 5px !important;
+  font-size: 7px !important;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.ex-wf-mod-merit-unified-row .ex-wf-mod-tab-btn i,
+.ex-wf-mod-merit-unified-row .ex-btn-xs i,
+.ex-wf-mod-merit-primary-row .ex-wf-mod-tab-btn i,
+.ex-wf-mod-merit-primary-row .ex-btn-xs i {
+  font-size: 8px !important;
+}
+
+.ex-wf-mod-merit-unified-row .ex-wf-btn-lbl,
+.ex-wf-mod-merit-primary-row .ex-wf-btn-lbl {
+  font-size: 7px !important;
+  font-weight: 600;
+}
+
+.ex-wf-mod-merit-primary-row {
+  background: linear-gradient(180deg, #0d5e6e 0%, #0a4a56 100%);
+  border-color: #0a4a56;
+}
+
+.ex-wf-mod-merit-nav-row {
+  background: #fffbeb;
+  border-color: rgba(245, 166, 35, 0.35);
+}
+
+.ex-wf-mod-merit-primary-row .ex-wf-mod-tab-btn--labeled,
+.ex-wf-mod-merit-primary-row .ex-btn-xs {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  font-size: 9px;
+  padding: 3px 7px;
+  min-height: 26px;
+}
+
+.ex-wf-mod-merit-primary-row .ex-wf-mod-tab-btn--labeled.ex-btn-accent {
+  background: #f5a623;
+  color: #0f3860;
+  border-color: #d97706;
+}
+
+.ex-wf-mod-merit-unified-row::-webkit-scrollbar { height: 5px; }
+.ex-wf-mod-merit-unified-row::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+
+/* Moderation & Merit hub — labeled buttons, wrap (no horizontal scroll) */
+.ex-wf-mod-merit-unified-row .ex-wf-mod-tab-btn--labeled,
+.ex-wf-mod-merit-unified-row .ex-wf-mod-tab-btn,
+.ex-wf-mod-merit-unified-row .ex-btn-xs,
+.ex-wf-mod-merit-nav-row .ex-wf-mod-tab-btn--labeled,
+.ex-wf-mod-merit-nav-row .ex-btn-xs {
+  font-size: 10px;
+  padding: 4px 8px;
+  min-height: 28px;
+  white-space: nowrap;
+  flex: 0 0 auto;
+  line-height: 1.15;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.ex-wf-mod-merit-unified-row .ex-wf-mod-tab-btn i,
+.ex-wf-mod-merit-unified-row .ex-btn-xs i {
+  font-size: 11px;
+  margin: 0;
+}
+
+.ex-wf-mod-merit-unified-row .ex-wf-btn-lbl {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: 0;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  white-space: nowrap;
+  border: 0;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.ex-wf-mod-merit-divider {
+  color: #cbd5e1;
+  padding: 0 0.15rem;
+  user-select: none;
+}
+
+.ex-wf-modal-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  max-width: 640px;
+  width: 100%;
+  max-height: 85vh;
+  overflow: auto;
+  border: 2px solid #f5a623;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+}
+
+.ex-wf-modal-card h4 {
+  margin: 0 0 0.75rem;
+}
+
+.ex-wf-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.ex-wf-final-gen-issues {
+  max-height: 40vh;
+  overflow: auto;
+  margin: 0.75rem 0;
+  padding: 0.65rem 0.85rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.ex-wf-final-gen-grade {
+  margin-bottom: 0.65rem;
+}
+
+.ex-wf-merit-refresh-panel,
+.ex-wf-mod-merit-sync-panel {
+  margin: 0.75rem 0;
+  padding: 0.75rem 1rem;
+  background: #fffbeb;
+  border: 1px solid rgba(245, 166, 35, 0.35);
+  border-radius: 8px;
+}
+
+.ex-wf-mod-merit-toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+}
+
+.ex-wf-mod-merit-toolbar-inline {
+  flex-wrap: nowrap;
+}
+
+.ex-wf-mod-merit-toolbar-inline .ex-btn-xs {
+  padding: 0.18rem 0.5rem;
+  font-size: 0.7rem;
+  white-space: nowrap;
+}
+
+.ex-wf-mod-merit-sync-panel h4 {
+  margin: 0 0 0.35rem;
+  font-size: 0.88rem;
+  color: #14532d;
+}
+
+.ex-wf-mod-merit-sync-panel .small-note {
+  margin: 0 0 0.35rem;
+  font-size: 0.75rem;
+}
+
+.ex-wf-mini-merit-panel {
+  margin-top: 0.65rem;
+  padding: 0.75rem 1rem;
+  background: #f0fdf4;
+  border: 1px solid rgba(22, 163, 74, 0.28);
+  border-radius: 8px;
+}
+
+.ex-wf-mini-merit-panel h4 {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+  color: #14532d;
+}
+
+.ex-wf-mini-merit-frame {
+  max-height: 72vh;
+  overflow: auto;
+  margin-top: 0.5rem;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ex-wf-mini-merit-frame--edit {
+  max-height: none;
+  overflow: visible;
+  border: none;
+  background: transparent;
+}
+
+.ex-wf-merit-refresh-panel h4,
+.ex-wf-mod-merit-sync-panel h4 {
+  margin: 0 0 0.35rem;
+  font-size: 0.95rem;
+  color: #1a0f00;
+}
+
+.ex-wf-merit-refresh-status {
+  margin-left: 0.75rem;
+  color: #64748b;
+}
+
+.ex-wf-merit-edit-banner {
+  margin: 0.5rem 0;
+  padding: 0.5rem 0.75rem;
+  background: #fffbeb;
+  border: 1px solid #f59e0b;
+  border-radius: 6px;
+  color: #92400e;
+}
+
+.ex-wf-merit-edit-wrap,
+.ex-wf-merit-edit-scroll,
+.ex-wf-merit-add-scroll {
+  max-height: 62vh;
+  overflow: auto;
+  overflow-x: auto;
+  margin-top: 0.5rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ex-wf-merit-edit-scroll,
+.ex-wf-merit-add-scroll {
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.ex-wf-merit-add-learners {
+  margin-top: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px dashed #cbd5e1;
+  border-radius: 6px;
+  background: #f8fafc;
+}
+
+.ex-wf-merit-add-learners summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #334155;
+}
+
+.ex-wf-merit-edit-save-cell .ex-btn-danger {
+  margin-left: 0.2rem;
+  color: #b91c1c;
+  border-color: #fecaca;
+}
+
+.ex-wf-merit-edit-table {
+  width: max-content;
+  min-width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+}
+
+.ex-wf-merit-edit-table th:first-child,
+.ex-wf-merit-edit-table td.name-cell {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: #fff;
+  box-shadow: 2px 0 4px rgba(15, 23, 42, 0.06);
+}
+
+.ex-wf-merit-edit-table th:first-child {
+  z-index: 3;
+  background: #f8fafc;
+}
+
+.ex-wf-merit-edit-table th:nth-child(2),
+.ex-wf-merit-edit-table td:nth-child(2) {
+  position: sticky;
+  left: 14rem;
+  z-index: 1;
+  background: #fff;
+  min-width: 4.5rem;
+}
+
+.ex-wf-merit-edit-table th:nth-child(2) {
+  z-index: 2;
+  background: #f8fafc;
+}
+
+.ex-wf-merit-edit-table th,
+.ex-wf-merit-edit-table td {
+  border: 1px solid #e2e8f0;
+  padding: 0.25rem 0.35rem;
+  vertical-align: middle;
+}
+
+.ex-wf-merit-edit-table th {
+  background: #f8fafc;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ex-wf-merit-edit-table .name-cell {
+  min-width: 14rem;
+  width: 14rem;
+  max-width: 18rem;
+  text-align: left;
+}
+
+.ex-wf-merit-edit-input.ex-wf-merit-edit-name {
+  width: 100%;
+  min-width: 12rem;
+  max-width: 20rem;
+  text-align: left;
+  padding: 0.15rem 0.35rem;
+}
+
+.ex-wf-merit-edit-input {
+  width: 3.2rem;
+  min-width: 2.5rem;
+  max-width: 4rem;
+  text-align: center;
+  font-size: 0.78rem;
+  padding: 0.15rem 0.2rem;
+}
+
+.ex-wf-merit-edit-input.ex-wf-input-invalid {
+  border-color: #dc2626;
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+.ex-wf-merit-edit-save-cell {
+  text-align: center;
+  white-space: nowrap;
+  width: 1%;
+  max-width: 4.25rem;
+  padding: 0.15rem 0.2rem !important;
+  display: inline-flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.12rem;
+  position: sticky;
+  right: 0;
+  z-index: 2;
+  background: #fff;
+  box-shadow: -2px 0 4px rgba(15, 23, 42, 0.06);
+}
+
+.ex-wf-merit-edit-table th:last-child {
+  position: sticky;
+  right: 0;
+  z-index: 3;
+  background: #f8fafc;
+  width: 1%;
+  max-width: 4.25rem;
+  padding: 0.2rem 0.25rem !important;
+}
+
+.ex-wf-merit-edit-save-cell .ex-btn-xs {
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0.08rem 0.22rem !important;
+  min-height: 1.2rem !important;
+  font-size: 0.58rem !important;
+  line-height: 1 !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+.ex-wf-merit-edit-save-cell .ex-btn-xs i {
+  font-size: 0.62rem;
+  pointer-events: none;
+}
+
+.ex-wf-merit-edit-row--saved td {
+  background: #ecfdf5 !important;
+}
+
+.ex-wf-merit-edit-row--saved .ex-wf-merit-edit-save-cell {
+  background: #ecfdf5 !important;
+}
+
+@media print {
+  .imis-no-print,
+  .ex-wf-merit-toolbar,
+  .ex-wf-merit-refresh-panel,
+  .ex-wf-mod-merit-sync-panel,
+  .ex-wf-mini-merit-panel {
+    display: none !important;
+  }
+}
+
+/* Manual batch — selected grades & learning areas */
+.ex-wf-grade-pick-scroll {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  overflow-x: visible;
+  padding: 0.4rem 0 0.5rem;
+  align-items: flex-start;
+}
+.ex-wf-grade-pick-cell {
+  flex: 0 0 auto;
+  min-width: 5.4rem;
+  max-width: 7.5rem;
+  padding: 0.3rem 0.4rem;
+  border: 1px solid rgba(201, 162, 39, 0.35);
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.45);
+}
+.ex-wf-grade-pick-label {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.74rem;
+  margin-bottom: 0.25rem;
+}
+.ex-wf-stream-pick-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.3rem;
+}
+.ex-wf-mini-pick {
+  font-size: 0.68rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+}
+.ex-wf-manual-la-panel,
+.ex-wf-manual-grade-panel {
+  margin-top: 0.75rem;
+}
+.ex-wf-single-batch-note {
+  padding: 0.45rem 0.65rem;
+  margin-bottom: 0.5rem;
+  border-radius: 6px;
+  background: rgba(212, 175, 55, 0.12);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+}
+.ex-wf-la-pick-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.ex-wf-la-variant-select {
+  min-width: 14rem;
+  max-width: 100%;
+  font-size: 0.78rem;
+}
+.ex-wf-la-pick-hint {
+  margin-top: 0.75rem;
+  opacity: 0.85;
+}
+
+.imis-exam-wf-rev323 .ex-wf-tt-la-pick-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 0.35rem;
+  max-width: none;
+  margin-top: 0.35rem;
+}
+
+.imis-exam-wf-rev323 .ex-wf-tt-la-chip {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.25rem;
+  font-size: 0.78rem;
+  line-height: 1.25;
+  white-space: normal;
+}
+
+.imis-exam-wf-rev323 .ex-wf-tt-live-preview-panel {
+  margin-top: 0.75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 0.65rem 0.75rem 0.75rem;
+  background: #f8fafc;
+}
+
+.imis-exam-wf-rev323 .ex-wf-tt-live-preview-panel h4 {
+  margin: 0 0 0.5rem;
+  font-size: 0.92rem;
+}
+
+.imis-exam-wf-rev323 .ex-wf-tt-live-preview-body {
+  max-height: min(55vh, 640px);
+  overflow: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.imis-exam-wf-rev323 .ex-wf-modal--tt-preview {
+  max-width: min(920px, 96vw);
+  max-height: 92vh;
+  overflow: auto;
+}
+
+.imis-exam-wf-rev323 .ex-wf-tt-preview-frame {
+  max-height: 62vh;
+  overflow: auto;
+  border: 1px solid rgba(13, 94, 110, 0.2);
+  border-radius: 6px;
+  padding: 0;
+  background: #f0f2f5;
+  margin: 0.5rem 0 0.75rem;
+}
+
+.imis-exam-wf-rev323 .ex-wf-modal--tt-preview-letterhead {
+  max-width: min(96vw, 920px);
+  width: min(96vw, 920px);
+}
+
+.imis-exam-wf-rev323 .ex-wf-modal--tt-preview-letterhead .ex-wf-tt-preview-frame .imis-tt-preview-root {
+  margin: 0;
+  box-shadow: none;
+}
+
+.imis-exam-wf-rev323 .ex-wf-tt-preview--design4 .ex-wf-tt-preview__title {
+  text-align: center;
+  font-size: 1rem;
+  margin: 0 0 0.35rem;
+}
+
+.imis-exam-wf-rev323 .ex-wf-tt-preview--design4 .ex-wf-tt-preview__sup {
+  text-align: center;
+  font-size: 0.85rem;
+  margin: 0 0 0.5rem;
+}
+
+.imis-exam-wf-rev323 .ex-wf-tt-preview-table {
+  font-size: 0.78rem;
+}
+
+.imis-exam-wf-rev323 .ex-wf-tt-preview-instructions {
+  font-size: 0.78rem;
+  padding-left: 1.25rem;
+  margin: 0.35rem 0 0;
+}
+
+.imis-exam-wf-rev323 .ex-wf-batch-confirm-modal {
+  max-width: 36rem;
+  width: min(96vw, 36rem);
+}
+
+.imis-exam-wf-rev323 .ex-wf-batch-summary-scroll {
+  max-height: 50vh;
+  overflow: auto;
+  margin: 0.65rem 0 0.85rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 8px;
+  background: rgba(13, 27, 46, 0.04);
+}
+
+.imis-exam-wf-rev323 .ex-wf-batch-summary-list {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.imis-exam-wf-rev323 .ex-wf-batch-summary-sub {
+  margin: 0.25rem 0 0.35rem;
+  padding-left: 1rem;
+  list-style: disc;
+}
+
+.imis-exam-wf-rev323 .ex-wf-batch-minimal-warn {
+  margin: 0.65rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.imis-exam-wf-rev323 .ex-wf-la-comp-row {
+  flex: 1 1 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.65rem;
+  margin: 0.25rem 0 0.35rem 1.75rem;
+  padding: 0.35rem 0.5rem;
+  border-left: 2px solid rgba(212, 175, 55, 0.45);
+  font-size: 0.78rem;
+}
+
+.imis-exam-wf-rev323 .ex-wf-manual-batch-status--ready {
+  color: #1a6b3a;
+  font-weight: 600;
+}
+
+.imis-exam-wf-rev323 .ex-wf-la-pick-row {
+  flex-wrap: wrap;
+}
+
+/* Photo 3 — Mod/Merit hub toolbar (row 1) + filter bar (row 2) */
+.ex-wf-mod-merit-hub--photo3 {
+  margin: 0 0 0.35rem;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+}
+
+.ex-wf-mod-merit-toolbar-photo3 {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0 0 0.35rem;
+}
+
+.ex-wf-mod-merit-row-photo3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4px;
+  padding: 4px 6px;
+  margin: 0;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #4a5d6e 0%, #3d4f5f 100%);
+  border: 1px solid #2f3d4a;
+  overflow: visible;
+  min-height: 0.88cm;
+  max-height: none;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.ex-wf-mod-merit-row-photo3--primary {
+  background: linear-gradient(180deg, #3d5266 0%, #334455 100%);
+}
+
+.ex-wf-mod-merit-row-photo3--nav {
+  background: linear-gradient(180deg, #4a5d6e 0%, #3d4f5f 100%);
+}
+
+.ex-wf-mod-merit-row-photo3 .ex-wf-mod-tab-btn--labeled,
+.ex-wf-mod-merit-row-photo3 .ex-btn-xs {
+  flex: 0 0 auto;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 0.75cm !important;
+  max-height: 0.8cm !important;
+  padding: 2px 7px !important;
+  font-size: 9px !important;
+  line-height: 1.1;
+  white-space: nowrap;
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #fff !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-radius: 5px !important;
+  font-weight: 600 !important;
+}
+
+.ex-wf-mod-merit-row-photo3 .ex-wf-mod-tab-btn--labeled.ex-btn-accent,
+.ex-wf-mod-merit-row-photo3 .ex-btn-xs.ex-btn-accent {
+  background: #5a6f82 !important;
+  color: #fff !important;
+  border-color: rgba(255, 255, 255, 0.35) !important;
+}
+
+.ex-wf-mod-merit-row-photo3 .ex-wf-mod-tab-btn--labeled i,
+.ex-wf-mod-merit-row-photo3 .ex-btn-xs i {
+  font-size: 11px !important;
+  opacity: 0.95;
+}
+
+.ex-wf-mod-merit-row-photo3 .ex-wf-btn-lbl {
+  font-size: 10px !important;
+  font-weight: 600;
+}
+
+.ex-wf-mod-merit-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px 10px;
+  padding: 6px 8px;
+  margin: 0 0 0.5rem;
+  background: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  overflow: visible;
+}
+
+.ex-wf-mod-merit-filter-row .ex-wf-field {
+  flex: 0 0 auto;
+  min-width: 7.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  font-size: 10px;
+  font-weight: 700;
+  color: #374151;
+}
+
+.ex-wf-mod-merit-filter-row .ex-wf-field i {
+  margin-right: 3px;
+  color: #6b7280;
+  font-size: 9px;
+}
+
+.ex-wf-mod-merit-filter-row .ex-wf-field select,
+.ex-wf-mod-merit-filter-row .ex-wf-field input[type="search"],
+.ex-wf-mod-merit-filter-row .ex-wf-field input[type="text"] {
+  min-width: 8rem;
+  min-height: 1.75rem;
+  padding: 4px 8px;
+  font-size: 11px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.ex-wf-mod-merit-filter-row .ex-wf-mod-gold-btn {
+  flex: 0 0 auto;
+  min-width: 6.5rem;
+  min-height: 2.1rem !important;
+  padding: 6px 14px !important;
+  margin-left: auto;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  border-radius: 8px !important;
+  background: linear-gradient(180deg, #fcd34d 0%, #f5a623 55%, #e6951a 100%) !important;
+  color: #1f2937 !important;
+  border: 2px solid #d97706 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.ex-wf-mod-merit-filter-row .ex-wf-mod-gold-btn + .ex-wf-mod-gold-btn {
+  margin-left: 0;
+}
+
+.ex-wf-mod-merit-filter-row .ex-wf-mod-gold-btn i {
+  margin-right: 5px;
+}
+
+.ex-wf-mod-merit-filter-row .ex-wf-mod-process-btn {
+  flex: 0 0 auto;
+  min-height: 2.1rem !important;
+  padding: 6px 14px !important;
+  margin-left: 0;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  border-radius: 8px !important;
+  background: linear-gradient(180deg, #4ade80 0%, #22c55e 55%, #16a34a 100%) !important;
+  color: #fff !important;
+  border: 2px solid #15803d !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.ex-wf-mod-merit-filter-row .ex-wf-mod-process-btn i {
+  margin-right: 5px;
+}
+
+.ex-wf-batch-status-row--inactive td {
+  background: #fff5f5 !important;
+}
+
+.ex-wf-batch-status-row--inactive code {
+  opacity: 0.85;
+}
+
+.ex-wf-mod-process-row {
+  margin: 0.25rem 0 0.5rem;
+}
+
+.ex-wf-batch-status-table .ex-wf-batch-status-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.ex-wf-batch-status-pill--active {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #86efac;
+}
+
+.ex-wf-batch-status-pill--inactive {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fca5a5;
+}
+
+.ex-wf-batch-status-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+/* Moderation hub — show all toolbar icons (no horizontal scroll strip) */
+.imis-exam-wf-rev323 .ex-wf-mod-merit-hub--photo3 .ex-wf-mod-merit-row-photo3 {
+  overflow: visible !important;
+  max-height: none !important;
+}
+
+/* Hide Left/Right scroll button bars on moderation table — use native scroll on table body */
+.imis-exam-wf-rev323 .ex-wf-mod-sheet-wrap[data-wf-hscroll-body] {
+  overflow-x: auto;
+}
+.imis-exam-wf-rev323 [data-wf-sheet-zone] .ex-wf-sheet-scroll-bar,
+.imis-exam-wf-rev323 [data-wf-sheet-zone] .ex-wf-sheet-hscroll-top {
+  display: none !important;
+}
+
+/* Override global styles.css button { width:100% } for Mod/Merit hub toolbars only */
+.imis-exam-wf-rev323 .ex-wf-mod-merit-row-photo3 .ex-wf-mod-tab-btn--labeled,
+.imis-exam-wf-rev323 .ex-wf-mod-merit-row-photo3 .ex-wf-mod-tab-btn,
+.imis-exam-wf-rev323 .ex-wf-mod-merit-row-photo3 .ex-btn-xs {
+  width: auto !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  flex: 0 0 auto !important;
+  display: inline-flex !important;
+  margin-top: 0 !important;
+}
+
+.imis-exam-wf-rev323 .ex-wf-mod-merit-filter-row .ex-btn-sm,
+.imis-exam-wf-rev323 .ex-wf-mod-merit-filter-row .ex-wf-mod-gold-btn,
+.imis-exam-wf-rev323 .ex-wf-mod-merit-filter-row .ex-wf-mod-process-btn {
+  width: auto !important;
+  max-width: none !important;
+  flex: 0 0 auto !important;
+  display: inline-flex !important;
+  margin-top: 0 !important;
+}
+
+.imis-exam-wf-rev323 .ex-wf-mod-merit-filter-row .ex-wf-field select,
+.imis-exam-wf-rev323 .ex-wf-mod-merit-filter-row .ex-wf-field input[type="search"],
+.imis-exam-wf-rev323 .ex-wf-mod-merit-filter-row .ex-wf-field input[type="text"] {
+  width: auto !important;
+  margin-top: 0 !important;
+}
+
+/* rev134 — labeled shiny workflow icons (override amendments icon-only clipping) */
+.imis-exam-wf-rev323 .ex-wf-toolbar.ex-h-scroll-row .ex-wf-icon-labeled,
+.imis-exam-wf-rev323 .ex-wf-workflow-icons .ex-wf-icon-labeled,
+.imis-exam-wf-rev323 .ex-wf-batch-actions--labeled .ex-wf-icon-labeled,
+.imis-exam-wf-rev323 .ex-wf-marks-toolbar-actions .ex-wf-icon-labeled {
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.12rem !important;
+  width: auto !important;
+  height: auto !important;
+  min-width: 3.35rem !important;
+  min-height: 0 !important;
+  padding: 0.32rem 0.45rem !important;
+  border-width: 2px !important;
+  border-radius: 8px !important;
+  font-weight: 800 !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+}
+
+.imis-exam-wf-rev323 .ex-wf-toolbar.ex-h-scroll-row .ex-wf-icon-labeled .ex-wf-icon-labeled__lbl,
+.imis-exam-wf-rev323 .ex-wf-workflow-icons .ex-wf-icon-labeled .ex-wf-icon-labeled__lbl,
+.imis-exam-wf-rev323 .ex-wf-batch-actions--labeled .ex-wf-icon-labeled .ex-wf-icon-labeled__lbl,
+.imis-exam-wf-rev323 .ex-wf-marks-toolbar-actions .ex-wf-icon-labeled .ex-wf-icon-labeled__lbl {
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: visible !important;
+  clip: auto !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+  font-size: 0.58rem !important;
+  line-height: 1.05 !important;
+  color: #1a0f00 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 800 !important;
+}
+
+.imis-exam-wf-rev323 .ex-wf-toolbar.ex-h-scroll-row .ex-wf-icon-labeled .ex-wf-icon-labeled__ico,
+.imis-exam-wf-rev323 .ex-wf-workflow-icons .ex-wf-icon-labeled .ex-wf-icon-labeled__ico,
+.imis-exam-wf-rev323 .ex-wf-batch-actions--labeled .ex-wf-icon-labeled .ex-wf-icon-labeled__ico,
+.imis-exam-wf-rev323 .ex-wf-marks-toolbar-actions .ex-wf-icon-labeled .ex-wf-icon-labeled__ico {
+  font-size: 1.05rem !important;
+  margin: 0 !important;
+}
+
+.imis-exam-wf-rev323 .ex-wf-batch-row-line {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  gap: 0.5rem 0.65rem !important;
+  overflow-x: auto;
+}
+
+.imis-exam-wf-rev323 .ex-wf-batch-row-line .ex-wf-batch-actions--labeled,
+.imis-exam-wf-rev323 .ex-wf-batch-row-line .ex-wf-batch-actions {
+  margin-left: 0 !important;
+  flex: 0 0 auto !important;
+  display: inline-flex !important;
+  flex-wrap: nowrap !important;
+  gap: 0.3rem !important;
+}
+
+.imis-exam-wf-rev323 .ex-wf-batch-db-pill--inactive {
+  flex: 0 0 auto;
+  font-size: 0.62rem;
+  font-weight: 700;
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fca5a5;
+}
+
+.imis-exam-wf-rev323 .ex-wf-batch-db-pill--active {
+  flex: 0 0 auto;
+  font-size: 0.62rem;
+  font-weight: 700;
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #15803d;
+  border: 1px solid #86efac;
+}
+
+/* Marks entered = visible blue; incomplete rows stay yellow (amendments) */
+.imis-exam-wf-rev323 .ex-wf-marks-sheet td.ex-wf-cell-filled,
+.ex-wf-marks-sheet td.ex-wf-cell-filled {
+  background: #bfdbfe !important;
+}
+.imis-exam-wf-rev323 .ex-wf-marks-sheet td.ex-wf-cell-filled.ex-wf-marks-mark-cell,
+.ex-wf-marks-sheet td.ex-wf-cell-filled.ex-wf-marks-mark-cell {
+  box-shadow: inset 0 0 0 2px #2563eb !important;
+}
+.imis-exam-wf-rev323 .ex-wf-marks-sheet td.ex-wf-already-entered,
+.ex-wf-marks-sheet td.ex-wf-already-entered {
+  background: #93c5fd !important;
+}
+
+/* Exam moderation — gold shiny toolbar buttons */
+.ex-wf-mod-merit-row-photo3,
+.ex-wf-mod-merit-row-photo3--primary,
+.ex-wf-mod-merit-row-photo3--nav {
+  background: linear-gradient(180deg, #fffbeb 0%, #fde68a 55%, #fbbf24 100%) !important;
+  border: 1px solid #d97706 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.ex-wf-mod-merit-row-photo3 .ex-wf-mod-tab-btn--labeled,
+.ex-wf-mod-merit-row-photo3 .ex-btn-xs {
+  background: linear-gradient(145deg, #fef3c7, #fbbf24) !important;
+  color: #7a5200 !important;
+  border: 1px solid #d97706 !important;
+  box-shadow: 0 1px 3px rgba(180, 83, 9, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.5) !important;
+}
+
+.ex-wf-mod-merit-row-photo3 .ex-wf-mod-tab-btn--labeled.ex-btn-accent,
+.ex-wf-mod-merit-row-photo3 .ex-btn-xs.ex-btn-accent {
+  background: linear-gradient(145deg, #f59e0b, #d97706) !important;
+  color: #fff !important;
+  border-color: #b45309 !important;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.2);
+}
+
+.ex-wf-mod-merit-row-photo3 .ex-wf-mod-tab-btn--labeled i,
+.ex-wf-mod-merit-row-photo3 .ex-btn-xs i {
+  color: inherit !important;
+  opacity: 1 !important;
+}
+
+.ex-wf-mod-merit-row-photo3 .ex-wf-btn-lbl {
+  color: inherit !important;
+  font-weight: 700 !important;
+}
+
+/* Wider scrollbars for mobile / touch */
+.ex-wf-batch-row-line::-webkit-scrollbar,
+.ex-wf-table-scroll::-webkit-scrollbar,
+.ex-wf-mod-sheet-wrap::-webkit-scrollbar,
+.ex-wf-marks-sheet-wrap::-webkit-scrollbar,
+.ex-wf-sheet-hscroll-top::-webkit-scrollbar,
+body.dashboard-page .main-content.imis-main::-webkit-scrollbar,
+body.dashboard-page .sidebar-scroll::-webkit-scrollbar,
+.dashboard-page .sidebar-submodule-list[data-parent-module="system-cbc-editor"]::-webkit-scrollbar {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+.ex-wf-batch-row-line,
+.ex-wf-table-scroll,
+.ex-wf-mod-sheet-wrap,
+.ex-wf-marks-sheet-wrap,
+body.dashboard-page .main-content.imis-main,
+body.dashboard-page .sidebar-scroll,
+.dashboard-page .sidebar-submodule-list[data-parent-module="system-cbc-editor"] {
+  scrollbar-width: auto;
+}
+
+/* Shiny labeled icon colors — module-wide */
+.imis-exam-wf-rev323 .ex-wf-icon-labeled.ex-icon-view {
+  background: linear-gradient(145deg, #dbeafe, #93c5fd) !important;
+  color: #1d4ed8 !important;
+  border-color: #60a5fa !important;
+}
+.imis-exam-wf-rev323 .ex-wf-icon-labeled.ex-icon-edit {
+  background: linear-gradient(145deg, #e0e7ff, #a5b4fc) !important;
+  color: #4338ca !important;
+  border-color: #818cf8 !important;
+}
+.imis-exam-wf-rev323 .ex-wf-icon-labeled.ex-icon-save {
+  background: linear-gradient(145deg, #dcfce7, #86efac) !important;
+  color: #15803d !important;
+  border-color: #4ade80 !important;
+}
+.imis-exam-wf-rev323 .ex-wf-icon-labeled.ex-icon-delete {
+  background: linear-gradient(145deg, #fee2e2, #fca5a5) !important;
+  color: #b91c1c !important;
+  border-color: #f87171 !important;
+}
+.imis-exam-wf-rev323 .ex-wf-icon-labeled.ex-icon-print {
+  background: linear-gradient(145deg, #f3e8ff, #d8b4fe) !important;
+  color: #7c3aed !important;
+  border-color: #c084fc !important;
+}
+.imis-exam-wf-rev323 .ex-wf-icon-labeled.ex-icon-download {
+  background: linear-gradient(145deg, #cffafe, #67e8f9) !important;
+  color: #0e7490 !important;
+  border-color: #22d3ee !important;
+}
+.imis-exam-wf-rev323 .ex-wf-icon-labeled.ex-icon-refresh {
+  background: linear-gradient(145deg, #f1f5f9, #cbd5e1) !important;
+  color: #475569 !important;
+  border-color: #94a3b8 !important;
+}
+.imis-exam-wf-rev323 .ex-wf-icon-labeled.ex-icon-confirm {
+  background: linear-gradient(145deg, #fef3c7, #fcd34d) !important;
+  color: #b45309 !important;
+  border-color: #fbbf24 !important;
+}
+.imis-exam-wf-rev323 .ex-wf-icon-labeled.ex-icon-batch {
+  background: linear-gradient(145deg, #fce7f3, #f9a8d4) !important;
+  color: #be185d !important;
+  border-color: #f472b6 !important;
+}
+.imis-exam-wf-rev323 .ex-wf-icon-labeled.ex-icon-add {
+  background: linear-gradient(145deg, #d1fae5, #6ee7b7) !important;
+  color: #047857 !important;
+  border-color: #34d399 !important;
+}
+.imis-exam-wf-rev323 .ex-wf-icon-labeled.ex-icon-open {
+  background: linear-gradient(145deg, #dcfce7, #4ade80) !important;
+  color: #166534 !important;
+  border-color: #22c55e !important;
+}
+.imis-exam-wf-rev323 .ex-wf-icon-labeled.ex-icon-close {
+  background: linear-gradient(145deg, #fee2e2, #f87171) !important;
+  color: #991b1b !important;
+  border-color: #ef4444 !important;
+}
+.imis-exam-wf-rev323 .ex-wf-icon-labeled.ex-icon-reopen,
+.imis-exam-wf-rev323 .ex-wf-icon-labeled.ex-icon-restore {
+  background: linear-gradient(145deg, #e0f2fe, #7dd3fc) !important;
+  color: #0369a1 !important;
+  border-color: #38bdf8 !important;
+}
+.imis-exam-wf-rev323 .ex-wf-icon-labeled.ex-icon-extend {
+  background: linear-gradient(145deg, #ffedd5, #fdba74) !important;
+  color: #c2410c !important;
+  border-color: #fb923c !important;
+}
+.imis-exam-wf-rev323 .ex-wf-icon-labeled.ex-icon-preview {
+  background: linear-gradient(145deg, #ede9fe, #c4b5fd) !important;
+  color: #6d28d9 !important;
+  border-color: #a78bfa !important;
+}
+.imis-exam-wf-rev323 .ex-wf-icon-labeled.ex-icon-generate,
+.imis-exam-wf-rev323 .ex-wf-icon-labeled.ex-icon-regenerate {
+  background: linear-gradient(145deg, #fef9c3, #fde047) !important;
+  color: #a16207 !important;
+  border-color: #facc15 !important;
+}
+.imis-exam-wf-rev323 .ex-wf-icon-labeled.ex-icon-process {
+  background: linear-gradient(145deg, #e0e7ff, #a5b4fc) !important;
+  color: #3730a3 !important;
+  border-color: #6366f1 !important;
+}
+.imis-exam-wf-rev323 .ex-wf-icon-labeled.ex-icon-load {
+  background: linear-gradient(145deg, #dbeafe, #93c5fd) !important;
+  color: #1e40af !important;
+  border-color: #3b82f6 !important;
+}
+.imis-exam-wf-rev323 .ex-wf-icon-labeled.ex-icon-select {
+  background: linear-gradient(145deg, #dcfce7, #86efac) !important;
+  color: #166534 !important;
+  border-color: #22c55e !important;
+}
+.imis-exam-wf-rev323 .ex-wf-icon-labeled.ex-icon-deselect {
+  background: linear-gradient(145deg, #f1f5f9, #cbd5e1) !important;
+  color: #334155 !important;
+  border-color: #94a3b8 !important;
+}
+.imis-exam-wf-rev323 .ex-wf-icon-labeled.ex-icon-archive {
+  background: linear-gradient(145deg, #ffedd5, #fdba74) !important;
+  color: #c2410c !important;
+  border-color: #fb923c !important;
+}
+.imis-exam-wf-rev323 .ex-wf-icon-labeled.ex-icon-ai {
+  background: linear-gradient(145deg, #f3e8ff, #d8b4fe) !important;
+  color: #7e22ce !important;
+  border-color: #c084fc !important;
+}

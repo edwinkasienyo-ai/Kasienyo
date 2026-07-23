@@ -1,0 +1,127 @@
+/* IMIS Security rev306 — horizontal compact icon layout */
+
+.imis-sec306-hub .imis-sec306-section,
+.imis-sec-hub .imis-sec-section {
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px dashed rgba(15, 56, 96, 0.16);
+}
+
+.imis-sec306-section__title,
+.imis-sec-section__title {
+  margin: 0 0 0.45rem;
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f3860;
+}
+
+.imis-sec306-row,
+.imis-sec-icon-row,
+.imis-kpi-strip {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.imis-sec306-icon-btn,
+.imis-sec-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid rgba(15, 56, 96, 0.18);
+  border-radius: 6px;
+  background: #fff;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.imis-sec306-icon-btn:hover,
+.imis-sec-icon-btn:hover {
+  background: rgba(201, 162, 39, 0.12);
+  border-color: rgba(201, 162, 39, 0.55);
+}
+
+.imis-sec306-kpi {
+  display: flex;
+  flex-direction: column;
+  min-width: 100px;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid rgba(15, 56, 96, 0.14);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.imis-sec306-kpi--ok {
+  border-color: rgba(21, 128, 61, 0.35);
+}
+
+.imis-sec306-kpi--warn {
+  border-color: rgba(202, 138, 4, 0.45);
+}
+
+.imis-sec306-kpi--bad {
+  border-color: rgba(185, 28, 28, 0.45);
+}
+
+.imis-sec306-kpi__label {
+  font-size: 10px;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.imis-sec306-kpi__value {
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f3860;
+}
+
+.imis-sec306-meta,
+.imis-sec-meta {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.imis-sec306-log,
+.imis-sec306-detail {
+  font-size: 11px;
+  max-height: 180px;
+  overflow: auto;
+}
+
+.imis-seo-kpi-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.imis-admission-inline-workflow {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 320px;
+}
+
+.imis-admission-inline-workflow select,
+.imis-admission-inline-workflow input {
+  height: 28px;
+  font-size: 11px;
+  padding: 2px 6px;
+  border: 1px solid rgba(15, 56, 96, 0.18);
+  border-radius: 6px;
+}
+
+.admission-online-workflow-backdrop {
+  display: none !important;
+}
+
+.admission-online-workflow-backdrop.is-open {
+  display: none !important;
+}

@@ -1,0 +1,1242 @@
+{
+  "grade": "Grade 7",
+  "strand": "4.0 Tools and Production",
+  "sub_strand": "4.1 Measuring and Marking Out Tools",
+  "learning_area": "Pre-Technical Studies",
+  "section_a_count": 80,
+  "section_b_count": 45,
+  "section_a": [
+    {
+      "number": 1,
+      "stem": "A tool used for measure straight lengths is:",
+      "options": [
+        "Protractor",
+        "Try square",
+        "Tape measure",
+        "Ruler"
+      ],
+      "correct": "Ruler",
+      "answer_letter": "D"
+    },
+    {
+      "number": 2,
+      "stem": "Which measuring or marking tool is the Ruler?",
+      "options": [
+        "Hammer",
+        "Screwdriver",
+        "Saw",
+        "Ruler"
+      ],
+      "correct": "Ruler",
+      "answer_letter": "D"
+    },
+    {
+      "number": 3,
+      "stem": "A tool used for measure longer distances is:",
+      "options": [
+        "Ruler",
+        "Protractor",
+        "Try square",
+        "Tape measure"
+      ],
+      "correct": "Tape measure",
+      "answer_letter": "D"
+    },
+    {
+      "number": 4,
+      "stem": "Which measuring or marking tool is the Tape measure?",
+      "options": [
+        "Hammer",
+        "Screwdriver",
+        "Saw",
+        "Tape measure"
+      ],
+      "correct": "Tape measure",
+      "answer_letter": "D"
+    },
+    {
+      "number": 5,
+      "stem": "A tool used for measure and draw angles is:",
+      "options": [
+        "Tape measure",
+        "Ruler",
+        "Try square",
+        "Protractor"
+      ],
+      "correct": "Protractor",
+      "answer_letter": "D"
+    },
+    {
+      "number": 6,
+      "stem": "Which measuring or marking tool is the Protractor?",
+      "options": [
+        "Hammer",
+        "Saw",
+        "Protractor",
+        "Screwdriver"
+      ],
+      "correct": "Protractor",
+      "answer_letter": "C"
+    },
+    {
+      "number": 7,
+      "stem": "A tool used for check right angles is:",
+      "options": [
+        "Tape measure",
+        "Protractor",
+        "Try square",
+        "Ruler"
+      ],
+      "correct": "Try square",
+      "answer_letter": "C"
+    },
+    {
+      "number": 8,
+      "stem": "Which measuring or marking tool is the Try square?",
+      "options": [
+        "Hammer",
+        "Saw",
+        "Screwdriver",
+        "Try square"
+      ],
+      "correct": "Try square",
+      "answer_letter": "D"
+    },
+    {
+      "number": 9,
+      "stem": "A tool used for mark lines parallel to edge is:",
+      "options": [
+        "Protractor",
+        "Ruler",
+        "Marking gauge",
+        "Tape measure"
+      ],
+      "correct": "Marking gauge",
+      "answer_letter": "C"
+    },
+    {
+      "number": 10,
+      "stem": "Which measuring or marking tool is the Marking gauge?",
+      "options": [
+        "Hammer",
+        "Saw",
+        "Screwdriver",
+        "Marking gauge"
+      ],
+      "correct": "Marking gauge",
+      "answer_letter": "D"
+    },
+    {
+      "number": 11,
+      "stem": "A tool used for draw construction lines is:",
+      "options": [
+        "Protractor",
+        "Pencil",
+        "Ruler",
+        "Tape measure"
+      ],
+      "correct": "Pencil",
+      "answer_letter": "B"
+    },
+    {
+      "number": 12,
+      "stem": "Which measuring or marking tool is the Pencil?",
+      "options": [
+        "Hammer",
+        "Saw",
+        "Screwdriver",
+        "Pencil"
+      ],
+      "correct": "Pencil",
+      "answer_letter": "D"
+    },
+    {
+      "number": 13,
+      "stem": "A tool used for transfer arcs and distances is:",
+      "options": [
+        "Tape measure",
+        "Protractor",
+        "Ruler",
+        "Divider"
+      ],
+      "correct": "Divider",
+      "answer_letter": "D"
+    },
+    {
+      "number": 14,
+      "stem": "Which measuring or marking tool is the Divider?",
+      "options": [
+        "Hammer",
+        "Screwdriver",
+        "Saw",
+        "Divider"
+      ],
+      "correct": "Divider",
+      "answer_letter": "D"
+    },
+    {
+      "number": 15,
+      "stem": "In Pre-Technical Studies, a tool used for measure straight lengths is:",
+      "options": [
+        "Try square",
+        "Tape measure",
+        "Protractor",
+        "Ruler"
+      ],
+      "correct": "Ruler",
+      "answer_letter": "D"
+    },
+    {
+      "number": 16,
+      "stem": "Which measuring or marking tool is the Ruler?",
+      "options": [
+        "Hammer",
+        "Saw",
+        "Ruler",
+        "Screwdriver"
+      ],
+      "correct": "Ruler",
+      "answer_letter": "C"
+    },
+    {
+      "number": 17,
+      "stem": "In Pre-Technical Studies, a tool used for measure longer distances is:",
+      "options": [
+        "Protractor",
+        "Tape measure",
+        "Try square",
+        "Ruler"
+      ],
+      "correct": "Tape measure",
+      "answer_letter": "B"
+    },
+    {
+      "number": 18,
+      "stem": "Which measuring or marking tool is the Tape measure?",
+      "options": [
+        "Saw",
+        "Hammer",
+        "Tape measure",
+        "Screwdriver"
+      ],
+      "correct": "Tape measure",
+      "answer_letter": "C"
+    },
+    {
+      "number": 19,
+      "stem": "In Pre-Technical Studies, a tool used for measure and draw angles is:",
+      "options": [
+        "Protractor",
+        "Tape measure",
+        "Try square",
+        "Ruler"
+      ],
+      "correct": "Protractor",
+      "answer_letter": "A"
+    },
+    {
+      "number": 20,
+      "stem": "Which measuring or marking tool is the Protractor?",
+      "options": [
+        "Protractor",
+        "Saw",
+        "Hammer",
+        "Screwdriver"
+      ],
+      "correct": "Protractor",
+      "answer_letter": "A"
+    },
+    {
+      "number": 21,
+      "stem": "In Pre-Technical Studies, a tool used for check right angles is:",
+      "options": [
+        "Tape measure",
+        "Try square",
+        "Protractor",
+        "Ruler"
+      ],
+      "correct": "Try square",
+      "answer_letter": "B"
+    },
+    {
+      "number": 22,
+      "stem": "Which measuring or marking tool is the Try square?",
+      "options": [
+        "Screwdriver",
+        "Hammer",
+        "Try square",
+        "Saw"
+      ],
+      "correct": "Try square",
+      "answer_letter": "C"
+    },
+    {
+      "number": 23,
+      "stem": "In Pre-Technical Studies, a tool used for mark lines parallel to edge is:",
+      "options": [
+        "Tape measure",
+        "Ruler",
+        "Marking gauge",
+        "Protractor"
+      ],
+      "correct": "Marking gauge",
+      "answer_letter": "C"
+    },
+    {
+      "number": 24,
+      "stem": "Which measuring or marking tool is the Marking gauge?",
+      "options": [
+        "Saw",
+        "Hammer",
+        "Marking gauge",
+        "Screwdriver"
+      ],
+      "correct": "Marking gauge",
+      "answer_letter": "C"
+    },
+    {
+      "number": 25,
+      "stem": "In Pre-Technical Studies, a tool used for draw construction lines is:",
+      "options": [
+        "Protractor",
+        "Ruler",
+        "Pencil",
+        "Tape measure"
+      ],
+      "correct": "Pencil",
+      "answer_letter": "C"
+    },
+    {
+      "number": 26,
+      "stem": "Which measuring or marking tool is the Pencil?",
+      "options": [
+        "Pencil",
+        "Saw",
+        "Hammer",
+        "Screwdriver"
+      ],
+      "correct": "Pencil",
+      "answer_letter": "A"
+    },
+    {
+      "number": 27,
+      "stem": "In Pre-Technical Studies, a tool used for transfer arcs and distances is:",
+      "options": [
+        "Protractor",
+        "Ruler",
+        "Tape measure",
+        "Divider"
+      ],
+      "correct": "Divider",
+      "answer_letter": "D"
+    },
+    {
+      "number": 28,
+      "stem": "Which measuring or marking tool is the Divider?",
+      "options": [
+        "Hammer",
+        "Saw",
+        "Divider",
+        "Screwdriver"
+      ],
+      "correct": "Divider",
+      "answer_letter": "C"
+    },
+    {
+      "number": 29,
+      "stem": "During a practical lesson, a tool used for measure straight lengths is:",
+      "options": [
+        "Protractor",
+        "Try square",
+        "Tape measure",
+        "Ruler"
+      ],
+      "correct": "Ruler",
+      "answer_letter": "D"
+    },
+    {
+      "number": 30,
+      "stem": "During a practical lesson, a tool used for measure straight lengths is:",
+      "options": [
+        "Tape measure",
+        "Ruler",
+        "Try square",
+        "Protractor"
+      ],
+      "correct": "Tape measure",
+      "answer_letter": "A"
+    },
+    {
+      "number": 31,
+      "stem": "Which measuring or marking tool is the Ruler?",
+      "options": [
+        "Saw",
+        "Ruler",
+        "Hammer",
+        "Screwdriver"
+      ],
+      "correct": "Ruler",
+      "answer_letter": "B"
+    },
+    {
+      "number": 32,
+      "stem": "Which measuring or marking tool is the Ruler — which option is LEAST appropriate?",
+      "options": [
+        "Ruler",
+        "Screwdriver",
+        "Hammer",
+        "Saw"
+      ],
+      "correct": "Hammer",
+      "answer_letter": "C"
+    },
+    {
+      "number": 33,
+      "stem": "During a practical lesson, a tool used for measure longer distances is:",
+      "options": [
+        "Protractor",
+        "Ruler",
+        "Try square",
+        "Tape measure"
+      ],
+      "correct": "Tape measure",
+      "answer_letter": "D"
+    },
+    {
+      "number": 34,
+      "stem": "Which measuring or marking tool is the Tape measure — which option is LEAST appropriate?",
+      "options": [
+        "Screwdriver",
+        "Saw",
+        "Tape measure",
+        "Hammer"
+      ],
+      "correct": "Hammer",
+      "answer_letter": "D"
+    },
+    {
+      "number": 35,
+      "stem": "During a practical lesson, a tool used for measure and draw angles is:",
+      "options": [
+        "Ruler",
+        "Protractor",
+        "Try square",
+        "Tape measure"
+      ],
+      "correct": "Protractor",
+      "answer_letter": "B"
+    },
+    {
+      "number": 36,
+      "stem": "During a practical lesson, a tool used for measure and draw angles is:",
+      "options": [
+        "Tape measure",
+        "Ruler",
+        "Protractor",
+        "Try square"
+      ],
+      "correct": "Tape measure",
+      "answer_letter": "A"
+    },
+    {
+      "number": 37,
+      "stem": "Which measuring or marking tool is the Protractor?",
+      "options": [
+        "Screwdriver",
+        "Saw",
+        "Protractor",
+        "Hammer"
+      ],
+      "correct": "Protractor",
+      "answer_letter": "C"
+    },
+    {
+      "number": 38,
+      "stem": "Which measuring or marking tool is the Protractor — which option is LEAST appropriate?",
+      "options": [
+        "Saw",
+        "Hammer",
+        "Protractor",
+        "Screwdriver"
+      ],
+      "correct": "Saw",
+      "answer_letter": "A"
+    },
+    {
+      "number": 39,
+      "stem": "During a practical lesson, a tool used for check right angles is:",
+      "options": [
+        "Tape measure",
+        "Ruler",
+        "Protractor",
+        "Try square"
+      ],
+      "correct": "Try square",
+      "answer_letter": "D"
+    },
+    {
+      "number": 40,
+      "stem": "During a practical lesson, a tool used for check right angles is:",
+      "options": [
+        "Protractor",
+        "Ruler",
+        "Try square",
+        "Tape measure"
+      ],
+      "correct": "Protractor",
+      "answer_letter": "A"
+    },
+    {
+      "number": 41,
+      "stem": "Which measuring or marking tool is the Try square?",
+      "options": [
+        "Screwdriver",
+        "Saw",
+        "Hammer",
+        "Try square"
+      ],
+      "correct": "Try square",
+      "answer_letter": "D"
+    },
+    {
+      "number": 42,
+      "stem": "Which measuring or marking tool is the Try square — which option is LEAST appropriate?",
+      "options": [
+        "Try square",
+        "Screwdriver",
+        "Saw",
+        "Hammer"
+      ],
+      "correct": "Hammer",
+      "answer_letter": "D"
+    },
+    {
+      "number": 43,
+      "stem": "During a practical lesson, a tool used for mark lines parallel to edge is:",
+      "options": [
+        "Tape measure",
+        "Protractor",
+        "Ruler",
+        "Marking gauge"
+      ],
+      "correct": "Marking gauge",
+      "answer_letter": "D"
+    },
+    {
+      "number": 44,
+      "stem": "During a practical lesson, a tool used for mark lines parallel to edge is:",
+      "options": [
+        "Tape measure",
+        "Marking gauge",
+        "Ruler",
+        "Protractor"
+      ],
+      "correct": "Tape measure",
+      "answer_letter": "A"
+    },
+    {
+      "number": 45,
+      "stem": "Which measuring or marking tool is the Marking gauge?",
+      "options": [
+        "Marking gauge",
+        "Hammer",
+        "Screwdriver",
+        "Saw"
+      ],
+      "correct": "Marking gauge",
+      "answer_letter": "A"
+    },
+    {
+      "number": 46,
+      "stem": "Which measuring or marking tool is the Marking gauge — which option is LEAST appropriate?",
+      "options": [
+        "Saw",
+        "Hammer",
+        "Marking gauge",
+        "Screwdriver"
+      ],
+      "correct": "Hammer",
+      "answer_letter": "B"
+    },
+    {
+      "number": 47,
+      "stem": "During a practical lesson, a tool used for draw construction lines is:",
+      "options": [
+        "Protractor",
+        "Pencil",
+        "Ruler",
+        "Tape measure"
+      ],
+      "correct": "Pencil",
+      "answer_letter": "B"
+    },
+    {
+      "number": 48,
+      "stem": "During a practical lesson, a tool used for draw construction lines is:",
+      "options": [
+        "Tape measure",
+        "Protractor",
+        "Ruler",
+        "Pencil"
+      ],
+      "correct": "Tape measure",
+      "answer_letter": "A"
+    },
+    {
+      "number": 49,
+      "stem": "Which measuring or marking tool is the Pencil?",
+      "options": [
+        "Pencil",
+        "Screwdriver",
+        "Saw",
+        "Hammer"
+      ],
+      "correct": "Pencil",
+      "answer_letter": "A"
+    },
+    {
+      "number": 50,
+      "stem": "Which measuring or marking tool is the Pencil — which option is LEAST appropriate?",
+      "options": [
+        "Saw",
+        "Hammer",
+        "Pencil",
+        "Screwdriver"
+      ],
+      "correct": "Screwdriver",
+      "answer_letter": "D"
+    },
+    {
+      "number": 51,
+      "stem": "During a practical lesson, a tool used for transfer arcs and distances is:",
+      "options": [
+        "Tape measure",
+        "Protractor",
+        "Ruler",
+        "Divider"
+      ],
+      "correct": "Divider",
+      "answer_letter": "D"
+    },
+    {
+      "number": 52,
+      "stem": "During a practical lesson, a tool used for transfer arcs and distances is:",
+      "options": [
+        "Ruler",
+        "Divider",
+        "Protractor",
+        "Tape measure"
+      ],
+      "correct": "Ruler",
+      "answer_letter": "A"
+    },
+    {
+      "number": 53,
+      "stem": "Which measuring or marking tool is the Divider?",
+      "options": [
+        "Saw",
+        "Divider",
+        "Hammer",
+        "Screwdriver"
+      ],
+      "correct": "Divider",
+      "answer_letter": "B"
+    },
+    {
+      "number": 54,
+      "stem": "Which measuring or marking tool is the Divider — which option is LEAST appropriate?",
+      "options": [
+        "Divider",
+        "Screwdriver",
+        "Hammer",
+        "Saw"
+      ],
+      "correct": "Hammer",
+      "answer_letter": "C"
+    },
+    {
+      "number": 55,
+      "stem": "According to CBC expectations, a tool used for measure straight lengths is:",
+      "options": [
+        "Try square",
+        "Ruler",
+        "Tape measure",
+        "Protractor"
+      ],
+      "correct": "Ruler",
+      "answer_letter": "B"
+    },
+    {
+      "number": 56,
+      "stem": "Which measuring or marking tool is the Ruler?",
+      "options": [
+        "Saw",
+        "Hammer",
+        "Ruler",
+        "Screwdriver"
+      ],
+      "correct": "Ruler",
+      "answer_letter": "C"
+    },
+    {
+      "number": 57,
+      "stem": "According to CBC expectations, a tool used for measure longer distances is:",
+      "options": [
+        "Protractor",
+        "Ruler",
+        "Try square",
+        "Tape measure"
+      ],
+      "correct": "Tape measure",
+      "answer_letter": "D"
+    },
+    {
+      "number": 58,
+      "stem": "Which measuring or marking tool is the Tape measure?",
+      "options": [
+        "Tape measure",
+        "Saw",
+        "Hammer",
+        "Screwdriver"
+      ],
+      "correct": "Tape measure",
+      "answer_letter": "A"
+    },
+    {
+      "number": 59,
+      "stem": "According to CBC expectations, a tool used for measure and draw angles is:",
+      "options": [
+        "Try square",
+        "Tape measure",
+        "Protractor",
+        "Ruler"
+      ],
+      "correct": "Protractor",
+      "answer_letter": "C"
+    },
+    {
+      "number": 60,
+      "stem": "Which measuring or marking tool is the Protractor?",
+      "options": [
+        "Saw",
+        "Protractor",
+        "Hammer",
+        "Screwdriver"
+      ],
+      "correct": "Protractor",
+      "answer_letter": "B"
+    },
+    {
+      "number": 61,
+      "stem": "According to CBC expectations, a tool used for check right angles is:",
+      "options": [
+        "Try square",
+        "Protractor",
+        "Tape measure",
+        "Ruler"
+      ],
+      "correct": "Try square",
+      "answer_letter": "A"
+    },
+    {
+      "number": 62,
+      "stem": "Which measuring or marking tool is the Try square?",
+      "options": [
+        "Saw",
+        "Hammer",
+        "Try square",
+        "Screwdriver"
+      ],
+      "correct": "Try square",
+      "answer_letter": "C"
+    },
+    {
+      "number": 63,
+      "stem": "According to CBC expectations, a tool used for mark lines parallel to edge is:",
+      "options": [
+        "Protractor",
+        "Marking gauge",
+        "Tape measure",
+        "Ruler"
+      ],
+      "correct": "Marking gauge",
+      "answer_letter": "B"
+    },
+    {
+      "number": 64,
+      "stem": "According to CBC expectations, a tool used for draw construction lines is:",
+      "options": [
+        "Pencil",
+        "Tape measure",
+        "Ruler",
+        "Protractor"
+      ],
+      "correct": "Pencil",
+      "answer_letter": "A"
+    },
+    {
+      "number": 65,
+      "stem": "Which measuring or marking tool is the Pencil?",
+      "options": [
+        "Saw",
+        "Pencil",
+        "Hammer",
+        "Screwdriver"
+      ],
+      "correct": "Pencil",
+      "answer_letter": "B"
+    },
+    {
+      "number": 66,
+      "stem": "According to CBC expectations, a tool used for transfer arcs and distances is:",
+      "options": [
+        "Protractor",
+        "Divider",
+        "Ruler",
+        "Tape measure"
+      ],
+      "correct": "Divider",
+      "answer_letter": "B"
+    },
+    {
+      "number": 67,
+      "stem": "Which measuring or marking tool is the Divider?",
+      "options": [
+        "Saw",
+        "Hammer",
+        "Divider",
+        "Screwdriver"
+      ],
+      "correct": "Divider",
+      "answer_letter": "C"
+    },
+    {
+      "number": 68,
+      "stem": "Which statement is correct? a tool used for measure straight lengths is:",
+      "options": [
+        "Tape measure",
+        "Protractor",
+        "Try square",
+        "Ruler"
+      ],
+      "correct": "Ruler",
+      "answer_letter": "D"
+    },
+    {
+      "number": 69,
+      "stem": "Which measuring or marking tool is the Ruler?",
+      "options": [
+        "Screwdriver",
+        "Ruler",
+        "Hammer",
+        "Saw"
+      ],
+      "correct": "Ruler",
+      "answer_letter": "B"
+    },
+    {
+      "number": 70,
+      "stem": "Which statement is correct? a tool used for measure longer distances is:",
+      "options": [
+        "Ruler",
+        "Protractor",
+        "Try square",
+        "Tape measure"
+      ],
+      "correct": "Tape measure",
+      "answer_letter": "D"
+    },
+    {
+      "number": 71,
+      "stem": "Which measuring or marking tool is the Tape measure?",
+      "options": [
+        "Hammer",
+        "Screwdriver",
+        "Tape measure",
+        "Saw"
+      ],
+      "correct": "Tape measure",
+      "answer_letter": "C"
+    },
+    {
+      "number": 72,
+      "stem": "Which statement is correct? a tool used for measure and draw angles is:",
+      "options": [
+        "Tape measure",
+        "Protractor",
+        "Ruler",
+        "Try square"
+      ],
+      "correct": "Protractor",
+      "answer_letter": "B"
+    },
+    {
+      "number": 73,
+      "stem": "Which measuring or marking tool is the Protractor?",
+      "options": [
+        "Screwdriver",
+        "Protractor",
+        "Hammer",
+        "Saw"
+      ],
+      "correct": "Protractor",
+      "answer_letter": "B"
+    },
+    {
+      "number": 74,
+      "stem": "Which statement is correct? a tool used for check right angles is:",
+      "options": [
+        "Try square",
+        "Protractor",
+        "Ruler",
+        "Tape measure"
+      ],
+      "correct": "Try square",
+      "answer_letter": "A"
+    },
+    {
+      "number": 75,
+      "stem": "Which measuring or marking tool is the Try square?",
+      "options": [
+        "Saw",
+        "Try square",
+        "Hammer",
+        "Screwdriver"
+      ],
+      "correct": "Try square",
+      "answer_letter": "B"
+    },
+    {
+      "number": 76,
+      "stem": "Which statement is correct? a tool used for mark lines parallel to edge is:",
+      "options": [
+        "Protractor",
+        "Ruler",
+        "Marking gauge",
+        "Tape measure"
+      ],
+      "correct": "Marking gauge",
+      "answer_letter": "C"
+    },
+    {
+      "number": 77,
+      "stem": "Which measuring or marking tool is the Marking gauge?",
+      "options": [
+        "Hammer",
+        "Marking gauge",
+        "Screwdriver",
+        "Saw"
+      ],
+      "correct": "Marking gauge",
+      "answer_letter": "B"
+    },
+    {
+      "number": 78,
+      "stem": "Which statement is correct? a tool used for draw construction lines is:",
+      "options": [
+        "Tape measure",
+        "Protractor",
+        "Ruler",
+        "Pencil"
+      ],
+      "correct": "Pencil",
+      "answer_letter": "D"
+    },
+    {
+      "number": 79,
+      "stem": "Which statement is correct? a tool used for transfer arcs and distances is:",
+      "options": [
+        "Ruler",
+        "Tape measure",
+        "Protractor",
+        "Divider"
+      ],
+      "correct": "Divider",
+      "answer_letter": "D"
+    },
+    {
+      "number": 80,
+      "stem": "Which measuring or marking tool is the Divider?",
+      "options": [
+        "Screwdriver",
+        "Divider",
+        "Hammer",
+        "Saw"
+      ],
+      "correct": "Divider",
+      "answer_letter": "B"
+    }
+  ],
+  "section_b": [
+    {
+      "number": 1,
+      "stem": "Name the tools below (4 marks)",
+      "marks": 4,
+      "model_answer": "a. Ruler\nb. Tape measure\nc. Protractor\nd. Try square"
+    },
+    {
+      "number": 2,
+      "stem": "List two measuring tools. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Ruler\nb. Tape measure"
+    },
+    {
+      "number": 3,
+      "stem": "State the use of a protractor. (2 marks)",
+      "marks": 2,
+      "model_answer": "Measure and construct angles."
+    },
+    {
+      "number": 4,
+      "stem": "Explain key concepts in 4.1 Measuring and Marking Out Tools. (3 marks)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 5,
+      "stem": "List three facts learners should know about 4.1 Measuring and Marking Out Tools. (3 marks)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 6,
+      "stem": "Describe one practical activity for 4.1 Measuring and Marking Out Tools. (2 marks)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 7,
+      "stem": "State two assessment strategies for 4.1 Measuring and Marking Out Tools. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 8,
+      "stem": "Give two real-life applications of 4.1 Measuring and Marking Out Tools. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 9,
+      "stem": "Outline two safety practices related to 4.1 Measuring and Marking Out Tools. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 10,
+      "stem": "Name the tools below (4 marks — item 2)",
+      "marks": 4,
+      "model_answer": "a. Ruler\nb. Tape measure\nc. Protractor\nd. Try square"
+    },
+    {
+      "number": 11,
+      "stem": "List two measuring tools. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Ruler\nb. Tape measure"
+    },
+    {
+      "number": 12,
+      "stem": "State the use of a protractor. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "Measure and construct angles."
+    },
+    {
+      "number": 13,
+      "stem": "Explain key concepts in 4.1 Measuring and Marking Out Tools. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 14,
+      "stem": "List three facts learners should know about 4.1 Measuring and Marking Out Tools. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 15,
+      "stem": "Describe one practical activity for 4.1 Measuring and Marking Out Tools. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 16,
+      "stem": "State two assessment strategies for 4.1 Measuring and Marking Out Tools. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 17,
+      "stem": "Give two real-life applications of 4.1 Measuring and Marking Out Tools. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 18,
+      "stem": "Outline two safety practices related to 4.1 Measuring and Marking Out Tools. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 19,
+      "stem": "Name the tools below (4 marks — item 3)",
+      "marks": 4,
+      "model_answer": "a. Ruler\nb. Tape measure\nc. Protractor\nd. Try square"
+    },
+    {
+      "number": 20,
+      "stem": "List two measuring tools. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Ruler\nb. Tape measure"
+    },
+    {
+      "number": 21,
+      "stem": "State the use of a protractor. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "Measure and construct angles."
+    },
+    {
+      "number": 22,
+      "stem": "Explain key concepts in 4.1 Measuring and Marking Out Tools. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 23,
+      "stem": "List three facts learners should know about 4.1 Measuring and Marking Out Tools. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 24,
+      "stem": "Describe one practical activity for 4.1 Measuring and Marking Out Tools. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 25,
+      "stem": "State two assessment strategies for 4.1 Measuring and Marking Out Tools. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 26,
+      "stem": "Give two real-life applications of 4.1 Measuring and Marking Out Tools. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 27,
+      "stem": "Outline two safety practices related to 4.1 Measuring and Marking Out Tools. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 28,
+      "stem": "Name the tools below (4 marks — item 4)",
+      "marks": 4,
+      "model_answer": "a. Ruler\nb. Tape measure\nc. Protractor\nd. Try square"
+    },
+    {
+      "number": 29,
+      "stem": "List two measuring tools. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Ruler\nb. Tape measure"
+    },
+    {
+      "number": 30,
+      "stem": "State the use of a protractor. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "Measure and construct angles."
+    },
+    {
+      "number": 31,
+      "stem": "Explain key concepts in 4.1 Measuring and Marking Out Tools. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 32,
+      "stem": "List three facts learners should know about 4.1 Measuring and Marking Out Tools. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 33,
+      "stem": "Describe one practical activity for 4.1 Measuring and Marking Out Tools. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 34,
+      "stem": "State two assessment strategies for 4.1 Measuring and Marking Out Tools. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 35,
+      "stem": "Give two real-life applications of 4.1 Measuring and Marking Out Tools. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 36,
+      "stem": "Outline two safety practices related to 4.1 Measuring and Marking Out Tools. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 37,
+      "stem": "Name the tools below (4 marks — item 5)",
+      "marks": 4,
+      "model_answer": "a. Ruler\nb. Tape measure\nc. Protractor\nd. Try square"
+    },
+    {
+      "number": 38,
+      "stem": "List two measuring tools. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Ruler\nb. Tape measure"
+    },
+    {
+      "number": 39,
+      "stem": "State the use of a protractor. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "Measure and construct angles."
+    },
+    {
+      "number": 40,
+      "stem": "Explain key concepts in 4.1 Measuring and Marking Out Tools. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 41,
+      "stem": "List three facts learners should know about 4.1 Measuring and Marking Out Tools. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 42,
+      "stem": "Describe one practical activity for 4.1 Measuring and Marking Out Tools. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 43,
+      "stem": "State two assessment strategies for 4.1 Measuring and Marking Out Tools. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 44,
+      "stem": "Give two real-life applications of 4.1 Measuring and Marking Out Tools. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 45,
+      "stem": "Outline two safety practices related to 4.1 Measuring and Marking Out Tools. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    }
+  ]
+}

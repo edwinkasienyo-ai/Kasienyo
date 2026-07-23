@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IMIS — Open on your phone</title>
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        font-family: Segoe UI, system-ui, sans-serif;
+        margin: 0;
+        padding: 16px;
+        background: #e2e8f0;
+        color: #0f172a;
+      }
+      .panel {
+        max-width: 640px;
+        margin: 0 auto 16px;
+        background: #fff;
+        border-radius: 12px;
+        border: 1px solid #cbd5e1;
+        padding: 18px 20px;
+      }
+      h1 { margin: 0 0 6px; font-size: 1.25rem; color: #0f3860; }
+      h2 { margin: 18px 0 8px; font-size: 1rem; color: #0f3860; }
+      .warn {
+        background: #fef2f2;
+        border: 2px solid #dc2626;
+        color: #991b1b;
+        padding: 12px 14px;
+        border-radius: 10px;
+        font-weight: 600;
+        margin: 12px 0;
+        line-height: 1.45;
+      }
+      .ok {
+        background: #ecfdf5;
+        border: 2px solid #059669;
+        color: #065f46;
+        padding: 12px 14px;
+        border-radius: 10px;
+        margin: 12px 0;
+        line-height: 1.45;
+      }
+      .url-box {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: stretch;
+        margin: 10px 0;
+      }
+      .url-box input {
+        flex: 1 1 200px;
+        font-size: 1.05rem;
+        font-weight: 700;
+        padding: 12px;
+        border: 2px solid #0f3860;
+        border-radius: 8px;
+        color: #0f3860;
+        background: #f8fafc;
+      }
+      .url-box button {
+        padding: 12px 16px;
+        border: none;
+        border-radius: 8px;
+        background: #0f3860;
+        color: #fff;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .steps { padding-left: 1.2rem; line-height: 1.65; margin: 0; }
+      .steps li { margin-bottom: 8px; }
+      .qr-wrap { text-align: center; margin: 16px 0; }
+      .qr-wrap img { border: 2px solid #0f3860; border-radius: 10px; max-width: 240px; }
+      .muted { color: #64748b; font-size: 0.9rem; }
+      .back a { color: #1d4ed8; }
+    </style>
+  </head>
+  <body>
+    <div class="panel">
+      <h1>Open IMIS on your phone (same Wi‑Fi)</h1>
+      <p class="muted">Use this page on your <strong>laptop</strong> only. Then type or scan the address below on your phone.</p>
+
+      <div class="warn">
+        On your phone, do <strong>NOT</strong> type <code>localhost</code>.<br />
+        <code>localhost</code> means “this phone” — your server is on the laptop.
+      </div>
+
+      <h2>Step 1 — Type this on your phone</h2>
+      <p id="lanPrimaryHint" class="muted" hidden></p>
+      <p class="muted">Open Chrome on the phone → tap the address bar → type exactly:</p>
+      <div class="url-box">
+        <input id="phoneUrl" readonly value="{{PHONE_URL}}" aria-label="Phone URL" />
+        <button type="button" id="copyBtn">Copy</button>
+      </div>
+      <p id="copyMsg" class="ok" hidden>Copied! Paste it in Chrome on your phone.</p>
+      <ul id="lanCandidates" class="muted" hidden style="margin:8px 0;padding-left:1.2rem;line-height:1.55;"></ul>
+
+      <h2>Step 2 — Or scan this QR code</h2>
+      <div class="qr-wrap" {{LAN_HINT}}>
+        <img id="qrImg" src="{{QR_SRC}}" alt="QR code" width="220" height="220" />
+        <p class="muted">Point your phone camera at this code, then tap the link.</p>
+      </div>
+
+      <h2>Full steps</h2>
+      <ol class="steps">
+        <li>Keep IMIS running on the laptop (<code>npm start</code>).</li>
+        <li>Phone and laptop on the <strong>same Wi‑Fi</strong> (turn off VPN on phone).</li>
+        <li>On the phone, open Chrome and type the address above (or scan QR).</li>
+        <li>Log in as usual — layout matches the laptop (pinch to zoom if needed).</li>
+      </ol>
+
+      <p class="back"><a href="/">← Login on laptop</a></p>
+    </div>
+    <script src="/js/mobile-connect.js?v=445"></script>
+  </body>
+</html>

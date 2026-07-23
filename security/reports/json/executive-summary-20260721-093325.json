@@ -1,0 +1,49 @@
+﻿{
+    "internal_report":  false,
+    "platform":  "THE-IMIS",
+    "npm_audit_source":  "npm-audit-20260721-093257.json",
+    "tier1_source":  "tier1-header-check-20260721-093259.json",
+    "remediation_roadmap":  [
+                                {
+                                    "priority":  1,
+                                    "status":  "ready",
+                                    "item":  "Deploy Tier 1 fixes system-wide"
+                                },
+                                {
+                                    "priority":  2,
+                                    "status":  "after deploy",
+                                    "item":  "Re-run passive ZAP + header check"
+                                },
+                                {
+                                    "priority":  3,
+                                    "status":  "blocked until STAGING_URL",
+                                    "item":  "Staging: seed test-users + active scan"
+                                },
+                                {
+                                    "priority":  4,
+                                    "status":  "staging",
+                                    "item":  "RBAC matrix all roles"
+                                },
+                                {
+                                    "priority":  5,
+                                    "status":  "staging",
+                                    "item":  "Finance/exam business logic tests"
+                                }
+                            ],
+    "owasp_top10":  {
+                        "A06_vulnerable_components":  "Tier 7 npm audit",
+                        "A01_broken_access_control":  "Tier 4 staging RBAC tests required",
+                        "A07_auth_failures":  "Tier 2 + staging",
+                        "A04_insecure_design":  "Tier 2 auth audit required",
+                        "A08_integrity_failures":  "SRI Tier 1",
+                        "A03_injection":  "Tier 3 staging active scan required",
+                        "A09_logging_failures":  "Audit module review",
+                        "A10_ssrf":  "Tier 3 staging",
+                        "A02_cryptographic_failures":  "TLS/HSTS verified Tier 1",
+                        "A05_security_misconfiguration":  "Tier 1 headers/CSP"
+                    },
+    "generated_at":  "2026-07-21T06:33:25.8874709Z",
+    "production_url":  "https://www.theimis.com",
+    "security_score":  100,
+    "finding_count":  0
+}

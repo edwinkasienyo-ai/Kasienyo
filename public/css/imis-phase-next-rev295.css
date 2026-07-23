@@ -1,0 +1,227 @@
+/* IMIS phase-next rev295 — compact biometric pills, progression toolbar, demo toasts */
+
+.imis-reg-dashboard {
+
+  margin-bottom: 16px;
+
+  padding: 12px;
+
+  border: 1px solid rgba(201, 162, 39, 0.3);
+
+  border-radius: 8px;
+
+  background: linear-gradient(180deg, #fffdf7, #faf6eb);
+
+}
+
+.imis-reg-dashboard__title { margin: 0 0 8px; font-size: 1rem; color: #1a5276; }
+
+.imis-notify-toast {
+
+  position: fixed;
+
+  bottom: 20px;
+
+  right: 20px;
+
+  z-index: 99999;
+
+  max-width: min(360px, 90vw);
+
+  padding: 12px 16px;
+
+  border-radius: 8px;
+
+  background: #1a5276;
+
+  color: #fff;
+
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+
+  font-size: 0.9rem;
+
+  animation: imisToastIn 0.25s ease;
+
+}
+
+.imis-notify-toast--success { background: #1e8449; }
+
+.imis-notify-toast--warn { background: #b7950b; }
+
+.imis-notify-toast--error { background: #c0392b; }
+
+@keyframes imisToastIn {
+
+  from { opacity: 0; transform: translateY(8px); }
+
+  to { opacity: 1; transform: translateY(0); }
+
+}
+
+.imis-lsi-preview-hint {
+
+  font-size: 0.75rem;
+
+  color: #7d6608;
+
+  margin-top: 2px;
+
+}
+
+.field-learner_system_id-preview { letter-spacing: 0.05em; font-family: ui-monospace, monospace; }
+
+
+
+/* Compact biometric Yes/No/Later — gold/navy pills, not full-width block */
+
+.imis-biometric-wizard.imis-biometric-section {
+
+  display: inline-block;
+
+  max-width: 100%;
+
+  margin-top: 10px;
+
+  padding: 8px 12px;
+
+  border: 1px solid rgba(201, 162, 39, 0.45);
+
+  border-radius: 10px;
+
+  background: linear-gradient(145deg, #fffdf7, #f4ecd4);
+
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+
+}
+
+.imis-biometric-section__title {
+
+  margin: 0 0 6px;
+
+  font-size: 0.82rem;
+
+  font-weight: 700;
+
+  color: #1a5276;
+
+  letter-spacing: 0.02em;
+
+}
+
+.imis-biometric-wizard__pills {
+
+  display: inline-flex;
+
+  flex-wrap: nowrap;
+
+  gap: 6px;
+
+  margin: 0;
+
+  align-items: center;
+
+}
+
+.imis-biometric-wizard__pill {
+
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 4px;
+
+  padding: 4px 12px;
+
+  border-radius: 999px;
+
+  border: 1px solid rgba(26, 82, 118, 0.35);
+
+  background: #fff;
+
+  color: #1a5276;
+
+  cursor: pointer;
+
+  font-size: 0.78rem;
+
+  font-weight: 600;
+
+  white-space: nowrap;
+
+  transition: background 0.15s ease, border-color 0.15s ease;
+
+}
+
+.imis-biometric-wizard__pill:has(input:checked) {
+
+  background: linear-gradient(180deg, #d4af37, #c9a227);
+
+  border-color: #a8841a;
+
+  color: #fff;
+
+}
+
+.imis-biometric-wizard__pill input { margin: 0; accent-color: #1a5276; }
+
+.imis-biometric-wizard__panels {
+
+  margin-top: 8px;
+
+  padding-top: 8px;
+
+  border-top: 1px dashed rgba(201, 162, 39, 0.35);
+
+}
+
+
+
+/* Learners progression — single horizontal toolbar row */
+
+.imis-progression-toolbar {
+
+  display: flex;
+
+  flex-wrap: nowrap;
+
+  align-items: flex-end;
+
+  gap: 6px;
+
+  margin: 0 0 12px;
+
+  overflow: visible;
+
+  padding-bottom: 0;
+
+}
+
+.imis-progression-toolbar__grade {
+
+  min-width: 140px;
+
+  flex: 0 0 auto;
+
+  margin: 0;
+
+}
+
+.imis-progression-toolbar .ax-btn { flex: 0 0 auto; white-space: nowrap; }
+
+.imis-demo-toolbar {
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 6px;
+
+  margin-top: 10px;
+
+  padding-top: 8px;
+
+  border-top: 1px dashed rgba(201, 162, 39, 0.35);
+
+}
+
+

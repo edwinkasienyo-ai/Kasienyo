@@ -1,0 +1,81 @@
+/* Enterprise action bars — rev132 */
+.enterprise-action-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.ea-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid rgba(15, 56, 96, 0.18);
+  border-radius: 8px;
+  background: #fff;
+  color: #0f3860;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+}
+
+.ea-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.ea-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ea-btn--view,
+.ea-btn--edit,
+.ea-btn--save,
+.ea-btn--print,
+.ea-btn--pdf,
+.ea-btn--copy {
+  color: #1565c0;
+  border-color: rgba(21, 101, 192, 0.35);
+  background: #eef4fc;
+}
+
+.ea-btn--view:hover:not(:disabled),
+.ea-btn--edit:hover:not(:disabled),
+.ea-btn--save:hover:not(:disabled),
+.ea-btn--print:hover:not(:disabled),
+.ea-btn--pdf:hover:not(:disabled),
+.ea-btn--copy:hover:not(:disabled) {
+  background: #dbeafe;
+}
+
+.ea-btn--delete {
+  color: #b91c1c;
+  border-color: rgba(185, 28, 28, 0.35);
+  background: #fef2f2;
+}
+
+.ea-btn--delete:hover:not(:disabled) {
+  background: #fee2e2;
+}
+
+.ea-btn--disable {
+  color: #c2410c;
+  border-color: rgba(194, 65, 12, 0.35);
+  background: #fff7ed;
+}
+
+.ea-btn--disable:hover:not(:disabled) {
+  background: #ffedd5;
+}
+
+.ea-btn--activate {
+  color: #15803d;
+  border-color: rgba(21, 128, 61, 0.35);
+  background: #f0fdf4;
+}
+
+.ea-btn--activate:hover:not(:disabled) {
+  background: #dcfce7;
+}

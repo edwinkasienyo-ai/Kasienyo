@@ -1,0 +1,1242 @@
+{
+  "grade": "Grade 7",
+  "strand": "1.0 Foundations of Pre-Technical Studies",
+  "sub_strand": "1.2 Safety in the Immediate environment",
+  "learning_area": "Pre-Technical Studies",
+  "section_a_count": 80,
+  "section_b_count": 45,
+  "section_a": [
+    {
+      "number": 1,
+      "stem": "Which one of the following is a safety precaution in the immediate environment?",
+      "options": [
+        "Leaving spills unattended",
+        "Running in corridors",
+        "Using broken tools",
+        "Wear appropriate personal protective equipment"
+      ],
+      "correct": "Wear appropriate personal protective equipment",
+      "answer_letter": "D"
+    },
+    {
+      "number": 2,
+      "stem": "Which one of the following is a safety precaution in the immediate environment?",
+      "options": [
+        "Running in corridors",
+        "Leaving spills unattended",
+        "Keep walkways clear and dry",
+        "Using broken tools"
+      ],
+      "correct": "Keep walkways clear and dry",
+      "answer_letter": "C"
+    },
+    {
+      "number": 3,
+      "stem": "Which one of the following is a safety precaution in the immediate environment?",
+      "options": [
+        "Leaving spills unattended",
+        "Using broken tools",
+        "Use tools only after instruction",
+        "Running in corridors"
+      ],
+      "correct": "Use tools only after instruction",
+      "answer_letter": "C"
+    },
+    {
+      "number": 4,
+      "stem": "Which one of the following is a safety precaution in the immediate environment?",
+      "options": [
+        "Running in corridors",
+        "Leaving spills unattended",
+        "Using broken tools",
+        "Report damaged equipment immediately"
+      ],
+      "correct": "Report damaged equipment immediately",
+      "answer_letter": "D"
+    },
+    {
+      "number": 5,
+      "stem": "Which one of the following is a safety precaution in the immediate environment?",
+      "options": [
+        "Using broken tools",
+        "Running in corridors",
+        "Follow fire drill procedures",
+        "Leaving spills unattended"
+      ],
+      "correct": "Follow fire drill procedures",
+      "answer_letter": "C"
+    },
+    {
+      "number": 6,
+      "stem": "Which one of the following is a safety precaution in the immediate environment?",
+      "options": [
+        "Running in corridors",
+        "Leaving spills unattended",
+        "Using broken tools",
+        "Store chemicals in labelled containers"
+      ],
+      "correct": "Store chemicals in labelled containers",
+      "answer_letter": "D"
+    },
+    {
+      "number": 7,
+      "stem": "Which one of the following is a safety precaution in the immediate environment?",
+      "options": [
+        "Using broken tools",
+        "Never run in the workshop",
+        "Running in corridors",
+        "Leaving spills unattended"
+      ],
+      "correct": "Never run in the workshop",
+      "answer_letter": "B"
+    },
+    {
+      "number": 8,
+      "stem": "Which one of the following is a safety precaution in the immediate environment?",
+      "options": [
+        "Running in corridors",
+        "Leaving spills unattended",
+        "Using broken tools",
+        "Switch off machines when not in use"
+      ],
+      "correct": "Switch off machines when not in use",
+      "answer_letter": "D"
+    },
+    {
+      "number": 9,
+      "stem": "A Slippery floor is mainly a hazard because it may cause:",
+      "options": [
+        "Better grades",
+        "Longer breaks",
+        "Improved fitness",
+        "Fall injury"
+      ],
+      "correct": "Fall injury",
+      "answer_letter": "D"
+    },
+    {
+      "number": 10,
+      "stem": "Which hazard is associated with poor housekeeping?",
+      "options": [
+        "Good ventilation",
+        "Neat storage racks",
+        "Proper lighting",
+        "Slippery floor"
+      ],
+      "correct": "Slippery floor",
+      "answer_letter": "D"
+    },
+    {
+      "number": 11,
+      "stem": "A Loose electrical wire is mainly a hazard because it may cause:",
+      "options": [
+        "Improved fitness",
+        "Better grades",
+        "Longer breaks",
+        "Electric shock"
+      ],
+      "correct": "Electric shock",
+      "answer_letter": "D"
+    },
+    {
+      "number": 12,
+      "stem": "Which hazard is associated with poor housekeeping?",
+      "options": [
+        "Good ventilation",
+        "Neat storage racks",
+        "Proper lighting",
+        "Loose electrical wire"
+      ],
+      "correct": "Loose electrical wire",
+      "answer_letter": "D"
+    },
+    {
+      "number": 13,
+      "stem": "A Unmarked hot surface is mainly a hazard because it may cause:",
+      "options": [
+        "Better grades",
+        "Improved fitness",
+        "Longer breaks",
+        "Burns"
+      ],
+      "correct": "Burns",
+      "answer_letter": "D"
+    },
+    {
+      "number": 14,
+      "stem": "Which hazard is associated with poor housekeeping?",
+      "options": [
+        "Good ventilation",
+        "Proper lighting",
+        "Unmarked hot surface",
+        "Neat storage racks"
+      ],
+      "correct": "Unmarked hot surface",
+      "answer_letter": "C"
+    },
+    {
+      "number": 15,
+      "stem": "A Sharp tool without guard is mainly a hazard because it may cause:",
+      "options": [
+        "Better grades",
+        "Longer breaks",
+        "Cuts",
+        "Improved fitness"
+      ],
+      "correct": "Cuts",
+      "answer_letter": "C"
+    },
+    {
+      "number": 16,
+      "stem": "Which hazard is associated with poor housekeeping?",
+      "options": [
+        "Good ventilation",
+        "Proper lighting",
+        "Neat storage racks",
+        "Sharp tool without guard"
+      ],
+      "correct": "Sharp tool without guard",
+      "answer_letter": "D"
+    },
+    {
+      "number": 17,
+      "stem": "A Blocked fire exit is mainly a hazard because it may cause:",
+      "options": [
+        "Longer breaks",
+        "Improved fitness",
+        "Delayed evacuation",
+        "Better grades"
+      ],
+      "correct": "Delayed evacuation",
+      "answer_letter": "C"
+    },
+    {
+      "number": 18,
+      "stem": "Which hazard is associated with poor housekeeping?",
+      "options": [
+        "Good ventilation",
+        "Proper lighting",
+        "Neat storage racks",
+        "Blocked fire exit"
+      ],
+      "correct": "Blocked fire exit",
+      "answer_letter": "D"
+    },
+    {
+      "number": 19,
+      "stem": "A warning symbol labelled Flammable indicates:",
+      "options": [
+        "No homework",
+        "Fire risk",
+        "Free food",
+        "Extra marks"
+      ],
+      "correct": "Fire risk",
+      "answer_letter": "B"
+    },
+    {
+      "number": 20,
+      "stem": "A warning symbol labelled Electrical indicates:",
+      "options": [
+        "Free food",
+        "Extra marks",
+        "No homework",
+        "Electric shock"
+      ],
+      "correct": "Electric shock",
+      "answer_letter": "D"
+    },
+    {
+      "number": 21,
+      "stem": "A warning symbol labelled Toxic indicates:",
+      "options": [
+        "Extra marks",
+        "No homework",
+        "Free food",
+        "Poisoning"
+      ],
+      "correct": "Poisoning",
+      "answer_letter": "D"
+    },
+    {
+      "number": 22,
+      "stem": "A warning symbol labelled Corrosive indicates:",
+      "options": [
+        "Free food",
+        "No homework",
+        "Extra marks",
+        "Skin damage"
+      ],
+      "correct": "Skin damage",
+      "answer_letter": "D"
+    },
+    {
+      "number": 23,
+      "stem": "Which of the following is a safety precaution in the immediate environment?",
+      "options": [
+        "Wear appropriate personal protective equipment",
+        "Using broken tools",
+        "Leaving spills unattended",
+        "Running in corridors"
+      ],
+      "correct": "Wear appropriate personal protective equipment",
+      "answer_letter": "A"
+    },
+    {
+      "number": 24,
+      "stem": "Which of the following is a safety precaution in the immediate environment?",
+      "options": [
+        "Leaving spills unattended",
+        "Running in corridors",
+        "Keep walkways clear and dry",
+        "Using broken tools"
+      ],
+      "correct": "Keep walkways clear and dry",
+      "answer_letter": "C"
+    },
+    {
+      "number": 25,
+      "stem": "Which of the following is a safety precaution in the immediate environment?",
+      "options": [
+        "Using broken tools",
+        "Use tools only after instruction",
+        "Leaving spills unattended",
+        "Running in corridors"
+      ],
+      "correct": "Use tools only after instruction",
+      "answer_letter": "B"
+    },
+    {
+      "number": 26,
+      "stem": "Which of the following is a safety precaution in the immediate environment?",
+      "options": [
+        "Report damaged equipment immediately",
+        "Running in corridors",
+        "Using broken tools",
+        "Leaving spills unattended"
+      ],
+      "correct": "Report damaged equipment immediately",
+      "answer_letter": "A"
+    },
+    {
+      "number": 27,
+      "stem": "Which of the following is a safety precaution in the immediate environment?",
+      "options": [
+        "Follow fire drill procedures",
+        "Leaving spills unattended",
+        "Running in corridors",
+        "Using broken tools"
+      ],
+      "correct": "Follow fire drill procedures",
+      "answer_letter": "A"
+    },
+    {
+      "number": 28,
+      "stem": "Which of the following is a safety precaution in the immediate environment?",
+      "options": [
+        "Leaving spills unattended",
+        "Store chemicals in labelled containers",
+        "Running in corridors",
+        "Using broken tools"
+      ],
+      "correct": "Store chemicals in labelled containers",
+      "answer_letter": "B"
+    },
+    {
+      "number": 29,
+      "stem": "Which of the following is a safety precaution in the immediate environment?",
+      "options": [
+        "Using broken tools",
+        "Never run in the workshop",
+        "Running in corridors",
+        "Leaving spills unattended"
+      ],
+      "correct": "Never run in the workshop",
+      "answer_letter": "B"
+    },
+    {
+      "number": 30,
+      "stem": "Which of the following is a safety precaution in the immediate environment?",
+      "options": [
+        "Leaving spills unattended",
+        "Running in corridors",
+        "Switch off machines when not in use",
+        "Using broken tools"
+      ],
+      "correct": "Switch off machines when not in use",
+      "answer_letter": "C"
+    },
+    {
+      "number": 31,
+      "stem": "In Pre-Technical Studies, a Slippery floor is mainly a hazard because it may cause:",
+      "options": [
+        "Better grades",
+        "Improved fitness",
+        "Longer breaks",
+        "Fall injury"
+      ],
+      "correct": "Fall injury",
+      "answer_letter": "D"
+    },
+    {
+      "number": 32,
+      "stem": "Which hazard is associated with poor housekeeping?",
+      "options": [
+        "Slippery floor",
+        "Proper lighting",
+        "Good ventilation",
+        "Neat storage racks"
+      ],
+      "correct": "Slippery floor",
+      "answer_letter": "A"
+    },
+    {
+      "number": 33,
+      "stem": "In Pre-Technical Studies, a Loose electrical wire is mainly a hazard because it may cause:",
+      "options": [
+        "Longer breaks",
+        "Better grades",
+        "Electric shock",
+        "Improved fitness"
+      ],
+      "correct": "Electric shock",
+      "answer_letter": "C"
+    },
+    {
+      "number": 34,
+      "stem": "Which hazard is associated with poor housekeeping?",
+      "options": [
+        "Proper lighting",
+        "Loose electrical wire",
+        "Good ventilation",
+        "Neat storage racks"
+      ],
+      "correct": "Loose electrical wire",
+      "answer_letter": "B"
+    },
+    {
+      "number": 35,
+      "stem": "In Pre-Technical Studies, a Unmarked hot surface is mainly a hazard because it may cause:",
+      "options": [
+        "Burns",
+        "Longer breaks",
+        "Better grades",
+        "Improved fitness"
+      ],
+      "correct": "Burns",
+      "answer_letter": "A"
+    },
+    {
+      "number": 36,
+      "stem": "Which hazard is associated with poor housekeeping?",
+      "options": [
+        "Proper lighting",
+        "Good ventilation",
+        "Unmarked hot surface",
+        "Neat storage racks"
+      ],
+      "correct": "Unmarked hot surface",
+      "answer_letter": "C"
+    },
+    {
+      "number": 37,
+      "stem": "In Pre-Technical Studies, a Sharp tool without guard is mainly a hazard because it may cause:",
+      "options": [
+        "Longer breaks",
+        "Cuts",
+        "Better grades",
+        "Improved fitness"
+      ],
+      "correct": "Cuts",
+      "answer_letter": "B"
+    },
+    {
+      "number": 38,
+      "stem": "Which hazard is associated with poor housekeeping?",
+      "options": [
+        "Sharp tool without guard",
+        "Good ventilation",
+        "Neat storage racks",
+        "Proper lighting"
+      ],
+      "correct": "Sharp tool without guard",
+      "answer_letter": "A"
+    },
+    {
+      "number": 39,
+      "stem": "In Pre-Technical Studies, a Blocked fire exit is mainly a hazard because it may cause:",
+      "options": [
+        "Delayed evacuation",
+        "Better grades",
+        "Improved fitness",
+        "Longer breaks"
+      ],
+      "correct": "Delayed evacuation",
+      "answer_letter": "A"
+    },
+    {
+      "number": 40,
+      "stem": "Which hazard is associated with poor housekeeping?",
+      "options": [
+        "Proper lighting",
+        "Blocked fire exit",
+        "Good ventilation",
+        "Neat storage racks"
+      ],
+      "correct": "Blocked fire exit",
+      "answer_letter": "B"
+    },
+    {
+      "number": 41,
+      "stem": "In Pre-Technical Studies, a warning symbol labelled Flammable indicates:",
+      "options": [
+        "No homework",
+        "Fire risk",
+        "Free food",
+        "Extra marks"
+      ],
+      "correct": "Fire risk",
+      "answer_letter": "B"
+    },
+    {
+      "number": 42,
+      "stem": "In Pre-Technical Studies, a warning symbol labelled Electrical indicates:",
+      "options": [
+        "Extra marks",
+        "Free food",
+        "Electric shock",
+        "No homework"
+      ],
+      "correct": "Electric shock",
+      "answer_letter": "C"
+    },
+    {
+      "number": 43,
+      "stem": "In Pre-Technical Studies, a warning symbol labelled Toxic indicates:",
+      "options": [
+        "Extra marks",
+        "Free food",
+        "No homework",
+        "Poisoning"
+      ],
+      "correct": "Poisoning",
+      "answer_letter": "D"
+    },
+    {
+      "number": 44,
+      "stem": "In Pre-Technical Studies, a warning symbol labelled Corrosive indicates:",
+      "options": [
+        "Skin damage",
+        "Extra marks",
+        "Free food",
+        "No homework"
+      ],
+      "correct": "Skin damage",
+      "answer_letter": "A"
+    },
+    {
+      "number": 45,
+      "stem": "Which of the following is a safety precaution in the immediate environment?",
+      "options": [
+        "Running in corridors",
+        "Wear appropriate personal protective equipment",
+        "Using broken tools",
+        "Leaving spills unattended"
+      ],
+      "correct": "Wear appropriate personal protective equipment",
+      "answer_letter": "B"
+    },
+    {
+      "number": 46,
+      "stem": "Which of the following is a safety precaution in the immediate environment — which option is LEAST appropriate?",
+      "options": [
+        "Leaving spills unattended",
+        "Running in corridors",
+        "Wear appropriate personal protective equipment",
+        "Using broken tools"
+      ],
+      "correct": "Leaving spills unattended",
+      "answer_letter": "A"
+    },
+    {
+      "number": 47,
+      "stem": "Which of the following is a safety precaution in the immediate environment?",
+      "options": [
+        "Using broken tools",
+        "Leaving spills unattended",
+        "Keep walkways clear and dry",
+        "Running in corridors"
+      ],
+      "correct": "Keep walkways clear and dry",
+      "answer_letter": "C"
+    },
+    {
+      "number": 48,
+      "stem": "Which of the following is a safety precaution in the immediate environment — which option is LEAST appropriate?",
+      "options": [
+        "Leaving spills unattended",
+        "Running in corridors",
+        "Keep walkways clear and dry",
+        "Using broken tools"
+      ],
+      "correct": "Leaving spills unattended",
+      "answer_letter": "A"
+    },
+    {
+      "number": 49,
+      "stem": "Which of the following is a safety precaution in the immediate environment?",
+      "options": [
+        "Leaving spills unattended",
+        "Running in corridors",
+        "Using broken tools",
+        "Use tools only after instruction"
+      ],
+      "correct": "Use tools only after instruction",
+      "answer_letter": "D"
+    },
+    {
+      "number": 50,
+      "stem": "Which of the following is a safety precaution in the immediate environment — which option is LEAST appropriate?",
+      "options": [
+        "Using broken tools",
+        "Running in corridors",
+        "Use tools only after instruction",
+        "Leaving spills unattended"
+      ],
+      "correct": "Using broken tools",
+      "answer_letter": "A"
+    },
+    {
+      "number": 51,
+      "stem": "Which of the following is a safety precaution in the immediate environment?",
+      "options": [
+        "Using broken tools",
+        "Leaving spills unattended",
+        "Running in corridors",
+        "Report damaged equipment immediately"
+      ],
+      "correct": "Report damaged equipment immediately",
+      "answer_letter": "D"
+    },
+    {
+      "number": 52,
+      "stem": "Which of the following is a safety precaution in the immediate environment — which option is LEAST appropriate?",
+      "options": [
+        "Report damaged equipment immediately",
+        "Using broken tools",
+        "Leaving spills unattended",
+        "Running in corridors"
+      ],
+      "correct": "Running in corridors",
+      "answer_letter": "D"
+    },
+    {
+      "number": 53,
+      "stem": "Which of the following is a safety precaution in the immediate environment?",
+      "options": [
+        "Leaving spills unattended",
+        "Using broken tools",
+        "Running in corridors",
+        "Follow fire drill procedures"
+      ],
+      "correct": "Follow fire drill procedures",
+      "answer_letter": "D"
+    },
+    {
+      "number": 54,
+      "stem": "Which of the following is a safety precaution in the immediate environment — which option is LEAST appropriate?",
+      "options": [
+        "Leaving spills unattended",
+        "Follow fire drill procedures",
+        "Running in corridors",
+        "Using broken tools"
+      ],
+      "correct": "Leaving spills unattended",
+      "answer_letter": "A"
+    },
+    {
+      "number": 55,
+      "stem": "Which of the following is a safety precaution in the immediate environment?",
+      "options": [
+        "Store chemicals in labelled containers",
+        "Running in corridors",
+        "Using broken tools",
+        "Leaving spills unattended"
+      ],
+      "correct": "Store chemicals in labelled containers",
+      "answer_letter": "A"
+    },
+    {
+      "number": 56,
+      "stem": "Which of the following is a safety precaution in the immediate environment — which option is LEAST appropriate?",
+      "options": [
+        "Leaving spills unattended",
+        "Running in corridors",
+        "Store chemicals in labelled containers",
+        "Using broken tools"
+      ],
+      "correct": "Running in corridors",
+      "answer_letter": "B"
+    },
+    {
+      "number": 57,
+      "stem": "Which of the following is a safety precaution in the immediate environment — which option is LEAST appropriate?",
+      "options": [
+        "Leaving spills unattended",
+        "Using broken tools",
+        "Running in corridors",
+        "Never run in the workshop"
+      ],
+      "correct": "Leaving spills unattended",
+      "answer_letter": "A"
+    },
+    {
+      "number": 58,
+      "stem": "Which of the following is a safety precaution in the immediate environment?",
+      "options": [
+        "Switch off machines when not in use",
+        "Using broken tools",
+        "Leaving spills unattended",
+        "Running in corridors"
+      ],
+      "correct": "Switch off machines when not in use",
+      "answer_letter": "A"
+    },
+    {
+      "number": 59,
+      "stem": "Which of the following is a safety precaution in the immediate environment — which option is LEAST appropriate?",
+      "options": [
+        "Leaving spills unattended",
+        "Running in corridors",
+        "Switch off machines when not in use",
+        "Using broken tools"
+      ],
+      "correct": "Using broken tools",
+      "answer_letter": "D"
+    },
+    {
+      "number": 60,
+      "stem": "During a practical lesson, a Slippery floor is mainly a hazard because it may cause:",
+      "options": [
+        "Better grades",
+        "Longer breaks",
+        "Improved fitness",
+        "Fall injury"
+      ],
+      "correct": "Fall injury",
+      "answer_letter": "D"
+    },
+    {
+      "number": 61,
+      "stem": "During a practical lesson, a Slippery floor is mainly a hazard because it may cause:",
+      "options": [
+        "Improved fitness",
+        "Fall injury",
+        "Longer breaks",
+        "Better grades"
+      ],
+      "correct": "Improved fitness",
+      "answer_letter": "A"
+    },
+    {
+      "number": 62,
+      "stem": "Which hazard is associated with poor housekeeping?",
+      "options": [
+        "Proper lighting",
+        "Slippery floor",
+        "Good ventilation",
+        "Neat storage racks"
+      ],
+      "correct": "Slippery floor",
+      "answer_letter": "B"
+    },
+    {
+      "number": 63,
+      "stem": "Which hazard is associated with poor housekeeping — which option is LEAST appropriate?",
+      "options": [
+        "Slippery floor",
+        "Neat storage racks",
+        "Good ventilation",
+        "Proper lighting"
+      ],
+      "correct": "Good ventilation",
+      "answer_letter": "C"
+    },
+    {
+      "number": 64,
+      "stem": "During a practical lesson, a Loose electrical wire is mainly a hazard because it may cause:",
+      "options": [
+        "Better grades",
+        "Improved fitness",
+        "Longer breaks",
+        "Electric shock"
+      ],
+      "correct": "Electric shock",
+      "answer_letter": "D"
+    },
+    {
+      "number": 65,
+      "stem": "Which hazard is associated with poor housekeeping?",
+      "options": [
+        "Proper lighting",
+        "Good ventilation",
+        "Loose electrical wire",
+        "Neat storage racks"
+      ],
+      "correct": "Loose electrical wire",
+      "answer_letter": "C"
+    },
+    {
+      "number": 66,
+      "stem": "Which hazard is associated with poor housekeeping — which option is LEAST appropriate?",
+      "options": [
+        "Neat storage racks",
+        "Proper lighting",
+        "Loose electrical wire",
+        "Good ventilation"
+      ],
+      "correct": "Good ventilation",
+      "answer_letter": "D"
+    },
+    {
+      "number": 67,
+      "stem": "During a practical lesson, a Unmarked hot surface is mainly a hazard because it may cause:",
+      "options": [
+        "Improved fitness",
+        "Burns",
+        "Longer breaks",
+        "Better grades"
+      ],
+      "correct": "Burns",
+      "answer_letter": "B"
+    },
+    {
+      "number": 68,
+      "stem": "During a practical lesson, a Unmarked hot surface is mainly a hazard because it may cause:",
+      "options": [
+        "Better grades",
+        "Improved fitness",
+        "Burns",
+        "Longer breaks"
+      ],
+      "correct": "Better grades",
+      "answer_letter": "A"
+    },
+    {
+      "number": 69,
+      "stem": "Which hazard is associated with poor housekeeping?",
+      "options": [
+        "Neat storage racks",
+        "Proper lighting",
+        "Unmarked hot surface",
+        "Good ventilation"
+      ],
+      "correct": "Unmarked hot surface",
+      "answer_letter": "C"
+    },
+    {
+      "number": 70,
+      "stem": "Which hazard is associated with poor housekeeping — which option is LEAST appropriate?",
+      "options": [
+        "Proper lighting",
+        "Good ventilation",
+        "Unmarked hot surface",
+        "Neat storage racks"
+      ],
+      "correct": "Proper lighting",
+      "answer_letter": "A"
+    },
+    {
+      "number": 71,
+      "stem": "During a practical lesson, a Sharp tool without guard is mainly a hazard because it may cause:",
+      "options": [
+        "Better grades",
+        "Improved fitness",
+        "Longer breaks",
+        "Cuts"
+      ],
+      "correct": "Cuts",
+      "answer_letter": "D"
+    },
+    {
+      "number": 72,
+      "stem": "During a practical lesson, a Sharp tool without guard is mainly a hazard because it may cause:",
+      "options": [
+        "Longer breaks",
+        "Improved fitness",
+        "Cuts",
+        "Better grades"
+      ],
+      "correct": "Longer breaks",
+      "answer_letter": "A"
+    },
+    {
+      "number": 73,
+      "stem": "Which hazard is associated with poor housekeeping?",
+      "options": [
+        "Neat storage racks",
+        "Proper lighting",
+        "Good ventilation",
+        "Sharp tool without guard"
+      ],
+      "correct": "Sharp tool without guard",
+      "answer_letter": "D"
+    },
+    {
+      "number": 74,
+      "stem": "Which hazard is associated with poor housekeeping — which option is LEAST appropriate?",
+      "options": [
+        "Sharp tool without guard",
+        "Neat storage racks",
+        "Proper lighting",
+        "Good ventilation"
+      ],
+      "correct": "Good ventilation",
+      "answer_letter": "D"
+    },
+    {
+      "number": 75,
+      "stem": "During a practical lesson, a Blocked fire exit is mainly a hazard because it may cause:",
+      "options": [
+        "Better grades",
+        "Longer breaks",
+        "Improved fitness",
+        "Delayed evacuation"
+      ],
+      "correct": "Delayed evacuation",
+      "answer_letter": "D"
+    },
+    {
+      "number": 76,
+      "stem": "During a practical lesson, a Blocked fire exit is mainly a hazard because it may cause:",
+      "options": [
+        "Better grades",
+        "Delayed evacuation",
+        "Improved fitness",
+        "Longer breaks"
+      ],
+      "correct": "Better grades",
+      "answer_letter": "A"
+    },
+    {
+      "number": 77,
+      "stem": "Which hazard is associated with poor housekeeping?",
+      "options": [
+        "Blocked fire exit",
+        "Good ventilation",
+        "Neat storage racks",
+        "Proper lighting"
+      ],
+      "correct": "Blocked fire exit",
+      "answer_letter": "A"
+    },
+    {
+      "number": 78,
+      "stem": "Which hazard is associated with poor housekeeping — which option is LEAST appropriate?",
+      "options": [
+        "Proper lighting",
+        "Good ventilation",
+        "Blocked fire exit",
+        "Neat storage racks"
+      ],
+      "correct": "Good ventilation",
+      "answer_letter": "B"
+    },
+    {
+      "number": 79,
+      "stem": "During a practical lesson, a warning symbol labelled Flammable indicates:",
+      "options": [
+        "No homework",
+        "Fire risk",
+        "Free food",
+        "Extra marks"
+      ],
+      "correct": "Fire risk",
+      "answer_letter": "B"
+    },
+    {
+      "number": 80,
+      "stem": "During a practical lesson, a warning symbol labelled Flammable indicates:",
+      "options": [
+        "Extra marks",
+        "No homework",
+        "Free food",
+        "Fire risk"
+      ],
+      "correct": "Extra marks",
+      "answer_letter": "A"
+    }
+  ],
+  "section_b": [
+    {
+      "number": 1,
+      "stem": "List any two safety precautions in the immediate environment. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Clear walkways\nb. Use PPE\nc. Report hazards"
+    },
+    {
+      "number": 2,
+      "stem": "State three examples of hazards in a school workshop. (3 marks)",
+      "marks": 3,
+      "model_answer": "a. Slippery floor\nb. Exposed wires\nc. Unmarked hot surfaces"
+    },
+    {
+      "number": 3,
+      "stem": "Explain why learners should not run in laboratories. (2 marks)",
+      "marks": 2,
+      "model_answer": "Running increases risk of collisions, spills and serious injury."
+    },
+    {
+      "number": 4,
+      "stem": "Give two ways to prevent fire accidents in school. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Safe storage of flammables\nb. No open flames near fuels\nc. Working fire extinguishers"
+    },
+    {
+      "number": 5,
+      "stem": "Explain key concepts in 1.2 Safety in the Immediate environment. (3 marks)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 6,
+      "stem": "List three facts learners should know about 1.2 Safety in the Immediate environment. (3 marks)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 7,
+      "stem": "Describe one practical activity for 1.2 Safety in the Immediate environment. (2 marks)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 8,
+      "stem": "State two assessment strategies for 1.2 Safety in the Immediate environment. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 9,
+      "stem": "Give two real-life applications of 1.2 Safety in the Immediate environment. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 10,
+      "stem": "Outline two safety practices related to 1.2 Safety in the Immediate environment. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 11,
+      "stem": "List any two safety precautions in the immediate environment. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Clear walkways\nb. Use PPE\nc. Report hazards"
+    },
+    {
+      "number": 12,
+      "stem": "State three examples of hazards in a school workshop. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "a. Slippery floor\nb. Exposed wires\nc. Unmarked hot surfaces"
+    },
+    {
+      "number": 13,
+      "stem": "Explain why learners should not run in laboratories. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "Running increases risk of collisions, spills and serious injury."
+    },
+    {
+      "number": 14,
+      "stem": "Give two ways to prevent fire accidents in school. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Safe storage of flammables\nb. No open flames near fuels\nc. Working fire extinguishers"
+    },
+    {
+      "number": 15,
+      "stem": "Explain key concepts in 1.2 Safety in the Immediate environment. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 16,
+      "stem": "List three facts learners should know about 1.2 Safety in the Immediate environment. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 17,
+      "stem": "Describe one practical activity for 1.2 Safety in the Immediate environment. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 18,
+      "stem": "State two assessment strategies for 1.2 Safety in the Immediate environment. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 19,
+      "stem": "Give two real-life applications of 1.2 Safety in the Immediate environment. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 20,
+      "stem": "Outline two safety practices related to 1.2 Safety in the Immediate environment. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 21,
+      "stem": "List any two safety precautions in the immediate environment. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Clear walkways\nb. Use PPE\nc. Report hazards"
+    },
+    {
+      "number": 22,
+      "stem": "State three examples of hazards in a school workshop. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "a. Slippery floor\nb. Exposed wires\nc. Unmarked hot surfaces"
+    },
+    {
+      "number": 23,
+      "stem": "Explain why learners should not run in laboratories. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "Running increases risk of collisions, spills and serious injury."
+    },
+    {
+      "number": 24,
+      "stem": "Give two ways to prevent fire accidents in school. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Safe storage of flammables\nb. No open flames near fuels\nc. Working fire extinguishers"
+    },
+    {
+      "number": 25,
+      "stem": "Explain key concepts in 1.2 Safety in the Immediate environment. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 26,
+      "stem": "List three facts learners should know about 1.2 Safety in the Immediate environment. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 27,
+      "stem": "Describe one practical activity for 1.2 Safety in the Immediate environment. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 28,
+      "stem": "State two assessment strategies for 1.2 Safety in the Immediate environment. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 29,
+      "stem": "Give two real-life applications of 1.2 Safety in the Immediate environment. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 30,
+      "stem": "Outline two safety practices related to 1.2 Safety in the Immediate environment. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 31,
+      "stem": "List any two safety precautions in the immediate environment. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Clear walkways\nb. Use PPE\nc. Report hazards"
+    },
+    {
+      "number": 32,
+      "stem": "State three examples of hazards in a school workshop. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "a. Slippery floor\nb. Exposed wires\nc. Unmarked hot surfaces"
+    },
+    {
+      "number": 33,
+      "stem": "Explain why learners should not run in laboratories. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "Running increases risk of collisions, spills and serious injury."
+    },
+    {
+      "number": 34,
+      "stem": "Give two ways to prevent fire accidents in school. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Safe storage of flammables\nb. No open flames near fuels\nc. Working fire extinguishers"
+    },
+    {
+      "number": 35,
+      "stem": "Explain key concepts in 1.2 Safety in the Immediate environment. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 36,
+      "stem": "List three facts learners should know about 1.2 Safety in the Immediate environment. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 37,
+      "stem": "Describe one practical activity for 1.2 Safety in the Immediate environment. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 38,
+      "stem": "State two assessment strategies for 1.2 Safety in the Immediate environment. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 39,
+      "stem": "Give two real-life applications of 1.2 Safety in the Immediate environment. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 40,
+      "stem": "Outline two safety practices related to 1.2 Safety in the Immediate environment. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 41,
+      "stem": "List any two safety precautions in the immediate environment. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Clear walkways\nb. Use PPE\nc. Report hazards"
+    },
+    {
+      "number": 42,
+      "stem": "State three examples of hazards in a school workshop. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "a. Slippery floor\nb. Exposed wires\nc. Unmarked hot surfaces"
+    },
+    {
+      "number": 43,
+      "stem": "Explain why learners should not run in laboratories. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "Running increases risk of collisions, spills and serious injury."
+    },
+    {
+      "number": 44,
+      "stem": "Give two ways to prevent fire accidents in school. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Safe storage of flammables\nb. No open flames near fuels\nc. Working fire extinguishers"
+    },
+    {
+      "number": 45,
+      "stem": "Explain key concepts in 1.2 Safety in the Immediate environment. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    }
+  ]
+}

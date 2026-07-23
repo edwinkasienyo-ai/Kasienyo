@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# v187 — Marks visible in entry/merit, yellow/green colors, whole-school print
+grep -q $'\r' "$0" 2>/dev/null && sed -i 's/\r$//' "$0" && exec bash "$0" "$@"
+set -eu
+IMIS_ROOT="${IMIS_ROOT:-/var/www/imis}"
+CONTAINER="${IMIS_CONTAINER:-imis_app}"
+cd "$IMIS_ROOT"
+
+echo "[IMIS] v187 marks visible yellow-green deploy"
+
+if [ -f scripts/sync-public-into-docker-on-vps.sh ]; then
+  sed -i 's/\r$//' scripts/sync-public-into-docker-on-vps.sh 2>/dev/null || true
+  bash scripts/sync-public-into-docker-on-vps.sh || true
+fi
+
+if command -v pm2 >/dev/null 2>&1; then
+  pm2 restart imis --update-env || pm2 restart all --update-env || true
+  pm2 save || true
+fi
+
+if docker ps --format '{{.Names}}' | grep -qx "$CONTAINER"; then
+  docker restart "$CONTAINER" || true
+  sleep 10
+fi
+
+curl -fsS -m 10 http://127.0.0.1:5002/api/health && echo " [PM2 health OK]" || echo "[WARN] PM2 health failed"
+echo "[IMIS] v187 deploy complete."

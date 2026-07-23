@@ -1,0 +1,30 @@
+# THE-IMIS — Rev208 deploy (security + rev207 admission/exam APIs)
+# Path: /var/www/imis  |  Container: imis_app
+
+set -e
+cd /var/www/imis
+
+echo "=== 1. Backup ==="
+cp -a src/app.js "src/app.js.bak-$(date +%Y%m%d%H%M)" 2>/dev/null || true
+
+echo "=== 2. Copy backend (from your PC after git pull / scp) ==="
+# docker cp "C:\...\BASIC EDUCATION\src\app.js" imis_app:/app/src/app.js
+# docker cp "C:\...\BASIC EDUCATION\src\config\constants.js" imis_app:/app/src/config/constants.js
+
+echo "=== 3. Copy FULL public folder (never single-file only) ==="
+# docker cp "C:\...\BASIC EDUCATION\public\." imis_app:/app/public/
+
+echo "=== 4. Restart app ==="
+docker compose -f docker-compose.prod.yml restart app
+sleep 5
+docker compose -f docker-compose.prod.yml ps
+docker logs imis_app --tail 40
+
+echo "=== 5. Site down (ERR_CONNECTION_TIMED_OUT) checks ==="
+curl -sI http://127.0.0.1:5002/health || curl -sI http://127.0.0.1:5002/
+systemctl status nginx --no-pager || true
+docker ps --filter name=imis
+
+echo "=== 6. Browser ==="
+echo "Hard refresh https://www.theimis.com — dashboard.js?v=218 main.js?v=218 theimis-login.css?v=218"
+echo "Footer should show rev208-security-users-hoi"

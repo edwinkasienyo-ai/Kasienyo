@@ -1,0 +1,1242 @@
+{
+  "grade": "Grade 9",
+  "strand": "4.0 Tools and Production",
+  "sub_strand": "4.2 Driving Tools",
+  "learning_area": "Pre-Technical Studies",
+  "section_a_count": 80,
+  "section_b_count": 45,
+  "section_a": [
+    {
+      "number": 1,
+      "stem": "Driving tool: Screwdriver",
+      "options": [
+        "Screwdriver",
+        "Mallet",
+        "Hammer",
+        "Wrench"
+      ],
+      "correct": "Screwdriver",
+      "answer_letter": "A"
+    },
+    {
+      "number": 2,
+      "stem": "Driving tool: Hammer",
+      "options": [
+        "Mallet",
+        "Hammer",
+        "Screwdriver",
+        "Wrench"
+      ],
+      "correct": "Hammer",
+      "answer_letter": "B"
+    },
+    {
+      "number": 3,
+      "stem": "Driving tool: Mallet",
+      "options": [
+        "Wrench",
+        "Mallet",
+        "Screwdriver",
+        "Hammer"
+      ],
+      "correct": "Mallet",
+      "answer_letter": "B"
+    },
+    {
+      "number": 4,
+      "stem": "Driving tool: Wrench",
+      "options": [
+        "Hammer",
+        "Screwdriver",
+        "Wrench",
+        "Mallet"
+      ],
+      "correct": "Wrench",
+      "answer_letter": "C"
+    },
+    {
+      "number": 5,
+      "stem": "A tool used for driving screws is a:",
+      "options": [
+        "File",
+        "Pliers",
+        "Protractor",
+        "Screwdriver"
+      ],
+      "correct": "Screwdriver",
+      "answer_letter": "D"
+    },
+    {
+      "number": 6,
+      "stem": "In Pre-Technical Studies, driving tool: Screwdriver",
+      "options": [
+        "Screwdriver",
+        "Mallet",
+        "Hammer",
+        "Wrench"
+      ],
+      "correct": "Screwdriver",
+      "answer_letter": "A"
+    },
+    {
+      "number": 7,
+      "stem": "In Pre-Technical Studies, driving tool: Hammer",
+      "options": [
+        "Wrench",
+        "Mallet",
+        "Hammer",
+        "Screwdriver"
+      ],
+      "correct": "Hammer",
+      "answer_letter": "C"
+    },
+    {
+      "number": 8,
+      "stem": "In Pre-Technical Studies, driving tool: Mallet",
+      "options": [
+        "Hammer",
+        "Mallet",
+        "Screwdriver",
+        "Wrench"
+      ],
+      "correct": "Mallet",
+      "answer_letter": "B"
+    },
+    {
+      "number": 9,
+      "stem": "In Pre-Technical Studies, driving tool: Wrench",
+      "options": [
+        "Wrench",
+        "Mallet",
+        "Hammer",
+        "Screwdriver"
+      ],
+      "correct": "Wrench",
+      "answer_letter": "A"
+    },
+    {
+      "number": 10,
+      "stem": "In Pre-Technical Studies, a tool used for driving screws is a:",
+      "options": [
+        "File",
+        "Pliers",
+        "Screwdriver",
+        "Protractor"
+      ],
+      "correct": "Screwdriver",
+      "answer_letter": "C"
+    },
+    {
+      "number": 11,
+      "stem": "During a practical lesson, driving tool: Screwdriver",
+      "options": [
+        "Wrench",
+        "Screwdriver",
+        "Mallet",
+        "Hammer"
+      ],
+      "correct": "Screwdriver",
+      "answer_letter": "B"
+    },
+    {
+      "number": 12,
+      "stem": "During a practical lesson, driving tool: Screwdriver",
+      "options": [
+        "Screwdriver",
+        "Mallet",
+        "Wrench",
+        "Hammer"
+      ],
+      "correct": "Hammer",
+      "answer_letter": "D"
+    },
+    {
+      "number": 13,
+      "stem": "During a practical lesson, driving tool: Hammer",
+      "options": [
+        "Mallet",
+        "Screwdriver",
+        "Hammer",
+        "Wrench"
+      ],
+      "correct": "Hammer",
+      "answer_letter": "C"
+    },
+    {
+      "number": 14,
+      "stem": "During a practical lesson, driving tool: Hammer",
+      "options": [
+        "Wrench",
+        "Mallet",
+        "Hammer",
+        "Screwdriver"
+      ],
+      "correct": "Mallet",
+      "answer_letter": "B"
+    },
+    {
+      "number": 15,
+      "stem": "During a practical lesson, driving tool: Mallet",
+      "options": [
+        "Mallet",
+        "Hammer",
+        "Wrench",
+        "Screwdriver"
+      ],
+      "correct": "Mallet",
+      "answer_letter": "A"
+    },
+    {
+      "number": 16,
+      "stem": "During a practical lesson, driving tool: Mallet",
+      "options": [
+        "Mallet",
+        "Screwdriver",
+        "Wrench",
+        "Hammer"
+      ],
+      "correct": "Screwdriver",
+      "answer_letter": "B"
+    },
+    {
+      "number": 17,
+      "stem": "During a practical lesson, driving tool: Wrench",
+      "options": [
+        "Mallet",
+        "Hammer",
+        "Screwdriver",
+        "Wrench"
+      ],
+      "correct": "Wrench",
+      "answer_letter": "D"
+    },
+    {
+      "number": 18,
+      "stem": "During a practical lesson, driving tool: Wrench",
+      "options": [
+        "Hammer",
+        "Mallet",
+        "Screwdriver",
+        "Wrench"
+      ],
+      "correct": "Hammer",
+      "answer_letter": "A"
+    },
+    {
+      "number": 19,
+      "stem": "During a practical lesson, a tool used for driving screws is a:",
+      "options": [
+        "Protractor",
+        "Pliers",
+        "Screwdriver",
+        "File"
+      ],
+      "correct": "Screwdriver",
+      "answer_letter": "C"
+    },
+    {
+      "number": 20,
+      "stem": "During a practical lesson, a tool used for driving screws is a:",
+      "options": [
+        "Screwdriver",
+        "File",
+        "Protractor",
+        "Pliers"
+      ],
+      "correct": "File",
+      "answer_letter": "B"
+    },
+    {
+      "number": 21,
+      "stem": "According to CBC expectations, driving tool: Screwdriver",
+      "options": [
+        "Wrench",
+        "Screwdriver",
+        "Hammer",
+        "Mallet"
+      ],
+      "correct": "Screwdriver",
+      "answer_letter": "B"
+    },
+    {
+      "number": 22,
+      "stem": "According to CBC expectations, driving tool: Hammer",
+      "options": [
+        "Hammer",
+        "Wrench",
+        "Screwdriver",
+        "Mallet"
+      ],
+      "correct": "Hammer",
+      "answer_letter": "A"
+    },
+    {
+      "number": 23,
+      "stem": "According to CBC expectations, driving tool: Mallet",
+      "options": [
+        "Screwdriver",
+        "Wrench",
+        "Hammer",
+        "Mallet"
+      ],
+      "correct": "Mallet",
+      "answer_letter": "D"
+    },
+    {
+      "number": 24,
+      "stem": "According to CBC expectations, driving tool: Wrench",
+      "options": [
+        "Screwdriver",
+        "Wrench",
+        "Hammer",
+        "Mallet"
+      ],
+      "correct": "Wrench",
+      "answer_letter": "B"
+    },
+    {
+      "number": 25,
+      "stem": "According to CBC expectations, a tool used for driving screws is a:",
+      "options": [
+        "Protractor",
+        "Pliers",
+        "File",
+        "Screwdriver"
+      ],
+      "correct": "Screwdriver",
+      "answer_letter": "D"
+    },
+    {
+      "number": 26,
+      "stem": "Which statement is correct? driving tool: Screwdriver",
+      "options": [
+        "Wrench",
+        "Hammer",
+        "Screwdriver",
+        "Mallet"
+      ],
+      "correct": "Screwdriver",
+      "answer_letter": "C"
+    },
+    {
+      "number": 27,
+      "stem": "Which statement is correct? driving tool: Hammer",
+      "options": [
+        "Screwdriver",
+        "Wrench",
+        "Mallet",
+        "Hammer"
+      ],
+      "correct": "Hammer",
+      "answer_letter": "D"
+    },
+    {
+      "number": 28,
+      "stem": "Which statement is correct? driving tool: Mallet",
+      "options": [
+        "Wrench",
+        "Mallet",
+        "Screwdriver",
+        "Hammer"
+      ],
+      "correct": "Mallet",
+      "answer_letter": "B"
+    },
+    {
+      "number": 29,
+      "stem": "Which statement is correct? driving tool: Wrench",
+      "options": [
+        "Screwdriver",
+        "Wrench",
+        "Hammer",
+        "Mallet"
+      ],
+      "correct": "Wrench",
+      "answer_letter": "B"
+    },
+    {
+      "number": 30,
+      "stem": "Which statement is correct? a tool used for driving screws is a:",
+      "options": [
+        "Pliers",
+        "Screwdriver",
+        "Protractor",
+        "File"
+      ],
+      "correct": "Screwdriver",
+      "answer_letter": "B"
+    },
+    {
+      "number": 31,
+      "stem": "driving tool: Screwdriver",
+      "options": [
+        "Hammer",
+        "Screwdriver",
+        "Wrench",
+        "Mallet"
+      ],
+      "correct": "Screwdriver",
+      "answer_letter": "B"
+    },
+    {
+      "number": 32,
+      "stem": "driving tool: Screwdriver",
+      "options": [
+        "Screwdriver",
+        "Wrench",
+        "Hammer",
+        "Mallet"
+      ],
+      "correct": "Mallet",
+      "answer_letter": "D"
+    },
+    {
+      "number": 33,
+      "stem": "driving tool: Hammer",
+      "options": [
+        "Wrench",
+        "Mallet",
+        "Hammer",
+        "Screwdriver"
+      ],
+      "correct": "Hammer",
+      "answer_letter": "C"
+    },
+    {
+      "number": 34,
+      "stem": "driving tool: Hammer",
+      "options": [
+        "Mallet",
+        "Hammer",
+        "Wrench",
+        "Screwdriver"
+      ],
+      "correct": "Mallet",
+      "answer_letter": "A"
+    },
+    {
+      "number": 35,
+      "stem": "driving tool: Mallet",
+      "options": [
+        "Hammer",
+        "Screwdriver",
+        "Wrench",
+        "Mallet"
+      ],
+      "correct": "Mallet",
+      "answer_letter": "D"
+    },
+    {
+      "number": 36,
+      "stem": "driving tool: Mallet",
+      "options": [
+        "Hammer",
+        "Wrench",
+        "Mallet",
+        "Screwdriver"
+      ],
+      "correct": "Wrench",
+      "answer_letter": "B"
+    },
+    {
+      "number": 37,
+      "stem": "driving tool: Wrench",
+      "options": [
+        "Mallet",
+        "Hammer",
+        "Screwdriver",
+        "Wrench"
+      ],
+      "correct": "Wrench",
+      "answer_letter": "D"
+    },
+    {
+      "number": 38,
+      "stem": "driving tool: Wrench",
+      "options": [
+        "Screwdriver",
+        "Mallet",
+        "Hammer",
+        "Wrench"
+      ],
+      "correct": "Screwdriver",
+      "answer_letter": "A"
+    },
+    {
+      "number": 39,
+      "stem": "a tool used for driving screws is a:",
+      "options": [
+        "File",
+        "Protractor",
+        "Pliers",
+        "Screwdriver"
+      ],
+      "correct": "Screwdriver",
+      "answer_letter": "D"
+    },
+    {
+      "number": 40,
+      "stem": "a tool used for driving screws is a:",
+      "options": [
+        "File",
+        "Pliers",
+        "Screwdriver",
+        "Protractor"
+      ],
+      "correct": "File",
+      "answer_letter": "A"
+    },
+    {
+      "number": 41,
+      "stem": "In Pre-Technical Studies, driving tool: Screwdriver",
+      "options": [
+        "Screwdriver",
+        "Hammer",
+        "Wrench",
+        "Mallet"
+      ],
+      "correct": "Screwdriver",
+      "answer_letter": "A"
+    },
+    {
+      "number": 42,
+      "stem": "In Pre-Technical Studies, driving tool: Hammer",
+      "options": [
+        "Mallet",
+        "Wrench",
+        "Hammer",
+        "Screwdriver"
+      ],
+      "correct": "Hammer",
+      "answer_letter": "C"
+    },
+    {
+      "number": 43,
+      "stem": "In Pre-Technical Studies, driving tool: Mallet",
+      "options": [
+        "Mallet",
+        "Screwdriver",
+        "Hammer",
+        "Wrench"
+      ],
+      "correct": "Mallet",
+      "answer_letter": "A"
+    },
+    {
+      "number": 44,
+      "stem": "In Pre-Technical Studies, driving tool: Wrench",
+      "options": [
+        "Wrench",
+        "Hammer",
+        "Mallet",
+        "Screwdriver"
+      ],
+      "correct": "Wrench",
+      "answer_letter": "A"
+    },
+    {
+      "number": 45,
+      "stem": "During a practical lesson, driving tool: Screwdriver",
+      "options": [
+        "Wrench",
+        "Mallet",
+        "Screwdriver",
+        "Hammer"
+      ],
+      "correct": "Screwdriver",
+      "answer_letter": "C"
+    },
+    {
+      "number": 46,
+      "stem": "During a practical lesson, driving tool: Mallet",
+      "options": [
+        "Hammer",
+        "Wrench",
+        "Mallet",
+        "Screwdriver"
+      ],
+      "correct": "Mallet",
+      "answer_letter": "C"
+    },
+    {
+      "number": 47,
+      "stem": "During a practical lesson, driving tool: Wrench",
+      "options": [
+        "Mallet",
+        "Wrench",
+        "Hammer",
+        "Screwdriver"
+      ],
+      "correct": "Wrench",
+      "answer_letter": "B"
+    },
+    {
+      "number": 48,
+      "stem": "According to CBC expectations, driving tool: Screwdriver",
+      "options": [
+        "Wrench",
+        "Mallet",
+        "Screwdriver",
+        "Hammer"
+      ],
+      "correct": "Screwdriver",
+      "answer_letter": "C"
+    },
+    {
+      "number": 49,
+      "stem": "According to CBC expectations, driving tool: Screwdriver",
+      "options": [
+        "Mallet",
+        "Wrench",
+        "Screwdriver",
+        "Hammer"
+      ],
+      "correct": "Hammer",
+      "answer_letter": "D"
+    },
+    {
+      "number": 50,
+      "stem": "According to CBC expectations, driving tool: Hammer",
+      "options": [
+        "Wrench",
+        "Hammer",
+        "Mallet",
+        "Screwdriver"
+      ],
+      "correct": "Hammer",
+      "answer_letter": "B"
+    },
+    {
+      "number": 51,
+      "stem": "According to CBC expectations, driving tool: Hammer",
+      "options": [
+        "Screwdriver",
+        "Hammer",
+        "Mallet",
+        "Wrench"
+      ],
+      "correct": "Mallet",
+      "answer_letter": "C"
+    },
+    {
+      "number": 52,
+      "stem": "According to CBC expectations, driving tool: Mallet",
+      "options": [
+        "Wrench",
+        "Hammer",
+        "Mallet",
+        "Screwdriver"
+      ],
+      "correct": "Mallet",
+      "answer_letter": "C"
+    },
+    {
+      "number": 53,
+      "stem": "According to CBC expectations, driving tool: Mallet",
+      "options": [
+        "Wrench",
+        "Mallet",
+        "Screwdriver",
+        "Hammer"
+      ],
+      "correct": "Screwdriver",
+      "answer_letter": "C"
+    },
+    {
+      "number": 54,
+      "stem": "According to CBC expectations, driving tool: Wrench",
+      "options": [
+        "Mallet",
+        "Hammer",
+        "Screwdriver",
+        "Wrench"
+      ],
+      "correct": "Wrench",
+      "answer_letter": "D"
+    },
+    {
+      "number": 55,
+      "stem": "According to CBC expectations, driving tool: Wrench",
+      "options": [
+        "Mallet",
+        "Screwdriver",
+        "Hammer",
+        "Wrench"
+      ],
+      "correct": "Hammer",
+      "answer_letter": "C"
+    },
+    {
+      "number": 56,
+      "stem": "According to CBC expectations, a tool used for driving screws is a:",
+      "options": [
+        "Pliers",
+        "File",
+        "Screwdriver",
+        "Protractor"
+      ],
+      "correct": "Screwdriver",
+      "answer_letter": "C"
+    },
+    {
+      "number": 57,
+      "stem": "According to CBC expectations, a tool used for driving screws is a:",
+      "options": [
+        "Screwdriver",
+        "Pliers",
+        "Protractor",
+        "File"
+      ],
+      "correct": "Protractor",
+      "answer_letter": "C"
+    },
+    {
+      "number": 58,
+      "stem": "Which statement is correct? driving tool: Screwdriver",
+      "options": [
+        "Hammer",
+        "Wrench",
+        "Screwdriver",
+        "Mallet"
+      ],
+      "correct": "Screwdriver",
+      "answer_letter": "C"
+    },
+    {
+      "number": 59,
+      "stem": "Which statement is correct? driving tool: Mallet",
+      "options": [
+        "Hammer",
+        "Screwdriver",
+        "Wrench",
+        "Mallet"
+      ],
+      "correct": "Mallet",
+      "answer_letter": "D"
+    },
+    {
+      "number": 60,
+      "stem": "Which statement is correct? driving tool: Wrench",
+      "options": [
+        "Mallet",
+        "Hammer",
+        "Screwdriver",
+        "Wrench"
+      ],
+      "correct": "Wrench",
+      "answer_letter": "D"
+    },
+    {
+      "number": 61,
+      "stem": "Which statement is correct? a tool used for driving screws is a:",
+      "options": [
+        "Protractor",
+        "File",
+        "Pliers",
+        "Screwdriver"
+      ],
+      "correct": "Screwdriver",
+      "answer_letter": "D"
+    },
+    {
+      "number": 62,
+      "stem": "driving tool: Screwdriver",
+      "options": [
+        "Mallet",
+        "Wrench",
+        "Hammer",
+        "Screwdriver"
+      ],
+      "correct": "Screwdriver",
+      "answer_letter": "D"
+    },
+    {
+      "number": 63,
+      "stem": "driving tool: Hammer",
+      "options": [
+        "Wrench",
+        "Mallet",
+        "Screwdriver",
+        "Hammer"
+      ],
+      "correct": "Hammer",
+      "answer_letter": "D"
+    },
+    {
+      "number": 64,
+      "stem": "driving tool: Mallet",
+      "options": [
+        "Screwdriver",
+        "Mallet",
+        "Hammer",
+        "Wrench"
+      ],
+      "correct": "Mallet",
+      "answer_letter": "B"
+    },
+    {
+      "number": 65,
+      "stem": "driving tool: Wrench",
+      "options": [
+        "Hammer",
+        "Wrench",
+        "Mallet",
+        "Screwdriver"
+      ],
+      "correct": "Wrench",
+      "answer_letter": "B"
+    },
+    {
+      "number": 66,
+      "stem": "In Pre-Technical Studies, driving tool: Screwdriver",
+      "options": [
+        "Screwdriver",
+        "Wrench",
+        "Hammer",
+        "Mallet"
+      ],
+      "correct": "Mallet",
+      "answer_letter": "D"
+    },
+    {
+      "number": 67,
+      "stem": "In Pre-Technical Studies, driving tool: Hammer",
+      "options": [
+        "Hammer",
+        "Mallet",
+        "Wrench",
+        "Screwdriver"
+      ],
+      "correct": "Hammer",
+      "answer_letter": "A"
+    },
+    {
+      "number": 68,
+      "stem": "In Pre-Technical Studies, driving tool: Hammer",
+      "options": [
+        "Screwdriver",
+        "Wrench",
+        "Hammer",
+        "Mallet"
+      ],
+      "correct": "Wrench",
+      "answer_letter": "B"
+    },
+    {
+      "number": 69,
+      "stem": "In Pre-Technical Studies, driving tool: Mallet",
+      "options": [
+        "Screwdriver",
+        "Wrench",
+        "Hammer",
+        "Mallet"
+      ],
+      "correct": "Mallet",
+      "answer_letter": "D"
+    },
+    {
+      "number": 70,
+      "stem": "In Pre-Technical Studies, driving tool: Wrench",
+      "options": [
+        "Wrench",
+        "Screwdriver",
+        "Hammer",
+        "Mallet"
+      ],
+      "correct": "Wrench",
+      "answer_letter": "A"
+    },
+    {
+      "number": 71,
+      "stem": "In Pre-Technical Studies, driving tool: Wrench",
+      "options": [
+        "Screwdriver",
+        "Mallet",
+        "Hammer",
+        "Wrench"
+      ],
+      "correct": "Screwdriver",
+      "answer_letter": "A"
+    },
+    {
+      "number": 72,
+      "stem": "In Pre-Technical Studies, a tool used for driving screws is a:",
+      "options": [
+        "File",
+        "Protractor",
+        "Pliers",
+        "Screwdriver"
+      ],
+      "correct": "Screwdriver",
+      "answer_letter": "D"
+    },
+    {
+      "number": 73,
+      "stem": "In Pre-Technical Studies, a tool used for driving screws is a:",
+      "options": [
+        "Screwdriver",
+        "File",
+        "Protractor",
+        "Pliers"
+      ],
+      "correct": "File",
+      "answer_letter": "B"
+    },
+    {
+      "number": 74,
+      "stem": "During a practical lesson, driving tool: Screwdriver",
+      "options": [
+        "Screwdriver",
+        "Hammer",
+        "Mallet",
+        "Wrench"
+      ],
+      "correct": "Screwdriver",
+      "answer_letter": "A"
+    },
+    {
+      "number": 75,
+      "stem": "During a practical lesson, driving tool: Hammer",
+      "options": [
+        "Hammer",
+        "Screwdriver",
+        "Mallet",
+        "Wrench"
+      ],
+      "correct": "Hammer",
+      "answer_letter": "A"
+    },
+    {
+      "number": 76,
+      "stem": "During a practical lesson, driving tool: Mallet",
+      "options": [
+        "Screwdriver",
+        "Mallet",
+        "Wrench",
+        "Hammer"
+      ],
+      "correct": "Mallet",
+      "answer_letter": "B"
+    },
+    {
+      "number": 77,
+      "stem": "During a practical lesson, driving tool: Wrench",
+      "options": [
+        "Wrench",
+        "Screwdriver",
+        "Hammer",
+        "Mallet"
+      ],
+      "correct": "Wrench",
+      "answer_letter": "A"
+    },
+    {
+      "number": 78,
+      "stem": "During a practical lesson, a tool used for driving screws is a:",
+      "options": [
+        "Protractor",
+        "File",
+        "Pliers",
+        "Screwdriver"
+      ],
+      "correct": "Screwdriver",
+      "answer_letter": "D"
+    },
+    {
+      "number": 79,
+      "stem": "According to CBC expectations, driving tool: Screwdriver",
+      "options": [
+        "Screwdriver",
+        "Hammer",
+        "Mallet",
+        "Wrench"
+      ],
+      "correct": "Screwdriver",
+      "answer_letter": "A"
+    },
+    {
+      "number": 80,
+      "stem": "According to CBC expectations, driving tool: Mallet",
+      "options": [
+        "Mallet",
+        "Screwdriver",
+        "Hammer",
+        "Wrench"
+      ],
+      "correct": "Mallet",
+      "answer_letter": "A"
+    }
+  ],
+  "section_b": [
+    {
+      "number": 1,
+      "stem": "State the use of a mallet. (2 marks)",
+      "marks": 2,
+      "model_answer": "Strike chisels or assemble joints without damaging surface like steel hammer might."
+    },
+    {
+      "number": 2,
+      "stem": "Explain key concepts in 4.2 Driving Tools. (3 marks)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 3,
+      "stem": "List three facts learners should know about 4.2 Driving Tools. (3 marks)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 4,
+      "stem": "Describe one practical activity for 4.2 Driving Tools. (2 marks)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 5,
+      "stem": "State two assessment strategies for 4.2 Driving Tools. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 6,
+      "stem": "Give two real-life applications of 4.2 Driving Tools. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 7,
+      "stem": "Outline two safety practices related to 4.2 Driving Tools. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 8,
+      "stem": "State the use of a mallet. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "Strike chisels or assemble joints without damaging surface like steel hammer might."
+    },
+    {
+      "number": 9,
+      "stem": "Explain key concepts in 4.2 Driving Tools. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 10,
+      "stem": "List three facts learners should know about 4.2 Driving Tools. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 11,
+      "stem": "Describe one practical activity for 4.2 Driving Tools. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 12,
+      "stem": "State two assessment strategies for 4.2 Driving Tools. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 13,
+      "stem": "Give two real-life applications of 4.2 Driving Tools. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 14,
+      "stem": "Outline two safety practices related to 4.2 Driving Tools. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 15,
+      "stem": "State the use of a mallet. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "Strike chisels or assemble joints without damaging surface like steel hammer might."
+    },
+    {
+      "number": 16,
+      "stem": "Explain key concepts in 4.2 Driving Tools. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 17,
+      "stem": "List three facts learners should know about 4.2 Driving Tools. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 18,
+      "stem": "Describe one practical activity for 4.2 Driving Tools. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 19,
+      "stem": "State two assessment strategies for 4.2 Driving Tools. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 20,
+      "stem": "Give two real-life applications of 4.2 Driving Tools. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 21,
+      "stem": "Outline two safety practices related to 4.2 Driving Tools. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 22,
+      "stem": "State the use of a mallet. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "Strike chisels or assemble joints without damaging surface like steel hammer might."
+    },
+    {
+      "number": 23,
+      "stem": "Explain key concepts in 4.2 Driving Tools. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 24,
+      "stem": "List three facts learners should know about 4.2 Driving Tools. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 25,
+      "stem": "Describe one practical activity for 4.2 Driving Tools. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 26,
+      "stem": "State two assessment strategies for 4.2 Driving Tools. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 27,
+      "stem": "Give two real-life applications of 4.2 Driving Tools. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 28,
+      "stem": "Outline two safety practices related to 4.2 Driving Tools. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 29,
+      "stem": "State the use of a mallet. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "Strike chisels or assemble joints without damaging surface like steel hammer might."
+    },
+    {
+      "number": 30,
+      "stem": "Explain key concepts in 4.2 Driving Tools. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 31,
+      "stem": "List three facts learners should know about 4.2 Driving Tools. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 32,
+      "stem": "Describe one practical activity for 4.2 Driving Tools. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 33,
+      "stem": "State two assessment strategies for 4.2 Driving Tools. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 34,
+      "stem": "Give two real-life applications of 4.2 Driving Tools. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 35,
+      "stem": "Outline two safety practices related to 4.2 Driving Tools. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 36,
+      "stem": "State the use of a mallet. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "Strike chisels or assemble joints without damaging surface like steel hammer might."
+    },
+    {
+      "number": 37,
+      "stem": "Explain key concepts in 4.2 Driving Tools. (3 marks — item 6)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 38,
+      "stem": "List three facts learners should know about 4.2 Driving Tools. (3 marks — item 6)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 39,
+      "stem": "Describe one practical activity for 4.2 Driving Tools. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 40,
+      "stem": "State two assessment strategies for 4.2 Driving Tools. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 41,
+      "stem": "Give two real-life applications of 4.2 Driving Tools. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 42,
+      "stem": "Outline two safety practices related to 4.2 Driving Tools. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 43,
+      "stem": "State the use of a mallet. (2 marks — item 7)",
+      "marks": 2,
+      "model_answer": "Strike chisels or assemble joints without damaging surface like steel hammer might."
+    },
+    {
+      "number": 44,
+      "stem": "Explain key concepts in 4.2 Driving Tools. (3 marks — item 7)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 45,
+      "stem": "List three facts learners should know about 4.2 Driving Tools. (3 marks — item 7)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    }
+  ]
+}

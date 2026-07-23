@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">
-  <ShortName>IMIS</ShortName>
-  <Description>Search IMIS public pages</Description>
+  <ShortName>THE-IMIS</ShortName>
+  <Description>Search THE-IMIS (theimis) — www.theimis.com</Description>
   <InputEncoding>UTF-8</InputEncoding>
-  <Image width="16" height="16" type="image/svg+xml">https://imis.mwendeguenterprise.co.ke/icon.svg</Image>
-  <Url type="text/html" method="get" template="https://imis.mwendeguenterprise.co.ke/?q={searchTerms}" />
+  <Image width="16" height="16" type="image/svg+xml">https://www.theimis.com/icon.svg</Image>
+  <Url type="text/html" method="get" template="https://www.theimis.com/?q={searchTerms}" />
+  <Url type="text/html" method="get" template="https://www.theimis.com/index.html?q={searchTerms}" />
 </OpenSearchDescription>

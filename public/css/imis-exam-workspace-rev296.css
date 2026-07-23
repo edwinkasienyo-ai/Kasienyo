@@ -1,0 +1,425 @@
+/* IMIS Examination Engine — compact Core workspace shell (rev296) */
+
+.imis-exam-os {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 0;
+}
+
+.imis-exam-os--core .imis-exam-os__header {
+  padding: 0.5rem 0.75rem;
+}
+
+.imis-exam-os--core .imis-exam-os__header h3 {
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+.imis-exam-os--core .imis-exam-os__role {
+  display: none;
+}
+
+.imis-exam-os--core .imis-exam-os__badge {
+  font-size: 0.7rem;
+}
+
+/* Compact horizontal KPI strip */
+.imis-exam-os__kpis {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.4rem;
+  overflow-x: auto;
+  padding-bottom: 0.15rem;
+  scrollbar-width: thin;
+}
+
+.imis-exam-os--core .imis-exam-os__kpis {
+  flex-wrap: nowrap;
+}
+
+.imis-exam-os-kpi {
+  flex: 0 0 auto;
+  min-width: 6.5rem;
+  padding: 0.35rem 0.55rem;
+  border-radius: 6px;
+  background: var(--surface-alt, #f8fafc);
+  border: 1px solid var(--border-subtle, #e2e8f0);
+}
+
+.imis-exam-os--core .imis-exam-os-kpi {
+  min-width: 5.5rem;
+  padding: 0.3rem 0.45rem;
+}
+
+.imis-exam-os-kpi__label {
+  display: block;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  opacity: 0.75;
+}
+
+.imis-exam-os-kpi__value {
+  display: block;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.imis-exam-os--core .imis-exam-os-kpi__value {
+  font-size: 0.9rem;
+}
+
+.imis-exam-os-kpi__sub {
+  display: block;
+  font-size: 0.65rem;
+  opacity: 0.65;
+}
+
+/* Horizontal filter panel */
+.imis-exam-os-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: flex-end;
+}
+
+.imis-exam-os-filters label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.75rem;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+.imis-exam-os-filters label input,
+.imis-exam-os-filters label select {
+  min-width: 7rem;
+  max-width: 11rem;
+  font-size: 0.8rem;
+}
+
+.imis-exam-os__filters {
+  margin-bottom: 0.5rem;
+  padding: 0.5rem 0.75rem;
+}
+
+.imis-exam-os__filters .imis-exam-os__section-title {
+  font-size: 0.8rem;
+  margin: 0 0 0.35rem;
+}
+
+/* Main grid — content above fold for Core */
+.imis-exam-os__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+  min-height: 0;
+}
+
+@media (min-width: 960px) {
+  .imis-exam-os__grid {
+    grid-template-columns: 1fr minmax(14rem, 22rem);
+  }
+
+  .imis-exam-os--core .imis-exam-os__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .imis-exam-os--core .imis-exam-os__rail-drawer:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 0.5rem;
+    margin-top: 0.35rem;
+  }
+}
+
+.imis-exam-os__main {
+  min-height: 12rem;
+  padding: 0.5rem 0.75rem;
+}
+
+.imis-exam-os--core .imis-exam-os__main {
+  order: -1;
+}
+
+.imis-exam-os-main__body {
+  min-height: 8rem;
+  max-height: none;
+  overflow-x: auto;
+  overflow-y: visible;
+}
+
+.dashboard-page .form-area .imis-exam-os-main__body {
+  overflow-x: auto;
+  overflow-y: visible;
+}
+
+.imis-exam-os-toolbar {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.25rem;
+  margin-bottom: 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.imis-exam-os-toolbar__lbl {
+  display: none;
+}
+
+/* Horizontal command bar — sections, toolbar, outputs on one line */
+.imis-exam-os-command-bar {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.35rem;
+  overflow-x: auto;
+  padding: 0.35rem 0;
+  margin-bottom: 0.4rem;
+  border-bottom: 1px solid rgba(15, 56, 96, 0.12);
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+.imis-exam-os-command-bar__label {
+  flex: 0 0 auto;
+  color: #b45309;
+  font-size: 0.85rem;
+  padding-right: 0.25rem;
+}
+
+.imis-exam-os-sections {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.25rem;
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.imis-exam-os-sections__btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.imis-exam-os-icon-btn {
+  width: 1.65rem;
+  height: 1.65rem;
+  min-width: 1.65rem;
+  min-height: 1.65rem;
+  padding: 0 !important;
+  line-height: 1;
+  border-radius: 6px;
+  font-size: 0.7rem;
+}
+
+.imis-exam-os-icon-btn i {
+  font-size: 0.7rem;
+  pointer-events: none;
+}
+
+.imis-exam-os-sections__btn.is-active {
+  background: rgba(251, 191, 36, 0.25);
+  border-color: #d97706;
+}
+
+.imis-exam-os-outputs {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.3rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.imis-exam-os-outputs--inline {
+  flex: 1 1 auto;
+  min-width: 0;
+  justify-content: flex-end;
+}
+
+.imis-exam-os-output-chip {
+  flex: 0 0 auto;
+  display: inline-block;
+  padding: 0.15rem 0.4rem;
+  font-size: 0.62rem;
+  line-height: 1.2;
+  border-radius: 999px;
+  background: rgba(15, 56, 96, 0.08);
+  border: 1px solid rgba(15, 56, 96, 0.12);
+  white-space: normal;
+  max-width: none;
+}
+
+.imis-exam-os-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.25rem;
+  overflow-x: auto;
+}
+
+.imis-exam-os-main__head {
+  margin-top: 0.35rem;
+}
+
+.imis-exam-os-main__head h5 {
+  margin: 0 0 0.15rem;
+  font-size: 0.9rem;
+}
+
+/* Achievement level / outcome form — horizontal bands and rows */
+.imis-exam-outcome-bands {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.35rem;
+  overflow-x: auto;
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.15rem;
+}
+
+.imis-exam-outcome-band {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.2rem 0.45rem;
+  border-radius: 999px;
+  border: 1px solid var(--band-color, #64748b);
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.imis-exam-outcome-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.imis-exam-outcome-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.35rem;
+  border-radius: 6px;
+  border-left: 3px solid var(--band-color, #64748b);
+  background: rgba(248, 250, 252, 0.9);
+  overflow-x: auto;
+}
+
+.imis-exam-outcome-row input[type="number"],
+.imis-exam-outcome-row input[type="text"] {
+  flex: 0 1 auto;
+  min-width: 3rem;
+  max-width: 6rem;
+  font-size: 0.75rem;
+  padding: 0.2rem 0.35rem;
+}
+
+.imis-exam-outcome-row__code {
+  flex: 0 0 auto;
+  font-weight: 700;
+  font-size: 0.75rem;
+  min-width: 1.75rem;
+}
+
+.imis-exam-special-codes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.imis-exam-special-codes .imis-exam-outcome-row {
+  flex: 1 1 12rem;
+  max-width: 100%;
+}
+
+.imis-exam-os__actions .imis-exam-os-icon-btn {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+
+/* Collapsed right rail for Core */
+.imis-exam-os__rail--collapsed {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.imis-exam-os__rail-toggle {
+  align-self: flex-start;
+}
+
+.imis-exam-os__rail-drawer .imis-exam-os__workflow,
+.imis-exam-os__rail-drawer .imis-exam-os__audit,
+.imis-exam-os__rail-drawer .imis-exam-os__analytics,
+.imis-exam-os__rail-drawer .imis-exam-os__actions,
+.imis-exam-os__rail-drawer .imis-exam-os__archive {
+  padding: 0.45rem 0.6rem;
+  font-size: 0.8rem;
+}
+
+.imis-exam-os__rail-drawer .imis-exam-os__section-title {
+  font-size: 0.75rem;
+  margin: 0 0 0.25rem;
+}
+
+/* CBC cascade bar — horizontal */
+.imis-exam-os-cbc-cascade {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: flex-end;
+  margin-bottom: 0.5rem;
+}
+
+.imis-exam-os-cbc-cascade label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.75rem;
+  min-width: 0;
+}
+
+/* Toast for workspace actions */
+.imis-exam-os-toast {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  max-width: 22rem;
+  padding: 0.65rem 1rem;
+  background: #0f766e;
+  color: #fff;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  border-radius: 8px;
+  z-index: 99998;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+
+.imis-exam-os-toast--warn {
+  background: #b45309;
+}
+
+.imis-exam-os-toast--error {
+  background: #b91c1c;
+}
+
+/* Hub dashboard widget grid (rev299) */
+.imis-exam-hub-widget-grid {
+  flex-wrap: wrap;
+  margin: 0.5rem 0;
+}
+
+.imis-exam-hub-widget-card {
+  min-width: 7.5rem;
+}
+
+.imis-exam-hub-panel--dashboard .imis-exam-os-kpi__value {
+  color: var(--accent-primary, #1d4ed8);
+}

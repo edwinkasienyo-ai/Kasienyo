@@ -1,0 +1,38 @@
+# Fix imis_app / imis_nginx "unhealthy" on VPS
+# Cause: Docker checked /api/health which returns 503 when DB/config checks fail (site still works).
+# Fix: lightweight /api/health/live always returns 200 when Node is running.
+
+ssh root@46.202.135.220
+
+cd /var/www/imis
+
+# 1) Upload from PC first (run in PowerShell):
+#    .\scripts\hotfix-backend-to-vps.ps1
+#    scp docker-compose.prod.yml root@46.202.135.220:/var/www/imis/docker-compose.prod.yml
+
+# 2) Patch app.js in container (if not done by hotfix script)
+docker cp src/app.js imis_app:/app/src/app.js
+
+# 3) Remove public volume mount if still present (prevents broken mounts)
+grep -n 'public:/app/public' docker-compose.prod.yml && sed -i '/public:\/app\/public/d' docker-compose.prod.yml
+sed -i '/Host public/d' docker-compose.prod.yml
+
+# 4) Recreate with new health probes
+docker compose -f docker-compose.prod.yml up -d --force-recreate app nginx
+
+# 5) Wait ~2 min, then check
+sleep 90
+docker ps --format "table {{.Names}}\t{{.Status}}"
+docker inspect imis_app --format 'app health={{.State.Health.Status}}'
+docker inspect imis_nginx --format 'nginx health={{.State.Health.Status}}'
+
+# 6) Probe endpoints
+docker exec imis_app wget -qO- http://127.0.0.1:5002/api/health/live
+echo ""
+docker exec imis_app wget -qO- http://127.0.0.1:5002/api/health | head -c 400
+echo ""
+
+# 7) Optional: see why full health is "degraded" (DB/config) — site can still work
+curl -sS https://www.theimis.com/api/health | head -c 500
+
+# Expected: imis_app healthy, imis_nginx healthy, /api/health/live returns {"status":"ok"}

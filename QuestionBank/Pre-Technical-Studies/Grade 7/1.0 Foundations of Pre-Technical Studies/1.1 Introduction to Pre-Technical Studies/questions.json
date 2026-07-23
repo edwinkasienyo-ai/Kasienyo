@@ -1,0 +1,1242 @@
+{
+  "grade": "Grade 7",
+  "strand": "1.0 Foundations of Pre-Technical Studies",
+  "sub_strand": "1.1 Introduction to Pre-Technical Studies",
+  "learning_area": "Pre-Technical Studies",
+  "section_a_count": 80,
+  "section_b_count": 45,
+  "section_a": [
+    {
+      "number": 1,
+      "stem": "Which one of the following is a component of Pre-Technical Studies?",
+      "options": [
+        "Foreign Language only",
+        "Technical Studies",
+        "Religious Education only",
+        "Pure Mathematics only"
+      ],
+      "correct": "Technical Studies",
+      "answer_letter": "B"
+    },
+    {
+      "number": 2,
+      "stem": "Pre-Technical Studies includes Technical Studies. What is its main focus?",
+      "options": [
+        "Practical skills, tools, materials and processes",
+        "Only memorizing dates",
+        "Only singing and drama",
+        "Only sports activities"
+      ],
+      "correct": "Practical skills, tools, materials and processes",
+      "answer_letter": "A"
+    },
+    {
+      "number": 3,
+      "stem": "Which learning area in Pre-Technical Studies helps learners use ICT tools?",
+      "options": [
+        "Creative Arts only",
+        "Business Studies only",
+        "Computer Studies",
+        "Technical Studies only"
+      ],
+      "correct": "Computer Studies",
+      "answer_letter": "C"
+    },
+    {
+      "number": 4,
+      "stem": "Which one of the following is a component of Pre-Technical Studies?",
+      "options": [
+        "Pure Mathematics only",
+        "Foreign Language only",
+        "Computer Studies",
+        "Religious Education only"
+      ],
+      "correct": "Computer Studies",
+      "answer_letter": "C"
+    },
+    {
+      "number": 5,
+      "stem": "Pre-Technical Studies includes Computer Studies. What is its main focus?",
+      "options": [
+        "Digital literacy, hardware and software basics",
+        "Only sports activities",
+        "Only singing and drama",
+        "Only memorizing dates"
+      ],
+      "correct": "Digital literacy, hardware and software basics",
+      "answer_letter": "A"
+    },
+    {
+      "number": 6,
+      "stem": "Which learning area in Pre-Technical Studies helps learners use ICT tools?",
+      "options": [
+        "Business Studies only",
+        "Creative Arts only",
+        "Computer Studies",
+        "Technical Studies only"
+      ],
+      "correct": "Computer Studies",
+      "answer_letter": "C"
+    },
+    {
+      "number": 7,
+      "stem": "Which one of the following is a component of Pre-Technical Studies?",
+      "options": [
+        "Business Studies",
+        "Pure Mathematics only",
+        "Religious Education only",
+        "Foreign Language only"
+      ],
+      "correct": "Business Studies",
+      "answer_letter": "A"
+    },
+    {
+      "number": 8,
+      "stem": "Pre-Technical Studies includes Business Studies. What is its main focus?",
+      "options": [
+        "Entrepreneurship, production and financial literacy",
+        "Only memorizing dates",
+        "Only singing and drama",
+        "Only sports activities"
+      ],
+      "correct": "Entrepreneurship, production and financial literacy",
+      "answer_letter": "A"
+    },
+    {
+      "number": 9,
+      "stem": "Which learning area in Pre-Technical Studies helps learners use ICT tools?",
+      "options": [
+        "Business Studies only",
+        "Technical Studies only",
+        "Computer Studies",
+        "Creative Arts only"
+      ],
+      "correct": "Computer Studies",
+      "answer_letter": "C"
+    },
+    {
+      "number": 10,
+      "stem": "Pre-Technical Studies prepares learners for careers such as:",
+      "options": [
+        "Only poetry recitation",
+        "Only traditional dance",
+        "Engineer",
+        "Only professional football"
+      ],
+      "correct": "Engineer",
+      "answer_letter": "C"
+    },
+    {
+      "number": 11,
+      "stem": "Pre-Technical Studies prepares learners for careers such as:",
+      "options": [
+        "Only poetry recitation",
+        "Only traditional dance",
+        "Technician",
+        "Only professional football"
+      ],
+      "correct": "Technician",
+      "answer_letter": "C"
+    },
+    {
+      "number": 12,
+      "stem": "Pre-Technical Studies prepares learners for careers such as:",
+      "options": [
+        "Only traditional dance",
+        "Only poetry recitation",
+        "Entrepreneur",
+        "Only professional football"
+      ],
+      "correct": "Entrepreneur",
+      "answer_letter": "C"
+    },
+    {
+      "number": 13,
+      "stem": "Pre-Technical Studies prepares learners for careers such as:",
+      "options": [
+        "Only poetry recitation",
+        "ICT specialist",
+        "Only traditional dance",
+        "Only professional football"
+      ],
+      "correct": "ICT specialist",
+      "answer_letter": "B"
+    },
+    {
+      "number": 14,
+      "stem": "Pre-Technical Studies prepares learners for careers such as:",
+      "options": [
+        "Craftsperson",
+        "Only traditional dance",
+        "Only poetry recitation",
+        "Only professional football"
+      ],
+      "correct": "Craftsperson",
+      "answer_letter": "A"
+    },
+    {
+      "number": 15,
+      "stem": "Which of the following is a component of Pre-Technical Studies?",
+      "options": [
+        "Foreign Language only",
+        "Pure Mathematics only",
+        "Technical Studies",
+        "Religious Education only"
+      ],
+      "correct": "Technical Studies",
+      "answer_letter": "C"
+    },
+    {
+      "number": 16,
+      "stem": "In Pre-Technical Studies, pre-Technical Studies includes Technical Studies. What is its main focus?",
+      "options": [
+        "Only sports activities",
+        "Only memorizing dates",
+        "Only singing and drama",
+        "Practical skills, tools, materials and processes"
+      ],
+      "correct": "Practical skills, tools, materials and processes",
+      "answer_letter": "D"
+    },
+    {
+      "number": 17,
+      "stem": "Which learning area in Pre-Technical Studies helps learners use ICT tools?",
+      "options": [
+        "Creative Arts only",
+        "Computer Studies",
+        "Technical Studies only",
+        "Business Studies only"
+      ],
+      "correct": "Computer Studies",
+      "answer_letter": "B"
+    },
+    {
+      "number": 18,
+      "stem": "Which of the following is a component of Pre-Technical Studies?",
+      "options": [
+        "Pure Mathematics only",
+        "Religious Education only",
+        "Foreign Language only",
+        "Computer Studies"
+      ],
+      "correct": "Computer Studies",
+      "answer_letter": "D"
+    },
+    {
+      "number": 19,
+      "stem": "In Pre-Technical Studies, pre-Technical Studies includes Computer Studies. What is its main focus?",
+      "options": [
+        "Only memorizing dates",
+        "Only singing and drama",
+        "Only sports activities",
+        "Digital literacy, hardware and software basics"
+      ],
+      "correct": "Digital literacy, hardware and software basics",
+      "answer_letter": "D"
+    },
+    {
+      "number": 20,
+      "stem": "Which learning area in Pre-Technical Studies helps learners use ICT tools?",
+      "options": [
+        "Technical Studies only",
+        "Creative Arts only",
+        "Business Studies only",
+        "Computer Studies"
+      ],
+      "correct": "Computer Studies",
+      "answer_letter": "D"
+    },
+    {
+      "number": 21,
+      "stem": "Which of the following is a component of Pre-Technical Studies?",
+      "options": [
+        "Pure Mathematics only",
+        "Religious Education only",
+        "Foreign Language only",
+        "Business Studies"
+      ],
+      "correct": "Business Studies",
+      "answer_letter": "D"
+    },
+    {
+      "number": 22,
+      "stem": "In Pre-Technical Studies, pre-Technical Studies includes Business Studies. What is its main focus?",
+      "options": [
+        "Only sports activities",
+        "Only singing and drama",
+        "Only memorizing dates",
+        "Entrepreneurship, production and financial literacy"
+      ],
+      "correct": "Entrepreneurship, production and financial literacy",
+      "answer_letter": "D"
+    },
+    {
+      "number": 23,
+      "stem": "Which learning area in Pre-Technical Studies helps learners use ICT tools?",
+      "options": [
+        "Business Studies only",
+        "Technical Studies only",
+        "Creative Arts only",
+        "Computer Studies"
+      ],
+      "correct": "Computer Studies",
+      "answer_letter": "D"
+    },
+    {
+      "number": 24,
+      "stem": "In Pre-Technical Studies, pre-Technical Studies prepares learners for careers such as:",
+      "options": [
+        "Only professional football",
+        "Only traditional dance",
+        "Engineer",
+        "Only poetry recitation"
+      ],
+      "correct": "Engineer",
+      "answer_letter": "C"
+    },
+    {
+      "number": 25,
+      "stem": "In Pre-Technical Studies, pre-Technical Studies prepares learners for careers such as:",
+      "options": [
+        "Only traditional dance",
+        "Only poetry recitation",
+        "Technician",
+        "Only professional football"
+      ],
+      "correct": "Technician",
+      "answer_letter": "C"
+    },
+    {
+      "number": 26,
+      "stem": "In Pre-Technical Studies, pre-Technical Studies prepares learners for careers such as:",
+      "options": [
+        "Only professional football",
+        "Only traditional dance",
+        "Only poetry recitation",
+        "Entrepreneur"
+      ],
+      "correct": "Entrepreneur",
+      "answer_letter": "D"
+    },
+    {
+      "number": 27,
+      "stem": "In Pre-Technical Studies, pre-Technical Studies prepares learners for careers such as:",
+      "options": [
+        "Only poetry recitation",
+        "Only professional football",
+        "ICT specialist",
+        "Only traditional dance"
+      ],
+      "correct": "ICT specialist",
+      "answer_letter": "C"
+    },
+    {
+      "number": 28,
+      "stem": "In Pre-Technical Studies, pre-Technical Studies prepares learners for careers such as:",
+      "options": [
+        "Only professional football",
+        "Only traditional dance",
+        "Only poetry recitation",
+        "Craftsperson"
+      ],
+      "correct": "Craftsperson",
+      "answer_letter": "D"
+    },
+    {
+      "number": 29,
+      "stem": "Which of the following is a component of Pre-Technical Studies?",
+      "options": [
+        "Religious Education only",
+        "Pure Mathematics only",
+        "Technical Studies",
+        "Foreign Language only"
+      ],
+      "correct": "Technical Studies",
+      "answer_letter": "C"
+    },
+    {
+      "number": 30,
+      "stem": "Which of the following is a component of Pre-Technical Studies — which option is LEAST appropriate?",
+      "options": [
+        "Foreign Language only",
+        "Religious Education only",
+        "Technical Studies",
+        "Pure Mathematics only"
+      ],
+      "correct": "Pure Mathematics only",
+      "answer_letter": "D"
+    },
+    {
+      "number": 31,
+      "stem": "During a practical lesson, pre-Technical Studies includes Technical Studies. What is its main focus?",
+      "options": [
+        "Only sports activities",
+        "Practical skills, tools, materials and processes",
+        "Only singing and drama",
+        "Only memorizing dates"
+      ],
+      "correct": "Practical skills, tools, materials and processes",
+      "answer_letter": "B"
+    },
+    {
+      "number": 32,
+      "stem": "During a practical lesson, pre-Technical Studies includes Technical Studies. What is its main focus — which option is LEAST appropriate?",
+      "options": [
+        "Only memorizing dates",
+        "Only sports activities",
+        "Practical skills, tools, materials and processes",
+        "Only singing and drama"
+      ],
+      "correct": "Only memorizing dates",
+      "answer_letter": "A"
+    },
+    {
+      "number": 33,
+      "stem": "Which learning area in Pre-Technical Studies helps learners use ICT tools — which option is LEAST appropriate?",
+      "options": [
+        "Business Studies only",
+        "Technical Studies only",
+        "Computer Studies",
+        "Creative Arts only"
+      ],
+      "correct": "Business Studies only",
+      "answer_letter": "A"
+    },
+    {
+      "number": 34,
+      "stem": "Which of the following is a component of Pre-Technical Studies?",
+      "options": [
+        "Religious Education only",
+        "Pure Mathematics only",
+        "Foreign Language only",
+        "Computer Studies"
+      ],
+      "correct": "Computer Studies",
+      "answer_letter": "D"
+    },
+    {
+      "number": 35,
+      "stem": "Which of the following is a component of Pre-Technical Studies — which option is LEAST appropriate?",
+      "options": [
+        "Foreign Language only",
+        "Pure Mathematics only",
+        "Computer Studies",
+        "Religious Education only"
+      ],
+      "correct": "Foreign Language only",
+      "answer_letter": "A"
+    },
+    {
+      "number": 36,
+      "stem": "During a practical lesson, pre-Technical Studies includes Computer Studies. What is its main focus?",
+      "options": [
+        "Only singing and drama",
+        "Only memorizing dates",
+        "Only sports activities",
+        "Digital literacy, hardware and software basics"
+      ],
+      "correct": "Digital literacy, hardware and software basics",
+      "answer_letter": "D"
+    },
+    {
+      "number": 37,
+      "stem": "During a practical lesson, pre-Technical Studies includes Computer Studies. What is its main focus — which option is LEAST appropriate?",
+      "options": [
+        "Digital literacy, hardware and software basics",
+        "Only singing and drama",
+        "Only memorizing dates",
+        "Only sports activities"
+      ],
+      "correct": "Only sports activities",
+      "answer_letter": "D"
+    },
+    {
+      "number": 38,
+      "stem": "Which learning area in Pre-Technical Studies helps learners use ICT tools?",
+      "options": [
+        "Business Studies only",
+        "Creative Arts only",
+        "Technical Studies only",
+        "Computer Studies"
+      ],
+      "correct": "Computer Studies",
+      "answer_letter": "D"
+    },
+    {
+      "number": 39,
+      "stem": "Which learning area in Pre-Technical Studies helps learners use ICT tools — which option is LEAST appropriate?",
+      "options": [
+        "Business Studies only",
+        "Computer Studies",
+        "Technical Studies only",
+        "Creative Arts only"
+      ],
+      "correct": "Business Studies only",
+      "answer_letter": "A"
+    },
+    {
+      "number": 40,
+      "stem": "Which of the following is a component of Pre-Technical Studies?",
+      "options": [
+        "Business Studies",
+        "Pure Mathematics only",
+        "Foreign Language only",
+        "Religious Education only"
+      ],
+      "correct": "Business Studies",
+      "answer_letter": "A"
+    },
+    {
+      "number": 41,
+      "stem": "Which of the following is a component of Pre-Technical Studies — which option is LEAST appropriate?",
+      "options": [
+        "Religious Education only",
+        "Pure Mathematics only",
+        "Business Studies",
+        "Foreign Language only"
+      ],
+      "correct": "Pure Mathematics only",
+      "answer_letter": "B"
+    },
+    {
+      "number": 42,
+      "stem": "During a practical lesson, pre-Technical Studies includes Business Studies. What is its main focus?",
+      "options": [
+        "Only singing and drama",
+        "Entrepreneurship, production and financial literacy",
+        "Only sports activities",
+        "Only memorizing dates"
+      ],
+      "correct": "Entrepreneurship, production and financial literacy",
+      "answer_letter": "B"
+    },
+    {
+      "number": 43,
+      "stem": "During a practical lesson, pre-Technical Studies includes Business Studies. What is its main focus — which option is LEAST appropriate?",
+      "options": [
+        "Only memorizing dates",
+        "Only singing and drama",
+        "Only sports activities",
+        "Entrepreneurship, production and financial literacy"
+      ],
+      "correct": "Only memorizing dates",
+      "answer_letter": "A"
+    },
+    {
+      "number": 44,
+      "stem": "Which learning area in Pre-Technical Studies helps learners use ICT tools?",
+      "options": [
+        "Computer Studies",
+        "Creative Arts only",
+        "Business Studies only",
+        "Technical Studies only"
+      ],
+      "correct": "Computer Studies",
+      "answer_letter": "A"
+    },
+    {
+      "number": 45,
+      "stem": "During a practical lesson, pre-Technical Studies prepares learners for careers such as:",
+      "options": [
+        "Only traditional dance",
+        "Only poetry recitation",
+        "Only professional football",
+        "Engineer"
+      ],
+      "correct": "Engineer",
+      "answer_letter": "D"
+    },
+    {
+      "number": 46,
+      "stem": "During a practical lesson, pre-Technical Studies prepares learners for careers such as:",
+      "options": [
+        "Only professional football",
+        "Engineer",
+        "Only poetry recitation",
+        "Only traditional dance"
+      ],
+      "correct": "Only professional football",
+      "answer_letter": "A"
+    },
+    {
+      "number": 47,
+      "stem": "During a practical lesson, pre-Technical Studies prepares learners for careers such as:",
+      "options": [
+        "Only traditional dance",
+        "Technician",
+        "Only professional football",
+        "Only poetry recitation"
+      ],
+      "correct": "Technician",
+      "answer_letter": "B"
+    },
+    {
+      "number": 48,
+      "stem": "During a practical lesson, pre-Technical Studies prepares learners for careers such as:",
+      "options": [
+        "Technician",
+        "Only poetry recitation",
+        "Only professional football",
+        "Only traditional dance"
+      ],
+      "correct": "Only professional football",
+      "answer_letter": "C"
+    },
+    {
+      "number": 49,
+      "stem": "During a practical lesson, pre-Technical Studies prepares learners for careers such as:",
+      "options": [
+        "Only traditional dance",
+        "Only professional football",
+        "Only poetry recitation",
+        "Entrepreneur"
+      ],
+      "correct": "Entrepreneur",
+      "answer_letter": "D"
+    },
+    {
+      "number": 50,
+      "stem": "During a practical lesson, pre-Technical Studies prepares learners for careers such as:",
+      "options": [
+        "Only traditional dance",
+        "Only professional football",
+        "ICT specialist",
+        "Only poetry recitation"
+      ],
+      "correct": "ICT specialist",
+      "answer_letter": "C"
+    },
+    {
+      "number": 51,
+      "stem": "During a practical lesson, pre-Technical Studies prepares learners for careers such as:",
+      "options": [
+        "Only poetry recitation",
+        "Only traditional dance",
+        "ICT specialist",
+        "Only professional football"
+      ],
+      "correct": "Only professional football",
+      "answer_letter": "D"
+    },
+    {
+      "number": 52,
+      "stem": "During a practical lesson, pre-Technical Studies prepares learners for careers such as:",
+      "options": [
+        "Only professional football",
+        "Craftsperson",
+        "Only poetry recitation",
+        "Only traditional dance"
+      ],
+      "correct": "Craftsperson",
+      "answer_letter": "B"
+    },
+    {
+      "number": 53,
+      "stem": "During a practical lesson, pre-Technical Studies prepares learners for careers such as:",
+      "options": [
+        "Only traditional dance",
+        "Only professional football",
+        "Craftsperson",
+        "Only poetry recitation"
+      ],
+      "correct": "Only traditional dance",
+      "answer_letter": "A"
+    },
+    {
+      "number": 54,
+      "stem": "Which of the following is a component of Pre-Technical Studies?",
+      "options": [
+        "Religious Education only",
+        "Technical Studies",
+        "Foreign Language only",
+        "Pure Mathematics only"
+      ],
+      "correct": "Technical Studies",
+      "answer_letter": "B"
+    },
+    {
+      "number": 55,
+      "stem": "According to CBC expectations, pre-Technical Studies includes Technical Studies. What is its main focus?",
+      "options": [
+        "Only memorizing dates",
+        "Only singing and drama",
+        "Only sports activities",
+        "Practical skills, tools, materials and processes"
+      ],
+      "correct": "Practical skills, tools, materials and processes",
+      "answer_letter": "D"
+    },
+    {
+      "number": 56,
+      "stem": "Which of the following is a component of Pre-Technical Studies?",
+      "options": [
+        "Pure Mathematics only",
+        "Religious Education only",
+        "Computer Studies",
+        "Foreign Language only"
+      ],
+      "correct": "Computer Studies",
+      "answer_letter": "C"
+    },
+    {
+      "number": 57,
+      "stem": "According to CBC expectations, pre-Technical Studies includes Computer Studies. What is its main focus?",
+      "options": [
+        "Digital literacy, hardware and software basics",
+        "Only singing and drama",
+        "Only memorizing dates",
+        "Only sports activities"
+      ],
+      "correct": "Digital literacy, hardware and software basics",
+      "answer_letter": "A"
+    },
+    {
+      "number": 58,
+      "stem": "Which of the following is a component of Pre-Technical Studies?",
+      "options": [
+        "Religious Education only",
+        "Pure Mathematics only",
+        "Business Studies",
+        "Foreign Language only"
+      ],
+      "correct": "Business Studies",
+      "answer_letter": "C"
+    },
+    {
+      "number": 59,
+      "stem": "According to CBC expectations, pre-Technical Studies includes Business Studies. What is its main focus?",
+      "options": [
+        "Only sports activities",
+        "Only singing and drama",
+        "Entrepreneurship, production and financial literacy",
+        "Only memorizing dates"
+      ],
+      "correct": "Entrepreneurship, production and financial literacy",
+      "answer_letter": "C"
+    },
+    {
+      "number": 60,
+      "stem": "Which learning area in Pre-Technical Studies helps learners use ICT tools?",
+      "options": [
+        "Technical Studies only",
+        "Creative Arts only",
+        "Computer Studies",
+        "Business Studies only"
+      ],
+      "correct": "Computer Studies",
+      "answer_letter": "C"
+    },
+    {
+      "number": 61,
+      "stem": "According to CBC expectations, pre-Technical Studies prepares learners for careers such as:",
+      "options": [
+        "Only professional football",
+        "Engineer",
+        "Only traditional dance",
+        "Only poetry recitation"
+      ],
+      "correct": "Engineer",
+      "answer_letter": "B"
+    },
+    {
+      "number": 62,
+      "stem": "According to CBC expectations, pre-Technical Studies prepares learners for careers such as:",
+      "options": [
+        "Only professional football",
+        "Technician",
+        "Only poetry recitation",
+        "Only traditional dance"
+      ],
+      "correct": "Technician",
+      "answer_letter": "B"
+    },
+    {
+      "number": 63,
+      "stem": "According to CBC expectations, pre-Technical Studies prepares learners for careers such as:",
+      "options": [
+        "Only professional football",
+        "Only poetry recitation",
+        "Entrepreneur",
+        "Only traditional dance"
+      ],
+      "correct": "Entrepreneur",
+      "answer_letter": "C"
+    },
+    {
+      "number": 64,
+      "stem": "According to CBC expectations, pre-Technical Studies prepares learners for careers such as:",
+      "options": [
+        "Only traditional dance",
+        "Only professional football",
+        "Only poetry recitation",
+        "ICT specialist"
+      ],
+      "correct": "ICT specialist",
+      "answer_letter": "D"
+    },
+    {
+      "number": 65,
+      "stem": "According to CBC expectations, pre-Technical Studies prepares learners for careers such as:",
+      "options": [
+        "Only professional football",
+        "Only traditional dance",
+        "Craftsperson",
+        "Only poetry recitation"
+      ],
+      "correct": "Craftsperson",
+      "answer_letter": "C"
+    },
+    {
+      "number": 66,
+      "stem": "Which statement is correct? pre-Technical Studies includes Technical Studies. What is its main focus?",
+      "options": [
+        "Only singing and drama",
+        "Only memorizing dates",
+        "Practical skills, tools, materials and processes",
+        "Only sports activities"
+      ],
+      "correct": "Practical skills, tools, materials and processes",
+      "answer_letter": "C"
+    },
+    {
+      "number": 67,
+      "stem": "Which of the following is a component of Pre-Technical Studies?",
+      "options": [
+        "Computer Studies",
+        "Foreign Language only",
+        "Pure Mathematics only",
+        "Religious Education only"
+      ],
+      "correct": "Computer Studies",
+      "answer_letter": "A"
+    },
+    {
+      "number": 68,
+      "stem": "Which statement is correct? pre-Technical Studies includes Computer Studies. What is its main focus?",
+      "options": [
+        "Only memorizing dates",
+        "Digital literacy, hardware and software basics",
+        "Only sports activities",
+        "Only singing and drama"
+      ],
+      "correct": "Digital literacy, hardware and software basics",
+      "answer_letter": "B"
+    },
+    {
+      "number": 69,
+      "stem": "Which of the following is a component of Pre-Technical Studies?",
+      "options": [
+        "Foreign Language only",
+        "Religious Education only",
+        "Pure Mathematics only",
+        "Business Studies"
+      ],
+      "correct": "Business Studies",
+      "answer_letter": "D"
+    },
+    {
+      "number": 70,
+      "stem": "Which statement is correct? pre-Technical Studies includes Business Studies. What is its main focus?",
+      "options": [
+        "Entrepreneurship, production and financial literacy",
+        "Only sports activities",
+        "Only memorizing dates",
+        "Only singing and drama"
+      ],
+      "correct": "Entrepreneurship, production and financial literacy",
+      "answer_letter": "A"
+    },
+    {
+      "number": 71,
+      "stem": "Which learning area in Pre-Technical Studies helps learners use ICT tools?",
+      "options": [
+        "Creative Arts only",
+        "Computer Studies",
+        "Business Studies only",
+        "Technical Studies only"
+      ],
+      "correct": "Computer Studies",
+      "answer_letter": "B"
+    },
+    {
+      "number": 72,
+      "stem": "Which statement is correct? pre-Technical Studies prepares learners for careers such as:",
+      "options": [
+        "Engineer",
+        "Only professional football",
+        "Only traditional dance",
+        "Only poetry recitation"
+      ],
+      "correct": "Engineer",
+      "answer_letter": "A"
+    },
+    {
+      "number": 73,
+      "stem": "Which statement is correct? pre-Technical Studies prepares learners for careers such as:",
+      "options": [
+        "Only traditional dance",
+        "Only poetry recitation",
+        "Technician",
+        "Only professional football"
+      ],
+      "correct": "Technician",
+      "answer_letter": "C"
+    },
+    {
+      "number": 74,
+      "stem": "Which statement is correct? pre-Technical Studies prepares learners for careers such as:",
+      "options": [
+        "Entrepreneur",
+        "Only professional football",
+        "Only traditional dance",
+        "Only poetry recitation"
+      ],
+      "correct": "Entrepreneur",
+      "answer_letter": "A"
+    },
+    {
+      "number": 75,
+      "stem": "Which statement is correct? pre-Technical Studies prepares learners for careers such as:",
+      "options": [
+        "Only traditional dance",
+        "Only poetry recitation",
+        "ICT specialist",
+        "Only professional football"
+      ],
+      "correct": "ICT specialist",
+      "answer_letter": "C"
+    },
+    {
+      "number": 76,
+      "stem": "Which statement is correct? pre-Technical Studies prepares learners for careers such as:",
+      "options": [
+        "Craftsperson",
+        "Only poetry recitation",
+        "Only professional football",
+        "Only traditional dance"
+      ],
+      "correct": "Craftsperson",
+      "answer_letter": "A"
+    },
+    {
+      "number": 77,
+      "stem": "Which of the following is a component of Pre-Technical Studies?",
+      "options": [
+        "Foreign Language only",
+        "Technical Studies",
+        "Pure Mathematics only",
+        "Religious Education only"
+      ],
+      "correct": "Technical Studies",
+      "answer_letter": "B"
+    },
+    {
+      "number": 78,
+      "stem": "Which of the following is a component of Pre-Technical Studies — which option is LEAST appropriate?",
+      "options": [
+        "Technical Studies",
+        "Pure Mathematics only",
+        "Religious Education only",
+        "Foreign Language only"
+      ],
+      "correct": "Foreign Language only",
+      "answer_letter": "D"
+    },
+    {
+      "number": 79,
+      "stem": "pre-Technical Studies includes Technical Studies. What is its main focus?",
+      "options": [
+        "Practical skills, tools, materials and processes",
+        "Only memorizing dates",
+        "Only singing and drama",
+        "Only sports activities"
+      ],
+      "correct": "Practical skills, tools, materials and processes",
+      "answer_letter": "A"
+    },
+    {
+      "number": 80,
+      "stem": "pre-Technical Studies includes Technical Studies. What is its main focus — which option is LEAST appropriate?",
+      "options": [
+        "Only sports activities",
+        "Practical skills, tools, materials and processes",
+        "Only singing and drama",
+        "Only memorizing dates"
+      ],
+      "correct": "Only sports activities",
+      "answer_letter": "A"
+    }
+  ],
+  "section_b": [
+    {
+      "number": 1,
+      "stem": "State three reasons why schools teach Pre-Technical Studies. (3 marks)",
+      "marks": 3,
+      "model_answer": "a. Develop practical skills\nb. Promote safety and creativity\nc. Prepare for further training and careers"
+    },
+    {
+      "number": 2,
+      "stem": "Name two components of Pre-Technical Studies. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Technical Studies\nb. Computer Studies\nc. Business Studies (any two)"
+    },
+    {
+      "number": 3,
+      "stem": "Explain the term Pre-Technical Studies. (2 marks)",
+      "marks": 2,
+      "model_answer": "Integrated learning of technical, computer and business competencies at junior secondary level."
+    },
+    {
+      "number": 4,
+      "stem": "List any 2 careers linked to Pre-Technical Studies. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Engineer\nb. Entrepreneur"
+    },
+    {
+      "number": 5,
+      "stem": "List any 2 careers linked to Pre-Technical Studies. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Technician\nb. ICT specialist"
+    },
+    {
+      "number": 6,
+      "stem": "List any 2 careers linked to Pre-Technical Studies. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Craftsperson\nb. Electrician"
+    },
+    {
+      "number": 7,
+      "stem": "Explain key concepts in 1.1 Introduction to Pre-Technical Studies. (3 marks)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 8,
+      "stem": "List three facts learners should know about 1.1 Introduction to Pre-Technical Studies. (3 marks)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 9,
+      "stem": "Describe one practical activity for 1.1 Introduction to Pre-Technical Studies. (2 marks)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 10,
+      "stem": "State two assessment strategies for 1.1 Introduction to Pre-Technical Studies. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 11,
+      "stem": "Give two real-life applications of 1.1 Introduction to Pre-Technical Studies. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 12,
+      "stem": "Outline two safety practices related to 1.1 Introduction to Pre-Technical Studies. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 13,
+      "stem": "State three reasons why schools teach Pre-Technical Studies. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "a. Develop practical skills\nb. Promote safety and creativity\nc. Prepare for further training and careers"
+    },
+    {
+      "number": 14,
+      "stem": "Name two components of Pre-Technical Studies. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Technical Studies\nb. Computer Studies\nc. Business Studies (any two)"
+    },
+    {
+      "number": 15,
+      "stem": "Explain the term Pre-Technical Studies. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "Integrated learning of technical, computer and business competencies at junior secondary level."
+    },
+    {
+      "number": 16,
+      "stem": "List any 2 careers linked to Pre-Technical Studies. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Engineer\nb. Entrepreneur"
+    },
+    {
+      "number": 17,
+      "stem": "List any 2 careers linked to Pre-Technical Studies. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Technician\nb. ICT specialist"
+    },
+    {
+      "number": 18,
+      "stem": "List any 2 careers linked to Pre-Technical Studies. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Craftsperson\nb. Electrician"
+    },
+    {
+      "number": 19,
+      "stem": "Explain key concepts in 1.1 Introduction to Pre-Technical Studies. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 20,
+      "stem": "List three facts learners should know about 1.1 Introduction to Pre-Technical Studies. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 21,
+      "stem": "Describe one practical activity for 1.1 Introduction to Pre-Technical Studies. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 22,
+      "stem": "State two assessment strategies for 1.1 Introduction to Pre-Technical Studies. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 23,
+      "stem": "Give two real-life applications of 1.1 Introduction to Pre-Technical Studies. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 24,
+      "stem": "Outline two safety practices related to 1.1 Introduction to Pre-Technical Studies. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 25,
+      "stem": "State three reasons why schools teach Pre-Technical Studies. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "a. Develop practical skills\nb. Promote safety and creativity\nc. Prepare for further training and careers"
+    },
+    {
+      "number": 26,
+      "stem": "Name two components of Pre-Technical Studies. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Technical Studies\nb. Computer Studies\nc. Business Studies (any two)"
+    },
+    {
+      "number": 27,
+      "stem": "Explain the term Pre-Technical Studies. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "Integrated learning of technical, computer and business competencies at junior secondary level."
+    },
+    {
+      "number": 28,
+      "stem": "List any 2 careers linked to Pre-Technical Studies. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Engineer\nb. Entrepreneur"
+    },
+    {
+      "number": 29,
+      "stem": "List any 2 careers linked to Pre-Technical Studies. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Technician\nb. ICT specialist"
+    },
+    {
+      "number": 30,
+      "stem": "List any 2 careers linked to Pre-Technical Studies. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Craftsperson\nb. Electrician"
+    },
+    {
+      "number": 31,
+      "stem": "Explain key concepts in 1.1 Introduction to Pre-Technical Studies. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 32,
+      "stem": "List three facts learners should know about 1.1 Introduction to Pre-Technical Studies. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 33,
+      "stem": "Describe one practical activity for 1.1 Introduction to Pre-Technical Studies. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 34,
+      "stem": "State two assessment strategies for 1.1 Introduction to Pre-Technical Studies. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 35,
+      "stem": "Give two real-life applications of 1.1 Introduction to Pre-Technical Studies. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 36,
+      "stem": "Outline two safety practices related to 1.1 Introduction to Pre-Technical Studies. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 37,
+      "stem": "State three reasons why schools teach Pre-Technical Studies. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "a. Develop practical skills\nb. Promote safety and creativity\nc. Prepare for further training and careers"
+    },
+    {
+      "number": 38,
+      "stem": "Name two components of Pre-Technical Studies. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Technical Studies\nb. Computer Studies\nc. Business Studies (any two)"
+    },
+    {
+      "number": 39,
+      "stem": "Explain the term Pre-Technical Studies. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "Integrated learning of technical, computer and business competencies at junior secondary level."
+    },
+    {
+      "number": 40,
+      "stem": "List any 2 careers linked to Pre-Technical Studies. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Engineer\nb. Entrepreneur"
+    },
+    {
+      "number": 41,
+      "stem": "List any 2 careers linked to Pre-Technical Studies. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Technician\nb. ICT specialist"
+    },
+    {
+      "number": 42,
+      "stem": "List any 2 careers linked to Pre-Technical Studies. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Craftsperson\nb. Electrician"
+    },
+    {
+      "number": 43,
+      "stem": "Explain key concepts in 1.1 Introduction to Pre-Technical Studies. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 44,
+      "stem": "List three facts learners should know about 1.1 Introduction to Pre-Technical Studies. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 45,
+      "stem": "Describe one practical activity for 1.1 Introduction to Pre-Technical Studies. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    }
+  ]
+}

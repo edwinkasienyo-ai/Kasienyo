@@ -1,0 +1,517 @@
+/* IMIS Phase Next — rev290 (unified header row, bright hub toolbars, registration readability) */
+
+/* ── Single header meta row: welcome · clock · location · weather ── */
+.dashboard-header-meta,
+.imis-header__row--meta.dashboard-header-meta {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 0.35rem 1rem !important;
+  width: 100%;
+  min-width: 0;
+  padding: 2px 8px 4px;
+}
+
+#dashboardWelcomeLine {
+  flex: 0 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+#dashboardRuntimeClock,
+.imis-header__clock--inline {
+  flex: 0 0 auto;
+  font-size: 11.5px;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  font-family: ui-monospace, "Cascadia Mono", "Segoe UI Mono", monospace;
+  color: #cbd5e1;
+  white-space: nowrap;
+  min-width: 22ch;
+  letter-spacing: 0.01em;
+}
+
+#dashboardRuntimeLocation,
+.imis-header__location {
+  flex: 0 0 auto;
+  font-size: 10px;
+  font-weight: 600;
+  color: #e2e8f0;
+  white-space: nowrap;
+}
+
+#dashboardRuntimeWeather,
+.imis-header__weather--inline {
+  flex: 0 0 auto;
+  font-size: 10px;
+  font-weight: 600;
+  color: #fde68a;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+  white-space: nowrap;
+}
+
+.imis-header__install-app {
+  margin-left: auto;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid rgba(56, 189, 248, 0.55);
+  border-radius: 999px;
+  background: rgba(14, 116, 144, 0.35);
+  color: #e0f2fe;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.imis-header__install-app:hover {
+  background: rgba(14, 116, 144, 0.55);
+  border-color: #38bdf8;
+}
+
+.imis-install-app-banner,
+.imis-mobile-connect-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.55rem 0.85rem;
+  margin: 0 0 0.5rem;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+.imis-install-app-banner {
+  background: linear-gradient(135deg, #0e7490 0%, #0369a1 100%);
+  border: 1px solid #38bdf8;
+  color: #f0f9ff;
+}
+
+.imis-install-app-banner__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.imis-install-app-banner button,
+.imis-install-app-banner a {
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border-radius: 6px;
+  padding: 0.3rem 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.imis-install-app-banner .imis-install-dismiss {
+  background: transparent;
+  border-color: transparent;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.imis-install-confirm-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.55);
+  padding: 1rem;
+}
+.imis-install-confirm-modal__card {
+  width: min(420px, 100%);
+  background: #fff;
+  border: 1px solid #c9d8ea;
+  border-radius: 12px;
+  box-shadow: 0 16px 40px rgba(15, 56, 96, 0.22);
+  padding: 1.1rem 1.2rem;
+}
+.imis-install-confirm-modal__card h3 {
+  margin: 0 0 0.5rem;
+  color: #0f3860;
+}
+.imis-install-confirm-modal__card p {
+  margin: 0 0 1rem;
+  color: #334155;
+  font-size: 0.92rem;
+}
+.imis-install-confirm-modal__actions {
+  display: flex;
+  gap: 0.65rem;
+  justify-content: flex-end;
+}
+.imis-install-confirm-modal__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: none;
+  border-radius: 8px;
+  padding: 0.45rem 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.imis-install-confirm-modal__btn--yes {
+  background: #16a34a;
+  color: #fff;
+}
+.imis-install-confirm-modal__btn--no {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.search-scope-table--gold {
+  background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+  border: 1px solid #f59e0b;
+  border-radius: 10px;
+  padding: 0.65rem 0.75rem;
+}
+.search-scope-table--gold h4 {
+  color: #92400e;
+}
+.search-register-table-wrap .search-register-table th {
+  background: #fbbf24;
+  color: #0f3860;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.search-register-table-wrap .search-register-table td {
+  font-size: 11px;
+  white-space: nowrap;
+}
+.search-scope-note {
+  color: #92400e;
+}
+
+.imis-mobile-connect-banner {
+  background: #1e293b;
+  border: 1px solid #475569;
+  color: #e2e8f0;
+}
+
+.required-password-gate__submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.required-password-gate__field input.is-autofilled,
+.required-password-gate__field--readonly input[readonly] {
+  background: #f1f5f9;
+  color: #334155;
+  font-weight: 600;
+}
+
+.imis-header__search-stack .imis-header__runtime {
+  display: none !important;
+}
+
+/* ── Security hub — bright horizontal toolbar ── */
+.imis-hub-toolbar,
+.security-hub-toolbar {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 0.45rem !important;
+  width: 100% !important;
+  padding: 6px 0 !important;
+  margin: 0 0 0.35rem !important;
+  position: static !important;
+  clear: both;
+}
+
+.security-hub-shortcut,
+.imis-hub-toolbar .submodule-tab-chip,
+.security-hub-toolbar .submodule-tab-chip {
+  flex: 0 0 auto !important;
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 0.35rem !important;
+  min-height: 28px !important;
+  padding: 5px 10px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(251, 191, 36, 0.55) !important;
+  background: linear-gradient(145deg, #1e3a5f 0%, #0f2744 100%) !important;
+  color: #fef3c7 !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  cursor: pointer;
+  white-space: nowrap !important;
+  max-width: none !important;
+  height: auto !important;
+}
+
+.security-hub-shortcut:hover,
+.imis-hub-toolbar .submodule-tab-chip:hover,
+.security-hub-toolbar .submodule-tab-chip:hover {
+  border-color: #fcd34d !important;
+  background: linear-gradient(145deg, #234b73 0%, #163456 100%) !important;
+  color: #fff !important;
+}
+
+.security-hub-shortcut.is-active,
+.imis-hub-toolbar .submodule-tab-chip.is-active,
+.security-hub-toolbar .submodule-tab-chip.is-active {
+  background: linear-gradient(145deg, #fcd34d 0%, #f59e0b 100%) !important;
+  border-color: #d97706 !important;
+  color: #78350f !important;
+  box-shadow: 0 2px 8px rgba(217, 119, 6, 0.35) !important;
+}
+
+.security-hub-shortcut .submodule-tab-icon,
+.imis-hub-toolbar .submodule-tab-icon {
+  font-size: 12px;
+  line-height: 1;
+}
+
+.imis-hub-empty-hint {
+  margin: 0.25rem 0 0.5rem;
+  padding: 0;
+  font-size: 10px;
+  color: #94a3b8;
+  font-style: italic;
+  text-align: left;
+}
+
+.imis-security-submodule-prompt {
+  display: none !important;
+}
+
+/* Archives toolbar — same bright row treatment */
+.form-area > .submodule-tab-bar[data-hub="archives"],
+.form-area > .submodule-tab-bar:has([data-submodule-nav^="arch-"]) {
+  gap: 0.45rem !important;
+}
+
+.form-area > .submodule-tab-bar .submodule-tab-chip[data-submodule-nav^="arch-"],
+.form-area > .submodule-tab-bar .submodule-tab-chip[data-submodule-nav^="sec-"] {
+  border: 1px solid rgba(251, 191, 36, 0.5) !important;
+  background: linear-gradient(145deg, #1e3a5f, #0f2744) !important;
+  color: #fef3c7 !important;
+  font-weight: 700 !important;
+}
+
+.form-area > .submodule-tab-bar .submodule-tab-chip.is-active {
+  background: linear-gradient(145deg, #fcd34d, #f59e0b) !important;
+  color: #78350f !important;
+}
+
+/* Recycle / archive action toolbar */
+.archive-restore-hub__actions.imis-toolbar-row {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  gap: 0.5rem !important;
+  padding: 6px 0 !important;
+  border-bottom: 1px solid rgba(251, 191, 36, 0.25);
+  margin-bottom: 0.65rem;
+}
+
+.archive-restore-hub__actions .ax-btn {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 0.35rem !important;
+  min-height: 28px !important;
+  padding: 5px 12px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(251, 191, 36, 0.45) !important;
+  background: linear-gradient(145deg, #1e3a5f, #0f2744) !important;
+  color: #fef3c7 !important;
+  font-weight: 700 !important;
+  font-size: 11px !important;
+}
+
+.archive-restore-hub__actions .ax-btn:hover {
+  border-color: #fcd34d !important;
+  color: #fff !important;
+}
+
+/* ── Users module — brighter headers, horizontal scope toggle ── */
+.sec-users-hub__toolbar {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 0.5rem 0.75rem !important;
+  width: 100%;
+  margin-bottom: 0.5rem;
+}
+
+.sec-users-scope-toggle {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  gap: 0.35rem !important;
+  flex: 0 0 auto !important;
+}
+
+.sec-users-scope-toggle button {
+  min-height: 28px !important;
+  padding: 5px 12px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(251, 191, 36, 0.45) !important;
+  background: linear-gradient(145deg, #1e3a5f, #0f2744) !important;
+  color: #fef3c7 !important;
+  font-weight: 700 !important;
+  font-size: 11px !important;
+}
+
+.sec-users-scope-toggle button.is-active {
+  background: linear-gradient(145deg, #fcd34d, #f59e0b) !important;
+  border-color: #d97706 !important;
+  color: #78350f !important;
+}
+
+.sec-users-panel h4 {
+  color: #fcd34d !important;
+  font-weight: 700;
+}
+
+.sec-users-table th {
+  background: linear-gradient(180deg, #1e3a5f, #0f2744) !important;
+  color: #fef3c7 !important;
+  font-weight: 700 !important;
+  border-bottom: 1px solid rgba(251, 191, 36, 0.35) !important;
+}
+
+.sec-users-table td {
+  color: #1e293b;
+}
+
+.sec-users-panel--active,
+.sec-users-panel--previous {
+  background: #f8fafc;
+  border: 1px solid rgba(251, 191, 36, 0.35);
+}
+
+.sec-users-institution-pick {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 11px;
+  color: #e2e8f0;
+  flex: 0 1 auto;
+}
+
+.sec-users-institution-pick select {
+  min-height: 28px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  background: #fff;
+  color: #0f172a;
+  font-size: 11px;
+}
+
+/* ── Institution registration — readable on dark panels ── */
+.registration-compact-card,
+.register-section-compact,
+#registrationInstitutionSection,
+#registrationDeveloperSection,
+#registrationHoiAdminSection,
+#registrationUserSection {
+  color: #e8eef5;
+}
+
+.registration-compact-card .section-card-header h3,
+.register-section-compact .section-card-header h3,
+.registration-compact-card h3,
+.register-section-compact h3 {
+  color: #fcd34d !important;
+}
+
+.registration-compact-card label,
+.register-section-compact label,
+.reg-field label,
+.registration-compact-card .reg-field label {
+  color: #e8eef5 !important;
+}
+
+.registration-compact-card input,
+.registration-compact-card select,
+.registration-compact-card textarea,
+.register-section-compact input,
+.register-section-compact select,
+.register-section-compact textarea,
+.reg-field input,
+.reg-field select,
+.reg-field textarea {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #94a3b8 !important;
+}
+
+.registration-compact-card .small-note,
+.register-section-compact .small-note {
+  color: #cbd5e1 !important;
+}
+
+.reg-profile-candidates-host--before-register {
+  margin: 0.75rem 0 0.5rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.35);
+}
+
+.reg-profile-candidate-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 0.35rem 0.75rem;
+  max-height: 220px;
+  overflow-y: auto;
+  margin-top: 0.5rem;
+}
+
+.reg-profile-candidate-item {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  color: #e2e8f0;
+  cursor: pointer;
+}
+
+.reg-profile-candidate-item span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Institution welcome meta — institution name, code, role (rev404 restore) */
+.imis-header__welcome-meta--visible,
+#dashboardWelcomeMeta.imis-header__welcome-meta--visible {
+  display: inline-flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.55rem;
+  max-width: 100%;
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--imis-header-welcome-meta, #d4af37);
+}
+.imis-header__welcome-inst {
+  font-weight: 700;
+  color: var(--imis-header-welcome-inst, #f5d76e);
+}
+.imis-header__welcome-code {
+  font-weight: 600;
+  opacity: 0.92;
+}
+.imis-header__welcome-role {
+  font-weight: 600;
+}

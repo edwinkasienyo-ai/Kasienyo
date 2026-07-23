@@ -1,0 +1,137 @@
+/* IMIS phase-next rev293 — progression, inactive learners, biometric wizard, vacancies */
+
+.imis-progression-panel .imis-progression-table select {
+  min-width: 140px;
+}
+
+.imis-inactive-row--alumni {
+  background: rgba(234, 179, 8, 0.12);
+}
+
+.imis-inactive-row--deceased {
+  background: rgba(100, 116, 139, 0.14);
+}
+
+.imis-inactive-row--transferred {
+  background: rgba(37, 99, 235, 0.1);
+}
+
+.imis-inactive-row--deserter {
+  background: rgba(234, 88, 12, 0.12);
+}
+
+.imis-status-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.imis-status-badge--alumni {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.imis-status-badge--deceased {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.imis-status-badge--transferred {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.imis-status-badge--deserter {
+  background: #ffedd5;
+  color: #c2410c;
+}
+
+.imis-biometric-wizard {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px dashed rgba(15, 56, 96, 0.25);
+  border-radius: 8px;
+}
+
+.imis-biometric-wizard__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.imis-biometric-wizard__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 56, 96, 0.2);
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.imis-biometric-wizard__pill input {
+  margin: 0;
+}
+
+.imis-biometric-wizard__panels[hidden] {
+  display: none !important;
+}
+
+.imis-biometric-wizard__step {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(15, 56, 96, 0.1);
+}
+
+.imis-vacancies-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.imis-vacancies-kpi {
+  padding: 14px;
+  border-radius: 10px;
+  background: rgba(34, 182, 255, 0.08);
+  border: 1px solid rgba(34, 182, 255, 0.2);
+  text-align: center;
+}
+
+.imis-vacancies-kpi__value {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #0f3860;
+}
+
+.imis-vacancies-kpi__label {
+  font-size: 0.82rem;
+  color: #475569;
+}
+
+.imis-vacancies-form {
+  margin-bottom: 12px;
+}
+
+.imis-vacancies-letter-output {
+  margin-top: 12px;
+  padding: 12px;
+  background: #f8fafc;
+  border-radius: 8px;
+  max-height: 280px;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+
+.imis-demo-toolbar {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

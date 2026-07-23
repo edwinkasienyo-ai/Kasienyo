@@ -246,8 +246,10 @@ function _initRedisIfNeeded() {
     // Lazy require so installs without Redis still boot.
     const { Queue, Worker } = require("bullmq");
     const Redis = require("ioredis");
-    const url = process.env.REDIS_URL || "redis://127.0.0.1:6379";
+    const url = String(process.env.REDIS_URL || "").trim();
+    if (!url || /^redis:\/\/redis([/:]|$)/i.test(url)) return null;
     _redisConnection = new Redis(url, { maxRetriesPerRequest: null });
+    _redisConnection.on("error", () => {});
     const queueName = process.env.AI_QUEUE_NAME || "imis-ai";
     _redisQueue = new Queue(queueName, { connection: _redisConnection });
     _redisWorker = new Worker(queueName, async (job) => {

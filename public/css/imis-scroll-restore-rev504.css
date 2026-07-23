@@ -1,0 +1,219 @@
+/**
+ * IMIS scroll restoration — rev504
+ * Restores visible vertical/horizontal scrollbars across dashboard and exam sub-modules.
+ */
+
+:root {
+  --imis-scroll-thumb: #64748b;
+  --imis-scroll-track: #e2e8f0;
+  --imis-scroll-max-h: min(72vh, 560px);
+}
+
+/* ── Dashboard flex scroll chain ── */
+body.dashboard-page {
+  overflow: hidden;
+}
+
+body.dashboard-page #imis-fit-shell {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+body.dashboard-page > .app-shell.imis-workspace,
+body.dashboard-page #imis-fit-shell > .app-shell.imis-workspace {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+body.dashboard-page .main-content.imis-main {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-gutter: stable;
+}
+
+body.dashboard-page .form-area,
+body.dashboard-page #formArea,
+body.dashboard-page .table-area,
+body.dashboard-page .dashboard-table-wrap,
+body.dashboard-page .imis-exam-phase-module,
+body.dashboard-page .imis-module-workspace,
+body.dashboard-page .hub-modern-panel {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+/* ── Shared scrollable panels (exam + CRUD tables) ── */
+.ex-wf-table-scroll,
+.ex-wf-mod-sheet-wrap,
+.ex-wf-marks-sheet-wrap,
+.ex-wf-tt-scroll-wrap,
+.imis-table-scroll,
+.dashboard-page .table-area,
+.dashboard-page table.ex-table {
+  scrollbar-width: thin;
+  scrollbar-gutter: stable;
+}
+
+.ex-wf-table-scroll,
+.ex-wf-mod-sheet-wrap,
+.ex-wf-marks-sheet-wrap {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  max-height: var(--imis-scroll-max-h);
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+  overscroll-behavior: contain;
+  border: 1px solid rgba(13, 94, 110, 0.18);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.ex-wf-mod-sheet-wrap {
+  border-color: rgba(124, 58, 237, 0.22);
+}
+
+.ex-wf-table-scroll::-webkit-scrollbar,
+.ex-wf-mod-sheet-wrap::-webkit-scrollbar,
+.ex-wf-marks-sheet-wrap::-webkit-scrollbar,
+body.dashboard-page .main-content.imis-main::-webkit-scrollbar,
+body.dashboard-page .sidebar-scroll::-webkit-scrollbar {
+  width: 16px;
+  height: 16px;
+}
+
+.ex-wf-table-scroll::-webkit-scrollbar-thumb,
+.ex-wf-mod-sheet-wrap::-webkit-scrollbar-thumb,
+.ex-wf-marks-sheet-wrap::-webkit-scrollbar-thumb,
+body.dashboard-page .main-content.imis-main::-webkit-scrollbar-thumb,
+body.dashboard-page .sidebar-scroll::-webkit-scrollbar-thumb {
+  background: var(--imis-scroll-thumb);
+  border-radius: 999px;
+  border: 2px solid var(--imis-scroll-track);
+}
+
+.ex-wf-table-scroll::-webkit-scrollbar-track,
+.ex-wf-mod-sheet-wrap::-webkit-scrollbar-track,
+.ex-wf-marks-sheet-wrap::-webkit-scrollbar-track,
+body.dashboard-page .main-content.imis-main::-webkit-scrollbar-track,
+body.dashboard-page .sidebar-scroll::-webkit-scrollbar-track {
+  background: var(--imis-scroll-track);
+}
+
+.ex-wf-mod-sheet,
+.ex-wf-marks-sheet,
+.ex-wf-merit-sheet {
+  min-width: max-content;
+}
+
+/* Dual horizontal scroll — top track + top/bottom arrow bars (marks entry & moderation) */
+.ex-wf-sheet-scroll-zone {
+  width: 100%;
+  max-width: 100%;
+  margin-top: 0.75rem;
+}
+
+.ex-wf-sheet-scroll-zone .ex-wf-marks-sheet-wrap,
+.ex-wf-sheet-scroll-zone .ex-wf-mod-sheet-wrap {
+  margin-top: 0;
+  touch-action: pan-x pan-y;
+  overscroll-behavior: contain;
+}
+
+.ex-wf-sheet-hscroll-top {
+  overflow-x: auto;
+  overflow-y: hidden;
+  height: 14px;
+  margin-bottom: 2px;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ex-wf-sheet-hscroll-top.is-hidden {
+  display: none;
+}
+
+.ex-wf-sheet-hscroll-top-spacer {
+  height: 1px;
+}
+
+.ex-wf-sheet-hscroll-top::-webkit-scrollbar,
+.ex-wf-sheet-scroll-zone .ex-wf-marks-sheet-wrap::-webkit-scrollbar,
+.ex-wf-sheet-scroll-zone .ex-wf-mod-sheet-wrap::-webkit-scrollbar {
+  height: 16px;
+}
+
+.ex-wf-sheet-scroll-bar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 3px 0;
+}
+
+.ex-wf-sheet-scroll-bar.is-hidden {
+  display: none;
+}
+
+.ex-wf-sheet-scroll-bar--top {
+  margin-bottom: 2px;
+}
+
+.ex-wf-sheet-scroll-bar--bottom {
+  margin-top: 4px;
+}
+
+.ex-wf-sheet-scroll-btn {
+  border: 1px solid rgba(13, 94, 110, 0.35);
+  background: linear-gradient(180deg, #f0fdfa, #ccfbf1);
+  color: #0d5e6e;
+  font-weight: 700;
+  font-size: 0.72rem;
+  padding: 0.22rem 0.55rem;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ex-wf-sheet-scroll-btn:hover {
+  background: linear-gradient(180deg, #ccfbf1, #99f6e4);
+}
+
+.ex-wf-sheet-scroll-zone .ex-wf-mod-sheet-wrap {
+  border-color: rgba(124, 58, 237, 0.22);
+}
+
+.ex-wf-sheet-scroll-zone .ex-wf-sheet-scroll-btn {
+  border-color: rgba(124, 58, 237, 0.35);
+  background: linear-gradient(180deg, #faf5ff, #ede9fe);
+  color: #6d28d9;
+}
+
+.ex-wf-sheet-scroll-zone:has(.ex-wf-marks-sheet-wrap) .ex-wf-sheet-scroll-btn {
+  border-color: rgba(13, 94, 110, 0.35);
+  background: linear-gradient(180deg, #f0fdfa, #ccfbf1);
+  color: #0d5e6e;
+}
+
+/* ── Mobile scaled dashboard: allow scroll inside fit shell ── */
+html.imis-mobile-fit body.dashboard-page #imis-fit-shell {
+  overflow: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+html.imis-mobile-fit body.dashboard-page .main-content.imis-main {
+  overflow-y: auto !important;
+}

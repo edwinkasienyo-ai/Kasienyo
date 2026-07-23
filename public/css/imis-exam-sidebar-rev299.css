@@ -1,0 +1,107 @@
+/**
+ * IMIS Examination & Assessment — compact sidebar (rev299).
+ * Fixed width, 16px icons, no overlap, mobile drawer safe.
+ */
+.dashboard-page .sidebar-submodule-list[data-parent-module="system-cbc-editor"] {
+  max-height: min(62vh, 520px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: auto;
+  padding-left: 4px;
+  padding-right: 2px;
+}
+
+.dashboard-page .sidebar-submodule-list[data-parent-module="system-cbc-editor"]::-webkit-scrollbar {
+  width: 16px;
+}
+
+.dashboard-page .sidebar-submodule-list[data-parent-module="system-cbc-editor"] .sidebar-submodule-divider {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fbbf24;
+  padding: 8px 8px 4px;
+  margin-top: 4px;
+  border-left: 2px solid rgba(251, 191, 36, 0.45);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dashboard-page .sidebar-submodule-list[data-parent-module="system-cbc-editor"] .sidebar-submodule-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 30px;
+  padding: 6px 10px 6px 8px;
+  margin-bottom: 2px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-transform: uppercase;
+  text-align: left;
+  border-radius: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dashboard-page .sidebar-submodule-list[data-parent-module="system-cbc-editor"] .sidebar-submodule-btn .imis-submodule-icon {
+  flex: 0 0 16px;
+  width: 16px;
+  min-width: 16px;
+  height: 16px;
+  font-size: 11px;
+  line-height: 16px;
+  text-align: center;
+  color: #fbbf24;
+  opacity: 0.95;
+}
+
+.dashboard-page .sidebar-submodule-list[data-parent-module="system-cbc-editor"] .sidebar-submodule-btn__label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dashboard-page .sidebar-submodule-list[data-parent-module="system-cbc-editor"] .sidebar-submodule-btn.active,
+.dashboard-page .sidebar-submodule-list[data-parent-module="system-cbc-editor"] .sidebar-submodule-btn:hover {
+  background: rgba(251, 191, 36, 0.14);
+}
+
+.dashboard-page #enterpriseSidebarNav.sidebar-scroll {
+  overflow-anchor: none;
+}
+
+@media (max-width: 1024px) {
+  .dashboard-page.sidebar-open #enterpriseSidebarNav.sidebar-scroll {
+    width: min(92vw, 280px);
+    max-width: 280px;
+  }
+
+  .dashboard-page .sidebar-submodule-list[data-parent-module="system-cbc-editor"] {
+    max-height: none;
+  }
+}
+
+.dashboard-page.sidebar-collapsed .sidebar-submodule-list[data-parent-module="system-cbc-editor"] .sidebar-submodule-btn__label {
+  display: none;
+}
+
+.dashboard-page.sidebar-collapsed .sidebar-submodule-list[data-parent-module="system-cbc-editor"] .sidebar-submodule-btn {
+  justify-content: center;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+.dashboard-page.sidebar-collapsed .sidebar-submodule-list[data-parent-module="system-cbc-editor"] .sidebar-submodule-divider {
+  font-size: 0;
+  padding: 4px 0;
+  border-left-width: 0;
+  border-top: 1px solid rgba(251, 191, 36, 0.35);
+}

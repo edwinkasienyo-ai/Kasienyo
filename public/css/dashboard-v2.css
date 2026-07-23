@@ -1,0 +1,149 @@
+/* IMIS Dashboard V2 — component layer (spec v2.0) */
+/* Fonts: use system stack (CSP-safe). Rajdhani optional when fonts.googleapis.com allowed. */
+.imis-v2-dashboard { font-family: 'Segoe UI', Rajdhani, 'Inter', sans-serif; color: #c8d8e8 !important; min-height: 360px; }
+
+#dashboardTopArea { background: transparent !important; min-height: 200px; }
+#dashboardTopArea .imis-dashboard-panel { background: transparent !important; width: 100%; }
+#dashboardTopArea .imis-v2-dashboard { width: 100%; border-radius: 12px; overflow: hidden; }
+#dashboardTopArea .imis-v2-dashboard--parent { background: #1a5276 !important; }
+#dashboardTopArea .imis-v2-dashboard--teacher { background: #0d3040 !important; }
+#dashboardTopArea .imis-v2-dashboard--institution { background: #0f3860 !important; }
+#dashboardTopArea .imis-v2-dashboard--enterprise { background: #050810 !important; }
+#dashboardTopArea .imis-v2-dashboard .imis-dash-body { background: transparent !important; color: #c8d8e8 !important; }
+#dashboardTopArea .imis-v2-dashboard .imis-v2-card,
+#dashboardTopArea .imis-v2-dashboard .imis-card { background: rgba(0,0,0,0.22) !important; color: #c8d8e8 !important; border: 1px solid rgba(255,255,255,0.08); }
+#dashboardTopArea .imis-v2-dashboard .imis-chart-wrap { min-height: 80px; position: relative; }
+#dashboardTopArea .imis-v2-dashboard canvas { max-width: 100%; }
+
+.imis-v2-pending {
+  font-size: 10px; line-height: 1.45; color: #8ab4cc;
+  background: rgba(255,255,255,0.04); border: 1px dashed rgba(255,255,255,0.12);
+  border-radius: 6px; padding: 8px 10px; margin: 4px 0;
+}
+.imis-v2-pending strong { color: #c8d8e8; }
+.imis-v2-pending em { color: #f5d060; font-style: normal; }
+
+.imis-v2-kpi-row-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 8px; }
+@media (max-width: 1199px) { .imis-v2-kpi-row-6 { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 768px) { .imis-v2-kpi-row-6 { grid-template-columns: repeat(2, 1fr); } }
+
+
+.imis-v2-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.imis-v2-header__title { font-size: 15px !important; font-weight: 700 !important; }
+.imis-v2-header__sub { font-size: 11px !important; color: #8ab4cc !important; opacity: 1 !important; }
+.imis-v2-header__right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+.imis-v2-clock {
+  font-family: 'Rajdhani', monospace;
+  font-size: 14px; font-weight: 600; color: #f5d060;
+  background: rgba(245,208,96,0.08);
+  border: 1px solid rgba(245,208,96,0.25);
+  border-radius: 6px; padding: 4px 10px;
+  letter-spacing: 0.08em; font-variant-numeric: tabular-nums;
+  min-width: 90px; text-align: center;
+}
+.imis-v2-build { background: rgba(255,255,255,0.08) !important; color: #8ab4cc !important; font-size: 9px !important; }
+
+.imis-v2-search-wrap { position: relative; }
+.imis-v2-search {
+  width: 240px; background: rgba(10,16,32,0.8);
+  border: 1px solid rgba(212,175,55,0.5); border-radius: 6px;
+  padding: 6px 12px 6px 32px; color: #ffffff; font-size: 11px; outline: none;
+}
+.imis-v2-search__icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: #8ab4cc; font-size: 11px; pointer-events: none; }
+.imis-v2-search-results {
+  position: absolute; top: calc(100% + 4px); left: 0; width: 320px; max-height: 240px;
+  overflow-y: auto; background: #0a1020; border: 1px solid rgba(212,175,55,0.35);
+  border-radius: 6px; z-index: 1000; box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+}
+.imis-v2-search-item {
+  display: block; width: 100%; text-align: left; border: none; background: transparent;
+  padding: 8px 12px; cursor: pointer; border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.imis-v2-search-item:hover { background: rgba(212,175,55,0.08); }
+.imis-v2-search-item__code { font-size: 11px; font-weight: 600; color: #f5d060; }
+.imis-v2-search-item__name { font-size: 11px; color: #c8d8e8; }
+.imis-v2-search-item__meta { font-size: 10px; color: #8ab4cc; }
+.imis-v2-search-empty { padding: 12px; font-size: 11px; color: #8ab4cc; }
+
+.imis-v2-kpi { cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; }
+.imis-v2-kpi:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(0,0,0,0.3); }
+.imis-v2-kpi__label { font-size: 11px; color: #8ab4cc; font-weight: 500; letter-spacing: 0.04em; display: flex; align-items: center; gap: 5px; margin-bottom: 6px; }
+.imis-v2-kpi__value { font-size: 28px !important; font-weight: 700 !important; color: #ffffff !important; line-height: 1; font-family: 'Rajdhani', sans-serif; }
+.imis-v2-kpi__sub { font-size: 10px !important; color: #8ab4cc !important; margin-top: 3px !important; opacity: 1 !important; }
+.imis-v2-kpi__trend { font-size: 10px; margin-top: 2px; }
+
+.imis-v2-cockpit { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.imis-v2-cockpit__zone { border-radius: 0 6px 6px 0; padding: 8px 12px; }
+.imis-v2-cockpit__zone--red { background: rgba(239,68,68,0.08); border-left: 4px solid #ef4444; }
+.imis-v2-cockpit__zone--amber { background: rgba(245,158,11,0.08); border-left: 4px solid #f59e0b; }
+.imis-v2-cockpit__zone--green { background: rgba(34,197,94,0.08); border-left: 4px solid #22c55e; }
+.imis-v2-cockpit__title { font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 5px; }
+.imis-v2-cockpit__zone--red .imis-v2-cockpit__title { color: #ff7070; }
+.imis-v2-cockpit__zone--amber .imis-v2-cockpit__title { color: #ffbb45; }
+.imis-v2-cockpit__zone--green .imis-v2-cockpit__title { color: #6ee89a; }
+.imis-v2-cockpit__item { font-size: 10px; padding: 2px 0; display: flex; gap: 5px; align-items: flex-start; }
+.imis-v2-cockpit__time { margin-left: auto; color: #8ab4cc; font-size: 9px; }
+
+.imis-v2-priorities { display: flex; gap: 8px; overflow-x: auto; padding: 6px 0; margin-bottom: 10px; }
+.imis-v2-priority {
+  background: rgba(212,175,55,0.1); border: 1px solid rgba(212,175,55,0.25);
+  border-radius: 6px; padding: 5px 10px; cursor: pointer; white-space: nowrap;
+  font-size: 10px; color: #c8d8e8; display: flex; align-items: center; gap: 5px;
+}
+.imis-v2-priority__num {
+  background: #d4af37; color: #0a1020; border-radius: 50%;
+  width: 16px; height: 16px; display: inline-flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 700;
+}
+
+.imis-v2-section-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 14px; background: rgba(0,0,0,0.2);
+  border-left: 4px solid #d4af37; border-radius: 4px; margin: 10px 0 8px; cursor: pointer;
+}
+.imis-v2-section-header__left { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: #ffffff; letter-spacing: 0.04em; }
+.imis-v2-section-chevron { color: #8ab4cc; font-size: 11px; transition: transform 0.2s; }
+.imis-v2-section-chevron--closed { transform: rotate(-90deg); }
+.imis-v2-section-body { margin-bottom: 10px; }
+
+.imis-v2-progress { display: flex; align-items: center; gap: 8px; }
+.imis-v2-progress__track { flex: 1; background: rgba(255,255,255,0.08); border-radius: 4px; height: 6px; overflow: hidden; }
+.imis-v2-progress__fill { height: 6px; border-radius: 4px; transition: width 0.6s ease; }
+.imis-v2-progress__pct { font-size: 10px; font-weight: 600; color: #ffffff; min-width: 32px; text-align: right; }
+
+.imis-v2-workqueue__grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.imis-v2-workqueue__col { background: rgba(0,0,0,0.15); border-radius: 6px; padding: 8px; min-height: 120px; }
+.imis-v2-workqueue__col-title { font-size: 10px; font-weight: 600; color: #c8d8e8; margin-bottom: 6px; text-transform: uppercase; }
+.imis-v2-badge { background: #ef4444; color: #fff; border-radius: 10px; padding: 1px 6px; font-size: 9px; margin-left: 4px; }
+
+.imis-v2-ai { background: rgba(139,92,246,0.05) !important; border: 1px solid rgba(139,92,246,0.15); }
+
+.imis-v2-ent-toolbar {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  padding: 8px 12px; background: rgba(0,0,0,0.25); border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.imis-v2-ent-picker { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; flex: 1; }
+.imis-v2-ent-picker label { font-size: 11px; color: #8ab4cc; }
+.imis-v2-ent-picker select,
+.imis-v2-ent-picker input[type="search"] {
+  background: rgba(10,16,32,0.8); border: 1px solid rgba(212,175,55,0.35);
+  border-radius: 6px; padding: 6px 10px; color: #ffffff; font-size: 11px;
+}
+.imis-v2-ent-picker select { min-width: 220px; max-width: 360px; }
+.imis-v2-ent-picker input[type="search"] { width: 180px; }
+
+#dashboardTopArea .imis-v2-dashboard .imis-card-title { color: #f5d060 !important; font-size: 12px !important; font-weight: 600 !important; letter-spacing: 0.06em; text-transform: uppercase; }
+#dashboardTopArea .imis-v2-dashboard .imis-kpi-value { font-size: 28px !important; color: #ffffff !important; }
+#dashboardTopArea .imis-v2-dashboard .imis-kpi-label { color: #c8d8e8 !important; font-size: 11px !important; }
+#dashboardTopArea .imis-v2-dashboard .stat-label { color: #c8d8e8 !important; }
+#dashboardTopArea .imis-v2-dashboard .stat-value { color: #ffffff !important; }
+
+@media (max-width: 1199px) {
+  .imis-v2-cockpit { grid-template-columns: 1fr; }
+  .imis-v2-workqueue__grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  .imis-v2-workqueue__grid { grid-template-columns: 1fr; }
+  .imis-v2-kpi__value { font-size: 22px !important; }
+}

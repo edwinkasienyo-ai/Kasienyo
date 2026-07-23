@@ -50,7 +50,7 @@ const COUNTIES = [
 
 const INSTITUTION_CATEGORIES = [
   { code: "P", label: "Primary" },
-  { code: "PJ", label: "Primary/Junior" },
+  { code: "CS", label: "Comprehensive School" },
   { code: "JS", label: "Junior Secondary" },
   { code: "SS", label: "Senior Secondary" }
 ];

@@ -1,0 +1,5182 @@
+
+
+IMIS
+
+Integrated Management Information System
+
+
+
+EXAMINATION & ASSESSMENT MODULE
+
+
+
+COMPLETE INTERIOR SPECIFICATION · FULL UI DESIGN · CURSOR IMPLEMENTATION INSTRUCTIONS
+
+
+
+88
+
+Submodules
+
+10
+
+Categories
+
+35
+
+DB Tables
+
+6
+
+Implementation Phases
+
+
+
+Edwin Onyango-Mwendegu Enterprise Limited  ·  Super System Developer  ·  Rev 300  ·  June 2026
+
+
+
+§0
+
+ARCHITECTURE MANIFESTO — READ BEFORE TOUCHING CODE
+
+Every rule here is non-negotiable and supersedes all existing implementations
+
+
+
+The Pipeline Law
+
+The entire Examination & Assessment module is ONE continuous pipeline. No submodule operates alone.
+
+  Dashboard ──► Exam Registration ──► Exam Planning ──► Timetabling
+
+       ──► Room & Seating ──► Invigilation ──► Exam Administration
+
+       ──► Exam Generation ──► Attendance ──► Marking
+
+       ──► Moderation ──► Verification ──► Results Processing
+
+       ──► Gradebook ──► Report Cards ──► Communication
+
+       ──► Analytics ──► Archives
+
+ 
+
+  Every module MUST expose these properties:
+
+  {
+
+    upstreamDeps:   string[],   // IDs of modules that must complete first
+
+    downstreamDeps: string[],   // IDs of modules this feeds into
+
+    workflowStatus: 'DRAFT' | 'SUBMITTED' | 'MODERATED' | 'VERIFIED' | 'RELEASED',
+
+    approvalStage:  'TEACHER' | 'HOD' | 'DEPUTY' | 'PRINCIPAL' | 'PUBLISHED',
+
+    institutionId:  string,     // MANDATORY on every DB record and API call
+
+  }
+
+
+
+The Layout Law — Enterprise Horizontal Workspace
+
+• ALL cards, KPIs, widgets, charts, panels MUST be horizontal-first — NEVER stacked vertically
+
+• Card-to-card gap: ≤ 0.35rem | Section-to-section gap: ≤ 0.5rem | Card padding: 8–10px
+
+• Desktop: 6–8 KPI cards per row | Laptop: 4–6 | Tablet: 2–4 | Mobile: 1–2
+
+• Analytics charts ALWAYS side-by-side: [Chart 1] [Chart 2] [Chart 3] [Chart 4] on one row
+
+• Approval chain ALWAYS horizontal: Teacher → HoD → Deputy → Principal with live status badges
+
+• Filters ALWAYS horizontal above tables: [Year][Term][Grade][Stream][Subject][Search][Export]
+
+• Every major workspace = 3 panels: LEFT (metadata/config) | CENTER (main work) | RIGHT (preview/approval)
+
+• Style reference: Microsoft Dynamics · SAP Fiori · Oracle Enterprise Suite · Power BI
+
+
+
+The Zero-Empty-Space Law
+
+• ZERO large vertical gaps, ZERO empty containers, ZERO oversized headers
+
+• All KPI cards on ONE horizontal row before wrapping — never [Card] on its own line
+
+• Every screen dense, informative, operational at all times
+
+• Demo data fallback: every dashboard shows realistic Kenyan school data when no live data
+
+
+
+The AI Law
+
+• AI outputs MUST NEVER auto-publish — every output requires explicit human approval
+
+• AI suggestions display with PENDING badge until approved by correct role
+
+• Human-in-the-loop is mandatory for: marks, comments, results, interventions, blueprints
+
+
+
+The Security Law
+
+• institution_id on EVERY database record and EVERY API call — no exceptions
+
+• Approval chain CANNOT be skipped: Teacher → HoD → Deputy → Principal (in sequence)
+
+• Results cannot be published while Data Validation Engine has blocking errors
+
+• Script repository audit logs EVERY access (view, print, download, restore)
+
+
+
+§1
+
+NAVIGATION SYSTEM REBUILD
+
+Two-level categorised nav replacing the current flat 18-tab chip bar
+
+
+
+Current State → Target State
+
+Current nav
+
+Flat single-level chip bar with 18 tabs — no grouping, no icons
+
+Target nav
+
+2-level system: 10 Category buttons (top bar) + sub-chips per category
+
+File to modify
+
+public/dashboard.js — replace tabDefs array + add EXAM_NAV_CATEGORIES
+
+CSS file
+
+public/css/imis-dashboard-intel-rev270.css — append (never overwrite)
+
+Zero deletions
+
+All 18 existing tabs preserved and remapped into their spec categories
+
+
+
+Two-Level Navigation UI Design
+
+⬛ IMIS — Examination & Assessment Module — Navigation Shell
+
+▓ 📊 Dashboard
+
+▓ 📅 Exam Planning
+
+▓ ✏ Exam Creation
+
+▓ ✍ Marking
+
+▓ 📊 Results
+
+▓ 🌿 CBC
+
+▓ 📣 Comms
+
+▓ 📈 Analytics
+
+▓ 🤖 AI Intel
+
+▓ 🗄 Archives
+
+[Dashboard][Cmd Center][Achievement Lvls][CBC Competency][Exam Analytics Dash][Assessment Analytics Dash]
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+
+
+Category 1 — Dashboard (6 submodules)
+
+{ id:'cat-dashboard', label:'📊 Dashboard', tabs:[
+
+  { id:'dashboard',                      label:'Dashboard',                icon:'🏛', users:'Principal, DoS, HoD, ICT' },
+
+  { id:'exam-command-center',             label:'Command Center',           icon:'⚡', users:'Principal, Deputy' },
+
+  { id:'outcome-engine',                  label:'Achievement Levels',       icon:'🎯', users:'Principal, DoS, HoD' },
+
+  { id:'cbc-competency-dashboard',        label:'CBC Competency',           icon:'📋', users:'Principal, DoS, Teachers' },
+
+  { id:'examination-analytics-dashboard', label:'Exam Analytics Dash',     icon:'📈', users:'Principal, DoS, HoD' },
+
+  { id:'assessment-analytics-dashboard',  label:'Assessment Analytics',    icon:'📉', users:'Principal, DoS, Teachers' },
+
+]}
+
+Category 2 — Exam Planning (8 submodules)
+
+{ id:'cat-planning', label:'📅 Exam Planning', tabs:[
+
+  { id:'exam-registration',    label:'Exam Registration',    icon:'📝' },
+
+  { id:'exam-planning',        label:'Exam Planning',        icon:'🗓' },
+
+  { id:'exam-timetabling',     label:'Timetabling',          icon:'⏰' },
+
+  { id:'room-seating',         label:'Room & Seating',       icon:'🪑' },
+
+  { id:'invigilation',         label:'Invigilation',         icon:'👁' },
+
+  { id:'exam-administration',  label:'Administration',       icon:'⚙' },
+
+  { id:'exam-malpractice',     label:'Malpractice',          icon:'⚠' },
+
+  { id:'assessment-calendar',  label:'Assessment Calendar',  icon:'📆' },
+
+]}
+
+Category 3 — Exam Creation (12 submodules)
+
+{ id:'cat-creation', label:'✏ Exam Creation', tabs:[
+
+  { id:'assessment-factory',              label:'Assessment Factory',       icon:'🏭' },
+
+  { id:'exam-generation',                 label:'Exam Generation',          icon:'📄' },  // LEGACY — preserve
+
+  { id:'ai-exam-generator',               label:'AI Exam Generator',        icon:'🤖' },
+
+  { id:'question-bank',                   label:'Question Bank',            icon:'🗃' },  // LEGACY — preserve
+
+  { id:'assessment-bank',                 label:'Assessment Bank',          icon:'🏦' },
+
+  { id:'marking-scheme',                  label:'Marking Scheme Center',    icon:'✅' },
+
+  { id:'bulk-exam-generator',             label:'Bulk Exam Generator',      icon:'⚡' },
+
+  { id:'cbc-assessment-generator',        label:'CBC Assessment Gen',       icon:'🌱' },
+
+  { id:'practical-assessment-generator',  label:'Practical Gen',            icon:'🔬' },
+
+  { id:'oral-assessment-generator',       label:'Oral Gen',                 icon:'🎙' },
+
+  { id:'project-assessment-generator',    label:'Project Gen',              icon:'📁' },
+
+  { id:'blueprint-engine',                label:'Blueprint Engine',         icon:'🗺' },
+
+]}
+
+Categories 4–10 (remaining 62 submodules — see §§ 4–10)
+
+cat-marking:   exam-attendance, exam-entry*, marking, moderation, verification,
+
+               bulk-marks-upload, ocr-marks-capture, mobile-marks-entry, digital-script-management
+
+cat-results:   results-processing, gradebook*, ranking, position, report-cards*, transcripts,
+
+               promotion, merit-list, subject-analysis, stream-analysis, department-analysis,
+
+               bulk-operations-center, data-validation-engine
+
+cat-cbc:       cbc-center, competency-tracking*, portfolio-mgmt, continuous-assessment,
+
+               competency-evidence-repository, cbc-progression-tracker, learner-mastery-tracker
+
+cat-comm:      parent-comm, learner-comm, teacher-comm, sms-results-publishing,
+
+               email-results-publishing, parent-results-portal*
+
+cat-analytics: analytics*, cbc-analytics, competency-analytics, institutional-analytics,
+
+               department-analytics, teacher-analytics, learner-analytics,
+
+               assessment-trend-analytics, risk-prediction-analytics,
+
+               county-analytics[role-gated], national-analytics[role-gated], national-benchmarking[role-gated]
+
+cat-ai:        ai-copilot*, ai-marking, ai-moderation, ai-predictor, ai-risk,
+
+               ai-comments, ai-report-writer, ai-blueprint-generator,
+
+               ai-competency-analyzer, ai-intervention-generator
+
+cat-archives:  archives*, exam-repository, result-repository, assessment-repository, script-repository
+
+ 
+
+* = LEGACY tab — must be remapped, never deleted
+
+
+
+§2
+
+COMPLETE CSS LAYOUT SYSTEM
+
+Append to: public/css/imis-dashboard-intel-rev270.css — NEVER modify existing rules above
+
+
+
+2.1 — Design Tokens
+
+/* ═══════════════════════════════════════════════════════════════════
+
+   IMIS EXAM MODULE — ENTERPRISE HORIZONTAL WORKSPACE  (Rev 300)
+
+   APPEND ONLY — do NOT touch any existing rules above this line
+
+═══════════════════════════════════════════════════════════════════ */
+
+:root {
+
+  /* Spacing — gap law: card-to-card ≤ 0.35rem */
+
+  --ex-gap:   0.35rem;
+
+  --ex-gap-s: 0.5rem;
+
+  --ex-pad:   8px 10px;
+
+  --ex-r:     7px;
+
+  --ex-b:     1px solid rgba(13,27,62,.09);
+
+ 
+
+  /* Palette */
+
+  --ex-navy:  #0D1B3E;  --ex-gold:   #F5A623;
+
+  --ex-teal:  #0D5E6E;  --ex-green:  #1A5C3A;
+
+  --ex-red:   #B91C1C;  --ex-amber:  #B45309;
+
+  --ex-slate: #334155;  --ex-gray:   #64748B;
+
+  --ex-light: #F1F5F9;  --ex-muted:  #E2E8F0;
+
+  --ex-live:  #16A34A;  --ex-warn:   #D97706;
+
+  --ex-ai:    #6366F1;  --ex-cbc:    #0891B2;
+
+}
+
+
+
+2.2 — KPI Card Strip (mandatory on all dashboards — Row 1)
+
+.ex-kpi-strip {
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: var(--ex-gap);
+
+  padding: var(--ex-gap) 0;
+
+}
+
+.ex-kpi {
+
+  flex: 1 1 110px;
+
+  min-width: 100px;
+
+  background: #fff;
+
+  border: var(--ex-b);
+
+  border-radius: var(--ex-r);
+
+  border-top: 3px solid var(--ac, var(--ex-gold));
+
+  padding: var(--ex-pad);
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 1px;
+
+}
+
+.ex-kpi__val   { font-size:1.45rem; font-weight:800; color:var(--ex-navy); line-height:1; font-family:'JetBrains Mono',monospace; }
+
+.ex-kpi__lbl   { font-size:.62rem;  font-weight:700; color:var(--ex-gray); text-transform:uppercase; letter-spacing:.04em; margin-top:2px; }
+
+.ex-kpi__delta { font-size:.62rem;  font-weight:600; margin-top:2px; }
+
+.ex-kpi__delta.up   { color:var(--ex-live); }
+
+.ex-kpi__delta.down { color:var(--ex-red);  }
+
+.ex-kpi__delta.warn { color:var(--ex-warn); }
+
+.ex-kpi__delta.flat { color:var(--ex-gray); }
+
+
+
+2.3 — Chart Row (mandatory Row 2 on all dashboards)
+
+.ex-chart-row {
+
+  display: grid;
+
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+
+  gap: var(--ex-gap);
+
+  padding: var(--ex-gap) 0;
+
+}
+
+.ex-chart {
+
+  background: #fff;
+
+  border: var(--ex-b);
+
+  border-left: 3px solid var(--ac, var(--ex-teal));
+
+  border-radius: var(--ex-r);
+
+  padding: var(--ex-pad);
+
+  min-height: 175px;
+
+  display: flex;
+
+  flex-direction: column;
+
+}
+
+.ex-chart__hdr { display:flex; justify-content:space-between; align-items:center; margin-bottom:5px; }
+
+.ex-chart__ttl { font-size:.65rem; font-weight:700; color:var(--ex-slate); text-transform:uppercase; letter-spacing:.04em; }
+
+.ex-chart__body{ flex:1; display:flex; align-items:center; justify-content:center; }
+
+
+
+2.4 — 3-Panel Workspace (Exam Creation, Marking, Results)
+
+/* 3-panel split: LEFT metadata | CENTER work area | RIGHT preview/approval */
+
+.ex-workspace {
+
+  display: grid;
+
+  grid-template-columns: 260px 1fr 290px;
+
+  gap: var(--ex-gap);
+
+  height: calc(100vh - 130px);
+
+  overflow: hidden;
+
+}
+
+.ex-ws-left, .ex-ws-center, .ex-ws-right {
+
+  overflow-y: auto;
+
+  background: #fff;
+
+  border: var(--ex-b);
+
+  border-radius: var(--ex-r);
+
+  padding: 8px 10px;
+
+}
+
+.ex-ws-left   { border-top: 3px solid var(--ex-navy); }
+
+.ex-ws-center { border-top: 3px solid var(--ex-gold); }
+
+.ex-ws-right  { border-top: 3px solid var(--ex-teal); }
+
+@media(max-width:1200px){ .ex-workspace{ grid-template-columns:220px 1fr 250px; } }
+
+@media(max-width:1024px){ .ex-workspace{ grid-template-columns:1fr 270px; } .ex-ws-left{ display:none; } }
+
+@media(max-width:768px) { .ex-workspace{ grid-template-columns:1fr; } .ex-ws-right{ display:none; } }
+
+
+
+2.5 — Horizontal Filter Row (above every table)
+
+.ex-filter-row {
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: var(--ex-gap);
+
+  align-items: center;
+
+  background: var(--ex-light);
+
+  border-radius: var(--ex-r);
+
+  padding: 5px 8px;
+
+  margin-bottom: var(--ex-gap);
+
+}
+
+.ex-filter-row select,
+
+.ex-filter-row input { font-size:.72rem; padding:3px 7px; border:1px solid var(--ex-muted); border-radius:4px; background:#fff; }
+
+.ex-filter-row .ex-search { flex:1; min-width:120px; }
+
+.ex-filter-row .ex-btn-sm { padding:3px 10px; font-size:.7rem; font-weight:700; border:none; border-radius:4px; cursor:pointer; }
+
+.ex-btn-export { background:var(--ex-teal); color:#fff; }
+
+.ex-btn-print  { background:var(--ex-slate); color:#fff; }
+
+
+
+2.6 — Horizontal Approval Chain
+
+.ex-approval-chain {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 0;
+
+  background: var(--ex-light);
+
+  border-radius: var(--ex-r);
+
+  padding: 4px;
+
+  margin: var(--ex-gap) 0;
+
+}
+
+.ex-appr-step { flex:1; text-align:center; padding:5px 6px; border-radius:5px; }
+
+.ex-appr-step .role { font-size:.62rem; font-weight:700; display:block; }
+
+.ex-appr-step .status { font-size:.58rem; display:block; margin-top:1px; }
+
+.ex-appr-step.done    { background:#D1FAE5; color:#065F46; }
+
+.ex-appr-step.active  { background:#FEF3C7; color:#92400E; }
+
+.ex-appr-step.pending { background:var(--ex-light); color:var(--ex-gray); }
+
+.ex-appr-step.blocked { background:#FEE2E2; color:#991B1B; }
+
+.ex-appr-arrow { color:var(--ex-gray); font-size:.9rem; padding:0 2px; flex-shrink:0; }
+
+
+
+2.7 — Data Table Standard
+
+.ex-table { width:100%; border-collapse:collapse; font-size:.73rem; }
+
+.ex-table thead th { background:var(--ex-navy); color:#fff; font-weight:700; text-transform:uppercase;
+
+  letter-spacing:.04em; padding:6px 8px; text-align:left; font-size:.62rem; white-space:nowrap; }
+
+.ex-table tbody tr { border-bottom:1px solid var(--ex-muted); }
+
+.ex-table tbody tr:hover { background:var(--ex-light); }
+
+.ex-table tbody td { padding:5px 8px; color:var(--ex-slate); }
+
+.ex-badge { display:inline-flex; align-items:center; gap:3px; padding:2px 6px; border-radius:10px;
+
+  font-size:.6rem; font-weight:700; }
+
+.ex-badge-live    { background:#D1FAE5; color:#065F46; }
+
+.ex-badge-pending { background:#FEF3C7; color:#92400E; }
+
+.ex-badge-blocked { background:#FEE2E2; color:#991B1B; }
+
+.ex-badge-ai      { background:#EDE9FE; color:#4C1D95; }
+
+.ex-badge-cbc     { background:#E0F2FE; color:#075985; }
+
+
+
+2.8 — Two-Level Navigation CSS
+
+.ex-cat-nav { display:flex; gap:3px; flex-wrap:wrap; background:#0D1B3E;
+
+  border-bottom:2px solid #F5A623; padding:5px 8px 0; flex-shrink:0; }
+
+.ex-cat-btn { padding:5px 12px 6px; border:none; background:rgba(255,255,255,.06);
+
+  color:#94A3B8; border-radius:5px 5px 0 0; font-size:.68rem; font-weight:700;
+
+  cursor:pointer; white-space:nowrap; transition:.15s; }
+
+.ex-cat-btn:hover  { background:rgba(255,255,255,.12); color:#fff; }
+
+.ex-cat-btn.active { background:#F5A623; color:#0D1B3E; }
+
+.ex-sub-nav { display:flex; gap:3px; flex-wrap:wrap; background:#0F2242;
+
+  padding:4px 8px; border-bottom:1px solid rgba(245,166,35,.2); flex-shrink:0; }
+
+.ex-sub-chip { display:flex; align-items:center; gap:4px; padding:3px 9px;
+
+  border:1px solid rgba(255,255,255,.08); background:rgba(255,255,255,.04);
+
+  color:#94A3B8; border-radius:20px; font-size:.62rem; font-weight:600;
+
+  cursor:pointer; white-space:nowrap; transition:.12s; }
+
+.ex-sub-chip:hover  { background:rgba(245,166,35,.15); color:#F5A623; border-color:rgba(245,166,35,.3); }
+
+.ex-sub-chip.active { background:rgba(245,166,35,.2); color:#F5A623; border-color:#F5A623; font-weight:800; }
+
+.ex-sub-icon { font-size:.8rem; }
+
+
+
+2.9 — Standard Screen Layout (apply to EVERY submodule)
+
+<!-- Standard 3-row layout for every major submodule -->
+
+<div class='ex-module-shell'>
+
+ 
+
+  <!-- ROW 1: KPI CARDS — always horizontal -->
+
+  <div class='ex-kpi-strip'>
+
+    <div class='ex-kpi' style='--ac:#F5A623'>
+
+      <div class='ex-kpi__val'>142</div>
+
+      <div class='ex-kpi__lbl'>Total Candidates</div>
+
+      <div class='ex-kpi__delta up'>▲ 12 this term</div>
+
+    </div>
+
+    <!-- ... more KPI cards ... -->
+
+  </div>
+
+ 
+
+  <!-- ROW 2: CHARTS — always side-by-side -->
+
+  <div class='ex-chart-row'>
+
+    <div class='ex-chart' style='--ac:#0D5E6E'>
+
+      <div class='ex-chart__hdr'>
+
+        <span class='ex-chart__ttl'>Mean Score Trend</span>
+
+        <span class='ex-badge ex-badge-live'>Term 2</span>
+
+      </div>
+
+      <div class='ex-chart__body'><canvas id='chart-mean'></canvas></div>
+
+    </div>
+
+    <!-- ... more charts ... -->
+
+  </div>
+
+ 
+
+  <!-- ROW 3: FILTERS + TABLE + QUEUES -->
+
+  <div class='ex-filter-row'>
+
+    <select id='f-year'><option>2025/26</option></select>
+
+    <select id='f-term'><option>Term 2</option></select>
+
+    <select id='f-grade'><option>All Grades</option></select>
+
+    <select id='f-stream'><option>All Streams</option></select>
+
+    <select id='f-subject'><option>All Subjects</option></select>
+
+    <input class='ex-search' placeholder='Search…' />
+
+    <button class='ex-btn-sm ex-btn-export'>📥 Export</button>
+
+    <button class='ex-btn-sm ex-btn-print'>🖨 Print</button>
+
+  </div>
+
+  <table class='ex-table'><!-- data --></table>
+
+ 
+
+</div>
+
+
+
+§3
+
+GROUP 1: DASHBOARDS — FULL INTERIOR SPECIFICATION
+
+6 submodules · Function: renderExamDashboardGroup()
+
+
+
+3.1 — Main Dashboard (examTab: dashboard)
+
+🏛
+
+Main Dashboard
+
+ID: dashboard
+
+Users: Principal, Deputy Principal, DoS, HoD, ICT Manager, Exam Coordinator
+
+EXTEND
+
+
+
+
+
+KPI Strip (Row 1) — 8 cards, single horizontal row:
+
+⬛ 🏛 IMIS DASHBOARD — Row 1: KPI Strip
+
+▓ 🏛 Total Exams
+
+▓ ⏳ Pending Approval
+
+▓ ✍ Pending Marking
+
+▓ 📊 Released Results
+
+▓ 🌿 CBC Complete
+
+▓ ⚠ At-Risk
+
+▓ 📅 Upcoming Exams
+
+▓ ✅ Verified Today
+
+142
+
+8
+
+23
+
+67
+
+78%
+
+14
+
+3 this week
+
+6
+
+Exams generated
+
+Awaiting HOD/Principal
+
+Marks not entered
+
+Published to portals
+
+Competencies covered
+
+Learners flagged
+
+Exam sessions
+
+Batches verified today
+
+▲ 12%
+
+🔴 ACTION
+
+🟡 URGENT
+
+▲ 5
+
+▲ 3%
+
+▼ 2 from last week
+
+📆 Ready
+
+✅ Done
+
+
+
+Chart Row (Row 2) — 4 charts side-by-side:
+
+⬛ 🏛 IMIS DASHBOARD — Row 2: Charts
+
+▓ 📈 Performance Trend (Line)
+
+▓ 🍩 Exam Status (Donut)
+
+▓ 📊 CBC Band Dist (Bar)
+
+▓ ⏱ Pipeline Status (Gantt)
+
+Term 1→2→3 mean scores
+
+Draft/Submitted/Released
+
+EE ME AE BE EM counts
+
+Registration→Results stages
+
+[Line Chart Area]
+
+[Donut Chart Area]
+
+[Bar Chart Area]
+
+[Pipeline Visual]
+
+
+
+Pipeline Grid (Row 3) — clickable workflow stages:
+
+⬛ 🏛 IMIS DASHBOARD — Row 3: Pipeline Grid + Activity Feed
+
+▓ Pipeline Stage
+
+▓ Count
+
+▓ Status
+
+▓ Action
+
+📝 Exam Registration
+
+142 candidates
+
+✅ Open
+
+[Open →]
+
+✏ Exam Generation
+
+67 exams
+
+🟡 8 pending approval
+
+[Review →]
+
+✍ Mark Entry
+
+23 batches
+
+🔴 Pending
+
+[Enter Marks →]
+
+⚖ Moderation
+
+12 batches
+
+🟡 In progress
+
+[Moderate →]
+
+🔍 Verification
+
+6 batches
+
+✅ Verified
+
+[Release →]
+
+📊 Results Released
+
+4 batches
+
+✅ Published
+
+[View →]
+
+
+
+Implementation Function:
+
+async function renderExamMainDashboard(panel) {
+
+  const stats = await request('/api/exam-engine/dashboard/kpis').catch(()=>EXAM_DEMO_STATS);
+
+  panel.innerHTML = `
+
+    <!-- ROW 1: KPI STRIP -->
+
+    <div class='ex-kpi-strip'>
+
+      ${buildExKpiCard('Total Exams', stats.totalExams, '#F5A623', '▲ '+stats.examsDelta+' this term')}
+
+      ${buildExKpiCard('Pending Approval', stats.pendingApproval, '#B91C1C', '🔴 Needs action')}
+
+      ${buildExKpiCard('Pending Marking', stats.pendingMarking, '#D97706', '🟡 Urgent')}
+
+      ${buildExKpiCard('Released Results', stats.releasedResults, '#16A34A', '▲ '+stats.releasedDelta)}
+
+      ${buildExKpiCard('CBC Complete', stats.cbcCompletion+'%', '#0891B2', '▲ '+stats.cbcDelta+'%')}
+
+      ${buildExKpiCard('At-Risk Learners', stats.atRisk, '#B91C1C', '⚠ Intervention needed')}
+
+      ${buildExKpiCard('Upcoming Exams', stats.upcomingExams, '#7C3AED', '📅 This week')}
+
+      ${buildExKpiCard('Verified Today', stats.verifiedToday, '#16A34A', '✅ Done')}
+
+    </div>
+
+ 
+
+    <!-- ROW 2: CHARTS -->
+
+    <div class='ex-chart-row'>
+
+      <div class='ex-chart' style='--ac:#F5A623'>
+
+        <div class='ex-chart__hdr'><span class='ex-chart__ttl'>📈 Performance Trend</span></div>
+
+        <div class='ex-chart__body'><canvas id='ex-dash-trend'></canvas></div>
+
+      </div>
+
+      <div class='ex-chart' style='--ac:#0D5E6E'>
+
+        <div class='ex-chart__hdr'><span class='ex-chart__ttl'>🍩 Exam Status</span></div>
+
+        <div class='ex-chart__body'><canvas id='ex-dash-donut'></canvas></div>
+
+      </div>
+
+      <div class='ex-chart' style='--ac:#0891B2'>
+
+        <div class='ex-chart__hdr'><span class='ex-chart__ttl'>📊 CBC Bands</span></div>
+
+        <div class='ex-chart__body'><canvas id='ex-dash-cbc'></canvas></div>
+
+      </div>
+
+      <div class='ex-chart' style='--ac:#7C3AED'>
+
+        <div class='ex-chart__hdr'><span class='ex-chart__ttl'>⏱ Pipeline</span></div>
+
+        <div class='ex-chart__body' id='ex-dash-pipeline'></div>
+
+      </div>
+
+    </div>
+
+ 
+
+    <!-- ROW 3: PIPELINE GRID + APPROVALS -->
+
+    <div style='display:grid;grid-template-columns:1fr 1fr;gap:var(--ex-gap)'>
+
+      <div id='ex-dash-pipeline-grid'></div>
+
+      <div id='ex-dash-approvals'></div>
+
+    </div>
+
+  `;
+
+  // Wire Chart.js for ex-dash-trend, ex-dash-donut, ex-dash-cbc
+
+  wireExDashCharts(stats);
+
+}
+
+
+
+3.2 — Examination Command Center (examTab: exam-command-center)
+
+⚡
+
+Examination Command Center
+
+ID: exam-command-center
+
+Users: Principal, Deputy Principal
+
+NEW
+
+
+
+
+
+⬛ ⚡ EXAMINATION COMMAND CENTER — Principal Executive View
+
+▓ APPROVAL QUEUES
+
+▓ EXAM STATUS
+
+▓ ALERTS
+
+▓ QUICK ACTIONS
+
+Pending HoD sign-off: 8
+
+Exams in progress today: 3
+
+🔴 Marks overdue: 5
+
+[Release Results]
+
+Pending Deputy sign-off: 4
+
+Scripts to moderate: 23
+
+🟡 CBC pending: 12
+
+[Approve Exams]
+
+Pending Principal sign-off: 6
+
+Verification needed: 6
+
+🟡 At-risk learners: 14
+
+[Send SMS to Parents]
+
+ 
+
+ 
+
+ 
+
+[Generate Merit List]
+
+
+
+// APPROVAL CHAIN — always horizontal at top of Command Center
+
+// Teacher (Done) → HoD (Active) → Deputy (Pending) → Principal (Pending)
+
+<div class='ex-approval-chain'>
+
+  <div class='ex-appr-step done'>
+
+    <span class='role'>👩‍🏫 Teacher</span>
+
+    <span class='status'>✅ Submitted (42)</span>
+
+  </div>
+
+  <span class='ex-appr-arrow'>→</span>
+
+  <div class='ex-appr-step active'>
+
+    <span class='role'>👨‍💼 HoD</span>
+
+    <span class='status'>🟡 Reviewing (8)</span>
+
+  </div>
+
+  <span class='ex-appr-arrow'>→</span>
+
+  <div class='ex-appr-step pending'>
+
+    <span class='role'>👩‍💼 Deputy</span>
+
+    <span class='status'>⏳ Waiting (4)</span>
+
+  </div>
+
+  <span class='ex-appr-arrow'>→</span>
+
+  <div class='ex-appr-step pending'>
+
+    <span class='role'>🏛 Principal</span>
+
+    <span class='status'>⏳ Waiting (6)</span>
+
+  </div>
+
+</div>
+
+
+
+3.3 — Achievement Level Dashboard (examTab: outcome-engine)
+
+🎯
+
+Achievement Level Dashboard
+
+ID: outcome-engine
+
+Users: Principal, DoS, HoD
+
+EXTEND
+
+
+
+
+
+⬛ 🎯 ACHIEVEMENT LEVEL DASHBOARD
+
+▓ 🎯 EE (Exceeds Expect.)
+
+▓ 🎯 ME (Meets Expect.)
+
+▓ 🎯 AE (Approaches Expect.)
+
+▓ 🎯 BE (Below Expect.)
+
+▓ 🎯 EM (Emerging)
+
+▓ ⚙ Configuration
+
+142 learners
+
+387 learners
+
+203 learners
+
+98 learners
+
+34 learners
+
+Band ranges
+
+16.6% of cohort
+
+45.2% of cohort
+
+23.7% of cohort
+
+11.4% of cohort
+
+4.0% of cohort
+
+No overlaps allowed
+
+▲ 2.1% term-on-term
+
+[View]
+
+[View]
+
+⚠ Intervention
+
+[View]
+
+[Configure Bands]
+
+Band Configuration Workspace:
+
+<!-- Band config — compact horizontal form -->
+
+<div class='ex-kpi-strip'>
+
+  <div class='ex-kpi' style='--ac:#16A34A'>
+
+    <div class='ex-kpi__lbl'>EE — Exceeds Expectations</div>
+
+    <div style='display:flex;gap:4px;margin-top:4px'>
+
+      <input type='number' value='80' min='0' max='100' style='width:50px;font-size:.8rem;padding:2px 4px'>
+
+      <span style='font-size:.75rem;align-self:center'>–</span>
+
+      <input type='number' value='100' min='0' max='100' style='width:50px;font-size:.8rem;padding:2px 4px'>
+
+      <span style='font-size:.75rem;align-self:center'>%</span>
+
+    </div>
+
+    <div class='ex-kpi__val' style='font-size:1rem;margin-top:4px'>16.6%</div>
+
+  </div>
+
+  <!-- ME, AE, BE, EM cards same pattern -->
+
+  <!-- Validation: sum of ranges must not overlap, gaps flagged as warnings -->
+
+</div>
+
+
+
+3.4 — CBC Competency Dashboard (examTab: cbc-competency-dashboard)
+
+📋
+
+CBC Competency Dashboard
+
+ID: cbc-competency-dashboard
+
+Users: Principal, DoS, Teachers
+
+NEW
+
+
+
+
+
+⬛ 📋 CBC COMPETENCY DASHBOARD
+
+▓ 📊 Competency Coverage
+
+▓ 🌿 Strands Assessed
+
+▓ 📋 Pending Assessment
+
+▓ 🎯 Mastery Rate
+
+▓ ⚠ At-Risk Learners
+
+▓ 📤 Evidence Uploaded
+
+847 / 1,200
+
+143 / 180
+
+353
+
+72.4%
+
+34
+
+2,841 files
+
+70.6% total
+
+79.4% of all strands
+
+Needs teacher action
+
+Grade 7 average
+
+Below AE threshold
+
+Portfolio evidence
+
+
+
+3.5 — Examination Analytics Dashboard (examTab: examination-analytics-dashboard)
+
+📈
+
+Examination Analytics Dashboard
+
+ID: examination-analytics-dashboard
+
+Users: Principal, DoS, HoD
+
+NEW
+
+
+
+
+
+⬛ 📈 EXAMINATION ANALYTICS DASHBOARD — Formal Exams Only
+
+▓ 📊 Mean Score
+
+▓ 📊 Grade Distribution
+
+▓ 📊 Stream Comparison
+
+▓ 📊 Term Trend
+
+72.4 / 100
+
+A:12% B:28% C:38% D:16% E:6%
+
+Blue>Red>Green>Yellow
+
+T1:68.2 T2:72.4 T3:—
+
+[Line Chart — term trend]
+
+[Donut/Bar Chart]
+
+[Horizontal Bar]
+
+[Multi-line chart]
+
+
+
+3.6 — Assessment Analytics Dashboard (examTab: assessment-analytics-dashboard)
+
+📉
+
+Assessment Analytics Dashboard
+
+ID: assessment-analytics-dashboard
+
+Users: Principal, DoS, Teachers
+
+NEW
+
+
+
+CATs, homework, projects, continuous assessment trends — NOT end-term exams only
+
+
+
+§4
+
+GROUP 2: EXAM PLANNING — FULL INTERIOR SPECIFICATION
+
+8 submodules · File: public/js/imis-exam-planning.js (NEW FILE)
+
+
+
+4.1 — Examination Registration (examTab: exam-registration)
+
+📝
+
+Examination Registration
+
+ID: exam-registration
+
+Users: Exam Officer, Registrar, Admin
+
+NEW
+
+
+
+
+
+UI Design — 3-Panel Workspace:
+
+⬛ 📝 EXAM REGISTRATION WORKSPACE
+
+▓ LEFT: Session Setup
+
+▓ CENTER: Candidate Roster
+
+▓ RIGHT: Eligibility & Actions
+
+Academic Year: [2025/26]
+
+[+ Add Candidate][Import CSV][Export][Print]
+
+Eligible: 142 / 148
+
+Term: [Term 2]
+
+Filters: [Grade][Stream][Subject][Search]
+
+Special Needs: 8
+
+Session: [End Term]
+
+ 
+
+Absent from prev: 3
+
+Grade: [Grade 7]
+
+▓ Adm. No  Name  Grade  Stream  Subject  Serial  Special  Status
+
+PWD: 4
+
+Confirm Roster: [✅]
+
+2024001  John Kamau  G7  Blue  Maths  EX-2025-001  No  ✅
+
+[Generate Serials]
+
+ 
+
+2024002  Mary Wanjiku  G7  Blue  Maths  EX-2025-002  Yes  ✅
+
+[Print Roster]
+
+ 
+
+[Load more...]
+
+[Publish to Seating]
+
+
+
+KPI Strip:
+
+• Total Candidates | Registered | Pending Registration | Special Needs | PWD | Serial Numbers Generated
+
+Functions to create:
+
+• renderExamRegistration(panel) — main workspace renderer
+
+• loadCandidateRoster(sessionId) → GET /api/exam-engine/registration/:sessionId
+
+• registerCandidate(data) → POST /api/exam-engine/registration/candidates
+
+• generateSerialNumbers(sessionId) → POST /api/exam-engine/registration/serials
+
+• publishToSeating(sessionId) → POST /api/exam-engine/registration/publish
+
+
+
+4.2 — Examination Planning (examTab: exam-planning)
+
+🗓
+
+Examination Planning
+
+ID: exam-planning
+
+Users: DoS, Exam Officer, Principal
+
+NEW
+
+
+
+
+
+⬛ 🗓 EXAM PLANNING WORKSPACE
+
+▓ LEFT: Plan Setup
+
+▓ CENTER: Session Calendar View
+
+▓ RIGHT: Approval
+
+Session Name: [End Term T2]
+
+[Month View][Week View][List View]
+
+Status: DRAFT
+
+Type: [End Term]
+
+  Jun 2026
+
+[Submit for HoD Approval]
+
+Grades: [✓G7 ✓G8 ✓G9]
+
+  Mon 1 — Mathematics G7
+
+Approval Chain:
+
+Start: [2026-06-15]
+
+  Tue 2 — English G7, G8
+
+Teacher → HoD → Deputy → Principal
+
+End: [2026-06-26]
+
+  Wed 3 — Science G7
+
+ 
+
+Subjects: [+Add]
+
+  ...
+
+[Print Plan]
+
+Resources: [Add]
+
+ 
+
+[Export PDF]
+
+
+
+4.3 — Examination Timetabling (examTab: exam-timetabling)
+
+⏰
+
+Examination Timetabling
+
+ID: exam-timetabling
+
+Users: DoS, Exam Officer, Timetable Master
+
+EXTEND
+
+
+
+
+
+⬛ ⏰ EXAM TIMETABLING — CLASH DETECTION
+
+▓ Date
+
+▓ Time
+
+▓ Subject
+
+▓ Grade/Stream
+
+▓ Room
+
+▓ Invigilator
+
+▓ Status
+
+Mon Jun 15
+
+08:00–10:00
+
+Mathematics
+
+Grade 7 Blue
+
+Hall A
+
+Mr. Kamau
+
+✅ Clash-free
+
+Mon Jun 15
+
+08:00–10:00
+
+English
+
+Grade 7 Red
+
+Hall B
+
+Ms. Wanjiku
+
+✅ Clash-free
+
+Mon Jun 15
+
+10:30–12:30
+
+Science
+
+Grade 8 Blue
+
+Lab 1
+
+Mr. Odhiambo
+
+✅ Clash-free
+
+Tue Jun 16
+
+08:00–10:00
+
+Mathematics
+
+Grade 8 Blue
+
+Hall A
+
+Mr. Kamau
+
+🔴 CLASH — teacher conflict
+
+Clash types: Room double-booked | Teacher unavailable | Grade already sitting exam | Room at capacity
+
+
+
+4.4 — Room & Seating Management (examTab: room-seating)
+
+🪑
+
+Room & Seating Management
+
+ID: room-seating
+
+Users: Exam Officer, Admin
+
+NEW
+
+
+
+
+
+⬛ 🪑 ROOM & SEATING WORKSPACE
+
+▓ Room
+
+▓ Capacity
+
+▓ Assigned
+
+▓ Available
+
+▓ Accessible
+
+▓ Session
+
+▓ Actions
+
+Hall A
+
+80
+
+78
+
+2
+
+No
+
+End Term T2 G7
+
+[View Map][Print]
+
+Hall B
+
+60
+
+45
+
+15
+
+No
+
+End Term T2 G7
+
+[View Map][Print]
+
+Lab 1
+
+30
+
+28
+
+2
+
+Yes
+
+End Term T2 G8
+
+[View Map][Print]
+
+Library
+
+40
+
+0
+
+40
+
+Yes
+
+Unassigned
+
+[Assign]
+
+Seating map: Visual grid of desks with learner name/admission number on each desk. Printable A3/A4.
+
+PWD learners automatically placed in accessible rooms in front rows.
+
+
+
+4.5 — Invigilation Management (examTab: invigilation)
+
+👁
+
+Invigilation Management
+
+ID: invigilation
+
+Users: DoS, Exam Officer, Deputy Principal
+
+NEW
+
+
+
+
+
+⬛ 👁 INVIGILATION ROSTER
+
+▓ Staff Name
+
+▓ Room
+
+▓ Date
+
+▓ Time
+
+▓ Role
+
+▓ Status
+
+▓ Actions
+
+Mr. J. Kamau
+
+Hall A
+
+Mon Jun 15
+
+08:00–10:00
+
+Chief Invigilator
+
+✅ Confirmed
+
+[Swap][View]
+
+Ms. A. Wanjiku
+
+Hall B
+
+Mon Jun 15
+
+08:00–10:00
+
+Invigilator
+
+⏳ Pending
+
+[Confirm][Swap]
+
+Mr. P. Odhiambo
+
+Lab 1
+
+Mon Jun 15
+
+10:30–12:30
+
+Invigilator
+
+✅ Confirmed
+
+[Swap][View]
+
+Invigilator link: staff_id links to HR records. Duty roster exportable as PDF per day.
+
+
+
+4.6 — Examination Administration (examTab: exam-administration)
+
+⚙
+
+Examination Administration
+
+ID: exam-administration
+
+Users: Exam Officer, Deputy Principal, Invigilators
+
+NEW
+
+
+
+
+
+⬛ ⚙ EXAM DAY OPERATIONS — CHECKLIST + SESSION CONTROL
+
+▓ Pre-Exam Checklist
+
+▓ Session Control
+
+▓ Incident Log
+
+☑ Papers distributed to rooms
+
+[OPEN SESSION] [CLOSE SESSION]
+
+[+ Log Incident]
+
+☑ Answer booklets counted
+
+Session: End Term T2 — Grade 7
+
+Type: [Malpractice/Admin/Other]
+
+☑ Seating verified
+
+Status: 🟢 IN PROGRESS
+
+Learner: [Select]
+
+☐ Mobile phones collected
+
+Duration: 2h 00m remaining
+
+Description: [text]
+
+☐ Hall register signed
+
+Candidates seated: 78 / 78
+
+[Submit] [Refer to Malpractice]
+
+[Mark Complete]
+
+[Print Attendance Sheet]
+
+Incidents today: 0
+
+
+
+4.7 — Exam Malpractice Management (examTab: exam-malpractice)
+
+⚠
+
+Exam Malpractice Management
+
+ID: exam-malpractice
+
+Users: Deputy Principal, Principal, Discipline Master
+
+NEW
+
+
+
+
+
+⬛ ⚠ MALPRACTICE INVESTIGATION WORKSPACE
+
+▓ Case #
+
+▓ Learner
+
+▓ Date
+
+▓ Type
+
+▓ Invigilator
+
+▓ Status
+
+▓ Actions
+
+MP-001
+
+John Kamau G7B
+
+Mon Jun 15
+
+Copying
+
+Mr. Kamau
+
+🟡 Under Investigation
+
+[Open Case]
+
+MP-002
+
+Mary Wanjiku G7R
+
+Tue Jun 16
+
+Mobile phone
+
+Ms. Wanjiku
+
+🔴 Decision Pending
+
+[Decision]
+
+MP-003
+
+James Omondi G8B
+
+Wed Jun 17
+
+Foreign material
+
+Mr. Odhiambo
+
+✅ Closed — Warning
+
+[Archive]
+
+Evidence upload: photos, witness statements, confiscated materials. Auto-generate investigation report PDF.
+
+
+
+4.8 — Assessment Calendar (examTab: assessment-calendar)
+
+📆
+
+Assessment Calendar
+
+ID: assessment-calendar
+
+Users: DoS, Teachers, Exam Officer
+
+NEW
+
+
+
+
+
+⬛ 📆 ASSESSMENT CALENDAR — UNIFIED VIEW
+
+▓ June 2026
+
+▓ Mon
+
+▓ Tue
+
+▓ Wed
+
+▓ Thu
+
+▓ Fri
+
+Week 1
+
+📝 End Term Maths G7
+
+📝 English G7,G8
+
+📝 Science G7
+
+📝 History G8
+
+📝 Kiswahili G7
+
+Week 2
+
+📋 CAT 3 — G7 Blue
+
+📋 CAT 3 — G7 Red
+
+📁 Project due G9
+
+🎙 Oral English G8
+
+✅ Marks entry
+
+Week 3
+
+✅ Moderation
+
+✅ Moderation
+
+✅ Verification
+
+📊 Results release
+
+📋 Report cards
+
+Conflict detection: auto-flag if same grade/room has two events. Shows exams, CATs, practicals, orals, projects.
+
+
+
+§5
+
+GROUP 3: EXAM CREATION — FULL INTERIOR SPECIFICATION
+
+12 submodules · The strongest part of the system
+
+
+
+5.1 — Exam Generation (examTab: exam-generation) — LEGACY PRODUCTION ENGINE
+
+📄
+
+Examination Generation — Paper Engine
+
+ID: exam-generation
+
+Users: Teachers, HoD, Exam Officer
+
+LIVE → EXTEND
+
+
+
+
+
+CRITICAL: This is the LEGACY production engine. DO NOT clone or replace. EXTEND only.
+
+Current gaps to fix — preserve all existing logic, add:
+
+• 3-panel layout: LEFT (assessment profile + curriculum section) | CENTER (question builder) | RIGHT (preview + scheme + approval)
+
+• QR code generation per paper with unique serial number
+
+• Watermark support: DRAFT / APPROVED / CONFIDENTIAL
+
+• Version history panel in RIGHT panel
+
+• Blueprint validation: cognitive mix must equal 100%
+
+• Security classification: DRAFT → APPROVED → PRINT-LOCKED
+
+
+
+Full 3-Panel Workspace Design:
+
+⬛ 📄 EXAM GENERATION — 3-PANEL ENTERPRISE WORKSPACE
+
+▓ LEFT: Assessment Profile
+
+▓ CENTER: Question Builder
+
+▓ RIGHT: Preview & Approval
+
+Exam Session: [End Term]
+
+[+ Add Section A][+ Add Section B]
+
+📄 PREVIEW
+
+Academic Year: [2025/26]
+
+ 
+
+[School Name] — End Term
+
+Term: [Term 2]
+
+SECTION A (30 marks)
+
+Grade 7 — Mathematics
+
+Grade: [Grade 7]
+
+Q1. [Text input...........] [3 marks]
+
+Serial: EX-2025-G7-001
+
+Stream: [Blue]
+
+Q2. [Text input...........] [4 marks]
+
+QR: [QR CODE IMAGE]
+
+Learning Area: [Mathematics]
+
+Q3. [Text input...........] [3 marks]
+
+Watermark: DRAFT
+
+Strand: [Numbers]
+
+[+ Add Question]
+
+ 
+
+Sub-Strand: [Fractions]
+
+SECTION B (40 marks)
+
+Approval Chain:
+
+Structure: [Multi-Section]
+
+Q1. [Text input...........] [5 marks]
+
+Teacher → HoD → Deputy → Principal
+
+Total Marks: [70]
+
+[+ Add Question]
+
+[Submit for Approval]
+
+Duration: [2h 00m]
+
+ 
+
+Marking Scheme:
+
+[Upload Notes PDF]
+
+[AI Suggest Questions]
+
+Q1: [Answer key...]
+
+[Generate QR] [Serial: Auto]
+
+[Import from Question Bank]
+
+[Export PDF] [Print]
+
+
+
+Assessment Profile fields (LEFT panel — currently missing or partial):
+
+Examination Session
+
+Head Start|CATS|Midterm|End Term|Joint|Mock|KNEC|Inter-Schools|Inter-County|Other
+
+Academic Year
+
+Dropdown from institution configuration
+
+Term
+
+Term 1 | Term 2 | Term 3
+
+Grade
+
+All grades configured for institution
+
+Form
+
+All forms (Form 1–4) for secondary
+
+Learning Area
+
+Loaded from curriculum by grade
+
+Strand
+
+Loaded from curriculum by learning area
+
+Sub-Strand
+
+Loaded from curriculum by strand
+
+Stream
+
+Text input — optional
+
+Exam Structure
+
+Unified | Structured | Multi-Section
+
+Structure Detail
+
+Section A&B | A,B&C | Paper 1&2 | Paper 1,2&3
+
+Percentage Allocation
+
+e.g. 40,30,30 — must sum to ≤ 100
+
+Output Mode
+
+Per Learner | Per Grade | Class Set
+
+Total Marks
+
+Numeric — validates against section totals
+
+Duration
+
+Hours and minutes
+
+Assessment Type
+
+CAT|Homework|Midterm|End Term|Mock|KNEC|Project|Oral|Practical
+
+Blueprint
+
+Link to exam_blueprints table — validates cognitive mix
+
+Security Level
+
+DRAFT | APPROVED | PRINT-LOCKED | ARCHIVED
+
+QR Code
+
+Auto-generated UUID → /api/exam-engine/qr/:examId
+
+Serial Number
+
+Auto-generated: EX-{YEAR}-{GRADE}-{SEQ}
+
+Watermark Text
+
+DRAFT / APPROVED / CONFIDENTIAL / SCHOOL NAME
+
+Notes Upload
+
+Optional PDF/DOCX upload for teacher reference material
+
+
+
+5.2 — AI Exam Generator (examTab: ai-exam-generator)
+
+🤖
+
+AI Exam Generator
+
+ID: ai-exam-generator
+
+Users: Teachers, HoD
+
+NEW
+
+
+
+
+
+⬛ 🤖 AI EXAM GENERATOR WORKSPACE
+
+▓ LEFT: AI Generation Config
+
+▓ CENTER: AI Draft Output
+
+▓ RIGHT: Edit & Approval
+
+Curriculum Scope:
+
+AI-GENERATED DRAFT — Awaiting Review
+
+[Edit Questions]
+
+Grade: [Grade 7]
+
+ 
+
+[Accept Question]
+
+Learning Area: [Mathematics]
+
+SECTION A (15 marks)
+
+[Reject Question]
+
+Strand: [Numbers]
+
+Q1. A fruit seller had 48 oranges...
+
+[Regenerate]
+
+ 
+
+  (a) How many oranges...? (3 marks)
+
+ 
+
+Cognitive Mix:
+
+  (b) If she sold 3/4...? (4 marks)
+
+AI Confidence: 87%
+
+Knowledge: [20%]
+
+ 
+
+Curriculum Coverage: 94%
+
+Understanding: [30%]
+
+SECTION B (20 marks)
+
+Difficulty: 🟡 Medium
+
+Application: [30%]
+
+Q1. The area of a rectangle...
+
+ 
+
+HOT: [20%] = 100%
+
+ 
+
+Human Approval Required:
+
+Difficulty: [Medium]
+
+[+ Regenerate Section]
+
+[Submit to HoD] ⚠ PENDING
+
+[🤖 Generate Draft]
+
+[Import to Exam Generation]
+
+Cannot publish without approval
+
+CRITICAL: AI draft must be reviewed by teacher before submission. 'Submit to HoD' button disabled until teacher edits at least 1 question. Shows AI_PENDING badge on all AI-generated content.
+
+
+
+5.3 — Question Bank (examTab: question-bank) — LEGACY → EXTEND
+
+🗃
+
+Question Bank
+
+ID: question-bank
+
+Users: Teachers, HoD, Item Reviewers
+
+LIVE → EXTEND
+
+
+
+
+
+Current gaps to fix:
+
+• Add moderation queue: Questions in DRAFT → HoD review → APPROVED → available for generation
+
+• Add exposure tracking: how many times each question has appeared in generated exams
+
+• Add strand tagging: every question must link to learning_area, strand, sub_strand
+
+• Add cognitive level: KNOWLEDGE | UNDERSTANDING | APPLICATION | HOT
+
+• Add difficulty: EASY | MEDIUM | HARD
+
+⬛ 🗃 QUESTION BANK WORKSPACE
+
+▓ Filter Row
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+[Learning Area][Strand][Sub-Strand][Cognitive Level][Difficulty][Status][Search]
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+▓ #
+
+▓ Question Preview
+
+▓ Marks
+
+▓ LA/Strand
+
+▓ Cognitive
+
+▓ Status
+
+▓ Exposure
+
+001
+
+A fruit seller had 48 oranges and sold 3/4 of them...
+
+4
+
+Maths/Numbers
+
+Application
+
+✅ Approved
+
+Used 3×
+
+002
+
+What is the value of x in 2x + 5 = 17?
+
+3
+
+Maths/Algebra
+
+Understanding
+
+🟡 Pending HoD
+
+Never used
+
+003
+
+Describe the water cycle...
+
+5
+
+Science/Water
+
+Knowledge
+
+✅ Approved
+
+Used 1×
+
+
+
+5.4 — Blueprint Engine (examTab: blueprint-engine)
+
+🗺
+
+Exam Blueprint Engine
+
+ID: blueprint-engine
+
+Users: DoS, HoD, Exam Officer
+
+NEW
+
+
+
+
+
+⬛ 🗺 BLUEPRINT ENGINE WORKSPACE
+
+▓ LEFT: Blueprint Config
+
+▓ CENTER: Visual Balance Check
+
+▓ RIGHT: Validation
+
+Subject: [Mathematics]
+
+COGNITIVE MIX VALIDATION
+
+✅ All checks passed
+
+Grade: [Grade 7]
+
+[████████████████████] Knowledge: 20%
+
+Curriculum Coverage: 94%
+
+Total Marks: [70]
+
+[████████████████████████████] Understand: 30%
+
+Difficulty Balance: ✅
+
+ 
+
+[████████████████████████████] Application: 30%
+
+Question Types: ✅
+
+Cognitive Mix:
+
+[████████████████████] HOT: 20%
+
+Total Marks: 70 ✅
+
+Knowledge: [20]%
+
+= 100% ✅
+
+[Save Blueprint]
+
+Understanding: [30]%
+
+ 
+
+[Apply to Exam Generation]
+
+Application: [30]%
+
+Question Types:
+
+ 
+
+HOT: [20]% = 100%
+
+Multiple Choice: 30%
+
+ 
+
+Difficulty:
+
+Short Answer: 40%
+
+ 
+
+Easy [30]% Med [40]% Hard [30]%
+
+Essay/Structured: 30%
+
+ 
+
+
+
+5.5 — Assessment Bank, Marking Scheme Center, Bulk Generator, CBC/Practical/Oral/Project Generators
+
+Assessment Bank (examTab: assessment-bank)
+
+• Repository of: Rubrics | CAT papers | Project briefs | Oral guides | distinct from Question Bank
+
+• UI: Filter by type/term/grade, download, reuse in generators
+
+Marking Scheme Center (examTab: marking-scheme)
+
+• Scheme builder: link to exam paper, points per question, rubric, sample answers
+
+• PDF export: marking scheme prints alongside exam paper (school branding)
+
+• HoD approval required before scheme released to markers
+
+Bulk Exam Generator (examTab: bulk-exam-generator)
+
+• Select: Grade 7 ALL streams, ALL learning areas → generate 24 papers in 1 click
+
+• Progress bar, review queue, one-click publish all
+
+CBC Assessment Generator (examTab: cbc-assessment-generator)
+
+• Create competency-based assessments: select strand → sub-strand → learning outcomes
+
+• Maps to KICD framework: Lower Primary | Upper Primary | JSS | Senior Secondary
+
+Practical Assessment Generator (examTab: practical-assessment-generator)
+
+• Apparatus list | Procedure | Observation table | Marking rubric | Safety checklist
+
+• Formats: Science labs, Technical workshops, Home Science, Agricultural practicals
+
+Oral Assessment Generator (examTab: oral-assessment-generator)
+
+• Oral prompts | Reading passages | Speaking rubric | Recording instructions
+
+• Languages: Kiswahili | English | Indigenous languages
+
+Project Assessment Generator (examTab: project-assessment-generator)
+
+• Project brief | Milestones | Rubric | Portfolio submission rules | Learner assignment
+
+• Links to learner portfolio evidence (competency-evidence-repository)
+
+
+
+§6
+
+GROUP 4: MARKING & ENTRY — FULL INTERIOR SPECIFICATION
+
+9 submodules · File: public/js/imis-exam-marking.js (NEW FILE)
+
+
+
+6.1 — Exam Attendance (examTab: exam-attendance)
+
+✔
+
+Attendance During Exams
+
+ID: exam-attendance
+
+Users: Invigilators, Exam Officer
+
+NEW
+
+
+
+
+
+⬛ ✔ EXAM SESSION ATTENDANCE ROSTER
+
+▓ Session
+
+▓ Filter Row
+
+ 
+
+ 
+
+ 
+
+End Term T2 — Grade 7 Maths
+
+[Grade][Stream][Room][Search]
+
+ 
+
+ 
+
+ 
+
+[OPEN SESSION] [CLOSE SESSION]
+
+ 
+
+ 
+
+ 
+
+ 
+
+▓ Adm No
+
+▓ Name
+
+▓ Seat
+
+▓ Arrived
+
+▓ Status
+
+2024001
+
+John Kamau
+
+A-01
+
+08:02
+
+✅ Present
+
+2024002
+
+Mary Wanjiku
+
+A-02
+
+—
+
+🔴 Absent
+
+2024003
+
+James Omondi
+
+A-03
+
+08:14
+
+🟡 Late
+
+2024004
+
+Grace Chebet
+
+A-04
+
+08:05
+
+✅ Present
+
+[Mark All Present]
+
+[Export Sheet]
+
+[Print]
+
+ 
+
+Absent → blocks mark entry, flags NA
+
+
+
+6.2 — Mark Entry Center (examTab: exam-entry) — LEGACY → EXTEND
+
+🔢
+
+Mark Entry Center
+
+ID: exam-entry
+
+Users: Teachers, Class Teachers
+
+LIVE → EXTEND
+
+
+
+
+
+Current gaps to fix:
+
+• Add bulk paste mode: paste entire Excel column of marks directly into text area
+
+• Add CSV import: download template → fill marks → upload → validate → commit
+
+• Add offline mode indicator and sync status
+
+• Add submission-to-moderation button (currently missing)
+
+⬛ 🔢 MARK ENTRY CENTER — EXTENDED WORKSPACE
+
+▓ LEFT: Session Config
+
+▓ CENTER: Marks Grid
+
+▓ RIGHT: Submit to Pipeline
+
+Session: [End Term T2]
+
+[Manual][Bulk Paste][CSV Import][Offline Mode]
+
+Total entered: 78/78
+
+Grade: [Grade 7]
+
+ 
+
+Missing: 0
+
+Stream: [Blue]
+
+▓ Adm No  Name  Marks  Max  %  Grade
+
+Range: 0–70 marks
+
+Subject: [Mathematics]
+
+2024001  Kamau  58  70  82.9%  A
+
+Mean: 64.3
+
+Serial: [EX-2025-G7-001]
+
+2024002  Wanjiku  62  70  88.6%  A
+
+Validation: ✅ All valid
+
+Max Marks: [70]
+
+2024003  Omondi  41  70  58.6%  C
+
+ 
+
+Format: [Numeric]
+
+[Bulk Paste Area: paste column here]
+
+[Submit to Moderation]
+
+[Load Roster]
+
+[Validate All] [Save Draft]
+
+Workflow: DRAFT → MODERATION
+
+
+
+6.3 — Marking Center (examTab: marking)
+
+📌
+
+Marking Center
+
+ID: marking
+
+Users: Markers, Teachers, HoD
+
+EXTEND
+
+
+
+
+
+⬛ 📌 MARKING CENTER — RUBRIC + NUMERIC MODES
+
+▓ Script Queue
+
+▓ Marking Interface
+
+▓ Quality Check
+
+Scripts to mark: 78
+
+[Numeric Mode] [Rubric Mode]
+
+Marked: 45/78
+
+Assigned to me: 78
+
+Q1: John Kamau — Script #001
+
+Unstarted: 33
+
+ 
+
+  (a) Answer: 'The seller had 12...'
+
+Outliers: 2
+
+Rubric Scoring:
+
+  Marks: [3] / 3  ✅
+
+Quality flags: 0
+
+EE=4 ME=3 AE=2 BE=1
+
+  (b) Answer: 'She sold 9 oranges'
+
+[Flag for Moderation]
+
+ 
+
+  Marks: [2] / 4  ⚠ Partial credit
+
+[Forward to HoD]
+
+[Next Script]
+
+[Save & Next]
+
+Quality check % required before submit
+
+
+
+6.4 — Moderation Center (examTab: moderation)
+
+⚖
+
+Moderation Center
+
+ID: moderation
+
+Users: HoD, DoS, Senior Teachers
+
+EXTEND
+
+
+
+
+
+⬛ ⚖ MODERATION CENTER — HoD WORKSPACE
+
+▓ Approval Chain (ALWAYS HORIZONTAL)
+
+ 
+
+ 
+
+ 
+
+👩‍🏫 Teacher ✅ Submitted
+
+→  👨‍💼 HoD 🟡 Reviewing
+
+→  👩‍💼 Deputy ⏳ Waiting
+
+→  🏛 Principal ⏳ Waiting
+
+▓ LEFT: Moderation Queue
+
+▓ CENTER: Mark Review
+
+▓ RIGHT: Adjustment & Sign-off
+
+Batches pending: 12
+
+Batch: End Term T2 G7 Maths
+
+HoD Actions:
+
+Class mean: 64.3
+
+Outliers: John Kamau (99%), Mary (12%)
+
+[Adjust John: 99→85]
+
+National mean: 62.0
+
+Distribution: ████ normal-ish
+
+[Adjust Mary: 12→20]
+
+[Select Batch]
+
+[Show Outliers Only] [Show All]
+
+[Approve Batch → Deputy]
+
+ 
+
+[Chart: Mark Distribution]
+
+[Reject → Return to Teacher]
+
+
+
+6.5 — Verification Center (examTab: verification)
+
+🔍
+
+Verification Center
+
+ID: verification
+
+Users: Deputy Principal, Principal, DoS
+
+NEW
+
+
+
+
+
+⬛ 🔍 VERIFICATION CENTER — FINAL GATE BEFORE RESULTS
+
+▓ Verification Checklist
+
+▓ CBC Band Summary
+
+▓ Sign-off
+
+☑ All marks entered
+
+EE: 142 (16.6%)
+
+Deputy Principal:
+
+☑ Moderation complete
+
+ME: 387 (45.2%)
+
+[✅ Approve → Principal]
+
+☑ No validation errors
+
+AE: 203 (23.7%)
+
+ 
+
+☐ Principal sign-off pending
+
+BE: 98 (11.4%)
+
+Principal:
+
+ 
+
+EM: 34 (4.0%)
+
+[🔓 Final Approval → Release]
+
+Data Validation: ✅ PASSED
+
+ 
+
+[🔴 Reject — Return to HoD]
+
+Missing marks: 0
+
+Band overlaps: None
+
+Results BLOCKED until Principal signs
+
+Outlier flags: 0
+
+Distribution: Normal
+
+ 
+
+
+
+6.6–6.9 — Bulk Marks Upload, OCR Capture, Mobile Entry, Digital Scripts
+
+Bulk Marks Upload (examTab: bulk-marks-upload)
+
+• Download CSV template → fill marks → upload → row-level validation → commit
+
+• Error display: Row 5: John Kamau — marks 75 exceeds maximum 70. Fix before commit.
+
+OCR Marks Capture (examTab: ocr-marks-capture)
+
+• Upload scanned mark sheet image → OCR reads scores → teacher verification queue
+
+• Accuracy % displayed per scan: OCR Accuracy: 94.2% — 5 scores need verification
+
+Mobile Marks Entry (examTab: mobile-marks-entry)
+
+• Touch-friendly grid: large tap targets, swipe between learners
+
+• Offline mode: marks saved locally → green sync badge when reconnected
+
+Digital Script Management (examTab: digital-script-management)
+
+• Upload scan → link to learner_id + exam_id + serial_no → OCR → archive
+
+• Retention policies: 1 year | 3 years | 5 years | Permanent
+
+• Script retrieval on appeal: search by learner name, admission number, or serial
+
+
+
+§7
+
+GROUP 5: RESULTS PROCESSING — FULL INTERIOR SPECIFICATION
+
+13 submodules · File: public/js/imis-exam-results.js (NEW FILE)
+
+
+
+7.1 — Results Processing Center (examTab: results-processing)
+
+⚙
+
+Results Processing Center
+
+ID: results-processing
+
+Users: DoS, Exam Officer, Principal
+
+EXTEND
+
+
+
+
+
+⬛ ⚙ RESULTS PROCESSING — 5-COLUMN ANALYTICS ROW (after Processing)
+
+▓ Results Summary
+
+▓ Grade Analysis
+
+▓ Subject Analysis
+
+▓ Stream Analysis
+
+▓ Department Analysis
+
+Total: 856 learners
+
+A: 142 (16.6%)
+
+Maths mean: 64.3
+
+Blue: 72.1 (1st)
+
+Sciences: 68.4
+
+Mean: 64.3 / 100
+
+B: 241 (28.2%)
+
+English: 71.2
+
+Red: 68.9 (2nd)
+
+Languages: 71.2
+
+Min: 12  Max: 99
+
+C: 324 (37.9%)
+
+Science: 68.4
+
+Green: 65.3 (3rd)
+
+Humanities: 63.8
+
+[Process Batch]
+
+D: 137 (16.0%)
+
+[Export]
+
+Yellow: 61.2 (4th)
+
+[Dept Report]
+
+[Run Validation]
+
+E: 12 (1.4%)
+
+ 
+
+ 
+
+ 
+
+[Release Results]
+
+[Grade Report]
+
+ 
+
+ 
+
+ 
+
+Calculation engine must compute:
+
+• Total marks | Percentage | Grade (A-E or CBC band) | Subject mean | Stream mean | Grade mean | Institution mean | Department mean
+
+Data Validation Gate (runs before release):
+
+• Missing marks scan | Outlier detection (±3σ) | Invalid grade codes | Duplicate learner entries | Missing subjects
+
+• BLOCKS release if any ERROR level validation fails — WARNING level shows with override option
+
+
+
+7.2 — Gradebook Center (examTab: gradebook) — LEGACY → EXTEND
+
+📒
+
+Gradebook Center
+
+ID: gradebook
+
+Users: Teachers, HoD, DoS
+
+LIVE → EXTEND
+
+
+
+
+
+⬛ 📒 GRADEBOOK — CLASS × SUBJECT MATRIX
+
+▓ Filter Row: [Year][Term][Grade][Stream][Subject][Export PDF][Export Excel]
+
+ 
+
+ 
+
+ 
+
+ 
+
+▓ Adm No
+
+▓ Name
+
+▓ Maths
+
+▓ English
+
+▓ Science
+
+▓ History
+
+▓ Kiswahili
+
+▓ Total
+
+▓ Avg%
+
+▓ Grade
+
+▓ Position
+
+2024001
+
+J. Kamau
+
+58
+
+71
+
+65
+
+70
+
+68
+
+332
+
+66.4%
+
+B
+
+3/78
+
+2024002
+
+M. Wanjiku
+
+62
+
+78
+
+71
+
+65
+
+74
+
+350
+
+70.0%
+
+B
+
+1/78
+
+2024003
+
+J. Omondi
+
+41
+
+55
+
+48
+
+52
+
+49
+
+245
+
+49.0%
+
+D
+
+67/78
+
+ 
+
+Class Mean →
+
+64.3
+
+67.8
+
+64.1
+
+62.4
+
+66.2
+
+324.8
+
+64.96%
+
+ 
+
+ 
+
+IMPORTANT: Only shows released results (verification_status = RELEASED). CBC bands shown as additional column.
+
+
+
+7.3 — Ranking Engine (examTab: ranking)
+
+🏆
+
+Ranking Engine
+
+ID: ranking
+
+Users: DoS, Exam Officer
+
+NEW
+
+
+
+
+
+⬛ 🏆 RANKING ENGINE — SCOPE SELECTOR
+
+▓ Scope
+
+▓ Top 10 Learners
+
+▓ Configuration
+
+[Stream Ranking][Grade Ranking][Institution Ranking][Subject Ranking]
+
+ 
+
+ 
+
+Stream: Grade 7 Blue
+
+1. Mary Wanjiku — 350/500 (70.0%)
+
+Tie-breaking rule:
+
+ 
+
+2. Grace Chebet — 342/500 (68.4%)
+
+1st: Total marks
+
+ 
+
+3. John Kamau — 332/500 (66.4%)
+
+2nd: Best subject
+
+ 
+
+...
+
+3rd: Admission number
+
+[Generate Merit List]
+
+[Export][Print]
+
+[Save Config]
+
+
+
+7.4–7.13 — Remaining Results Submodules
+
+Position Engine (examTab: position)
+
+• Per-subject position, stream mean position, overall position
+
+• Tie-handling: dense ranking (1,1,3 — not 1,1,2 for ties)
+
+Report Card Engine (examTab: report-cards) — LEGACY → EXTEND
+
+• CBC report cards: strand grades, competency summaries, EE/ME/AE/BE/EM per strand
+
+• Traditional report cards: numeric marks, grades, positions
+
+• Comment workflow: Teacher comment → HoD review → Principal remark → Parent guidance
+
+• All comments editable before publication. Template designer for school branding.
+
+Transcript Engine (examTab: transcripts) — EXTEND
+
+• Multi-year cumulative view: Grade 7 T1 + T2 + T3, Grade 8 T1 + T2 + T3...
+
+• Certification: DoS certifies → Principal signs → School seal → Print/PDF
+
+Promotion Engine (examTab: promotion) — EXTEND
+
+• Performance-based rules: learner must achieve AE or above in ≥4 subjects to promote
+
+• Principal approval gate: decision table with [Promote][Hold Back][Conditional] options
+
+Merit List Generator (examTab: merit-list)
+
+• Top performers by stream | by grade | by subject — printable A4 certificate format
+
+Subject Analysis (examTab: subject-analysis)
+
+• Mean | Grade distribution | Weak topics | Trend over terms | Compare streams | Export
+
+Stream Analysis (examTab: stream-analysis)
+
+• Side-by-side stream comparison: mean, rank, learner count, best/worst subject per stream
+
+Department Analysis (examTab: department-analysis)
+
+• Map subjects to departments: Sciences | Languages | Humanities | Technical | Creative Arts
+
+Bulk Operations Center (examTab: bulk-operations-center)
+
+• One-click: bulk generate all exams | upload all marks | generate all reports | publish all results
+
+• Progress bar per operation. Audit trail entry per batch job.
+
+Data Validation Engine (examTab: data-validation-engine)
+
+• Integrated in Results Processing. Runs automatically before release.
+
+• Error levels: BLOCKING (must fix before release) | WARNING (can override with reason)
+
+
+
+§8
+
+GROUP 6: CBC ASSESSMENT — FULL INTERIOR SPECIFICATION
+
+7 submodules · Full KICD alignment · File: public/js/imis-exam-cbc.js (NEW FILE)
+
+
+
+8.1 — CBC Assessment Center (examTab: cbc-center)
+
+🌿
+
+CBC Assessment Center
+
+ID: cbc-center
+
+Users: Teachers, CBC Coordinators
+
+EXTEND
+
+
+
+
+
+⬛ 🌿 CBC ASSESSMENT CENTER — HORIZONTAL DASHBOARD
+
+▓ 🎯 EE: 142
+
+▓ 🎯 ME: 387
+
+▓ 🎯 AE: 203
+
+▓ 🎯 BE: 98
+
+▓ 🎯 EM: 34
+
+▓ 📊 Coverage: 70.6%
+
+16.6%
+
+45.2%
+
+23.7%
+
+11.4%
+
+4.0%
+
+847/1200 assessed
+
+[View Learners]
+
+[View Learners]
+
+[View Learners]
+
+⚠ Intervention
+
+[Support Plan]
+
+[View by Strand]
+
+
+
+Competency Assessment Workspace:
+
+• Select Learner → Select Learning Area → Select Strand → Select Sub-Strand → Assign Level (EE/ME/AE/BE/EM)
+
+• Evidence required for EE and BE levels — links to competency-evidence-repository
+
+
+
+8.2 — Competency Tracking Center (examTab: competency-tracking) — EXTEND
+
+📊
+
+Competency Tracking Center
+
+ID: competency-tracking
+
+Users: Teachers, HoD, Parents (read-only)
+
+EXTEND
+
+
+
+
+
+⬛ 📊 COMPETENCY TRACKER — LEARNER VIEW
+
+▓ John Kamau — Grade 7 — Term 2 2026
+
+ 
+
+ 
+
+ 
+
+ 
+
+▓ Learning Area
+
+▓ Strand
+
+▓ Sub-Strand
+
+▓ Level
+
+▓ Evidence
+
+Mathematics
+
+Numbers
+
+Fractions
+
+🟢 ME
+
+[View 2 files]
+
+Mathematics
+
+Numbers
+
+Decimals
+
+🔵 AE
+
+[Add Evidence]
+
+Mathematics
+
+Algebra
+
+Linear Equations
+
+🟢 ME
+
+[View 1 file]
+
+English
+
+Reading
+
+Comprehension
+
+🟣 EE
+
+[View 3 files]
+
+Science
+
+Living Things
+
+Cells
+
+🟡 BE
+
+⚠ Intervention plan linked
+
+
+
+8.3–8.7 — Portfolio, Continuous Assessment, Evidence Repository, CBC Progression, Mastery Tracker
+
+Portfolio Assessment (examTab: portfolio-mgmt)
+
+• Learner portfolio: work samples | projects | observations | photos | PDFs | videos
+
+• Competency tagging: every artifact tagged to strand + sub-strand + competency
+
+Continuous Assessment (examTab: continuous-assessment)
+
+• CAT/homework/quiz aggregation per term | CAT weight matrix | rolls into term result
+
+• CA Types and default weights: CAT(30%) + Homework(20%) + Project(25%) + Oral(25%) = 100%
+
+Competency Evidence Repository (examTab: competency-evidence-repository)
+
+• Evidence vault: upload photo/PDF/video | tag learner + competency + assessment
+
+• Retention policy selector: 1yr | 3yr | 5yr | Permanent
+
+• Storage size indicator per institution
+
+CBC Progression Tracker (examTab: cbc-progression-tracker)
+
+• Term-over-term competency chart: visual timeline T1→T2→T3 per strand
+
+• Gap identification: highlight strands where learner regressed
+
+Learner Mastery Tracker (examTab: learner-mastery-tracker)
+
+• Per-learner mastery matrix: all strands × competency levels
+
+• At-risk flag: automatic flag if ≥3 strands at BE or EM
+
+• Excelling flag: automatic flag if ≥80% of strands at EE
+
+
+
+§9
+
+GROUPS 7–10: COMMUNICATION · ANALYTICS · AI · ARCHIVES
+
+Full interior spec for remaining 4 groups
+
+
+
+GROUP 7 — COMMUNICATION (6 submodules)
+
+Parent Communication Center (examTab: parent-comm)
+
+⬛ 👨‍👩‍👧 PARENT COMMUNICATION CENTER
+
+▓ Compose
+
+▓ Target
+
+▓ Preview & Send
+
+▓ Delivery Report
+
+Subject: [Results Ready]
+
+[All Parents G7][All G7 Blue][Select Parents]
+
+SMS preview:
+
+Sent: 340
+
+Message: [text area]
+
+340 parents selected
+
+'IMIS: Term 2 results...
+
+Delivered: 338
+
+[Attach PDF]
+
+ 
+
+[Send SMS][Send Email]
+
+Failed: 2
+
+Type: [SMS|Email|Both]
+
+ 
+
+[Schedule for later]
+
+[Retry failed]
+
+Multi-tenant: parents always see only their own learner's data.
+
+SMS Results Publishing (examTab: sms-results-publishing)
+
+• Select released results batch → preview SMS per learner → bulk send → delivery report
+
+• SMS format: 'IMIS: John Kamau G7 Blue — Total: 332/500 (66.4%) Grade: B Pos: 3/78 School: [Name]'
+
+Email Results Publishing (examTab: email-results-publishing)
+
+• Cohort email with report card PDF attached per learner
+
+• Template: school letterhead, term, year, results table, principal signature
+
+Parent Results Portal (examTab: parent-results-portal) — EXTEND
+
+• Parent login → see own child only → view results | download report card | track CBC | view interventions
+
+Learner Communication (examTab: learner-comm) & Teacher Communication (examTab: teacher-comm)
+
+• Learner: exam reminders, result notifications, assignment alerts — own records only
+
+• Teacher: marking deadlines, moderation notices, exam duty rosters — role-scoped
+
+
+
+GROUP 8 — ANALYTICS (12 submodules)
+
+Examination Analytics Center (examTab: analytics) — LEGACY → EXTEND
+
+⬛ 📈 ANALYTICS CENTER — 4-CHART ROW (side-by-side)
+
+▓ 📈 Mean Score Trend
+
+▓ 📊 Grade Distribution
+
+▓ 🌿 CBC Bands
+
+▓ 📊 Stream Comparison
+
+T1:68 T2:72 T3:—
+
+A:17% B:28% C:38%
+
+EE:17% ME:45% AE:24%
+
+Blue:72 Red:69 Green:65
+
+[Line Chart]
+
+[Bar/Donut Chart]
+
+[Horizontal Bar]
+
+[Grouped Bar]
+
+Export | Print
+
+Export | Print
+
+Export | Print
+
+Export | Print
+
+12 Analytics Submodules:
+
+• analytics (LEGACY/LIVE) — extend with role-based drill scope, export, weak area highlighting
+
+• cbc-analytics — competency attainment charts, band trends, LA gaps (separate from exam analytics)
+
+• competency-analytics — per-competency heatmap by grade × learning area
+
+• institutional-analytics — whole-school KPIs, year-on-year comparison, goal tracking
+
+• department-analytics — performance by department (Sciences/Languages/Humanities/Technical)
+
+• teacher-analytics — teaching effectiveness, scheme coverage, TPAD evidence, class outcomes
+
+• learner-analytics — individual performance journey, intervention trigger, risk indicators
+
+• assessment-trend-analytics — longitudinal CAT/exam/project trends, forecasting
+
+• risk-prediction-analytics — at-risk prediction from marks+attendance+competency gaps
+
+• county-analytics [ROLE-GATED: SSD/Ministry only] — institution KPI aggregates, no learner data
+
+• national-analytics [ROLE-GATED: SSD/Ministry only] — county comparison, policy insights
+
+• national-benchmarking [ROLE-GATED: SSD/Ministry only] — institution comparisons, no learner identity
+
+
+
+GROUP 9 — AI ACADEMIC INTELLIGENCE (10 submodules)
+
+CRITICAL LAW: Every AI module requires human approval. AI suggests → human confirms. No auto-publish.
+
+⬛ 🤖 AI HUB — 10 AI SUBMODULE CARDS (horizontal)
+
+▓ 🤖 AI Hub
+
+▓ ✅ AI Marking
+
+▓ ⚖ AI Moderation
+
+▓ 🔮 AI Predictor
+
+▓ ⚠ AI Risk
+
+Central hub
+
+Script marking
+
+Outlier flags
+
+Performance forecast
+
+At-risk detector
+
+Routes all AI
+
+PENDING approval
+
+Advisory only
+
+With confidence %
+
+Intervention gen.
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+▓ 💬 AI Comments
+
+▓ 📝 AI Report Writer
+
+▓ 🗺 AI Blueprint
+
+▓ 🎯 AI Competency
+
+▓ 🆘 AI Intervention
+
+Teacher/HoD/Prin.
+
+Narrative sections
+
+Exam structure
+
+Evidence analysis
+
+Remedial plans
+
+Edit before publish
+
+CBC tone match
+
+Validate vs engine
+
+Teacher confirms
+
+Track outcomes
+
+AI Comment Generator (ai-comments) — Most critical AI submodule:
+
+// ai-comments workspace flow:
+
+1. Select learner from class roster
+
+2. System loads: marks, CBC levels, attendance, previous comments
+
+3. AI generates 4 comment drafts:
+
+   - Teacher comment (subject performance focus)
+
+   - HoD comment (departmental trend)
+
+   - Principal remark (whole-school perspective)
+
+   - Parent guidance (actionable advice for home support)
+
+4. Teacher MUST edit at least one word before 'Approve' button activates
+
+5. All 4 comments show [AI_GENERATED] badge until teacher edits
+
+6. After teacher approval → feeds into report-cards module
+
+7. NEVER auto-populate report cards without teacher interaction
+
+
+
+GROUP 10 — EXAM ARCHIVES (5 submodules)
+
+⬛ 🗄 ARCHIVES CENTER — SEARCH & RETRIEVE
+
+▓ Filter Row
+
+ 
+
+ 
+
+ 
+
+ 
+
+[Archive Type: Exams|Results|Assessments|Scripts][Year][Term][Grade][Subject][Search]
+
+ 
+
+ 
+
+ 
+
+ 
+
+▓ Archive Type
+
+▓ Record
+
+▓ Date
+
+▓ Retained Until
+
+▓ Actions
+
+📄 Exam Paper
+
+End Term T2 — Grade 7 Maths — v3
+
+Jun 2026
+
+Permanent
+
+[Download][View History][Restore]
+
+📊 Results Batch
+
+End Term T2 — Grade 7 — Released
+
+Jul 2026
+
+5 years
+
+[Export][View][🔒 Principal unlock needed]
+
+📜 Script
+
+John Kamau — End Term T2 Maths — #001
+
+Jun 2026
+
+5 years
+
+[View][Print] ← Access logged
+
+📋 Assessment
+
+CAT 2 — Grade 7 Blue — Mathematics
+
+May 2026
+
+3 years
+
+[Download][Reuse]
+
+5 Archive Submodules:
+
+• archives (LEGACY/LIVE) — extend with search, soft-delete recovery, retention display, audit who accessed
+
+• exam-repository — searchable paper archive, version compare (v1 vs v2 diff), restore previous version
+
+• result-repository — read-only after release, Principal unlock required for edits, re-export
+
+• assessment-repository — all CA types: CAT/project/oral/practical/CBC tasks, tag by type/term
+
+• script-repository — scanned scripts with retention, audit log of EVERY view/print/download/restore
+
+
+
+§10
+
+DATABASE SCHEMA — ALL MISSING TABLES
+
+All tables include: id UUID PK, institution_id UUID NOT NULL, created_at, updated_at, deleted_at (soft delete)
+
+
+
+10.1 — Exam Planning Tables
+
+exam_sessions(
+
+  id, institution_id, name, type ENUM('HEADSTART','CAT','MIDTERM','ENDTERM','JOINT','MOCK','KNEC','INTER'),
+
+  academic_year, term, start_date, end_date, grades_json, subjects_json,
+
+  status ENUM('DRAFT','APPROVED','PUBLISHED','COMPLETED'), created_by,
+
+  approved_by, approved_at, published_at
+
+)
+
+ 
+
+exam_registrations(
+
+  id, institution_id, session_id, learner_id, admission_no, serial_no,
+
+  special_needs BOOLEAN, pwn BOOLEAN, special_needs_notes, subjects_json,
+
+  stream, eligibility_status, registered_by, created_at
+
+)
+
+ 
+
+exam_rooms(
+
+  id, institution_id, name, building, capacity, accessible BOOLEAN,
+
+  facilities_json, status ENUM('ACTIVE','INACTIVE')
+
+)
+
+ 
+
+exam_seating(
+
+  id, institution_id, session_id, room_id, learner_id,
+
+  seat_row, seat_col, seat_label, assigned_by, created_at
+
+)
+
+ 
+
+exam_invigilators(
+
+  id, institution_id, session_id, room_id, staff_id,
+
+  role ENUM('CHIEF','INVIGILATOR','RELIEF'), duty_date, start_time, end_time,
+
+  status ENUM('ASSIGNED','CONFIRMED','COMPLETED','SWAPPED'), confirmed_at
+
+)
+
+ 
+
+exam_incidents(
+
+  id, institution_id, session_id, room_id, learner_id, reported_by,
+
+  incident_type ENUM('MALPRACTICE','ADMIN','MEDICAL','SECURITY','OTHER'),
+
+  description, evidence_urls_json, witness_ids_json,
+
+  investigation_status ENUM('OPEN','INVESTIGATING','DECISION','CLOSED'),
+
+  decision, decision_by, decision_at, report_url, created_at
+
+)
+
+ 
+
+exam_attendance_sessions(
+
+  id, institution_id, session_id, learner_id, room_id, seat_id,
+
+  arrival_time, status ENUM('PRESENT','ABSENT','LATE','WITHDRAWN'),
+
+  invigilator_id, noted_at
+
+)
+
+ 
+
+assessment_calendar_events(
+
+  id, institution_id, event_type ENUM('EXAM','CAT','PROJECT','ORAL','PRACTICAL','ASSIGNMENT'),
+
+  title, description, grade, stream, subject, room_id, start_datetime,
+
+  end_datetime, session_id, conflict_checked BOOLEAN, conflict_ids_json, created_by
+
+)
+
+
+
+10.2 — Exam Creation Tables
+
+exam_blueprints(
+
+  id, institution_id, subject, grade, total_marks, duration_minutes,
+
+  cognitive_mix_json, difficulty_json, question_types_json,
+
+  curriculum_coverage_pct, validated BOOLEAN, created_by, approved_by
+
+)
+
+ 
+
+exam_papers(
+
+  id, institution_id, session_id, blueprint_id, serial_no, qr_code,
+
+  academic_year, term, grade, stream, learning_area, strand, sub_strand,
+
+  assessment_type, structure, total_marks, duration_minutes,
+
+  content_json, marking_scheme_json,
+
+  security_level ENUM('DRAFT','APPROVED','PRINT_LOCKED','ARCHIVED'),
+
+  watermark_text, version_no INT DEFAULT 1, ai_generated BOOLEAN,
+
+  created_by, approved_by, approved_at
+
+)
+
+ 
+
+exam_paper_versions(
+
+  id, paper_id, institution_id, version_no, content_json, marking_scheme_json,
+
+  changed_by, change_reason, created_at
+
+)
+
+ 
+
+question_bank_items(
+
+  id, institution_id, learning_area, strand, sub_strand,
+
+  cognitive_level ENUM('KNOWLEDGE','UNDERSTANDING','APPLICATION','HOT'),
+
+  difficulty ENUM('EASY','MEDIUM','HARD'),
+
+  question_text, answer_text, marks, media_url,
+
+  status ENUM('DRAFT','PENDING_HOD','APPROVED','RETIRED'),
+
+  exposure_count INT DEFAULT 0, created_by, approved_by, approved_at
+
+)
+
+ 
+
+assessment_instruments(
+
+  id, institution_id,
+
+  instrument_type ENUM('RUBRIC','CAT','PROJECT_BRIEF','ORAL_GUIDE','PRACTICAL','CBC_TASK'),
+
+  title, content_json, learning_area, grade, term, academic_year,
+
+  tags_json, created_by, status, reuse_count INT DEFAULT 0
+
+)
+
+ 
+
+marking_schemes(
+
+  id, institution_id, paper_id, total_marks, questions_json,
+
+  rubric_json, status ENUM('DRAFT','APPROVED'),
+
+  approved_by, approved_at, version_no
+
+)
+
+ 
+
+bulk_generation_jobs(
+
+  id, institution_id, scope_json, blueprint_id,
+
+  status ENUM('QUEUED','PROCESSING','COMPLETE','FAILED'),
+
+  progress_pct INT, generated_paper_ids_json, error_log,
+
+  initiated_by, created_at, completed_at
+
+)
+
+
+
+10.3 — Marking & Results Tables
+
+exam_marks(
+
+  id, institution_id, paper_id, session_id, learner_id, subject,
+
+  grade, stream, academic_year, term, marks_raw, marks_moderated,
+
+  percentage, grade_code, cbc_band ENUM('EE','ME','AE','BE','EM'),
+
+  position_subject, position_stream, position_grade, position_institution,
+
+  status ENUM('DRAFT','SUBMITTED','MODERATED','VERIFIED','RELEASED'),
+
+  entered_by, moderated_by, verified_by, released_by,
+
+  entered_at, moderated_at, verified_at, released_at
+
+)
+
+ 
+
+mark_moderation_log(
+
+  id, institution_id, batch_id, actor_id, approval_level ENUM('HOD','DEPUTY','PRINCIPAL'),
+
+  action ENUM('APPROVE','REJECT','ADJUST','COMMENT'), old_value, new_value,
+
+  adjustment_reason, created_at
+
+)
+
+ 
+
+mark_verification(
+
+  id, institution_id, batch_id, verified_by_deputy, deputy_verified_at,
+
+  verified_by_principal, principal_verified_at,
+
+  status ENUM('PENDING','DEPUTY_APPROVED','PRINCIPAL_APPROVED','RELEASED'),
+
+  validation_run_id, notes
+
+)
+
+ 
+
+data_validation_runs(
+
+  id, institution_id, batch_id, run_by,
+
+  errors_json, warnings_json, blocking_error_count INT,
+
+  warning_count INT, passed BOOLEAN, run_at
+
+)
+
+ 
+
+results_batches(
+
+  id, institution_id, session_id, academic_year, term, grade, stream,
+
+  status ENUM('PROCESSING','VALIDATED','RELEASED','ARCHIVED'),
+
+  learner_count, mean_score, released_by, released_at,
+
+  principal_locked BOOLEAN DEFAULT false
+
+)
+
+ 
+
+exam_rankings(
+
+  id, institution_id, batch_id, learner_id, subject_id,
+
+  marks_total, marks_pct, stream_rank, grade_rank, institution_rank,
+
+  subject_stream_rank, tie_group INT
+
+)
+
+ 
+
+report_card_comments(
+
+  id, institution_id, learner_id, batch_id,
+
+  teacher_comment, hod_comment, principal_remark, parent_guidance,
+
+  competency_summary, ai_generated BOOLEAN,
+
+  teacher_edited BOOLEAN DEFAULT false, approved_by, approved_at
+
+)
+
+
+
+10.4 — CBC & AI Tables
+
+competency_assessments(
+
+  id, institution_id, learner_id, teacher_id, learning_area, strand, sub_strand,
+
+  competency, level ENUM('EE','ME','AE','BE','EM'), term, academic_year,
+
+  evidence_count INT DEFAULT 0, assessed_at, notes
+
+)
+
+ 
+
+competency_evidence(
+
+  id, institution_id, learner_id, competency_assessment_id,
+
+  file_url, file_type ENUM('IMAGE','PDF','VIDEO','DOCUMENT'),
+
+  file_size_kb INT, description, retention_years INT,
+
+  uploaded_by, upload_at
+
+)
+
+ 
+
+learner_portfolios(
+
+  id, institution_id, learner_id, title, description,
+
+  artifact_urls_json, competency_tags_json, term, academic_year,
+
+  created_by, status ENUM('DRAFT','SUBMITTED','ASSESSED')
+
+)
+
+ 
+
+continuous_assessments(
+
+  id, institution_id, learner_id, subject_id,
+
+  ca_type ENUM('CAT','HOMEWORK','QUIZ','PROJECT','ORAL','PRACTICAL'),
+
+  marks, max_marks, weight_pct, term, academic_year, created_by
+
+)
+
+ 
+
+ai_suggestions(
+
+  id, institution_id, module_id, input_context_json, suggestion_json,
+
+  confidence_pct INT, model_used, tokens_used INT,
+
+  status ENUM('PENDING','APPROVED','REJECTED','EDITED_AND_APPROVED'),
+
+  reviewed_by, reviewed_at, edit_diff_json
+
+)
+
+ 
+
+ai_intervention_plans(
+
+  id, institution_id, learner_id, ai_suggestion_id, plan_json,
+
+  assigned_to, due_date, status ENUM('DRAFT','ACTIVE','COMPLETED','ABANDONED'),
+
+  outcome, created_by, created_at
+
+)
+
+
+
+10.5 — Communication & Archive Tables
+
+comm_messages(
+
+  id, institution_id, channel ENUM('SMS','EMAIL','PORTAL'),
+
+  audience_type ENUM('PARENT','LEARNER','TEACHER','HOD','ALL'),
+
+  audience_filter_json, subject, body, attachment_urls_json,
+
+  status ENUM('DRAFT','SENT','PARTIAL','FAILED'),
+
+  sent_at, sent_by, delivery_report_json
+
+)
+
+ 
+
+digital_scripts(
+
+  id, institution_id, learner_id, paper_id, session_id, serial_no,
+
+  scan_url, ocr_text, ocr_accuracy_pct INT, ocr_verified BOOLEAN,
+
+  verified_by, verified_at,
+
+  retention_policy ENUM('1_YEAR','3_YEARS','5_YEARS','PERMANENT'),
+
+  retain_until DATE, archived BOOLEAN DEFAULT false
+
+)
+
+ 
+
+archive_access_log(
+
+  id, institution_id, archive_type ENUM('EXAM','RESULT','ASSESSMENT','SCRIPT'),
+
+  record_id, accessed_by, access_role, action ENUM('VIEW','PRINT','DOWNLOAD','RESTORE'),
+
+  ip_address, user_agent, accessed_at
+
+)
+
+ 
+
+bulk_operation_log(
+
+  id, institution_id, operation_type, scope_json, initiated_by,
+
+  status ENUM('QUEUED','RUNNING','COMPLETE','FAILED'),
+
+  progress_pct INT, result_summary_json, error_log, created_at, completed_at
+
+)
+
+
+
+§11
+
+API ENDPOINTS — COMPLETE REGISTER
+
+All endpoints must include institution_id scoping. File: routes/exam-engine/
+
+
+
+11.1 — Dashboard APIs
+
+GET  /api/exam-engine/dashboard/kpis          → {totalExams, pendingApproval, pendingMarking, ...}
+
+GET  /api/exam-engine/dashboard/pipeline      → workflow stage counts
+
+GET  /api/exam-engine/command-center          → Principal action queues
+
+GET  /api/exam-engine/achievement-levels      → EE/ME/AE/BE/EM counts
+
+GET  /api/exam-engine/cbc/competency-summary  → CBC competency dashboard data
+
+11.2 — Exam Planning APIs
+
+GET    /api/exam-engine/sessions              → list exam sessions
+
+POST   /api/exam-engine/sessions              → create session
+
+PUT    /api/exam-engine/sessions/:id          → update session
+
+POST   /api/exam-engine/sessions/:id/publish  → publish session
+
+GET    /api/exam-engine/registration/:sessionId → candidate roster
+
+POST   /api/exam-engine/registration/candidates → register learner
+
+POST   /api/exam-engine/registration/serials  → generate serial numbers
+
+POST   /api/exam-engine/registration/publish  → publish to seating
+
+GET    /api/exam-engine/rooms                 → room list
+
+POST   /api/exam-engine/rooms                 → create room
+
+POST   /api/exam-engine/seating/assign        → assign seat
+
+GET    /api/exam-engine/seating/:sessionId    → seating plan
+
+GET    /api/exam-engine/seating/:roomId/map   → visual seating map
+
+POST   /api/exam-engine/invigilation/roster   → build duty roster
+
+PUT    /api/exam-engine/invigilation/:id/confirm → confirm duty
+
+POST   /api/exam-engine/invigilation/:id/swap → swap invigilator
+
+POST   /api/exam-engine/sessions/:id/open     → open exam session (admin)
+
+POST   /api/exam-engine/sessions/:id/close    → close exam session
+
+POST   /api/exam-engine/incidents             → log malpractice incident
+
+PUT    /api/exam-engine/incidents/:id/decision → record decision
+
+GET    /api/exam-engine/calendar              → assessment calendar events
+
+POST   /api/exam-engine/calendar              → create calendar event
+
+11.3 — Exam Creation APIs
+
+GET    /api/exam-engine/blueprints            → list blueprints
+
+POST   /api/exam-engine/blueprints            → create blueprint
+
+POST   /api/exam-engine/blueprints/:id/validate → validate cognitive mix
+
+GET    /api/exam-engine/papers                → list exam papers
+
+POST   /api/exam-engine/papers                → create paper (EXTENDS existing)
+
+GET    /api/exam-engine/papers/:id            → get paper with content
+
+PUT    /api/exam-engine/papers/:id            → update paper
+
+POST   /api/exam-engine/papers/:id/approve    → HoD approve paper
+
+POST   /api/exam-engine/papers/:id/lock       → print-lock paper
+
+GET    /api/exam-engine/papers/:id/qr         → generate/retrieve QR code
+
+GET    /api/exam-engine/papers/serial/:serial → retrieve by serial number
+
+GET    /api/exam-engine/papers/:id/versions   → version history
+
+POST   /api/exam-engine/papers/:id/restore/:v → restore to version
+
+POST   /api/exam-engine/questions             → add question to bank
+
+GET    /api/exam-engine/questions             → list questions with filters
+
+POST   /api/exam-engine/questions/:id/approve → HoD approve question
+
+POST   /api/exam-engine/marking-schemes       → create marking scheme
+
+GET    /api/exam-engine/marking-schemes/:paperId → get scheme for paper
+
+POST   /api/exam-engine/bulk-generate         → queue bulk generation job
+
+GET    /api/exam-engine/bulk-generate/:jobId  → job progress
+
+POST   /api/exam-engine/factory/generate      → assessment factory batch
+
+POST   /api/exam-engine/ai/generate-paper     → AI paper generation
+
+11.4 — Marking & Results APIs
+
+POST   /api/exam-engine/attendance/session    → mark session attendance
+
+GET    /api/exam-engine/attendance/:sessionId → session roster
+
+POST   /api/exam-engine/marks/batch           → submit marks batch
+
+POST   /api/exam-engine/marks/bulk-upload     → CSV/Excel upload
+
+POST   /api/exam-engine/marks/paste           → bulk paste marks
+
+POST   /api/exam-engine/marks/moderation/approve → HoD approve batch
+
+POST   /api/exam-engine/marks/moderation/adjust → adjust individual mark
+
+POST   /api/exam-engine/marks/moderation/reject → reject to teacher
+
+POST   /api/exam-engine/marks/verification/deputy → Deputy sign-off
+
+POST   /api/exam-engine/marks/verification/principal → Principal sign-off
+
+POST   /api/exam-engine/marks/validate        → run data validation
+
+POST   /api/exam-engine/results/process       → calculate grades/means/ranks
+
+POST   /api/exam-engine/results/release       → release to portals
+
+GET    /api/exam-engine/results/gradebook/:batchId → gradebook matrix
+
+GET    /api/exam-engine/results/ranking/:batchId → ranking data
+
+POST   /api/exam-engine/results/merit-list    → generate merit list
+
+GET    /api/exam-engine/results/subject-analysis → subject analysis data
+
+GET    /api/exam-engine/results/stream-analysis → stream comparison
+
+GET    /api/exam-engine/results/department-analysis → department rollup
+
+POST   /api/exam-engine/report-cards/comments → save comments
+
+POST   /api/exam-engine/report-cards/generate → generate report cards
+
+GET    /api/exam-engine/transcripts/:learnerId → multi-year transcript
+
+POST   /api/exam-engine/promotion             → record promotion decisions
+
+POST   /api/exam-engine/bulk-ops              → queue bulk operation
+
+GET    /api/exam-engine/bulk-ops/:jobId       → operation progress
+
+11.5 — CBC, AI, Communication, Archive APIs
+
+POST   /api/exam-engine/cbc/competency        → record competency level
+
+GET    /api/exam-engine/cbc/learner/:id       → learner competency profile
+
+POST   /api/exam-engine/cbc/evidence          → upload evidence file
+
+GET    /api/exam-engine/cbc/evidence/:id      → evidence vault for learner
+
+POST   /api/exam-engine/cbc/portfolio         → create portfolio
+
+POST   /api/exam-engine/cbc/continuous        → record CA marks
+
+GET    /api/exam-engine/cbc/progression/:id   → progression timeline
+
+GET    /api/exam-engine/cbc/mastery/:classId  → class mastery heatmap
+
+ 
+
+POST   /api/exam-engine/ai/generate-paper     → AI exam generation (returns PENDING)
+
+POST   /api/exam-engine/ai/mark-assist        → AI marking suggestion
+
+POST   /api/exam-engine/ai/moderate           → AI outlier detection
+
+POST   /api/exam-engine/ai/predict            → performance prediction
+
+POST   /api/exam-engine/ai/risk-detect        → at-risk learner scan
+
+POST   /api/exam-engine/ai/generate-comments  → AI comment generation
+
+POST   /api/exam-engine/ai/write-report       → AI report narrative
+
+POST   /api/exam-engine/ai/blueprint          → AI blueprint suggestion
+
+POST   /api/exam-engine/ai/analyze-competency → AI competency analysis
+
+POST   /api/exam-engine/ai/intervention-plan  → AI intervention generation
+
+POST   /api/exam-engine/ai/approve/:id        → approve AI suggestion (HUMAN GATE)
+
+POST   /api/exam-engine/ai/reject/:id         → reject AI suggestion
+
+ 
+
+POST   /api/exam-engine/comm/sms              → send SMS
+
+POST   /api/exam-engine/comm/email            → send email
+
+GET    /api/exam-engine/comm/delivery/:id     → delivery report
+
+ 
+
+POST   /api/exam-engine/scripts/upload        → upload scanned script
+
+POST   /api/exam-engine/scripts/:id/ocr       → trigger OCR
+
+GET    /api/exam-engine/archive/search        → search all archives
+
+POST   /api/exam-engine/archive/restore       → restore record
+
+
+
+§12
+
+CURSOR IMPLEMENTATION ROADMAP — 6 PHASES
+
+Complete step-by-step instructions for Cursor execution
+
+
+
+⚡ PHASE 1 — CRITICAL FOUNDATION (Week 1–2)
+
+
+
+Priority: CRITICAL — Nothing else starts until Phase 1 is complete
+
+Files to create / modify:
+
+• public/css/imis-dashboard-intel-rev270.css — APPEND all CSS from §2 (tokens, KPI strip, chart row, 3-panel workspace, filter row, approval chain, table, nav)
+
+• public/js/imis-exam-nav.js — NEW: renderExamCatNav(), renderExamSubNav(), activateExamCat(), activateExamTab()
+
+• public/dashboard.js — Replace tabDefs with EXAM_NAV_CATEGORIES from §1; update normalizeExamTabKey with all aliases; update activateTab() to handle all 88 new examTab IDs
+
+Components to create:
+
+• EXAM_NAV_CATEGORIES const (10 categories × sub-tabs)
+
+• renderExamCatNav(activeCategory) → .ex-cat-nav bar with 10 buttons + icons
+
+• renderExamSubNav(catId, activeTab) → .ex-sub-nav chips for active category
+
+• buildExKpiCard(label, value, accent, delta) → .ex-kpi HTML string
+
+• buildExChartCard(title, accent, canvasId) → .ex-chart HTML string
+
+• renderExDashboards module: renderExamMainDashboard, renderExamCommandCenter, renderOutcomeEngine, renderCBCCompetencyDash, renderExamAnalyticsDash, renderAssessmentAnalyticsDash
+
+• EXAM_DEMO_STATS const with realistic Kenyan school data fallback
+
+Database changes:
+
+• No new tables in Phase 1 — use existing exam + marks tables
+
+APIs to build:
+
+• GET /api/exam-engine/dashboard/kpis
+
+• GET /api/exam-engine/dashboard/pipeline
+
+• GET /api/exam-engine/command-center
+
+Testing:
+
+• All 10 category buttons switch correctly — verify in browser
+
+• All 6 dashboard submodules render with demo data in < 500ms
+
+• KPI cards on ONE horizontal row — verify with DevTools flex layout
+
+• All 18 legacy tabs still work (exam-generation, exam-entry, gradebook, etc.)
+
+• Zero CSS conflicts with existing exam-gold-workspace rules
+
+
+
+⚡ PHASE 2 — EXAM PLANNING + MARKING PIPELINE (Week 3–6)
+
+
+
+Files to create:
+
+• public/js/imis-exam-planning.js — 8 planning submodule renderers (§4)
+
+• public/js/imis-exam-marking.js — 9 marking submodule renderers (§6)
+
+• routes/exam-planning.js — all planning CRUD routes
+
+• routes/exam-marking.js — attendance, upload, moderation, verification routes
+
+• public/dashboard.js — add case handlers for 17 new tab IDs in activateTab()
+
+Components to create:
+
+• renderExamRegistration(panel) — 3-panel candidate roster workspace
+
+• renderExamPlanning(panel) — planning calendar workspace
+
+• renderRoomSeating(panel) — room assignment + seating map
+
+• renderInvigilation(panel) — duty roster workspace
+
+• renderExamAdministration(panel) — checklist + session control
+
+• renderExamMalpractice(panel) — investigation workspace
+
+• renderAssessmentCalendar(panel) — unified calendar with conflict detection
+
+• renderExamAttendance(panel) — session attendance roster
+
+• renderMarkingCenter(panel) — rubric + numeric marking workspace
+
+• renderModerationCenter(panel) — HoD moderation queue with approval chain
+
+• renderVerificationCenter(panel) — Deputy/Principal sign-off gate
+
+• renderBulkMarksUpload(panel) — template download, upload, validate, commit
+
+• renderMobileMarksEntry(panel) — touch-friendly offline-capable grid
+
+• renderOCRMarksCapture(panel) — scan upload + OCR verification queue
+
+• renderDigitalScriptManagement(panel) — script vault with retention
+
+Database tables to create (Phase 2):
+
+• exam_sessions | exam_registrations | exam_rooms | exam_seating | exam_invigilators
+
+• exam_incidents | exam_attendance_sessions | assessment_calendar_events
+
+• mark_moderation_log | mark_verification | data_validation_runs
+
+APIs to build (Phase 2):
+
+• All /api/exam-engine/sessions/* endpoints
+
+• All /api/exam-engine/registration/* endpoints
+
+• All /api/exam-engine/rooms/* and /seating/* endpoints
+
+• All /api/exam-engine/invigilation/* endpoints
+
+• All /api/exam-engine/attendance/* endpoints
+
+• POST /api/exam-engine/marks/bulk-upload | /paste | /moderation/* | /verification/*
+
+Testing (Phase 2):
+
+• Complete flow: registration → seating → invigilation → administration → marks entry
+
+• Malpractice incident generates investigation report PDF
+
+• Absent candidate blocks mark entry or flags NA automatically
+
+• Moderation chain CANNOT skip: Teacher → HoD → Deputy → Principal in strict sequence
+
+• Verification blocks release until Principal signs off
+
+• Bulk upload shows row-level errors before commit
+
+• All workspaces use 3-panel horizontal layout (LEFT|CENTER|RIGHT simultaneously)
+
+
+
+⚡ PHASE 3 — EXAM CREATION + RESULTS PROCESSING (Week 7–11)
+
+
+
+Files to create:
+
+• public/js/imis-exam-creation-extended.js — blueprint engine, assessment bank, marking scheme, bulk generator, all specialist generators
+
+• public/js/imis-exam-results.js — 13 results submodule renderers (§7)
+
+• routes/exam-creation-extended.js — blueprint, schemes, bulk gen, generators
+
+• routes/exam-results.js — processing, ranking, position, merit list, promotion
+
+Exam Generation (LEGACY) — extend in existing codebase:
+
+• Add 3-panel layout to renderExamGenerationTab() — LEFT (assessment profile + all fields from §5.1) | CENTER (question builder) | RIGHT (preview + approval chain)
+
+• Add QR code generation: POST /api/exam-engine/papers/:id/qr → display QR in RIGHT panel
+
+• Add serial number auto-generation: EX-{YEAR}-{GRADE}-{SEQ}
+
+• Add watermark selector: DRAFT | APPROVED | CONFIDENTIAL | SCHOOL NAME
+
+• Add version history panel in RIGHT panel: shows v1, v2, v3 with diff
+
+• Add blueprint validation: fetch blueprint → validate cognitive mix against question types
+
+• Add security level: DRAFT → APPROVED (HoD) → PRINT-LOCKED (Principal)
+
+Results Processing — new functions:
+
+• renderResultsProcessingCenter(panel) — batch selection + 5-col analytics row
+
+• runResultsCalculation(batchId) — total/pct/grade/CBC band/means/rankings
+
+• renderDataValidationEngine(batchId) — scan before release, block on errors
+
+• renderGradebookCenter(panel) — class × subject matrix (EXTEND legacy)
+
+• renderRankingEngine(panel) | renderPositionEngine(panel) | renderMeritList(panel)
+
+• renderSubjectAnalysis | renderStreamAnalysis | renderDepartmentAnalysis
+
+• renderReportCardEngine(panel) — CBC + Traditional + Hybrid with comment workflow
+
+• renderTranscriptEngine(panel) — multi-year cumulative
+
+• renderPromotionEngine(panel) — rules-based decisions with Principal gate
+
+• renderBulkOperationsCenter(panel) — one-click batch ops with progress bars
+
+Database tables (Phase 3):
+
+• exam_blueprints | exam_papers | exam_paper_versions | question_bank_items
+
+• assessment_instruments | marking_schemes | bulk_generation_jobs
+
+• exam_marks (extend existing) | results_batches | exam_rankings | report_card_comments
+
+Testing (Phase 3):
+
+• Exam generation 3-panel layout: LEFT/CENTER/RIGHT all visible simultaneously on desktop
+
+• QR code renders in RIGHT panel and links to correct paper via /api/exam-engine/papers/serial/:serial
+
+• Results processing computes all means correctly: subject/stream/grade/institution/department
+
+• Data validation blocks release when missing marks found
+
+• Report card comment workflow: Teacher → HoD → Principal in sequence
+
+• Merit list prints in A4 format with school branding
+
+
+
+⚡ PHASE 4 — CBC ASSESSMENT + ANALYTICS (Week 12–15)
+
+
+
+Files to create:
+
+• public/js/imis-exam-cbc.js — 7 CBC submodule renderers (§8)
+
+• public/js/imis-exam-analytics.js — 12 analytics submodule renderers (§9)
+
+• routes/exam-cbc.js — competency, evidence, portfolio, progression routes
+
+• routes/exam-analytics.js — analytics aggregation routes
+
+CBC components:
+
+• renderCBCAssessmentCenter(panel) — horizontal 6-band dashboard + workspace
+
+• renderCompetencyTrackingCenter(panel) — learner competency matrix with evidence links
+
+• renderPortfolioAssessment(panel) — artifact upload with competency tagging
+
+• renderContinuousAssessment(panel) — CA types + weight matrix + term roll-in
+
+• renderCompetencyEvidenceRepository(panel) — evidence vault with retention
+
+• renderCBCProgressionTracker(panel) — term-over-term progression chart
+
+• renderLearnerMasteryTracker(panel) — per-learner mastery matrix with flags
+
+Analytics components — ALL charts side-by-side:
+
+• 4-chart row: mean trend | grade distribution | CBC bands | stream comparison (every analytics page)
+
+• renderExamAnalyticsCenter (EXTEND legacy) + 11 new analytics renderers
+
+• County/National/Benchmarking: ROLE-GATED — hidden for non-SSD/Ministry roles
+
+Database tables (Phase 4):
+
+• competency_assessments | competency_evidence | learner_portfolios | continuous_assessments
+
+• analytics_snapshots (cached aggregates for performance)
+
+Testing (Phase 4):
+
+• CBC band configuration: bands cannot overlap — validation error on save
+
+• EE/ME/AE/BE/EM shown on ONE horizontal row — 6 cards side by side
+
+• Evidence repository handles image/PDF/video
+
+• CAT weight matrix: CA types sum to 100%
+
+• Analytics: 4 charts always side-by-side on desktop (verify grid layout)
+
+• County/National analytics: HIDDEN for teacher and institution admin roles
+
+
+
+⚡ PHASE 5 — AI INTELLIGENCE + COMMUNICATION (Week 16–18)
+
+
+
+Files to create:
+
+• public/js/imis-exam-ai.js — 10 AI submodule renderers (§9 AI section)
+
+• public/js/imis-exam-comm.js — 6 communication submodule renderers
+
+• routes/exam-ai.js — AI routes (all return PENDING suggestions)
+
+• routes/exam-comm.js — SMS/email routes with delivery tracking
+
+AI components (MOST CRITICAL: all require human approval):
+
+• renderAIHub(panel) — routes all 10 AI submodules
+
+• renderAIExamGenerator(panel) — draft output with PENDING badges, teacher edit gate
+
+• renderAIMarkingAssistant(panel) — script upload, score suggestion, teacher confirm
+
+• renderAIModerationAssistant(panel) — outlier flags, adjustment suggestions
+
+• renderAIPredictor(panel) — forecast with confidence intervals
+
+• renderAIRiskDetector(panel) — at-risk list with intervention auto-generate
+
+• renderAICommentGenerator(panel) — 4 comment types, edit gate before approve
+
+• renderAIReportWriter(panel) — draft narratives, CBC tone match
+
+• renderAIBlueprintGenerator(panel) — structure suggestion → save to blueprint engine
+
+• renderAICompetencyAnalyzer(panel) — evidence analysis, teacher confirms level
+
+• renderAIInterventionGenerator(panel) — remedial plans, outcome tracking
+
+CRITICAL AI IMPLEMENTATION RULE:
+
+// EVERY AI function must follow this pattern:
+
+async function callAIModule(module, inputData) {
+
+  const suggestion = await request('/api/exam-engine/ai/'+module, {
+
+    method: 'POST', body: JSON.stringify(inputData)
+
+  });
+
+  // AI returns { suggestion_id, content, confidence_pct, status:'PENDING' }
+
+  // NEVER apply suggestion directly to any record
+
+  // ALWAYS show with [AI_GENERATED] badge and [Approve][Edit][Reject] buttons
+
+  // The suggestion is committed to DB ONLY when human clicks [Approve]
+
+  // POST /api/exam-engine/ai/approve/:suggestion_id
+
+  return suggestion;
+
+}
+
+Communication components:
+
+• renderParentCommCenter(panel) — compose + target + send + delivery report
+
+• renderSMSResultsPublishing(panel) — select batch → preview per learner → bulk send
+
+• renderEmailResultsPublishing(panel) — attach report PDFs → send → bounce tracking
+
+• renderParentResultsPortal(panel) — own learner only (STRICT multi-tenant scoping)
+
+Database tables (Phase 5):
+
+• ai_suggestions | ai_intervention_plans | comm_messages | digital_scripts
+
+Testing (Phase 5):
+
+• CRITICAL: Zero AI modules auto-publish without explicit human approval click
+
+• AI suggestions show [AI_GENERATED] badge until human approves
+
+• AI comment generator: [Approve] button DISABLED until teacher edits at least 1 word
+
+• Parent portal: strictly shows own learner only (test with 2 parent accounts)
+
+• SMS delivery report shows sent/delivered/failed per message
+
+
+
+⚡ PHASE 6 — ARCHIVES + OPTIMIZATION (Week 19–20)
+
+
+
+Files to create/extend:
+
+• public/js/imis-exam-archives.js — EXTEND: add 4 new repository renderers
+
+• routes/exam-archives.js — repository routes with audit logging
+
+Archive components:
+
+• renderArchivesCenter (EXTEND legacy) — add search, retention display, access audit
+
+• renderExamRepository(panel) — searchable papers, version diff, restore
+
+• renderResultRepository(panel) — read-only after release, Principal unlock flow
+
+• renderAssessmentRepository(panel) — all CA types, tag by type/term
+
+• renderScriptRepository(panel) — retention periods, audit EVERY access
+
+Database tables (Phase 6):
+
+• exam_paper_versions | archive_access_log | bulk_operation_log
+
+Optimization:
+
+• Add analytics_snapshots caching for all expensive aggregation queries
+
+• Add background job queue for: bulk generation, SMS sending, report generation
+
+• Add progressive loading: KPI cards load first, charts load after
+
+• Add Chart.js lazy initialization: only init when canvas visible (IntersectionObserver)
+
+• Add offline service worker for mobile-marks-entry
+
+Testing (Phase 6):
+
+• Archive access log records every view/print/download with actor, IP, timestamp
+
+• Script repository: retention policies apply and 'retain_until' date calculated correctly
+
+• Version history: can restore exam paper to v1 from current v3
+
+• Result repository: read-only after release — Principal unlock button works
+
+• Analytics load in < 2 seconds with cached snapshots
+
+
+
+§13
+
+QUALITY GATES + FORBIDDEN ACTIONS
+
+All gates must pass before any phase is marked complete
+
+
+
+FORBIDDEN ACTIONS (Cursor must NEVER do these):
+
+🚫
+
+Delete or rename any of the 18 existing tab IDs: exam-generation, exam-entry, gradebook, analytics, archives, ai-copilot, question-bank, assessment-reports, progress-reports, assessment-tracking, compliance, lifecycle, portal-insights, templates, settings, curriculum, exam-scripts, exam-database
+
+🚫
+
+Replace or rewrite the renderExamGenerationTab() function — extend it only
+
+🚫
+
+Auto-publish any AI-generated content without explicit human approval click
+
+🚫
+
+Stack KPI cards vertically — they must be on one horizontal flex row
+
+🚫
+
+Use gap > 0.5rem between any two adjacent cards, widgets, or panels
+
+🚫
+
+Allow results release while data validation has BLOCKING errors
+
+🚫
+
+Allow moderation approval to skip the sequence Teacher→HoD→Deputy→Principal
+
+🚫
+
+Show another institution's data in any workspace (multi-tenant violation)
+
+🚫
+
+Show another learner's data to a parent (parent portal strict scoping)
+
+🚫
+
+Show learner-identifiable data in County/National analytics
+
+🚫
+
+Create a new CSS file — append to existing imis-dashboard-intel-rev270.css only
+
+
+
+REQUIRED IN EVERY SINGLE SUBMODULE (no exceptions):
+
+☐
+
+KPI strip (Row 1): horizontal flex row, demo data fallback, never empty
+
+☐
+
+Chart row (Row 2): side-by-side charts, Chart.js 4.4.0, ex-chart CSS class
+
+☐
+
+Filter row: horizontal above every table — [Year][Term][Grade][Stream][Subject][Search][Export][Print]
+
+☐
+
+Data table: ex-table CSS class, thead navy background, pagination if > 50 rows
+
+☐
+
+Empty state: when no data, show icon + message + actionable CTA button (not blank screen)
+
+☐
+
+Loading state: spinner overlay during API calls (no frozen UI)
+
+☐
+
+Error handling: API errors show friendly message with retry button (no crash, no console-only errors)
+
+☐
+
+Export: CSV + Excel + PDF on every table
+
+☐
+
+Print: print-optimised CSS for every table and report
+
+☐
+
+Audit trail: create/update/delete creates entry in audit log
+
+☐
+
+institution_id: present on every DB record insert and every API call
+
+☐
+
+Mobile: test at 375px (1 col), 768px (2 col), 1024px (3 col), 1440px (4+ col)
+
+☐
+
+Approval chain: always horizontal Teacher→HoD→Deputy→Principal with live status
+
+
+
+PHASE COMPLETION CHECKLIST:
+
+P1 Gate
+
+10 category buttons work | 6 dashboards render with demo data | KPI cards horizontal | Legacy tabs intact | No CSS conflicts
+
+P2 Gate
+
+17-step exam flow works end-to-end | Moderation sequence enforced | Bulk upload validates row-by-row | 3-panel workspaces show simultaneously
+
+P3 Gate
+
+Exam generation has 3-panel layout + QR + serial + watermark + version history | Results calculate all means correctly | Report card comment chain works
+
+P4 Gate
+
+CBC bands non-overlapping | 6 competency cards on one row | Evidence vault handles image/PDF/video | 4 analytics charts always side-by-side
+
+P5 Gate
+
+Zero AI auto-publish events | AI comment requires teacher edit | Parent portal shows own learner only | SMS delivery report accurate
+
+P6 Gate
+
+Script repository audit logs every access | Version restore works | Analytics load < 2s | Bulk operations show progress bars
+
+
+
+
+
+IMIS Examination & Assessment Module
+
+
+
+Complete Interior Specification · Full UI Design · Cursor Implementation Instructions
+
+
+
+88 Submodules  ·  10 Categories  ·  35 Database Tables  ·  80+ APIs
+
+6 Phases  ·  20 Weeks  ·  Enterprise Horizontal Workspace Architecture
+
+
+
+Edwin Onyango-Mwendegu Enterprise Limited  ·  Super System Developer  ·  Rev 300  ·  June 2026
+

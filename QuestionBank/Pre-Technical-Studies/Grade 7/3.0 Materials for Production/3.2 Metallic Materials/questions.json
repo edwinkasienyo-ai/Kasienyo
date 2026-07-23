@@ -1,0 +1,1242 @@
+{
+  "grade": "Grade 7",
+  "strand": "3.0 Materials for Production",
+  "sub_strand": "3.2 Metallic Materials",
+  "learning_area": "Pre-Technical Studies",
+  "section_a_count": 80,
+  "section_b_count": 45,
+  "section_a": [
+    {
+      "number": 1,
+      "stem": "Which property is associated with Iron?",
+      "options": [
+        "Magnetic, used in steel",
+        "Transparent like glass",
+        "Soft like sponge only",
+        "Edible like sugar"
+      ],
+      "correct": "Magnetic, used in steel",
+      "answer_letter": "A"
+    },
+    {
+      "number": 2,
+      "stem": "Which metallic material is Iron?",
+      "options": [
+        "Copper",
+        "Steel",
+        "Iron",
+        "Aluminium"
+      ],
+      "correct": "Iron",
+      "answer_letter": "C"
+    },
+    {
+      "number": 3,
+      "stem": "Which property is associated with Aluminium?",
+      "options": [
+        "Light, resists corrosion",
+        "Edible like sugar",
+        "Transparent like glass",
+        "Soft like sponge only"
+      ],
+      "correct": "Light, resists corrosion",
+      "answer_letter": "A"
+    },
+    {
+      "number": 4,
+      "stem": "Which metallic material is Aluminium?",
+      "options": [
+        "Aluminium",
+        "Iron",
+        "Copper",
+        "Steel"
+      ],
+      "correct": "Aluminium",
+      "answer_letter": "A"
+    },
+    {
+      "number": 5,
+      "stem": "Which property is associated with Copper?",
+      "options": [
+        "Good electrical conductor",
+        "Transparent like glass",
+        "Soft like sponge only",
+        "Edible like sugar"
+      ],
+      "correct": "Good electrical conductor",
+      "answer_letter": "A"
+    },
+    {
+      "number": 6,
+      "stem": "Which metallic material is Copper?",
+      "options": [
+        "Iron",
+        "Copper",
+        "Steel",
+        "Aluminium"
+      ],
+      "correct": "Copper",
+      "answer_letter": "B"
+    },
+    {
+      "number": 7,
+      "stem": "Which property is associated with Steel?",
+      "options": [
+        "Strong alloy of iron and carbon",
+        "Transparent like glass",
+        "Soft like sponge only",
+        "Edible like sugar"
+      ],
+      "correct": "Strong alloy of iron and carbon",
+      "answer_letter": "A"
+    },
+    {
+      "number": 8,
+      "stem": "Which metallic material is Steel?",
+      "options": [
+        "Copper",
+        "Aluminium",
+        "Iron",
+        "Steel"
+      ],
+      "correct": "Steel",
+      "answer_letter": "D"
+    },
+    {
+      "number": 9,
+      "stem": "Which property is associated with Brass?",
+      "options": [
+        "Alloy of copper and zinc",
+        "Transparent like glass",
+        "Soft like sponge only",
+        "Edible like sugar"
+      ],
+      "correct": "Alloy of copper and zinc",
+      "answer_letter": "A"
+    },
+    {
+      "number": 10,
+      "stem": "Which metallic material is Brass?",
+      "options": [
+        "Copper",
+        "Brass",
+        "Aluminium",
+        "Iron"
+      ],
+      "correct": "Brass",
+      "answer_letter": "B"
+    },
+    {
+      "number": 11,
+      "stem": "Which property is associated with Iron?",
+      "options": [
+        "Transparent like glass",
+        "Magnetic, used in steel",
+        "Soft like sponge only",
+        "Edible like sugar"
+      ],
+      "correct": "Magnetic, used in steel",
+      "answer_letter": "B"
+    },
+    {
+      "number": 12,
+      "stem": "Which metallic material is Iron?",
+      "options": [
+        "Aluminium",
+        "Iron",
+        "Steel",
+        "Copper"
+      ],
+      "correct": "Iron",
+      "answer_letter": "B"
+    },
+    {
+      "number": 13,
+      "stem": "Which property is associated with Aluminium?",
+      "options": [
+        "Transparent like glass",
+        "Edible like sugar",
+        "Light, resists corrosion",
+        "Soft like sponge only"
+      ],
+      "correct": "Light, resists corrosion",
+      "answer_letter": "C"
+    },
+    {
+      "number": 14,
+      "stem": "Which metallic material is Aluminium?",
+      "options": [
+        "Copper",
+        "Iron",
+        "Steel",
+        "Aluminium"
+      ],
+      "correct": "Aluminium",
+      "answer_letter": "D"
+    },
+    {
+      "number": 15,
+      "stem": "Which property is associated with Copper?",
+      "options": [
+        "Transparent like glass",
+        "Soft like sponge only",
+        "Good electrical conductor",
+        "Edible like sugar"
+      ],
+      "correct": "Good electrical conductor",
+      "answer_letter": "C"
+    },
+    {
+      "number": 16,
+      "stem": "Which metallic material is Copper?",
+      "options": [
+        "Steel",
+        "Aluminium",
+        "Iron",
+        "Copper"
+      ],
+      "correct": "Copper",
+      "answer_letter": "D"
+    },
+    {
+      "number": 17,
+      "stem": "Which property is associated with Steel?",
+      "options": [
+        "Transparent like glass",
+        "Strong alloy of iron and carbon",
+        "Edible like sugar",
+        "Soft like sponge only"
+      ],
+      "correct": "Strong alloy of iron and carbon",
+      "answer_letter": "B"
+    },
+    {
+      "number": 18,
+      "stem": "Which metallic material is Steel?",
+      "options": [
+        "Aluminium",
+        "Copper",
+        "Iron",
+        "Steel"
+      ],
+      "correct": "Steel",
+      "answer_letter": "D"
+    },
+    {
+      "number": 19,
+      "stem": "Which property is associated with Brass?",
+      "options": [
+        "Transparent like glass",
+        "Alloy of copper and zinc",
+        "Edible like sugar",
+        "Soft like sponge only"
+      ],
+      "correct": "Alloy of copper and zinc",
+      "answer_letter": "B"
+    },
+    {
+      "number": 20,
+      "stem": "Which metallic material is Brass?",
+      "options": [
+        "Aluminium",
+        "Iron",
+        "Brass",
+        "Copper"
+      ],
+      "correct": "Brass",
+      "answer_letter": "C"
+    },
+    {
+      "number": 21,
+      "stem": "Which property is associated with Iron?",
+      "options": [
+        "Soft like sponge only",
+        "Magnetic, used in steel",
+        "Edible like sugar",
+        "Transparent like glass"
+      ],
+      "correct": "Magnetic, used in steel",
+      "answer_letter": "B"
+    },
+    {
+      "number": 22,
+      "stem": "Which property is associated with Iron — which option is LEAST appropriate?",
+      "options": [
+        "Magnetic, used in steel",
+        "Transparent like glass",
+        "Edible like sugar",
+        "Soft like sponge only"
+      ],
+      "correct": "Soft like sponge only",
+      "answer_letter": "D"
+    },
+    {
+      "number": 23,
+      "stem": "Which metallic material is Iron?",
+      "options": [
+        "Aluminium",
+        "Copper",
+        "Steel",
+        "Iron"
+      ],
+      "correct": "Iron",
+      "answer_letter": "D"
+    },
+    {
+      "number": 24,
+      "stem": "Which metallic material is Iron — which option is LEAST appropriate?",
+      "options": [
+        "Steel",
+        "Iron",
+        "Aluminium",
+        "Copper"
+      ],
+      "correct": "Steel",
+      "answer_letter": "A"
+    },
+    {
+      "number": 25,
+      "stem": "Which property is associated with Aluminium?",
+      "options": [
+        "Light, resists corrosion",
+        "Transparent like glass",
+        "Soft like sponge only",
+        "Edible like sugar"
+      ],
+      "correct": "Light, resists corrosion",
+      "answer_letter": "A"
+    },
+    {
+      "number": 26,
+      "stem": "Which property is associated with Aluminium — which option is LEAST appropriate?",
+      "options": [
+        "Soft like sponge only",
+        "Edible like sugar",
+        "Light, resists corrosion",
+        "Transparent like glass"
+      ],
+      "correct": "Transparent like glass",
+      "answer_letter": "D"
+    },
+    {
+      "number": 27,
+      "stem": "Which metallic material is Aluminium?",
+      "options": [
+        "Iron",
+        "Steel",
+        "Aluminium",
+        "Copper"
+      ],
+      "correct": "Aluminium",
+      "answer_letter": "C"
+    },
+    {
+      "number": 28,
+      "stem": "Which metallic material is Aluminium — which option is LEAST appropriate?",
+      "options": [
+        "Iron",
+        "Aluminium",
+        "Copper",
+        "Steel"
+      ],
+      "correct": "Iron",
+      "answer_letter": "A"
+    },
+    {
+      "number": 29,
+      "stem": "Which property is associated with Copper?",
+      "options": [
+        "Edible like sugar",
+        "Soft like sponge only",
+        "Good electrical conductor",
+        "Transparent like glass"
+      ],
+      "correct": "Good electrical conductor",
+      "answer_letter": "C"
+    },
+    {
+      "number": 30,
+      "stem": "Which property is associated with Copper — which option is LEAST appropriate?",
+      "options": [
+        "Soft like sponge only",
+        "Transparent like glass",
+        "Good electrical conductor",
+        "Edible like sugar"
+      ],
+      "correct": "Soft like sponge only",
+      "answer_letter": "A"
+    },
+    {
+      "number": 31,
+      "stem": "Which metallic material is Copper?",
+      "options": [
+        "Iron",
+        "Aluminium",
+        "Steel",
+        "Copper"
+      ],
+      "correct": "Copper",
+      "answer_letter": "D"
+    },
+    {
+      "number": 32,
+      "stem": "Which metallic material is Copper — which option is LEAST appropriate?",
+      "options": [
+        "Aluminium",
+        "Iron",
+        "Steel",
+        "Copper"
+      ],
+      "correct": "Iron",
+      "answer_letter": "B"
+    },
+    {
+      "number": 33,
+      "stem": "Which property is associated with Steel?",
+      "options": [
+        "Soft like sponge only",
+        "Strong alloy of iron and carbon",
+        "Transparent like glass",
+        "Edible like sugar"
+      ],
+      "correct": "Strong alloy of iron and carbon",
+      "answer_letter": "B"
+    },
+    {
+      "number": 34,
+      "stem": "Which property is associated with Steel — which option is LEAST appropriate?",
+      "options": [
+        "Edible like sugar",
+        "Strong alloy of iron and carbon",
+        "Transparent like glass",
+        "Soft like sponge only"
+      ],
+      "correct": "Soft like sponge only",
+      "answer_letter": "D"
+    },
+    {
+      "number": 35,
+      "stem": "Which metallic material is Steel?",
+      "options": [
+        "Iron",
+        "Steel",
+        "Aluminium",
+        "Copper"
+      ],
+      "correct": "Steel",
+      "answer_letter": "B"
+    },
+    {
+      "number": 36,
+      "stem": "Which metallic material is Steel — which option is LEAST appropriate?",
+      "options": [
+        "Copper",
+        "Steel",
+        "Iron",
+        "Aluminium"
+      ],
+      "correct": "Aluminium",
+      "answer_letter": "D"
+    },
+    {
+      "number": 37,
+      "stem": "Which property is associated with Brass?",
+      "options": [
+        "Alloy of copper and zinc",
+        "Edible like sugar",
+        "Soft like sponge only",
+        "Transparent like glass"
+      ],
+      "correct": "Alloy of copper and zinc",
+      "answer_letter": "A"
+    },
+    {
+      "number": 38,
+      "stem": "Which property is associated with Brass — which option is LEAST appropriate?",
+      "options": [
+        "Soft like sponge only",
+        "Alloy of copper and zinc",
+        "Transparent like glass",
+        "Edible like sugar"
+      ],
+      "correct": "Edible like sugar",
+      "answer_letter": "D"
+    },
+    {
+      "number": 39,
+      "stem": "Which metallic material is Brass?",
+      "options": [
+        "Iron",
+        "Brass",
+        "Aluminium",
+        "Copper"
+      ],
+      "correct": "Brass",
+      "answer_letter": "B"
+    },
+    {
+      "number": 40,
+      "stem": "Which metallic material is Brass — which option is LEAST appropriate?",
+      "options": [
+        "Aluminium",
+        "Brass",
+        "Iron",
+        "Copper"
+      ],
+      "correct": "Iron",
+      "answer_letter": "C"
+    },
+    {
+      "number": 41,
+      "stem": "Which property is associated with Iron?",
+      "options": [
+        "Edible like sugar",
+        "Magnetic, used in steel",
+        "Transparent like glass",
+        "Soft like sponge only"
+      ],
+      "correct": "Magnetic, used in steel",
+      "answer_letter": "B"
+    },
+    {
+      "number": 42,
+      "stem": "Which metallic material is Iron?",
+      "options": [
+        "Iron",
+        "Steel",
+        "Aluminium",
+        "Copper"
+      ],
+      "correct": "Iron",
+      "answer_letter": "A"
+    },
+    {
+      "number": 43,
+      "stem": "Which property is associated with Aluminium?",
+      "options": [
+        "Soft like sponge only",
+        "Light, resists corrosion",
+        "Transparent like glass",
+        "Edible like sugar"
+      ],
+      "correct": "Light, resists corrosion",
+      "answer_letter": "B"
+    },
+    {
+      "number": 44,
+      "stem": "Which metallic material is Aluminium?",
+      "options": [
+        "Steel",
+        "Iron",
+        "Aluminium",
+        "Copper"
+      ],
+      "correct": "Aluminium",
+      "answer_letter": "C"
+    },
+    {
+      "number": 45,
+      "stem": "Which property is associated with Copper?",
+      "options": [
+        "Transparent like glass",
+        "Good electrical conductor",
+        "Edible like sugar",
+        "Soft like sponge only"
+      ],
+      "correct": "Good electrical conductor",
+      "answer_letter": "B"
+    },
+    {
+      "number": 46,
+      "stem": "Which metallic material is Copper?",
+      "options": [
+        "Aluminium",
+        "Steel",
+        "Iron",
+        "Copper"
+      ],
+      "correct": "Copper",
+      "answer_letter": "D"
+    },
+    {
+      "number": 47,
+      "stem": "Which metallic material is Steel?",
+      "options": [
+        "Iron",
+        "Aluminium",
+        "Copper",
+        "Steel"
+      ],
+      "correct": "Steel",
+      "answer_letter": "D"
+    },
+    {
+      "number": 48,
+      "stem": "Which property is associated with Brass?",
+      "options": [
+        "Edible like sugar",
+        "Alloy of copper and zinc",
+        "Transparent like glass",
+        "Soft like sponge only"
+      ],
+      "correct": "Alloy of copper and zinc",
+      "answer_letter": "B"
+    },
+    {
+      "number": 49,
+      "stem": "Which metallic material is Brass?",
+      "options": [
+        "Iron",
+        "Aluminium",
+        "Copper",
+        "Brass"
+      ],
+      "correct": "Brass",
+      "answer_letter": "D"
+    },
+    {
+      "number": 50,
+      "stem": "Which property is associated with Iron?",
+      "options": [
+        "Magnetic, used in steel",
+        "Transparent like glass",
+        "Edible like sugar",
+        "Soft like sponge only"
+      ],
+      "correct": "Magnetic, used in steel",
+      "answer_letter": "A"
+    },
+    {
+      "number": 51,
+      "stem": "Which metallic material is Iron?",
+      "options": [
+        "Steel",
+        "Aluminium",
+        "Iron",
+        "Copper"
+      ],
+      "correct": "Iron",
+      "answer_letter": "C"
+    },
+    {
+      "number": 52,
+      "stem": "Which property is associated with Aluminium?",
+      "options": [
+        "Light, resists corrosion",
+        "Edible like sugar",
+        "Soft like sponge only",
+        "Transparent like glass"
+      ],
+      "correct": "Light, resists corrosion",
+      "answer_letter": "A"
+    },
+    {
+      "number": 53,
+      "stem": "Which metallic material is Aluminium?",
+      "options": [
+        "Iron",
+        "Copper",
+        "Aluminium",
+        "Steel"
+      ],
+      "correct": "Aluminium",
+      "answer_letter": "C"
+    },
+    {
+      "number": 54,
+      "stem": "Which property is associated with Copper?",
+      "options": [
+        "Good electrical conductor",
+        "Edible like sugar",
+        "Soft like sponge only",
+        "Transparent like glass"
+      ],
+      "correct": "Good electrical conductor",
+      "answer_letter": "A"
+    },
+    {
+      "number": 55,
+      "stem": "Which metallic material is Copper?",
+      "options": [
+        "Aluminium",
+        "Copper",
+        "Iron",
+        "Steel"
+      ],
+      "correct": "Copper",
+      "answer_letter": "B"
+    },
+    {
+      "number": 56,
+      "stem": "Which property is associated with Steel?",
+      "options": [
+        "Strong alloy of iron and carbon",
+        "Edible like sugar",
+        "Soft like sponge only",
+        "Transparent like glass"
+      ],
+      "correct": "Strong alloy of iron and carbon",
+      "answer_letter": "A"
+    },
+    {
+      "number": 57,
+      "stem": "Which metallic material is Steel?",
+      "options": [
+        "Steel",
+        "Aluminium",
+        "Copper",
+        "Iron"
+      ],
+      "correct": "Steel",
+      "answer_letter": "A"
+    },
+    {
+      "number": 58,
+      "stem": "Which metallic material is Brass?",
+      "options": [
+        "Brass",
+        "Aluminium",
+        "Copper",
+        "Iron"
+      ],
+      "correct": "Brass",
+      "answer_letter": "A"
+    },
+    {
+      "number": 59,
+      "stem": "Which property is associated with Iron?",
+      "options": [
+        "Transparent like glass",
+        "Soft like sponge only",
+        "Edible like sugar",
+        "Magnetic, used in steel"
+      ],
+      "correct": "Magnetic, used in steel",
+      "answer_letter": "D"
+    },
+    {
+      "number": 60,
+      "stem": "Which property is associated with Iron — which option is LEAST appropriate?",
+      "options": [
+        "Magnetic, used in steel",
+        "Soft like sponge only",
+        "Edible like sugar",
+        "Transparent like glass"
+      ],
+      "correct": "Transparent like glass",
+      "answer_letter": "D"
+    },
+    {
+      "number": 61,
+      "stem": "Which metallic material is Iron — which option is LEAST appropriate?",
+      "options": [
+        "Steel",
+        "Iron",
+        "Copper",
+        "Aluminium"
+      ],
+      "correct": "Copper",
+      "answer_letter": "C"
+    },
+    {
+      "number": 62,
+      "stem": "Which property is associated with Aluminium?",
+      "options": [
+        "Edible like sugar",
+        "Light, resists corrosion",
+        "Transparent like glass",
+        "Soft like sponge only"
+      ],
+      "correct": "Light, resists corrosion",
+      "answer_letter": "B"
+    },
+    {
+      "number": 63,
+      "stem": "Which property is associated with Aluminium — which option is LEAST appropriate?",
+      "options": [
+        "Soft like sponge only",
+        "Light, resists corrosion",
+        "Edible like sugar",
+        "Transparent like glass"
+      ],
+      "correct": "Transparent like glass",
+      "answer_letter": "D"
+    },
+    {
+      "number": 64,
+      "stem": "Which metallic material is Aluminium?",
+      "options": [
+        "Copper",
+        "Steel",
+        "Aluminium",
+        "Iron"
+      ],
+      "correct": "Aluminium",
+      "answer_letter": "C"
+    },
+    {
+      "number": 65,
+      "stem": "Which metallic material is Aluminium — which option is LEAST appropriate?",
+      "options": [
+        "Copper",
+        "Iron",
+        "Aluminium",
+        "Steel"
+      ],
+      "correct": "Copper",
+      "answer_letter": "A"
+    },
+    {
+      "number": 66,
+      "stem": "Which property is associated with Copper?",
+      "options": [
+        "Soft like sponge only",
+        "Transparent like glass",
+        "Edible like sugar",
+        "Good electrical conductor"
+      ],
+      "correct": "Good electrical conductor",
+      "answer_letter": "D"
+    },
+    {
+      "number": 67,
+      "stem": "Which property is associated with Copper — which option is LEAST appropriate?",
+      "options": [
+        "Good electrical conductor",
+        "Transparent like glass",
+        "Soft like sponge only",
+        "Edible like sugar"
+      ],
+      "correct": "Soft like sponge only",
+      "answer_letter": "C"
+    },
+    {
+      "number": 68,
+      "stem": "Which metallic material is Copper?",
+      "options": [
+        "Aluminium",
+        "Iron",
+        "Copper",
+        "Steel"
+      ],
+      "correct": "Copper",
+      "answer_letter": "C"
+    },
+    {
+      "number": 69,
+      "stem": "Which metallic material is Copper — which option is LEAST appropriate?",
+      "options": [
+        "Steel",
+        "Aluminium",
+        "Iron",
+        "Copper"
+      ],
+      "correct": "Steel",
+      "answer_letter": "A"
+    },
+    {
+      "number": 70,
+      "stem": "Which property is associated with Steel?",
+      "options": [
+        "Transparent like glass",
+        "Edible like sugar",
+        "Strong alloy of iron and carbon",
+        "Soft like sponge only"
+      ],
+      "correct": "Strong alloy of iron and carbon",
+      "answer_letter": "C"
+    },
+    {
+      "number": 71,
+      "stem": "Which property is associated with Steel — which option is LEAST appropriate?",
+      "options": [
+        "Soft like sponge only",
+        "Edible like sugar",
+        "Strong alloy of iron and carbon",
+        "Transparent like glass"
+      ],
+      "correct": "Transparent like glass",
+      "answer_letter": "D"
+    },
+    {
+      "number": 72,
+      "stem": "Which metallic material is Steel?",
+      "options": [
+        "Steel",
+        "Iron",
+        "Copper",
+        "Aluminium"
+      ],
+      "correct": "Steel",
+      "answer_letter": "A"
+    },
+    {
+      "number": 73,
+      "stem": "Which property is associated with Brass?",
+      "options": [
+        "Soft like sponge only",
+        "Edible like sugar",
+        "Transparent like glass",
+        "Alloy of copper and zinc"
+      ],
+      "correct": "Alloy of copper and zinc",
+      "answer_letter": "D"
+    },
+    {
+      "number": 74,
+      "stem": "Which property is associated with Brass — which option is LEAST appropriate?",
+      "options": [
+        "Alloy of copper and zinc",
+        "Soft like sponge only",
+        "Edible like sugar",
+        "Transparent like glass"
+      ],
+      "correct": "Transparent like glass",
+      "answer_letter": "D"
+    },
+    {
+      "number": 75,
+      "stem": "Which metallic material is Brass — which option is LEAST appropriate?",
+      "options": [
+        "Iron",
+        "Aluminium",
+        "Brass",
+        "Copper"
+      ],
+      "correct": "Aluminium",
+      "answer_letter": "B"
+    },
+    {
+      "number": 76,
+      "stem": "Which property is associated with Iron?",
+      "options": [
+        "Magnetic, used in steel",
+        "Soft like sponge only",
+        "Edible like sugar",
+        "Transparent like glass"
+      ],
+      "correct": "Magnetic, used in steel",
+      "answer_letter": "A"
+    },
+    {
+      "number": 77,
+      "stem": "Which metallic material is Iron?",
+      "options": [
+        "Steel",
+        "Copper",
+        "Iron",
+        "Aluminium"
+      ],
+      "correct": "Iron",
+      "answer_letter": "C"
+    },
+    {
+      "number": 78,
+      "stem": "Which metallic material is Aluminium?",
+      "options": [
+        "Aluminium",
+        "Iron",
+        "Steel",
+        "Copper"
+      ],
+      "correct": "Aluminium",
+      "answer_letter": "A"
+    },
+    {
+      "number": 79,
+      "stem": "Which property is associated with Copper?",
+      "options": [
+        "Soft like sponge only",
+        "Edible like sugar",
+        "Good electrical conductor",
+        "Transparent like glass"
+      ],
+      "correct": "Good electrical conductor",
+      "answer_letter": "C"
+    },
+    {
+      "number": 80,
+      "stem": "Which metallic material is Copper?",
+      "options": [
+        "Copper",
+        "Iron",
+        "Aluminium",
+        "Steel"
+      ],
+      "correct": "Copper",
+      "answer_letter": "A"
+    }
+  ],
+  "section_b": [
+    {
+      "number": 1,
+      "stem": "List two metallic materials used in school projects. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Iron sheet\nb. Aluminium\nc. Copper wire"
+    },
+    {
+      "number": 2,
+      "stem": "State two properties of metals. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Conduct heat/electricity\nb. Malleable\nc. Lustrous"
+    },
+    {
+      "number": 3,
+      "stem": "Explain key concepts in 3.2 Metallic Materials. (3 marks)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 4,
+      "stem": "List three facts learners should know about 3.2 Metallic Materials. (3 marks)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 5,
+      "stem": "Describe one practical activity for 3.2 Metallic Materials. (2 marks)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 6,
+      "stem": "State two assessment strategies for 3.2 Metallic Materials. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 7,
+      "stem": "Give two real-life applications of 3.2 Metallic Materials. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 8,
+      "stem": "Outline two safety practices related to 3.2 Metallic Materials. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 9,
+      "stem": "List two metallic materials used in school projects. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Iron sheet\nb. Aluminium\nc. Copper wire"
+    },
+    {
+      "number": 10,
+      "stem": "State two properties of metals. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Conduct heat/electricity\nb. Malleable\nc. Lustrous"
+    },
+    {
+      "number": 11,
+      "stem": "Explain key concepts in 3.2 Metallic Materials. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 12,
+      "stem": "List three facts learners should know about 3.2 Metallic Materials. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 13,
+      "stem": "Describe one practical activity for 3.2 Metallic Materials. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 14,
+      "stem": "State two assessment strategies for 3.2 Metallic Materials. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 15,
+      "stem": "Give two real-life applications of 3.2 Metallic Materials. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 16,
+      "stem": "Outline two safety practices related to 3.2 Metallic Materials. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 17,
+      "stem": "List two metallic materials used in school projects. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Iron sheet\nb. Aluminium\nc. Copper wire"
+    },
+    {
+      "number": 18,
+      "stem": "State two properties of metals. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Conduct heat/electricity\nb. Malleable\nc. Lustrous"
+    },
+    {
+      "number": 19,
+      "stem": "Explain key concepts in 3.2 Metallic Materials. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 20,
+      "stem": "List three facts learners should know about 3.2 Metallic Materials. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 21,
+      "stem": "Describe one practical activity for 3.2 Metallic Materials. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 22,
+      "stem": "State two assessment strategies for 3.2 Metallic Materials. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 23,
+      "stem": "Give two real-life applications of 3.2 Metallic Materials. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 24,
+      "stem": "Outline two safety practices related to 3.2 Metallic Materials. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 25,
+      "stem": "List two metallic materials used in school projects. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Iron sheet\nb. Aluminium\nc. Copper wire"
+    },
+    {
+      "number": 26,
+      "stem": "State two properties of metals. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Conduct heat/electricity\nb. Malleable\nc. Lustrous"
+    },
+    {
+      "number": 27,
+      "stem": "Explain key concepts in 3.2 Metallic Materials. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 28,
+      "stem": "List three facts learners should know about 3.2 Metallic Materials. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 29,
+      "stem": "Describe one practical activity for 3.2 Metallic Materials. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 30,
+      "stem": "State two assessment strategies for 3.2 Metallic Materials. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 31,
+      "stem": "Give two real-life applications of 3.2 Metallic Materials. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 32,
+      "stem": "Outline two safety practices related to 3.2 Metallic Materials. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 33,
+      "stem": "List two metallic materials used in school projects. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Iron sheet\nb. Aluminium\nc. Copper wire"
+    },
+    {
+      "number": 34,
+      "stem": "State two properties of metals. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Conduct heat/electricity\nb. Malleable\nc. Lustrous"
+    },
+    {
+      "number": 35,
+      "stem": "Explain key concepts in 3.2 Metallic Materials. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 36,
+      "stem": "List three facts learners should know about 3.2 Metallic Materials. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 37,
+      "stem": "Describe one practical activity for 3.2 Metallic Materials. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 38,
+      "stem": "State two assessment strategies for 3.2 Metallic Materials. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 39,
+      "stem": "Give two real-life applications of 3.2 Metallic Materials. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 40,
+      "stem": "Outline two safety practices related to 3.2 Metallic Materials. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 41,
+      "stem": "List two metallic materials used in school projects. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Iron sheet\nb. Aluminium\nc. Copper wire"
+    },
+    {
+      "number": 42,
+      "stem": "State two properties of metals. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Conduct heat/electricity\nb. Malleable\nc. Lustrous"
+    },
+    {
+      "number": 43,
+      "stem": "Explain key concepts in 3.2 Metallic Materials. (3 marks — item 6)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 44,
+      "stem": "List three facts learners should know about 3.2 Metallic Materials. (3 marks — item 6)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 45,
+      "stem": "Describe one practical activity for 3.2 Metallic Materials. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    }
+  ]
+}

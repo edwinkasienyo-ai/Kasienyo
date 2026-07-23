@@ -1,0 +1,1 @@
+{"@context":"https://schema.org","@type":"WebSite","name":"THE-IMIS","alternateName":["theimis","IMIS","www.theimis.com"],"url":"https://www.theimis.com/","potentialAction":{"@type":"SearchAction","target":"https://www.theimis.com/?q={search_term_string}","query-input":"required name=search_term_string"}}

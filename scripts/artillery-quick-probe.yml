@@ -1,0 +1,39 @@
+config:
+  target: "https://www.theimis.com"
+  phases:
+    - duration: 15
+      arrivalRate: 2
+      name: "Stage 2"
+    - duration: 15
+      arrivalRate: 10
+      name: "Stage 10"
+    - duration: 20
+      arrivalRate: 50
+      name: "Stage 50"
+  defaults:
+    headers:
+      Content-Type: "application/json"
+scenarios:
+  - name: "Health"
+    weight: 5
+    flow:
+      - get:
+          url: "/api/health"
+          expect:
+            - statusCode: 200
+  - name: "Auth probe"
+    weight: 1
+    flow:
+      - get:
+          url: "/api/csrf-token"
+      - post:
+          url: "/api/auth/login"
+          json:
+            username: "probe"
+            password: "invalid"
+            portal_role: "TEACHER"
+            institution_code: "901/SS/001"
+          expect:
+            - statusCode:
+                - 400
+                - 401

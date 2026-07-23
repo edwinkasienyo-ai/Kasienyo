@@ -1,0 +1,1242 @@
+{
+  "grade": "Grade 8",
+  "strand": "5.0 Entrepreneurship",
+  "sub_strand": "5.3 Marketing goods and Services",
+  "learning_area": "Pre-Technical Studies",
+  "section_a_count": 80,
+  "section_b_count": 45,
+  "section_a": [
+    {
+      "number": 1,
+      "stem": "Marketing includes:",
+      "options": [
+        "Only breaking tools",
+        "Only hiding products",
+        "Promoting products to customers",
+        "Only sketching"
+      ],
+      "correct": "Promoting products to customers",
+      "answer_letter": "C"
+    },
+    {
+      "number": 2,
+      "stem": "Advertising is:",
+      "options": [
+        "Safety drill",
+        "Free repair",
+        "Fire exit",
+        "Paid promotion"
+      ],
+      "correct": "Paid promotion",
+      "answer_letter": "D"
+    },
+    {
+      "number": 3,
+      "stem": "In Pre-Technical Studies, marketing includes:",
+      "options": [
+        "Only sketching",
+        "Promoting products to customers",
+        "Only hiding products",
+        "Only breaking tools"
+      ],
+      "correct": "Promoting products to customers",
+      "answer_letter": "B"
+    },
+    {
+      "number": 4,
+      "stem": "In Pre-Technical Studies, advertising is:",
+      "options": [
+        "Free repair",
+        "Safety drill",
+        "Fire exit",
+        "Paid promotion"
+      ],
+      "correct": "Paid promotion",
+      "answer_letter": "D"
+    },
+    {
+      "number": 5,
+      "stem": "During a practical lesson, marketing includes:",
+      "options": [
+        "Only breaking tools",
+        "Promoting products to customers",
+        "Only sketching",
+        "Only hiding products"
+      ],
+      "correct": "Promoting products to customers",
+      "answer_letter": "B"
+    },
+    {
+      "number": 6,
+      "stem": "During a practical lesson, marketing includes:",
+      "options": [
+        "Only sketching",
+        "Only breaking tools",
+        "Promoting products to customers",
+        "Only hiding products"
+      ],
+      "correct": "Only breaking tools",
+      "answer_letter": "B"
+    },
+    {
+      "number": 7,
+      "stem": "During a practical lesson, advertising is:",
+      "options": [
+        "Free repair",
+        "Fire exit",
+        "Safety drill",
+        "Paid promotion"
+      ],
+      "correct": "Paid promotion",
+      "answer_letter": "D"
+    },
+    {
+      "number": 8,
+      "stem": "During a practical lesson, advertising is:",
+      "options": [
+        "Safety drill",
+        "Fire exit",
+        "Free repair",
+        "Paid promotion"
+      ],
+      "correct": "Safety drill",
+      "answer_letter": "A"
+    },
+    {
+      "number": 9,
+      "stem": "According to CBC expectations, marketing includes:",
+      "options": [
+        "Only hiding products",
+        "Promoting products to customers",
+        "Only breaking tools",
+        "Only sketching"
+      ],
+      "correct": "Promoting products to customers",
+      "answer_letter": "B"
+    },
+    {
+      "number": 10,
+      "stem": "According to CBC expectations, advertising is:",
+      "options": [
+        "Fire exit",
+        "Free repair",
+        "Safety drill",
+        "Paid promotion"
+      ],
+      "correct": "Paid promotion",
+      "answer_letter": "D"
+    },
+    {
+      "number": 11,
+      "stem": "Which statement is correct? marketing includes:",
+      "options": [
+        "Promoting products to customers",
+        "Only sketching",
+        "Only breaking tools",
+        "Only hiding products"
+      ],
+      "correct": "Promoting products to customers",
+      "answer_letter": "A"
+    },
+    {
+      "number": 12,
+      "stem": "Which statement is correct? advertising is:",
+      "options": [
+        "Paid promotion",
+        "Safety drill",
+        "Fire exit",
+        "Free repair"
+      ],
+      "correct": "Paid promotion",
+      "answer_letter": "A"
+    },
+    {
+      "number": 13,
+      "stem": "marketing includes:",
+      "options": [
+        "Promoting products to customers",
+        "Only breaking tools",
+        "Only hiding products",
+        "Only sketching"
+      ],
+      "correct": "Promoting products to customers",
+      "answer_letter": "A"
+    },
+    {
+      "number": 14,
+      "stem": "marketing includes:",
+      "options": [
+        "Promoting products to customers",
+        "Only hiding products",
+        "Only breaking tools",
+        "Only sketching"
+      ],
+      "correct": "Only hiding products",
+      "answer_letter": "B"
+    },
+    {
+      "number": 15,
+      "stem": "advertising is:",
+      "options": [
+        "Paid promotion",
+        "Safety drill",
+        "Free repair",
+        "Fire exit"
+      ],
+      "correct": "Paid promotion",
+      "answer_letter": "A"
+    },
+    {
+      "number": 16,
+      "stem": "advertising is:",
+      "options": [
+        "Fire exit",
+        "Safety drill",
+        "Free repair",
+        "Paid promotion"
+      ],
+      "correct": "Safety drill",
+      "answer_letter": "B"
+    },
+    {
+      "number": 17,
+      "stem": "In Pre-Technical Studies, marketing includes:",
+      "options": [
+        "Promoting products to customers",
+        "Only breaking tools",
+        "Only sketching",
+        "Only hiding products"
+      ],
+      "correct": "Promoting products to customers",
+      "answer_letter": "A"
+    },
+    {
+      "number": 18,
+      "stem": "In Pre-Technical Studies, advertising is:",
+      "options": [
+        "Safety drill",
+        "Free repair",
+        "Paid promotion",
+        "Fire exit"
+      ],
+      "correct": "Paid promotion",
+      "answer_letter": "C"
+    },
+    {
+      "number": 19,
+      "stem": "During a practical lesson, marketing includes:",
+      "options": [
+        "Only hiding products",
+        "Only sketching",
+        "Only breaking tools",
+        "Promoting products to customers"
+      ],
+      "correct": "Promoting products to customers",
+      "answer_letter": "D"
+    },
+    {
+      "number": 20,
+      "stem": "During a practical lesson, advertising is:",
+      "options": [
+        "Safety drill",
+        "Free repair",
+        "Fire exit",
+        "Paid promotion"
+      ],
+      "correct": "Paid promotion",
+      "answer_letter": "D"
+    },
+    {
+      "number": 21,
+      "stem": "According to CBC expectations, marketing includes:",
+      "options": [
+        "Only breaking tools",
+        "Only hiding products",
+        "Promoting products to customers",
+        "Only sketching"
+      ],
+      "correct": "Promoting products to customers",
+      "answer_letter": "C"
+    },
+    {
+      "number": 22,
+      "stem": "According to CBC expectations, advertising is:",
+      "options": [
+        "Fire exit",
+        "Free repair",
+        "Paid promotion",
+        "Safety drill"
+      ],
+      "correct": "Paid promotion",
+      "answer_letter": "C"
+    },
+    {
+      "number": 23,
+      "stem": "According to CBC expectations, advertising is:",
+      "options": [
+        "Safety drill",
+        "Free repair",
+        "Fire exit",
+        "Paid promotion"
+      ],
+      "correct": "Fire exit",
+      "answer_letter": "C"
+    },
+    {
+      "number": 24,
+      "stem": "Which statement is correct? marketing includes:",
+      "options": [
+        "Only sketching",
+        "Only breaking tools",
+        "Only hiding products",
+        "Promoting products to customers"
+      ],
+      "correct": "Promoting products to customers",
+      "answer_letter": "D"
+    },
+    {
+      "number": 25,
+      "stem": "Which statement is correct? advertising is:",
+      "options": [
+        "Fire exit",
+        "Safety drill",
+        "Free repair",
+        "Paid promotion"
+      ],
+      "correct": "Paid promotion",
+      "answer_letter": "D"
+    },
+    {
+      "number": 26,
+      "stem": "advertising is:",
+      "options": [
+        "Fire exit",
+        "Safety drill",
+        "Paid promotion",
+        "Free repair"
+      ],
+      "correct": "Paid promotion",
+      "answer_letter": "C"
+    },
+    {
+      "number": 27,
+      "stem": "In Pre-Technical Studies, marketing includes:",
+      "options": [
+        "Only hiding products",
+        "Only sketching",
+        "Promoting products to customers",
+        "Only breaking tools"
+      ],
+      "correct": "Promoting products to customers",
+      "answer_letter": "C"
+    },
+    {
+      "number": 28,
+      "stem": "In Pre-Technical Studies, marketing includes:",
+      "options": [
+        "Only sketching",
+        "Only hiding products",
+        "Promoting products to customers",
+        "Only breaking tools"
+      ],
+      "correct": "Only hiding products",
+      "answer_letter": "B"
+    },
+    {
+      "number": 29,
+      "stem": "In Pre-Technical Studies, advertising is:",
+      "options": [
+        "Fire exit",
+        "Safety drill",
+        "Paid promotion",
+        "Free repair"
+      ],
+      "correct": "Paid promotion",
+      "answer_letter": "C"
+    },
+    {
+      "number": 30,
+      "stem": "In Pre-Technical Studies, advertising is:",
+      "options": [
+        "Safety drill",
+        "Fire exit",
+        "Free repair",
+        "Paid promotion"
+      ],
+      "correct": "Safety drill",
+      "answer_letter": "A"
+    },
+    {
+      "number": 31,
+      "stem": "During a practical lesson, marketing includes:",
+      "options": [
+        "Promoting products to customers",
+        "Only hiding products",
+        "Only breaking tools",
+        "Only sketching"
+      ],
+      "correct": "Promoting products to customers",
+      "answer_letter": "A"
+    },
+    {
+      "number": 32,
+      "stem": "During a practical lesson, advertising is:",
+      "options": [
+        "Fire exit",
+        "Safety drill",
+        "Free repair",
+        "Paid promotion"
+      ],
+      "correct": "Paid promotion",
+      "answer_letter": "D"
+    },
+    {
+      "number": 33,
+      "stem": "According to CBC expectations, marketing includes:",
+      "options": [
+        "Only sketching",
+        "Only hiding products",
+        "Promoting products to customers",
+        "Only breaking tools"
+      ],
+      "correct": "Promoting products to customers",
+      "answer_letter": "C"
+    },
+    {
+      "number": 34,
+      "stem": "According to CBC expectations, advertising is:",
+      "options": [
+        "Free repair",
+        "Fire exit",
+        "Safety drill",
+        "Paid promotion"
+      ],
+      "correct": "Paid promotion",
+      "answer_letter": "D"
+    },
+    {
+      "number": 35,
+      "stem": "Which statement is correct? marketing includes:",
+      "options": [
+        "Promoting products to customers",
+        "Only breaking tools",
+        "Only sketching",
+        "Only hiding products"
+      ],
+      "correct": "Only breaking tools",
+      "answer_letter": "B"
+    },
+    {
+      "number": 36,
+      "stem": "Which statement is correct? advertising is:",
+      "options": [
+        "Safety drill",
+        "Fire exit",
+        "Free repair",
+        "Paid promotion"
+      ],
+      "correct": "Paid promotion",
+      "answer_letter": "D"
+    },
+    {
+      "number": 37,
+      "stem": "Which statement is correct? advertising is:",
+      "options": [
+        "Free repair",
+        "Safety drill",
+        "Fire exit",
+        "Paid promotion"
+      ],
+      "correct": "Safety drill",
+      "answer_letter": "B"
+    },
+    {
+      "number": 38,
+      "stem": "marketing includes:",
+      "options": [
+        "Only hiding products",
+        "Only breaking tools",
+        "Promoting products to customers",
+        "Only sketching"
+      ],
+      "correct": "Promoting products to customers",
+      "answer_letter": "C"
+    },
+    {
+      "number": 39,
+      "stem": "In Pre-Technical Studies, marketing includes:",
+      "options": [
+        "Only sketching",
+        "Only breaking tools",
+        "Promoting products to customers",
+        "Only hiding products"
+      ],
+      "correct": "Promoting products to customers",
+      "answer_letter": "C"
+    },
+    {
+      "number": 40,
+      "stem": "During a practical lesson, marketing includes:",
+      "options": [
+        "Only hiding products",
+        "Only breaking tools",
+        "Promoting products to customers",
+        "Only sketching"
+      ],
+      "correct": "Promoting products to customers",
+      "answer_letter": "C"
+    },
+    {
+      "number": 41,
+      "stem": "During a practical lesson, marketing includes:",
+      "options": [
+        "Only breaking tools",
+        "Promoting products to customers",
+        "Only hiding products",
+        "Only sketching"
+      ],
+      "correct": "Only hiding products",
+      "answer_letter": "C"
+    },
+    {
+      "number": 42,
+      "stem": "During a practical lesson, advertising is:",
+      "options": [
+        "Paid promotion",
+        "Free repair",
+        "Safety drill",
+        "Fire exit"
+      ],
+      "correct": "Paid promotion",
+      "answer_letter": "A"
+    },
+    {
+      "number": 43,
+      "stem": "During a practical lesson, advertising is:",
+      "options": [
+        "Fire exit",
+        "Free repair",
+        "Safety drill",
+        "Paid promotion"
+      ],
+      "correct": "Safety drill",
+      "answer_letter": "C"
+    },
+    {
+      "number": 44,
+      "stem": "According to CBC expectations, marketing includes:",
+      "options": [
+        "Only breaking tools",
+        "Only sketching",
+        "Promoting products to customers",
+        "Only hiding products"
+      ],
+      "correct": "Promoting products to customers",
+      "answer_letter": "C"
+    },
+    {
+      "number": 45,
+      "stem": "According to CBC expectations, advertising is:",
+      "options": [
+        "Paid promotion",
+        "Free repair",
+        "Safety drill",
+        "Fire exit"
+      ],
+      "correct": "Paid promotion",
+      "answer_letter": "A"
+    },
+    {
+      "number": 46,
+      "stem": "Which statement is correct? marketing includes:",
+      "options": [
+        "Only breaking tools",
+        "Only sketching",
+        "Only hiding products",
+        "Promoting products to customers"
+      ],
+      "correct": "Promoting products to customers",
+      "answer_letter": "D"
+    },
+    {
+      "number": 47,
+      "stem": "marketing includes:",
+      "options": [
+        "Only breaking tools",
+        "Promoting products to customers",
+        "Only hiding products",
+        "Only sketching"
+      ],
+      "correct": "Promoting products to customers",
+      "answer_letter": "B"
+    },
+    {
+      "number": 48,
+      "stem": "advertising is:",
+      "options": [
+        "Free repair",
+        "Paid promotion",
+        "Fire exit",
+        "Safety drill"
+      ],
+      "correct": "Paid promotion",
+      "answer_letter": "B"
+    },
+    {
+      "number": 49,
+      "stem": "advertising is:",
+      "options": [
+        "Fire exit",
+        "Free repair",
+        "Safety drill",
+        "Paid promotion"
+      ],
+      "correct": "Fire exit",
+      "answer_letter": "A"
+    },
+    {
+      "number": 50,
+      "stem": "In Pre-Technical Studies, marketing includes:",
+      "options": [
+        "Only hiding products",
+        "Only breaking tools",
+        "Only sketching",
+        "Promoting products to customers"
+      ],
+      "correct": "Promoting products to customers",
+      "answer_letter": "D"
+    },
+    {
+      "number": 51,
+      "stem": "In Pre-Technical Studies, advertising is:",
+      "options": [
+        "Free repair",
+        "Fire exit",
+        "Safety drill",
+        "Paid promotion"
+      ],
+      "correct": "Paid promotion",
+      "answer_letter": "D"
+    },
+    {
+      "number": 52,
+      "stem": "During a practical lesson, advertising is:",
+      "options": [
+        "Fire exit",
+        "Paid promotion",
+        "Safety drill",
+        "Free repair"
+      ],
+      "correct": "Paid promotion",
+      "answer_letter": "B"
+    },
+    {
+      "number": 53,
+      "stem": "According to CBC expectations, marketing includes:",
+      "options": [
+        "Only sketching",
+        "Promoting products to customers",
+        "Only hiding products",
+        "Only breaking tools"
+      ],
+      "correct": "Promoting products to customers",
+      "answer_letter": "B"
+    },
+    {
+      "number": 54,
+      "stem": "According to CBC expectations, marketing includes:",
+      "options": [
+        "Promoting products to customers",
+        "Only hiding products",
+        "Only sketching",
+        "Only breaking tools"
+      ],
+      "correct": "Only hiding products",
+      "answer_letter": "B"
+    },
+    {
+      "number": 55,
+      "stem": "According to CBC expectations, advertising is:",
+      "options": [
+        "Paid promotion",
+        "Safety drill",
+        "Fire exit",
+        "Free repair"
+      ],
+      "correct": "Paid promotion",
+      "answer_letter": "A"
+    },
+    {
+      "number": 56,
+      "stem": "According to CBC expectations, advertising is:",
+      "options": [
+        "Free repair",
+        "Safety drill",
+        "Fire exit",
+        "Paid promotion"
+      ],
+      "correct": "Safety drill",
+      "answer_letter": "B"
+    },
+    {
+      "number": 57,
+      "stem": "Which statement is correct? marketing includes:",
+      "options": [
+        "Promoting products to customers",
+        "Only breaking tools",
+        "Only hiding products",
+        "Only sketching"
+      ],
+      "correct": "Promoting products to customers",
+      "answer_letter": "A"
+    },
+    {
+      "number": 58,
+      "stem": "Which statement is correct? advertising is:",
+      "options": [
+        "Fire exit",
+        "Free repair",
+        "Safety drill",
+        "Paid promotion"
+      ],
+      "correct": "Paid promotion",
+      "answer_letter": "D"
+    },
+    {
+      "number": 59,
+      "stem": "marketing includes:",
+      "options": [
+        "Only hiding products",
+        "Promoting products to customers",
+        "Only sketching",
+        "Only breaking tools"
+      ],
+      "correct": "Promoting products to customers",
+      "answer_letter": "B"
+    },
+    {
+      "number": 60,
+      "stem": "advertising is:",
+      "options": [
+        "Safety drill",
+        "Fire exit",
+        "Free repair",
+        "Paid promotion"
+      ],
+      "correct": "Paid promotion",
+      "answer_letter": "D"
+    },
+    {
+      "number": 61,
+      "stem": "In Pre-Technical Studies, marketing includes:",
+      "options": [
+        "Only breaking tools",
+        "Only sketching",
+        "Promoting products to customers",
+        "Only hiding products"
+      ],
+      "correct": "Promoting products to customers",
+      "answer_letter": "C"
+    },
+    {
+      "number": 62,
+      "stem": "In Pre-Technical Studies, marketing includes:",
+      "options": [
+        "Only sketching",
+        "Promoting products to customers",
+        "Only breaking tools",
+        "Only hiding products"
+      ],
+      "correct": "Only breaking tools",
+      "answer_letter": "C"
+    },
+    {
+      "number": 63,
+      "stem": "In Pre-Technical Studies, advertising is:",
+      "options": [
+        "Safety drill",
+        "Free repair",
+        "Fire exit",
+        "Paid promotion"
+      ],
+      "correct": "Paid promotion",
+      "answer_letter": "D"
+    },
+    {
+      "number": 64,
+      "stem": "During a practical lesson, advertising is:",
+      "options": [
+        "Free repair",
+        "Safety drill",
+        "Fire exit",
+        "Paid promotion"
+      ],
+      "correct": "Paid promotion",
+      "answer_letter": "D"
+    },
+    {
+      "number": 65,
+      "stem": "According to CBC expectations, marketing includes:",
+      "options": [
+        "Promoting products to customers",
+        "Only breaking tools",
+        "Only sketching",
+        "Only hiding products"
+      ],
+      "correct": "Promoting products to customers",
+      "answer_letter": "A"
+    },
+    {
+      "number": 66,
+      "stem": "According to CBC expectations, advertising is:",
+      "options": [
+        "Paid promotion",
+        "Fire exit",
+        "Safety drill",
+        "Free repair"
+      ],
+      "correct": "Paid promotion",
+      "answer_letter": "A"
+    },
+    {
+      "number": 67,
+      "stem": "Which statement is correct? marketing includes:",
+      "options": [
+        "Only hiding products",
+        "Promoting products to customers",
+        "Only breaking tools",
+        "Only sketching"
+      ],
+      "correct": "Promoting products to customers",
+      "answer_letter": "B"
+    },
+    {
+      "number": 68,
+      "stem": "Which statement is correct? marketing includes:",
+      "options": [
+        "Only breaking tools",
+        "Only hiding products",
+        "Promoting products to customers",
+        "Only sketching"
+      ],
+      "correct": "Only hiding products",
+      "answer_letter": "B"
+    },
+    {
+      "number": 69,
+      "stem": "Which statement is correct? advertising is:",
+      "options": [
+        "Free repair",
+        "Safety drill",
+        "Paid promotion",
+        "Fire exit"
+      ],
+      "correct": "Paid promotion",
+      "answer_letter": "C"
+    },
+    {
+      "number": 70,
+      "stem": "Which statement is correct? advertising is:",
+      "options": [
+        "Safety drill",
+        "Free repair",
+        "Fire exit",
+        "Paid promotion"
+      ],
+      "correct": "Safety drill",
+      "answer_letter": "A"
+    },
+    {
+      "number": 71,
+      "stem": "marketing includes:",
+      "options": [
+        "Promoting products to customers",
+        "Only sketching",
+        "Only breaking tools",
+        "Only hiding products"
+      ],
+      "correct": "Promoting products to customers",
+      "answer_letter": "A"
+    },
+    {
+      "number": 72,
+      "stem": "advertising is:",
+      "options": [
+        "Safety drill",
+        "Paid promotion",
+        "Free repair",
+        "Fire exit"
+      ],
+      "correct": "Paid promotion",
+      "answer_letter": "B"
+    },
+    {
+      "number": 73,
+      "stem": "In Pre-Technical Studies, marketing includes:",
+      "options": [
+        "Only breaking tools",
+        "Only hiding products",
+        "Only sketching",
+        "Promoting products to customers"
+      ],
+      "correct": "Promoting products to customers",
+      "answer_letter": "D"
+    },
+    {
+      "number": 74,
+      "stem": "In Pre-Technical Studies, advertising is:",
+      "options": [
+        "Fire exit",
+        "Free repair",
+        "Safety drill",
+        "Paid promotion"
+      ],
+      "correct": "Paid promotion",
+      "answer_letter": "D"
+    },
+    {
+      "number": 75,
+      "stem": "In Pre-Technical Studies, advertising is:",
+      "options": [
+        "Paid promotion",
+        "Fire exit",
+        "Free repair",
+        "Safety drill"
+      ],
+      "correct": "Paid promotion",
+      "answer_letter": "A"
+    },
+    {
+      "number": 76,
+      "stem": "In Pre-Technical Studies, in Pre-Technical Studies, marketing includes:",
+      "options": [
+        "Only hiding products",
+        "Only breaking tools",
+        "Promoting products to customers",
+        "Only sketching"
+      ],
+      "correct": "Promoting products to customers",
+      "answer_letter": "C"
+    },
+    {
+      "number": 77,
+      "stem": "In Pre-Technical Studies, in Pre-Technical Studies, advertising is:",
+      "options": [
+        "Paid promotion",
+        "Fire exit",
+        "Safety drill",
+        "Free repair"
+      ],
+      "correct": "Paid promotion",
+      "answer_letter": "A"
+    },
+    {
+      "number": 78,
+      "stem": "In Pre-Technical Studies, during a practical lesson, marketing includes:",
+      "options": [
+        "Only hiding products",
+        "Only sketching",
+        "Only breaking tools",
+        "Promoting products to customers"
+      ],
+      "correct": "Promoting products to customers",
+      "answer_letter": "D"
+    },
+    {
+      "number": 79,
+      "stem": "In Pre-Technical Studies, during a practical lesson, marketing includes:",
+      "options": [
+        "Only breaking tools",
+        "Only hiding products",
+        "Only sketching",
+        "Promoting products to customers"
+      ],
+      "correct": "Only breaking tools",
+      "answer_letter": "A"
+    },
+    {
+      "number": 80,
+      "stem": "In Pre-Technical Studies, during a practical lesson, advertising is:",
+      "options": [
+        "Fire exit",
+        "Paid promotion",
+        "Free repair",
+        "Safety drill"
+      ],
+      "correct": "Paid promotion",
+      "answer_letter": "B"
+    }
+  ],
+  "section_b": [
+    {
+      "number": 1,
+      "stem": "Name two marketing methods. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Posters\nb. Social media"
+    },
+    {
+      "number": 2,
+      "stem": "Explain key concepts in 5.3 Marketing goods and Services. (3 marks)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 3,
+      "stem": "List three facts learners should know about 5.3 Marketing goods and Services. (3 marks)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 4,
+      "stem": "Describe one practical activity for 5.3 Marketing goods and Services. (2 marks)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 5,
+      "stem": "State two assessment strategies for 5.3 Marketing goods and Services. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 6,
+      "stem": "Give two real-life applications of 5.3 Marketing goods and Services. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 7,
+      "stem": "Outline two safety practices related to 5.3 Marketing goods and Services. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 8,
+      "stem": "Name two marketing methods. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Posters\nb. Social media"
+    },
+    {
+      "number": 9,
+      "stem": "Explain key concepts in 5.3 Marketing goods and Services. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 10,
+      "stem": "List three facts learners should know about 5.3 Marketing goods and Services. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 11,
+      "stem": "Describe one practical activity for 5.3 Marketing goods and Services. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 12,
+      "stem": "State two assessment strategies for 5.3 Marketing goods and Services. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 13,
+      "stem": "Give two real-life applications of 5.3 Marketing goods and Services. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 14,
+      "stem": "Outline two safety practices related to 5.3 Marketing goods and Services. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 15,
+      "stem": "Name two marketing methods. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Posters\nb. Social media"
+    },
+    {
+      "number": 16,
+      "stem": "Explain key concepts in 5.3 Marketing goods and Services. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 17,
+      "stem": "List three facts learners should know about 5.3 Marketing goods and Services. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 18,
+      "stem": "Describe one practical activity for 5.3 Marketing goods and Services. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 19,
+      "stem": "State two assessment strategies for 5.3 Marketing goods and Services. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 20,
+      "stem": "Give two real-life applications of 5.3 Marketing goods and Services. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 21,
+      "stem": "Outline two safety practices related to 5.3 Marketing goods and Services. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 22,
+      "stem": "Name two marketing methods. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Posters\nb. Social media"
+    },
+    {
+      "number": 23,
+      "stem": "Explain key concepts in 5.3 Marketing goods and Services. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 24,
+      "stem": "List three facts learners should know about 5.3 Marketing goods and Services. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 25,
+      "stem": "Describe one practical activity for 5.3 Marketing goods and Services. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 26,
+      "stem": "State two assessment strategies for 5.3 Marketing goods and Services. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 27,
+      "stem": "Give two real-life applications of 5.3 Marketing goods and Services. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 28,
+      "stem": "Outline two safety practices related to 5.3 Marketing goods and Services. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 29,
+      "stem": "Name two marketing methods. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Posters\nb. Social media"
+    },
+    {
+      "number": 30,
+      "stem": "Explain key concepts in 5.3 Marketing goods and Services. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 31,
+      "stem": "List three facts learners should know about 5.3 Marketing goods and Services. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 32,
+      "stem": "Describe one practical activity for 5.3 Marketing goods and Services. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 33,
+      "stem": "State two assessment strategies for 5.3 Marketing goods and Services. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 34,
+      "stem": "Give two real-life applications of 5.3 Marketing goods and Services. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 35,
+      "stem": "Outline two safety practices related to 5.3 Marketing goods and Services. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 36,
+      "stem": "Name two marketing methods. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Posters\nb. Social media"
+    },
+    {
+      "number": 37,
+      "stem": "Explain key concepts in 5.3 Marketing goods and Services. (3 marks — item 6)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 38,
+      "stem": "List three facts learners should know about 5.3 Marketing goods and Services. (3 marks — item 6)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 39,
+      "stem": "Describe one practical activity for 5.3 Marketing goods and Services. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 40,
+      "stem": "State two assessment strategies for 5.3 Marketing goods and Services. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 41,
+      "stem": "Give two real-life applications of 5.3 Marketing goods and Services. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 42,
+      "stem": "Outline two safety practices related to 5.3 Marketing goods and Services. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 43,
+      "stem": "Name two marketing methods. (2 marks — item 7)",
+      "marks": 2,
+      "model_answer": "a. Posters\nb. Social media"
+    },
+    {
+      "number": 44,
+      "stem": "Explain key concepts in 5.3 Marketing goods and Services. (3 marks — item 7)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 45,
+      "stem": "List three facts learners should know about 5.3 Marketing goods and Services. (3 marks — item 7)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    }
+  ]
+}

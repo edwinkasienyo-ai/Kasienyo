@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE-IMIS Merit List Verification</title>
+  <style>
+    body { font-family: Segoe UI, sans-serif; margin: 0; background: #0f172a; color: #e2e8f0; }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 24px 16px 48px; }
+    .card { background: #1e293b; border-radius: 12px; padding: 20px; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+    h1 { font-size: 1.25rem; margin: 0 0 8px; color: #f8fafc; }
+    .serial { font-family: monospace; color: #93c5fd; word-break: break-all; }
+    .status { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; margin: 12px 0; }
+    .status.ACTIVE { background: #14532d; color: #bbf7d0; }
+    .status.SUPERSEDED { background: #78350f; color: #fde68a; }
+    .status.REVOKED, .status.NOT_FOUND { background: #7f1d1d; color: #fecaca; }
+    .hash-ok { color: #bbf7d0; font-weight: 600; }
+    .hash-bad { color: #fecaca; font-weight: 600; }
+    table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 14px; }
+    th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #334155; vertical-align: top; }
+    th { color: #94a3b8; font-weight: 600; width: 38%; }
+    .muted { color: #94a3b8; font-size: 13px; }
+    .err { color: #fecaca; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>Merit List Document Verification</h1>
+      <p class="muted">Official verification for THE-IMIS printed merit lists.</p>
+      <p class="serial" id="serialLabel">Loading…</p>
+      <div id="statusBadge"></div>
+      <div id="content"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const serial = decodeURIComponent((location.pathname.split("/verify/")[1] || "").split("?")[0] || "").trim();
+      const serialEl = document.getElementById("serialLabel");
+      const statusEl = document.getElementById("statusBadge");
+      const contentEl = document.getElementById("content");
+      serialEl.textContent = serial || "No serial provided";
+
+      function esc(t) {
+        const d = document.createElement("div");
+        d.textContent = String(t ?? "");
+        return d.innerHTML;
+      }
+
+      function render(data) {
+        const st = data.status || "NOT_FOUND";
+        statusEl.innerHTML = `<span class="status ${esc(st)}">${esc(st)}</span>`;
+        if (st === "NOT_FOUND" || data.error) {
+          contentEl.innerHTML = `<p class="err">${esc(data.error || "Document not found.")}</p>`;
+          return;
+        }
+        const scopeParts = [];
+        if (data.scope?.level === "institution") scopeParts.push("Full Institution");
+        else if (data.scope?.level === "learner") {
+          scopeParts.push("Individual Learner");
+          if (data.scope?.admission) scopeParts.push(data.scope.admission);
+        } else if (data.scope?.grade) {
+          scopeParts.push(data.scope.grade + (data.scope.stream ? " — " + data.scope.stream : ""));
+        }
+        const rows = [
+          ["Institution", data.institution?.name],
+          ["IMIS Code", data.institution?.imis_code],
+          ["Address", data.institution?.address],
+          ["Batch", data.batch_number],
+          ["Academic Year", data.academic_year],
+          ["Term", data.term],
+          ["Exam Type", data.exam_type],
+          ["Document Scope", scopeParts.join(" · ") || data.scope?.level],
+          ["School Mean", data.payload?.school_mean],
+          ["Learners Assessed", data.payload?.learners_assessed],
+          ["Printed", data.generated_at ? new Date(data.generated_at).toLocaleString() : "—"],
+          ["Printed By", data.printed_by ? data.printed_by + (data.printed_by_role ? " (" + data.printed_by_role + ")" : "") : "—"],
+          ["Print IP", data.print_ip || "—"],
+          ["System Status", data.system_status || "—"],
+          ["Data Hash", data.data_hash ? data.data_hash.slice(0, 16) + "…" : "—"]
+        ];
+        if (data.superseded_by_serial) {
+          rows.push(["Current Authoritative Serial", data.superseded_by_serial]);
+        }
+        if (data.hash_match != null) {
+          const hashLabel = data.hash_match
+            ? "VERIFIED — matches current records"
+            : "MISMATCH — document differs from live records";
+          const hashClass = data.hash_match ? "hash-ok" : "hash-bad";
+          rows.push(["Data Integrity", `<span class="${hashClass}">${esc(hashLabel)}</span>`]);
+        }
+        contentEl.innerHTML = "<table>" + rows.map(function (r) {
+          const val = String(r[1] || "—");
+          const isHtml = val.indexOf("<") === 0;
+          return "<tr><th>" + esc(r[0]) + "</th><td>" + (isHtml ? val : esc(val)) + "</td></tr>";
+        }).join("") + "</table>";
+      }
+
+      if (!serial) {
+        render({ status: "NOT_FOUND", error: "Missing serial number in URL." });
+        return;
+      }
+
+      fetch("/api/verify/" + encodeURIComponent(serial), { credentials: "same-origin" })
+        .then(function (res) { return res.json().then(function (json) { return { ok: res.ok, json: json }; }); })
+        .then(function (out) {
+          if (!out.ok) return render({ status: "NOT_FOUND", error: out.json?.error || "Verification failed." });
+          render(out.json);
+        })
+        .catch(function () {
+          render({ status: "NOT_FOUND", error: "Could not reach verification service." });
+        });
+    })();
+  </script>
+</body>
+</html>

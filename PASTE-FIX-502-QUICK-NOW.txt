@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+# 502 Bad Gateway (nginx/1.27.5) — app down or not reachable on app:5002
+# Run: cd /var/www/imis && bash PASTE-FIX-502-QUICK-NOW.txt
+
+set -euo pipefail
+cd /var/www/imis
+
+echo "=== 1) Status ==="
+docker ps -a --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
+ss -tlnp | grep -E ':(8080|5002)\b' || true
+
+echo ""
+echo "=== 2) App crash log (if any) ==="
+docker logs imis_app --tail 50 2>&1 || true
+
+echo ""
+echo "=== 3) Start DB/Redis/App ==="
+docker compose -f docker-compose.prod.yml up -d db redis
+sleep 5
+docker compose -f docker-compose.prod.yml up -d app
+echo "Waiting 55s for Node..."
+sleep 55
+
+if ! docker exec imis_app wget -qO- http://127.0.0.1:5002/api/health/live >/dev/null 2>&1; then
+  echo "WARN: app not healthy — trying image restore for app.js only"
+  IMG=$(docker images --format '{{.Repository}}:{{.Tag}}' | grep -m1 'imis-basic-learning' || echo 'imis-basic-learning:rev56')
+  CID=$(docker create "$IMG")
+  docker cp "$CID:/app/src/app.js" /tmp/app.js.restore
+  docker rm "$CID" >/dev/null
+  docker cp /tmp/app.js.restore imis_app:/app/src/app.js
+  docker exec -u root imis_app chown imis:imis /app/src/app.js 2>/dev/null || true
+  docker restart imis_app
+  sleep 50
+fi
+
+echo ""
+echo "=== 4) Apply CS + global bundle (host files must exist) ==="
+for f in \
+  src/app.js src/server.js src/config/registrationData.js \
+  src/services/platformQuestionBankFileService.js \
+  public/dashboard.html public/dashboard.js public/dashboard-photo-layout.js \
+  public/imis-browser-polyfill.js; do
+  [[ -f "$f" ]] && docker cp "$f" "imis_app:/app/$f" || echo "skip missing $f"
+done
+docker exec -u root imis_app chown -R imis:imis /app/public /app/src 2>/dev/null || true
+docker restart imis_app
+sleep 50
+
+grep -q '^NGINX_PORT_BIND=' .env 2>/dev/null && sed -i 's|^NGINX_PORT_BIND=.*|NGINX_PORT_BIND=127.0.0.1:8080:80|' .env || echo 'NGINX_PORT_BIND=127.0.0.1:8080:80' >> .env
+
+echo ""
+echo "=== 5) Start nginx on :8080 ==="
+docker compose -f docker-compose.prod.yml up -d nginx
+sleep 8
+docker start imis_nginx 2>/dev/null || true
+
+echo ""
+echo "=== 6) Verify ==="
+curl -sS -o /dev/null -w "8080=%{http_code}\n" http://127.0.0.1:8080/api/health/live || echo 8080_FAIL
+curl -sS -o /dev/null -w "https=%{http_code}\n" https://www.theimis.com/ || echo https_FAIL
+docker ps --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
+nginx -t 2>/dev/null && systemctl reload nginx 2>/dev/null || true
+echo "DONE — Ctrl+Shift+R browser if 200"

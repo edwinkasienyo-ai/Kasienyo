@@ -1,0 +1,158 @@
+/* IMIS display stability — calm, readable UI (rev456) */
+
+/* ── Hide distracting alert ribbons ── */
+.admission-alert-ribbon,
+.admission-alert-ribbon[data-pending="1"],
+.exam-registration-ribbon,
+.exam-registration-ribbon:not([hidden]) {
+  display: none !important;
+}
+
+.release-proof-banner {
+  display: none !important;
+}
+
+/* ── Remove fixed gradient washes over workspace ── */
+.main-content::before,
+.cards::before,
+.dashboard-page .form-area::before,
+.dashboard-page .form-area::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* ── Calm page chrome (no purple/cyan blobs) ── */
+body.dashboard-page,
+.dashboard-page {
+  animation: none !important;
+  background: #0f3860 !important;
+  background-size: 100% 100% !important;
+}
+
+body:not(.login-page) {
+  background: #0f3860 !important;
+}
+
+.main-content {
+  background: #f1f5f9 !important;
+  backdrop-filter: none !important;
+}
+
+/* Override dark glass panels → readable white panels */
+.dashboard-page .cards,
+.dashboard-page .form-area,
+.dashboard-page .table-area,
+.dashboard-page .module-header-card,
+.dashboard-page .dashboard-table-wrap {
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08) !important;
+  backdrop-filter: none !important;
+  color: #1e293b !important;
+}
+
+.dashboard-page .form-area .submodule-section-gold,
+.dashboard-page .form-area .registration-panel,
+.dashboard-page .form-area .registration-compact-card,
+.dashboard-page .form-area .hub-modern-panel,
+.dashboard-page .form-area .communication-hub-panel {
+  background: #fffbeb !important;
+  border: 1px solid #d4af37 !important;
+  color: #1e293b !important;
+}
+
+.dashboard-page .form-area :is(h3, h4, h5, h6, label, p, span, li) {
+  text-shadow: none !important;
+}
+
+.dashboard-page .form-area .module-header-card h3 {
+  color: #0f3860 !important;
+}
+
+.dashboard-page .form-area .module-header-card p {
+  color: #475569 !important;
+}
+
+/* ── Stop blinking / pulsing ── */
+.dashboard-alert-blink,
+.dashboard-alert.admission-blink,
+.card.stats-card.threat-blink-alert,
+.imis-lesson-status--missed,
+.imis-vacancy-blink,
+.exam-registration-ribbon.exam-registration-ribbon--open .admission-alert-ribbon__dot {
+  animation: none !important;
+}
+
+.dashboard-page *,
+.dashboard-page *::before,
+.dashboard-page *::after {
+  animation-duration: 0s !important;
+  animation-iteration-count: 1 !important;
+}
+
+/* Neutralize infinite animation keyframes */
+@keyframes imisProofBannerShine { from { opacity: 1; } to { opacity: 1; } }
+@keyframes imisDashboardGradientShift { from { opacity: 1; } to { opacity: 1; } }
+@keyframes imisLiveBackdropPulse { from { opacity: 1; } to { opacity: 1; } }
+@keyframes imis-admission-blink { from { opacity: 1; } to { opacity: 1; } }
+@keyframes imis-admission-pulse { from { opacity: 1; } to { opacity: 1; } }
+@keyframes imis-exam-reg-blink { from { opacity: 1; } to { opacity: 1; } }
+@keyframes imis-vacancy-blink { from { opacity: 1; } to { opacity: 1; } }
+@keyframes imis-missed-pulse { from { opacity: 1; } to { opacity: 1; } }
+@keyframes imis-header-refresh-pulse { from { opacity: 1; } to { opacity: 1; } }
+
+/* ── Sidebar / module hover — no glow or slide ── */
+.sidebar button,
+.sidebar-submodule-btn,
+.dashboard-page .imis-nav-module,
+.dashboard-page .imis-nav-module.imis-nav-module--parent:hover,
+.dashboard-page .sidebar-submodule-list .sidebar-submodule-btn:hover {
+  transform: none !important;
+  animation: none !important;
+  box-shadow: none !important;
+}
+
+.sidebar button:hover,
+.dashboard-page .sidebar-submodule-list .sidebar-submodule-btn:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+.dashboard-page .imis-nav-module.imis-nav-module--parent:hover,
+.dashboard-page .imis-nav-module.imis-nav-module--parent.is-active {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  box-shadow: none !important;
+}
+
+/* ── Header / welcome — no neon glow ── */
+.imis-header__welcome-gold,
+.dashboard-page #dashboardWelcomeLine,
+.imis-sidebar__brand-title {
+  text-shadow: none !important;
+}
+
+.imis-sidebar {
+  box-shadow: none !important;
+}
+
+.imis-sidebar__brand-accent,
+body.imis-section-palette-active .imis-sidebar__brand-accent {
+  background: linear-gradient(90deg, #d4af37 0%, #d4af37 38%, rgba(255, 255, 255, 0.12) 38%, rgba(255, 255, 255, 0.12) 100%) !important;
+}
+
+/* ── Login/index — prevent stray horizontal rule artifacts ── */
+body.login-page .otp-action-row,
+body.login-page .otp-section {
+  border: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+body.login-page .otp-action-row::before,
+body.login-page .otp-action-row::after,
+body.login-page .otp-section::before,
+body.login-page .otp-section::after {
+  content: none !important;
+  display: none !important;
+}

@@ -1,0 +1,124 @@
+.imis-enterprise-exam-shell{
+  padding:12px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.imis-enterprise-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  flex-wrap:nowrap;
+  overflow-x:auto;
+}
+
+.imis-enterprise-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:12px;
+}
+
+.imis-card{
+  background:#fff;
+  border-radius:16px;
+  padding:20px;
+  box-shadow:0 2px 12px rgba(0,0,0,.08);
+}
+
+.imis-form-group{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  margin-bottom:16px;
+}
+
+.imis-form-group input,
+.imis-form-group select{
+  height:42px;
+  border:1px solid #d0d7e2;
+  border-radius:10px;
+  padding:0 12px;
+}
+
+.imis-btn-primary,
+.imis-btn-secondary,
+.imis-btn-small{
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+.imis-btn-primary{
+  background:#0f62fe;
+  color:#fff;
+  height:42px;
+  padding:0 18px;
+}
+
+.imis-btn-secondary{
+  background:#eef2ff;
+  height:42px;
+  padding:0 18px;
+}
+
+.imis-btn-small{
+  height:34px;
+  padding:0 14px;
+  background:#f4f4f4;
+}
+
+.imis-settings-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:16px;
+}
+
+.imis-question-placeholder,
+.imis-curriculum-placeholder,
+.imis-learner-placeholder{
+  padding:30px;
+  border:2px dashed #d0d7e2;
+  border-radius:12px;
+  text-align:center;
+  color:#666;
+}
+
+/* rev275 — horizontal exam workspace sections */
+.dashboard-page #examMgmtSubmodulePanel,
+.dashboard-page .imis-exam-workspace-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.dashboard-page #examMgmtSubmodulePanel .imis-exam-workspace-grid,
+.dashboard-page .imis-exam-workspace-shell .imis-exam-workspace-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 8px;
+  width: 100%;
+}
+
+.dashboard-page #examMgmtSubmodulePanel .imis-exam-workspace-row,
+.dashboard-page .imis-exam-workspace-shell .imis-exam-workspace-row {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  width: 100%;
+  overflow-x: auto;
+}
+
+.dashboard-page #examMgmtSubmodulePanel .imis-exam-workspace-row > *,
+.dashboard-page .imis-exam-workspace-shell .imis-exam-workspace-row > * {
+  flex: 1 1 280px;
+  min-width: 240px;
+}
+
+.dashboard-page .exam-top-nav.submodule-tab-bar {
+  flex-wrap: nowrap !important;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}

@@ -1,0 +1,174 @@
+/* Users Profile — biodata + staff profile compact rows (rev358) */
+
+.imis-uph-biodata-line {
+  color: #1e293b;
+}
+
+.imis-uph-biodata-head {
+  color: #0f3860;
+}
+
+.imis-uph-bio-primary-col {
+  color: #0f3860;
+  font-weight: 700;
+}
+
+.imis-staff-profile-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin: 0.35rem 0 0.65rem;
+}
+
+.imis-staff-profile-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  gap: 0.45rem;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.imis-staff-profile-row--helper {
+  opacity: 0.92;
+}
+
+.imis-staff-field {
+  flex: 1 1 0;
+  min-width: 88px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+.imis-staff-field label {
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #0f3860;
+  text-transform: none;
+  letter-spacing: 0;
+  line-height: 1.15;
+}
+
+.imis-staff-field input,
+.imis-staff-field select,
+.imis-staff-field textarea {
+  width: 100%;
+  min-height: 28px;
+  padding: 0.28rem 0.42rem;
+  border: 1px solid #94a3b8;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 0.78rem;
+}
+
+.imis-staff-field .teacher-learning-areas-multi,
+.imis-staff-field .teacher-other-areas-multi {
+  color: #1e293b;
+}
+
+.imis-staff-biometric-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.65rem;
+  margin: 0.35rem 0 0.75rem;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid rgba(201, 162, 39, 0.35);
+  border-radius: 8px;
+  background: rgba(255, 251, 235, 0.65);
+}
+
+.imis-staff-biometric-row__label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #0f3860;
+  white-space: nowrap;
+}
+
+.imis-staff-biometric-row__choices {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.imis-staff-bio-save-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 1.85rem;
+  height: 1.85rem;
+  margin: 0;
+  padding: 0;
+  border: 1px solid rgba(26, 82, 118, 0.35);
+  border-radius: 999px;
+  background: linear-gradient(145deg, #1f6f3a, #14532a);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+}
+
+.imis-staff-bio-save-btn:hover {
+  background: linear-gradient(145deg, #228337, #166534);
+}
+
+.imis-staff-bio-save-btn[disabled],
+.imis-staff-bio-save-btn[aria-busy="true"] {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.imis-staff-bio-save-btn i {
+  font-size: 0.82rem;
+  line-height: 1;
+}
+
+.imis-staff-save-banner {
+  margin: 0 0 0.5rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+.imis-staff-save-banner--success {
+  background: #ecfdf5;
+  border: 1px solid #6ee7b7;
+  color: #065f46;
+}
+
+.imis-staff-save-banner--error {
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
+  color: #991b1b;
+}
+
+.imis-toolbar-row--staff-bio .ax-btn--save {
+  display: none;
+}
+
+.imis-staff-face-mount {
+  flex: 1 1 100%;
+  width: 100%;
+}
+
+.imis-staff-bio-hint {
+  margin: 0.25rem 0 0.35rem;
+  color: #475569;
+}
+
+.imis-uph-mount .imis-bio-compact__lbl {
+  color: #0f3860;
+}
+
+@media (max-width: 900px) {
+  .imis-staff-profile-row {
+    flex-wrap: wrap;
+  }
+  .imis-staff-field {
+    flex: 1 1 calc(50% - 0.45rem);
+    min-width: 120px;
+  }
+}

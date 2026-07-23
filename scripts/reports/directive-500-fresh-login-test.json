@@ -1,0 +1,39 @@
+{
+  "generated_at": "2026-07-17T09:51:53.238Z",
+  "base_url": "http://127.0.0.1:5080",
+  "institution_id": 3,
+  "institution_code": "042/CS/001",
+  "users_tested": 20,
+  "seeded": true,
+  "cleaned_up": true,
+  "bcrypt_phase": {
+    "elapsed_ms": 1,
+    "concurrent": 20,
+    "latency_ms": {
+      "p50": 0,
+      "p95": 0,
+      "max": 1
+    }
+  },
+  "login_phase": {
+    "note": "Concurrent POST /api/auth/login with distinct seeded users (fresh bcrypt path).",
+    "skipped": false,
+    "elapsed_ms": 1082,
+    "ok": 20,
+    "failures": 0,
+    "buckets": {
+      "ok_200": 20,
+      "rate_limit_429": 0,
+      "auth_401": 0,
+      "password_403": 0,
+      "other": 0
+    },
+    "latency_ms": {
+      "p50": 876,
+      "p95": 1029,
+      "max": 1062
+    },
+    "sample_errors": []
+  },
+  "hung": false
+}

@@ -1,0 +1,1242 @@
+{
+  "grade": "Grade 9",
+  "strand": "4.0 Tools and Production",
+  "sub_strand": "4.1 Holding Tools",
+  "learning_area": "Pre-Technical Studies",
+  "section_a_count": 80,
+  "section_b_count": 45,
+  "section_a": [
+    {
+      "number": 1,
+      "stem": "Holding tool: Bench vice",
+      "options": [
+        "Mole grip",
+        "G-clamp",
+        "Bench vice",
+        "C-clamp"
+      ],
+      "correct": "Bench vice",
+      "answer_letter": "C"
+    },
+    {
+      "number": 2,
+      "stem": "Holding tool: G-clamp",
+      "options": [
+        "Bench vice",
+        "C-clamp",
+        "G-clamp",
+        "Mole grip"
+      ],
+      "correct": "G-clamp",
+      "answer_letter": "C"
+    },
+    {
+      "number": 3,
+      "stem": "Holding tool: Mole grip",
+      "options": [
+        "Bench vice",
+        "C-clamp",
+        "Mole grip",
+        "G-clamp"
+      ],
+      "correct": "Mole grip",
+      "answer_letter": "C"
+    },
+    {
+      "number": 4,
+      "stem": "Holding tool: C-clamp",
+      "options": [
+        "Bench vice",
+        "C-clamp",
+        "G-clamp",
+        "Mole grip"
+      ],
+      "correct": "C-clamp",
+      "answer_letter": "B"
+    },
+    {
+      "number": 5,
+      "stem": "In Pre-Technical Studies, holding tool: Bench vice",
+      "options": [
+        "Mole grip",
+        "G-clamp",
+        "C-clamp",
+        "Bench vice"
+      ],
+      "correct": "Bench vice",
+      "answer_letter": "D"
+    },
+    {
+      "number": 6,
+      "stem": "In Pre-Technical Studies, holding tool: G-clamp",
+      "options": [
+        "G-clamp",
+        "Mole grip",
+        "Bench vice",
+        "C-clamp"
+      ],
+      "correct": "G-clamp",
+      "answer_letter": "A"
+    },
+    {
+      "number": 7,
+      "stem": "In Pre-Technical Studies, holding tool: Mole grip",
+      "options": [
+        "C-clamp",
+        "G-clamp",
+        "Mole grip",
+        "Bench vice"
+      ],
+      "correct": "Mole grip",
+      "answer_letter": "C"
+    },
+    {
+      "number": 8,
+      "stem": "In Pre-Technical Studies, holding tool: C-clamp",
+      "options": [
+        "G-clamp",
+        "C-clamp",
+        "Bench vice",
+        "Mole grip"
+      ],
+      "correct": "C-clamp",
+      "answer_letter": "B"
+    },
+    {
+      "number": 9,
+      "stem": "During a practical lesson, holding tool: Bench vice",
+      "options": [
+        "G-clamp",
+        "Bench vice",
+        "C-clamp",
+        "Mole grip"
+      ],
+      "correct": "Bench vice",
+      "answer_letter": "B"
+    },
+    {
+      "number": 10,
+      "stem": "During a practical lesson, holding tool: Bench vice",
+      "options": [
+        "C-clamp",
+        "Mole grip",
+        "G-clamp",
+        "Bench vice"
+      ],
+      "correct": "G-clamp",
+      "answer_letter": "C"
+    },
+    {
+      "number": 11,
+      "stem": "During a practical lesson, holding tool: G-clamp",
+      "options": [
+        "C-clamp",
+        "G-clamp",
+        "Mole grip",
+        "Bench vice"
+      ],
+      "correct": "G-clamp",
+      "answer_letter": "B"
+    },
+    {
+      "number": 12,
+      "stem": "During a practical lesson, holding tool: G-clamp",
+      "options": [
+        "G-clamp",
+        "Mole grip",
+        "C-clamp",
+        "Bench vice"
+      ],
+      "correct": "Bench vice",
+      "answer_letter": "D"
+    },
+    {
+      "number": 13,
+      "stem": "During a practical lesson, holding tool: Mole grip",
+      "options": [
+        "G-clamp",
+        "Bench vice",
+        "Mole grip",
+        "C-clamp"
+      ],
+      "correct": "Mole grip",
+      "answer_letter": "C"
+    },
+    {
+      "number": 14,
+      "stem": "During a practical lesson, holding tool: Mole grip",
+      "options": [
+        "C-clamp",
+        "G-clamp",
+        "Mole grip",
+        "Bench vice"
+      ],
+      "correct": "G-clamp",
+      "answer_letter": "B"
+    },
+    {
+      "number": 15,
+      "stem": "During a practical lesson, holding tool: C-clamp",
+      "options": [
+        "C-clamp",
+        "G-clamp",
+        "Mole grip",
+        "Bench vice"
+      ],
+      "correct": "C-clamp",
+      "answer_letter": "A"
+    },
+    {
+      "number": 16,
+      "stem": "During a practical lesson, holding tool: C-clamp",
+      "options": [
+        "C-clamp",
+        "Bench vice",
+        "Mole grip",
+        "G-clamp"
+      ],
+      "correct": "Bench vice",
+      "answer_letter": "B"
+    },
+    {
+      "number": 17,
+      "stem": "According to CBC expectations, holding tool: Bench vice",
+      "options": [
+        "Bench vice",
+        "Mole grip",
+        "C-clamp",
+        "G-clamp"
+      ],
+      "correct": "Bench vice",
+      "answer_letter": "A"
+    },
+    {
+      "number": 18,
+      "stem": "According to CBC expectations, holding tool: G-clamp",
+      "options": [
+        "G-clamp",
+        "C-clamp",
+        "Mole grip",
+        "Bench vice"
+      ],
+      "correct": "G-clamp",
+      "answer_letter": "A"
+    },
+    {
+      "number": 19,
+      "stem": "According to CBC expectations, holding tool: Mole grip",
+      "options": [
+        "C-clamp",
+        "Mole grip",
+        "G-clamp",
+        "Bench vice"
+      ],
+      "correct": "Mole grip",
+      "answer_letter": "B"
+    },
+    {
+      "number": 20,
+      "stem": "According to CBC expectations, holding tool: C-clamp",
+      "options": [
+        "C-clamp",
+        "Bench vice",
+        "Mole grip",
+        "G-clamp"
+      ],
+      "correct": "C-clamp",
+      "answer_letter": "A"
+    },
+    {
+      "number": 21,
+      "stem": "Which statement is correct? holding tool: Bench vice",
+      "options": [
+        "C-clamp",
+        "Mole grip",
+        "G-clamp",
+        "Bench vice"
+      ],
+      "correct": "Bench vice",
+      "answer_letter": "D"
+    },
+    {
+      "number": 22,
+      "stem": "Which statement is correct? holding tool: G-clamp",
+      "options": [
+        "Bench vice",
+        "G-clamp",
+        "C-clamp",
+        "Mole grip"
+      ],
+      "correct": "G-clamp",
+      "answer_letter": "B"
+    },
+    {
+      "number": 23,
+      "stem": "Which statement is correct? holding tool: Mole grip",
+      "options": [
+        "G-clamp",
+        "C-clamp",
+        "Bench vice",
+        "Mole grip"
+      ],
+      "correct": "Mole grip",
+      "answer_letter": "D"
+    },
+    {
+      "number": 24,
+      "stem": "Which statement is correct? holding tool: C-clamp",
+      "options": [
+        "Bench vice",
+        "C-clamp",
+        "Mole grip",
+        "G-clamp"
+      ],
+      "correct": "C-clamp",
+      "answer_letter": "B"
+    },
+    {
+      "number": 25,
+      "stem": "holding tool: Bench vice",
+      "options": [
+        "Bench vice",
+        "Mole grip",
+        "G-clamp",
+        "C-clamp"
+      ],
+      "correct": "Bench vice",
+      "answer_letter": "A"
+    },
+    {
+      "number": 26,
+      "stem": "holding tool: Bench vice",
+      "options": [
+        "G-clamp",
+        "Mole grip",
+        "C-clamp",
+        "Bench vice"
+      ],
+      "correct": "G-clamp",
+      "answer_letter": "A"
+    },
+    {
+      "number": 27,
+      "stem": "holding tool: G-clamp",
+      "options": [
+        "Bench vice",
+        "C-clamp",
+        "G-clamp",
+        "Mole grip"
+      ],
+      "correct": "G-clamp",
+      "answer_letter": "C"
+    },
+    {
+      "number": 28,
+      "stem": "holding tool: G-clamp",
+      "options": [
+        "C-clamp",
+        "Bench vice",
+        "G-clamp",
+        "Mole grip"
+      ],
+      "correct": "Mole grip",
+      "answer_letter": "D"
+    },
+    {
+      "number": 29,
+      "stem": "holding tool: Mole grip",
+      "options": [
+        "Mole grip",
+        "G-clamp",
+        "C-clamp",
+        "Bench vice"
+      ],
+      "correct": "Mole grip",
+      "answer_letter": "A"
+    },
+    {
+      "number": 30,
+      "stem": "holding tool: Mole grip",
+      "options": [
+        "C-clamp",
+        "Mole grip",
+        "G-clamp",
+        "Bench vice"
+      ],
+      "correct": "G-clamp",
+      "answer_letter": "C"
+    },
+    {
+      "number": 31,
+      "stem": "holding tool: C-clamp",
+      "options": [
+        "Mole grip",
+        "G-clamp",
+        "Bench vice",
+        "C-clamp"
+      ],
+      "correct": "C-clamp",
+      "answer_letter": "D"
+    },
+    {
+      "number": 32,
+      "stem": "holding tool: C-clamp",
+      "options": [
+        "G-clamp",
+        "C-clamp",
+        "Mole grip",
+        "Bench vice"
+      ],
+      "correct": "Mole grip",
+      "answer_letter": "C"
+    },
+    {
+      "number": 33,
+      "stem": "In Pre-Technical Studies, holding tool: Bench vice",
+      "options": [
+        "Mole grip",
+        "Bench vice",
+        "C-clamp",
+        "G-clamp"
+      ],
+      "correct": "Bench vice",
+      "answer_letter": "B"
+    },
+    {
+      "number": 34,
+      "stem": "In Pre-Technical Studies, holding tool: G-clamp",
+      "options": [
+        "Mole grip",
+        "C-clamp",
+        "Bench vice",
+        "G-clamp"
+      ],
+      "correct": "G-clamp",
+      "answer_letter": "D"
+    },
+    {
+      "number": 35,
+      "stem": "In Pre-Technical Studies, holding tool: Mole grip",
+      "options": [
+        "Mole grip",
+        "Bench vice",
+        "C-clamp",
+        "G-clamp"
+      ],
+      "correct": "Mole grip",
+      "answer_letter": "A"
+    },
+    {
+      "number": 36,
+      "stem": "In Pre-Technical Studies, holding tool: C-clamp",
+      "options": [
+        "Mole grip",
+        "G-clamp",
+        "Bench vice",
+        "C-clamp"
+      ],
+      "correct": "C-clamp",
+      "answer_letter": "D"
+    },
+    {
+      "number": 37,
+      "stem": "During a practical lesson, holding tool: Bench vice",
+      "options": [
+        "Mole grip",
+        "Bench vice",
+        "G-clamp",
+        "C-clamp"
+      ],
+      "correct": "Bench vice",
+      "answer_letter": "B"
+    },
+    {
+      "number": 38,
+      "stem": "During a practical lesson, holding tool: G-clamp",
+      "options": [
+        "G-clamp",
+        "C-clamp",
+        "Mole grip",
+        "Bench vice"
+      ],
+      "correct": "G-clamp",
+      "answer_letter": "A"
+    },
+    {
+      "number": 39,
+      "stem": "During a practical lesson, holding tool: Mole grip",
+      "options": [
+        "Mole grip",
+        "G-clamp",
+        "C-clamp",
+        "Bench vice"
+      ],
+      "correct": "Mole grip",
+      "answer_letter": "A"
+    },
+    {
+      "number": 40,
+      "stem": "During a practical lesson, holding tool: C-clamp",
+      "options": [
+        "C-clamp",
+        "Mole grip",
+        "G-clamp",
+        "Bench vice"
+      ],
+      "correct": "C-clamp",
+      "answer_letter": "A"
+    },
+    {
+      "number": 41,
+      "stem": "According to CBC expectations, holding tool: Bench vice",
+      "options": [
+        "G-clamp",
+        "Bench vice",
+        "C-clamp",
+        "Mole grip"
+      ],
+      "correct": "Bench vice",
+      "answer_letter": "B"
+    },
+    {
+      "number": 42,
+      "stem": "According to CBC expectations, holding tool: Bench vice",
+      "options": [
+        "C-clamp",
+        "Mole grip",
+        "G-clamp",
+        "Bench vice"
+      ],
+      "correct": "C-clamp",
+      "answer_letter": "A"
+    },
+    {
+      "number": 43,
+      "stem": "According to CBC expectations, holding tool: G-clamp",
+      "options": [
+        "C-clamp",
+        "G-clamp",
+        "Mole grip",
+        "Bench vice"
+      ],
+      "correct": "G-clamp",
+      "answer_letter": "B"
+    },
+    {
+      "number": 44,
+      "stem": "According to CBC expectations, holding tool: G-clamp",
+      "options": [
+        "G-clamp",
+        "Mole grip",
+        "C-clamp",
+        "Bench vice"
+      ],
+      "correct": "Bench vice",
+      "answer_letter": "D"
+    },
+    {
+      "number": 45,
+      "stem": "According to CBC expectations, holding tool: Mole grip",
+      "options": [
+        "G-clamp",
+        "Mole grip",
+        "C-clamp",
+        "Bench vice"
+      ],
+      "correct": "Mole grip",
+      "answer_letter": "B"
+    },
+    {
+      "number": 46,
+      "stem": "According to CBC expectations, holding tool: Mole grip",
+      "options": [
+        "G-clamp",
+        "Mole grip",
+        "Bench vice",
+        "C-clamp"
+      ],
+      "correct": "G-clamp",
+      "answer_letter": "A"
+    },
+    {
+      "number": 47,
+      "stem": "According to CBC expectations, holding tool: C-clamp",
+      "options": [
+        "G-clamp",
+        "C-clamp",
+        "Mole grip",
+        "Bench vice"
+      ],
+      "correct": "C-clamp",
+      "answer_letter": "B"
+    },
+    {
+      "number": 48,
+      "stem": "According to CBC expectations, holding tool: C-clamp",
+      "options": [
+        "Mole grip",
+        "Bench vice",
+        "C-clamp",
+        "G-clamp"
+      ],
+      "correct": "Bench vice",
+      "answer_letter": "B"
+    },
+    {
+      "number": 49,
+      "stem": "Which statement is correct? holding tool: Bench vice",
+      "options": [
+        "Bench vice",
+        "Mole grip",
+        "C-clamp",
+        "G-clamp"
+      ],
+      "correct": "Bench vice",
+      "answer_letter": "A"
+    },
+    {
+      "number": 50,
+      "stem": "Which statement is correct? holding tool: G-clamp",
+      "options": [
+        "G-clamp",
+        "Mole grip",
+        "Bench vice",
+        "C-clamp"
+      ],
+      "correct": "G-clamp",
+      "answer_letter": "A"
+    },
+    {
+      "number": 51,
+      "stem": "Which statement is correct? holding tool: Mole grip",
+      "options": [
+        "G-clamp",
+        "Mole grip",
+        "C-clamp",
+        "Bench vice"
+      ],
+      "correct": "Mole grip",
+      "answer_letter": "B"
+    },
+    {
+      "number": 52,
+      "stem": "Which statement is correct? holding tool: C-clamp",
+      "options": [
+        "Mole grip",
+        "Bench vice",
+        "C-clamp",
+        "G-clamp"
+      ],
+      "correct": "C-clamp",
+      "answer_letter": "C"
+    },
+    {
+      "number": 53,
+      "stem": "holding tool: Bench vice",
+      "options": [
+        "C-clamp",
+        "Mole grip",
+        "G-clamp",
+        "Bench vice"
+      ],
+      "correct": "Bench vice",
+      "answer_letter": "D"
+    },
+    {
+      "number": 54,
+      "stem": "holding tool: G-clamp",
+      "options": [
+        "Mole grip",
+        "C-clamp",
+        "Bench vice",
+        "G-clamp"
+      ],
+      "correct": "G-clamp",
+      "answer_letter": "D"
+    },
+    {
+      "number": 55,
+      "stem": "holding tool: Mole grip",
+      "options": [
+        "C-clamp",
+        "G-clamp",
+        "Bench vice",
+        "Mole grip"
+      ],
+      "correct": "Mole grip",
+      "answer_letter": "D"
+    },
+    {
+      "number": 56,
+      "stem": "holding tool: C-clamp",
+      "options": [
+        "Bench vice",
+        "C-clamp",
+        "G-clamp",
+        "Mole grip"
+      ],
+      "correct": "C-clamp",
+      "answer_letter": "B"
+    },
+    {
+      "number": 57,
+      "stem": "In Pre-Technical Studies, holding tool: Bench vice",
+      "options": [
+        "C-clamp",
+        "G-clamp",
+        "Bench vice",
+        "Mole grip"
+      ],
+      "correct": "Bench vice",
+      "answer_letter": "C"
+    },
+    {
+      "number": 58,
+      "stem": "In Pre-Technical Studies, holding tool: Bench vice",
+      "options": [
+        "Mole grip",
+        "C-clamp",
+        "G-clamp",
+        "Bench vice"
+      ],
+      "correct": "G-clamp",
+      "answer_letter": "C"
+    },
+    {
+      "number": 59,
+      "stem": "In Pre-Technical Studies, holding tool: G-clamp",
+      "options": [
+        "G-clamp",
+        "Bench vice",
+        "C-clamp",
+        "Mole grip"
+      ],
+      "correct": "G-clamp",
+      "answer_letter": "A"
+    },
+    {
+      "number": 60,
+      "stem": "In Pre-Technical Studies, holding tool: G-clamp",
+      "options": [
+        "G-clamp",
+        "C-clamp",
+        "Bench vice",
+        "Mole grip"
+      ],
+      "correct": "Mole grip",
+      "answer_letter": "D"
+    },
+    {
+      "number": 61,
+      "stem": "In Pre-Technical Studies, holding tool: Mole grip",
+      "options": [
+        "Mole grip",
+        "G-clamp",
+        "C-clamp",
+        "Bench vice"
+      ],
+      "correct": "Mole grip",
+      "answer_letter": "A"
+    },
+    {
+      "number": 62,
+      "stem": "In Pre-Technical Studies, holding tool: Mole grip",
+      "options": [
+        "Bench vice",
+        "C-clamp",
+        "Mole grip",
+        "G-clamp"
+      ],
+      "correct": "C-clamp",
+      "answer_letter": "B"
+    },
+    {
+      "number": 63,
+      "stem": "In Pre-Technical Studies, holding tool: C-clamp",
+      "options": [
+        "Bench vice",
+        "Mole grip",
+        "G-clamp",
+        "C-clamp"
+      ],
+      "correct": "C-clamp",
+      "answer_letter": "D"
+    },
+    {
+      "number": 64,
+      "stem": "In Pre-Technical Studies, holding tool: C-clamp",
+      "options": [
+        "C-clamp",
+        "Bench vice",
+        "G-clamp",
+        "Mole grip"
+      ],
+      "correct": "Bench vice",
+      "answer_letter": "B"
+    },
+    {
+      "number": 65,
+      "stem": "During a practical lesson, holding tool: Bench vice",
+      "options": [
+        "G-clamp",
+        "Bench vice",
+        "Mole grip",
+        "C-clamp"
+      ],
+      "correct": "Bench vice",
+      "answer_letter": "B"
+    },
+    {
+      "number": 66,
+      "stem": "During a practical lesson, holding tool: G-clamp",
+      "options": [
+        "Bench vice",
+        "G-clamp",
+        "C-clamp",
+        "Mole grip"
+      ],
+      "correct": "G-clamp",
+      "answer_letter": "B"
+    },
+    {
+      "number": 67,
+      "stem": "During a practical lesson, holding tool: Mole grip",
+      "options": [
+        "Bench vice",
+        "Mole grip",
+        "C-clamp",
+        "G-clamp"
+      ],
+      "correct": "Mole grip",
+      "answer_letter": "B"
+    },
+    {
+      "number": 68,
+      "stem": "During a practical lesson, holding tool: C-clamp",
+      "options": [
+        "G-clamp",
+        "Bench vice",
+        "C-clamp",
+        "Mole grip"
+      ],
+      "correct": "C-clamp",
+      "answer_letter": "C"
+    },
+    {
+      "number": 69,
+      "stem": "According to CBC expectations, holding tool: Bench vice",
+      "options": [
+        "C-clamp",
+        "G-clamp",
+        "Mole grip",
+        "Bench vice"
+      ],
+      "correct": "Bench vice",
+      "answer_letter": "D"
+    },
+    {
+      "number": 70,
+      "stem": "According to CBC expectations, holding tool: G-clamp",
+      "options": [
+        "Bench vice",
+        "Mole grip",
+        "G-clamp",
+        "C-clamp"
+      ],
+      "correct": "G-clamp",
+      "answer_letter": "C"
+    },
+    {
+      "number": 71,
+      "stem": "According to CBC expectations, holding tool: C-clamp",
+      "options": [
+        "G-clamp",
+        "Bench vice",
+        "C-clamp",
+        "Mole grip"
+      ],
+      "correct": "C-clamp",
+      "answer_letter": "C"
+    },
+    {
+      "number": 72,
+      "stem": "Which statement is correct? holding tool: Bench vice",
+      "options": [
+        "G-clamp",
+        "C-clamp",
+        "Bench vice",
+        "Mole grip"
+      ],
+      "correct": "Bench vice",
+      "answer_letter": "C"
+    },
+    {
+      "number": 73,
+      "stem": "Which statement is correct? holding tool: Bench vice",
+      "options": [
+        "G-clamp",
+        "C-clamp",
+        "Mole grip",
+        "Bench vice"
+      ],
+      "correct": "G-clamp",
+      "answer_letter": "A"
+    },
+    {
+      "number": 74,
+      "stem": "Which statement is correct? holding tool: G-clamp",
+      "options": [
+        "Mole grip",
+        "G-clamp",
+        "C-clamp",
+        "Bench vice"
+      ],
+      "correct": "G-clamp",
+      "answer_letter": "B"
+    },
+    {
+      "number": 75,
+      "stem": "Which statement is correct? holding tool: G-clamp",
+      "options": [
+        "C-clamp",
+        "Mole grip",
+        "G-clamp",
+        "Bench vice"
+      ],
+      "correct": "Bench vice",
+      "answer_letter": "D"
+    },
+    {
+      "number": 76,
+      "stem": "Which statement is correct? holding tool: Mole grip",
+      "options": [
+        "Bench vice",
+        "Mole grip",
+        "G-clamp",
+        "C-clamp"
+      ],
+      "correct": "Mole grip",
+      "answer_letter": "B"
+    },
+    {
+      "number": 77,
+      "stem": "Which statement is correct? holding tool: Mole grip",
+      "options": [
+        "C-clamp",
+        "Mole grip",
+        "G-clamp",
+        "Bench vice"
+      ],
+      "correct": "G-clamp",
+      "answer_letter": "C"
+    },
+    {
+      "number": 78,
+      "stem": "Which statement is correct? holding tool: C-clamp",
+      "options": [
+        "C-clamp",
+        "Mole grip",
+        "G-clamp",
+        "Bench vice"
+      ],
+      "correct": "C-clamp",
+      "answer_letter": "A"
+    },
+    {
+      "number": 79,
+      "stem": "Which statement is correct? holding tool: C-clamp",
+      "options": [
+        "Mole grip",
+        "C-clamp",
+        "Bench vice",
+        "G-clamp"
+      ],
+      "correct": "Bench vice",
+      "answer_letter": "C"
+    },
+    {
+      "number": 80,
+      "stem": "holding tool: Bench vice",
+      "options": [
+        "C-clamp",
+        "Mole grip",
+        "Bench vice",
+        "G-clamp"
+      ],
+      "correct": "Bench vice",
+      "answer_letter": "C"
+    }
+  ],
+  "section_b": [
+    {
+      "number": 1,
+      "stem": "Name two holding tools. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Bench vice\nb. G-clamp"
+    },
+    {
+      "number": 2,
+      "stem": "Explain key concepts in 4.1 Holding Tools. (3 marks)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 3,
+      "stem": "List three facts learners should know about 4.1 Holding Tools. (3 marks)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 4,
+      "stem": "Describe one practical activity for 4.1 Holding Tools. (2 marks)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 5,
+      "stem": "State two assessment strategies for 4.1 Holding Tools. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 6,
+      "stem": "Give two real-life applications of 4.1 Holding Tools. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 7,
+      "stem": "Outline two safety practices related to 4.1 Holding Tools. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 8,
+      "stem": "Name two holding tools. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Bench vice\nb. G-clamp"
+    },
+    {
+      "number": 9,
+      "stem": "Explain key concepts in 4.1 Holding Tools. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 10,
+      "stem": "List three facts learners should know about 4.1 Holding Tools. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 11,
+      "stem": "Describe one practical activity for 4.1 Holding Tools. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 12,
+      "stem": "State two assessment strategies for 4.1 Holding Tools. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 13,
+      "stem": "Give two real-life applications of 4.1 Holding Tools. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 14,
+      "stem": "Outline two safety practices related to 4.1 Holding Tools. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 15,
+      "stem": "Name two holding tools. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Bench vice\nb. G-clamp"
+    },
+    {
+      "number": 16,
+      "stem": "Explain key concepts in 4.1 Holding Tools. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 17,
+      "stem": "List three facts learners should know about 4.1 Holding Tools. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 18,
+      "stem": "Describe one practical activity for 4.1 Holding Tools. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 19,
+      "stem": "State two assessment strategies for 4.1 Holding Tools. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 20,
+      "stem": "Give two real-life applications of 4.1 Holding Tools. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 21,
+      "stem": "Outline two safety practices related to 4.1 Holding Tools. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 22,
+      "stem": "Name two holding tools. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Bench vice\nb. G-clamp"
+    },
+    {
+      "number": 23,
+      "stem": "Explain key concepts in 4.1 Holding Tools. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 24,
+      "stem": "List three facts learners should know about 4.1 Holding Tools. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 25,
+      "stem": "Describe one practical activity for 4.1 Holding Tools. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 26,
+      "stem": "State two assessment strategies for 4.1 Holding Tools. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 27,
+      "stem": "Give two real-life applications of 4.1 Holding Tools. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 28,
+      "stem": "Outline two safety practices related to 4.1 Holding Tools. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 29,
+      "stem": "Name two holding tools. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Bench vice\nb. G-clamp"
+    },
+    {
+      "number": 30,
+      "stem": "Explain key concepts in 4.1 Holding Tools. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 31,
+      "stem": "List three facts learners should know about 4.1 Holding Tools. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 32,
+      "stem": "Describe one practical activity for 4.1 Holding Tools. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 33,
+      "stem": "State two assessment strategies for 4.1 Holding Tools. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 34,
+      "stem": "Give two real-life applications of 4.1 Holding Tools. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 35,
+      "stem": "Outline two safety practices related to 4.1 Holding Tools. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 36,
+      "stem": "Name two holding tools. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Bench vice\nb. G-clamp"
+    },
+    {
+      "number": 37,
+      "stem": "Explain key concepts in 4.1 Holding Tools. (3 marks — item 6)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 38,
+      "stem": "List three facts learners should know about 4.1 Holding Tools. (3 marks — item 6)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 39,
+      "stem": "Describe one practical activity for 4.1 Holding Tools. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 40,
+      "stem": "State two assessment strategies for 4.1 Holding Tools. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 41,
+      "stem": "Give two real-life applications of 4.1 Holding Tools. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 42,
+      "stem": "Outline two safety practices related to 4.1 Holding Tools. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 43,
+      "stem": "Name two holding tools. (2 marks — item 7)",
+      "marks": 2,
+      "model_answer": "a. Bench vice\nb. G-clamp"
+    },
+    {
+      "number": 44,
+      "stem": "Explain key concepts in 4.1 Holding Tools. (3 marks — item 7)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 45,
+      "stem": "List three facts learners should know about 4.1 Holding Tools. (3 marks — item 7)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    }
+  ]
+}

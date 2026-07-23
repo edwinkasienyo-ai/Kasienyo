@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="160" viewBox="0 0 280 160">
+  <rect width="280" height="160" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="140" y="22" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#b91c1c">Fire Safety</text>
+  <rect x="95" y="40" width="28" height="90" fill="#dc2626" rx="4"/>
+  <rect x="88" y="32" width="42" height="14" fill="#111"/>
+  <path d="M109 55 C95 75 95 95 109 115 C123 95 123 75 109 55 Z" fill="#f97316"/>
+  <text x="140" y="100" font-family="Arial,sans-serif" font-size="12" fill="#7f1d1d">Fire extinguisher</text>
+</svg>

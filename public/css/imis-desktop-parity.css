@@ -1,0 +1,231 @@
+/**
+ * IMIS mobile fit — exact laptop left/right index scaled to phone width (transform, not stack).
+ */
+html.imis-mobile-fit {
+  overflow: hidden;
+  height: 100%;
+  width: 100%;
+}
+
+html.imis-mobile-fit body.login-page {
+  overflow: hidden;
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+html.imis-mobile-fit #imis-fit-shell {
+  position: fixed;
+  top: 0;
+  left: 0;
+  transform-origin: top left;
+  will-change: transform;
+  overflow: hidden;
+  background: #001a33;
+  z-index: 1;
+}
+
+html.imis-mobile-fit body.login-page .main-container {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  width: 1366px !important;
+  max-width: 1366px !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+html.imis-mobile-fit body.login-page .left-panel,
+html.imis-mobile-fit body.login-page .right-panel {
+  flex: 0 0 50% !important;
+  width: 50% !important;
+  max-width: 50% !important;
+  min-width: 0 !important;
+}
+
+html.imis-mobile-fit body.login-page .left-inner,
+html.imis-mobile-fit body.login-page .right-inner {
+  height: 100% !important;
+  max-height: 100% !important;
+}
+
+html.imis-mobile-fit body.login-page .right-portal-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+}
+
+html.imis-mobile-fit body.login-page .persona-tiles {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+}
+
+html.imis-mobile-fit body.login-page .credential-row,
+html.imis-mobile-fit body.login-page .portal-meta-row {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+}
+
+html.imis-mobile-fit body.login-page .right-portal-grid .portal-tab--tile {
+  background: rgba(0, 22, 44, 0.92) !important;
+  border: 1px solid rgba(212, 175, 55, 0.5) !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+html.imis-mobile-fit body.login-page .right-portal-grid .portal-tab__label {
+  color: #f3ead4 !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9) !important;
+  opacity: 1 !important;
+  font-size: 9px !important;
+}
+
+html.imis-mobile-fit body.login-page .right-portal-grid .portal-tab--tile.is-active .portal-tab__label {
+  color: #fffef5 !important;
+}
+
+html.imis-mobile-fit body.login-page .right-portal-grid .portal-tab__glyph {
+  color: #e8d48a !important;
+}
+
+html.imis-mobile-fit body.login-page .persona-tile {
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+html.imis-mobile-fit body.login-page .persona-tile__label {
+  color: #fef3c7 !important;
+}
+
+html.imis-mobile-fit body.login-page .persona-tile__hint {
+  color: #fde68a !important;
+}
+
+html.imis-mobile-fit body.login-page .login-box input,
+html.imis-mobile-fit body.login-page .login-box select,
+html.imis-mobile-fit body.login-page #otp {
+  font-size: 14px !important;
+  touch-action: manipulation;
+}
+
+html.imis-mobile-fit body.login-page .otp-btn,
+html.imis-mobile-fit body.login-page .login-submit-btn,
+html.imis-mobile-fit body.login-page .link-btn {
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+html.imis-mobile-fit body.login-page .otp-btn:not(.is-active) {
+  background: rgba(255, 255, 255, 0.92) !important;
+  color: #1e3a5f !important;
+}
+
+html.imis-mobile-fit body.login-page .otp-btn.is-active {
+  background: #fbbf24 !important;
+  color: #1e293b !important;
+}
+
+html.imis-mobile-fit body.login-page .login-submit-btn {
+  background: linear-gradient(180deg, #fbbf24, #f59e0b) !important;
+  color: #1e293b !important;
+}
+
+html.imis-mobile-fit body.login-page .login-box label,
+html.imis-mobile-fit body.login-page .mfa-label {
+  color: #fbbf24 !important;
+}
+
+html.imis-mobile-fit body.login-page #otpMethodButtons,
+html.imis-mobile-fit body.login-page .otp-buttons {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  grid-template-columns: unset !important;
+}
+
+html.imis-mobile-fit body.login-page .otp-action-row {
+  display: grid !important;
+  grid-template-columns: 1fr auto auto !important;
+}
+
+html.imis-mobile-fit body.login-page .portal-meta-row,
+html.imis-mobile-fit body.login-page .credential-row {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+}
+
+html.imis-mobile-fit body.login-page .bottom-links--recovery {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  gap: 8px !important;
+}
+
+html.imis-mobile-fit body.login-page .main-container > .imis-login-footer {
+  position: absolute !important;
+  bottom: 0 !important;
+  left: 50% !important;
+  width: 50% !important;
+  max-width: 50% !important;
+  box-sizing: border-box !important;
+  padding: 2px 12px 4px !important;
+  z-index: 2 !important;
+}
+
+/* Dashboard — same scaled laptop layout on phones/tablets */
+html.imis-mobile-fit body.dashboard-page {
+  overflow: hidden;
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+html.imis-mobile-fit body.dashboard-page #imis-fit-shell {
+  position: fixed;
+  top: 0;
+  left: 0;
+  transform-origin: top left;
+  will-change: transform;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  background: #f4f7fb;
+  z-index: 1;
+  width: 1366px;
+  min-height: 100%;
+}
+
+html.imis-mobile-fit body.dashboard-page .app-shell.imis-workspace {
+  min-height: calc(100vh - 120px);
+  flex-direction: row !important;
+}
+
+html.imis-mobile-fit body.dashboard-page .sidebar.imis-sidebar,
+html.imis-mobile-fit body.dashboard-page #enterpriseSidebarNav {
+  display: flex !important;
+  position: relative !important;
+  width: var(--sidebar-width, 260px) !important;
+  max-width: var(--sidebar-width, 260px) !important;
+  height: auto !important;
+  min-height: 100% !important;
+  transform: none !important;
+  background: linear-gradient(180deg, #001428 0%, #001a33 48%, #002244 100%) !important;
+}
+
+html.imis-mobile-fit body.dashboard-page .main-content.imis-main {
+  flex: 1 1 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  overflow: auto !important;
+  background: #f4f7fb !important;
+}
+
+html.imis-mobile-fit body.dashboard-page .imis-nav-module,
+html.imis-mobile-fit body.dashboard-page .sidebar button[data-module] {
+  color: #f1f5f9 !important;
+}

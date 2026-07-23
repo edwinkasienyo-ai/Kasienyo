@@ -1,0 +1,1242 @@
+{
+  "grade": "Grade 9",
+  "strand": "5.0 Entrepreneurship",
+  "sub_strand": "5.2 Government and Business",
+  "learning_area": "Pre-Technical Studies",
+  "section_a_count": 80,
+  "section_b_count": 45,
+  "section_a": [
+    {
+      "number": 1,
+      "stem": "Government supports business through:",
+      "options": [
+        "Banning all trade",
+        "Ignoring all laws",
+        "Removing all safety",
+        "Licensing, standards and fair competition rules"
+      ],
+      "correct": "Licensing, standards and fair competition rules",
+      "answer_letter": "D"
+    },
+    {
+      "number": 2,
+      "stem": "Taxes are used by government to:",
+      "options": [
+        "Destroy all schools",
+        "Eliminate roads",
+        "Fund public services",
+        "Stop health care"
+      ],
+      "correct": "Fund public services",
+      "answer_letter": "C"
+    },
+    {
+      "number": 3,
+      "stem": "In Pre-Technical Studies, government supports business through:",
+      "options": [
+        "Licensing, standards and fair competition rules",
+        "Banning all trade",
+        "Removing all safety",
+        "Ignoring all laws"
+      ],
+      "correct": "Licensing, standards and fair competition rules",
+      "answer_letter": "A"
+    },
+    {
+      "number": 4,
+      "stem": "In Pre-Technical Studies, taxes are used by government to:",
+      "options": [
+        "Fund public services",
+        "Eliminate roads",
+        "Destroy all schools",
+        "Stop health care"
+      ],
+      "correct": "Fund public services",
+      "answer_letter": "A"
+    },
+    {
+      "number": 5,
+      "stem": "During a practical lesson, government supports business through:",
+      "options": [
+        "Ignoring all laws",
+        "Removing all safety",
+        "Licensing, standards and fair competition rules",
+        "Banning all trade"
+      ],
+      "correct": "Licensing, standards and fair competition rules",
+      "answer_letter": "C"
+    },
+    {
+      "number": 6,
+      "stem": "During a practical lesson, government supports business through:",
+      "options": [
+        "Ignoring all laws",
+        "Licensing, standards and fair competition rules",
+        "Banning all trade",
+        "Removing all safety"
+      ],
+      "correct": "Banning all trade",
+      "answer_letter": "C"
+    },
+    {
+      "number": 7,
+      "stem": "During a practical lesson, taxes are used by government to:",
+      "options": [
+        "Fund public services",
+        "Eliminate roads",
+        "Stop health care",
+        "Destroy all schools"
+      ],
+      "correct": "Fund public services",
+      "answer_letter": "A"
+    },
+    {
+      "number": 8,
+      "stem": "During a practical lesson, taxes are used by government to:",
+      "options": [
+        "Fund public services",
+        "Destroy all schools",
+        "Eliminate roads",
+        "Stop health care"
+      ],
+      "correct": "Eliminate roads",
+      "answer_letter": "C"
+    },
+    {
+      "number": 9,
+      "stem": "According to CBC expectations, government supports business through:",
+      "options": [
+        "Removing all safety",
+        "Banning all trade",
+        "Licensing, standards and fair competition rules",
+        "Ignoring all laws"
+      ],
+      "correct": "Licensing, standards and fair competition rules",
+      "answer_letter": "C"
+    },
+    {
+      "number": 10,
+      "stem": "According to CBC expectations, taxes are used by government to:",
+      "options": [
+        "Eliminate roads",
+        "Fund public services",
+        "Destroy all schools",
+        "Stop health care"
+      ],
+      "correct": "Fund public services",
+      "answer_letter": "B"
+    },
+    {
+      "number": 11,
+      "stem": "Which statement is correct? government supports business through:",
+      "options": [
+        "Banning all trade",
+        "Licensing, standards and fair competition rules",
+        "Ignoring all laws",
+        "Removing all safety"
+      ],
+      "correct": "Licensing, standards and fair competition rules",
+      "answer_letter": "B"
+    },
+    {
+      "number": 12,
+      "stem": "Which statement is correct? taxes are used by government to:",
+      "options": [
+        "Stop health care",
+        "Fund public services",
+        "Destroy all schools",
+        "Eliminate roads"
+      ],
+      "correct": "Fund public services",
+      "answer_letter": "B"
+    },
+    {
+      "number": 13,
+      "stem": "government supports business through:",
+      "options": [
+        "Licensing, standards and fair competition rules",
+        "Banning all trade",
+        "Removing all safety",
+        "Ignoring all laws"
+      ],
+      "correct": "Licensing, standards and fair competition rules",
+      "answer_letter": "A"
+    },
+    {
+      "number": 14,
+      "stem": "government supports business through:",
+      "options": [
+        "Ignoring all laws",
+        "Licensing, standards and fair competition rules",
+        "Removing all safety",
+        "Banning all trade"
+      ],
+      "correct": "Ignoring all laws",
+      "answer_letter": "A"
+    },
+    {
+      "number": 15,
+      "stem": "taxes are used by government to:",
+      "options": [
+        "Eliminate roads",
+        "Stop health care",
+        "Fund public services",
+        "Destroy all schools"
+      ],
+      "correct": "Fund public services",
+      "answer_letter": "C"
+    },
+    {
+      "number": 16,
+      "stem": "taxes are used by government to:",
+      "options": [
+        "Fund public services",
+        "Eliminate roads",
+        "Stop health care",
+        "Destroy all schools"
+      ],
+      "correct": "Eliminate roads",
+      "answer_letter": "B"
+    },
+    {
+      "number": 17,
+      "stem": "In Pre-Technical Studies, government supports business through:",
+      "options": [
+        "Ignoring all laws",
+        "Removing all safety",
+        "Banning all trade",
+        "Licensing, standards and fair competition rules"
+      ],
+      "correct": "Licensing, standards and fair competition rules",
+      "answer_letter": "D"
+    },
+    {
+      "number": 18,
+      "stem": "In Pre-Technical Studies, taxes are used by government to:",
+      "options": [
+        "Stop health care",
+        "Fund public services",
+        "Destroy all schools",
+        "Eliminate roads"
+      ],
+      "correct": "Fund public services",
+      "answer_letter": "B"
+    },
+    {
+      "number": 19,
+      "stem": "During a practical lesson, government supports business through:",
+      "options": [
+        "Licensing, standards and fair competition rules",
+        "Banning all trade",
+        "Removing all safety",
+        "Ignoring all laws"
+      ],
+      "correct": "Licensing, standards and fair competition rules",
+      "answer_letter": "A"
+    },
+    {
+      "number": 20,
+      "stem": "During a practical lesson, taxes are used by government to:",
+      "options": [
+        "Fund public services",
+        "Stop health care",
+        "Eliminate roads",
+        "Destroy all schools"
+      ],
+      "correct": "Fund public services",
+      "answer_letter": "A"
+    },
+    {
+      "number": 21,
+      "stem": "According to CBC expectations, government supports business through:",
+      "options": [
+        "Removing all safety",
+        "Licensing, standards and fair competition rules",
+        "Ignoring all laws",
+        "Banning all trade"
+      ],
+      "correct": "Licensing, standards and fair competition rules",
+      "answer_letter": "B"
+    },
+    {
+      "number": 22,
+      "stem": "According to CBC expectations, government supports business through:",
+      "options": [
+        "Banning all trade",
+        "Removing all safety",
+        "Licensing, standards and fair competition rules",
+        "Ignoring all laws"
+      ],
+      "correct": "Banning all trade",
+      "answer_letter": "A"
+    },
+    {
+      "number": 23,
+      "stem": "According to CBC expectations, taxes are used by government to:",
+      "options": [
+        "Fund public services",
+        "Stop health care",
+        "Eliminate roads",
+        "Destroy all schools"
+      ],
+      "correct": "Fund public services",
+      "answer_letter": "A"
+    },
+    {
+      "number": 24,
+      "stem": "According to CBC expectations, taxes are used by government to:",
+      "options": [
+        "Stop health care",
+        "Eliminate roads",
+        "Fund public services",
+        "Destroy all schools"
+      ],
+      "correct": "Stop health care",
+      "answer_letter": "A"
+    },
+    {
+      "number": 25,
+      "stem": "Which statement is correct? government supports business through:",
+      "options": [
+        "Removing all safety",
+        "Banning all trade",
+        "Licensing, standards and fair competition rules",
+        "Ignoring all laws"
+      ],
+      "correct": "Licensing, standards and fair competition rules",
+      "answer_letter": "C"
+    },
+    {
+      "number": 26,
+      "stem": "Which statement is correct? taxes are used by government to:",
+      "options": [
+        "Eliminate roads",
+        "Stop health care",
+        "Fund public services",
+        "Destroy all schools"
+      ],
+      "correct": "Fund public services",
+      "answer_letter": "C"
+    },
+    {
+      "number": 27,
+      "stem": "government supports business through:",
+      "options": [
+        "Banning all trade",
+        "Removing all safety",
+        "Licensing, standards and fair competition rules",
+        "Ignoring all laws"
+      ],
+      "correct": "Licensing, standards and fair competition rules",
+      "answer_letter": "C"
+    },
+    {
+      "number": 28,
+      "stem": "taxes are used by government to:",
+      "options": [
+        "Destroy all schools",
+        "Eliminate roads",
+        "Stop health care",
+        "Fund public services"
+      ],
+      "correct": "Fund public services",
+      "answer_letter": "D"
+    },
+    {
+      "number": 29,
+      "stem": "In Pre-Technical Studies, government supports business through:",
+      "options": [
+        "Banning all trade",
+        "Licensing, standards and fair competition rules",
+        "Removing all safety",
+        "Ignoring all laws"
+      ],
+      "correct": "Licensing, standards and fair competition rules",
+      "answer_letter": "B"
+    },
+    {
+      "number": 30,
+      "stem": "In Pre-Technical Studies, government supports business through:",
+      "options": [
+        "Banning all trade",
+        "Licensing, standards and fair competition rules",
+        "Ignoring all laws",
+        "Removing all safety"
+      ],
+      "correct": "Ignoring all laws",
+      "answer_letter": "C"
+    },
+    {
+      "number": 31,
+      "stem": "In Pre-Technical Studies, taxes are used by government to:",
+      "options": [
+        "Destroy all schools",
+        "Fund public services",
+        "Eliminate roads",
+        "Stop health care"
+      ],
+      "correct": "Fund public services",
+      "answer_letter": "B"
+    },
+    {
+      "number": 32,
+      "stem": "In Pre-Technical Studies, taxes are used by government to:",
+      "options": [
+        "Fund public services",
+        "Destroy all schools",
+        "Eliminate roads",
+        "Stop health care"
+      ],
+      "correct": "Eliminate roads",
+      "answer_letter": "C"
+    },
+    {
+      "number": 33,
+      "stem": "During a practical lesson, government supports business through:",
+      "options": [
+        "Removing all safety",
+        "Banning all trade",
+        "Ignoring all laws",
+        "Licensing, standards and fair competition rules"
+      ],
+      "correct": "Licensing, standards and fair competition rules",
+      "answer_letter": "D"
+    },
+    {
+      "number": 34,
+      "stem": "During a practical lesson, taxes are used by government to:",
+      "options": [
+        "Destroy all schools",
+        "Fund public services",
+        "Eliminate roads",
+        "Stop health care"
+      ],
+      "correct": "Fund public services",
+      "answer_letter": "B"
+    },
+    {
+      "number": 35,
+      "stem": "According to CBC expectations, government supports business through:",
+      "options": [
+        "Licensing, standards and fair competition rules",
+        "Removing all safety",
+        "Banning all trade",
+        "Ignoring all laws"
+      ],
+      "correct": "Licensing, standards and fair competition rules",
+      "answer_letter": "A"
+    },
+    {
+      "number": 36,
+      "stem": "According to CBC expectations, taxes are used by government to:",
+      "options": [
+        "Eliminate roads",
+        "Destroy all schools",
+        "Fund public services",
+        "Stop health care"
+      ],
+      "correct": "Fund public services",
+      "answer_letter": "C"
+    },
+    {
+      "number": 37,
+      "stem": "Which statement is correct? government supports business through:",
+      "options": [
+        "Licensing, standards and fair competition rules",
+        "Removing all safety",
+        "Ignoring all laws",
+        "Banning all trade"
+      ],
+      "correct": "Licensing, standards and fair competition rules",
+      "answer_letter": "A"
+    },
+    {
+      "number": 38,
+      "stem": "Which statement is correct? taxes are used by government to:",
+      "options": [
+        "Stop health care",
+        "Fund public services",
+        "Eliminate roads",
+        "Destroy all schools"
+      ],
+      "correct": "Fund public services",
+      "answer_letter": "B"
+    },
+    {
+      "number": 39,
+      "stem": "Which statement is correct? taxes are used by government to:",
+      "options": [
+        "Fund public services",
+        "Eliminate roads",
+        "Destroy all schools",
+        "Stop health care"
+      ],
+      "correct": "Eliminate roads",
+      "answer_letter": "B"
+    },
+    {
+      "number": 40,
+      "stem": "government supports business through:",
+      "options": [
+        "Removing all safety",
+        "Licensing, standards and fair competition rules",
+        "Banning all trade",
+        "Ignoring all laws"
+      ],
+      "correct": "Licensing, standards and fair competition rules",
+      "answer_letter": "B"
+    },
+    {
+      "number": 41,
+      "stem": "taxes are used by government to:",
+      "options": [
+        "Fund public services",
+        "Destroy all schools",
+        "Eliminate roads",
+        "Stop health care"
+      ],
+      "correct": "Fund public services",
+      "answer_letter": "A"
+    },
+    {
+      "number": 42,
+      "stem": "In Pre-Technical Studies, government supports business through:",
+      "options": [
+        "Ignoring all laws",
+        "Licensing, standards and fair competition rules",
+        "Banning all trade",
+        "Removing all safety"
+      ],
+      "correct": "Licensing, standards and fair competition rules",
+      "answer_letter": "B"
+    },
+    {
+      "number": 43,
+      "stem": "In Pre-Technical Studies, taxes are used by government to:",
+      "options": [
+        "Destroy all schools",
+        "Fund public services",
+        "Stop health care",
+        "Eliminate roads"
+      ],
+      "correct": "Fund public services",
+      "answer_letter": "B"
+    },
+    {
+      "number": 44,
+      "stem": "During a practical lesson, government supports business through:",
+      "options": [
+        "Removing all safety",
+        "Licensing, standards and fair competition rules",
+        "Banning all trade",
+        "Ignoring all laws"
+      ],
+      "correct": "Licensing, standards and fair competition rules",
+      "answer_letter": "B"
+    },
+    {
+      "number": 45,
+      "stem": "During a practical lesson, taxes are used by government to:",
+      "options": [
+        "Eliminate roads",
+        "Fund public services",
+        "Stop health care",
+        "Destroy all schools"
+      ],
+      "correct": "Fund public services",
+      "answer_letter": "B"
+    },
+    {
+      "number": 46,
+      "stem": "During a practical lesson, taxes are used by government to:",
+      "options": [
+        "Eliminate roads",
+        "Stop health care",
+        "Fund public services",
+        "Destroy all schools"
+      ],
+      "correct": "Eliminate roads",
+      "answer_letter": "A"
+    },
+    {
+      "number": 47,
+      "stem": "According to CBC expectations, government supports business through:",
+      "options": [
+        "Banning all trade",
+        "Removing all safety",
+        "Ignoring all laws",
+        "Licensing, standards and fair competition rules"
+      ],
+      "correct": "Licensing, standards and fair competition rules",
+      "answer_letter": "D"
+    },
+    {
+      "number": 48,
+      "stem": "According to CBC expectations, taxes are used by government to:",
+      "options": [
+        "Destroy all schools",
+        "Fund public services",
+        "Stop health care",
+        "Eliminate roads"
+      ],
+      "correct": "Fund public services",
+      "answer_letter": "B"
+    },
+    {
+      "number": 49,
+      "stem": "Which statement is correct? government supports business through:",
+      "options": [
+        "Removing all safety",
+        "Licensing, standards and fair competition rules",
+        "Banning all trade",
+        "Ignoring all laws"
+      ],
+      "correct": "Licensing, standards and fair competition rules",
+      "answer_letter": "B"
+    },
+    {
+      "number": 50,
+      "stem": "Which statement is correct? taxes are used by government to:",
+      "options": [
+        "Fund public services",
+        "Eliminate roads",
+        "Stop health care",
+        "Destroy all schools"
+      ],
+      "correct": "Fund public services",
+      "answer_letter": "A"
+    },
+    {
+      "number": 51,
+      "stem": "government supports business through:",
+      "options": [
+        "Removing all safety",
+        "Ignoring all laws",
+        "Licensing, standards and fair competition rules",
+        "Banning all trade"
+      ],
+      "correct": "Licensing, standards and fair competition rules",
+      "answer_letter": "C"
+    },
+    {
+      "number": 52,
+      "stem": "In Pre-Technical Studies, government supports business through:",
+      "options": [
+        "Licensing, standards and fair competition rules",
+        "Removing all safety",
+        "Banning all trade",
+        "Ignoring all laws"
+      ],
+      "correct": "Licensing, standards and fair competition rules",
+      "answer_letter": "A"
+    },
+    {
+      "number": 53,
+      "stem": "In Pre-Technical Studies, taxes are used by government to:",
+      "options": [
+        "Eliminate roads",
+        "Fund public services",
+        "Stop health care",
+        "Destroy all schools"
+      ],
+      "correct": "Fund public services",
+      "answer_letter": "B"
+    },
+    {
+      "number": 54,
+      "stem": "During a practical lesson, government supports business through:",
+      "options": [
+        "Banning all trade",
+        "Licensing, standards and fair competition rules",
+        "Removing all safety",
+        "Ignoring all laws"
+      ],
+      "correct": "Licensing, standards and fair competition rules",
+      "answer_letter": "B"
+    },
+    {
+      "number": 55,
+      "stem": "During a practical lesson, taxes are used by government to:",
+      "options": [
+        "Eliminate roads",
+        "Stop health care",
+        "Destroy all schools",
+        "Fund public services"
+      ],
+      "correct": "Fund public services",
+      "answer_letter": "D"
+    },
+    {
+      "number": 56,
+      "stem": "According to CBC expectations, government supports business through:",
+      "options": [
+        "Removing all safety",
+        "Licensing, standards and fair competition rules",
+        "Banning all trade",
+        "Ignoring all laws"
+      ],
+      "correct": "Licensing, standards and fair competition rules",
+      "answer_letter": "B"
+    },
+    {
+      "number": 57,
+      "stem": "According to CBC expectations, government supports business through:",
+      "options": [
+        "Ignoring all laws",
+        "Licensing, standards and fair competition rules",
+        "Banning all trade",
+        "Removing all safety"
+      ],
+      "correct": "Ignoring all laws",
+      "answer_letter": "A"
+    },
+    {
+      "number": 58,
+      "stem": "According to CBC expectations, taxes are used by government to:",
+      "options": [
+        "Fund public services",
+        "Eliminate roads",
+        "Destroy all schools",
+        "Stop health care"
+      ],
+      "correct": "Eliminate roads",
+      "answer_letter": "B"
+    },
+    {
+      "number": 59,
+      "stem": "Which statement is correct? government supports business through:",
+      "options": [
+        "Removing all safety",
+        "Ignoring all laws",
+        "Banning all trade",
+        "Licensing, standards and fair competition rules"
+      ],
+      "correct": "Licensing, standards and fair competition rules",
+      "answer_letter": "D"
+    },
+    {
+      "number": 60,
+      "stem": "In Pre-Technical Studies, government supports business through:",
+      "options": [
+        "Ignoring all laws",
+        "Licensing, standards and fair competition rules",
+        "Removing all safety",
+        "Banning all trade"
+      ],
+      "correct": "Licensing, standards and fair competition rules",
+      "answer_letter": "B"
+    },
+    {
+      "number": 61,
+      "stem": "In Pre-Technical Studies, government supports business through:",
+      "options": [
+        "Banning all trade",
+        "Ignoring all laws",
+        "Licensing, standards and fair competition rules",
+        "Removing all safety"
+      ],
+      "correct": "Banning all trade",
+      "answer_letter": "A"
+    },
+    {
+      "number": 62,
+      "stem": "In Pre-Technical Studies, taxes are used by government to:",
+      "options": [
+        "Stop health care",
+        "Eliminate roads",
+        "Fund public services",
+        "Destroy all schools"
+      ],
+      "correct": "Fund public services",
+      "answer_letter": "C"
+    },
+    {
+      "number": 63,
+      "stem": "In Pre-Technical Studies, taxes are used by government to:",
+      "options": [
+        "Eliminate roads",
+        "Destroy all schools",
+        "Fund public services",
+        "Stop health care"
+      ],
+      "correct": "Eliminate roads",
+      "answer_letter": "A"
+    },
+    {
+      "number": 64,
+      "stem": "During a practical lesson, taxes are used by government to:",
+      "options": [
+        "Eliminate roads",
+        "Destroy all schools",
+        "Fund public services",
+        "Stop health care"
+      ],
+      "correct": "Fund public services",
+      "answer_letter": "C"
+    },
+    {
+      "number": 65,
+      "stem": "According to CBC expectations, government supports business through:",
+      "options": [
+        "Banning all trade",
+        "Ignoring all laws",
+        "Licensing, standards and fair competition rules",
+        "Removing all safety"
+      ],
+      "correct": "Licensing, standards and fair competition rules",
+      "answer_letter": "C"
+    },
+    {
+      "number": 66,
+      "stem": "According to CBC expectations, taxes are used by government to:",
+      "options": [
+        "Destroy all schools",
+        "Stop health care",
+        "Fund public services",
+        "Eliminate roads"
+      ],
+      "correct": "Fund public services",
+      "answer_letter": "C"
+    },
+    {
+      "number": 67,
+      "stem": "Which statement is correct? government supports business through:",
+      "options": [
+        "Removing all safety",
+        "Licensing, standards and fair competition rules",
+        "Ignoring all laws",
+        "Banning all trade"
+      ],
+      "correct": "Ignoring all laws",
+      "answer_letter": "C"
+    },
+    {
+      "number": 68,
+      "stem": "Which statement is correct? taxes are used by government to:",
+      "options": [
+        "Fund public services",
+        "Stop health care",
+        "Eliminate roads",
+        "Destroy all schools"
+      ],
+      "correct": "Eliminate roads",
+      "answer_letter": "C"
+    },
+    {
+      "number": 69,
+      "stem": "government supports business through:",
+      "options": [
+        "Ignoring all laws",
+        "Banning all trade",
+        "Removing all safety",
+        "Licensing, standards and fair competition rules"
+      ],
+      "correct": "Licensing, standards and fair competition rules",
+      "answer_letter": "D"
+    },
+    {
+      "number": 70,
+      "stem": "taxes are used by government to:",
+      "options": [
+        "Destroy all schools",
+        "Stop health care",
+        "Fund public services",
+        "Eliminate roads"
+      ],
+      "correct": "Fund public services",
+      "answer_letter": "C"
+    },
+    {
+      "number": 71,
+      "stem": "In Pre-Technical Studies, government supports business through:",
+      "options": [
+        "Removing all safety",
+        "Banning all trade",
+        "Licensing, standards and fair competition rules",
+        "Ignoring all laws"
+      ],
+      "correct": "Licensing, standards and fair competition rules",
+      "answer_letter": "C"
+    },
+    {
+      "number": 72,
+      "stem": "In Pre-Technical Studies, taxes are used by government to:",
+      "options": [
+        "Eliminate roads",
+        "Stop health care",
+        "Fund public services",
+        "Destroy all schools"
+      ],
+      "correct": "Fund public services",
+      "answer_letter": "C"
+    },
+    {
+      "number": 73,
+      "stem": "During a practical lesson, government supports business through:",
+      "options": [
+        "Licensing, standards and fair competition rules",
+        "Ignoring all laws",
+        "Removing all safety",
+        "Banning all trade"
+      ],
+      "correct": "Licensing, standards and fair competition rules",
+      "answer_letter": "A"
+    },
+    {
+      "number": 74,
+      "stem": "In Pre-Technical Studies, taxes are used by government to:",
+      "options": [
+        "Eliminate roads",
+        "Destroy all schools",
+        "Stop health care",
+        "Fund public services"
+      ],
+      "correct": "Fund public services",
+      "answer_letter": "D"
+    },
+    {
+      "number": 75,
+      "stem": "In Pre-Technical Studies, in Pre-Technical Studies, government supports business through:",
+      "options": [
+        "Removing all safety",
+        "Licensing, standards and fair competition rules",
+        "Ignoring all laws",
+        "Banning all trade"
+      ],
+      "correct": "Licensing, standards and fair competition rules",
+      "answer_letter": "B"
+    },
+    {
+      "number": 76,
+      "stem": "In Pre-Technical Studies, in Pre-Technical Studies, taxes are used by government to:",
+      "options": [
+        "Destroy all schools",
+        "Eliminate roads",
+        "Stop health care",
+        "Fund public services"
+      ],
+      "correct": "Fund public services",
+      "answer_letter": "D"
+    },
+    {
+      "number": 77,
+      "stem": "In Pre-Technical Studies, during a practical lesson, government supports business through:",
+      "options": [
+        "Banning all trade",
+        "Licensing, standards and fair competition rules",
+        "Removing all safety",
+        "Ignoring all laws"
+      ],
+      "correct": "Licensing, standards and fair competition rules",
+      "answer_letter": "B"
+    },
+    {
+      "number": 78,
+      "stem": "In Pre-Technical Studies, during a practical lesson, government supports business through:",
+      "options": [
+        "Removing all safety",
+        "Banning all trade",
+        "Licensing, standards and fair competition rules",
+        "Ignoring all laws"
+      ],
+      "correct": "Banning all trade",
+      "answer_letter": "B"
+    },
+    {
+      "number": 79,
+      "stem": "In Pre-Technical Studies, during a practical lesson, taxes are used by government to:",
+      "options": [
+        "Destroy all schools",
+        "Stop health care",
+        "Eliminate roads",
+        "Fund public services"
+      ],
+      "correct": "Fund public services",
+      "answer_letter": "D"
+    },
+    {
+      "number": 80,
+      "stem": "In Pre-Technical Studies, during a practical lesson, taxes are used by government to:",
+      "options": [
+        "Eliminate roads",
+        "Stop health care",
+        "Destroy all schools",
+        "Fund public services"
+      ],
+      "correct": "Eliminate roads",
+      "answer_letter": "A"
+    }
+  ],
+  "section_b": [
+    {
+      "number": 1,
+      "stem": "State two roles of government in business. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Regulation\nb. Infrastructure\nc. Consumer protection"
+    },
+    {
+      "number": 2,
+      "stem": "Explain key concepts in 5.2 Government and Business. (3 marks)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 3,
+      "stem": "List three facts learners should know about 5.2 Government and Business. (3 marks)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 4,
+      "stem": "Describe one practical activity for 5.2 Government and Business. (2 marks)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 5,
+      "stem": "State two assessment strategies for 5.2 Government and Business. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 6,
+      "stem": "Give two real-life applications of 5.2 Government and Business. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 7,
+      "stem": "Outline two safety practices related to 5.2 Government and Business. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 8,
+      "stem": "State two roles of government in business. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Regulation\nb. Infrastructure\nc. Consumer protection"
+    },
+    {
+      "number": 9,
+      "stem": "Explain key concepts in 5.2 Government and Business. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 10,
+      "stem": "List three facts learners should know about 5.2 Government and Business. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 11,
+      "stem": "Describe one practical activity for 5.2 Government and Business. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 12,
+      "stem": "State two assessment strategies for 5.2 Government and Business. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 13,
+      "stem": "Give two real-life applications of 5.2 Government and Business. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 14,
+      "stem": "Outline two safety practices related to 5.2 Government and Business. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 15,
+      "stem": "State two roles of government in business. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Regulation\nb. Infrastructure\nc. Consumer protection"
+    },
+    {
+      "number": 16,
+      "stem": "Explain key concepts in 5.2 Government and Business. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 17,
+      "stem": "List three facts learners should know about 5.2 Government and Business. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 18,
+      "stem": "Describe one practical activity for 5.2 Government and Business. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 19,
+      "stem": "State two assessment strategies for 5.2 Government and Business. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 20,
+      "stem": "Give two real-life applications of 5.2 Government and Business. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 21,
+      "stem": "Outline two safety practices related to 5.2 Government and Business. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 22,
+      "stem": "State two roles of government in business. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Regulation\nb. Infrastructure\nc. Consumer protection"
+    },
+    {
+      "number": 23,
+      "stem": "Explain key concepts in 5.2 Government and Business. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 24,
+      "stem": "List three facts learners should know about 5.2 Government and Business. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 25,
+      "stem": "Describe one practical activity for 5.2 Government and Business. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 26,
+      "stem": "State two assessment strategies for 5.2 Government and Business. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 27,
+      "stem": "Give two real-life applications of 5.2 Government and Business. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 28,
+      "stem": "Outline two safety practices related to 5.2 Government and Business. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 29,
+      "stem": "State two roles of government in business. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Regulation\nb. Infrastructure\nc. Consumer protection"
+    },
+    {
+      "number": 30,
+      "stem": "Explain key concepts in 5.2 Government and Business. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 31,
+      "stem": "List three facts learners should know about 5.2 Government and Business. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 32,
+      "stem": "Describe one practical activity for 5.2 Government and Business. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 33,
+      "stem": "State two assessment strategies for 5.2 Government and Business. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 34,
+      "stem": "Give two real-life applications of 5.2 Government and Business. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 35,
+      "stem": "Outline two safety practices related to 5.2 Government and Business. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 36,
+      "stem": "State two roles of government in business. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Regulation\nb. Infrastructure\nc. Consumer protection"
+    },
+    {
+      "number": 37,
+      "stem": "Explain key concepts in 5.2 Government and Business. (3 marks — item 6)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 38,
+      "stem": "List three facts learners should know about 5.2 Government and Business. (3 marks — item 6)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 39,
+      "stem": "Describe one practical activity for 5.2 Government and Business. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 40,
+      "stem": "State two assessment strategies for 5.2 Government and Business. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 41,
+      "stem": "Give two real-life applications of 5.2 Government and Business. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 42,
+      "stem": "Outline two safety practices related to 5.2 Government and Business. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 43,
+      "stem": "State two roles of government in business. (2 marks — item 7)",
+      "marks": 2,
+      "model_answer": "a. Regulation\nb. Infrastructure\nc. Consumer protection"
+    },
+    {
+      "number": 44,
+      "stem": "Explain key concepts in 5.2 Government and Business. (3 marks — item 7)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 45,
+      "stem": "List three facts learners should know about 5.2 Government and Business. (3 marks — item 7)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    }
+  ]
+}

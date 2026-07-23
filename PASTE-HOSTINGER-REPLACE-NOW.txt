@@ -1,0 +1,30 @@
+# Paste this ENTIRE block into Hostinger VPS Web Terminal (as root)
+# AFTER you ran UPLOAD-AND-DEPLOY.ps1 from Windows OR uploaded imis-rev200-deploy.tar.gz to /tmp
+
+set -e
+APP_DIR=/var/www/imis
+ARCHIVE=/tmp/imis-rev200-deploy.tar.gz
+
+mkdir -p "$APP_DIR"
+if [ -f "$ARCHIVE" ]; then
+  echo "[1/4] Extracting fresh THE-IMIS..."
+  tar -xzf "$ARCHIVE" -C "$APP_DIR"
+  rm -f "$ARCHIVE"
+else
+  echo "[1/4] No archive at $ARCHIVE — assuming files already in $APP_DIR"
+fi
+
+cd "$APP_DIR"
+chmod +x HOSTINGER-REPLACE-ALL.sh VPS-FIX-NOW.sh FIX-STATIC-ASSETS.sh 2>/dev/null || true
+echo "[2/4] Full replace (removes old www content, keeps DB volume)..."
+bash HOSTINGER-REPLACE-ALL.sh
+
+echo "[3/4] Health check..."
+curl -sf http://127.0.0.1/api/health | head -c 500 || curl -sf http://127.0.0.1:8080/api/health | head -c 500 || true
+echo ""
+echo "[4/4] Done — open https://www.theimis.com/"
+
+# HOTFIX (no full replace): from Windows run:
+#   .\scripts\hotfix-public-to-vps.ps1
+# Ensures /imis-browser-polyfill.js loads FIRST in dashboard.html (fixes "global is not defined").
+# Hard-refresh dashboard (Ctrl+F5) after upload + docker compose restart nginx app.

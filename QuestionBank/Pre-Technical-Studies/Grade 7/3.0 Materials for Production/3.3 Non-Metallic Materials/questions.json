@@ -1,0 +1,1242 @@
+{
+  "grade": "Grade 7",
+  "strand": "3.0 Materials for Production",
+  "sub_strand": "3.3 Non-Metallic Materials",
+  "learning_area": "Pre-Technical Studies",
+  "section_a_count": 80,
+  "section_b_count": 45,
+  "section_a": [
+    {
+      "number": 1,
+      "stem": "Which non-metallic material is commonly used for from trees?",
+      "options": [
+        "Steel",
+        "Copper",
+        "Iron",
+        "Wood"
+      ],
+      "correct": "Wood",
+      "answer_letter": "D"
+    },
+    {
+      "number": 2,
+      "stem": "Wood is classified as:",
+      "options": [
+        "Liquid metal",
+        "Ferrous metal",
+        "Pure gold",
+        "Non-metallic material"
+      ],
+      "correct": "Non-metallic material",
+      "answer_letter": "D"
+    },
+    {
+      "number": 3,
+      "stem": "Which non-metallic material is commonly used for synthetic polymer?",
+      "options": [
+        "Iron",
+        "Copper",
+        "Steel",
+        "Plastic"
+      ],
+      "correct": "Plastic",
+      "answer_letter": "D"
+    },
+    {
+      "number": 4,
+      "stem": "Plastic is classified as:",
+      "options": [
+        "Ferrous metal",
+        "Liquid metal",
+        "Pure gold",
+        "Non-metallic material"
+      ],
+      "correct": "Non-metallic material",
+      "answer_letter": "D"
+    },
+    {
+      "number": 5,
+      "stem": "Which non-metallic material is commonly used for elastic polymer?",
+      "options": [
+        "Copper",
+        "Iron",
+        "Steel",
+        "Rubber"
+      ],
+      "correct": "Rubber",
+      "answer_letter": "D"
+    },
+    {
+      "number": 6,
+      "stem": "Rubber is classified as:",
+      "options": [
+        "Liquid metal",
+        "Ferrous metal",
+        "Pure gold",
+        "Non-metallic material"
+      ],
+      "correct": "Non-metallic material",
+      "answer_letter": "D"
+    },
+    {
+      "number": 7,
+      "stem": "Which non-metallic material is commonly used for brittle?",
+      "options": [
+        "Glass",
+        "Copper",
+        "Iron",
+        "Steel"
+      ],
+      "correct": "Glass",
+      "answer_letter": "A"
+    },
+    {
+      "number": 8,
+      "stem": "Glass is classified as:",
+      "options": [
+        "Liquid metal",
+        "Non-metallic material",
+        "Pure gold",
+        "Ferrous metal"
+      ],
+      "correct": "Non-metallic material",
+      "answer_letter": "B"
+    },
+    {
+      "number": 9,
+      "stem": "Which non-metallic material is commonly used for hard?",
+      "options": [
+        "Iron",
+        "Steel",
+        "Copper",
+        "Ceramic"
+      ],
+      "correct": "Ceramic",
+      "answer_letter": "D"
+    },
+    {
+      "number": 10,
+      "stem": "Ceramic is classified as:",
+      "options": [
+        "Liquid metal",
+        "Non-metallic material",
+        "Ferrous metal",
+        "Pure gold"
+      ],
+      "correct": "Non-metallic material",
+      "answer_letter": "B"
+    },
+    {
+      "number": 11,
+      "stem": "Which non-metallic material is commonly used for from trees?",
+      "options": [
+        "Wood",
+        "Copper",
+        "Iron",
+        "Steel"
+      ],
+      "correct": "Wood",
+      "answer_letter": "A"
+    },
+    {
+      "number": 12,
+      "stem": "In Pre-Technical Studies, wood is classified as:",
+      "options": [
+        "Liquid metal",
+        "Ferrous metal",
+        "Pure gold",
+        "Non-metallic material"
+      ],
+      "correct": "Non-metallic material",
+      "answer_letter": "D"
+    },
+    {
+      "number": 13,
+      "stem": "Which non-metallic material is commonly used for synthetic polymer?",
+      "options": [
+        "Iron",
+        "Copper",
+        "Plastic",
+        "Steel"
+      ],
+      "correct": "Plastic",
+      "answer_letter": "C"
+    },
+    {
+      "number": 14,
+      "stem": "In Pre-Technical Studies, plastic is classified as:",
+      "options": [
+        "Pure gold",
+        "Non-metallic material",
+        "Liquid metal",
+        "Ferrous metal"
+      ],
+      "correct": "Non-metallic material",
+      "answer_letter": "B"
+    },
+    {
+      "number": 15,
+      "stem": "Which non-metallic material is commonly used for elastic polymer?",
+      "options": [
+        "Copper",
+        "Iron",
+        "Rubber",
+        "Steel"
+      ],
+      "correct": "Rubber",
+      "answer_letter": "C"
+    },
+    {
+      "number": 16,
+      "stem": "In Pre-Technical Studies, rubber is classified as:",
+      "options": [
+        "Non-metallic material",
+        "Pure gold",
+        "Liquid metal",
+        "Ferrous metal"
+      ],
+      "correct": "Non-metallic material",
+      "answer_letter": "A"
+    },
+    {
+      "number": 17,
+      "stem": "In Pre-Technical Studies, glass is classified as:",
+      "options": [
+        "Pure gold",
+        "Non-metallic material",
+        "Liquid metal",
+        "Ferrous metal"
+      ],
+      "correct": "Non-metallic material",
+      "answer_letter": "B"
+    },
+    {
+      "number": 18,
+      "stem": "Which non-metallic material is commonly used for hard?",
+      "options": [
+        "Steel",
+        "Iron",
+        "Ceramic",
+        "Copper"
+      ],
+      "correct": "Ceramic",
+      "answer_letter": "C"
+    },
+    {
+      "number": 19,
+      "stem": "In Pre-Technical Studies, ceramic is classified as:",
+      "options": [
+        "Pure gold",
+        "Ferrous metal",
+        "Non-metallic material",
+        "Liquid metal"
+      ],
+      "correct": "Non-metallic material",
+      "answer_letter": "C"
+    },
+    {
+      "number": 20,
+      "stem": "Which non-metallic material is commonly used for from trees?",
+      "options": [
+        "Steel",
+        "Wood",
+        "Iron",
+        "Copper"
+      ],
+      "correct": "Wood",
+      "answer_letter": "B"
+    },
+    {
+      "number": 21,
+      "stem": "Which non-metallic material is commonly used for from trees — which option is LEAST appropriate?",
+      "options": [
+        "Iron",
+        "Copper",
+        "Steel",
+        "Wood"
+      ],
+      "correct": "Steel",
+      "answer_letter": "C"
+    },
+    {
+      "number": 22,
+      "stem": "During a practical lesson, wood is classified as:",
+      "options": [
+        "Non-metallic material",
+        "Pure gold",
+        "Liquid metal",
+        "Ferrous metal"
+      ],
+      "correct": "Non-metallic material",
+      "answer_letter": "A"
+    },
+    {
+      "number": 23,
+      "stem": "During a practical lesson, wood is classified as:",
+      "options": [
+        "Pure gold",
+        "Ferrous metal",
+        "Non-metallic material",
+        "Liquid metal"
+      ],
+      "correct": "Ferrous metal",
+      "answer_letter": "B"
+    },
+    {
+      "number": 24,
+      "stem": "Which non-metallic material is commonly used for synthetic polymer?",
+      "options": [
+        "Steel",
+        "Copper",
+        "Iron",
+        "Plastic"
+      ],
+      "correct": "Plastic",
+      "answer_letter": "D"
+    },
+    {
+      "number": 25,
+      "stem": "Which non-metallic material is commonly used for synthetic polymer — which option is LEAST appropriate?",
+      "options": [
+        "Steel",
+        "Copper",
+        "Iron",
+        "Plastic"
+      ],
+      "correct": "Iron",
+      "answer_letter": "C"
+    },
+    {
+      "number": 26,
+      "stem": "During a practical lesson, plastic is classified as:",
+      "options": [
+        "Non-metallic material",
+        "Ferrous metal",
+        "Liquid metal",
+        "Pure gold"
+      ],
+      "correct": "Non-metallic material",
+      "answer_letter": "A"
+    },
+    {
+      "number": 27,
+      "stem": "Which non-metallic material is commonly used for elastic polymer?",
+      "options": [
+        "Iron",
+        "Steel",
+        "Rubber",
+        "Copper"
+      ],
+      "correct": "Rubber",
+      "answer_letter": "C"
+    },
+    {
+      "number": 28,
+      "stem": "Which non-metallic material is commonly used for elastic polymer — which option is LEAST appropriate?",
+      "options": [
+        "Copper",
+        "Iron",
+        "Rubber",
+        "Steel"
+      ],
+      "correct": "Iron",
+      "answer_letter": "B"
+    },
+    {
+      "number": 29,
+      "stem": "During a practical lesson, rubber is classified as:",
+      "options": [
+        "Non-metallic material",
+        "Liquid metal",
+        "Pure gold",
+        "Ferrous metal"
+      ],
+      "correct": "Non-metallic material",
+      "answer_letter": "A"
+    },
+    {
+      "number": 30,
+      "stem": "During a practical lesson, rubber is classified as:",
+      "options": [
+        "Non-metallic material",
+        "Pure gold",
+        "Liquid metal",
+        "Ferrous metal"
+      ],
+      "correct": "Pure gold",
+      "answer_letter": "B"
+    },
+    {
+      "number": 31,
+      "stem": "Which non-metallic material is commonly used for brittle?",
+      "options": [
+        "Copper",
+        "Steel",
+        "Iron",
+        "Glass"
+      ],
+      "correct": "Glass",
+      "answer_letter": "D"
+    },
+    {
+      "number": 32,
+      "stem": "Which non-metallic material is commonly used for brittle — which option is LEAST appropriate?",
+      "options": [
+        "Iron",
+        "Copper",
+        "Steel",
+        "Glass"
+      ],
+      "correct": "Copper",
+      "answer_letter": "B"
+    },
+    {
+      "number": 33,
+      "stem": "During a practical lesson, glass is classified as:",
+      "options": [
+        "Non-metallic material",
+        "Pure gold",
+        "Ferrous metal",
+        "Liquid metal"
+      ],
+      "correct": "Non-metallic material",
+      "answer_letter": "A"
+    },
+    {
+      "number": 34,
+      "stem": "During a practical lesson, glass is classified as:",
+      "options": [
+        "Pure gold",
+        "Liquid metal",
+        "Ferrous metal",
+        "Non-metallic material"
+      ],
+      "correct": "Liquid metal",
+      "answer_letter": "B"
+    },
+    {
+      "number": 35,
+      "stem": "Which non-metallic material is commonly used for hard?",
+      "options": [
+        "Ceramic",
+        "Steel",
+        "Iron",
+        "Copper"
+      ],
+      "correct": "Ceramic",
+      "answer_letter": "A"
+    },
+    {
+      "number": 36,
+      "stem": "Which non-metallic material is commonly used for hard — which option is LEAST appropriate?",
+      "options": [
+        "Steel",
+        "Iron",
+        "Copper",
+        "Ceramic"
+      ],
+      "correct": "Iron",
+      "answer_letter": "B"
+    },
+    {
+      "number": 37,
+      "stem": "During a practical lesson, ceramic is classified as:",
+      "options": [
+        "Non-metallic material",
+        "Liquid metal",
+        "Ferrous metal",
+        "Pure gold"
+      ],
+      "correct": "Non-metallic material",
+      "answer_letter": "A"
+    },
+    {
+      "number": 38,
+      "stem": "During a practical lesson, ceramic is classified as:",
+      "options": [
+        "Liquid metal",
+        "Non-metallic material",
+        "Ferrous metal",
+        "Pure gold"
+      ],
+      "correct": "Pure gold",
+      "answer_letter": "D"
+    },
+    {
+      "number": 39,
+      "stem": "Which non-metallic material is commonly used for from trees?",
+      "options": [
+        "Copper",
+        "Wood",
+        "Iron",
+        "Steel"
+      ],
+      "correct": "Wood",
+      "answer_letter": "B"
+    },
+    {
+      "number": 40,
+      "stem": "According to CBC expectations, wood is classified as:",
+      "options": [
+        "Liquid metal",
+        "Non-metallic material",
+        "Ferrous metal",
+        "Pure gold"
+      ],
+      "correct": "Non-metallic material",
+      "answer_letter": "B"
+    },
+    {
+      "number": 41,
+      "stem": "Which non-metallic material is commonly used for synthetic polymer?",
+      "options": [
+        "Copper",
+        "Iron",
+        "Plastic",
+        "Steel"
+      ],
+      "correct": "Plastic",
+      "answer_letter": "C"
+    },
+    {
+      "number": 42,
+      "stem": "According to CBC expectations, plastic is classified as:",
+      "options": [
+        "Pure gold",
+        "Ferrous metal",
+        "Liquid metal",
+        "Non-metallic material"
+      ],
+      "correct": "Non-metallic material",
+      "answer_letter": "D"
+    },
+    {
+      "number": 43,
+      "stem": "Which non-metallic material is commonly used for elastic polymer?",
+      "options": [
+        "Rubber",
+        "Copper",
+        "Iron",
+        "Steel"
+      ],
+      "correct": "Rubber",
+      "answer_letter": "A"
+    },
+    {
+      "number": 44,
+      "stem": "According to CBC expectations, rubber is classified as:",
+      "options": [
+        "Liquid metal",
+        "Pure gold",
+        "Non-metallic material",
+        "Ferrous metal"
+      ],
+      "correct": "Non-metallic material",
+      "answer_letter": "C"
+    },
+    {
+      "number": 45,
+      "stem": "Which non-metallic material is commonly used for brittle?",
+      "options": [
+        "Copper",
+        "Glass",
+        "Iron",
+        "Steel"
+      ],
+      "correct": "Glass",
+      "answer_letter": "B"
+    },
+    {
+      "number": 46,
+      "stem": "According to CBC expectations, glass is classified as:",
+      "options": [
+        "Non-metallic material",
+        "Liquid metal",
+        "Pure gold",
+        "Ferrous metal"
+      ],
+      "correct": "Non-metallic material",
+      "answer_letter": "A"
+    },
+    {
+      "number": 47,
+      "stem": "Which non-metallic material is commonly used for hard?",
+      "options": [
+        "Copper",
+        "Iron",
+        "Ceramic",
+        "Steel"
+      ],
+      "correct": "Ceramic",
+      "answer_letter": "C"
+    },
+    {
+      "number": 48,
+      "stem": "According to CBC expectations, ceramic is classified as:",
+      "options": [
+        "Liquid metal",
+        "Non-metallic material",
+        "Pure gold",
+        "Ferrous metal"
+      ],
+      "correct": "Non-metallic material",
+      "answer_letter": "B"
+    },
+    {
+      "number": 49,
+      "stem": "Which non-metallic material is commonly used for from trees?",
+      "options": [
+        "Iron",
+        "Wood",
+        "Copper",
+        "Steel"
+      ],
+      "correct": "Wood",
+      "answer_letter": "B"
+    },
+    {
+      "number": 50,
+      "stem": "Which statement is correct? wood is classified as:",
+      "options": [
+        "Liquid metal",
+        "Ferrous metal",
+        "Pure gold",
+        "Non-metallic material"
+      ],
+      "correct": "Non-metallic material",
+      "answer_letter": "D"
+    },
+    {
+      "number": 51,
+      "stem": "Which non-metallic material is commonly used for synthetic polymer?",
+      "options": [
+        "Steel",
+        "Iron",
+        "Plastic",
+        "Copper"
+      ],
+      "correct": "Plastic",
+      "answer_letter": "C"
+    },
+    {
+      "number": 52,
+      "stem": "Which statement is correct? plastic is classified as:",
+      "options": [
+        "Ferrous metal",
+        "Liquid metal",
+        "Pure gold",
+        "Non-metallic material"
+      ],
+      "correct": "Non-metallic material",
+      "answer_letter": "D"
+    },
+    {
+      "number": 53,
+      "stem": "Which non-metallic material is commonly used for elastic polymer?",
+      "options": [
+        "Steel",
+        "Rubber",
+        "Iron",
+        "Copper"
+      ],
+      "correct": "Rubber",
+      "answer_letter": "B"
+    },
+    {
+      "number": 54,
+      "stem": "Which statement is correct? rubber is classified as:",
+      "options": [
+        "Ferrous metal",
+        "Non-metallic material",
+        "Pure gold",
+        "Liquid metal"
+      ],
+      "correct": "Non-metallic material",
+      "answer_letter": "B"
+    },
+    {
+      "number": 55,
+      "stem": "Which non-metallic material is commonly used for brittle?",
+      "options": [
+        "Iron",
+        "Glass",
+        "Steel",
+        "Copper"
+      ],
+      "correct": "Glass",
+      "answer_letter": "B"
+    },
+    {
+      "number": 56,
+      "stem": "Which statement is correct? glass is classified as:",
+      "options": [
+        "Ferrous metal",
+        "Non-metallic material",
+        "Liquid metal",
+        "Pure gold"
+      ],
+      "correct": "Non-metallic material",
+      "answer_letter": "B"
+    },
+    {
+      "number": 57,
+      "stem": "Which statement is correct? ceramic is classified as:",
+      "options": [
+        "Liquid metal",
+        "Non-metallic material",
+        "Ferrous metal",
+        "Pure gold"
+      ],
+      "correct": "Non-metallic material",
+      "answer_letter": "B"
+    },
+    {
+      "number": 58,
+      "stem": "Which non-metallic material is commonly used for from trees?",
+      "options": [
+        "Steel",
+        "Copper",
+        "Wood",
+        "Iron"
+      ],
+      "correct": "Wood",
+      "answer_letter": "C"
+    },
+    {
+      "number": 59,
+      "stem": "wood is classified as:",
+      "options": [
+        "Ferrous metal",
+        "Pure gold",
+        "Liquid metal",
+        "Non-metallic material"
+      ],
+      "correct": "Non-metallic material",
+      "answer_letter": "D"
+    },
+    {
+      "number": 60,
+      "stem": "wood is classified as:",
+      "options": [
+        "Liquid metal",
+        "Non-metallic material",
+        "Ferrous metal",
+        "Pure gold"
+      ],
+      "correct": "Ferrous metal",
+      "answer_letter": "C"
+    },
+    {
+      "number": 61,
+      "stem": "Which non-metallic material is commonly used for synthetic polymer?",
+      "options": [
+        "Copper",
+        "Plastic",
+        "Iron",
+        "Steel"
+      ],
+      "correct": "Plastic",
+      "answer_letter": "B"
+    },
+    {
+      "number": 62,
+      "stem": "Which non-metallic material is commonly used for synthetic polymer — which option is LEAST appropriate?",
+      "options": [
+        "Copper",
+        "Iron",
+        "Steel",
+        "Plastic"
+      ],
+      "correct": "Copper",
+      "answer_letter": "A"
+    },
+    {
+      "number": 63,
+      "stem": "plastic is classified as:",
+      "options": [
+        "Ferrous metal",
+        "Non-metallic material",
+        "Pure gold",
+        "Liquid metal"
+      ],
+      "correct": "Non-metallic material",
+      "answer_letter": "B"
+    },
+    {
+      "number": 64,
+      "stem": "plastic is classified as:",
+      "options": [
+        "Ferrous metal",
+        "Liquid metal",
+        "Non-metallic material",
+        "Pure gold"
+      ],
+      "correct": "Pure gold",
+      "answer_letter": "D"
+    },
+    {
+      "number": 65,
+      "stem": "Which non-metallic material is commonly used for elastic polymer?",
+      "options": [
+        "Rubber",
+        "Steel",
+        "Copper",
+        "Iron"
+      ],
+      "correct": "Rubber",
+      "answer_letter": "A"
+    },
+    {
+      "number": 66,
+      "stem": "Which non-metallic material is commonly used for elastic polymer — which option is LEAST appropriate?",
+      "options": [
+        "Iron",
+        "Rubber",
+        "Steel",
+        "Copper"
+      ],
+      "correct": "Steel",
+      "answer_letter": "C"
+    },
+    {
+      "number": 67,
+      "stem": "rubber is classified as:",
+      "options": [
+        "Ferrous metal",
+        "Non-metallic material",
+        "Pure gold",
+        "Liquid metal"
+      ],
+      "correct": "Non-metallic material",
+      "answer_letter": "B"
+    },
+    {
+      "number": 68,
+      "stem": "rubber is classified as:",
+      "options": [
+        "Pure gold",
+        "Ferrous metal",
+        "Non-metallic material",
+        "Liquid metal"
+      ],
+      "correct": "Ferrous metal",
+      "answer_letter": "B"
+    },
+    {
+      "number": 69,
+      "stem": "Which non-metallic material is commonly used for brittle?",
+      "options": [
+        "Iron",
+        "Copper",
+        "Glass",
+        "Steel"
+      ],
+      "correct": "Glass",
+      "answer_letter": "C"
+    },
+    {
+      "number": 70,
+      "stem": "Which non-metallic material is commonly used for brittle — which option is LEAST appropriate?",
+      "options": [
+        "Copper",
+        "Iron",
+        "Steel",
+        "Glass"
+      ],
+      "correct": "Copper",
+      "answer_letter": "A"
+    },
+    {
+      "number": 71,
+      "stem": "glass is classified as:",
+      "options": [
+        "Ferrous metal",
+        "Non-metallic material",
+        "Pure gold",
+        "Liquid metal"
+      ],
+      "correct": "Non-metallic material",
+      "answer_letter": "B"
+    },
+    {
+      "number": 72,
+      "stem": "glass is classified as:",
+      "options": [
+        "Liquid metal",
+        "Pure gold",
+        "Ferrous metal",
+        "Non-metallic material"
+      ],
+      "correct": "Ferrous metal",
+      "answer_letter": "C"
+    },
+    {
+      "number": 73,
+      "stem": "Which non-metallic material is commonly used for hard?",
+      "options": [
+        "Copper",
+        "Ceramic",
+        "Steel",
+        "Iron"
+      ],
+      "correct": "Ceramic",
+      "answer_letter": "B"
+    },
+    {
+      "number": 74,
+      "stem": "Which non-metallic material is commonly used for hard — which option is LEAST appropriate?",
+      "options": [
+        "Iron",
+        "Copper",
+        "Steel",
+        "Ceramic"
+      ],
+      "correct": "Copper",
+      "answer_letter": "B"
+    },
+    {
+      "number": 75,
+      "stem": "ceramic is classified as:",
+      "options": [
+        "Ferrous metal",
+        "Pure gold",
+        "Liquid metal",
+        "Non-metallic material"
+      ],
+      "correct": "Non-metallic material",
+      "answer_letter": "D"
+    },
+    {
+      "number": 76,
+      "stem": "ceramic is classified as:",
+      "options": [
+        "Non-metallic material",
+        "Ferrous metal",
+        "Pure gold",
+        "Liquid metal"
+      ],
+      "correct": "Liquid metal",
+      "answer_letter": "D"
+    },
+    {
+      "number": 77,
+      "stem": "Which non-metallic material is commonly used for from trees?",
+      "options": [
+        "Iron",
+        "Steel",
+        "Wood",
+        "Copper"
+      ],
+      "correct": "Wood",
+      "answer_letter": "C"
+    },
+    {
+      "number": 78,
+      "stem": "In Pre-Technical Studies, wood is classified as:",
+      "options": [
+        "Pure gold",
+        "Ferrous metal",
+        "Liquid metal",
+        "Non-metallic material"
+      ],
+      "correct": "Non-metallic material",
+      "answer_letter": "D"
+    },
+    {
+      "number": 79,
+      "stem": "In Pre-Technical Studies, plastic is classified as:",
+      "options": [
+        "Liquid metal",
+        "Pure gold",
+        "Ferrous metal",
+        "Non-metallic material"
+      ],
+      "correct": "Non-metallic material",
+      "answer_letter": "D"
+    },
+    {
+      "number": 80,
+      "stem": "Which non-metallic material is commonly used for elastic polymer?",
+      "options": [
+        "Iron",
+        "Rubber",
+        "Steel",
+        "Copper"
+      ],
+      "correct": "Rubber",
+      "answer_letter": "B"
+    }
+  ],
+  "section_b": [
+    {
+      "number": 1,
+      "stem": "Name two non-metallic materials. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Wood\nb. Plastic\nc. Rubber"
+    },
+    {
+      "number": 2,
+      "stem": "State one advantage of using wood in projects. (2 marks)",
+      "marks": 2,
+      "model_answer": "Easy to work, available locally, renewable if sourced sustainably."
+    },
+    {
+      "number": 3,
+      "stem": "Explain key concepts in 3.3 Non-Metallic Materials. (3 marks)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 4,
+      "stem": "List three facts learners should know about 3.3 Non-Metallic Materials. (3 marks)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 5,
+      "stem": "Describe one practical activity for 3.3 Non-Metallic Materials. (2 marks)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 6,
+      "stem": "State two assessment strategies for 3.3 Non-Metallic Materials. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 7,
+      "stem": "Give two real-life applications of 3.3 Non-Metallic Materials. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 8,
+      "stem": "Outline two safety practices related to 3.3 Non-Metallic Materials. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 9,
+      "stem": "Name two non-metallic materials. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Wood\nb. Plastic\nc. Rubber"
+    },
+    {
+      "number": 10,
+      "stem": "State one advantage of using wood in projects. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "Easy to work, available locally, renewable if sourced sustainably."
+    },
+    {
+      "number": 11,
+      "stem": "Explain key concepts in 3.3 Non-Metallic Materials. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 12,
+      "stem": "List three facts learners should know about 3.3 Non-Metallic Materials. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 13,
+      "stem": "Describe one practical activity for 3.3 Non-Metallic Materials. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 14,
+      "stem": "State two assessment strategies for 3.3 Non-Metallic Materials. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 15,
+      "stem": "Give two real-life applications of 3.3 Non-Metallic Materials. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 16,
+      "stem": "Outline two safety practices related to 3.3 Non-Metallic Materials. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 17,
+      "stem": "Name two non-metallic materials. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Wood\nb. Plastic\nc. Rubber"
+    },
+    {
+      "number": 18,
+      "stem": "State one advantage of using wood in projects. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "Easy to work, available locally, renewable if sourced sustainably."
+    },
+    {
+      "number": 19,
+      "stem": "Explain key concepts in 3.3 Non-Metallic Materials. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 20,
+      "stem": "List three facts learners should know about 3.3 Non-Metallic Materials. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 21,
+      "stem": "Describe one practical activity for 3.3 Non-Metallic Materials. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 22,
+      "stem": "State two assessment strategies for 3.3 Non-Metallic Materials. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 23,
+      "stem": "Give two real-life applications of 3.3 Non-Metallic Materials. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 24,
+      "stem": "Outline two safety practices related to 3.3 Non-Metallic Materials. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 25,
+      "stem": "Name two non-metallic materials. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Wood\nb. Plastic\nc. Rubber"
+    },
+    {
+      "number": 26,
+      "stem": "State one advantage of using wood in projects. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "Easy to work, available locally, renewable if sourced sustainably."
+    },
+    {
+      "number": 27,
+      "stem": "Explain key concepts in 3.3 Non-Metallic Materials. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 28,
+      "stem": "List three facts learners should know about 3.3 Non-Metallic Materials. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 29,
+      "stem": "Describe one practical activity for 3.3 Non-Metallic Materials. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 30,
+      "stem": "State two assessment strategies for 3.3 Non-Metallic Materials. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 31,
+      "stem": "Give two real-life applications of 3.3 Non-Metallic Materials. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 32,
+      "stem": "Outline two safety practices related to 3.3 Non-Metallic Materials. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 33,
+      "stem": "Name two non-metallic materials. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Wood\nb. Plastic\nc. Rubber"
+    },
+    {
+      "number": 34,
+      "stem": "State one advantage of using wood in projects. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "Easy to work, available locally, renewable if sourced sustainably."
+    },
+    {
+      "number": 35,
+      "stem": "Explain key concepts in 3.3 Non-Metallic Materials. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 36,
+      "stem": "List three facts learners should know about 3.3 Non-Metallic Materials. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 37,
+      "stem": "Describe one practical activity for 3.3 Non-Metallic Materials. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 38,
+      "stem": "State two assessment strategies for 3.3 Non-Metallic Materials. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 39,
+      "stem": "Give two real-life applications of 3.3 Non-Metallic Materials. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 40,
+      "stem": "Outline two safety practices related to 3.3 Non-Metallic Materials. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 41,
+      "stem": "Name two non-metallic materials. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Wood\nb. Plastic\nc. Rubber"
+    },
+    {
+      "number": 42,
+      "stem": "State one advantage of using wood in projects. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "Easy to work, available locally, renewable if sourced sustainably."
+    },
+    {
+      "number": 43,
+      "stem": "Explain key concepts in 3.3 Non-Metallic Materials. (3 marks — item 6)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 44,
+      "stem": "List three facts learners should know about 3.3 Non-Metallic Materials. (3 marks — item 6)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 45,
+      "stem": "Describe one practical activity for 3.3 Non-Metallic Materials. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    }
+  ]
+}

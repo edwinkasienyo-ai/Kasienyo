@@ -1,0 +1,63 @@
+{
+  "generated_at": "2026-07-17T09:33:27.685Z",
+  "base_url": "http://127.0.0.1:5080",
+  "institution_id": 3,
+  "actor_role": "HEAD_OF_INSTITUTION",
+  "passed": 6,
+  "total": 6,
+  "all_passed": true,
+  "checks": [
+    {
+      "name": "HOI cannot upload with scope=GLOBAL",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "code": "GLOBAL_TEMPLATE_SCOPE_FORBIDDEN",
+        "error": "You cannot upload or modify global templates for this institution."
+      }
+    },
+    {
+      "name": "HOI cannot create GLOBAL map template",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "code": "GLOBAL_TEMPLATE_SCOPE_FORBIDDEN",
+        "error": "You cannot upload or modify global templates for this institution."
+      }
+    },
+    {
+      "name": "HOI cannot restore global template row",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "code": "GLOBAL_TEMPLATE_ROW_FORBIDDEN",
+        "template_id": 1
+      }
+    },
+    {
+      "name": "HOI can read global templates (read-only share)",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "global_visible": true
+      }
+    },
+    {
+      "name": "Letterhead cannot point at global template path",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "code": "GLOBAL_TEMPLATE_PATH_FORBIDDEN",
+        "error": "Institution branding cannot reference shared global template files. Upload institution-specific assets only."
+      }
+    },
+    {
+      "name": "Letterhead saves to institution record (not global template)",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "updates_institutions_table": true
+      }
+    }
+  ]
+}

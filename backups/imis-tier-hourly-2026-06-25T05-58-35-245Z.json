@@ -1,0 +1,24 @@
+{
+  "tier": "hourly",
+  "started_at": "2026-06-25T05:58:40.139Z",
+  "completed_at": "2026-06-25T05:58:40.139Z",
+  "immutable": true,
+  "worm": true,
+  "results": [
+    {
+      "type": "database",
+      "file": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\backups\\imis-db-2026-06-25T05-58-35-249Z.sql",
+      "bytes": 31877059,
+      "checksum_sha256": "e97cb4b0860dfa5c21608f22cb295feb81297bedb34b9552296052ec40020f27"
+    },
+    {
+      "type": "uploads",
+      "file": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\backups\\imis-uploads-2026-06-25T05-58-40-135Z.json",
+      "bytes": 120,
+      "checksum_sha256": "16f2f494f19c9b1930d5f766a8208ee85c2898117bed3725ef885fe640aea91b"
+    }
+  ],
+  "errors": [],
+  "ok": true,
+  "checksum_sha256": "ec902913fd6638cd68ad522ffb065a1fbf8312f349010200b648636043639568"
+}

@@ -1,0 +1,59 @@
+{
+  "generated_at": "2026-07-17T08:27:25.356Z",
+  "base_url": "http://127.0.0.1:5081",
+  "institution_id": 3,
+  "batch_id": 81,
+  "concurrency": 500,
+  "users_available": 4,
+  "login_phase": {
+    "note": "Simulates 500 simultaneous authenticated sessions via /api/auth/me (JWT session validation path).",
+    "elapsed_ms": 1950,
+    "ok": 500,
+    "failures": 0,
+    "latency_ms": {
+      "p50": 1410,
+      "p95": 1848,
+      "max": 1914
+    }
+  },
+  "marks_phase": {
+    "elapsed_ms": 763,
+    "http_ok": 84,
+    "http_failures": 36,
+    "total_saved": 0,
+    "throughput_per_sec": 0,
+    "latency_ms": {
+      "p50": 688,
+      "p95": 737,
+      "max": 748
+    },
+    "sample_errors": [
+      {
+        "status": 429,
+        "error": "Too many requests. Please wait and try again.",
+        "worker": 112
+      },
+      {
+        "status": 429,
+        "error": "Too many requests. Please wait and try again.",
+        "worker": 114
+      },
+      {
+        "status": 429,
+        "error": "Too many requests. Please wait and try again.",
+        "worker": 115
+      },
+      {
+        "status": 429,
+        "error": "Too many requests. Please wait and try again.",
+        "worker": 116
+      },
+      {
+        "status": 429,
+        "error": "Too many requests. Please wait and try again.",
+        "worker": 117
+      }
+    ]
+  },
+  "hung": false
+}

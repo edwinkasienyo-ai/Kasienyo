@@ -1,0 +1,501 @@
+/* IMIS flat horizontal toolbars — all actions visible on one line, no scroll-hide */
+.imis-flat-toolbar,
+.imis-inline-icon-toolbar,
+.att-register-toolbar.imis-toolbar-row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 4px;
+  overflow: visible !important;
+  width: 100%;
+  max-width: 100%;
+  margin: 0.4rem 0 0.65rem;
+  padding: 0;
+}
+
+.imis-flat-toolbar .reg-field,
+.imis-inline-icon-toolbar .reg-field,
+.imis-progression-toolbar__grade,
+.imis-progression-toolbar__stream {
+  min-width: 88px;
+  max-width: 130px;
+  flex: 0 1 auto;
+  margin: 0;
+}
+
+.imis-flat-toolbar .ax-btn,
+.imis-inline-icon-toolbar .ax-btn,
+.att-register-toolbar .ax-btn,
+.imis-progression-toolbar .ax-btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  padding: 2px 8px;
+  min-height: 24px;
+  min-width: auto;
+  font-size: 0.72rem;
+  line-height: 1.25;
+}
+
+.imis-toolbar-btn-mini {
+  min-width: 22px;
+  min-height: 22px;
+  padding: 1px 5px !important;
+  font-size: 0.82rem !important;
+}
+
+.imis-flat-toolbar[data-keep-button-style="1"] .ax-btn,
+.imis-inline-icon-toolbar[data-keep-button-style="1"] .ax-btn {
+  overflow: visible;
+  text-overflow: clip;
+}
+
+.imis-inline-actions-cell,
+.table-actions-cell.imis-inline-actions-cell {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.imis-compact-select {
+  max-width: 118px;
+  min-width: 92px;
+  font-size: 0.78rem;
+  padding: 0.15rem 0.25rem;
+}
+
+.imis-table-wrap--no-scroll {
+  overflow-x: visible;
+}
+
+.imis-table-wrap--no-scroll .dashboard-table {
+  width: 100%;
+  table-layout: auto;
+}
+
+.imis-progression-table td,
+.imis-inactive-table td {
+  vertical-align: middle;
+}
+
+/* Kill horizontal scroll toolbars from older styles */
+.imis-progression-toolbar,
+.imis-bio-pending-toolbar,
+.admission-form-toolbar--gold-visible,
+#admissionParentGuardianSection .imis-flat-toolbar {
+  overflow: visible !important;
+  overflow-x: visible !important;
+  flex-wrap: nowrap !important;
+}
+
+.imis-status-badge--promotion { background: #1b5e20; color: #fff; }
+.imis-status-badge--transition { background: #1565c0; color: #fff; }
+.imis-status-badge--transferred { background: #6a1b9a; color: #fff; }
+.imis-status-badge--deceased { background: #424242; color: #fff; }
+.imis-status-badge--deserter { background: #bf360c; color: #fff; }
+.imis-status-badge--alumni { background: #4527a0; color: #fff; }
+.imis-toolbar-labeled .ax-btn {
+  font-size: 0.68rem;
+  padding: 3px 8px;
+  min-height: 26px;
+}
+
+.imis-admission-doc-toolbar .reg-field {
+  min-width: 100px;
+  max-width: 150px;
+}
+
+.ex-wf-me-auth-la-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 10px;
+  padding: 8px 12px;
+  background: #fff5f5;
+  border: 1px solid #fecaca;
+  border-left: 4px solid #dc2626;
+  border-radius: 6px;
+}
+
+.ex-wf-me-auth-la-banner__label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #991b1b;
+  flex: 0 0 auto;
+}
+
+.ex-wf-me-auth-la-banner__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ex-wf-me-auth-la-chip {
+  border: 1px solid #dc2626;
+  background: #fee2e2;
+  color: #991b1b;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.ex-wf-me-auth-la-chip.is-active {
+  background: #dc2626;
+  color: #fff;
+  box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.25);
+}
+
+.ex-wf-me-la-field select[data-wf-entry-la-sel] {
+  border-color: #dc2626;
+  color: #991b1b;
+  font-weight: 700;
+}
+
+.ex-wf-me-la-field--active {
+  background: #dc2626 !important;
+  border-radius: 4px;
+  padding: 2px 5px !important;
+  box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.25);
+}
+
+.ex-wf-me-la-field--active,
+.ex-wf-me-la-field--active label {
+  color: #fff !important;
+  font-weight: 700 !important;
+}
+
+.ex-wf-me-la-field--active select[data-wf-entry-la-sel] {
+  background: #991b1b !important;
+  border-color: #7f1d1d !important;
+  color: #fff !important;
+  font-weight: 700 !important;
+}
+
+.ex-wf-marks-sheet th.ex-wf-la-col--active {
+  background: #dc2626 !important;
+  color: #fff !important;
+  box-shadow: inset 0 -3px 0 #991b1b;
+  border-color: #b91c1c !important;
+}
+
+.ex-wf-me-la-field select[data-wf-entry-la-sel]:not([value=""]) {
+  background: #fee2e2;
+}
+
+.imis-status-badge--active { background: #2e7d32; color: #fff; }
+.imis-status-badge--enrolled { background: #2e7d32; color: #fff; }
+
+.imis-inactive-row--active td { background: rgba(46, 125, 50, 0.06); }
+.imis-inactive-row--enrolled td { background: rgba(46, 125, 50, 0.06); }
+.imis-inactive-row--promotion td { background: rgba(27, 94, 32, 0.08); }
+.imis-inactive-row--transition td { background: rgba(21, 101, 192, 0.08); }
+.imis-inactive-row--transferred td { background: rgba(106, 27, 154, 0.08); }
+.imis-inactive-row--deceased td { background: rgba(66, 66, 66, 0.1); }
+.imis-inactive-row--deserter td { background: rgba(191, 54, 12, 0.08); }
+.imis-inactive-row--alumni td { background: rgba(69, 39, 160, 0.08); }
+.imis-inactive-row--inactive td { background: rgba(97, 97, 97, 0.08); }
+
+/* Admission document output — full visible preview */
+.admission-doc-output-panel {
+  margin-top: 14px;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  border-radius: 10px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.admission-doc-output-panel__head {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  background: linear-gradient(180deg, #fff8dc 0%, #fde68a 100%);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+}
+
+.admission-doc-output-panel__title {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #5c4a0f;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.admission-doc-output-panel__toolbar {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 4px;
+  flex: 0 0 auto;
+}
+
+.admission-form-preview-host {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  min-height: 65vh;
+  background: #f8fafc;
+}
+
+.admission-form-preview-frame {
+  width: 100%;
+  min-height: 65vh;
+  height: 65vh;
+  border: 0;
+  display: block;
+  background: #fff;
+}
+
+/* Admission manual entry grid — 8 fields per row, tight spacing */
+.adm-manual-form {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 3px 5px;
+  padding: 8px 10px;
+  background: linear-gradient(180deg, #fff8dc 0%, #fde68a 100%);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.adm-manual-form .reg-field {
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+}
+
+.adm-manual-form label {
+  font-size: 0.62rem;
+  color: #5c4a0f;
+  font-weight: 600;
+  line-height: 0.95;
+  margin: 0 0 1px;
+  display: block;
+}
+
+.adm-manual-form input,
+.adm-manual-form select {
+  font-size: 0.68rem;
+  padding: 2px 4px;
+  width: 100%;
+  line-height: 0.95;
+  min-height: 22px;
+}
+
+.adm-manual-form__actions {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-top: 4px;
+}
+
+.adm-manual-form-note {
+  font-size: 0.72rem;
+  line-height: 0.95;
+  margin: 0.35rem 0 0.5rem;
+}
+
+/* Admission / exit toolbars — 8-column grid, compact cell-sized buttons */
+.adm-toolbar-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 3px 5px;
+  align-items: end;
+  margin: 0.4rem 0 0.65rem;
+  padding: 8px 10px;
+  background: linear-gradient(180deg, #fff8dc 0%, #fde68a 100%);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  border-radius: 8px;
+  overflow: visible !important;
+}
+
+.adm-toolbar-grid .reg-field {
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+}
+
+.adm-toolbar-grid label {
+  font-size: 0.62rem;
+  color: #5c4a0f;
+  font-weight: 600;
+  line-height: 0.95;
+  margin: 0 0 1px;
+  display: block;
+}
+
+.adm-toolbar-grid select,
+.adm-toolbar-grid input {
+  font-size: 0.68rem;
+  padding: 2px 4px;
+  width: 100%;
+  line-height: 0.95;
+  min-height: 22px;
+}
+
+.adm-grid-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 22px !important;
+  height: 22px;
+  padding: 2px 4px !important;
+  margin: 0;
+  font-size: 0.68rem !important;
+  line-height: 0.95 !important;
+  font-weight: 700 !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-radius: 3px;
+}
+
+.adm-toolbar-grid .adm-grid-btn.admission-gold-btn {
+  background: linear-gradient(180deg, #fff8dc 0%, #fde68a 100%) !important;
+  border: 1px solid rgba(212, 175, 55, 0.65) !important;
+  color: #8b6914 !important;
+}
+
+.adm-manual-form .adm-grid-btn {
+  min-height: 22px !important;
+  height: 22px;
+  font-size: 0.68rem !important;
+  padding: 2px 8px !important;
+}
+
+/* Document output — view / print / download icon buttons */
+.adm-doc-icon-toolbar {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+}
+
+.adm-doc-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 24px;
+  padding: 2px 8px;
+  font-size: 0.68rem;
+  line-height: 1;
+  font-weight: 600;
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  border-radius: 4px;
+  background: #fff;
+  color: #5c4a0f;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.adm-doc-icon-btn i {
+  font-size: 0.72rem;
+  line-height: 1;
+}
+
+.adm-doc-icon-btn:hover {
+  background: #fff8dc;
+  border-color: #d4af37;
+}
+
+.adm-doc-icon-btn span {
+  font-size: 0.65rem;
+}
+
+/* Admission submodule tabs — all visible, no horizontal scroll */
+.submodule-tab-bar--admission-all-visible,
+.form-area > .submodule-tab-bar.submodule-tab-bar--admission-all-visible:first-child {
+  overflow: visible !important;
+  overflow-x: visible !important;
+  flex-wrap: wrap !important;
+  max-width: 100%;
+  gap: 4px 6px;
+  min-height: auto;
+}
+
+.submodule-tab-bar--admission-all-visible .submodule-tab-chip {
+  flex: 0 1 auto;
+  min-width: 0;
+  padding: 4px 8px;
+  font-size: 0.68rem;
+}
+
+.submodule-tab-bar--admission-all-visible .submodule-tab-label {
+  display: inline !important;
+  visibility: visible !important;
+  max-width: none;
+}
+
+/* Marks entry Progress Centre — active learning area highlight */
+.ex-wf-me-progress-track.is-active-la {
+  background: #dc2626 !important;
+  color: #fff !important;
+  border-color: #b91c1c !important;
+  box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.25);
+  cursor: pointer;
+}
+
+.ex-wf-me-progress-track.is-active-la .ex-wf-me-progress-la,
+.ex-wf-me-progress-track.is-active-la .ex-wf-me-progress-pct,
+.ex-wf-me-progress-track.is-active-la .ex-wf-me-progress-of {
+  color: #fff !important;
+}
+
+.ex-wf-me-window-toolbar--inline {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-left: 8px;
+  padding: 4px 6px;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.04);
+}
+.ex-wf-me-window-toolbar--inline .ex-wf-field { margin: 0; min-width: 0; }
+.ex-wf-me-window-toolbar--inline input[type="datetime-local"] {
+  font-size: 0.68rem;
+  padding: 2px 4px;
+  min-height: 24px;
+}
+.ex-wf-me-window-status { padding: 3px 8px; font-size: 0.68rem; border-radius: 999px; }
+
+.mew-comms-panel { padding: 12px 14px; }
+.mew-comms-title { margin: 0 0 8px; font-size: 1rem; color: #0f2744; }
+.mew-comms-preview-host { margin-top: 12px; display: grid; gap: 10px; }
+.mew-comms-preview-card { border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 12px; background: #fff; }
+.mew-comms-preview-subject { margin: 4px 0 8px; font-weight: 700; color: #0f2744; font-size: 0.82rem; }
+.mew-comms-preview-body { margin: 0; white-space: pre-wrap; font-size: 0.72rem; color: #334155; background: #f8fafc; border-radius: 6px; padding: 8px; max-height: 280px; overflow: auto; }
+.mew-comms-editor { margin-top: 12px; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px 14px; background: #fff; display: grid; gap: 10px; }
+.mew-comms-body-input { width: 100%; min-height: 220px; font-family: inherit; font-size: 0.82rem; line-height: 1.55; }
+.mew-comms-recipients { margin: 0; font-size: 0.78rem; color: #475569; }
+.mew-comms-recipient-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.mew-comms-recipient-grid { display: grid; gap: 6px; max-height: 180px; overflow: auto; padding: 8px; border: 1px solid #e2e8f0; border-radius: 8px; background: #f8fafc; }
+.mew-comms-recipient-row { display: flex; align-items: flex-start; gap: 8px; font-size: 0.78rem; color: #334155; cursor: pointer; }
+.mew-comms-recipient-row input { margin-top: 2px; }
+.mew-comms-editor-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.ex-wf-me-window-gate { min-height: 340px; display: flex; align-items: center; justify-content: center; padding: 24px 16px; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 12px; margin-top: 12px; }
+.ex-wf-me-window-gate--auth { min-height: 420px; background: #ffffff; border: 1px solid #e2e8f0; box-shadow: 0 8px 24px rgba(15, 39, 68, 0.06); }
+.ex-wf-me-window-gate__card { max-width: 560px; text-align: center; padding: 8px 12px; }
+.ex-wf-me-window-gate__icon { font-size: 2rem; color: #0d5e6e; margin-bottom: 10px; }
+.ex-wf-me-window-gate__title { margin: 0 0 10px; font-size: 1.15rem; color: #0f2744; }
+.ex-wf-me-window-gate__message { margin: 0 0 12px; font-size: 0.92rem; color: #334155; line-height: 1.65; }
+.ex-wf-me-window-gate__meta, .ex-wf-me-window-gate__hint { margin: 0 0 8px; font-size: 0.78rem; color: #64748b; line-height: 1.55; }
+.ex-wf-me-window-gate__actions { margin-top: 16px; }
+.ex-wf-me-auth-refresh { min-width: 220px; }
+.ex-wf-alert .ex-wf-me-auth-refresh-inline { margin-left: 10px; font-size: 0.78rem; vertical-align: middle; }

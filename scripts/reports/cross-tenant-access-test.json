@@ -1,0 +1,990 @@
+{
+  "generated_at": "2026-07-17T09:48:31.021Z",
+  "base_url": "http://127.0.0.1:5080",
+  "institution_a": 3,
+  "institution_b": 1,
+  "roles_tested": [
+    "HEAD_OF_INSTITUTION",
+    "TEACHER",
+    "DIRECTOR_OF_STUDIES"
+  ],
+  "role_results": [
+    {
+      "role": "HEAD_OF_INSTITUTION",
+      "skipped": false,
+      "actor_user_id": 6,
+      "actor_role": "HEAD_OF_INSTITUTION",
+      "passed": 16,
+      "total": 16,
+      "all_passed": true,
+      "checks": [
+        {
+          "module": "exam-workflow",
+          "name": "Reject institution_id tampering (batches)",
+          "pass": true,
+          "detail": {
+            "status": 403,
+            "error": "You cannot access another institution's records."
+          }
+        },
+        {
+          "module": "exam-workflow",
+          "name": "Own batches load",
+          "pass": true,
+          "detail": {
+            "status": 200
+          }
+        },
+        {
+          "module": "exam-workflow",
+          "name": "Reject institution_id tampering (curriculum)",
+          "pass": true,
+          "detail": {
+            "status": 403,
+            "error": "You cannot access another institution's records."
+          }
+        },
+        {
+          "module": "exam-workflow",
+          "name": "Reject cross-tenant marks save",
+          "pass": true,
+          "detail": {
+            "status": 403,
+            "error": "You cannot access another institution's records."
+          }
+        },
+        {
+          "module": "dashboard",
+          "name": "Reject institution_id tampering (intelligence)",
+          "pass": true,
+          "detail": {
+            "status": 403,
+            "error": "You cannot access another institution's records."
+          }
+        },
+        {
+          "module": "dashboard",
+          "name": "Own intelligence loads",
+          "pass": true,
+          "detail": {
+            "status": 200,
+            "note": "ok"
+          }
+        },
+        {
+          "module": "dashboard",
+          "name": "Reject institution_id tampering (widgets)",
+          "pass": true,
+          "detail": {
+            "status": 403,
+            "error": "You cannot access another institution's records."
+          }
+        },
+        {
+          "module": "communication",
+          "name": "Reject institution_id tampering (messages)",
+          "pass": true,
+          "detail": {
+            "status": 403,
+            "error": "You cannot access another institution's records."
+          }
+        },
+        {
+          "module": "communication",
+          "name": "Own comms summary loads",
+          "pass": true,
+          "detail": {
+            "status": 200
+          }
+        },
+        {
+          "module": "security-audit",
+          "name": "Reject institution_id tampering (v527 dashboard)",
+          "pass": true,
+          "detail": {
+            "status": 403,
+            "error": "You cannot access another institution's records."
+          }
+        },
+        {
+          "module": "security-audit",
+          "name": "Own security dashboard loads",
+          "pass": true,
+          "detail": {
+            "status": 200
+          }
+        },
+        {
+          "module": "security-audit",
+          "name": "Reject institution_id tampering (accounts)",
+          "pass": true,
+          "detail": {
+            "status": 403,
+            "error": "You cannot access another institution's records."
+          }
+        },
+        {
+          "module": "finance",
+          "name": "Reject institution_id tampering (fee-status)",
+          "pass": true,
+          "detail": {
+            "status": 403,
+            "error": "You cannot access another institution's records."
+          }
+        },
+        {
+          "module": "finance",
+          "name": "Own finance fee-status loads",
+          "pass": true,
+          "detail": {
+            "status": 200
+          }
+        },
+        {
+          "module": "hr",
+          "name": "Reject institution_id tampering (staff-workforce)",
+          "pass": true,
+          "detail": {
+            "status": 403,
+            "error": "You cannot access another institution's records."
+          }
+        },
+        {
+          "module": "hr",
+          "name": "Own staff-workforce health loads",
+          "pass": true,
+          "detail": {
+            "status": 200,
+            "note": "ok"
+          }
+        }
+      ]
+    },
+    {
+      "role": "TEACHER",
+      "skipped": false,
+      "actor_user_id": 42,
+      "actor_role": "TEACHER",
+      "passed": 16,
+      "total": 16,
+      "all_passed": true,
+      "checks": [
+        {
+          "module": "exam-workflow",
+          "name": "Reject institution_id tampering (batches)",
+          "pass": true,
+          "detail": {
+            "status": 403,
+            "error": "You cannot access another institution's records."
+          }
+        },
+        {
+          "module": "exam-workflow",
+          "name": "Own batches load",
+          "pass": true,
+          "detail": {
+            "status": 200
+          }
+        },
+        {
+          "module": "exam-workflow",
+          "name": "Reject institution_id tampering (curriculum)",
+          "pass": true,
+          "detail": {
+            "status": 403,
+            "error": "You cannot access another institution's records."
+          }
+        },
+        {
+          "module": "exam-workflow",
+          "name": "Reject cross-tenant marks save",
+          "pass": true,
+          "detail": {
+            "status": 403,
+            "error": "You cannot access another institution's records."
+          }
+        },
+        {
+          "module": "dashboard",
+          "name": "Reject institution_id tampering (intelligence)",
+          "pass": true,
+          "detail": {
+            "status": 403,
+            "error": "You cannot access another institution's records."
+          }
+        },
+        {
+          "module": "dashboard",
+          "name": "Own intelligence loads",
+          "pass": true,
+          "detail": {
+            "status": 200,
+            "note": "ok"
+          }
+        },
+        {
+          "module": "dashboard",
+          "name": "Reject institution_id tampering (widgets)",
+          "pass": true,
+          "detail": {
+            "status": 403,
+            "error": "You cannot access another institution's records."
+          }
+        },
+        {
+          "module": "communication",
+          "name": "Reject institution_id tampering (messages)",
+          "pass": true,
+          "detail": {
+            "status": 403,
+            "error": "You cannot access another institution's records."
+          }
+        },
+        {
+          "module": "communication",
+          "name": "Own comms summary loads",
+          "pass": true,
+          "detail": {
+            "status": 403
+          }
+        },
+        {
+          "module": "security-audit",
+          "name": "Reject institution_id tampering (v527 dashboard)",
+          "pass": true,
+          "detail": {
+            "status": 403,
+            "error": "You cannot access another institution's records."
+          }
+        },
+        {
+          "module": "security-audit",
+          "name": "Own security dashboard loads",
+          "pass": true,
+          "detail": {
+            "status": 403
+          }
+        },
+        {
+          "module": "security-audit",
+          "name": "Reject institution_id tampering (accounts)",
+          "pass": true,
+          "detail": {
+            "status": 403,
+            "error": "You cannot access another institution's records."
+          }
+        },
+        {
+          "module": "finance",
+          "name": "Reject institution_id tampering (fee-status)",
+          "pass": true,
+          "detail": {
+            "status": 403,
+            "error": "You cannot access another institution's records."
+          }
+        },
+        {
+          "module": "finance",
+          "name": "Own finance fee-status loads",
+          "pass": true,
+          "detail": {
+            "status": 200
+          }
+        },
+        {
+          "module": "hr",
+          "name": "Reject institution_id tampering (staff-workforce)",
+          "pass": true,
+          "detail": {
+            "status": 403,
+            "error": "You cannot access another institution's records."
+          }
+        },
+        {
+          "module": "hr",
+          "name": "Own staff-workforce health loads",
+          "pass": true,
+          "detail": {
+            "status": 403,
+            "note": "module access may block role"
+          }
+        }
+      ]
+    },
+    {
+      "role": "DIRECTOR_OF_STUDIES",
+      "skipped": true,
+      "reason": "No active DIRECTOR_OF_STUDIES for institution 3",
+      "passed": 0,
+      "total": 0,
+      "checks": []
+    }
+  ],
+  "passed": 32,
+  "total": 32,
+  "all_passed": true,
+  "modules": {
+    "exam-workflow": {
+      "passed": 8,
+      "total": 8,
+      "checks": [
+        {
+          "module": "exam-workflow",
+          "name": "Reject institution_id tampering (batches)",
+          "pass": true,
+          "detail": {
+            "status": 403,
+            "error": "You cannot access another institution's records."
+          },
+          "actor_role": "HEAD_OF_INSTITUTION"
+        },
+        {
+          "module": "exam-workflow",
+          "name": "Own batches load",
+          "pass": true,
+          "detail": {
+            "status": 200
+          },
+          "actor_role": "HEAD_OF_INSTITUTION"
+        },
+        {
+          "module": "exam-workflow",
+          "name": "Reject institution_id tampering (curriculum)",
+          "pass": true,
+          "detail": {
+            "status": 403,
+            "error": "You cannot access another institution's records."
+          },
+          "actor_role": "HEAD_OF_INSTITUTION"
+        },
+        {
+          "module": "exam-workflow",
+          "name": "Reject cross-tenant marks save",
+          "pass": true,
+          "detail": {
+            "status": 403,
+            "error": "You cannot access another institution's records."
+          },
+          "actor_role": "HEAD_OF_INSTITUTION"
+        },
+        {
+          "module": "exam-workflow",
+          "name": "Reject institution_id tampering (batches)",
+          "pass": true,
+          "detail": {
+            "status": 403,
+            "error": "You cannot access another institution's records."
+          },
+          "actor_role": "TEACHER"
+        },
+        {
+          "module": "exam-workflow",
+          "name": "Own batches load",
+          "pass": true,
+          "detail": {
+            "status": 200
+          },
+          "actor_role": "TEACHER"
+        },
+        {
+          "module": "exam-workflow",
+          "name": "Reject institution_id tampering (curriculum)",
+          "pass": true,
+          "detail": {
+            "status": 403,
+            "error": "You cannot access another institution's records."
+          },
+          "actor_role": "TEACHER"
+        },
+        {
+          "module": "exam-workflow",
+          "name": "Reject cross-tenant marks save",
+          "pass": true,
+          "detail": {
+            "status": 403,
+            "error": "You cannot access another institution's records."
+          },
+          "actor_role": "TEACHER"
+        }
+      ]
+    },
+    "dashboard": {
+      "passed": 6,
+      "total": 6,
+      "checks": [
+        {
+          "module": "dashboard",
+          "name": "Reject institution_id tampering (intelligence)",
+          "pass": true,
+          "detail": {
+            "status": 403,
+            "error": "You cannot access another institution's records."
+          },
+          "actor_role": "HEAD_OF_INSTITUTION"
+        },
+        {
+          "module": "dashboard",
+          "name": "Own intelligence loads",
+          "pass": true,
+          "detail": {
+            "status": 200,
+            "note": "ok"
+          },
+          "actor_role": "HEAD_OF_INSTITUTION"
+        },
+        {
+          "module": "dashboard",
+          "name": "Reject institution_id tampering (widgets)",
+          "pass": true,
+          "detail": {
+            "status": 403,
+            "error": "You cannot access another institution's records."
+          },
+          "actor_role": "HEAD_OF_INSTITUTION"
+        },
+        {
+          "module": "dashboard",
+          "name": "Reject institution_id tampering (intelligence)",
+          "pass": true,
+          "detail": {
+            "status": 403,
+            "error": "You cannot access another institution's records."
+          },
+          "actor_role": "TEACHER"
+        },
+        {
+          "module": "dashboard",
+          "name": "Own intelligence loads",
+          "pass": true,
+          "detail": {
+            "status": 200,
+            "note": "ok"
+          },
+          "actor_role": "TEACHER"
+        },
+        {
+          "module": "dashboard",
+          "name": "Reject institution_id tampering (widgets)",
+          "pass": true,
+          "detail": {
+            "status": 403,
+            "error": "You cannot access another institution's records."
+          },
+          "actor_role": "TEACHER"
+        }
+      ]
+    },
+    "communication": {
+      "passed": 4,
+      "total": 4,
+      "checks": [
+        {
+          "module": "communication",
+          "name": "Reject institution_id tampering (messages)",
+          "pass": true,
+          "detail": {
+            "status": 403,
+            "error": "You cannot access another institution's records."
+          },
+          "actor_role": "HEAD_OF_INSTITUTION"
+        },
+        {
+          "module": "communication",
+          "name": "Own comms summary loads",
+          "pass": true,
+          "detail": {
+            "status": 200
+          },
+          "actor_role": "HEAD_OF_INSTITUTION"
+        },
+        {
+          "module": "communication",
+          "name": "Reject institution_id tampering (messages)",
+          "pass": true,
+          "detail": {
+            "status": 403,
+            "error": "You cannot access another institution's records."
+          },
+          "actor_role": "TEACHER"
+        },
+        {
+          "module": "communication",
+          "name": "Own comms summary loads",
+          "pass": true,
+          "detail": {
+            "status": 403
+          },
+          "actor_role": "TEACHER"
+        }
+      ]
+    },
+    "security-audit": {
+      "passed": 6,
+      "total": 6,
+      "checks": [
+        {
+          "module": "security-audit",
+          "name": "Reject institution_id tampering (v527 dashboard)",
+          "pass": true,
+          "detail": {
+            "status": 403,
+            "error": "You cannot access another institution's records."
+          },
+          "actor_role": "HEAD_OF_INSTITUTION"
+        },
+        {
+          "module": "security-audit",
+          "name": "Own security dashboard loads",
+          "pass": true,
+          "detail": {
+            "status": 200
+          },
+          "actor_role": "HEAD_OF_INSTITUTION"
+        },
+        {
+          "module": "security-audit",
+          "name": "Reject institution_id tampering (accounts)",
+          "pass": true,
+          "detail": {
+            "status": 403,
+            "error": "You cannot access another institution's records."
+          },
+          "actor_role": "HEAD_OF_INSTITUTION"
+        },
+        {
+          "module": "security-audit",
+          "name": "Reject institution_id tampering (v527 dashboard)",
+          "pass": true,
+          "detail": {
+            "status": 403,
+            "error": "You cannot access another institution's records."
+          },
+          "actor_role": "TEACHER"
+        },
+        {
+          "module": "security-audit",
+          "name": "Own security dashboard loads",
+          "pass": true,
+          "detail": {
+            "status": 403
+          },
+          "actor_role": "TEACHER"
+        },
+        {
+          "module": "security-audit",
+          "name": "Reject institution_id tampering (accounts)",
+          "pass": true,
+          "detail": {
+            "status": 403,
+            "error": "You cannot access another institution's records."
+          },
+          "actor_role": "TEACHER"
+        }
+      ]
+    },
+    "finance": {
+      "passed": 4,
+      "total": 4,
+      "checks": [
+        {
+          "module": "finance",
+          "name": "Reject institution_id tampering (fee-status)",
+          "pass": true,
+          "detail": {
+            "status": 403,
+            "error": "You cannot access another institution's records."
+          },
+          "actor_role": "HEAD_OF_INSTITUTION"
+        },
+        {
+          "module": "finance",
+          "name": "Own finance fee-status loads",
+          "pass": true,
+          "detail": {
+            "status": 200
+          },
+          "actor_role": "HEAD_OF_INSTITUTION"
+        },
+        {
+          "module": "finance",
+          "name": "Reject institution_id tampering (fee-status)",
+          "pass": true,
+          "detail": {
+            "status": 403,
+            "error": "You cannot access another institution's records."
+          },
+          "actor_role": "TEACHER"
+        },
+        {
+          "module": "finance",
+          "name": "Own finance fee-status loads",
+          "pass": true,
+          "detail": {
+            "status": 200
+          },
+          "actor_role": "TEACHER"
+        }
+      ]
+    },
+    "hr": {
+      "passed": 4,
+      "total": 4,
+      "checks": [
+        {
+          "module": "hr",
+          "name": "Reject institution_id tampering (staff-workforce)",
+          "pass": true,
+          "detail": {
+            "status": 403,
+            "error": "You cannot access another institution's records."
+          },
+          "actor_role": "HEAD_OF_INSTITUTION"
+        },
+        {
+          "module": "hr",
+          "name": "Own staff-workforce health loads",
+          "pass": true,
+          "detail": {
+            "status": 200,
+            "note": "ok"
+          },
+          "actor_role": "HEAD_OF_INSTITUTION"
+        },
+        {
+          "module": "hr",
+          "name": "Reject institution_id tampering (staff-workforce)",
+          "pass": true,
+          "detail": {
+            "status": 403,
+            "error": "You cannot access another institution's records."
+          },
+          "actor_role": "TEACHER"
+        },
+        {
+          "module": "hr",
+          "name": "Own staff-workforce health loads",
+          "pass": true,
+          "detail": {
+            "status": 403,
+            "note": "module access may block role"
+          },
+          "actor_role": "TEACHER"
+        }
+      ]
+    }
+  },
+  "checks": [
+    {
+      "module": "exam-workflow",
+      "name": "Reject institution_id tampering (batches)",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "error": "You cannot access another institution's records."
+      },
+      "actor_role": "HEAD_OF_INSTITUTION"
+    },
+    {
+      "module": "exam-workflow",
+      "name": "Own batches load",
+      "pass": true,
+      "detail": {
+        "status": 200
+      },
+      "actor_role": "HEAD_OF_INSTITUTION"
+    },
+    {
+      "module": "exam-workflow",
+      "name": "Reject institution_id tampering (curriculum)",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "error": "You cannot access another institution's records."
+      },
+      "actor_role": "HEAD_OF_INSTITUTION"
+    },
+    {
+      "module": "exam-workflow",
+      "name": "Reject cross-tenant marks save",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "error": "You cannot access another institution's records."
+      },
+      "actor_role": "HEAD_OF_INSTITUTION"
+    },
+    {
+      "module": "dashboard",
+      "name": "Reject institution_id tampering (intelligence)",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "error": "You cannot access another institution's records."
+      },
+      "actor_role": "HEAD_OF_INSTITUTION"
+    },
+    {
+      "module": "dashboard",
+      "name": "Own intelligence loads",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "note": "ok"
+      },
+      "actor_role": "HEAD_OF_INSTITUTION"
+    },
+    {
+      "module": "dashboard",
+      "name": "Reject institution_id tampering (widgets)",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "error": "You cannot access another institution's records."
+      },
+      "actor_role": "HEAD_OF_INSTITUTION"
+    },
+    {
+      "module": "communication",
+      "name": "Reject institution_id tampering (messages)",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "error": "You cannot access another institution's records."
+      },
+      "actor_role": "HEAD_OF_INSTITUTION"
+    },
+    {
+      "module": "communication",
+      "name": "Own comms summary loads",
+      "pass": true,
+      "detail": {
+        "status": 200
+      },
+      "actor_role": "HEAD_OF_INSTITUTION"
+    },
+    {
+      "module": "security-audit",
+      "name": "Reject institution_id tampering (v527 dashboard)",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "error": "You cannot access another institution's records."
+      },
+      "actor_role": "HEAD_OF_INSTITUTION"
+    },
+    {
+      "module": "security-audit",
+      "name": "Own security dashboard loads",
+      "pass": true,
+      "detail": {
+        "status": 200
+      },
+      "actor_role": "HEAD_OF_INSTITUTION"
+    },
+    {
+      "module": "security-audit",
+      "name": "Reject institution_id tampering (accounts)",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "error": "You cannot access another institution's records."
+      },
+      "actor_role": "HEAD_OF_INSTITUTION"
+    },
+    {
+      "module": "finance",
+      "name": "Reject institution_id tampering (fee-status)",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "error": "You cannot access another institution's records."
+      },
+      "actor_role": "HEAD_OF_INSTITUTION"
+    },
+    {
+      "module": "finance",
+      "name": "Own finance fee-status loads",
+      "pass": true,
+      "detail": {
+        "status": 200
+      },
+      "actor_role": "HEAD_OF_INSTITUTION"
+    },
+    {
+      "module": "hr",
+      "name": "Reject institution_id tampering (staff-workforce)",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "error": "You cannot access another institution's records."
+      },
+      "actor_role": "HEAD_OF_INSTITUTION"
+    },
+    {
+      "module": "hr",
+      "name": "Own staff-workforce health loads",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "note": "ok"
+      },
+      "actor_role": "HEAD_OF_INSTITUTION"
+    },
+    {
+      "module": "exam-workflow",
+      "name": "Reject institution_id tampering (batches)",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "error": "You cannot access another institution's records."
+      },
+      "actor_role": "TEACHER"
+    },
+    {
+      "module": "exam-workflow",
+      "name": "Own batches load",
+      "pass": true,
+      "detail": {
+        "status": 200
+      },
+      "actor_role": "TEACHER"
+    },
+    {
+      "module": "exam-workflow",
+      "name": "Reject institution_id tampering (curriculum)",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "error": "You cannot access another institution's records."
+      },
+      "actor_role": "TEACHER"
+    },
+    {
+      "module": "exam-workflow",
+      "name": "Reject cross-tenant marks save",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "error": "You cannot access another institution's records."
+      },
+      "actor_role": "TEACHER"
+    },
+    {
+      "module": "dashboard",
+      "name": "Reject institution_id tampering (intelligence)",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "error": "You cannot access another institution's records."
+      },
+      "actor_role": "TEACHER"
+    },
+    {
+      "module": "dashboard",
+      "name": "Own intelligence loads",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "note": "ok"
+      },
+      "actor_role": "TEACHER"
+    },
+    {
+      "module": "dashboard",
+      "name": "Reject institution_id tampering (widgets)",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "error": "You cannot access another institution's records."
+      },
+      "actor_role": "TEACHER"
+    },
+    {
+      "module": "communication",
+      "name": "Reject institution_id tampering (messages)",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "error": "You cannot access another institution's records."
+      },
+      "actor_role": "TEACHER"
+    },
+    {
+      "module": "communication",
+      "name": "Own comms summary loads",
+      "pass": true,
+      "detail": {
+        "status": 403
+      },
+      "actor_role": "TEACHER"
+    },
+    {
+      "module": "security-audit",
+      "name": "Reject institution_id tampering (v527 dashboard)",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "error": "You cannot access another institution's records."
+      },
+      "actor_role": "TEACHER"
+    },
+    {
+      "module": "security-audit",
+      "name": "Own security dashboard loads",
+      "pass": true,
+      "detail": {
+        "status": 403
+      },
+      "actor_role": "TEACHER"
+    },
+    {
+      "module": "security-audit",
+      "name": "Reject institution_id tampering (accounts)",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "error": "You cannot access another institution's records."
+      },
+      "actor_role": "TEACHER"
+    },
+    {
+      "module": "finance",
+      "name": "Reject institution_id tampering (fee-status)",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "error": "You cannot access another institution's records."
+      },
+      "actor_role": "TEACHER"
+    },
+    {
+      "module": "finance",
+      "name": "Own finance fee-status loads",
+      "pass": true,
+      "detail": {
+        "status": 200
+      },
+      "actor_role": "TEACHER"
+    },
+    {
+      "module": "hr",
+      "name": "Reject institution_id tampering (staff-workforce)",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "error": "You cannot access another institution's records."
+      },
+      "actor_role": "TEACHER"
+    },
+    {
+      "module": "hr",
+      "name": "Own staff-workforce health loads",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "note": "module access may block role"
+      },
+      "actor_role": "TEACHER"
+    }
+  ]
+}

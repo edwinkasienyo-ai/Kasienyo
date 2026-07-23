@@ -1,0 +1,646 @@
+/* rev550 — governance catalog visibility, TPD horizontal layout, MoE jurisdiction row */
+
+/* Governance hub catalog: prevent half-clipped sections in institution dashboard */
+.imis-v2-section-body .imis-v2-catalog-grid {
+  overflow: visible;
+  align-items: stretch;
+}
+.imis-v2-catalog-item[data-catalog-id*="bom-meetings"],
+.imis-v2-catalog-item[data-catalog-id*="pa-meetings"],
+.imis-v2-catalog-item[data-catalog-id*="policy"],
+.imis-v2-catalog-item[data-catalog-id*="imp-targets"],
+.imis-v2-catalog-item[data-catalog-id*="imp-kpi"],
+.imis-v2-catalog-item[data-catalog-id*="imp-plan"] {
+  min-height: 72px;
+  overflow: visible;
+}
+#section-body-inst-governance,
+#section-body-moe-enrollment,
+#section-body-tsc-analytics {
+  overflow: visible;
+  padding-bottom: 8px;
+}
+
+/* National communication hub — compact toolbar + receipts row */
+.nat-comm-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px 10px;
+  margin: 10px 0;
+}
+.nat-comm-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 12px;
+}
+.nat-comm-field--channel { width: 160px; max-width: 100%; }
+.nat-comm-field--title { width: 200px; max-width: 100%; }
+.nat-comm-field--receipts { min-width: 120px; }
+.nat-comm-field--schedule { width: 170px; max-width: 100%; }
+.nat-comm-field select,
+.nat-comm-field input[type="text"],
+.nat-comm-field input[type="datetime-local"] {
+  width: 100%;
+  min-height: 32px;
+}
+.nat-comm-field-label {
+  font-weight: 600;
+  color: #334155;
+}
+.nat-comm-receipt-btns {
+  display: flex;
+  gap: 6px;
+}
+.nat-comm-receipt-btns .ax-btn.is-active {
+  background: #0d5e6e;
+  color: #fff;
+  border-color: #0d5e6e;
+}
+.nat-comm-send-btn { align-self: flex-end; }
+.nat-comm-inst-pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin: 8px 0 12px;
+  padding: 10px;
+  border: 1px solid #dbeafe;
+  border-radius: 8px;
+  background: #f8fbff;
+  max-height: 140px;
+  overflow-y: auto;
+}
+.nat-comm-inst-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.nat-comm-body-label textarea {
+  width: 100%;
+  margin-top: 4px;
+}
+
+/* Governance sidebar — ensure last group fully scrollable above footer */
+.dashboard-page .sidebar.imis-sidebar {
+  height: 100%;
+}
+
+.dashboard-page #enterpriseSidebarNav.sidebar-scroll {
+  overscroll-behavior: contain;
+}
+
+.dashboard-page #enterpriseSidebarNav.sidebar-scroll .nav-group-label:last-of-type,
+.dashboard-page #enterpriseSidebarNav.sidebar-scroll button[data-module="governance-hub"],
+.dashboard-page #enterpriseSidebarNav.sidebar-scroll [data-nav-group="governance-hub"] + .sidebar-submodule-list {
+  margin-bottom: 12px;
+}
+
+.dashboard-page .sidebar-submodule-list .sidebar-submodule-btn {
+  padding: 6px 10px 6px 20px;
+  line-height: 1.2;
+}
+
+.dashboard-page .sidebar button[data-module] {
+  padding: 6px 10px;
+  margin-bottom: 1px;
+}
+
+/* MoE/TSC jurisdiction on registration — horizontal row */
+.reg-inline-row--jurisdiction {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1rem;
+  align-items: flex-end;
+  margin-top: 0.35rem;
+}
+.reg-inline-row--jurisdiction .reg-field {
+  flex: 1 1 140px;
+  min-width: 120px;
+}
+
+/* Professional Documents — horizontal generator layout (scoped) */
+.imis-pd-readable .imis-pd-generator-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 280px) 1fr;
+  gap: 12px;
+  align-items: start;
+}
+.imis-pd-readable .imis-pd-generator-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.imis-pd-readable .imis-pd-generator-main {
+  min-width: 0;
+}
+@media (max-width: 900px) {
+  .imis-pd-readable .imis-pd-generator-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Hide Professional Documents Dashboard tab (rev550) */
+[data-submodule-id="pd-dashboard"],
+button[data-submodule="pd-dashboard"],
+.imis-pd-tab[data-pd-focus="dashboard"] {
+  display: none !important;
+}
+
+/* Entry auth: locked global dates */
+.ex-wf-ea-dates-locked [data-wf-ea-entry-start],
+.ex-wf-ea-dates-locked [data-wf-ea-entry-end] {
+  pointer-events: none;
+  opacity: 0.65;
+  background: #f1f5f9;
+}
+.ex-wf-ea-saved-window {
+  font-size: 0.8125rem;
+  color: #0d5e6e;
+  font-weight: 600;
+  margin: 0.35rem 0 0.75rem;
+}
+.ex-wf-ea-saved-staff {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0.35rem 0;
+}
+.ex-wf-ea-saved-chip {
+  display: inline-block;
+  padding: 0.12rem 0.45rem;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #475569;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+/* Marks entry exam status column */
+.ex-wf-marks-status {
+  font-weight: 700;
+  font-size: 0.875rem;
+  min-width: 2rem;
+  text-align: center;
+}
+.ex-wf-marks-status--blank { color: #94a3b8; }
+.ex-wf-marks-status--x { color: #dc2626; }
+.ex-wf-marks-status--y { color: #ca8a04; }
+.ex-wf-marks-status--i { color: #6366f1; font-weight: 600; }
+
+/* Marks entry — composite grid stability (rev550) */
+.ex-wf-comp-grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 3.5rem;
+  gap: 0.35rem;
+  align-items: end;
+  width: max-content;
+  max-width: 100%;
+}
+.ex-wf-comp-grid.ex-wf-comp-grid--papers {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  gap: 0.55rem;
+  width: max-content;
+  min-width: 100%;
+  max-width: none;
+}
+.ex-wf-comp-field {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  margin: 0;
+}
+.ex-wf-comp-grid--papers .ex-wf-comp-field {
+  align-items: stretch;
+  flex: 0 0 auto;
+  min-width: 4.75rem;
+}
+.ex-wf-comp-field-head {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.2rem;
+  width: 100%;
+}
+.ex-wf-comp-field-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  text-align: center;
+}
+.ex-wf-comp-field--total .ex-wf-comp-field-label {
+  font-weight: 800;
+}
+.ex-wf-entry-status-sel--comp {
+  font-size: 0.62rem;
+  width: 100%;
+  min-width: 4.75rem;
+  max-width: none;
+  padding: 0.15rem 0.2rem;
+}
+.ex-wf-composite-marks {
+  min-width: 15rem;
+  vertical-align: top;
+}
+.ex-wf-marks-sheet td.ex-wf-composite-marks,
+.ex-wf-marks-sheet th.ex-wf-la-col--composite {
+  min-width: 15rem;
+  width: 15rem;
+  padding: 0.35rem 0.3rem;
+}
+.ex-wf-comp-grid--papers .ex-wf-comp-field input[type="number"],
+.ex-wf-comp-grid--papers .ex-wf-comp-field input[type="text"] {
+  width: 4.75rem;
+  min-width: 4.75rem;
+  max-width: 4.75rem;
+  padding: 0.28rem 0.35rem;
+  font-size: 0.875rem;
+  text-align: center;
+}
+.ex-wf-comp-field span {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+.ex-wf-comp-field input[type="number"],
+.ex-wf-comp-field input[type="text"] {
+  width: 3.25rem;
+  min-width: 3.25rem;
+  max-width: 3.25rem;
+  box-sizing: border-box;
+  padding: 0.2rem 0.25rem;
+}
+.ex-wf-single-total-field {
+  margin: 0 auto;
+}
+.ex-wf-comp-field input[data-wf-total-only-lock="1"] {
+  background: #f1f5f9;
+}
+.ex-wf-comp-field input[data-wf-status-code="1"] {
+  color: #b45309;
+  font-weight: 700;
+  text-align: center;
+}
+.ex-wf-la-cell-head {
+  margin-bottom: 0.25rem;
+}
+.ex-wf-marks-active-la .ex-wf-comp-field input:not([disabled]):not([readonly]) {
+  background: #fff;
+  cursor: text;
+  opacity: 1;
+}
+.ex-wf-comp-field input[readonly]:not([disabled]):not([data-wf-total-only-lock="1"]) {
+  background: #fff;
+  cursor: text;
+}
+.ex-wf-loading-note {
+  padding: 1rem;
+  text-align: center;
+  color: #64748b;
+}
+
+/* Marks entry — all grade learning-area columns (Joel G7–9) */
+.ex-wf-marks-sheet .ex-wf-la-col--composite {
+  min-width: 15rem;
+  max-width: none;
+  font-size: 0.72rem;
+}
+.ex-wf-marks-sheet .ex-wf-la-col {
+  font-size: 0.62rem;
+  text-align: center;
+  min-width: 2.4rem;
+  max-width: 3rem;
+  padding-left: 0.15rem;
+  padding-right: 0.15rem;
+}
+.ex-wf-marks-sheet .ex-wf-la-col--active {
+  background: #ecfeff;
+  box-shadow: inset 0 -2px 0 #0891b2;
+}
+.ex-wf-marks-readonly-la {
+  text-align: center;
+  font-weight: 600;
+  color: #334155;
+}
+.ex-wf-marks-active-la {
+  background: #f0fdfa;
+}
+.ex-wf-entry-status-sel--cell {
+  font-size: 0.62rem;
+  max-width: 4.5rem;
+  margin-bottom: 0.15rem;
+}
+.ex-wf-la-cell-head {
+  margin-bottom: 0.15rem;
+}
+
+/* Exam moderation — compact icon action buttons */
+.ex-wf-mod-actions {
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.ex-wf-mod-actions .ex-btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  padding: 0;
+  margin: 0 0.08rem;
+  font-size: 0.72rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.ex-wf-mod-actions .ex-btn-icon:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.ex-wf-mod-edit-input {
+  width: 3rem;
+  max-width: 100%;
+  padding: 0.15rem 0.25rem;
+  font-size: 0.8125rem;
+}
+
+/* Marks entry deadline ribbon removed */
+#imisExamSessionMarquee,
+.imis-exam-session-marquee {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  overflow: hidden !important;
+}
+
+/* Institution / enterprise registry — compact filters + inline name search */
+.reg-inline-row--registry-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px 12px;
+}
+.reg-inline-row--registry-search .reg-field--compact {
+  flex: 0 1 160px;
+  min-width: 120px;
+}
+.reg-inline-row--registry-search .reg-field--compact select,
+.reg-inline-row--registry-search .reg-field--compact .registry-fixed-institution--compact {
+  font-size: 0.8125rem;
+  min-height: 32px;
+}
+.registry-fixed-institution--compact {
+  padding: 0.35rem 0.5rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #f8fafc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 220px;
+}
+.reg-inline-row--registry-search .reg-field--search {
+  flex: 1 1 180px;
+  min-width: 160px;
+  max-width: 320px;
+}
+.reg-inline-row--registry-search .reg-field--search input[type="search"] {
+  width: 100%;
+  min-height: 32px;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+}
+
+/* v181 — composite marks row: PP1/PP2/Total + actions column (override rev489 compact squeeze) */
+.ex-wf-comp-grid.ex-wf-comp-grid--papers {
+  min-width: 0 !important;
+  width: max-content !important;
+  flex-wrap: nowrap !important;
+  gap: 0.5rem !important;
+}
+.ex-wf-marks-sheet td.ex-wf-composite-marks,
+.ex-wf-marks-sheet th.ex-wf-la-col--composite {
+  min-width: 19rem !important;
+  width: 19rem !important;
+  max-width: 19rem !important;
+  box-sizing: border-box !important;
+  padding: 0.35rem 0.4rem !important;
+  overflow: hidden !important;
+  vertical-align: top !important;
+}
+.ex-wf-comp-grid--papers .ex-wf-comp-field {
+  flex: 0 0 auto !important;
+  min-width: 5.25rem !important;
+  max-width: 5.75rem !important;
+  align-items: stretch !important;
+  gap: 0.2rem !important;
+}
+.ex-wf-comp-grid--papers .ex-wf-comp-field input[type="number"],
+.ex-wf-comp-grid--papers .ex-wf-comp-field input[type="text"] {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 0.3rem 0.35rem !important;
+  font-size: 0.8125rem !important;
+}
+.ex-wf-entry-status-sel--comp {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  margin-top: 0.15rem !important;
+  font-size: 0.62rem !important;
+  padding: 0.18rem 0.2rem !important;
+}
+.ex-wf-comp-field-label {
+  font-size: 0.68rem !important;
+  line-height: 1.15 !important;
+}
+.ex-wf-comp-field--entered .ex-wf-already-entered-badge {
+  display: block !important;
+  margin: 0.08rem 0 0 !important;
+  font-size: 0.55rem !important;
+}
+.ex-wf-marks-sheet td.ex-wf-marks-save,
+.ex-wf-marks-sheet th.ex-wf-marks-save-h {
+  width: 6rem !important;
+  min-width: 6rem !important;
+  max-width: 6rem !important;
+  position: sticky !important;
+  right: 0 !important;
+  z-index: 5 !important;
+  background: #fff !important;
+  box-shadow: -4px 0 8px rgba(15, 23, 42, 0.1) !important;
+  padding: 0.35rem 0.3rem !important;
+  vertical-align: middle !important;
+}
+.ex-wf-marks-sheet thead th.ex-wf-marks-save-h {
+  z-index: 13 !important;
+  background: #0d5e6e !important;
+  box-shadow: -4px 0 8px rgba(0, 0, 0, 0.15) !important;
+}
+.ex-wf-marks-save-actions,
+.ex-wf-marks-save-actions-h {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.28rem !important;
+  width: 100% !important;
+}
+.ex-wf-marks-save-actions .ex-btn-icon {
+  width: 1.4rem !important;
+  height: 1.4rem !important;
+  min-width: 1.4rem !important;
+  flex: 0 0 auto !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.ex-wf-marks-save-actions .ex-btn-icon i {
+  font-size: 0.72rem !important;
+}
+.ex-wf-marks-sheet tr.ex-wf-row-saved td.ex-wf-marks-save,
+.ex-wf-marks-sheet tr.ex-wf-row-locked td.ex-wf-marks-save {
+  background: inherit !important;
+}
+.ex-wf-marks-sheet tr.ex-wf-row-saved td.ex-wf-marks-save {
+  background: #f0fdf4 !important;
+}
+.ex-wf-marks-sheet tr.ex-wf-row-locked td.ex-wf-marks-save {
+  background: #f8fafc !important;
+}
+
+/* v182 — Entry Authorization: grade/stream panel + instant LA table */
+.ex-wf-ea-multi-grade-row {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+.ex-wf-ea-multi-grade-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  cursor: pointer;
+}
+.ex-wf-ea-multi-grade-stream {
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
+}
+.ex-wf-ea-multi-grade-stream select:not(:disabled) {
+  pointer-events: auto;
+  cursor: pointer;
+  min-width: 6.5rem;
+}
+.ex-wf-ea-multi-grade-row.is-selected .ex-wf-ea-multi-grade-stream select {
+  border-color: #d4a017;
+  background: #fff;
+}
+
+/* v184 — Per learning-area / per-paper fill colours (no whole-row highlight) */
+.ex-wf-marks-sheet tr.ex-wf-row-incomplete td,
+.ex-wf-marks-sheet tr.ex-wf-row-saved td {
+  background: #fff !important;
+}
+.ex-wf-marks-sheet tr.ex-wf-row-incomplete td.ex-wf-marks-name,
+.ex-wf-marks-sheet tr.ex-wf-row-saved td.ex-wf-marks-name {
+  box-shadow: none !important;
+}
+.ex-wf-marks-sheet td.ex-wf-cell-empty,
+.ex-wf-marks-sheet td.ex-wf-cell-pending {
+  background: #fef9c3 !important;
+  box-shadow: inset 0 0 0 1px #ca8a04;
+}
+.ex-wf-marks-sheet td.ex-wf-cell-filled.ex-wf-cell-saved,
+.ex-wf-comp-field.ex-wf-comp-field--filled.ex-wf-comp-field--saved {
+  background: #dcfce7 !important;
+  box-shadow: inset 0 0 0 1px #16a34a;
+  border-radius: 6px;
+}
+.ex-wf-comp-field.ex-wf-comp-field--empty {
+  background: #fef9c3 !important;
+  box-shadow: inset 0 0 0 1px #ca8a04;
+  border-radius: 6px;
+  padding: 2px 3px;
+}
+.ex-wf-mod-composite-view .ex-wf-mod-comp-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.78rem;
+  min-width: 5.5rem;
+}
+.ex-wf-mod-comp-part {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+.ex-wf-mod-comp-label {
+  font-weight: 600;
+  font-size: 0.72rem;
+  opacity: 0.85;
+}
+.ex-wf-mod-composite-hdr .ex-wf-mod-la-title {
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+.ex-wf-mod-comp-hdr-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  opacity: 0.9;
+}
+.ex-wf-mod-comp-hdr {
+  white-space: nowrap;
+}
+.ex-wf-marks-sheet td.ex-wf-cell-filled.ex-wf-la-fill-0 { background: #dbeafe !important; box-shadow: inset 0 0 0 2px #2563eb; }
+.ex-wf-marks-sheet td.ex-wf-cell-filled.ex-wf-la-fill-1 { background: #fef3c7 !important; box-shadow: inset 0 0 0 2px #d97706; }
+.ex-wf-marks-sheet td.ex-wf-cell-filled.ex-wf-la-fill-2 { background: #dcfce7 !important; box-shadow: inset 0 0 0 2px #16a34a; }
+.ex-wf-marks-sheet td.ex-wf-cell-filled.ex-wf-la-fill-3 { background: #fce7f3 !important; box-shadow: inset 0 0 0 2px #db2777; }
+.ex-wf-marks-sheet td.ex-wf-cell-filled.ex-wf-la-fill-4 { background: #ede9fe !important; box-shadow: inset 0 0 0 2px #7c3aed; }
+.ex-wf-marks-sheet td.ex-wf-cell-filled.ex-wf-la-fill-5 { background: #ffedd5 !important; box-shadow: inset 0 0 0 2px #ea580c; }
+.ex-wf-marks-sheet td.ex-wf-cell-filled.ex-wf-la-fill-6 { background: #ccfbf1 !important; box-shadow: inset 0 0 0 2px #0d9488; }
+.ex-wf-marks-sheet td.ex-wf-cell-filled.ex-wf-la-fill-7 { background: #e0e7ff !important; box-shadow: inset 0 0 0 2px #4f46e5; }
+.ex-wf-comp-field.ex-wf-comp-field--filled {
+  border-radius: 6px;
+  padding: 2px 3px;
+}
+.ex-wf-comp-field.ex-wf-comp-filled-0-pp1 { background: #e0e7ff !important; box-shadow: inset 0 0 0 1px #6366f1; }
+.ex-wf-comp-field.ex-wf-comp-filled-0-pp2 { background: #dbeafe !important; box-shadow: inset 0 0 0 1px #2563eb; }
+.ex-wf-comp-field.ex-wf-comp-filled-0-total { background: #bfdbfe !important; box-shadow: inset 0 0 0 1px #1d4ed8; }
+.ex-wf-comp-field.ex-wf-comp-filled-1-pp1 { background: #fef9c3 !important; box-shadow: inset 0 0 0 1px #ca8a04; }
+.ex-wf-comp-field.ex-wf-comp-filled-1-pp2 { background: #fef3c7 !important; box-shadow: inset 0 0 0 1px #d97706; }
+.ex-wf-comp-field.ex-wf-comp-filled-1-total { background: #fde68a !important; box-shadow: inset 0 0 0 1px #b45309; }
+.ex-wf-comp-field.ex-wf-comp-filled-2-pp1 { background: #dcfce7 !important; box-shadow: inset 0 0 0 1px #22c55e; }
+.ex-wf-comp-field.ex-wf-comp-filled-2-pp2 { background: #bbf7d0 !important; box-shadow: inset 0 0 0 1px #16a34a; }
+.ex-wf-comp-field.ex-wf-comp-filled-2-total { background: #86efac !important; box-shadow: inset 0 0 0 1px #15803d; }
+.ex-wf-comp-field.ex-wf-comp-filled-3-pp1 { background: #fce7f3 !important; box-shadow: inset 0 0 0 1px #ec4899; }
+.ex-wf-comp-field.ex-wf-comp-filled-3-pp2 { background: #fbcfe8 !important; box-shadow: inset 0 0 0 1px #db2777; }
+.ex-wf-comp-field.ex-wf-comp-filled-3-total { background: #f9a8d4 !important; box-shadow: inset 0 0 0 1px #be185d; }
+.ex-wf-comp-field.ex-wf-comp-filled-4-pp1 { background: #ede9fe !important; box-shadow: inset 0 0 0 1px #8b5cf6; }
+.ex-wf-comp-field.ex-wf-comp-filled-4-pp2 { background: #ddd6fe !important; box-shadow: inset 0 0 0 1px #7c3aed; }
+.ex-wf-comp-field.ex-wf-comp-filled-4-total { background: #c4b5fd !important; box-shadow: inset 0 0 0 1px #6d28d9; }
+.ex-wf-comp-field.ex-wf-comp-filled-5-pp1 { background: #ffedd5 !important; box-shadow: inset 0 0 0 1px #f97316; }
+.ex-wf-comp-field.ex-wf-comp-filled-5-pp2 { background: #fed7aa !important; box-shadow: inset 0 0 0 1px #ea580c; }
+.ex-wf-comp-field.ex-wf-comp-filled-5-total { background: #fdba74 !important; box-shadow: inset 0 0 0 1px #c2410c; }
+.ex-wf-comp-field.ex-wf-comp-filled-6-pp1 { background: #ccfbf1 !important; box-shadow: inset 0 0 0 1px #14b8a6; }
+.ex-wf-comp-field.ex-wf-comp-filled-6-pp2 { background: #99f6e4 !important; box-shadow: inset 0 0 0 1px #0d9488; }
+.ex-wf-comp-field.ex-wf-comp-filled-6-total { background: #5eead4 !important; box-shadow: inset 0 0 0 1px #0f766e; }
+.ex-wf-comp-field.ex-wf-comp-filled-7-pp1 { background: #e0e7ff !important; box-shadow: inset 0 0 0 1px #6366f1; }
+.ex-wf-comp-field.ex-wf-comp-filled-7-pp2 { background: #c7d2fe !important; box-shadow: inset 0 0 0 1px #4f46e5; }
+.ex-wf-comp-field.ex-wf-comp-filled-7-total { background: #a5b4fc !important; box-shadow: inset 0 0 0 1px #4338ca; }

@@ -1,0 +1,25 @@
+-- Marks entry audit trail (who entered what, when, from where)
+CREATE TABLE IF NOT EXISTS exam_marks_entry_trail (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  institution_id BIGINT NOT NULL,
+  batch_id BIGINT NOT NULL,
+  learner_id BIGINT NULL,
+  learner_name VARCHAR(255) NULL,
+  grade VARCHAR(60) NULL,
+  stream VARCHAR(80) NULL,
+  learning_area VARCHAR(180) NULL,
+  marks DECIMAL(8,2) NULL,
+  special_code VARCHAR(8) NULL,
+  actor_user_id VARCHAR(100) NULL,
+  actor_name VARCHAR(255) NULL,
+  actor_role VARCHAR(80) NULL,
+  ip_address VARCHAR(64) NULL,
+  user_agent TEXT NULL,
+  device_label VARCHAR(255) NULL,
+  summary_text VARCHAR(500) NULL,
+  metadata_json JSON NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_marks_trail_inst_batch (institution_id, batch_id, created_at),
+  INDEX idx_marks_trail_inst_created (institution_id, created_at),
+  INDEX idx_marks_trail_actor (institution_id, actor_user_id, created_at)
+);

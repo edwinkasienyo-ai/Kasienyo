@@ -1,0 +1,5740 @@
+{
+  "extraction": {
+    "english": {
+      "pages": 9,
+      "parsed_rows": 141
+    },
+    "kiswahili": {
+      "pages": 9,
+      "parsed_rows": 139
+    },
+    "sample_english": [
+      {
+        "stream": "Orange",
+        "name": "ABIGAEL MKUBWA",
+        "digit_blob": "195762",
+        "components": [
+          {
+            "key": "GRM",
+            "la": "English Grammar"
+          },
+          {
+            "key": "READ",
+            "la": "English Reading"
+          },
+          {
+            "key": "TOT",
+            "la": "English Literature"
+          }
+        ],
+        "subject_type": "english"
+      },
+      {
+        "stream": "Orange",
+        "name": "ABIGAEL NURU",
+        "digit_blob": "195884",
+        "components": [
+          {
+            "key": "GRM",
+            "la": "English Grammar"
+          },
+          {
+            "key": "READ",
+            "la": "English Reading"
+          },
+          {
+            "key": "TOT",
+            "la": "English Literature"
+          }
+        ],
+        "subject_type": "english"
+      },
+      {
+        "stream": "Orange",
+        "name": "ABIGAEL THEMBA",
+        "digit_blob": "195932",
+        "components": [
+          {
+            "key": "GRM",
+            "la": "English Grammar"
+          },
+          {
+            "key": "READ",
+            "la": "English Reading"
+          },
+          {
+            "key": "TOT",
+            "la": "English Literature"
+          }
+        ],
+        "subject_type": "english"
+      }
+    ],
+    "sample_kiswahili": [
+      {
+        "stream": "Orange",
+        "name": "ABIGAEL MKUBWA",
+        "digit_blob": "195760",
+        "components": [
+          {
+            "key": "LUG",
+            "la": "Kiswahili Lugha"
+          },
+          {
+            "key": "KUS",
+            "la": "Kiswahili Kusoma"
+          },
+          {
+            "key": "Jumla",
+            "la": "Kiswahili Jumla"
+          }
+        ],
+        "subject_type": "kiswahili"
+      },
+      {
+        "stream": "Orange",
+        "name": "ABIGAEL NURU",
+        "digit_blob": "195886",
+        "components": [
+          {
+            "key": "LUG",
+            "la": "Kiswahili Lugha"
+          },
+          {
+            "key": "KUS",
+            "la": "Kiswahili Kusoma"
+          },
+          {
+            "key": "Jumla",
+            "la": "Kiswahili Jumla"
+          }
+        ],
+        "subject_type": "kiswahili"
+      },
+      {
+        "stream": "Orange",
+        "name": "ABIGAEL THEMBA",
+        "digit_blob": "195940",
+        "components": [
+          {
+            "key": "LUG",
+            "la": "Kiswahili Lugha"
+          },
+          {
+            "key": "KUS",
+            "la": "Kiswahili Kusoma"
+          },
+          {
+            "key": "Jumla",
+            "la": "Kiswahili Jumla"
+          }
+        ],
+        "subject_type": "kiswahili"
+      }
+    ]
+  },
+  "enRows": [
+    {
+      "stream": "Orange",
+      "name": "ABIGAEL MKUBWA",
+      "digit_blob": "195762",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "ABIGAEL NURU",
+      "digit_blob": "195884",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "ABIGAEL THEMBA",
+      "digit_blob": "195932",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "ADRIAN TREVOUR",
+      "digit_blob": "196030",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "ARON NARA ODHIAMBO",
+      "digit_blob": "196134",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "CALVIN DAVID",
+      "digit_blob": "196234",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "CHRISTIAN GOLD",
+      "digit_blob": "196368",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "CLALA OLIVE",
+      "digit_blob": "196486",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "CYNTHIA ADHIAMBO",
+      "digit_blob": "218970",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "DALLIN FINNAH",
+      "digit_blob": "196568",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "DAVID GRAHAMS",
+      "digit_blob": "196638",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "DAVID ODHIAMBO",
+      "digit_blob": "196748",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "DAVIL RICHARD",
+      "digit_blob": "1968",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "EMMANUEL JOHN",
+      "digit_blob": "196980",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "ENESSA STEPHIE",
+      "digit_blob": "197056",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "ETHAN DYLAN",
+      "digit_blob": "197186",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "ETINA LORINE",
+      "digit_blob": "197244",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "FAITH MOURINE",
+      "digit_blob": "197384",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "FIDEL ODHIAMBO",
+      "digit_blob": "197466",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "FINLEY DAREN",
+      "digit_blob": "218766",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "GEORGE ODONGO",
+      "digit_blob": "197570",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "GIAN JULLY OKOTH",
+      "digit_blob": "197680",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "HANSTON MALCOM OTIENO",
+      "digit_blob": "197728",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "HAZZEL HOPE ONYANGO",
+      "digit_blob": "197874",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "HENRY KLAIN",
+      "digit_blob": "197936",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "ILLCLINTON OTIENO",
+      "digit_blob": "198048",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "ISHMAEL JUDA",
+      "digit_blob": "198178",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "JACKLINE ACHIENG",
+      "digit_blob": "1982",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "JEFFLINE BRITTA",
+      "digit_blob": "198348",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "JESSE MARTIN ODHIAMBO",
+      "digit_blob": "198456",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "JOEL OKOTH",
+      "digit_blob": "198566",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "JOY SHANTEL",
+      "digit_blob": "218854",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "JOYLET NALISA",
+      "digit_blob": "1986",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "LESSING HAVI",
+      "digit_blob": "198780",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "LEXIN ABBEY",
+      "digit_blob": "198864",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "LIAM ODHIAMBO",
+      "digit_blob": "198982",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "MALKIA SIMONA",
+      "digit_blob": "199074",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "MARIA SHALOM",
+      "digit_blob": "199136",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "MARY ANYANGO",
+      "digit_blob": "199260",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "MC'DONALD HAWI",
+      "digit_blob": "199358",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "MEGGAN BEVERLY",
+      "digit_blob": "199474",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "MICHAEL ODHIAMBO",
+      "digit_blob": "199528",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "MILTON AGWENGE",
+      "digit_blob": "199664",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "NILLAN MARKEL OUMA",
+      "digit_blob": "199758",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "NIMROD ADAMS",
+      "digit_blob": "199872",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "ONFACE ODHIAMBO",
+      "digit_blob": "199972",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "PAMELA ADHIAMBO",
+      "digit_blob": "200072",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "PRECIOUS EUNICE ATIENO",
+      "digit_blob": "200162",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "PRECIOUS NAVA ACHIENG",
+      "digit_blob": "200268",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "PRECIOUS WILLIAM",
+      "digit_blob": "200352",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "PRINCE NOEL",
+      "digit_blob": "200446",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "PRUDENCE BUSHNEL",
+      "digit_blob": "200540",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "QUINCY ALICIA",
+      "digit_blob": "200676",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "RACHEL ADHIAMBO",
+      "digit_blob": "200784",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "RADLY WESLEY",
+      "digit_blob": "200874",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "REMMY ASHLEY",
+      "digit_blob": "200944",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "RINA RUTH",
+      "digit_blob": "201050",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "SAMUEL ORWA",
+      "digit_blob": "201168",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "SANCHES MADEKWA",
+      "digit_blob": "201262",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "SCARLET PINKET",
+      "digit_blob": "219054",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "SHANTEL ESTHER",
+      "digit_blob": "201352",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "SHARON ATIENO",
+      "digit_blob": "201470",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "TAMARA KEYLA AKINYI",
+      "digit_blob": "201586",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "TAMIMA IMANI",
+      "digit_blob": "201684",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "TANASHA BRIANA",
+      "digit_blob": "201756",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "TANASHA CRUIZ OPIYO",
+      "digit_blob": "201880",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "TIFANY IVY",
+      "digit_blob": "201994",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "TRAVI WILLIAMS",
+      "digit_blob": "202014",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "TREVOR TEVIN",
+      "digit_blob": "202164",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "WENDY AMONDI",
+      "digit_blob": "202272",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Orange",
+      "name": "WINNIE NOELA",
+      "digit_blob": "202364",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "ADRIAN SAMUEL",
+      "digit_blob": "202458",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "ALVIN OCHIENG",
+      "digit_blob": "202592",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "ALVIN ONDICHO",
+      "digit_blob": "202678",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "ANDREW WILES",
+      "digit_blob": "202774",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "ANDRIAN OMONDI",
+      "digit_blob": "216658",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "ANTONIO OTIENO",
+      "digit_blob": "202864",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "BLESSING RADELLA",
+      "digit_blob": "206066",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "BRIAN ONYANGO",
+      "digit_blob": "207664",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "CALEB SAM",
+      "digit_blob": "202986",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "CATHERINE AKINYI",
+      "digit_blob": "203086",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "CLARENCE GEORGE",
+      "digit_blob": "203118",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "CONSLATE JOY",
+      "digit_blob": "203278",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "CTAVIO VALARIA",
+      "digit_blob": "203358",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "DAVID HANNINGTON",
+      "digit_blob": "203476",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "DAVID ODHIAMBO",
+      "digit_blob": "203548",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "DESMOND PETER",
+      "digit_blob": "203670",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "ELOHIM AZOR",
+      "digit_blob": "203842",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "ENOCK DALVINE",
+      "digit_blob": "203946",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "EVELYNE TALIA",
+      "digit_blob": "204084",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "GIANNA ARIEL",
+      "digit_blob": "204176",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "GILLION RECKY",
+      "digit_blob": "203786",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "GRACIOUS JAY",
+      "digit_blob": "204256",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "GYSELE ATIENO",
+      "digit_blob": "204360",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "HARLEY NYAMACHE",
+      "digit_blob": "204442",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "HENRY ISAAC",
+      "digit_blob": "204534",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "HILARY RONALD",
+      "digit_blob": "204628",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "HIMAYA KATIBA",
+      "digit_blob": "216562",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "IAN KIRAINI",
+      "digit_blob": "204792",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "JABALI DEDAN",
+      "digit_blob": "204874",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "JACKSON OTIENO",
+      "digit_blob": "204948",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "JAKE HILLARY",
+      "digit_blob": "205090",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "JAMES WILLIAM",
+      "digit_blob": "2051",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "JANE SCOVIA",
+      "digit_blob": "205256",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "JEASON WAILER",
+      "digit_blob": "205374",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "JENIPHER APIYO",
+      "digit_blob": "205472",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "JOHN TERRY",
+      "digit_blob": "205572",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "JOSEPH OMONDI",
+      "digit_blob": "205612",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "JOUVIN ODHIAMBO",
+      "digit_blob": "205748",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "JOY PRECIOUS",
+      "digit_blob": "2183",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "KIMBERLY SHARLET",
+      "digit_blob": "205834",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "LISA HARRIET",
+      "digit_blob": "206130",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "LUCY DAVINE",
+      "digit_blob": "206266",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "LUPEDE IRAM",
+      "digit_blob": "206354",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "MABLINE ANN CALINE",
+      "digit_blob": "207184",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "MARION APEL",
+      "digit_blob": "206472",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "MARLIN KEILAH",
+      "digit_blob": "206560",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "MARY AWUOR",
+      "digit_blob": "206656",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "MARY BAHATI",
+      "digit_blob": "206788",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "MAYA LIZ",
+      "digit_blob": "206884",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "MICHAEL JOSEPH",
+      "digit_blob": "206960",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "PARTRIC JERRY",
+      "digit_blob": "207270",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "PATIENCE LAWRENCE",
+      "digit_blob": "207312",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "RAY MICHAEL",
+      "digit_blob": "2074100",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "RAYAN DIVIA",
+      "digit_blob": "207526",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "RICHARD JAYDEN",
+      "digit_blob": "207726",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "RUBEN OTIENO",
+      "digit_blob": "207886",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "SHANTEL NYAMBEKI",
+      "digit_blob": "207994",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "SHANTY MAYA",
+      "digit_blob": "208090",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "SHEY MITCHELE",
+      "digit_blob": "208170",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "SHIRLEY ANNE",
+      "digit_blob": "2082100",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "SIMON PETER",
+      "digit_blob": "208378",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "SOPHY PRECIOUS",
+      "digit_blob": "208456",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "TALIA AUMA",
+      "digit_blob": "208548",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "TAMARA ESTHER",
+      "digit_blob": "208658",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "TAVLEEN JERREMY",
+      "digit_blob": "208760",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "TEMMY JOY",
+      "digit_blob": "208882",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "WESLEY KINGS",
+      "digit_blob": "208980",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Violet",
+      "name": "WINSTONE OMONDI",
+      "digit_blob": "209078",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Yellow",
+      "name": "MERYL NADIA",
+      "digit_blob": "2128",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    },
+    {
+      "stream": "Yellow",
+      "name": "RAYLAN CLINTON",
+      "digit_blob": "2141",
+      "components": [
+        {
+          "key": "GRM",
+          "la": "English Grammar"
+        },
+        {
+          "key": "READ",
+          "la": "English Reading"
+        },
+        {
+          "key": "TOT",
+          "la": "English Literature"
+        }
+      ],
+      "subject_type": "english"
+    }
+  ],
+  "kisRows": [
+    {
+      "stream": "Orange",
+      "name": "ABIGAEL MKUBWA",
+      "digit_blob": "195760",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "ABIGAEL NURU",
+      "digit_blob": "195886",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "ABIGAEL THEMBA",
+      "digit_blob": "195940",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "ADRIAN TREVOUR",
+      "digit_blob": "196032",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "ARON NARA ODHIAMBO",
+      "digit_blob": "196122",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "CALVIN DAVID",
+      "digit_blob": "196222",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "CHRISTIAN GOLD",
+      "digit_blob": "196368",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "CLALA OLIVE",
+      "digit_blob": "196492",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "CYNTHIA ADHIAMBO",
+      "digit_blob": "218962",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "DALLIN FINNAH",
+      "digit_blob": "196572",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "DAVID GRAHAMS",
+      "digit_blob": "196626",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "DAVID ODHIAMBO",
+      "digit_blob": "196746",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "DAVIL RICHARD",
+      "digit_blob": "196848",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "EMMANUEL JOHN",
+      "digit_blob": "196966",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "ENESSA STEPHIE",
+      "digit_blob": "197052",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "ETHAN DYLAN",
+      "digit_blob": "197186",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "ETINA LORINE",
+      "digit_blob": "197246",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "FAITH MOURINE",
+      "digit_blob": "197382",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "FIDEL ODHIAMBO",
+      "digit_blob": "197450",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "FINLEY DAREN",
+      "digit_blob": "218766",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "GEORGE ODONGO",
+      "digit_blob": "197550",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "GIAN JULLY OKOTH",
+      "digit_blob": "197670",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "HANSTON MALCOM OTIENO",
+      "digit_blob": "197724",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "HAZZEL HOPE ONYANGO",
+      "digit_blob": "197860",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "HENRY KLAIN",
+      "digit_blob": "197928",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "ILLCLINTON OTIENO",
+      "digit_blob": "198054",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "ISHMAEL JUDA",
+      "digit_blob": "198156",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "JACKLINE ACHIENG",
+      "digit_blob": "1982X",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "JEFFLINE BRITTA",
+      "digit_blob": "198354",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "JESSE MARTIN ODHIAMBO",
+      "digit_blob": "198450",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "JOEL OKOTH",
+      "digit_blob": "198550",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "JOY SHANTEL",
+      "digit_blob": "218866",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "JOYLET NALISA",
+      "digit_blob": "1986X",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "LESSING HAVI",
+      "digit_blob": "198778",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "LEXIN ABBEY",
+      "digit_blob": "198842",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "LIAM ODHIAMBO",
+      "digit_blob": "198982",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "MALKIA SIMONA",
+      "digit_blob": "199068",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "MARIA SHALOM",
+      "digit_blob": "199118",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "MARY ANYANGO",
+      "digit_blob": "199242",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "MC'DONALD HAWI",
+      "digit_blob": "199340",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "MEGGAN BEVERLY",
+      "digit_blob": "199456",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "MICHAEL ODHIAMBO",
+      "digit_blob": "199554",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "MILTON AGWENGE",
+      "digit_blob": "199662",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "NILLAN MARKEL OUMA",
+      "digit_blob": "199726",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "NIMROD ADAMS",
+      "digit_blob": "199870",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "ONFACE ODHIAMBO",
+      "digit_blob": "199984",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "PAMELA ADHIAMBO",
+      "digit_blob": "200064",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "PRECIOUS EUNICE ATIENO",
+      "digit_blob": "200180",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "PRECIOUS NAVA ACHIENG",
+      "digit_blob": "200257",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "PRECIOUS WILLIAM",
+      "digit_blob": "200338",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "PRINCE NOEL",
+      "digit_blob": "200422",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "PRUDENCE BUSHNEL",
+      "digit_blob": "200516",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "QUINCY ALICIA",
+      "digit_blob": "200668",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "RACHEL ADHIAMBO",
+      "digit_blob": "200788",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "RADLY WESLEY",
+      "digit_blob": "200878",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "REMMY ASHLEY",
+      "digit_blob": "200936",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "RINA RUTH",
+      "digit_blob": "201066",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "SAMUEL ORWA",
+      "digit_blob": "201174",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "SANCHES MADEKWA",
+      "digit_blob": "201246",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "SCARLET PINKET",
+      "digit_blob": "219034",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "SHANTEL ESTHER",
+      "digit_blob": "201368",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "SHARON ATIENO",
+      "digit_blob": "201458",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "TAMARA KEYLA AKINYI",
+      "digit_blob": "201586",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "TAMIMA IMANI",
+      "digit_blob": "201686",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "TANASHA BRIANA",
+      "digit_blob": "201734",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "TANASHA CRUIZ OPIYO",
+      "digit_blob": "201888",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "TIFANY IVY",
+      "digit_blob": "201990",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "TRAVI WILLIAMS",
+      "digit_blob": "202016",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "TREVOR TEVIN",
+      "digit_blob": "202160",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "WENDY AMONDI",
+      "digit_blob": "202278",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Orange",
+      "name": "WINNIE NOELA",
+      "digit_blob": "202360",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "ADRIAN SAMUEL",
+      "digit_blob": "202454",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "ALVIN OCHIENG",
+      "digit_blob": "202576",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "ALVIN ONDICHO",
+      "digit_blob": "202682",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "ANDREW WILES",
+      "digit_blob": "202776",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "ANTONIO OTIENO",
+      "digit_blob": "202892",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "BLESSING RADELLA",
+      "digit_blob": "206066",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "BRIAN ONYANGO",
+      "digit_blob": "207664",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "CALEB SAM",
+      "digit_blob": "202980",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "CATHERINE AKINYI",
+      "digit_blob": "203078",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "CLARENCE GEORGE",
+      "digit_blob": "203126",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "CONSLATE JOY",
+      "digit_blob": "203266",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "CTAVIO VALARIA",
+      "digit_blob": "203358",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "DAVID HANNINGTON",
+      "digit_blob": "203436",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "DAVID ODHIAMBO",
+      "digit_blob": "203538",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "DESMOND PETER",
+      "digit_blob": "203652",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "ELOHIM AZOR",
+      "digit_blob": "203844",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "ENOCK DALVINE",
+      "digit_blob": "203936",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "EVELYNE TALIA",
+      "digit_blob": "204084",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "GIANNA ARIEL",
+      "digit_blob": "204168",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "GILLION RECKY",
+      "digit_blob": "203772",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "GRACIOUS JAY",
+      "digit_blob": "204260",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "GYSELE ATIENO",
+      "digit_blob": "204360",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "HARLEY NYAMACHE",
+      "digit_blob": "204442",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "HENRY ISAAC",
+      "digit_blob": "204536",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "HILARY RONALD",
+      "digit_blob": "204616",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "HIMAYA KATIBA",
+      "digit_blob": "216560",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "IAN KIRAINI",
+      "digit_blob": "204744",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "JABALI DEDAN",
+      "digit_blob": "204876",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "JACKSON OTIENO",
+      "digit_blob": "204934",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "JAKE HILLARY",
+      "digit_blob": "205084",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "JANE SCOVIA",
+      "digit_blob": "205248",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "JEASON WAILER",
+      "digit_blob": "205370",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "JENIPHER APIYO",
+      "digit_blob": "205476",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "JOHN TERRY",
+      "digit_blob": "205552",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "JOSEPH OMONDI",
+      "digit_blob": "20564",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "JOUVIN ODHIAMBO",
+      "digit_blob": "205756",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "JOY PRECIOUS",
+      "digit_blob": "2183",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "KIMBERLY SHARLET",
+      "digit_blob": "205836",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "LISA HARRIET",
+      "digit_blob": "206130",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "LUCY DAVINE",
+      "digit_blob": "206266",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "LUPEDE IRAM",
+      "digit_blob": "206354",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "MABLINE ANN CALINE",
+      "digit_blob": "207166",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "MARION APEL",
+      "digit_blob": "206454",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "MARLIN KEILAH",
+      "digit_blob": "206554",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "MARY AWUOR",
+      "digit_blob": "206664",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "MARY BAHATI",
+      "digit_blob": "206766",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "MAYA LIZ",
+      "digit_blob": "206894",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "MICHAEL JOSEPH",
+      "digit_blob": "206950",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "PARTRIC JERRY",
+      "digit_blob": "207230",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "PATIENCE LAWRENCE",
+      "digit_blob": "207310",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "RAY MICHAEL",
+      "digit_blob": "207484",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "RAYAN DIVIA",
+      "digit_blob": "207524",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "RICHARD JAYDEN",
+      "digit_blob": "207716",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "RUBEN OTIENO",
+      "digit_blob": "207868",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "SHANTEL NYAMBEKI",
+      "digit_blob": "207992",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "SHANTY MAYA",
+      "digit_blob": "208074",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "SHEY MITCHELE",
+      "digit_blob": "208196",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "SHIRLEY ANNE",
+      "digit_blob": "208292",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "SIMON PETER",
+      "digit_blob": "208376",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "SOPHY PRECIOUS",
+      "digit_blob": "208458",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "TALIA AUMA",
+      "digit_blob": "208540",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "TAMARA ESTHER",
+      "digit_blob": "208642",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "TAVLEEN JERREMY",
+      "digit_blob": "208758",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "TEMMY JOY",
+      "digit_blob": "208896",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "WESLEY KINGS",
+      "digit_blob": "208960",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Violet",
+      "name": "WINSTONE OMONDI",
+      "digit_blob": "209066",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Yellow",
+      "name": "MERYL NADIA",
+      "digit_blob": "2128",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    },
+    {
+      "stream": "Yellow",
+      "name": "RAYLAN CLINTON",
+      "digit_blob": "2141",
+      "components": [
+        {
+          "key": "LUG",
+          "la": "Kiswahili Lugha"
+        },
+        {
+          "key": "KUS",
+          "la": "Kiswahili Kusoma"
+        },
+        {
+          "key": "Jumla",
+          "la": "Kiswahili Jumla"
+        }
+      ],
+      "subject_type": "kiswahili"
+    }
+  ]
+}

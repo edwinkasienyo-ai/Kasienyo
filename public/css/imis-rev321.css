@@ -1,0 +1,1889 @@
+/* IMIS rev321 — portals, security hub, teacher profile, registry icons */
+
+.sec-users-hub__head {
+  margin-bottom: 0.65rem;
+}
+
+.sec-users-hub__head h3 {
+  margin: 0;
+}
+
+.sec-users-hub {
+  gap: 0.75rem;
+}
+
+.sec-users-hub__toolbar {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+}
+
+.sec-threat-inline-row,
+.sec-incident-inline-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.45rem 0.55rem;
+  margin: 0.5rem 0;
+}
+
+.sec-threat-inline-row .sec-inline-field,
+.sec-incident-inline-row .sec-inline-field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 8rem;
+}
+
+.sec-threat-inline-row .sec-inline-field--wide {
+  flex: 2 1 14rem;
+}
+
+.sec-threat-inline-row label,
+.sec-incident-inline-row label {
+  font-size: 10px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.sec-threat-inline-row input,
+.sec-threat-inline-row select,
+.sec-threat-inline-row textarea,
+.sec-incident-inline-row input,
+.sec-incident-inline-row select,
+.sec-incident-inline-row textarea {
+  min-height: 30px;
+  font-size: 11px;
+  padding: 4px 8px;
+}
+
+.sec-threat-actions-row,
+.sec-incident-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0.35rem 0 0.65rem;
+}
+
+.imis-sms-sections-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.55rem;
+  align-items: stretch;
+}
+
+.imis-sms-sections-row .imis-sec306-section {
+  margin: 0;
+  min-width: 0;
+}
+
+.imis-sms-sections-row .imis-sec306-section__title {
+  font-size: 0.78rem;
+}
+
+.institution-upgrade-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+  max-width: 100%;
+}
+
+.institution-upgrade-actions .ax-btn,
+.institution-upgrade-actions button {
+  flex: 0 1 auto;
+}
+
+.search-action-icon,
+.registry-row-actions .search-action-icon,
+.av-vacancy-db-actions .search-action-icon,
+.sec-users-hub .search-action-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 15px;
+  min-width: 15px;
+  width: 15px;
+  height: 15px;
+  padding: 0;
+  font-size: 8px;
+  line-height: 1;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.admission-av-hub .av-hub-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.av-hub-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.45rem 0.55rem;
+}
+
+.av-hub-field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+.av-hub-field span {
+  font-size: 10px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.av-hub-field select,
+.av-hub-field input {
+  min-height: 28px;
+  font-size: 11px;
+  padding: 3px 6px;
+}
+
+.av-hub-field--grow {
+  flex: 1 1 10rem;
+}
+
+.av-hub-field--icon {
+  align-self: flex-end;
+}
+
+.av-vacancy-db-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.av-vacancy-db-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+  padding: 6px 8px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.av-vacancy-db-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.65rem;
+  flex: 1 1 auto;
+  align-items: center;
+}
+
+.av-vacancy-db-cell {
+  display: inline-flex;
+  gap: 0.25rem;
+  align-items: baseline;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.av-vacancy-db-label {
+  font-weight: 600;
+  color: #64748b;
+}
+
+.av-vacancy-db-actions {
+  display: inline-flex;
+  gap: 0.15rem;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.vp-purpose-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.55rem;
+}
+
+.form-grid.form-grid--teacher-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.form-grid--teacher-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.form-grid--teacher-rows .teacher-profile-row {
+  display: grid;
+  gap: 0.35rem 0.5rem;
+  align-items: end;
+}
+
+.form-grid--teacher-rows .teacher-profile-row--5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.form-grid--teacher-rows .teacher-profile-row--6 {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.form-grid--teacher-rows .teacher-profile-row--one-line {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  align-items: start;
+  gap: 0.5rem 0.65rem;
+  overflow-x: visible;
+  width: 100%;
+}
+
+.form-grid--teacher-rows .teacher-profile-row--one-line .reg-field--profile-inline {
+  flex: unset;
+  min-width: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.form-grid--teacher-rows .reg-field--profile-inline label {
+  display: block;
+  font-size: 9px;
+  font-weight: 600;
+  color: #64748b;
+  margin-bottom: 0.12rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.form-grid--teacher-rows .reg-field--profile-inline input,
+.form-grid--teacher-rows .reg-field--profile-inline select,
+.form-grid--teacher-rows .reg-field--profile-inline textarea {
+  width: 100%;
+  font-size: 11px;
+  padding: 3px 5px;
+  min-height: 26px;
+}
+
+.form-grid--staff-inline .teacher-profile-row--one-line {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.35rem;
+  grid-column: 1 / -1;
+}
+
+.form-grid--staff-inline .teacher-profile-row--one-line .reg-field--profile-inline {
+  flex: 1 1 0;
+  min-width: 88px;
+}
+
+.form-grid--teacher-rows .teacher-profile-row--1 {
+  grid-template-columns: 1fr;
+}
+
+.form-grid--teacher-rows .teacher-profile-row--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.form-grid--teacher-rows .teacher-profile-row--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.form-grid--teacher-rows .teacher-profile-row--dense {
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+
+@media (max-width: 1200px) {
+  .form-grid--teacher-rows .teacher-profile-row--dense {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.imis-uph-bio-card {
+  border: 1px solid rgba(201, 162, 39, 0.35);
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  background: linear-gradient(180deg, #fffdf5, #fff8e7);
+}
+
+.imis-uph-bio-card__labels,
+.imis-uph-bio-card__values {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+  gap: 4px 8px;
+}
+
+.imis-uph-bio-card__labels span {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #92400e;
+}
+
+.imis-uph-bio-card__values span {
+  font-size: 11px;
+  color: #1e293b;
+  word-break: break-word;
+}
+
+.imis-uph-bio-card__actions {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 3px;
+  margin-top: 0;
+  align-items: center;
+}
+
+.imis-uph-output-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+
+.imis-uph-output-bar select {
+  font-size: 11px;
+  padding: 3px 6px;
+  min-width: 6.5rem;
+}
+
+.imis-uph-output-preview {
+  margin: 6px 0 10px;
+  padding: 6px 8px;
+  background: rgba(201, 162, 39, 0.08);
+  border-radius: 6px;
+}
+
+.imis-uph-db-table {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.imis-uph-db-grid {
+  display: grid;
+  grid-template-columns: 0.45fr 1.1fr 0.75fr 0.85fr 0.85fr 0.8fr 1fr minmax(118px, auto);
+  gap: 0.3rem 0.45rem;
+  align-items: center;
+}
+
+.imis-uph-db-grid--wide {
+  grid-template-columns: 0.4fr 1fr 0.7fr 0.75fr 0.75fr 0.75fr 1fr minmax(118px, auto);
+}
+
+.imis-uph-db-head {
+  padding: 0 6px 4px;
+  font-size: 9px;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(201, 162, 39, 0.35);
+}
+
+.imis-uph-db-head span:last-child {
+  text-align: right;
+}
+
+.imis-uph-db-row {
+  padding: 4px 6px;
+  border: 1px solid rgba(201, 162, 39, 0.25);
+  border-radius: 6px;
+  background: #fff;
+  font-size: 10px;
+}
+
+.imis-uph-db-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.08rem;
+  min-width: 0;
+}
+
+.imis-uph-db-cell .cell-lbl {
+  display: none;
+  font-size: 8px;
+  font-weight: 700;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+.imis-uph-db-cell .cell-val {
+  word-break: break-word;
+}
+
+.imis-uph-db-cell--actions {
+  align-items: flex-end;
+}
+
+.imis-uph-db-cell--actions .imis-uph-bio-actions {
+  margin-left: 0;
+  flex-wrap: nowrap;
+}
+
+.admission-register-output-bar {
+  margin: 8px 0 10px;
+  padding: 8px 10px;
+  border: 1px solid rgba(201, 162, 39, 0.3);
+  border-radius: 8px;
+  background: rgba(255, 253, 247, 0.95);
+}
+
+.admission-register-output-field label {
+  font-size: 10px;
+}
+
+.admission-register-output-hint {
+  flex: 1 1 100%;
+  margin: 0;
+}
+
+.imis-bio-kpi-grid--compact {
+  grid-template-columns: repeat(4, minmax(72px, 1fr));
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.imis-bio-kpi--compact {
+  padding: 4px 6px !important;
+}
+
+.imis-bio-kpi--compact .imis-vacancies-kpi__value {
+  font-size: 0.95rem !important;
+  line-height: 1.1;
+}
+
+.imis-bio-kpi--compact .imis-vacancies-kpi__label {
+  font-size: 0.62rem !important;
+}
+
+.imis-hub-inline-detail {
+  margin: 0 0 0.35rem;
+  padding: 8px 10px;
+  font-size: 10px;
+  background: #f8fafc;
+  border: 1px dashed rgba(37, 99, 235, 0.25);
+  border-radius: 0 0 6px 6px;
+  white-space: pre-wrap;
+  max-height: 220px;
+  overflow: auto;
+}
+
+.imis-hub-process-item-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 900px) {
+  .imis-uph-db-head {
+    display: none;
+  }
+
+  .imis-uph-db-grid,
+  .imis-uph-db-grid--wide {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .imis-uph-db-cell .cell-lbl {
+    display: block;
+  }
+
+  .imis-uph-db-cell--actions {
+    grid-column: 1 / -1;
+    align-items: flex-start;
+  }
+}
+
+.sec-cred-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sec-cred-section h4 {
+  margin: 0 0 0.35rem;
+  font-size: 0.95rem;
+}
+
+.sec-cred-username-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: nowrap;
+}
+
+.sec-cred-username-cell .sec-cred-edit-input {
+  flex: 1 1 8rem;
+  min-width: 6rem;
+  font-size: 11px;
+  padding: 3px 6px;
+}
+
+.admission-vacancy-hoi-panel {
+  border: 1px solid rgba(201, 162, 39, 0.4);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  background: #fffbeb;
+}
+
+.admission-portal-vacancy-alert {
+  animation: imis-vacancy-blink 1.1s ease-in-out infinite;
+  border: 2px solid #dc2626;
+  background: #fef2f2;
+  color: #991b1b;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+@keyframes imis-vacancy-blink {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.45);
+  }
+  50% {
+    opacity: 0.72;
+    box-shadow: 0 0 12px 2px rgba(220, 38, 38, 0.35);
+  }
+}
+
+.imis-bio-pending-panel.submodule-section-gold,
+#imisBiometricDashboard.submodule-section-gold {
+  border: 1px solid rgba(201, 162, 39, 0.45);
+  border-radius: 10px;
+  padding: 12px;
+  background: linear-gradient(180deg, #fffdf7 0%, #fff8e8 100%);
+}
+
+@media (max-width: 1100px) {
+  .imis-sms-sections-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .imis-sms-sections-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* v323 — gold hubs, portal doc rows, advertised vacancies */
+.imis-gold-hub.submodule-section-gold {
+  border: 1px solid rgba(201, 162, 39, 0.45);
+  border-radius: 10px;
+  padding: 12px;
+  background: linear-gradient(180deg, #fffdf7 0%, #fff8e8 100%);
+}
+
+.imis-gold-hub__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.45rem 0.55rem;
+  margin-bottom: 0.55rem;
+}
+
+.imis-gold-hub__table-wrap {
+  overflow-x: auto;
+}
+
+.imis-gold-hub__table {
+  font-size: 11px;
+}
+
+.imis-gold-process-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.imis-hub-process-table {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  width: 100%;
+}
+
+.imis-hub-process-grid {
+  display: grid;
+  grid-template-columns: 0.35fr 1.1fr 0.95fr 1.15fr 0.65fr 0.75fr 0.75fr minmax(118px, auto);
+  gap: 0.35rem 0.5rem;
+  align-items: end;
+}
+
+.imis-hub-process-grid--application {
+  grid-template-columns: 0.3fr 0.95fr 0.85fr 1fr 0.55fr 0.65fr 0.65fr minmax(280px, auto);
+}
+
+.imis-hub-process-actions--inline {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  max-width: 100%;
+  padding-bottom: 2px;
+}
+
+.imis-hub-process-actions--inline .search-action-icon {
+  flex: 0 0 auto;
+}
+
+.imis-hub-process-head {
+  padding: 0 8px 4px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  border-bottom: 1px solid rgba(201, 162, 39, 0.35);
+}
+
+.imis-hub-process-head span:last-child {
+  text-align: right;
+}
+
+.imis-hub-process-item {
+  padding: 6px 8px;
+  border: 1px solid rgba(201, 162, 39, 0.25);
+  border-radius: 6px;
+  background: #fff;
+  font-size: 11px;
+}
+
+.imis-hub-process-item.is-editing {
+  border-color: rgba(37, 99, 235, 0.45);
+  box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.12);
+}
+
+.imis-hub-process-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.imis-hub-process-cell .cell-lbl {
+  display: none;
+  font-size: 9px;
+  font-weight: 700;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+.imis-hub-process-cell .cell-val {
+  word-break: break-word;
+}
+
+.imis-hub-process-cell--actions {
+  align-items: flex-end;
+}
+
+.imis-hub-process-sub {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
+  margin-top: 0.35rem;
+  padding-top: 0.35rem;
+  border-top: 1px dashed rgba(201, 162, 39, 0.2);
+  font-size: 10px;
+  color: #475569;
+}
+
+.imis-hub-process-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.18rem;
+  flex-wrap: nowrap;
+}
+
+.imis-hub-process-actions .search-action-icon:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  filter: grayscale(0.4);
+}
+
+.imis-gold-process-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.55rem;
+  padding: 6px 8px;
+  border: 1px solid rgba(201, 162, 39, 0.25);
+  border-radius: 6px;
+  background: #fff;
+  font-size: 11px;
+}
+
+.imis-gold-process-row--wide .imis-gold-process-cell--docs {
+  flex: 1 1 100%;
+}
+
+.imis-gold-process-cell b {
+  color: #64748b;
+  font-weight: 600;
+  margin-right: 0.2rem;
+}
+
+.imis-gold-process-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  flex-wrap: nowrap;
+}
+
+@media (max-width: 900px) {
+  .imis-hub-process-head {
+    display: none;
+  }
+
+  .imis-hub-process-grid,
+  .imis-hub-process-grid--vacancy {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .imis-hub-process-cell .cell-lbl {
+    display: block;
+  }
+
+  .imis-hub-process-cell--actions {
+    grid-column: 1 / -1;
+    align-items: flex-start;
+  }
+
+  .imis-hub-process-actions {
+    flex-wrap: wrap;
+  }
+}
+
+.imis-doc-icon-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  margin-right: 0.35rem;
+}
+
+.vp-submission-fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.vp-submission-fieldset:disabled {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.vp-advertised-list {
+  margin-top: 0.25rem;
+}
+
+.vp-advertised-heading {
+  font-weight: 600;
+  color: #b91c1c;
+  margin: 0 0 0.35rem;
+  font-size: 0.9rem;
+}
+
+.vp-advertised-items {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: #dc2626;
+  font-weight: 600;
+}
+
+.vp-advertised-items li {
+  margin-bottom: 0.25rem;
+}
+
+.vp-advertised-empty {
+  color: #dc2626;
+  font-weight: 600;
+  margin: 0;
+}
+
+.vp-doc-upload-section {
+  margin-top: 1rem;
+}
+
+.vp-doc-row {
+  display: grid;
+  gap: 0.45rem;
+  margin-top: 0.45rem;
+}
+
+.vp-doc-row--7 {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.vp-doc-row--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.vp-doc-slot label {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 2px;
+}
+
+.vp-doc-slot input[type="file"] {
+  font-size: 10px;
+  max-width: 100%;
+}
+
+.vp-doc-remove {
+  display: inline-block;
+  margin-top: 2px;
+  font-size: 10px;
+  color: #b91c1c;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .vp-doc-row--7 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .vp-doc-row--3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.imis-demo-ssd-badge {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 2px 8px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #7a5a00;
+  background: rgba(201, 162, 39, 0.18);
+  border: 1px solid rgba(201, 162, 39, 0.45);
+  border-radius: 4px;
+}
+
+.imis-vacancies-demo-panel {
+  margin-bottom: 12px;
+}
+
+.imis-vacancies-demo-refs {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  margin-top: 8px;
+}
+
+.imis-vacancies-demo-refs dt {
+  font-weight: 700;
+}
+
+.imis-vacancies-demo-refs dd {
+  margin: 0;
+}
+
+.imis-standalone-kpi-grid {
+  margin-top: 8px;
+}
+
+/* Standalone service hubs — bright readable panels (laboratory, library, etc.) */
+.dashboard-page .form-area .imis-standalone-readable {
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%) !important;
+  color: #1e293b !important;
+  border: 1px solid rgba(15, 56, 96, 0.14) !important;
+  border-left: 5px solid var(--imis-gold, #d4af37) !important;
+  border-radius: 12px !important;
+  padding: 14px 16px !important;
+  box-shadow: 0 4px 18px rgba(15, 56, 96, 0.08) !important;
+}
+
+.dashboard-page .form-area .imis-standalone-readable :is(h3, h4) {
+  color: #0a2540 !important;
+}
+
+.dashboard-page .form-area .imis-standalone-readable .small-note,
+.dashboard-page .form-area .imis-standalone-readable .imis-standalone-demo-note {
+  color: #475569 !important;
+}
+
+.dashboard-page .form-area .imis-standalone-kpi-grid .imis-vacancies-kpi {
+  background: #ffffff !important;
+  border: 1px solid rgba(14, 116, 144, 0.22) !important;
+  box-shadow: 0 2px 10px rgba(15, 56, 96, 0.07) !important;
+  padding: 16px 12px !important;
+}
+
+.dashboard-page .form-area .imis-standalone-kpi-grid .imis-vacancies-kpi__value {
+  color: #0284c7 !important;
+  font-size: 1.85rem !important;
+  font-weight: 800 !important;
+  text-shadow: none !important;
+}
+
+.dashboard-page .form-area .imis-standalone-kpi-grid .imis-vacancies-kpi__label {
+  color: #334155 !important;
+  font-weight: 600 !important;
+  font-size: 0.84rem !important;
+}
+
+.imis-lab-lesson-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 10px 14px;
+  margin: 12px 0;
+}
+
+.imis-lab-lesson-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+  color: #334155;
+}
+
+.imis-lab-lesson-form label.imis-lab-field--wide {
+  grid-column: 1 / -1;
+}
+
+.imis-lab-receipt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.imis-lab-section-heading {
+  margin: 16px 0 8px;
+  color: #0a2540;
+  font-size: 0.95rem;
+}
+
+/* Laboratory Resource Management (rev336) */
+.imis-lab-readable {
+  background: #ffffff;
+  border: 1px solid #dbeafe;
+  border-radius: 10px;
+  padding: 16px 18px;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+}
+
+.imis-lab-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 10px 14px;
+  margin: 12px 0;
+  padding: 12px;
+  background: #f8fafc;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+.imis-lab-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+  color: #334155;
+}
+
+.imis-lab-form label.imis-lab-field--wide {
+  grid-column: 1 / -1;
+}
+
+.imis-lab-kpi-grid .imis-vacancies-kpi {
+  background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
+  border: 1px solid #bfdbfe;
+}
+
+.imis-lab-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.imis-lab-badge--green { background: #dcfce7; color: #166534; }
+.imis-lab-badge--amber { background: #fef3c7; color: #92400e; }
+.imis-lab-badge--red { background: #fee2e2; color: #991b1b; }
+.imis-lab-badge--cyan { background: #cffafe; color: #155e75; }
+
+.imis-lab-output-bar {
+  margin: 8px 0 12px;
+}
+
+.imis-lab-chart-section {
+  margin-top: 16px;
+}
+
+.imis-lab-category-chart__row {
+  display: grid;
+  grid-template-columns: 140px 1fr 40px;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 6px;
+  font-size: 0.84rem;
+}
+
+.imis-lab-category-chart__label {
+  color: #334155;
+  font-weight: 500;
+}
+
+.imis-lab-trend-fill,
+.imis-lab-chart-fill {
+  background: linear-gradient(90deg, #0891b2, #20b875);
+}
+
+.imis-lab-alerts {
+  margin: 12px 0 0;
+  padding-left: 20px;
+  color: #475569;
+}
+
+.imis-lab-alerts li {
+  margin-bottom: 6px;
+}
+
+.imis-lab-report-pre {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 14px;
+  white-space: pre-wrap;
+  font-size: 0.85rem;
+  color: #1e293b;
+}
+
+.imis-lab-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.imis-lab-table-wrap {
+  margin-top: 10px;
+}
+
+.imis-standalone-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 8px 12px;
+  margin: 12px 0;
+}
+
+.imis-standalone-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+}
+
+.imis-standalone-table-wrap {
+  overflow-x: auto;
+  margin-top: 12px;
+}
+
+.imis-standalone-toolbar .ax-btn--sm {
+  min-width: auto;
+}
+
+.imis-exam-submodule-note {
+  margin-top: 8px;
+  opacity: 0.9;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.search-inline-actions .search-action-icon,
+.registry-row-actions .search-action-icon,
+.registry-inline-actions .search-action-icon {
+  min-width: 16px !important;
+  min-height: 14px !important;
+  padding: 1px 3px !important;
+  font-size: 8px !important;
+  line-height: 1 !important;
+}
+
+.imis-uph-output-bar--inline {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.imis-uph-output-bar--inline select {
+  font-size: 10px;
+  padding: 2px 5px;
+  min-width: 5.5rem;
+}
+
+.imis-uph-bio-actions--xs .search-action-icon,
+.imis-icon--xs.search-action-icon {
+  min-width: 16px !important;
+  min-height: 14px !important;
+  padding: 1px 3px !important;
+  font-size: 8px !important;
+}
+
+.admission-register-output-bar {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.admission-register-output-bar .reg-field {
+  margin: 0;
+}
+
+.la-allocation-body.hidden {
+  display: none !important;
+}
+
+.la-type-picker select {
+  max-width: 280px;
+}
+
+.la-type-tabs--compact {
+  display: none !important;
+}
+
+.imis-uph-header-row--database {
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.imis-uph-header-row--database h3 {
+  margin: 0;
+  flex: 0 1 auto;
+}
+
+@media (max-width: 900px) {
+  .imis-uph-output-bar--inline {
+    flex-wrap: wrap;
+  }
+
+  .form-grid--teacher-rows .teacher-profile-row--5,
+  .form-grid--teacher-rows .teacher-profile-row--6 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Attendance Ecosystem (rev334) */
+.imis-attendance-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: flex-end;
+  margin: 8px 0 12px;
+}
+
+.imis-attendance-filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+}
+
+.imis-attendance-output-bar {
+  margin-bottom: 8px;
+}
+
+.imis-attendance-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.imis-attendance-badge--green { background: #dcfce7; color: #166534; }
+.imis-attendance-badge--amber { background: #fef3c7; color: #92400e; }
+.imis-attendance-badge--red { background: #fee2e2; color: #991b1b; }
+.imis-attendance-badge--cyan { background: #cffafe; color: #155e75; }
+
+.imis-attendance-thumb {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.imis-attendance-thumb--placeholder {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #e2e8f0;
+  font-size: 0.85rem;
+}
+
+.imis-attendance-donut-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.imis-attendance-donut {
+  width: 120px;
+  height: 120px;
+}
+
+.imis-attendance-donut-legend__item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+  font-size: 0.85rem;
+}
+
+.imis-attendance-donut-legend__swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.imis-attendance-alerts {
+  margin: 12px 0 0;
+  padding-left: 1.2rem;
+  font-size: 0.88rem;
+}
+
+.imis-attendance-alerts li {
+  margin-bottom: 4px;
+}
+
+/* Staff Workforce Management (rev338) */
+.imis-swm-readable {
+  background: var(--card-bg, #fff);
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+
+.imis-swm-kpi-grid {
+  margin-bottom: 12px;
+}
+
+.imis-swm-toolbar .ax-btn i {
+  margin-right: 4px;
+}
+
+.imis-swm-output-bar {
+  margin: 8px 0 10px;
+}
+
+.imis-swm-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  align-items: flex-end;
+  margin: 8px 0 10px;
+}
+
+.imis-swm-filters label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.82rem;
+  gap: 2px;
+}
+
+.imis-swm-clock-form {
+  margin-bottom: 10px;
+}
+
+.imis-swm-clock-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 8px;
+}
+
+.imis-swm-clock-row label {
+  flex: 1 1 140px;
+  display: flex;
+  flex-direction: column;
+  font-size: 0.82rem;
+  gap: 2px;
+}
+
+.imis-swm-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.imis-swm-badge--green { background: #dcfce7; color: #166534; }
+.imis-swm-badge--amber { background: #fef3c7; color: #92400e; }
+.imis-swm-badge--red { background: #fee2e2; color: #991b1b; }
+.imis-swm-badge--cyan { background: #cffafe; color: #155e75; }
+
+.imis-swm-trend-fill {
+  background: linear-gradient(90deg, #0891b2, #20b875);
+}
+
+.imis-swm-table-wrap {
+  overflow-x: auto;
+}
+
+.imis-swm-corr-form textarea {
+  min-height: 60px;
+}
+
+/* Learner Attendance Management (rev339) — bright compact panels */
+.imis-lam-readable {
+  background: linear-gradient(135deg, #f0fdf4 0%, #ecfeff 55%, #fff 100%);
+  border-radius: 8px;
+  padding: 12px 16px;
+  border: 1px solid #a7f3d0;
+}
+
+.imis-lam-panel-header {
+  background: linear-gradient(90deg, #059669, #0891b2);
+  color: #fff;
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+}
+
+.imis-lam-panel-header h3,
+.imis-lam-panel-header .small-note {
+  color: #fff;
+}
+
+.imis-lam-kpi-grid {
+  margin-bottom: 12px;
+}
+
+.imis-lam-kpi {
+  background: #fff;
+  border: 1px solid #6ee7b7;
+  border-radius: 6px;
+}
+
+.imis-lam-toolbar .ax-btn i {
+  margin-right: 4px;
+}
+
+.imis-lam-output-bar {
+  margin: 8px 0 10px;
+}
+
+.imis-lam-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  align-items: flex-end;
+  margin: 8px 0 10px;
+}
+
+.imis-lam-filters label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.82rem;
+}
+
+.imis-lam-clock-form {
+  margin: 10px 0;
+  padding: 10px;
+  background: #fff;
+  border-radius: 6px;
+  border: 1px solid #99f6e4;
+}
+
+.imis-lam-clock-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.imis-lam-clock-row label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.82rem;
+}
+
+.imis-lam-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.imis-lam-badge--green { background: #dcfce7; color: #166534; }
+.imis-lam-badge--amber { background: #fef3c7; color: #92400e; }
+.imis-lam-badge--red { background: #fee2e2; color: #991b1b; }
+.imis-lam-badge--cyan { background: #cffafe; color: #155e75; }
+
+.imis-lam-trend-fill {
+  background: linear-gradient(90deg, #059669, #06b6d4);
+}
+
+.imis-lam-table-wrap {
+  overflow-x: auto;
+}
+
+.imis-lam-photo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.imis-lam-photo--placeholder {
+  background: linear-gradient(135deg, #34d399, #22d3ee);
+  color: #fff;
+}
+
+.imis-lam-card {
+  border-left: 4px solid #10b981;
+}
+
+.imis-lam-section {
+  margin-top: 12px;
+  padding: 10px;
+  background: #fff;
+  border-radius: 6px;
+  border: 1px solid #a7f3d0;
+}
+
+.imis-lam-corr-form textarea {
+  min-height: 60px;
+}
+
+/* Professional Documents Engine (rev337) */
+.imis-pd-readable {
+  background: var(--card-bg, #fff);
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+
+.imis-pd-filters--compact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  align-items: flex-end;
+  margin: 8px 0 10px;
+}
+
+.imis-pd-filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.78rem;
+  min-width: 0;
+}
+
+.imis-pd-filter-field span {
+  color: #475569;
+  font-weight: 600;
+}
+
+.imis-pd-filter-field select,
+.imis-pd-filter-field input {
+  font-size: 0.78rem;
+  padding: 3px 6px;
+  min-width: 6.5rem;
+  max-width: 11rem;
+}
+
+.imis-pd-gen-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 10px;
+}
+
+.imis-pd-kpi-grid .imis-vacancies-kpi {
+  min-height: 72px;
+}
+
+.imis-pd-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.imis-pd-badge--green { background: #dcfce7; color: #166534; }
+.imis-pd-badge--amber { background: #fef3c7; color: #92400e; }
+.imis-pd-badge--red { background: #fee2e2; color: #991b1b; }
+.imis-pd-badge--cyan { background: #cffafe; color: #155e75; }
+
+.imis-pd-icon-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  align-items: center;
+}
+
+.imis-pd-icon-action {
+  cursor: pointer;
+}
+
+.imis-pd-table-wrap {
+  margin-top: 10px;
+}
+
+.imis-pd-alerts {
+  margin: 8px 0 12px;
+  padding-left: 1.2rem;
+  font-size: 0.88rem;
+}
+
+.imis-pd-alerts li {
+  margin-bottom: 4px;
+}
+
+.imis-pd-report-pre {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 10px;
+  font-size: 0.82rem;
+  white-space: pre-wrap;
+  max-height: 240px;
+  overflow: auto;
+}
+
+.imis-pd-trend-fill {
+  background: linear-gradient(90deg, #0891b2, #06b6d4);
+}
+
+.imis-pd-viewer-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 12000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.imis-pd-viewer-modal.hidden {
+  display: none !important;
+}
+
+.imis-pd-viewer-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+}
+
+.imis-pd-viewer-modal__panel {
+  position: relative;
+  width: min(960px, 94vw);
+  height: min(86vh, 900px);
+  background: #fff;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+.imis-pd-viewer-modal__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.imis-pd-viewer-modal__actions {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.imis-pd-viewer-modal__body {
+  flex: 1;
+  overflow: auto;
+  padding: 8px;
+  background: #f1f5f9;
+}
+
+.imis-pd-viewer-modal__body iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 480px;
+  border: 0;
+  background: #fff;
+  transform-origin: top center;
+}
+
+/* IMIS Enterprise Dashboard + Module Gap Hub (rev340) */
+.imis-enterprise-dashboard--compact {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.imis-ent-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+}
+
+.imis-ent-kpi {
+  background: linear-gradient(135deg, #f8fafc 0%, #fff 100%);
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.imis-ent-kpi span {
+  font-size: 0.72rem;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.imis-ent-kpi strong {
+  font-size: 1.05rem;
+  color: #0f172a;
+}
+
+.imis-ent-kpi--cyan { border-left: 3px solid #0ea5e9; }
+.imis-ent-kpi--indigo { border-left: 3px solid #6366f1; }
+.imis-ent-kpi--green { border-left: 3px solid #22c55e; }
+.imis-ent-kpi--amber { border-left: 3px solid #f59e0b; }
+.imis-ent-kpi--emerald { border-left: 3px solid #10b981; }
+.imis-ent-kpi--rose { border-left: 3px solid #f43f5e; }
+
+.imis-ent-row {
+  display: grid;
+  gap: 8px;
+}
+
+.imis-ent-row--health-links {
+  grid-template-columns: 1.2fr 1fr 1fr;
+}
+
+.imis-ent-row--donuts {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.imis-ent-row--trends {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.imis-ent-panel {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 10px 12px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.imis-ent-panel h4 {
+  margin: 0 0 8px;
+  font-size: 0.88rem;
+  color: #0f172a;
+}
+
+.imis-ent-health-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.imis-ent-health-row {
+  display: grid;
+  grid-template-columns: 72px 1fr 28px;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+}
+
+.imis-ent-bar {
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.imis-ent-bar i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #22c55e, #10b981);
+  border-radius: inherit;
+}
+
+.imis-ent-bar--warn i {
+  background: linear-gradient(90deg, #f59e0b, #ef4444);
+}
+
+.imis-ent-quick-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.imis-ent-alerts {
+  margin: 0;
+  padding-left: 1rem;
+  font-size: 0.8rem;
+}
+
+.imis-ent-alert--warn { color: #b45309; }
+.imis-ent-alert--info { color: #0369a1; }
+.imis-ent-alert--ok { color: #15803d; }
+
+.imis-ent-donut-host {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  margin: 0 auto 8px;
+}
+
+.imis-ent-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.74rem;
+}
+
+.imis-ent-legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 3px;
+}
+
+.imis-ent-legend i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.imis-ent-legend strong {
+  margin-left: auto;
+}
+
+.imis-ent-trend-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 72px;
+}
+
+.imis-ent-trend-bar {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+.imis-ent-trend-bar i {
+  display: block;
+  width: 100%;
+  border-radius: 3px 3px 0 0;
+  min-height: 4px;
+}
+
+.imis-ent-trend-bar span {
+  font-size: 0.62rem;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+.imis-gap-readable,
+.imis-gap-kpi-grid {
+  background: #fff;
+  border-radius: 8px;
+}
+
+.imis-gap-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.imis-gap-kpi {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 8px;
+  text-align: center;
+}
+
+.imis-gap-kpi__value {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.imis-gap-kpi__label {
+  font-size: 0.72rem;
+  color: #64748b;
+}
+
+.imis-gap-demo-tag {
+  color: #b45309;
+  font-weight: 600;
+}
+
+.imis-gap-table-wrap {
+  margin-top: 8px;
+  overflow-x: auto;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 8px;
+}
+
+.imis-gap-readable .dashboard-table td,
+.imis-gap-readable .dashboard-table th {
+  color: #1e293b;
+}
+
+@media (max-width: 1100px) {
+  .imis-ent-row--health-links,
+  .imis-ent-row--donuts,
+  .imis-ent-row--trends {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .imis-ent-row--health-links,
+  .imis-ent-row--donuts,
+  .imis-ent-row--trends {
+    grid-template-columns: 1fr;
+  }
+}

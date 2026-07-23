@@ -1,0 +1,83 @@
+config:
+  target: "https://www.theimis.com"
+  phases:
+    - duration: 20
+      arrivalRate: 2
+      name: "Stage 2 concurrent"
+    - duration: 20
+      arrivalRate: 10
+      name: "Stage 10 concurrent"
+    - duration: 30
+      arrivalRate: 50
+      name: "Stage 50 concurrent"
+    - duration: 40
+      arrivalRate: 100
+      name: "Stage 100 concurrent"
+    - duration: 50
+      arrivalRate: 200
+      name: "Stage 200 concurrent"
+    - duration: 60
+      arrivalRate: 300
+      name: "Stage 300 concurrent"
+  defaults:
+    headers:
+      Content-Type: "application/json"
+scenarios:
+  - name: "Health check"
+    weight: 4
+    flow:
+      - get:
+          url: "/api/health"
+          expect:
+            - statusCode: 200
+  - name: "Login page assets"
+    weight: 2
+    flow:
+      - get:
+          url: "/api/build-info"
+      - get:
+          url: "/api/public/auth-config"
+  - name: "CSRF + login probe"
+    weight: 2
+    flow:
+      - get:
+          url: "/api/csrf-token"
+      - post:
+          url: "/api/auth/login"
+          json:
+            username: "invalid_probe_user"
+            password: "invalid"
+            portal_role: "TEACHER"
+            institution_code: "901/SS/001"
+          expect:
+            - statusCode:
+                - 400
+                - 401
+  - name: "Demo teacher login + health"
+    weight: 1
+    flow:
+      - get:
+          url: "/api/csrf-token"
+          capture:
+            - json: "$.csrfToken"
+              as: csrf
+      - post:
+          url: "/api/auth/login"
+          headers:
+            X-CSRF-Token: "{{ csrf }}"
+          json:
+            username: "t1.ss"
+            password: "Demo@2026"
+            portal_role: "TEACHER"
+            institution_code: "901/SS/001"
+          capture:
+            - json: "$.token"
+              as: token
+          expect:
+            - statusCode: 200
+      - get:
+          url: "/api/dashboard/teacher/overview"
+          headers:
+            Authorization: "Bearer {{ token }}"
+          expect:
+            - statusCode: 200

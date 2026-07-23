@@ -1,5 +1,17 @@
 node_modules/
 .env
+.env.production
+imis-rev134-deploy.zip
 npm-debug.log*
 uploads/*
 !.gitkeep
+storage/uploads/*
+!storage/uploads/.gitkeep
+storage/temp/*
+!storage/temp/.gitkeep
+storage/cache/*
+!storage/cache/.gitkeep
+logs/**/*.log
+!logs/**/.gitkeep
+data/exam-engine/*
+!data/exam-engine/.gitkeep

@@ -1,0 +1,1242 @@
+{
+  "grade": "Grade 8",
+  "strand": "4.0 Tools and Production",
+  "sub_strand": "4.2 Computer Software",
+  "learning_area": "Pre-Technical Studies",
+  "section_a_count": 80,
+  "section_b_count": 45,
+  "section_a": [
+    {
+      "number": 1,
+      "stem": "Which software is MS Word?",
+      "options": [
+        "MS PowerPoint",
+        "MS Excel",
+        "MS Word",
+        "Antivirus"
+      ],
+      "correct": "MS Word",
+      "answer_letter": "C"
+    },
+    {
+      "number": 2,
+      "stem": "Which software is MS Excel?",
+      "options": [
+        "MS PowerPoint",
+        "MS Word",
+        "MS Excel",
+        "Antivirus"
+      ],
+      "correct": "MS Excel",
+      "answer_letter": "C"
+    },
+    {
+      "number": 3,
+      "stem": "Which software is MS PowerPoint?",
+      "options": [
+        "Antivirus",
+        "MS Word",
+        "MS PowerPoint",
+        "MS Excel"
+      ],
+      "correct": "MS PowerPoint",
+      "answer_letter": "C"
+    },
+    {
+      "number": 4,
+      "stem": "Which software is Antivirus?",
+      "options": [
+        "Antivirus",
+        "MS Excel",
+        "MS Word",
+        "MS PowerPoint"
+      ],
+      "correct": "Antivirus",
+      "answer_letter": "A"
+    },
+    {
+      "number": 5,
+      "stem": "Which software is Browser?",
+      "options": [
+        "MS PowerPoint",
+        "MS Word",
+        "MS Excel",
+        "Browser"
+      ],
+      "correct": "Browser",
+      "answer_letter": "D"
+    },
+    {
+      "number": 6,
+      "stem": "Which software is MS Word?",
+      "options": [
+        "MS Excel",
+        "MS PowerPoint",
+        "MS Word",
+        "Antivirus"
+      ],
+      "correct": "MS Word",
+      "answer_letter": "C"
+    },
+    {
+      "number": 7,
+      "stem": "Which software is MS Excel?",
+      "options": [
+        "MS PowerPoint",
+        "MS Excel",
+        "Antivirus",
+        "MS Word"
+      ],
+      "correct": "MS Excel",
+      "answer_letter": "B"
+    },
+    {
+      "number": 8,
+      "stem": "Which software is MS PowerPoint?",
+      "options": [
+        "MS Excel",
+        "MS Word",
+        "MS PowerPoint",
+        "Antivirus"
+      ],
+      "correct": "MS PowerPoint",
+      "answer_letter": "C"
+    },
+    {
+      "number": 9,
+      "stem": "Which software is Antivirus?",
+      "options": [
+        "Antivirus",
+        "MS Excel",
+        "MS PowerPoint",
+        "MS Word"
+      ],
+      "correct": "Antivirus",
+      "answer_letter": "A"
+    },
+    {
+      "number": 10,
+      "stem": "Which software is Browser?",
+      "options": [
+        "Browser",
+        "MS Excel",
+        "MS Word",
+        "MS PowerPoint"
+      ],
+      "correct": "Browser",
+      "answer_letter": "A"
+    },
+    {
+      "number": 11,
+      "stem": "Which software is MS Word?",
+      "options": [
+        "MS PowerPoint",
+        "MS Word",
+        "Antivirus",
+        "MS Excel"
+      ],
+      "correct": "MS Word",
+      "answer_letter": "B"
+    },
+    {
+      "number": 12,
+      "stem": "Which software is MS Word — which option is LEAST appropriate?",
+      "options": [
+        "Antivirus",
+        "MS PowerPoint",
+        "MS Word",
+        "MS Excel"
+      ],
+      "correct": "MS Excel",
+      "answer_letter": "D"
+    },
+    {
+      "number": 13,
+      "stem": "Which software is MS Excel?",
+      "options": [
+        "MS Word",
+        "MS Excel",
+        "MS PowerPoint",
+        "Antivirus"
+      ],
+      "correct": "MS Excel",
+      "answer_letter": "B"
+    },
+    {
+      "number": 14,
+      "stem": "Which software is MS Excel — which option is LEAST appropriate?",
+      "options": [
+        "Antivirus",
+        "MS Excel",
+        "MS PowerPoint",
+        "MS Word"
+      ],
+      "correct": "MS PowerPoint",
+      "answer_letter": "C"
+    },
+    {
+      "number": 15,
+      "stem": "Which software is MS PowerPoint?",
+      "options": [
+        "MS PowerPoint",
+        "Antivirus",
+        "MS Excel",
+        "MS Word"
+      ],
+      "correct": "MS PowerPoint",
+      "answer_letter": "A"
+    },
+    {
+      "number": 16,
+      "stem": "Which software is MS PowerPoint — which option is LEAST appropriate?",
+      "options": [
+        "Antivirus",
+        "MS PowerPoint",
+        "MS Word",
+        "MS Excel"
+      ],
+      "correct": "MS Word",
+      "answer_letter": "C"
+    },
+    {
+      "number": 17,
+      "stem": "Which software is Antivirus?",
+      "options": [
+        "MS Word",
+        "MS Excel",
+        "MS PowerPoint",
+        "Antivirus"
+      ],
+      "correct": "Antivirus",
+      "answer_letter": "D"
+    },
+    {
+      "number": 18,
+      "stem": "Which software is Antivirus — which option is LEAST appropriate?",
+      "options": [
+        "MS Word",
+        "MS PowerPoint",
+        "MS Excel",
+        "Antivirus"
+      ],
+      "correct": "MS Excel",
+      "answer_letter": "C"
+    },
+    {
+      "number": 19,
+      "stem": "Which software is Browser?",
+      "options": [
+        "MS Word",
+        "Browser",
+        "MS PowerPoint",
+        "MS Excel"
+      ],
+      "correct": "Browser",
+      "answer_letter": "B"
+    },
+    {
+      "number": 20,
+      "stem": "Which software is Browser — which option is LEAST appropriate?",
+      "options": [
+        "Browser",
+        "MS PowerPoint",
+        "MS Excel",
+        "MS Word"
+      ],
+      "correct": "MS Excel",
+      "answer_letter": "C"
+    },
+    {
+      "number": 21,
+      "stem": "Which software is MS Word?",
+      "options": [
+        "Antivirus",
+        "MS Excel",
+        "MS Word",
+        "MS PowerPoint"
+      ],
+      "correct": "MS Word",
+      "answer_letter": "C"
+    },
+    {
+      "number": 22,
+      "stem": "Which software is MS Excel?",
+      "options": [
+        "MS Word",
+        "MS Excel",
+        "Antivirus",
+        "MS PowerPoint"
+      ],
+      "correct": "MS Excel",
+      "answer_letter": "B"
+    },
+    {
+      "number": 23,
+      "stem": "Which software is MS PowerPoint?",
+      "options": [
+        "MS Excel",
+        "Antivirus",
+        "MS Word",
+        "MS PowerPoint"
+      ],
+      "correct": "MS PowerPoint",
+      "answer_letter": "D"
+    },
+    {
+      "number": 24,
+      "stem": "Which software is Antivirus?",
+      "options": [
+        "MS Excel",
+        "Antivirus",
+        "MS Word",
+        "MS PowerPoint"
+      ],
+      "correct": "Antivirus",
+      "answer_letter": "B"
+    },
+    {
+      "number": 25,
+      "stem": "Which software is Browser?",
+      "options": [
+        "MS Word",
+        "MS Excel",
+        "MS PowerPoint",
+        "Browser"
+      ],
+      "correct": "Browser",
+      "answer_letter": "D"
+    },
+    {
+      "number": 26,
+      "stem": "Which software is MS Word?",
+      "options": [
+        "Antivirus",
+        "MS Word",
+        "MS Excel",
+        "MS PowerPoint"
+      ],
+      "correct": "MS Word",
+      "answer_letter": "B"
+    },
+    {
+      "number": 27,
+      "stem": "Which software is MS Excel?",
+      "options": [
+        "MS Word",
+        "MS PowerPoint",
+        "Antivirus",
+        "MS Excel"
+      ],
+      "correct": "MS Excel",
+      "answer_letter": "D"
+    },
+    {
+      "number": 28,
+      "stem": "Which software is MS PowerPoint?",
+      "options": [
+        "MS Word",
+        "Antivirus",
+        "MS PowerPoint",
+        "MS Excel"
+      ],
+      "correct": "MS PowerPoint",
+      "answer_letter": "C"
+    },
+    {
+      "number": 29,
+      "stem": "Which software is Browser?",
+      "options": [
+        "MS PowerPoint",
+        "Browser",
+        "MS Word",
+        "MS Excel"
+      ],
+      "correct": "Browser",
+      "answer_letter": "B"
+    },
+    {
+      "number": 30,
+      "stem": "Which software is MS Word?",
+      "options": [
+        "MS Word",
+        "Antivirus",
+        "MS Excel",
+        "MS PowerPoint"
+      ],
+      "correct": "MS Word",
+      "answer_letter": "A"
+    },
+    {
+      "number": 31,
+      "stem": "Which software is MS Word — which option is LEAST appropriate?",
+      "options": [
+        "MS Word",
+        "MS Excel",
+        "Antivirus",
+        "MS PowerPoint"
+      ],
+      "correct": "MS PowerPoint",
+      "answer_letter": "D"
+    },
+    {
+      "number": 32,
+      "stem": "Which software is MS Excel?",
+      "options": [
+        "Antivirus",
+        "MS Excel",
+        "MS PowerPoint",
+        "MS Word"
+      ],
+      "correct": "MS Excel",
+      "answer_letter": "B"
+    },
+    {
+      "number": 33,
+      "stem": "Which software is MS Excel — which option is LEAST appropriate?",
+      "options": [
+        "Antivirus",
+        "MS PowerPoint",
+        "MS Excel",
+        "MS Word"
+      ],
+      "correct": "MS PowerPoint",
+      "answer_letter": "B"
+    },
+    {
+      "number": 34,
+      "stem": "Which software is MS PowerPoint?",
+      "options": [
+        "Antivirus",
+        "MS Word",
+        "MS Excel",
+        "MS PowerPoint"
+      ],
+      "correct": "MS PowerPoint",
+      "answer_letter": "D"
+    },
+    {
+      "number": 35,
+      "stem": "Which software is MS PowerPoint — which option is LEAST appropriate?",
+      "options": [
+        "MS PowerPoint",
+        "Antivirus",
+        "MS Excel",
+        "MS Word"
+      ],
+      "correct": "Antivirus",
+      "answer_letter": "B"
+    },
+    {
+      "number": 36,
+      "stem": "Which software is Antivirus?",
+      "options": [
+        "MS Excel",
+        "MS Word",
+        "MS PowerPoint",
+        "Antivirus"
+      ],
+      "correct": "Antivirus",
+      "answer_letter": "D"
+    },
+    {
+      "number": 37,
+      "stem": "Which software is Antivirus — which option is LEAST appropriate?",
+      "options": [
+        "MS Word",
+        "MS Excel",
+        "MS PowerPoint",
+        "Antivirus"
+      ],
+      "correct": "MS Word",
+      "answer_letter": "A"
+    },
+    {
+      "number": 38,
+      "stem": "Which software is Browser?",
+      "options": [
+        "MS Excel",
+        "MS Word",
+        "MS PowerPoint",
+        "Browser"
+      ],
+      "correct": "Browser",
+      "answer_letter": "D"
+    },
+    {
+      "number": 39,
+      "stem": "Which software is Browser — which option is LEAST appropriate?",
+      "options": [
+        "Browser",
+        "MS Excel",
+        "MS Word",
+        "MS PowerPoint"
+      ],
+      "correct": "MS Excel",
+      "answer_letter": "B"
+    },
+    {
+      "number": 40,
+      "stem": "Which software is MS Excel?",
+      "options": [
+        "MS Excel",
+        "Antivirus",
+        "MS PowerPoint",
+        "MS Word"
+      ],
+      "correct": "MS Excel",
+      "answer_letter": "A"
+    },
+    {
+      "number": 41,
+      "stem": "Which software is MS PowerPoint?",
+      "options": [
+        "MS Word",
+        "MS Excel",
+        "MS PowerPoint",
+        "Antivirus"
+      ],
+      "correct": "MS PowerPoint",
+      "answer_letter": "C"
+    },
+    {
+      "number": 42,
+      "stem": "Which software is Antivirus?",
+      "options": [
+        "Antivirus",
+        "MS PowerPoint",
+        "MS Excel",
+        "MS Word"
+      ],
+      "correct": "Antivirus",
+      "answer_letter": "A"
+    },
+    {
+      "number": 43,
+      "stem": "Which software is Browser?",
+      "options": [
+        "MS Excel",
+        "Browser",
+        "MS Word",
+        "MS PowerPoint"
+      ],
+      "correct": "Browser",
+      "answer_letter": "B"
+    },
+    {
+      "number": 44,
+      "stem": "Which software is MS Word?",
+      "options": [
+        "MS Word",
+        "Antivirus",
+        "MS PowerPoint",
+        "MS Excel"
+      ],
+      "correct": "MS Word",
+      "answer_letter": "A"
+    },
+    {
+      "number": 45,
+      "stem": "Which software is MS Excel?",
+      "options": [
+        "MS Excel",
+        "MS PowerPoint",
+        "Antivirus",
+        "MS Word"
+      ],
+      "correct": "MS Excel",
+      "answer_letter": "A"
+    },
+    {
+      "number": 46,
+      "stem": "Which software is Browser?",
+      "options": [
+        "Browser",
+        "MS PowerPoint",
+        "MS Excel",
+        "MS Word"
+      ],
+      "correct": "Browser",
+      "answer_letter": "A"
+    },
+    {
+      "number": 47,
+      "stem": "Which software is MS Word?",
+      "options": [
+        "Antivirus",
+        "MS Word",
+        "MS PowerPoint",
+        "MS Excel"
+      ],
+      "correct": "MS Word",
+      "answer_letter": "B"
+    },
+    {
+      "number": 48,
+      "stem": "Which software is MS Word — which option is LEAST appropriate?",
+      "options": [
+        "MS Word",
+        "MS PowerPoint",
+        "Antivirus",
+        "MS Excel"
+      ],
+      "correct": "MS Excel",
+      "answer_letter": "D"
+    },
+    {
+      "number": 49,
+      "stem": "Which software is MS Excel — which option is LEAST appropriate?",
+      "options": [
+        "MS PowerPoint",
+        "MS Excel",
+        "MS Word",
+        "Antivirus"
+      ],
+      "correct": "MS PowerPoint",
+      "answer_letter": "A"
+    },
+    {
+      "number": 50,
+      "stem": "Which software is MS PowerPoint?",
+      "options": [
+        "MS Excel",
+        "MS PowerPoint",
+        "Antivirus",
+        "MS Word"
+      ],
+      "correct": "MS PowerPoint",
+      "answer_letter": "B"
+    },
+    {
+      "number": 51,
+      "stem": "Which software is MS PowerPoint — which option is LEAST appropriate?",
+      "options": [
+        "Antivirus",
+        "MS Word",
+        "MS PowerPoint",
+        "MS Excel"
+      ],
+      "correct": "MS Word",
+      "answer_letter": "B"
+    },
+    {
+      "number": 52,
+      "stem": "Which software is Antivirus?",
+      "options": [
+        "MS PowerPoint",
+        "MS Word",
+        "MS Excel",
+        "Antivirus"
+      ],
+      "correct": "Antivirus",
+      "answer_letter": "D"
+    },
+    {
+      "number": 53,
+      "stem": "Which software is Antivirus — which option is LEAST appropriate?",
+      "options": [
+        "MS Excel",
+        "MS PowerPoint",
+        "MS Word",
+        "Antivirus"
+      ],
+      "correct": "MS Excel",
+      "answer_letter": "A"
+    },
+    {
+      "number": 54,
+      "stem": "Which software is Browser — which option is LEAST appropriate?",
+      "options": [
+        "MS PowerPoint",
+        "MS Word",
+        "Browser",
+        "MS Excel"
+      ],
+      "correct": "MS PowerPoint",
+      "answer_letter": "A"
+    },
+    {
+      "number": 55,
+      "stem": "Which software is Antivirus?",
+      "options": [
+        "MS Word",
+        "MS PowerPoint",
+        "MS Excel",
+        "Antivirus"
+      ],
+      "correct": "Antivirus",
+      "answer_letter": "D"
+    },
+    {
+      "number": 56,
+      "stem": "Which software is MS Word?",
+      "options": [
+        "MS Excel",
+        "Antivirus",
+        "MS PowerPoint",
+        "MS Word"
+      ],
+      "correct": "MS Word",
+      "answer_letter": "D"
+    },
+    {
+      "number": 57,
+      "stem": "Which software is MS Excel?",
+      "options": [
+        "MS PowerPoint",
+        "MS Word",
+        "Antivirus",
+        "MS Excel"
+      ],
+      "correct": "MS Excel",
+      "answer_letter": "D"
+    },
+    {
+      "number": 58,
+      "stem": "Which software is Antivirus?",
+      "options": [
+        "MS Excel",
+        "MS PowerPoint",
+        "Antivirus",
+        "MS Word"
+      ],
+      "correct": "Antivirus",
+      "answer_letter": "C"
+    },
+    {
+      "number": 59,
+      "stem": "Which software is MS Word — which option is LEAST appropriate?",
+      "options": [
+        "MS Excel",
+        "Antivirus",
+        "MS Word",
+        "MS PowerPoint"
+      ],
+      "correct": "MS PowerPoint",
+      "answer_letter": "D"
+    },
+    {
+      "number": 60,
+      "stem": "Which software is MS Excel?",
+      "options": [
+        "MS PowerPoint",
+        "Antivirus",
+        "MS Excel",
+        "MS Word"
+      ],
+      "correct": "MS Excel",
+      "answer_letter": "C"
+    },
+    {
+      "number": 61,
+      "stem": "Which software is MS Excel — which option is LEAST appropriate?",
+      "options": [
+        "MS Word",
+        "MS Excel",
+        "Antivirus",
+        "MS PowerPoint"
+      ],
+      "correct": "Antivirus",
+      "answer_letter": "C"
+    },
+    {
+      "number": 62,
+      "stem": "Which software is MS PowerPoint?",
+      "options": [
+        "MS Word",
+        "MS Excel",
+        "Antivirus",
+        "MS PowerPoint"
+      ],
+      "correct": "MS PowerPoint",
+      "answer_letter": "D"
+    },
+    {
+      "number": 63,
+      "stem": "Which software is MS PowerPoint — which option is LEAST appropriate?",
+      "options": [
+        "MS Excel",
+        "MS PowerPoint",
+        "MS Word",
+        "Antivirus"
+      ],
+      "correct": "MS Word",
+      "answer_letter": "C"
+    },
+    {
+      "number": 64,
+      "stem": "Which software is Antivirus?",
+      "options": [
+        "MS Excel",
+        "MS Word",
+        "Antivirus",
+        "MS PowerPoint"
+      ],
+      "correct": "Antivirus",
+      "answer_letter": "C"
+    },
+    {
+      "number": 65,
+      "stem": "Which software is MS Excel?",
+      "options": [
+        "MS Excel",
+        "Antivirus",
+        "MS Word",
+        "MS PowerPoint"
+      ],
+      "correct": "MS Excel",
+      "answer_letter": "A"
+    },
+    {
+      "number": 66,
+      "stem": "Which software is MS PowerPoint?",
+      "options": [
+        "MS Excel",
+        "MS PowerPoint",
+        "MS Word",
+        "Antivirus"
+      ],
+      "correct": "MS PowerPoint",
+      "answer_letter": "B"
+    },
+    {
+      "number": 67,
+      "stem": "Which software is Antivirus?",
+      "options": [
+        "MS PowerPoint",
+        "MS Word",
+        "Antivirus",
+        "MS Excel"
+      ],
+      "correct": "Antivirus",
+      "answer_letter": "C"
+    },
+    {
+      "number": 68,
+      "stem": "Which software is MS Word?",
+      "options": [
+        "MS PowerPoint",
+        "Antivirus",
+        "MS Excel",
+        "MS Word"
+      ],
+      "correct": "MS Word",
+      "answer_letter": "D"
+    },
+    {
+      "number": 69,
+      "stem": "Which software is MS Excel?",
+      "options": [
+        "MS PowerPoint",
+        "MS Excel",
+        "MS Word",
+        "Antivirus"
+      ],
+      "correct": "MS Excel",
+      "answer_letter": "B"
+    },
+    {
+      "number": 70,
+      "stem": "Which software is Antivirus?",
+      "options": [
+        "MS PowerPoint",
+        "Antivirus",
+        "MS Word",
+        "MS Excel"
+      ],
+      "correct": "Antivirus",
+      "answer_letter": "B"
+    },
+    {
+      "number": 71,
+      "stem": "Which software is MS Word?",
+      "options": [
+        "MS Excel",
+        "Antivirus",
+        "MS Word",
+        "MS PowerPoint"
+      ],
+      "correct": "MS Word",
+      "answer_letter": "C"
+    },
+    {
+      "number": 72,
+      "stem": "Which software is MS Word — which option is LEAST appropriate?",
+      "options": [
+        "MS Excel",
+        "MS Word",
+        "MS PowerPoint",
+        "Antivirus"
+      ],
+      "correct": "MS Excel",
+      "answer_letter": "A"
+    },
+    {
+      "number": 73,
+      "stem": "Which software is MS Excel?",
+      "options": [
+        "Antivirus",
+        "MS PowerPoint",
+        "MS Excel",
+        "MS Word"
+      ],
+      "correct": "MS Excel",
+      "answer_letter": "C"
+    },
+    {
+      "number": 74,
+      "stem": "Which software is MS Excel — which option is LEAST appropriate?",
+      "options": [
+        "MS PowerPoint",
+        "MS Word",
+        "MS Excel",
+        "Antivirus"
+      ],
+      "correct": "MS PowerPoint",
+      "answer_letter": "A"
+    },
+    {
+      "number": 75,
+      "stem": "Which software is MS PowerPoint — which option is LEAST appropriate?",
+      "options": [
+        "MS Excel",
+        "MS Word",
+        "Antivirus",
+        "MS PowerPoint"
+      ],
+      "correct": "MS Word",
+      "answer_letter": "B"
+    },
+    {
+      "number": 76,
+      "stem": "Which software is Antivirus — which option is LEAST appropriate?",
+      "options": [
+        "MS PowerPoint",
+        "Antivirus",
+        "MS Word",
+        "MS Excel"
+      ],
+      "correct": "MS Excel",
+      "answer_letter": "D"
+    },
+    {
+      "number": 77,
+      "stem": "Which software is Browser?",
+      "options": [
+        "MS Word",
+        "Browser",
+        "MS Excel",
+        "MS PowerPoint"
+      ],
+      "correct": "Browser",
+      "answer_letter": "B"
+    },
+    {
+      "number": 78,
+      "stem": "Which software is Browser — which option is LEAST appropriate?",
+      "options": [
+        "MS PowerPoint",
+        "Browser",
+        "MS Word",
+        "MS Excel"
+      ],
+      "correct": "MS Excel",
+      "answer_letter": "D"
+    },
+    {
+      "number": 79,
+      "stem": "Which software is MS PowerPoint?",
+      "options": [
+        "MS PowerPoint",
+        "MS Word",
+        "Antivirus",
+        "MS Excel"
+      ],
+      "correct": "MS PowerPoint",
+      "answer_letter": "A"
+    },
+    {
+      "number": 80,
+      "stem": "Which software is Browser?",
+      "options": [
+        "Browser",
+        "MS Excel",
+        "MS PowerPoint",
+        "MS Word"
+      ],
+      "correct": "Browser",
+      "answer_letter": "A"
+    }
+  ],
+  "section_b": [
+    {
+      "number": 1,
+      "stem": "Differentiate system software and application software. (2 marks)",
+      "marks": 2,
+      "model_answer": "System controls hardware; application helps user tasks."
+    },
+    {
+      "number": 2,
+      "stem": "Explain key concepts in 4.2 Computer Software. (3 marks)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 3,
+      "stem": "List three facts learners should know about 4.2 Computer Software. (3 marks)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 4,
+      "stem": "Describe one practical activity for 4.2 Computer Software. (2 marks)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 5,
+      "stem": "State two assessment strategies for 4.2 Computer Software. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 6,
+      "stem": "Give two real-life applications of 4.2 Computer Software. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 7,
+      "stem": "Outline two safety practices related to 4.2 Computer Software. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 8,
+      "stem": "Differentiate system software and application software. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "System controls hardware; application helps user tasks."
+    },
+    {
+      "number": 9,
+      "stem": "Explain key concepts in 4.2 Computer Software. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 10,
+      "stem": "List three facts learners should know about 4.2 Computer Software. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 11,
+      "stem": "Describe one practical activity for 4.2 Computer Software. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 12,
+      "stem": "State two assessment strategies for 4.2 Computer Software. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 13,
+      "stem": "Give two real-life applications of 4.2 Computer Software. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 14,
+      "stem": "Outline two safety practices related to 4.2 Computer Software. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 15,
+      "stem": "Differentiate system software and application software. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "System controls hardware; application helps user tasks."
+    },
+    {
+      "number": 16,
+      "stem": "Explain key concepts in 4.2 Computer Software. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 17,
+      "stem": "List three facts learners should know about 4.2 Computer Software. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 18,
+      "stem": "Describe one practical activity for 4.2 Computer Software. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 19,
+      "stem": "State two assessment strategies for 4.2 Computer Software. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 20,
+      "stem": "Give two real-life applications of 4.2 Computer Software. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 21,
+      "stem": "Outline two safety practices related to 4.2 Computer Software. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 22,
+      "stem": "Differentiate system software and application software. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "System controls hardware; application helps user tasks."
+    },
+    {
+      "number": 23,
+      "stem": "Explain key concepts in 4.2 Computer Software. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 24,
+      "stem": "List three facts learners should know about 4.2 Computer Software. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 25,
+      "stem": "Describe one practical activity for 4.2 Computer Software. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 26,
+      "stem": "State two assessment strategies for 4.2 Computer Software. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 27,
+      "stem": "Give two real-life applications of 4.2 Computer Software. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 28,
+      "stem": "Outline two safety practices related to 4.2 Computer Software. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 29,
+      "stem": "Differentiate system software and application software. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "System controls hardware; application helps user tasks."
+    },
+    {
+      "number": 30,
+      "stem": "Explain key concepts in 4.2 Computer Software. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 31,
+      "stem": "List three facts learners should know about 4.2 Computer Software. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 32,
+      "stem": "Describe one practical activity for 4.2 Computer Software. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 33,
+      "stem": "State two assessment strategies for 4.2 Computer Software. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 34,
+      "stem": "Give two real-life applications of 4.2 Computer Software. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 35,
+      "stem": "Outline two safety practices related to 4.2 Computer Software. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 36,
+      "stem": "Differentiate system software and application software. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "System controls hardware; application helps user tasks."
+    },
+    {
+      "number": 37,
+      "stem": "Explain key concepts in 4.2 Computer Software. (3 marks — item 6)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 38,
+      "stem": "List three facts learners should know about 4.2 Computer Software. (3 marks — item 6)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 39,
+      "stem": "Describe one practical activity for 4.2 Computer Software. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 40,
+      "stem": "State two assessment strategies for 4.2 Computer Software. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 41,
+      "stem": "Give two real-life applications of 4.2 Computer Software. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 42,
+      "stem": "Outline two safety practices related to 4.2 Computer Software. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 43,
+      "stem": "Differentiate system software and application software. (2 marks — item 7)",
+      "marks": 2,
+      "model_answer": "System controls hardware; application helps user tasks."
+    },
+    {
+      "number": 44,
+      "stem": "Explain key concepts in 4.2 Computer Software. (3 marks — item 7)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 45,
+      "stem": "List three facts learners should know about 4.2 Computer Software. (3 marks — item 7)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+(function (global) {
+  class ImisExam_teacher_commNotifications {
+    constructor(ctx) { this.ctx = ctx; }
+    renderAlerts(alerts) { return (alerts||[]).map((a) => `<p class="small-note">${a.message}</p>`).join("") || ""; }
+    async onPublish(payload) { if (global.IMIS_EXAM_EVENT_BUS?.publishExam) await global.IMIS_EXAM_EVENT_BUS.publishExam("MODULE_PUBLISHED", { module: "teacher-comm", ...payload }); }
+  }
+  global.IMIS_EXAM_PILLAR_REGISTRY = global.IMIS_EXAM_PILLAR_REGISTRY || { notifications: {} };
+  global.IMIS_EXAM_PILLAR_REGISTRY.notifications["teacher-comm"] = ImisExam_teacher_commNotifications;
+})(typeof window !== "undefined" ? window : globalThis);

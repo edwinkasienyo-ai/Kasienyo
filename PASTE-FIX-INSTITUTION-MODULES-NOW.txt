@@ -1,0 +1,34 @@
+# rev207 institution modules req27-37 — VPS (run AFTER PC files are on /var/www/imis)
+# From your PC first: copy repo to VPS (git pull, WinSCP, or scripts/hotfix-public-to-vps.ps1)
+
+cd /var/www/imis
+
+# 1) Sync ALL public files into the running container (not only one file)
+docker cp public/. imis_app:/app/public/
+docker exec -u root imis_app chown -R imis:imis /app/public 2>/dev/null || true
+
+# 2) Backend — MUST be src/app.js (NOT /app/app.js — that path is ignored)
+docker cp src/app.js imis_app:/app/src/app.js
+
+# 3) Recreate app so Node reloads backend (restart alone is OK for public-only, but do both)
+docker compose -f docker-compose.prod.yml up -d --force-recreate app
+docker compose -f docker-compose.prod.yml up -d nginx
+
+# 4) VERIFY inside container (must print rev206 and INSTITUTION_NAV)
+docker exec imis_app grep -m1 "CLIENT_UI_BUNDLE_ID" /app/public/dashboard.js
+docker exec imis_app grep -m1 "INSTITUTION_NAV_PARENT_IDS" /app/public/dashboard.js
+docker exec imis_app grep -m1 "rev207-institution-req27-37" /app/public/dashboard.html
+docker exec imis_app test -f /app/src/app.js && docker exec imis_app grep -m1 "ICT_MANAGER" /app/src/app.js | head -1
+
+# 5) VERIFY live URL (through Docker nginx :8080 or your host proxy)
+curl -sS "http://127.0.0.1:8080/dashboard.html" | grep -o 'dashboard.js?v=217' | head -1
+curl -sS "http://127.0.0.1:8080/dashboard.js?v=217" | grep -m1 "rev207-institution-req27-37"
+
+# Browser: Ctrl+Shift+R (or empty cache) on:
+#   https://www.theimis.com/dashboard.html
+# Top bar must show: rev206-institution-modules
+# Footer chip must show: rev206-institution-modules
+
+# If verify step 5 fails: host /var/www/imis/public is still OLD — re-upload from PC, then repeat steps 1–5.
+
+# After deploy (SSD): Authentication & Permissions — grant submodule rights per user.

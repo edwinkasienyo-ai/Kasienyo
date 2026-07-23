@@ -1,0 +1,160 @@
+.dash-intel-pop-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.35rem;
+}
+.dash-intel-pop-chip {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.2rem 0.45rem;
+  border-radius: 999px;
+  background: #ecfeff;
+  color: #0e7490;
+  border: 1px solid rgba(14, 116, 144, 0.25);
+}
+
+.dash-intel-v2--overhaul {
+  --dash-kpi-accent: #0ea5e9;
+  --dash-gauge-green: #22c55e;
+  --dash-gauge-amber: #f59e0b;
+  --dash-gauge-red: #ef4444;
+  --dash-gauge-slate: #94a3b8;
+}
+
+.dash-intel-v2--overhaul .dash-intel-kpi-strip--single-line {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: thin;
+}
+
+.dash-intel-v2--overhaul .dash-intel-kpi-strip--single-line .dash-intel-kpi {
+  flex: 1 1 120px;
+  min-width: 118px;
+  max-width: 160px;
+  border: 1px solid rgba(14, 165, 233, 0.22);
+  background: linear-gradient(145deg, #ffffff 0%, #f0f9ff 100%);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+.dash-intel-v2--overhaul .dash-intel-kpi__sub {
+  font-size: 10px;
+  color: #64748b;
+  line-height: 1.3;
+}
+
+.dash-intel-filter-bar--extended {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 8px 0 12px;
+  padding: 10px 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.dash-intel-filter-bar__primary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.dash-intel-filter-bar__primary label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #334155;
+}
+
+.dash-intel-filter-bar__primary select {
+  min-width: 110px;
+  font-size: 12px;
+}
+
+.dash-intel-matrix-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding-top: 8px;
+  border-top: 1px dashed #cbd5e1;
+}
+
+.dash-intel-matrix-bar label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: #475569;
+}
+
+.dash-intel-hub-section--pass-rate {
+  margin: 10px 0 14px;
+}
+
+.dash-intel-hub-section--pass-rate .dash-intel-hub-section__label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #0f172a;
+  margin: 0 0 8px;
+}
+
+.dash-intel-gauge-row--pass-rate {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+
+.dash-intel-gauge-row--pass-rate .dash-intel-gauge-card--compact {
+  flex: 0 0 92px;
+  min-width: 92px;
+  padding: 8px 6px 10px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+}
+
+.dash-intel-gauge-card--green .dash-intel-gauge__fill { stroke: var(--dash-gauge-green); }
+.dash-intel-gauge-card--amber .dash-intel-gauge__fill { stroke: var(--dash-gauge-amber); }
+.dash-intel-gauge-card--red .dash-intel-gauge__fill { stroke: var(--dash-gauge-red); }
+.dash-intel-gauge-card--slate .dash-intel-gauge__fill { stroke: var(--dash-gauge-slate); }
+
+.dash-intel-gauge-row--pass-rate .dash-intel-chart-card__head h4 {
+  font-size: 11px;
+  text-align: center;
+}
+
+.dash-intel-gauge__value--nodata {
+  font-size: 9px !important;
+  color: #94a3b8;
+}
+
+.dash-intel-side-row--duo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.dash-intel-timetable-card .dash-intel-data-table--timetable {
+  font-size: 12px;
+}
+
+.dash-intel-chart-card--matrix .dash-intel-chart-wrap {
+  min-height: 180px;
+  overflow: auto;
+}
+
+@media (max-width: 900px) {
+  .dash-intel-side-row--duo {
+    grid-template-columns: 1fr;
+  }
+}

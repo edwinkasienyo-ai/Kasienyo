@@ -1,0 +1,765 @@
+{
+  "rev": "rev253",
+  "modules": [
+    {
+      "examTab": "dashboard",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/dashboard"
+    },
+    {
+      "examTab": "configuration",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/configuration"
+    },
+    {
+      "examTab": "curriculum-mapping",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/curriculum-mapping"
+    },
+    {
+      "examTab": "assessment-framework",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/assessment-framework"
+    },
+    {
+      "examTab": "assessment-factory",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/assessment-factory"
+    },
+    {
+      "examTab": "exam-registration",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/exam-registration"
+    },
+    {
+      "examTab": "exam-planning",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/exam-planning"
+    },
+    {
+      "examTab": "timetabling",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/timetabling"
+    },
+    {
+      "examTab": "room-seating",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/room-seating"
+    },
+    {
+      "examTab": "invigilation",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/invigilation"
+    },
+    {
+      "examTab": "exam-generation",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/exam-generation"
+    },
+    {
+      "examTab": "question-bank",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/question-bank"
+    },
+    {
+      "examTab": "assessment-bank",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/assessment-bank"
+    },
+    {
+      "examTab": "marking-scheme",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/marking-scheme"
+    },
+    {
+      "examTab": "homework",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/homework"
+    },
+    {
+      "examTab": "holiday-work",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/holiday-work"
+    },
+    {
+      "examTab": "assignment-mgmt",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/assignment-mgmt"
+    },
+    {
+      "examTab": "project-mgmt",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/project-mgmt"
+    },
+    {
+      "examTab": "practical-mgmt",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/practical-mgmt"
+    },
+    {
+      "examTab": "oral-mgmt",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/oral-mgmt"
+    },
+    {
+      "examTab": "observation-mgmt",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/observation-mgmt"
+    },
+    {
+      "examTab": "portfolio-mgmt",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/portfolio-mgmt"
+    },
+    {
+      "examTab": "continuous-assessment",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/continuous-assessment"
+    },
+    {
+      "examTab": "cbc-center",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/cbc-center"
+    },
+    {
+      "examTab": "competency-tracking",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/competency-tracking"
+    },
+    {
+      "examTab": "outcome-engine",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/outcome-engine"
+    },
+    {
+      "examTab": "workflow",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/workflow"
+    },
+    {
+      "examTab": "approval-matrix",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/approval-matrix"
+    },
+    {
+      "examTab": "operations-center",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/operations-center"
+    },
+    {
+      "examTab": "exam-administration",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/exam-administration"
+    },
+    {
+      "examTab": "workflow-orchestration",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/workflow-orchestration"
+    },
+    {
+      "examTab": "assessment-lifecycle",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/assessment-lifecycle"
+    },
+    {
+      "examTab": "competency-evidence",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/competency-evidence"
+    },
+    {
+      "examTab": "intervention-management",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/intervention-management"
+    },
+    {
+      "examTab": "learner-growth",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/learner-growth"
+    },
+    {
+      "examTab": "report-templates",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/report-templates"
+    },
+    {
+      "examTab": "document-generation",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/document-generation"
+    },
+    {
+      "examTab": "print-management",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/print-management"
+    },
+    {
+      "examTab": "enterprise-search",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/enterprise-search"
+    },
+    {
+      "examTab": "data-quality",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/data-quality"
+    },
+    {
+      "examTab": "exam-attendance",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/exam-attendance"
+    },
+    {
+      "examTab": "exam-scripts",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/exam-scripts"
+    },
+    {
+      "examTab": "script-security",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/script-security"
+    },
+    {
+      "examTab": "exam-entry",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/exam-entry"
+    },
+    {
+      "examTab": "marking",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/marking"
+    },
+    {
+      "examTab": "moderation",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/moderation"
+    },
+    {
+      "examTab": "verification",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/verification"
+    },
+    {
+      "examTab": "results-processing",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/results-processing"
+    },
+    {
+      "examTab": "gradebook",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/gradebook"
+    },
+    {
+      "examTab": "ranking",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/ranking"
+    },
+    {
+      "examTab": "position",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/position"
+    },
+    {
+      "examTab": "report-cards",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/report-cards"
+    },
+    {
+      "examTab": "transcripts",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/transcripts"
+    },
+    {
+      "examTab": "promotion",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/promotion"
+    },
+    {
+      "examTab": "graduation",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/graduation"
+    },
+    {
+      "examTab": "certificates",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/certificates"
+    },
+    {
+      "examTab": "awards",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/awards"
+    },
+    {
+      "examTab": "appeals",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/appeals"
+    },
+    {
+      "examTab": "parent-comm",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/parent-comm"
+    },
+    {
+      "examTab": "learner-comm",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/learner-comm"
+    },
+    {
+      "examTab": "teacher-comm",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/teacher-comm"
+    },
+    {
+      "examTab": "analytics",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/analytics"
+    },
+    {
+      "examTab": "cbc-analytics",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/cbc-analytics"
+    },
+    {
+      "examTab": "competency-analytics",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/competency-analytics"
+    },
+    {
+      "examTab": "institutional-analytics",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/institutional-analytics"
+    },
+    {
+      "examTab": "county-analytics",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/county-analytics"
+    },
+    {
+      "examTab": "national-analytics",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/national-analytics"
+    },
+    {
+      "examTab": "ai-assistant",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/ai-assistant"
+    },
+    {
+      "examTab": "ai-exam-generator",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/ai-exam-generator"
+    },
+    {
+      "examTab": "ai-marking",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/ai-marking"
+    },
+    {
+      "examTab": "ai-moderation",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/ai-moderation"
+    },
+    {
+      "examTab": "ai-predictor",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/ai-predictor"
+    },
+    {
+      "examTab": "ai-risk",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/ai-risk"
+    },
+    {
+      "examTab": "ai-comments",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/ai-comments"
+    },
+    {
+      "examTab": "ai-report-writer",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/ai-report-writer"
+    },
+    {
+      "examTab": "compliance",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/compliance"
+    },
+    {
+      "examTab": "audit-center",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/audit-center"
+    },
+    {
+      "examTab": "archives",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/archives"
+    },
+    {
+      "examTab": "recovery",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/recovery"
+    },
+    {
+      "examTab": "backup-center",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/backup-center"
+    },
+    {
+      "examTab": "api-center",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/api-center"
+    },
+    {
+      "examTab": "mobile-assessment",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/mobile-assessment"
+    },
+    {
+      "examTab": "offline-assessment",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/offline-assessment"
+    },
+    {
+      "examTab": "integration",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/integration"
+    },
+    {
+      "examTab": "security-center",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/security-center"
+    },
+    {
+      "examTab": "notifications",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/notifications"
+    },
+    {
+      "examTab": "dashboard-integration",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/dashboard-integration"
+    },
+    {
+      "examTab": "settings",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/settings"
+    },
+    {
+      "examTab": "teacher-workbench",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/teacher-workbench"
+    },
+    {
+      "examTab": "hod-assessment",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/hod-assessment"
+    },
+    {
+      "examTab": "principal-oversight",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/principal-oversight"
+    },
+    {
+      "examTab": "parent-engagement",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/parent-engagement"
+    },
+    {
+      "examTab": "learner-workspace",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/learner-workspace"
+    },
+    {
+      "examTab": "national-benchmarking",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/national-benchmarking"
+    },
+    {
+      "examTab": "risk-management",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/risk-management"
+    },
+    {
+      "examTab": "disaster-recovery",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/disaster-recovery"
+    },
+    {
+      "examTab": "marketplace",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/marketplace"
+    },
+    {
+      "examTab": "version-control",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/version-control"
+    },
+    {
+      "examTab": "dependency-engine",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/dependency-engine"
+    },
+    {
+      "examTab": "paper-balancing",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/paper-balancing"
+    },
+    {
+      "examTab": "exposure-control",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/exposure-control"
+    },
+    {
+      "examTab": "response-analytics",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/response-analytics"
+    },
+    {
+      "examTab": "item-analysis",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/item-analysis"
+    },
+    {
+      "examTab": "quality-assurance",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/quality-assurance"
+    },
+    {
+      "examTab": "security-classification",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/security-classification"
+    },
+    {
+      "examTab": "collaboration",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/collaboration"
+    },
+    {
+      "examTab": "digital-exam",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/digital-exam"
+    },
+    {
+      "examTab": "randomization",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/randomization"
+    },
+    {
+      "examTab": "intervention",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/intervention"
+    },
+    {
+      "examTab": "comment-bank",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/comment-bank"
+    },
+    {
+      "examTab": "event-bus",
+      "engine": "exam",
+      "path": "/js/workspaces/exam/event-bus"
+    },
+    {
+      "examTab": "academic-dashboard",
+      "engine": "academic",
+      "path": "/js/workspaces/academic/academic-dashboard"
+    },
+    {
+      "examTab": "curriculum-management",
+      "engine": "academic",
+      "path": "/js/workspaces/academic/curriculum-management"
+    },
+    {
+      "examTab": "learning-areas",
+      "engine": "academic",
+      "path": "/js/workspaces/academic/learning-areas"
+    },
+    {
+      "examTab": "strands",
+      "engine": "academic",
+      "path": "/js/workspaces/academic/strands"
+    },
+    {
+      "examTab": "sub-strands",
+      "engine": "academic",
+      "path": "/js/workspaces/academic/sub-strands"
+    },
+    {
+      "examTab": "competencies",
+      "engine": "academic",
+      "path": "/js/workspaces/academic/competencies"
+    },
+    {
+      "examTab": "values",
+      "engine": "academic",
+      "path": "/js/workspaces/academic/values"
+    },
+    {
+      "examTab": "pcis",
+      "engine": "academic",
+      "path": "/js/workspaces/academic/pcis"
+    },
+    {
+      "examTab": "curriculum-coverage",
+      "engine": "academic",
+      "path": "/js/workspaces/academic/curriculum-coverage"
+    },
+    {
+      "examTab": "schemes-of-work",
+      "engine": "academic",
+      "path": "/js/workspaces/academic/schemes-of-work"
+    },
+    {
+      "examTab": "lesson-plans",
+      "engine": "academic",
+      "path": "/js/workspaces/academic/lesson-plans"
+    },
+    {
+      "examTab": "teaching-resources",
+      "engine": "academic",
+      "path": "/js/workspaces/academic/teaching-resources"
+    },
+    {
+      "examTab": "academic-teacher-notes",
+      "engine": "academic",
+      "path": "/js/workspaces/academic/academic-teacher-notes"
+    },
+    {
+      "examTab": "academic-learner-notes",
+      "engine": "academic",
+      "path": "/js/workspaces/academic/academic-learner-notes"
+    },
+    {
+      "examTab": "academic-reference-materials",
+      "engine": "academic",
+      "path": "/js/workspaces/academic/academic-reference-materials"
+    },
+    {
+      "examTab": "academic-digital-library",
+      "engine": "academic",
+      "path": "/js/workspaces/academic/academic-digital-library"
+    },
+    {
+      "examTab": "class-management",
+      "engine": "academic",
+      "path": "/js/workspaces/academic/class-management"
+    },
+    {
+      "examTab": "subject-allocation",
+      "engine": "academic",
+      "path": "/js/workspaces/academic/subject-allocation"
+    },
+    {
+      "examTab": "academic-timetabling",
+      "engine": "academic",
+      "path": "/js/workspaces/academic/academic-timetabling"
+    },
+    {
+      "examTab": "academic-calendar-mgmt",
+      "engine": "academic",
+      "path": "/js/workspaces/academic/academic-calendar-mgmt"
+    },
+    {
+      "examTab": "academic-learner-profiles",
+      "engine": "academic",
+      "path": "/js/workspaces/academic/academic-learner-profiles"
+    },
+    {
+      "examTab": "academic-enrollment",
+      "engine": "academic",
+      "path": "/js/workspaces/academic/academic-enrollment"
+    },
+    {
+      "examTab": "academic-attendance",
+      "engine": "academic",
+      "path": "/js/workspaces/academic/academic-attendance"
+    },
+    {
+      "examTab": "academic-lesson-attendance",
+      "engine": "academic",
+      "path": "/js/workspaces/academic/academic-lesson-clock"
+    },
+    {
+      "examTab": "academic-lesson-clock",
+      "engine": "academic",
+      "path": "/js/workspaces/academic/academic-lesson-clock"
+    },
+    {
+      "examTab": "academic-progress-tracking",
+      "engine": "academic",
+      "path": "/js/workspaces/academic/academic-progress-tracking"
+    },
+    {
+      "examTab": "academic-interventions",
+      "engine": "academic",
+      "path": "/js/workspaces/academic/academic-interventions"
+    },
+    {
+      "examTab": "academic-analytics-center",
+      "engine": "academic",
+      "path": "/js/workspaces/academic/academic-analytics-center"
+    },
+    {
+      "examTab": "academic-cbc-analytics",
+      "engine": "academic",
+      "path": "/js/workspaces/academic/academic-cbc-analytics"
+    },
+    {
+      "examTab": "academic-competency-analytics",
+      "engine": "academic",
+      "path": "/js/workspaces/academic/academic-competency-analytics"
+    },
+    {
+      "examTab": "academic-performance-reports",
+      "engine": "academic",
+      "path": "/js/workspaces/academic/academic-performance-reports"
+    },
+    {
+      "examTab": "academic-ai-assistant",
+      "engine": "academic",
+      "path": "/js/workspaces/academic/academic-ai-assistant"
+    },
+    {
+      "examTab": "academic-ai-lesson-planner",
+      "engine": "academic",
+      "path": "/js/workspaces/academic/academic-ai-lesson-planner"
+    },
+    {
+      "examTab": "academic-ai-competency-insights",
+      "engine": "academic",
+      "path": "/js/workspaces/academic/academic-ai-competency-insights"
+    },
+    {
+      "examTab": "academic-ai-risk-detector",
+      "engine": "academic",
+      "path": "/js/workspaces/academic/academic-ai-risk-detector"
+    },
+    {
+      "examTab": "academic-governance",
+      "engine": "academic",
+      "path": "/js/workspaces/academic/academic-governance"
+    },
+    {
+      "examTab": "academic-approval-matrix",
+      "engine": "academic",
+      "path": "/js/workspaces/academic/academic-approval-matrix"
+    },
+    {
+      "examTab": "academic-audit-center",
+      "engine": "academic",
+      "path": "/js/workspaces/academic/academic-audit-center"
+    },
+    {
+      "examTab": "academic-compliance",
+      "engine": "academic",
+      "path": "/js/workspaces/academic/academic-compliance"
+    },
+    {
+      "examTab": "academic-archive",
+      "engine": "academic",
+      "path": "/js/workspaces/academic/academic-archive"
+    },
+    {
+      "examTab": "academic-recovery",
+      "engine": "academic",
+      "path": "/js/workspaces/academic/academic-recovery"
+    }
+  ]
+}

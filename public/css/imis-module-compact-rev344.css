@@ -1,0 +1,502 @@
+/* IMIS module compact layout — rev347
+   Scope: header welcome row, icon labels, modules, alerts.
+   Do NOT touch .imis-sidebar__brand text block (IMIS title, hub, tagline). */
+
+/* Duplicate white clock in meta row — hidden; clock lives on welcome line only */
+#dashboardRuntimeClock {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.dashboard-header-meta:not(:has(#dashboardRuntimeLocation:not([hidden]))):not(:has(#dashboardRuntimeWeather:not(:empty))):not(:has(#imisHeaderInstallAppChip)) {
+  display: none !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+:root {
+  --imis-header-h: 58px;
+}
+
+body.dashboard-page .main-content::before {
+  inset: 58px 0 0 260px !important;
+}
+
+/* ── Tighter header overall ── */
+.imis-header {
+  padding: 3px 10px 2px !important;
+  gap: 1px !important;
+}
+
+.imis-header__row--meta.dashboard-header-meta {
+  padding: 1px 8px 2px !important;
+  gap: 0.35rem 0.75rem !important;
+  min-height: 0 !important;
+}
+
+.imis-header__row--unified {
+  min-height: 34px;
+}
+
+/* Welcome moved to primary row — same line as profile/settings */
+.imis-header__welcome-slot {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 0 4px;
+}
+
+#dashboardWelcomeLine.imis-header__welcome--single-line {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  background: none !important;
+  color: #fbbf24 !important;
+}
+
+.imis-header__clock--inline {
+  font-size: 9px !important;
+}
+
+.imis-header__location,
+.imis-header__weather--inline {
+  font-size: 9px !important;
+}
+
+/* Header logo — ensure visible */
+.imis-header__logo {
+  display: block;
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  flex: 0 0 auto;
+}
+
+/* Sidebar brand logo (top-left) — show IMIS icon */
+.imis-sidebar__brand-logo {
+  display: block;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.imis-sidebar__brand-icon {
+  overflow: hidden;
+}
+
+/* Header icons — restore visible symbols (override gold text-clip) */
+.imis-header__right--labeled .imis-header__icon-btn,
+.imis-header__right--labeled .imis-header__icon-btn i,
+.imis-header__right--labeled #changeCredentialsButton,
+.imis-header__right--labeled #changeCredentialsButton i,
+.imis-header__right--labeled #imisHeaderNotifications,
+.imis-header__right--labeled #imisHeaderNotifications i {
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #fde68a !important;
+}
+
+.imis-header__right--labeled .imis-header__icon-btn--profile {
+  background: linear-gradient(145deg, #fffbeb, #fde68a 55%, #fbbf24) !important;
+  border-color: rgba(251, 191, 36, 0.65) !important;
+}
+
+.imis-header__right--labeled .imis-header__profile-initial {
+  color: #92400e !important;
+}
+
+/* Stacked icon + always-visible symbol label */
+.imis-header__right--labeled .imis-header__icon-btn[data-header-label] {
+  position: relative;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  width: auto;
+  min-width: 40px;
+  height: auto;
+  min-height: 26px;
+  max-height: 28px;
+  padding: 1px 6px 0;
+}
+
+.imis-header__right--labeled .imis-header__icon-btn--profile {
+  min-width: 28px;
+  min-height: 26px;
+  max-height: 28px;
+  padding: 2px;
+}
+
+.imis-header__profile-icon {
+  font-size: 13px;
+  color: #92400e;
+  line-height: 1;
+}
+
+.imis-header__right--labeled .imis-header__icon-btn[data-header-label] i {
+  font-size: 12px;
+  line-height: 1;
+  background: transparent !important;
+}
+
+.imis-header__right--labeled .imis-header__icon-btn[data-header-label]::after {
+  content: attr(data-header-label) !important;
+  display: block !important;
+  position: static;
+  transform: none;
+  opacity: 1 !important;
+  visibility: visible !important;
+  padding: 0;
+  margin-top: 1px;
+  background: transparent !important;
+  color: #fde68a !important;
+  font-size: 7px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  box-shadow: none;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.imis-header button.imis-header__icon-btn.ax-btn--icon-only::after {
+  content: none;
+  display: none;
+}
+
+.imis-header__right--labeled button.imis-header__icon-btn.ax-btn--icon-only[data-header-label]::after {
+  content: attr(data-header-label) !important;
+  display: block !important;
+}
+
+.imis-header__right--labeled .imis-header__pill-btn--logout {
+  height: 26px;
+  padding: 0 8px;
+  font-size: 9px;
+}
+
+/* Workflow alerts — smaller */
+.imis-exam-wf-rev323 .ex-wf-alert,
+.imis-exam-phase-standalone--workflow .ex-wf-alert {
+  padding: 0.38rem 0.55rem;
+  margin-bottom: 0.45rem;
+  font-size: 0.68rem;
+  line-height: 1.3;
+  border-radius: 5px;
+}
+
+.imis-exam-wf-rev323 .ex-wf-alert strong,
+.imis-exam-phase-standalone--workflow .ex-wf-alert strong {
+  font-size: inherit;
+  font-weight: 700;
+}
+
+.imis-exam-wf-rev323 .ex-wf-alert i,
+.imis-exam-phase-standalone--workflow .ex-wf-alert i {
+  font-size: 0.62rem;
+  margin-right: 0.25rem;
+}
+
+/* Admission / exam registration ribbons — compact */
+.admission-alert-ribbon {
+  padding: 5px 10px !important;
+  margin: 3px 0 2px !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.02em !important;
+  border-radius: 6px !important;
+}
+
+.admission-alert-ribbon__dot {
+  width: 8px !important;
+  height: 8px !important;
+  flex: 0 0 8px;
+}
+
+.admission-alert-ribbon__text {
+  font-size: 10px;
+  line-height: 1.25;
+}
+
+/* Dashboard stat cards — smaller decorative diameter */
+.dashboard-page .cards {
+  grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+  gap: 3px;
+  margin-bottom: 3px;
+}
+
+.dashboard-page .stats-card {
+  padding: 3px 4px;
+  border-radius: 5px;
+}
+
+.dashboard-page .stats-card::after {
+  width: 56px;
+  height: 56px;
+  right: -22px;
+  top: -28px;
+}
+
+.dashboard-page .stats-card h4 {
+  font-size: 7px;
+  margin-bottom: 1px;
+}
+
+.dashboard-page .stats-card p {
+  font-size: 9px;
+}
+
+/* Submodule tab chips */
+.submodule-tab-bar .submodule-tab-chip {
+  min-height: 20px !important;
+  padding: 2px 5px !important;
+}
+
+.submodule-tab-bar .submodule-tab-chip.ax-btn--icon-only {
+  min-height: 20px !important;
+  font-size: 8px !important;
+  padding: 2px 5px !important;
+}
+
+.submodule-tab-bar .submodule-tab-label {
+  font-size: 8px !important;
+}
+
+/* Exam workflow KPI strip */
+.imis-exam-phase-standalone--workflow .ex-kpi,
+.ex-kpi-strip .ex-kpi {
+  padding: 4px 6px;
+  min-width: 62px;
+  border-radius: 5px;
+}
+
+.imis-exam-phase-standalone--workflow .ex-kpi__val,
+.ex-kpi-strip .ex-kpi__val {
+  font-size: 1rem;
+}
+
+.imis-exam-phase-standalone--workflow .ex-kpi__lbl,
+.ex-kpi-strip .ex-kpi__lbl {
+  font-size: 0.55rem;
+  margin-top: 0;
+}
+
+/* Sidebar parent modules — readable size (v111) */
+.dashboard-page .imis-nav-module.imis-nav-module--parent {
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 8px 10px 8px 9px;
+  margin-bottom: 2px;
+  border-radius: 7px;
+}
+
+.dashboard-page .imis-nav-module__icon {
+  width: 26px;
+  height: 26px;
+  font-size: 13px;
+  border-radius: 6px;
+}
+
+.dashboard-page .imis-nav-module__chev {
+  font-size: 11px;
+}
+
+/* Sidebar submodules — uppercase + larger (v111) */
+.dashboard-page .sidebar-submodule-list .sidebar-submodule-btn,
+.dashboard-page .sidebar-submodule-list[data-parent-module="system-cbc-editor"] .sidebar-submodule-btn {
+  min-height: 30px !important;
+  padding: 6px 10px 6px 14px !important;
+  margin-bottom: 2px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  text-transform: uppercase !important;
+  border-radius: 6px !important;
+}
+
+.dashboard-page .sidebar-submodule-list[data-parent-module="system-cbc-editor"] .sidebar-submodule-btn .imis-submodule-icon {
+  width: 16px !important;
+  min-width: 16px !important;
+  height: 16px !important;
+  font-size: 12px !important;
+}
+
+.dashboard-page .sidebar-submodule-list {
+  margin: 1px 0 4px 14px;
+  padding: 2px 0 2px 8px;
+}
+
+.dashboard-page .sidebar button[data-module] {
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 8px 10px;
+  border-radius: 6px;
+  margin-bottom: 2px;
+}
+
+.dashboard-page .sidebar-submodule-list .sidebar-submodule-btn {
+  font-size: 12px;
+  padding: 6px 10px 6px 16px;
+}
+
+.dashboard-page .nav-group-label,
+.dashboard-page .imis-nav-group-divider {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin: 8px 0 4px;
+  padding: 6px 8px 6px 7px;
+}
+
+/* Module fixed header — less vertical space */
+.dashboard-module-header {
+  padding: 2px 0 1px;
+  margin-bottom: 3px;
+}
+
+.dashboard-module-header h1 {
+  font-size: 14px;
+}
+
+/* Generated paper badge */
+.imis-exam-wf-rev323 .ex-badge--ok {
+  background: #dcfce7;
+  color: #15803d;
+  border: 1px solid #86efac;
+  font-size: 0.68rem;
+}
+
+@media (max-width: 1200px) {
+  .imis-header__welcome-slot {
+    max-width: 28vw;
+  }
+  .imis-header__right--labeled .imis-header__icon-btn[data-header-label]::after {
+    display: none;
+  }
+  .imis-header__right--labeled .imis-header__icon-btn[data-header-label] {
+    min-width: 28px;
+    min-height: 28px;
+    padding: 2px;
+  }
+}
+
+/* rev347 workflow UI */
+.ex-wf-batch-row-line {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.75rem;
+  flex-wrap: nowrap;
+  width: 100%;
+}
+.ex-wf-batch-row-line .ex-wf-batch-code {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.ex-wf-batch-meta {
+  flex: 0 0 auto;
+  font-size: 0.68rem;
+  white-space: nowrap;
+}
+.ex-wf-batch-meta-lbl {
+  font-weight: 700;
+  color: #64748b;
+  margin-right: 0.2rem;
+}
+.ex-wf-batch-actions {
+  margin-left: auto;
+  display: inline-flex;
+  gap: 0.2rem;
+  flex: 0 0 auto;
+}
+.ex-wf-batch-actions .ex-wf-icon-labeled {
+  min-width: 2.2rem;
+}
+.ex-wf-tt-la-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+.ex-wf-tt-la-inline .ex-wf-tt-streams {
+  display: inline-flex;
+  margin-left: 0;
+}
+.ex-wf-rs-venue-block {
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 0.45rem;
+  margin-bottom: 0.5rem;
+  background: #fafafa;
+}
+.ex-wf-rs-learner-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.35rem;
+}
+.ex-wf-rs-learner-pick {
+  font-size: 0.68rem;
+  white-space: nowrap;
+}
+.ex-wf-label-visible,
+label.ex-wf-label-visible {
+  color: #0f172a !important;
+  font-weight: 600;
+}
+.ex-wf-label-visible input,
+.ex-wf-label-visible select {
+  color: #0f172a;
+  border-color: #94a3b8;
+}
+.ex-wf-workflow-icons--compact .ex-wf-icon-labeled {
+  transform: scale(0.88);
+  transform-origin: left center;
+}
+.ex-wf-tt-la-cell .ex-wf-tt-streams {
+  display: inline-flex;
+  gap: 0.25rem;
+  margin-left: 0.35rem;
+  vertical-align: middle;
+}
+.ex-wf-chip--inline {
+  font-size: 0.62rem;
+  padding: 0.1rem 0.25rem;
+}
+.ex-wf-tt-dur-cell .ex-wf-dur-input {
+  width: 2.2rem;
+}
+.ex-wf-cascade-hint {
+  color: #64748b;
+  font-style: italic;
+}
+.ex-wf-qb-db-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.5rem;
+}
+.ex-wf-chip--card {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 4px;
+  padding: 0.2rem 0.45rem;
+}

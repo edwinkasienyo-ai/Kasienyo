@@ -1,0 +1,1242 @@
+{
+  "grade": "Grade 9",
+  "strand": "3.0 Materials for Production",
+  "sub_strand": "3.2 Handling Waste Materials",
+  "learning_area": "Pre-Technical Studies",
+  "section_a_count": 80,
+  "section_b_count": 45,
+  "section_a": [
+    {
+      "number": 1,
+      "stem": "Waste materials should be:",
+      "options": [
+        "Burned indoors",
+        "Sorted and recycled or disposed safely",
+        "Ignored",
+        "Dumped in rivers"
+      ],
+      "correct": "Sorted and recycled or disposed safely",
+      "answer_letter": "B"
+    },
+    {
+      "number": 2,
+      "stem": "3R principle includes:",
+      "options": [
+        "Read, Rest, Relax only",
+        "Run, Race, Ride",
+        "Reduce, Reuse, Recycle",
+        "None"
+      ],
+      "correct": "Reduce, Reuse, Recycle",
+      "answer_letter": "C"
+    },
+    {
+      "number": 3,
+      "stem": "In Pre-Technical Studies, waste materials should be:",
+      "options": [
+        "Sorted and recycled or disposed safely",
+        "Dumped in rivers",
+        "Ignored",
+        "Burned indoors"
+      ],
+      "correct": "Sorted and recycled or disposed safely",
+      "answer_letter": "A"
+    },
+    {
+      "number": 4,
+      "stem": "In Pre-Technical Studies, 3R principle includes:",
+      "options": [
+        "None",
+        "Read, Rest, Relax only",
+        "Reduce, Reuse, Recycle",
+        "Run, Race, Ride"
+      ],
+      "correct": "Reduce, Reuse, Recycle",
+      "answer_letter": "C"
+    },
+    {
+      "number": 5,
+      "stem": "During a practical lesson, waste materials should be:",
+      "options": [
+        "Burned indoors",
+        "Dumped in rivers",
+        "Ignored",
+        "Sorted and recycled or disposed safely"
+      ],
+      "correct": "Sorted and recycled or disposed safely",
+      "answer_letter": "D"
+    },
+    {
+      "number": 6,
+      "stem": "During a practical lesson, waste materials should be:",
+      "options": [
+        "Ignored",
+        "Sorted and recycled or disposed safely",
+        "Burned indoors",
+        "Dumped in rivers"
+      ],
+      "correct": "Ignored",
+      "answer_letter": "A"
+    },
+    {
+      "number": 7,
+      "stem": "During a practical lesson, 3R principle includes:",
+      "options": [
+        "Reduce, Reuse, Recycle",
+        "Run, Race, Ride",
+        "Read, Rest, Relax only",
+        "None"
+      ],
+      "correct": "Reduce, Reuse, Recycle",
+      "answer_letter": "A"
+    },
+    {
+      "number": 8,
+      "stem": "During a practical lesson, 3R principle includes:",
+      "options": [
+        "Read, Rest, Relax only",
+        "None",
+        "Reduce, Reuse, Recycle",
+        "Run, Race, Ride"
+      ],
+      "correct": "Run, Race, Ride",
+      "answer_letter": "D"
+    },
+    {
+      "number": 9,
+      "stem": "According to CBC expectations, waste materials should be:",
+      "options": [
+        "Dumped in rivers",
+        "Sorted and recycled or disposed safely",
+        "Ignored",
+        "Burned indoors"
+      ],
+      "correct": "Sorted and recycled or disposed safely",
+      "answer_letter": "B"
+    },
+    {
+      "number": 10,
+      "stem": "According to CBC expectations, 3R principle includes:",
+      "options": [
+        "None",
+        "Read, Rest, Relax only",
+        "Reduce, Reuse, Recycle",
+        "Run, Race, Ride"
+      ],
+      "correct": "Reduce, Reuse, Recycle",
+      "answer_letter": "C"
+    },
+    {
+      "number": 11,
+      "stem": "Which statement is correct? waste materials should be:",
+      "options": [
+        "Dumped in rivers",
+        "Ignored",
+        "Burned indoors",
+        "Sorted and recycled or disposed safely"
+      ],
+      "correct": "Sorted and recycled or disposed safely",
+      "answer_letter": "D"
+    },
+    {
+      "number": 12,
+      "stem": "Which statement is correct? 3R principle includes:",
+      "options": [
+        "Reduce, Reuse, Recycle",
+        "Run, Race, Ride",
+        "None",
+        "Read, Rest, Relax only"
+      ],
+      "correct": "Reduce, Reuse, Recycle",
+      "answer_letter": "A"
+    },
+    {
+      "number": 13,
+      "stem": "waste materials should be:",
+      "options": [
+        "Sorted and recycled or disposed safely",
+        "Burned indoors",
+        "Ignored",
+        "Dumped in rivers"
+      ],
+      "correct": "Sorted and recycled or disposed safely",
+      "answer_letter": "A"
+    },
+    {
+      "number": 14,
+      "stem": "waste materials should be:",
+      "options": [
+        "Ignored",
+        "Dumped in rivers",
+        "Sorted and recycled or disposed safely",
+        "Burned indoors"
+      ],
+      "correct": "Dumped in rivers",
+      "answer_letter": "B"
+    },
+    {
+      "number": 15,
+      "stem": "3R principle includes:",
+      "options": [
+        "Run, Race, Ride",
+        "None",
+        "Reduce, Reuse, Recycle",
+        "Read, Rest, Relax only"
+      ],
+      "correct": "Reduce, Reuse, Recycle",
+      "answer_letter": "C"
+    },
+    {
+      "number": 16,
+      "stem": "3R principle includes:",
+      "options": [
+        "None",
+        "Reduce, Reuse, Recycle",
+        "Read, Rest, Relax only",
+        "Run, Race, Ride"
+      ],
+      "correct": "Run, Race, Ride",
+      "answer_letter": "D"
+    },
+    {
+      "number": 17,
+      "stem": "In Pre-Technical Studies, waste materials should be:",
+      "options": [
+        "Sorted and recycled or disposed safely",
+        "Dumped in rivers",
+        "Burned indoors",
+        "Ignored"
+      ],
+      "correct": "Sorted and recycled or disposed safely",
+      "answer_letter": "A"
+    },
+    {
+      "number": 18,
+      "stem": "In Pre-Technical Studies, 3R principle includes:",
+      "options": [
+        "None",
+        "Reduce, Reuse, Recycle",
+        "Read, Rest, Relax only",
+        "Run, Race, Ride"
+      ],
+      "correct": "Reduce, Reuse, Recycle",
+      "answer_letter": "B"
+    },
+    {
+      "number": 19,
+      "stem": "During a practical lesson, waste materials should be:",
+      "options": [
+        "Sorted and recycled or disposed safely",
+        "Burned indoors",
+        "Dumped in rivers",
+        "Ignored"
+      ],
+      "correct": "Sorted and recycled or disposed safely",
+      "answer_letter": "A"
+    },
+    {
+      "number": 20,
+      "stem": "According to CBC expectations, waste materials should be:",
+      "options": [
+        "Dumped in rivers",
+        "Burned indoors",
+        "Sorted and recycled or disposed safely",
+        "Ignored"
+      ],
+      "correct": "Sorted and recycled or disposed safely",
+      "answer_letter": "C"
+    },
+    {
+      "number": 21,
+      "stem": "According to CBC expectations, waste materials should be:",
+      "options": [
+        "Ignored",
+        "Sorted and recycled or disposed safely",
+        "Dumped in rivers",
+        "Burned indoors"
+      ],
+      "correct": "Dumped in rivers",
+      "answer_letter": "C"
+    },
+    {
+      "number": 22,
+      "stem": "According to CBC expectations, 3R principle includes:",
+      "options": [
+        "Read, Rest, Relax only",
+        "None",
+        "Reduce, Reuse, Recycle",
+        "Run, Race, Ride"
+      ],
+      "correct": "Reduce, Reuse, Recycle",
+      "answer_letter": "C"
+    },
+    {
+      "number": 23,
+      "stem": "According to CBC expectations, 3R principle includes:",
+      "options": [
+        "Run, Race, Ride",
+        "Reduce, Reuse, Recycle",
+        "Read, Rest, Relax only",
+        "None"
+      ],
+      "correct": "None",
+      "answer_letter": "D"
+    },
+    {
+      "number": 24,
+      "stem": "Which statement is correct? waste materials should be:",
+      "options": [
+        "Dumped in rivers",
+        "Burned indoors",
+        "Sorted and recycled or disposed safely",
+        "Ignored"
+      ],
+      "correct": "Sorted and recycled or disposed safely",
+      "answer_letter": "C"
+    },
+    {
+      "number": 25,
+      "stem": "Which statement is correct? 3R principle includes:",
+      "options": [
+        "Reduce, Reuse, Recycle",
+        "Read, Rest, Relax only",
+        "None",
+        "Run, Race, Ride"
+      ],
+      "correct": "Reduce, Reuse, Recycle",
+      "answer_letter": "A"
+    },
+    {
+      "number": 26,
+      "stem": "waste materials should be:",
+      "options": [
+        "Burned indoors",
+        "Ignored",
+        "Sorted and recycled or disposed safely",
+        "Dumped in rivers"
+      ],
+      "correct": "Sorted and recycled or disposed safely",
+      "answer_letter": "C"
+    },
+    {
+      "number": 27,
+      "stem": "In Pre-Technical Studies, waste materials should be:",
+      "options": [
+        "Burned indoors",
+        "Ignored",
+        "Sorted and recycled or disposed safely",
+        "Dumped in rivers"
+      ],
+      "correct": "Sorted and recycled or disposed safely",
+      "answer_letter": "C"
+    },
+    {
+      "number": 28,
+      "stem": "In Pre-Technical Studies, waste materials should be:",
+      "options": [
+        "Dumped in rivers",
+        "Sorted and recycled or disposed safely",
+        "Burned indoors",
+        "Ignored"
+      ],
+      "correct": "Dumped in rivers",
+      "answer_letter": "A"
+    },
+    {
+      "number": 29,
+      "stem": "In Pre-Technical Studies, 3R principle includes:",
+      "options": [
+        "Run, Race, Ride",
+        "None",
+        "Read, Rest, Relax only",
+        "Reduce, Reuse, Recycle"
+      ],
+      "correct": "Reduce, Reuse, Recycle",
+      "answer_letter": "D"
+    },
+    {
+      "number": 30,
+      "stem": "During a practical lesson, waste materials should be:",
+      "options": [
+        "Burned indoors",
+        "Ignored",
+        "Sorted and recycled or disposed safely",
+        "Dumped in rivers"
+      ],
+      "correct": "Sorted and recycled or disposed safely",
+      "answer_letter": "C"
+    },
+    {
+      "number": 31,
+      "stem": "During a practical lesson, 3R principle includes:",
+      "options": [
+        "Read, Rest, Relax only",
+        "Reduce, Reuse, Recycle",
+        "Run, Race, Ride",
+        "None"
+      ],
+      "correct": "Reduce, Reuse, Recycle",
+      "answer_letter": "B"
+    },
+    {
+      "number": 32,
+      "stem": "According to CBC expectations, waste materials should be:",
+      "options": [
+        "Dumped in rivers",
+        "Ignored",
+        "Sorted and recycled or disposed safely",
+        "Burned indoors"
+      ],
+      "correct": "Sorted and recycled or disposed safely",
+      "answer_letter": "C"
+    },
+    {
+      "number": 33,
+      "stem": "According to CBC expectations, 3R principle includes:",
+      "options": [
+        "Reduce, Reuse, Recycle",
+        "Read, Rest, Relax only",
+        "None",
+        "Run, Race, Ride"
+      ],
+      "correct": "Reduce, Reuse, Recycle",
+      "answer_letter": "A"
+    },
+    {
+      "number": 34,
+      "stem": "Which statement is correct? waste materials should be:",
+      "options": [
+        "Ignored",
+        "Dumped in rivers",
+        "Burned indoors",
+        "Sorted and recycled or disposed safely"
+      ],
+      "correct": "Sorted and recycled or disposed safely",
+      "answer_letter": "D"
+    },
+    {
+      "number": 35,
+      "stem": "Which statement is correct? waste materials should be:",
+      "options": [
+        "Burned indoors",
+        "Ignored",
+        "Sorted and recycled or disposed safely",
+        "Dumped in rivers"
+      ],
+      "correct": "Ignored",
+      "answer_letter": "B"
+    },
+    {
+      "number": 36,
+      "stem": "Which statement is correct? 3R principle includes:",
+      "options": [
+        "Reduce, Reuse, Recycle",
+        "Read, Rest, Relax only",
+        "Run, Race, Ride",
+        "None"
+      ],
+      "correct": "Reduce, Reuse, Recycle",
+      "answer_letter": "A"
+    },
+    {
+      "number": 37,
+      "stem": "Which statement is correct? 3R principle includes:",
+      "options": [
+        "Read, Rest, Relax only",
+        "Reduce, Reuse, Recycle",
+        "None",
+        "Run, Race, Ride"
+      ],
+      "correct": "Run, Race, Ride",
+      "answer_letter": "D"
+    },
+    {
+      "number": 38,
+      "stem": "waste materials should be:",
+      "options": [
+        "Sorted and recycled or disposed safely",
+        "Ignored",
+        "Dumped in rivers",
+        "Burned indoors"
+      ],
+      "correct": "Sorted and recycled or disposed safely",
+      "answer_letter": "A"
+    },
+    {
+      "number": 39,
+      "stem": "3R principle includes:",
+      "options": [
+        "Reduce, Reuse, Recycle",
+        "Read, Rest, Relax only",
+        "None",
+        "Run, Race, Ride"
+      ],
+      "correct": "Reduce, Reuse, Recycle",
+      "answer_letter": "A"
+    },
+    {
+      "number": 40,
+      "stem": "In Pre-Technical Studies, waste materials should be:",
+      "options": [
+        "Burned indoors",
+        "Ignored",
+        "Dumped in rivers",
+        "Sorted and recycled or disposed safely"
+      ],
+      "correct": "Sorted and recycled or disposed safely",
+      "answer_letter": "D"
+    },
+    {
+      "number": 41,
+      "stem": "In Pre-Technical Studies, 3R principle includes:",
+      "options": [
+        "None",
+        "Reduce, Reuse, Recycle",
+        "Run, Race, Ride",
+        "Read, Rest, Relax only"
+      ],
+      "correct": "Reduce, Reuse, Recycle",
+      "answer_letter": "B"
+    },
+    {
+      "number": 42,
+      "stem": "During a practical lesson, waste materials should be:",
+      "options": [
+        "Sorted and recycled or disposed safely",
+        "Ignored",
+        "Burned indoors",
+        "Dumped in rivers"
+      ],
+      "correct": "Sorted and recycled or disposed safely",
+      "answer_letter": "A"
+    },
+    {
+      "number": 43,
+      "stem": "During a practical lesson, waste materials should be:",
+      "options": [
+        "Ignored",
+        "Sorted and recycled or disposed safely",
+        "Dumped in rivers",
+        "Burned indoors"
+      ],
+      "correct": "Dumped in rivers",
+      "answer_letter": "C"
+    },
+    {
+      "number": 44,
+      "stem": "During a practical lesson, 3R principle includes:",
+      "options": [
+        "None",
+        "Reduce, Reuse, Recycle",
+        "Run, Race, Ride",
+        "Read, Rest, Relax only"
+      ],
+      "correct": "Reduce, Reuse, Recycle",
+      "answer_letter": "B"
+    },
+    {
+      "number": 45,
+      "stem": "During a practical lesson, 3R principle includes:",
+      "options": [
+        "Read, Rest, Relax only",
+        "Reduce, Reuse, Recycle",
+        "None",
+        "Run, Race, Ride"
+      ],
+      "correct": "Run, Race, Ride",
+      "answer_letter": "D"
+    },
+    {
+      "number": 46,
+      "stem": "According to CBC expectations, waste materials should be:",
+      "options": [
+        "Burned indoors",
+        "Dumped in rivers",
+        "Sorted and recycled or disposed safely",
+        "Ignored"
+      ],
+      "correct": "Sorted and recycled or disposed safely",
+      "answer_letter": "C"
+    },
+    {
+      "number": 47,
+      "stem": "Which statement is correct? waste materials should be:",
+      "options": [
+        "Sorted and recycled or disposed safely",
+        "Dumped in rivers",
+        "Burned indoors",
+        "Ignored"
+      ],
+      "correct": "Sorted and recycled or disposed safely",
+      "answer_letter": "A"
+    },
+    {
+      "number": 48,
+      "stem": "waste materials should be:",
+      "options": [
+        "Burned indoors",
+        "Sorted and recycled or disposed safely",
+        "Dumped in rivers",
+        "Ignored"
+      ],
+      "correct": "Sorted and recycled or disposed safely",
+      "answer_letter": "B"
+    },
+    {
+      "number": 49,
+      "stem": "waste materials should be:",
+      "options": [
+        "Dumped in rivers",
+        "Sorted and recycled or disposed safely",
+        "Ignored",
+        "Burned indoors"
+      ],
+      "correct": "Dumped in rivers",
+      "answer_letter": "A"
+    },
+    {
+      "number": 50,
+      "stem": "3R principle includes:",
+      "options": [
+        "Reduce, Reuse, Recycle",
+        "None",
+        "Read, Rest, Relax only",
+        "Run, Race, Ride"
+      ],
+      "correct": "Reduce, Reuse, Recycle",
+      "answer_letter": "A"
+    },
+    {
+      "number": 51,
+      "stem": "In Pre-Technical Studies, 3R principle includes:",
+      "options": [
+        "Reduce, Reuse, Recycle",
+        "None",
+        "Read, Rest, Relax only",
+        "Run, Race, Ride"
+      ],
+      "correct": "Reduce, Reuse, Recycle",
+      "answer_letter": "A"
+    },
+    {
+      "number": 52,
+      "stem": "During a practical lesson, 3R principle includes:",
+      "options": [
+        "Reduce, Reuse, Recycle",
+        "None",
+        "Run, Race, Ride",
+        "Read, Rest, Relax only"
+      ],
+      "correct": "Reduce, Reuse, Recycle",
+      "answer_letter": "A"
+    },
+    {
+      "number": 53,
+      "stem": "According to CBC expectations, waste materials should be:",
+      "options": [
+        "Sorted and recycled or disposed safely",
+        "Ignored",
+        "Burned indoors",
+        "Dumped in rivers"
+      ],
+      "correct": "Sorted and recycled or disposed safely",
+      "answer_letter": "A"
+    },
+    {
+      "number": 54,
+      "stem": "According to CBC expectations, 3R principle includes:",
+      "options": [
+        "Run, Race, Ride",
+        "Read, Rest, Relax only",
+        "None",
+        "Reduce, Reuse, Recycle"
+      ],
+      "correct": "Reduce, Reuse, Recycle",
+      "answer_letter": "D"
+    },
+    {
+      "number": 55,
+      "stem": "According to CBC expectations, 3R principle includes:",
+      "options": [
+        "None",
+        "Reduce, Reuse, Recycle",
+        "Read, Rest, Relax only",
+        "Run, Race, Ride"
+      ],
+      "correct": "Run, Race, Ride",
+      "answer_letter": "D"
+    },
+    {
+      "number": 56,
+      "stem": "Which statement is correct? waste materials should be:",
+      "options": [
+        "Ignored",
+        "Sorted and recycled or disposed safely",
+        "Burned indoors",
+        "Dumped in rivers"
+      ],
+      "correct": "Sorted and recycled or disposed safely",
+      "answer_letter": "B"
+    },
+    {
+      "number": 57,
+      "stem": "Which statement is correct? 3R principle includes:",
+      "options": [
+        "Run, Race, Ride",
+        "Reduce, Reuse, Recycle",
+        "Read, Rest, Relax only",
+        "None"
+      ],
+      "correct": "Reduce, Reuse, Recycle",
+      "answer_letter": "B"
+    },
+    {
+      "number": 58,
+      "stem": "In Pre-Technical Studies, waste materials should be:",
+      "options": [
+        "Ignored",
+        "Burned indoors",
+        "Dumped in rivers",
+        "Sorted and recycled or disposed safely"
+      ],
+      "correct": "Sorted and recycled or disposed safely",
+      "answer_letter": "D"
+    },
+    {
+      "number": 59,
+      "stem": "In Pre-Technical Studies, waste materials should be:",
+      "options": [
+        "Burned indoors",
+        "Sorted and recycled or disposed safely",
+        "Ignored",
+        "Dumped in rivers"
+      ],
+      "correct": "Ignored",
+      "answer_letter": "C"
+    },
+    {
+      "number": 60,
+      "stem": "In Pre-Technical Studies, 3R principle includes:",
+      "options": [
+        "Read, Rest, Relax only",
+        "Run, Race, Ride",
+        "Reduce, Reuse, Recycle",
+        "None"
+      ],
+      "correct": "Reduce, Reuse, Recycle",
+      "answer_letter": "C"
+    },
+    {
+      "number": 61,
+      "stem": "During a practical lesson, waste materials should be:",
+      "options": [
+        "Dumped in rivers",
+        "Ignored",
+        "Sorted and recycled or disposed safely",
+        "Burned indoors"
+      ],
+      "correct": "Sorted and recycled or disposed safely",
+      "answer_letter": "C"
+    },
+    {
+      "number": 62,
+      "stem": "During a practical lesson, 3R principle includes:",
+      "options": [
+        "None",
+        "Reduce, Reuse, Recycle",
+        "Read, Rest, Relax only",
+        "Run, Race, Ride"
+      ],
+      "correct": "Reduce, Reuse, Recycle",
+      "answer_letter": "B"
+    },
+    {
+      "number": 63,
+      "stem": "According to CBC expectations, waste materials should be:",
+      "options": [
+        "Burned indoors",
+        "Dumped in rivers",
+        "Ignored",
+        "Sorted and recycled or disposed safely"
+      ],
+      "correct": "Sorted and recycled or disposed safely",
+      "answer_letter": "D"
+    },
+    {
+      "number": 64,
+      "stem": "According to CBC expectations, 3R principle includes:",
+      "options": [
+        "None",
+        "Run, Race, Ride",
+        "Reduce, Reuse, Recycle",
+        "Read, Rest, Relax only"
+      ],
+      "correct": "Reduce, Reuse, Recycle",
+      "answer_letter": "C"
+    },
+    {
+      "number": 65,
+      "stem": "Which statement is correct? waste materials should be:",
+      "options": [
+        "Ignored",
+        "Burned indoors",
+        "Sorted and recycled or disposed safely",
+        "Dumped in rivers"
+      ],
+      "correct": "Sorted and recycled or disposed safely",
+      "answer_letter": "C"
+    },
+    {
+      "number": 66,
+      "stem": "Which statement is correct? waste materials should be:",
+      "options": [
+        "Dumped in rivers",
+        "Sorted and recycled or disposed safely",
+        "Ignored",
+        "Burned indoors"
+      ],
+      "correct": "Dumped in rivers",
+      "answer_letter": "A"
+    },
+    {
+      "number": 67,
+      "stem": "Which statement is correct? 3R principle includes:",
+      "options": [
+        "Run, Race, Ride",
+        "Reduce, Reuse, Recycle",
+        "None",
+        "Read, Rest, Relax only"
+      ],
+      "correct": "Reduce, Reuse, Recycle",
+      "answer_letter": "B"
+    },
+    {
+      "number": 68,
+      "stem": "Which statement is correct? 3R principle includes:",
+      "options": [
+        "None",
+        "Read, Rest, Relax only",
+        "Reduce, Reuse, Recycle",
+        "Run, Race, Ride"
+      ],
+      "correct": "Run, Race, Ride",
+      "answer_letter": "D"
+    },
+    {
+      "number": 69,
+      "stem": "3R principle includes:",
+      "options": [
+        "Read, Rest, Relax only",
+        "Reduce, Reuse, Recycle",
+        "None",
+        "Run, Race, Ride"
+      ],
+      "correct": "Reduce, Reuse, Recycle",
+      "answer_letter": "B"
+    },
+    {
+      "number": 70,
+      "stem": "In Pre-Technical Studies, waste materials should be:",
+      "options": [
+        "Dumped in rivers",
+        "Burned indoors",
+        "Sorted and recycled or disposed safely",
+        "Ignored"
+      ],
+      "correct": "Sorted and recycled or disposed safely",
+      "answer_letter": "C"
+    },
+    {
+      "number": 71,
+      "stem": "During a practical lesson, waste materials should be:",
+      "options": [
+        "Dumped in rivers",
+        "Sorted and recycled or disposed safely",
+        "Burned indoors",
+        "Ignored"
+      ],
+      "correct": "Sorted and recycled or disposed safely",
+      "answer_letter": "B"
+    },
+    {
+      "number": 72,
+      "stem": "During a practical lesson, waste materials should be:",
+      "options": [
+        "Ignored",
+        "Dumped in rivers",
+        "Sorted and recycled or disposed safely",
+        "Burned indoors"
+      ],
+      "correct": "Dumped in rivers",
+      "answer_letter": "B"
+    },
+    {
+      "number": 73,
+      "stem": "During a practical lesson, 3R principle includes:",
+      "options": [
+        "Reduce, Reuse, Recycle",
+        "Read, Rest, Relax only",
+        "None",
+        "Run, Race, Ride"
+      ],
+      "correct": "Reduce, Reuse, Recycle",
+      "answer_letter": "A"
+    },
+    {
+      "number": 74,
+      "stem": "In Pre-Technical Studies, waste materials should be:",
+      "options": [
+        "Sorted and recycled or disposed safely",
+        "Burned indoors",
+        "Dumped in rivers",
+        "Ignored"
+      ],
+      "correct": "Sorted and recycled or disposed safely",
+      "answer_letter": "A"
+    },
+    {
+      "number": 75,
+      "stem": "In Pre-Technical Studies, 3R principle includes:",
+      "options": [
+        "Reduce, Reuse, Recycle",
+        "Read, Rest, Relax only",
+        "None",
+        "Run, Race, Ride"
+      ],
+      "correct": "Reduce, Reuse, Recycle",
+      "answer_letter": "A"
+    },
+    {
+      "number": 76,
+      "stem": "In Pre-Technical Studies, in Pre-Technical Studies, waste materials should be:",
+      "options": [
+        "Ignored",
+        "Dumped in rivers",
+        "Burned indoors",
+        "Sorted and recycled or disposed safely"
+      ],
+      "correct": "Sorted and recycled or disposed safely",
+      "answer_letter": "D"
+    },
+    {
+      "number": 77,
+      "stem": "In Pre-Technical Studies, in Pre-Technical Studies, 3R principle includes:",
+      "options": [
+        "Run, Race, Ride",
+        "Reduce, Reuse, Recycle",
+        "Read, Rest, Relax only",
+        "None"
+      ],
+      "correct": "Reduce, Reuse, Recycle",
+      "answer_letter": "B"
+    },
+    {
+      "number": 78,
+      "stem": "In Pre-Technical Studies, during a practical lesson, waste materials should be:",
+      "options": [
+        "Sorted and recycled or disposed safely",
+        "Ignored",
+        "Dumped in rivers",
+        "Burned indoors"
+      ],
+      "correct": "Sorted and recycled or disposed safely",
+      "answer_letter": "A"
+    },
+    {
+      "number": 79,
+      "stem": "In Pre-Technical Studies, during a practical lesson, waste materials should be:",
+      "options": [
+        "Dumped in rivers",
+        "Burned indoors",
+        "Sorted and recycled or disposed safely",
+        "Ignored"
+      ],
+      "correct": "Ignored",
+      "answer_letter": "D"
+    },
+    {
+      "number": 80,
+      "stem": "In Pre-Technical Studies, during a practical lesson, 3R principle includes:",
+      "options": [
+        "Read, Rest, Relax only",
+        "None",
+        "Run, Race, Ride",
+        "Reduce, Reuse, Recycle"
+      ],
+      "correct": "Reduce, Reuse, Recycle",
+      "answer_letter": "D"
+    }
+  ],
+  "section_b": [
+    {
+      "number": 1,
+      "stem": "Give two ways to handle workshop waste. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Segregate\nb. Recycle scrap metal"
+    },
+    {
+      "number": 2,
+      "stem": "Explain key concepts in 3.2 Handling Waste Materials. (3 marks)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 3,
+      "stem": "List three facts learners should know about 3.2 Handling Waste Materials. (3 marks)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 4,
+      "stem": "Describe one practical activity for 3.2 Handling Waste Materials. (2 marks)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 5,
+      "stem": "State two assessment strategies for 3.2 Handling Waste Materials. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 6,
+      "stem": "Give two real-life applications of 3.2 Handling Waste Materials. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 7,
+      "stem": "Outline two safety practices related to 3.2 Handling Waste Materials. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 8,
+      "stem": "Give two ways to handle workshop waste. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Segregate\nb. Recycle scrap metal"
+    },
+    {
+      "number": 9,
+      "stem": "Explain key concepts in 3.2 Handling Waste Materials. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 10,
+      "stem": "List three facts learners should know about 3.2 Handling Waste Materials. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 11,
+      "stem": "Describe one practical activity for 3.2 Handling Waste Materials. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 12,
+      "stem": "State two assessment strategies for 3.2 Handling Waste Materials. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 13,
+      "stem": "Give two real-life applications of 3.2 Handling Waste Materials. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 14,
+      "stem": "Outline two safety practices related to 3.2 Handling Waste Materials. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 15,
+      "stem": "Give two ways to handle workshop waste. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Segregate\nb. Recycle scrap metal"
+    },
+    {
+      "number": 16,
+      "stem": "Explain key concepts in 3.2 Handling Waste Materials. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 17,
+      "stem": "List three facts learners should know about 3.2 Handling Waste Materials. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 18,
+      "stem": "Describe one practical activity for 3.2 Handling Waste Materials. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 19,
+      "stem": "State two assessment strategies for 3.2 Handling Waste Materials. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 20,
+      "stem": "Give two real-life applications of 3.2 Handling Waste Materials. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 21,
+      "stem": "Outline two safety practices related to 3.2 Handling Waste Materials. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 22,
+      "stem": "Give two ways to handle workshop waste. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Segregate\nb. Recycle scrap metal"
+    },
+    {
+      "number": 23,
+      "stem": "Explain key concepts in 3.2 Handling Waste Materials. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 24,
+      "stem": "List three facts learners should know about 3.2 Handling Waste Materials. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 25,
+      "stem": "Describe one practical activity for 3.2 Handling Waste Materials. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 26,
+      "stem": "State two assessment strategies for 3.2 Handling Waste Materials. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 27,
+      "stem": "Give two real-life applications of 3.2 Handling Waste Materials. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 28,
+      "stem": "Outline two safety practices related to 3.2 Handling Waste Materials. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 29,
+      "stem": "Give two ways to handle workshop waste. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Segregate\nb. Recycle scrap metal"
+    },
+    {
+      "number": 30,
+      "stem": "Explain key concepts in 3.2 Handling Waste Materials. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 31,
+      "stem": "List three facts learners should know about 3.2 Handling Waste Materials. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 32,
+      "stem": "Describe one practical activity for 3.2 Handling Waste Materials. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 33,
+      "stem": "State two assessment strategies for 3.2 Handling Waste Materials. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 34,
+      "stem": "Give two real-life applications of 3.2 Handling Waste Materials. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 35,
+      "stem": "Outline two safety practices related to 3.2 Handling Waste Materials. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 36,
+      "stem": "Give two ways to handle workshop waste. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Segregate\nb. Recycle scrap metal"
+    },
+    {
+      "number": 37,
+      "stem": "Explain key concepts in 3.2 Handling Waste Materials. (3 marks — item 6)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 38,
+      "stem": "List three facts learners should know about 3.2 Handling Waste Materials. (3 marks — item 6)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 39,
+      "stem": "Describe one practical activity for 3.2 Handling Waste Materials. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 40,
+      "stem": "State two assessment strategies for 3.2 Handling Waste Materials. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 41,
+      "stem": "Give two real-life applications of 3.2 Handling Waste Materials. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 42,
+      "stem": "Outline two safety practices related to 3.2 Handling Waste Materials. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 43,
+      "stem": "Give two ways to handle workshop waste. (2 marks — item 7)",
+      "marks": 2,
+      "model_answer": "a. Segregate\nb. Recycle scrap metal"
+    },
+    {
+      "number": 44,
+      "stem": "Explain key concepts in 3.2 Handling Waste Materials. (3 marks — item 7)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 45,
+      "stem": "List three facts learners should know about 3.2 Handling Waste Materials. (3 marks — item 7)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    }
+  ]
+}

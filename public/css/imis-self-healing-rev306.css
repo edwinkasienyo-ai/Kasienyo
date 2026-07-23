@@ -1,0 +1,116 @@
+/* IMIS Self-Healing rev306 — horizontal compact cards */
+
+.imis-sh306-hub .imis-sh306-section {
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px dashed rgba(15, 56, 96, 0.16);
+}
+
+.imis-sh306-section__title {
+  margin: 0 0 0.45rem;
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f3860;
+}
+
+.imis-sh306-row,
+.imis-kpi-strip {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.imis-sh306-kpi {
+  display: flex;
+  flex-direction: column;
+  min-width: 110px;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid rgba(15, 56, 96, 0.14);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.imis-sh306-kpi--ok {
+  border-color: rgba(21, 128, 61, 0.35);
+}
+
+.imis-sh306-kpi--warn {
+  border-color: rgba(202, 138, 4, 0.45);
+}
+
+.imis-sh306-kpi--bad {
+  border-color: rgba(185, 28, 28, 0.45);
+}
+
+.imis-sh306-kpi__label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #64748b;
+}
+
+.imis-sh306-kpi__value {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f3860;
+}
+
+.imis-sh306-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid rgba(15, 56, 96, 0.18);
+  border-radius: 6px;
+  background: #fff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.imis-sh306-icon-btn:hover {
+  background: rgba(201, 162, 39, 0.12);
+  border-color: rgba(201, 162, 39, 0.55);
+}
+
+.imis-sh306-meta {
+  font-size: 12px;
+  color: #64748b;
+  margin: 0.35rem 0 0;
+}
+
+.imis-sh306-form label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  margin: 0.35rem 0 0.15rem;
+}
+
+.imis-sh306-form input,
+.imis-sh306-form textarea {
+  width: 100%;
+  font-size: 12px;
+  border: 1px solid rgba(15, 56, 96, 0.18);
+  border-radius: 6px;
+  padding: 0.35rem 0.5rem;
+}
+
+.imis-sh306-log,
+.imis-sh306-rules,
+.imis-sh306-analysis {
+  font-size: 11px;
+  color: #334155;
+  max-height: 160px;
+  overflow: auto;
+}
+
+.admission-online-workflow-backdrop {
+  display: none !important;
+}
+
+.admission-online-workflow-backdrop.is-open {
+  display: none !important;
+}

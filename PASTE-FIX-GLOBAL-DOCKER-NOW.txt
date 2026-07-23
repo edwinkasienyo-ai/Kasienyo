@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Fix "global is not defined" — sync public/ into Docker imis_app:/app/public
+# Run: cd /var/www/imis && bash PASTE-FIX-GLOBAL-DOCKER-NOW.txt
+
+set -euo pipefail
+cd /var/www/imis
+
+if [[ ! -d public ]]; then
+  echo "ERROR: /var/www/imis/public missing — upload from PC first."
+  exit 1
+fi
+
+docker cp public/. imis_app:/app/public/
+docker exec -u root imis_app chown -R imis:imis /app/public 2>/dev/null || true
+
+echo "=== Verify ==="
+curl -sS http://127.0.0.1:8080/dashboard.html 2>/dev/null | grep -o 'var global=typeof globalThis' | head -1 || echo "WARN: inline polyfill missing in HTML"
+curl -sS http://127.0.0.1:8080/dashboard-photo-layout.js 2>/dev/null | grep -E 'const root|global\.' | head -3
+echo "Done — hard refresh https://www.theimis.com/dashboard.html (Ctrl+Shift+R)"

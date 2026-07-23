@@ -1,0 +1,54 @@
+# Paste on VPS as root — fix imis_app unhealthy after hotfix
+# SSH: ssh root@46.202.135.220
+
+cd /var/www/imis
+
+echo "=== 1) App logs (last 80 lines) ==="
+docker logs imis_app --tail 80 2>&1
+
+echo "=== 2) Container status ==="
+docker ps -a --format "table {{.Names}}\t{{.Status}}\t{{.State}}"
+
+# --- Fix A: Remove public volume mount (safest if host public/ is incomplete) ---
+cp -a docker-compose.prod.yml docker-compose.prod.yml.bak-$(date +%Y%m%d%H%M%S)
+
+# Comment out the ./public volume line (keeps uploads + logs mounts)
+sed -i '/# Host public/d' docker-compose.prod.yml
+sed -i '/.\/public:\/app\/public/d' docker-compose.prod.yml
+
+echo "=== 3) Recreate app without public volume override ==="
+docker compose -f docker-compose.prod.yml up -d --force-recreate app
+
+echo "=== 4) Wait for health (up to 2 min) ==="
+for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
+  STATUS=$(docker inspect imis_app --format '{{.State.Health.Status}}' 2>/dev/null || echo "unknown")
+  echo "health=$STATUS (attempt $i)"
+  if [ "$STATUS" = "healthy" ]; then break; fi
+  sleep 10
+done
+
+echo "=== 5) Health API from inside stack ==="
+docker exec imis_app wget -q -O- http://127.0.0.1:5002/api/health 2>/dev/null | head -c 400 || echo "health check failed"
+echo ""
+
+echo "=== 6) Push hotfix files into container (no volume needed) ==="
+chmod +x scripts/sync-public-into-docker-on-vps.sh
+./scripts/sync-public-into-docker-on-vps.sh
+
+echo "=== 7) Restart app + nginx ==="
+docker restart imis_app imis_nginx
+sleep 15
+
+echo "=== 8) Live checks ==="
+curl -sS -o /dev/null -w "polyfill HTTP %{http_code}\n" https://www.theimis.com/imis-browser-polyfill.js
+curl -sS https://www.theimis.com/dashboard.html | grep -o 'imis-browser-polyfill[^"]*' | head -1
+curl -sS https://www.theimis.com/dashboard-photo-layout.js | grep -E 'const root|global\.' | head -3
+
+echo "Done. Hard-refresh browser: Ctrl+F5 on dashboard."
+
+# --- If still unhealthy after Fix A, run Fix B (rebuild app image) ---
+# cd /var/www/imis
+# docker compose -f docker-compose.prod.yml build app
+# docker compose -f docker-compose.prod.yml up -d app nginx
+# ./scripts/sync-public-into-docker-on-vps.sh
+# docker restart imis_app imis_nginx

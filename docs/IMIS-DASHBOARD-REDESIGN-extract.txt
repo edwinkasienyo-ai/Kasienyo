@@ -1,0 +1,208 @@
+
+
+
+LAW 1 — REAL-TIME DATA (Most Critical)
+• Every KPI card, chart, and widget MUST fetch from live API on page load — NO hardcoded numbers
+• Auto-refresh interval: KPI cards every 60 seconds, live widgets every 30 seconds, attendance every 15 seconds
+• If an institution has 0 learners in a grade → show: '⚠ No learners enrolled in Grade 7 — Click to add'
+• If data is unavailable → show spinner then 'No data available — Last updated: [timestamp]'
+• ANY change in the system (new learner, attendance marked, marks entered) → dashboard reflects within 60 seconds
+• Implementation: use setInterval() for auto-refresh + EventSource/polling for live feeds
+
+LAW 2 — HORIZONTAL-FIRST LAYOUT
+• ALL KPI cards on ONE horizontal flex row before wrapping — NEVER stacked
+• ALL charts side-by-side in rows — NEVER one chart per full-width row
+• Gap between cards: 0.35rem | Between sections: 0.5rem | Card padding: 8px 10px
+• Desktop: 6–8 KPI cards per row | Laptop: 4–6 | Tablet: 2–4 | Mobile: 1–2
+• Every chart card is equal height in its row (align-items: stretch on the grid)
+LAW 3 — ROLE-SCOPED DATA (Multi-Tenant)
+• institution_id on EVERY database query — no exceptions
+• TSC: sees ONLY teacher-related data — no learner personal records, no finance
+• MoE: sees national aggregates + learner counts + performance + capitation — no individual learner names
+• Finance: sees ONLY fee, budget, capitation, expenditure data
+• Parent: sees ONLY their linked learner(s) via parent_id join to learners table — zero other learner data
+• Learner: sees ONLY their own marks, attendance, timetable, assignments
+• Teacher: sees ONLY their assigned classes, their learners, their lesson data
+• BoM: sees institution-level aggregates: enrollment, performance, finance summaries, governance
+• Service Provider: sees ONLY their own tenders, contracts, invoices
+• Support Staff: sees ONLY HR items relevant to them: schedule, duties, leave, pay
+LAW 4 — DESIGN SYSTEM
+
+
+
+ZONE 0 — REFRESH BAR (top of every dashboard)
+
+ZONE 1 — FILTER BAR
+
+ZONE 2 — PRIMARY KPI STRIP (12 cards, single horizontal row)
+Design: Each card has icon, large value, label, sub-label (M/F breakdown where applicable), delta
+
+ZONE 3 — LEARNER POPULATION (Gender Split + Donut)
+Row: [Total Learners Donut] [Gender Split Bar + counts] [PWD Breakdown] [Grade Population Bar]
+
+
+ZONE 4 — LEARNERS BY GRADE (Live Grade Chips — CRITICAL)
+One chip per grade. Click chip → drill to grade detail. Empty grades show warning.
+
+ZONE 5 — TEACHER DISTRIBUTION PER LEARNING AREA
+Horizontal chips: one chip per Learning Area showing teacher count + names
+
+ZONE 6 — LIVE DAILY ATTENDANCE (Teachers + Support Staff + Learners)
+Three attendance gauge cards side-by-side, then heatmap below
+
+ZONE 7 — LIVE LESSON ATTENDANCE BOARD
+Full-width table, refreshes every 30 seconds. Status: 🟢 On Time | 🟡 Late | 🔴 Missed
+
+ZONE 8 — ASSESSMENT PERFORMANCE (with filters)
+Filter: [Academic Year] [Term] [Grade] [Stream] [Exam] — then 4 charts side-by-side
+
+Grade Performance Drill-Down (when grade chip clicked):
+
+ZONE 9 — LESSON COVERAGE BY TEACHER
+Table: Teacher | Learning Area | Total Lessons | Covered | % | Status
+
+ZONE 10 — CLASS ATTENDANCE DAILY RATE BY TEACHER
+Table: Teacher | Class | Grade | Stream | Attendance % | Present | Absent | Rate
+
+ZONE 11 — MISCONDUCT & DISCIPLINE TRACK
+Full-width panel + summary chips + trend chart
+
+ZONE 12 — CAPITATION & FINANCE SUMMARY
+
+ZONE 13 — ANNOUNCEMENTS (ALWAYS LAST — footer of dashboard)
+
+COMPLETE buildInstitutionLayout() FUNCTION STRUCTURE
+
+
+
+Enterprise-Specific: Institution Search & Drill
+
+Enterprise KPI Strip (12 cards)
+
+Enterprise Chart Zones (all horizontal side-by-side rows)
+
+
+
+Teacher KPI Strip (9 cards)
+
+Teacher-specific panels:
+• TODAY'S TIMETABLE — table: Time | Grade | Stream | Learning Area | Room | Status (clock in/out)
+• LIVE LESSON PANEL — active lesson with [Clock In] [Mark Attendance] [Clock Out] buttons
+• LEARNER PERFORMANCE — my class mean trend, LA performance bar, at-risk list
+• ATTENDANCE REGISTER — my class attendance, mark present/absent, view history
+• ASSIGNMENT MANAGEMENT — pending marking queue, submission rate donut
+• MISCONDUCT IN MY CLASS — discipline cases for my learners only
+• ANNOUNCEMENTS — school announcements relevant to teachers
+
+
+
+Parent KPI Strip (8 cards)
+
+Parent Dashboard Panels:
+• LEARNER SELECTOR — dropdown if >1 child: 'Viewing: John Kamau — Grade 7 Blue'
+• ACADEMIC PERFORMANCE — mean score trend (line), LA performance (donut), term comparison (bar)
+• CBC PROGRESS — competency radar chart, band achieved per strand
+• ATTENDANCE SUMMARY — attendance trend (line), days present/absent this term
+• ASSIGNMENT TRACKING — status donut, overdue list
+• FEE STATEMENT — balance, payment history, receipt download
+• EXAMINATION RESULTS — results table by subject and term (own child only)
+• DISCIPLINE REPORT — open cases for own child
+• SCHOOL ANNOUNCEMENTS — relevant announcements from school (footer)
+
+
+
+5.1 — TSC DASHBOARD (scope: tsc)
+TSC KPI Strip (12 cards):
+
+TSC Chart Zones (all side-by-side):
+
+5.2 — MINISTRY OF EDUCATION DASHBOARD (scope: moe)
+MoE KPI Strip (14 cards) + Performance additions:
+• Add to existing: National Mean Score (gauge) | Subject Performance Rankings (bar) | Grade Performance (bar)
+• Performance filter: [County] [Grade] [Subject] [Academic Year] [Term]
+• Institution Performance Rankings — top/bottom 20 institutions by mean score
+• Gender Parity Index (GPI) per county — donut + map
+
+5.3 — FINANCE DASHBOARD (scope: finance)
+Finance KPI Strip (8 cards) — all horizontal:
+
+5.4 — HR DASHBOARD (scope: hr)
+HR KPI Strip (9 cards): Teachers | Support Staff | Present Today | On Leave | Absent | Deserters | Retired | Lesson Plans | Coverage %
+
+5.5 — BOARD OF MANAGEMENT DASHBOARD (scope: bom)
+BoM KPI Strip (10 cards):
+
+5.6 — LEARNER DASHBOARD (scope: learner)
+Learner KPI Strip (6 cards): Mean Score | Attendance % | Assignments Due | CBC Competencies Met | Discipline Status | Upcoming Exams
+
+5.7 — SUPPORT STAFF DASHBOARD (scope: support-staff)
+Support Staff KPI Strip (6 cards): Attendance % | Tasks Today | Pending Tasks | Maintenance Open | Inventory Pending | Performance Score
+
+5.8 — SERVICE PROVIDER DASHBOARD (scope: service-provider)
+Service Provider KPI Strip (8 cards): Active Contracts | Expiring Soon | Service Requests | POs Pending | Deliveries Pending | Invoices Outstanding | Avg Rating | Compliance Score %
+
+
+
+
+API Endpoints to Build/Extend
+
+Backend Data Freshness Requirements
+
+
+
+• File: public/css/imis-dashboard-intel-rev270.css
+• Action: APPEND all CSS from §0 LAW 4 (Design Tokens block) to end of file
+• NEVER modify any existing CSS rule above the append point
+• Test: open dev tools → verify --d-gap, --d-kpi-strip, .d-chart-row all resolve
+
+
+• File: public/js/imis-dashboard-intelligence.js
+• Function: buildInstitutionLayout(panel, stats, data)
+• Delete old content of this function — replace entirely with new zones from §1
+• Zone 0: refresh bar with auto-refresh
+• Zone 1: horizontal filter bar (year, term, grade, stream, exam)
+• Zone 2: 12 KPI cards in d-kpi-strip (learners with M/F/PWD, teachers M/F, staff M/F, attendance, mean, lesson coverage, misconduct, fee%, today's lessons)
+• Zone 3: gender donuts (learner + teacher + staff) + enrollment trend
+• Zone 4: grade chips — ALL grades, even empty ones with warning + enrolment CTA
+• Zone 5: teacher distribution per learning area chips
+• Zone 6: 3 attendance gauges (teachers, staff, learners) + attendance heatmap
+• Zone 7: live lesson board with 30-second refresh + summary KPIs
+• Zone 8: assessment performance with filter (4 charts side-by-side: mean trend, LA scores, grade performance, stream mean)
+• Zone 9: lesson coverage by teacher (table with filter row)
+• Zone 10: class attendance daily rate by teacher (charts + table)
+• Zone 11: misconduct panel (chips + charts + recent table)
+• Zone 12: capitation/finance summary (gauges + charts)
+• Zone 13: announcements footer (4 cards horizontal)
+  ↳ Every zone must have demo data fallback — never empty
+  ↳ Wire Chart.js for all canvas elements after HTML injection
+  ↳ Start auto-refresh after build: setInterval(refresh, 60000)
+
+
+• File: public/js/imis-dashboard-intelligence.js
+• Create: wireInstCharts(summary, intelligence) function
+
+
+• File: public/js/imis-dashboard-intelligence.js
+• Functions: buildEnterpriseLayout, buildMoeLayout, buildTscLayout, buildTeacherLayout, buildParentLayout, buildBomLayout, buildLearnerLayout, buildSupportStaffLayout, buildServiceProviderLayout, buildFinanceLayout, buildHrLayout
+• Apply same pattern as Institution: Zones 0→N → wire charts → auto-refresh
+• Enterprise: add institution search/drill panel before KPI strip
+• Parent: enforce learner selector + strict learner scoping
+• Teacher: show only own classes, own learners, own data
+• All dashboards: same d-kpi-strip, d-chart-row, d-filter-row CSS classes
+
+
+• File: routes/dashboard-intelligence.js
+• Extend: GET /api/dashboard/summary — add grades[] with M/F/PWD/present per grade
+• Extend: GET /api/dashboard/intelligence — add lessonCoverageByTeacher[], classAttByTeacher[], meanByStream[]
+• Add: GET /api/dashboard/grade-drill — detailed grade analytics endpoint
+• Add: GET /api/dashboard/misconduct-summary — misconduct chips data
+• Add: GET /api/dashboard/attendance-live — real-time attendance breakdown
+• Add: GET /api/dashboard/institution-search — enterprise institution search
+• ALL endpoints: include institution_id scoping, return lastUpdated timestamp
+• ALL endpoints: return demo data fallback when no real data exists
+
+
+
+
+
+

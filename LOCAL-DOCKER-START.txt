@@ -1,0 +1,40 @@
+IMIS local dev — npm start vs Docker
+====================================
+
+WINDOWS: npm start (Node on host)
+---------------------------------
+Copy .env.local.example into .env (or merge these lines).
+
+Quietest (no Redis, no queue worker noise):
+  IIMS_AI_QUEUE_BACKEND=memory
+  # do not set REDIS_URL
+
+With Docker Redis container on localhost:6379 (imis_redis):
+  REDIS_URL=redis://127.0.0.1:6379
+  REDIS_OP_TIMEOUT_MS=3000
+  IIMS_AI_QUEUE_BACKEND=memory
+  SMS_QUEUE_WORKER_ENABLED=true
+
+Notes:
+  - IIMS_AI_QUEUE_BACKEND=memory uses in-process AI queue (fine for single-node dev).
+  - IIMS_AI_QUEUE_BACKEND=redis needs Redis + BullMQ; use in Docker production only.
+  - SMS worker polls Redis with BRPOP; an empty queue is normal idle polling (not an error).
+  - If you see repeated "[redis] brpop failed" or "degraded to in-memory fallback",
+    either unset REDIS_URL, set IIMS_AI_QUEUE_BACKEND=memory, or raise REDIS_OP_TIMEOUT_MS.
+
+DOCKER: full stack (docker-compose.prod.yml)
+--------------------------------------------
+  REDIS_URL=redis://redis:6379
+  REDIS_OP_TIMEOUT_MS=2000
+  IIMS_AI_QUEUE_BACKEND=redis
+  SMS_QUEUE_WORKER_ENABLED=true
+
+Use the Docker service name "redis", not 127.0.0.1, inside containers.
+
+Quick start (local):
+  npm install
+  npm start
+  Open the URL printed in the terminal (usually http://localhost:5002).
+
+LAN access from phone/tablet (development only):
+  See LAN-ACCESS.md — set HOST=0.0.0.0, allow firewall TCP 5002, open http://<pc-ip>:5002

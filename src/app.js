@@ -1,8 +1,12 @@
+process.env.TZ = process.env.TZ || "Africa/Nairobi";
+
 const express = require("express");
 const path = require("path");
 const fs = require("fs");
+const os = require("os");
 const cors = require("cors");
 const compression = require("compression");
+const rateLimit = require("express-rate-limit");
 const helmet = require("helmet");
 const cookieParser = require("cookie-parser");
 const jwt = require("jsonwebtoken");
@@ -48,8 +52,35 @@ const {
   INSTITUTION_CATEGORY_BY_LABEL
 } = require("./config/registrationData");
 const { auth } = require("./middleware/auth");
+const { registerPlatformTenantGate } = require("./middleware/tenantGate");
+const { registerSecurityStateGate } = require("./middleware/securityStateGate");
+const { cacheMiddleware, getCacheStats } = require("./middleware/cache");
 const { hashPassword, verifyPassword } = require("./utils/password");
-const { sendSimplePdf, sendSimpleExcel } = require("./services/exportService");
+const {
+  sendSimplePdf,
+  sendSimpleExcel,
+  sendAdmissionRegisterPdf,
+  sendInstitutionBioDataPdf,
+  sendAdmissionRegisterExcel,
+  formatPrintTimestamp,
+  formatInstitutionPoBox,
+  ADMISSION_REGISTER_HEADERS
+} = require("./services/exportService");
+const {
+  previewLearnerPersonalNumber,
+  assignLearnerSystemId,
+  assignLearnerSchoolIdentityIfMissing,
+  nextLearnerSerialForInstitution,
+  formatLearnerSchoolIdentity
+} = require("./services/learnerLsiService");
+const { buildInstitutionDashboardExtras } = require("./services/dashboardSummaryExtras");
+const { buildInstitutionSummaryStats } = require("./services/dashboardAnalyticsEnrichment");
+const { attachDashboardLiveRoutes, notifyDashboardChange } = require("./services/dashboardLiveHub");
+const {
+  getInstitutionProfile,
+  buildLetterheadBootstrapMeta,
+  extractTownFromPostalAddress
+} = require("./services/institutionProfileService");
 const {
   generateOtpCode,
   buildOtpExpiry,
@@ -57,23 +88,66 @@ const {
   sendTransactionalEmail,
   sendTransactionalSms,
   emailChannelReady,
-  smsChannelReady
+  smsChannelReady,
+  logOtpToDevConsole,
+  otpDeliveryConfigured
 } = require("./services/otpService");
+const {
+  buildImisWelcomeEmail,
+  buildMarksEntryAuthorizationEmail
+} = require("./services/emailTemplateService");
 const { buildSearchWhere } = require("./utils/sql");
+const {
+  fetchRecentActivityLogIds,
+  fetchActivityLogsByIds
+} = require("./utils/activityLogQuery");
 const {
   buildCbcSuggestion,
   buildSuggestionFromMappings,
   makeNotes,
   getAllCbcLearningAreas,
   buildBulkCbcEntries,
-  getJuniorSecondaryCoreSeedRows
+  getJuniorSecondaryCoreSeedRows,
+  getGradesForInstitutionLevelCode,
+  getFormsForInstitutionLevelCode,
+  getLearningAreasForInstitutionLevelCode,
+  normalizeInstitutionLevelCode
 } = require("./config/cbcLibrary");
+const {
+  isInstitutionScopedActor,
+  isInstitutionLeadershipRole,
+  isExaminationLeadershipRole,
+  isExaminationStackModuleKey,
+  isInstitutionAccessManagementRole,
+  isInstitutionAccessManagementModuleKey,
+  isModuleAccessForbiddenForInstitutionUser,
+  isInstitutionForbiddenRightsKey,
+  isInstitutionForbiddenModuleKey,
+  isInstitutionSecurityModuleKey,
+  isPeopleRegistryTable,
+  getUnlimitedListMax,
+  getClientPolicySnapshot
+} = require("./config/institutionModulePolicy");
+const {
+  getAllPortalRoleValues,
+  getPortalRoleLabelsMap,
+  getInstitutionUserRegistrationRoleValues,
+  getInstitutionUserRegistrationRoleOptions,
+  getInstitutionAdminRegistrationRoleValues
+} = require("./config/portalRoleCatalog");
 const {
   KICD_LEVEL_PAGES,
   fetchKicdCatalog,
   extractKicdCurriculumFromCatalog
 } = require("./services/kicdCurriculumService");
 const { importLocalCurriculumFromPdfDirectory } = require("./services/localCurriculumImportService");
+const { saveBulkModuleAccessOverrides } = require("./services/moduleAccessBulkService");
+const {
+  buildAuthTokenPayload,
+  isPrimarySuperSystemDeveloperUser,
+  isRegisteredSuperSystemDeveloperUser
+} = require("./auth/effectiveAuthContext");
+const { logger } = require("./utils/logger");
 
 /** Bump when shipping UI/API changes so schools can confirm they run the right copy. */
 const IIMS_BUILD_STAMP = process.env.IIMS_BUILD_STAMP || "ui-deploy-rev57-theimis-zoho";
@@ -105,10 +179,17 @@ if (String(process.env.NODE_ENV || "").toLowerCase() === "production" && String(
   app.set("trust proxy", 1);
   app.use((req, res, next) => {
     const xfProto = req.get("x-forwarded-proto") || req.protocol;
-    if (xfProto !== "https") {
-      return res.redirect(301, `https://${req.get("host")}${req.originalUrl}`);
+    const host = String(req.get("host") || "");
+    const isLocalHealth =
+      /^\/api\/health\b/.test(String(req.path || ""))
+      && /^(127\.0\.0\.1|localhost)(:\d+)?$/i.test(host);
+    if (xfProto !== "https" && !isLocalHealth) {
+      return res.redirect(301, `https://${host}${req.originalUrl}`);
     }
-    res.setHeader("Strict-Transport-Security", "max-age=63072000; includeSubDomains; preload");
+    const behindNginx = String(process.env.BEHIND_NGINX || "true").toLowerCase() !== "false";
+    if (!behindNginx) {
+      res.setHeader("Strict-Transport-Security", "max-age=63072000; includeSubDomains; preload");
+    }
     next();
   });
 }
@@ -119,10 +200,14 @@ app.use(helmet({
         directives: {
           "default-src": ["'self'"],
           "img-src": ["'self'", "data:", "blob:"],
-          "script-src": ["'self'", "'unsafe-inline'"],
-          "style-src": ["'self'", "'unsafe-inline'"],
+          "script-src": ["'self'"],
+          "style-src": ["'self'", "'unsafe-inline'", "https://cdnjs.cloudflare.com", "https://fonts.googleapis.com"],
+          "font-src": ["'self'", "data:", "https://fonts.gstatic.com", "https://cdnjs.cloudflare.com"],
           "connect-src": ["'self'"],
-          "frame-ancestors": ["'none'"],
+          "worker-src": ["'self'", "blob:"],
+          "child-src": ["'self'", "blob:"],
+          "frame-src": ["'self'", "blob:"],
+          "frame-ancestors": ["'self'"],
           "object-src": ["'none'"],
           "base-uri": ["'self'"]
         }
@@ -130,28 +215,127 @@ app.use(helmet({
     : false,
   crossOriginEmbedderPolicy: false
 }));
-app.use(compression());
+app.use(compression({ level: 3 }));
+app.use(cacheMiddleware);
+
+function isApiRateLimitDisabled() {
+  const raw = String(process.env.DISABLE_API_RATE_LIMIT || "").trim().toLowerCase();
+  return raw === "1" || raw === "true" || raw === "yes" || raw === "on";
+}
+
+/** Paths that must never receive HTTP 429 from the global /api/ limiter (login, OTP, session bootstrap). */
+const RATE_LIMIT_RELAXED_PATHS = [
+  /^\/api\/auth\b/,
+  /^\/api\/login\b/,
+  /^\/api\/csrf-token\b/,
+  /^\/api\/portal\/current\b/,
+  /^\/api\/build-info\b/,
+  /^\/api\/building-info\b/,
+  /^\/api\/health\b/,
+  /^\/api\/system\/module-access\b/,
+  /^\/api\/users\/module-access\b/,
+  /^\/api\/dashboard\b/,
+  /^\/api\/exam-engine\b/,
+  /^\/api\/learners\b/,
+  /^\/api\/academic\b/,
+  /^\/api\/cbc\b/,
+  /^\/api\/admission\b/,
+  /^\/api\/attendance\b/,
+  /^\/api\/finance\b/,
+  /^\/api\/staff\b/,
+  /^\/api\/security\b/,
+  /^\/api\/uploads\b/
+];
+
+function isAuthenticatedApiRequest(req) {
+  const authHeader = String(req.headers?.authorization || "");
+  if (/^Bearer\s+\S+/i.test(authHeader)) return true;
+  const tokenCookie = req.cookies?.token || req.cookies?.auth_token || req.cookies?.imis_token;
+  return Boolean(tokenCookie);
+}
+
+function isRateLimitRelaxedPath(req) {
+  const path = String(req.originalUrl || req.url || "").split("?")[0];
+  return RATE_LIMIT_RELAXED_PATHS.some((pattern) => pattern.test(path));
+}
+
+function skipRateLimit(_req, _res, next) {
+  return next();
+}
+
+const API_RATE_LIMIT_DISABLED = isApiRateLimitDisabled();
+const isProductionNode = String(process.env.NODE_ENV || "").toLowerCase() === "production";
+const apiRateLimiter = rateLimit({
+  windowMs: Number(process.env.REQUEST_RATE_WINDOW_MS || 15 * 60 * 1000),
+  max: Number(process.env.RATE_LIMIT_API_MAX || (isProductionNode ? 100000 : 8000)),
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: "Too many API requests. Please retry shortly." },
+  skip: (req) => {
+    if (isAuthenticatedApiRequest(req)) return true;
+    if (isRateLimitRelaxedPath(req)) return true;
+    return false;
+  }
+});
+if (!API_RATE_LIMIT_DISABLED) {
+  app.use("/api/", apiRateLimiter);
+}
+
 app.use(express.json({ limit: "20mb" }));
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
+
+registerSecurityStateGate(app);
+
+registerPlatformTenantGate(app, auth, {
+  onViolation: async (req, detail) => {
+    try {
+      await auditLog(req.user, "TENANT_SCOPE_VIOLATION", "tenant_gate", null, {
+        requested_institution_id: detail.requested,
+        own_institution_id: detail.ownId,
+        path: req.originalUrl || req.url
+      });
+    } catch (_) { /* non-blocking */ }
+  }
+});
 
 const uploadsPath = path.join(process.cwd(), "uploads");
 if (!fs.existsSync(uploadsPath)) {
   fs.mkdirSync(uploadsPath, { recursive: true });
 }
 
-app.use("/uploads", express.static(uploadsPath));
+const { institutionUploadsGate } = require("./middleware/institutionUploadsGate");
+app.use("/uploads", (req, _res, next) => {
+  req.uploadsRoot = uploadsPath;
+  next();
+}, institutionUploadsGate, express.static(uploadsPath));
+
+const faceApiPkgRoot = path.join(process.cwd(), "node_modules/@vladmandic/face-api");
+const faceApiDist = path.join(faceApiPkgRoot, "dist");
+const faceApiModel = path.join(faceApiPkgRoot, "model");
+if (fs.existsSync(faceApiDist)) {
+  app.use("/vendor/face-api/dist", express.static(faceApiDist));
+}
+if (fs.existsSync(faceApiModel)) {
+  app.use("/vendor/face-api/model", express.static(faceApiModel));
+}
 
 const publicRoot = path.join(process.cwd(), "public");
-const noStoreStaticExtensions = new Set([".html", ".htm", ".css", ".js", ".json"]);
+const noStoreStaticExtensions = new Set([".html", ".htm"]);
+const staticMaxAgeMs = 7 * 24 * 60 * 60 * 1000;
 app.use(
   express.static(publicRoot, {
+    etag: true,
+    lastModified: true,
+    maxAge: staticMaxAgeMs,
     setHeaders(res, filePath) {
       const ext = path.extname(filePath).toLowerCase();
       if (noStoreStaticExtensions.has(ext)) {
         res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate, private");
         res.setHeader("Pragma", "no-cache");
         res.setHeader("Expires", "0");
+      } else {
+        res.setHeader("Cache-Control", `public, max-age=${Math.floor(staticMaxAgeMs / 1000)}, immutable`);
       }
     }
   })
@@ -317,18 +501,51 @@ function issueToken(payload) {
       "JWT configuration error: JWT_SECRET is missing. Set JWT_SECRET in your environment."
     );
   }
-  return jwt.sign(payload, JWT_SECRET, {
-    expiresIn: process.env.JWT_EXPIRES_IN || "1d"
-  });
+  const startedAt = cleanValue(payload?.login_session_started_at) || dayjs().format("YYYY-MM-DD HH:mm:ss");
+  return jwt.sign(
+    {
+      ...payload,
+      login_session_started_at: startedAt
+    },
+    JWT_SECRET,
+    {
+      expiresIn: process.env.JWT_EXPIRES_IN || `${SESSION_MAX_HOURS}h`
+    }
+  );
 }
 
-async function auditLog(user, action, entity, entityId, details = null) {
+function resolveSessionStartedAt(payload = {}) {
+  const explicit = cleanValue(payload.login_session_started_at);
+  if (explicit) {
+    const parsed = dayjs(explicit);
+    if (parsed.isValid()) return parsed;
+  }
+  if (payload.iat) {
+    const fromIat = dayjs.unix(Number(payload.iat));
+    if (fromIat.isValid()) return fromIat;
+  }
+  return null;
+}
+
+function isSessionExpired(payload = {}) {
+  const startedAt = resolveSessionStartedAt(payload);
+  if (!startedAt) return false;
+  return dayjs().diff(startedAt) >= SESSION_MAX_MS;
+}
+
+async function auditLog(user, action, entity, entityId, details = null, options = {}) {
+  const institutionId =
+    Number(options.institutionId || 0) ||
+    Number(details?.institution_id || 0) ||
+    Number(details?.target_institution_id || 0) ||
+    Number(user?.institution_id || 0) ||
+    null;
   await query(
     `INSERT INTO activity_logs
       (institution_id, actor_user_id, actor_role, action, entity_name, entity_id, details_json)
      VALUES (?, ?, ?, ?, ?, ?, ?)`,
     [
-      user?.institution_id || null,
+      institutionId,
       user?.id || null,
       user?.role || null,
       action,
@@ -343,8 +560,143 @@ function hasPermission(role, permission) {
   return (ROLE_PERMISSIONS[normalizeRole(role)] || []).includes(permission);
 }
 
+function isPrincipalHoiRole(role = "") {
+  return isAnyPrincipalHoiRole(role);
+}
+
+function isDeputyHoiRole(role = "") {
+  return normalizeRole(role) === ROLES.DEPUTY_HEAD_OF_INSTITUTION;
+}
+
+function isTeachingStaffRole(role = "") {
+  const normalized = normalizeRole(role);
+  return [
+    ROLES.TEACHER,
+    ROLES.CLASS_TEACHER,
+    ROLES.SENIOR_TEACHER,
+    ROLES.HEAD_OF_DEPARTMENT,
+    ROLES.DIRECTOR_OF_STUDIES
+  ].includes(normalized);
+}
+
+async function userHasActiveEntryAuth(userId, institutionId) {
+  if (!userId || !institutionId) return false;
+  try {
+    const byUser = await query(
+      `SELECT id FROM exam_entry_authorizations
+       WHERE institution_id = ? AND user_id = ?
+       LIMIT 1`,
+      [institutionId, userId]
+    );
+    if (byUser.length) return true;
+    const userRows = await query(
+      `SELECT full_name FROM users WHERE id = ? LIMIT 1`,
+      [userId]
+    );
+    const userName = cleanValue(userRows[0]?.full_name).toLowerCase();
+    if (!userName) return false;
+    const byExactName = await query(
+      `SELECT id FROM exam_entry_authorizations
+       WHERE institution_id = ?
+         AND (user_id IS NULL OR user_id = 0)
+         AND LOWER(TRIM(staff_name)) = ?
+       LIMIT 1`,
+      [institutionId, userName]
+    );
+    return byExactName.length > 0;
+  } catch (_) {
+    return false;
+  }
+}
+
+function canActorDeleteAnyRecords(user = {}) {
+  const role = normalizeRole(user?.role);
+  if (isDeputyHoiRole(role)) return false;
+  if (isSuperSystemDeveloperRole(role) || isPrincipalHoiRole(role)) return true;
+  return hasPermission(role, PERMISSIONS.DELETE);
+}
+
+function canActorDeletePeopleRecords(user = {}) {
+  const role = normalizeRole(user?.role);
+  const raw = cleanValue(user?.role).toUpperCase();
+  if (isSuperSystemDeveloperRole(role) || isPrincipalHoiRole(role)) return true;
+  if (role === ROLES.HEAD_OF_INSTITUTION_2) return true;
+  if (/HEAD_OF_INSTITUTION_2|PRINCIPAL\s*HOI\s*2|HOI\s*2/i.test(raw)) return true;
+  return false;
+}
+
+async function deleteUserDependentRows(userId) {
+  const id = Number(userId);
+  if (!id) return;
+  await query("DELETE FROM user_module_access_overrides WHERE user_id = ?", [id]).catch(() => {});
+  await query("DELETE FROM module_access_grants WHERE user_id = ?", [id]).catch(() => {});
+  await query("DELETE FROM system_developer_institution_assignments WHERE developer_user_id = ?", [id]).catch(
+    () => {}
+  );
+}
+
+async function deleteLearnerDependentRows(learnerId, institutionId = 0) {
+  const lid = Number(learnerId || 0);
+  const iid = Number(institutionId || 0);
+  if (!lid) return { deleted: 0 };
+
+  const optionalDeletes = [
+    "DELETE FROM exam_marks_records WHERE learner_id = ?",
+    "DELETE FROM exam_malpractice_records WHERE learner_id = ?",
+    "DELETE FROM competency_evidence_uploads WHERE learner_id = ?",
+    "DELETE FROM finance_fee_payments WHERE learner_id = ?",
+    "DELETE FROM graduation_decisions WHERE learner_id = ?",
+    "DELETE FROM promotion_decisions WHERE learner_id = ?",
+    "DELETE FROM exam_nominal_roll WHERE learner_id = ?",
+    "DELETE FROM exam_candidate_registrations WHERE learner_id = ?",
+    "DELETE FROM exam_registrations WHERE learner_id = ?",
+    "DELETE FROM assignment_submissions WHERE learner_id = ?",
+    "DELETE FROM attendance_records WHERE learner_id = ?",
+    "DELETE FROM misconduct_incidents WHERE learner_id = ?",
+    "DELETE FROM learner_assignments WHERE learner_id = ?",
+    "DELETE FROM lex_records WHERE learner_id = ?"
+  ];
+
+  // FK-bound rows must be removed before DELETE FROM learners (no information_schema checks).
+  const marksResult = await query("DELETE FROM academic_marks WHERE learner_id = ?", [lid]);
+  let deleted = Number(marksResult?.affectedRows || 0);
+
+  for (const sql of optionalDeletes) {
+    // eslint-disable-next-line no-await-in-loop
+    const result = await query(sql, [lid]).catch(() => null);
+    deleted += Number(result?.affectedRows || 0);
+  }
+
+  if (iid) {
+    const scopedDeletes = [
+      "DELETE FROM academic_marks WHERE institution_id = ? AND learner_id = ?",
+      "DELETE FROM exam_marks_records WHERE institution_id = ? AND learner_id = ?",
+      "DELETE FROM exam_candidate_registrations WHERE institution_id = ? AND learner_id = ?"
+    ];
+    for (const sql of scopedDeletes) {
+      // eslint-disable-next-line no-await-in-loop
+      const result = await query(sql, [iid, lid]).catch(() => null);
+      deleted += Number(result?.affectedRows || 0);
+    }
+  }
+
+  return { deleted, learner_id: lid };
+}
+
 function enforcePermission(permission) {
   return (req, res, next) => {
+    const normalizedRole = normalizeRole(req.user?.role);
+    if (
+      isSuperSystemDeveloperRole(normalizedRole) ||
+      isAnySystemDeveloperRole(normalizedRole) ||
+      isSuperSystemDeveloperUsername(req.user?.username) ||
+      isPrincipalHoiRole(normalizedRole)
+    ) {
+      return next();
+    }
+    if (isDeputyHoiRole(normalizedRole) && String(permission || "").toUpperCase() === PERMISSIONS.DELETE) {
+      return res.status(403).json({ error: "Deputy Principal/HOI cannot delete records. Edit access is allowed." });
+    }
     if (!hasPermission(req.user.role, permission)) {
       return res.status(403).json({ error: `Missing permission: ${permission}` });
     }
@@ -363,7 +715,18 @@ function enforceRole(roles = []) {
     }
     if (
       normalizedRole === ROLES.SYSTEM_ADMINISTRATOR &&
-      (roles.includes(ROLES.ADMIN) || roles.includes(ROLES.HEAD_OF_INSTITUTION))
+      (roles.includes(ROLES.ADMIN) ||
+        roles.includes(ROLES.HEAD_OF_INSTITUTION) ||
+        roles.includes(ROLES.HEAD_OF_INSTITUTION_2))
+    ) {
+      return next();
+    }
+    if (roleMatchesEnforcement(normalizedRole, roles)) {
+      return next();
+    }
+    if (
+      isPrincipalHoiRole(normalizedRole) &&
+      roles.some((role) => isPrincipalHoiRole(role) || normalizeRole(role) === ROLES.ADMIN)
     ) {
       return next();
     }
@@ -386,6 +749,8 @@ function toPortal(role) {
       return "Administrator Dashboard";
     case ROLES.HEAD_OF_INSTITUTION:
       return "Head of Institution Portal";
+    case ROLES.HEAD_OF_INSTITUTION_2:
+      return "Principal / HOI 2 Portal";
     case ROLES.MOD:
       return "MoE Oversight Portal";
     case ROLES.TSC:
@@ -415,7 +780,11 @@ function cleanValue(value) {
 }
 
 function normalizeRole(value) {
-  const base = cleanValue(value).toUpperCase().replace(/[\s-]+/g, "_");
+  const base = cleanValue(value)
+    .toUpperCase()
+    .replace(/[\s/\-]+/g, "_")
+    .replace(/_+/g, "_")
+    .replace(/^_|_$/g, "");
   if (!base) return "";
   const roleAliases = {
     SUPER_SYSTEM_DEVELOPER: ROLES.SUPER_SYSTEM_DEVELOPER,
@@ -429,9 +798,10 @@ function normalizeRole(value) {
     HOI_ADMINISTRATOR: ROLES.HEAD_OF_INSTITUTION,
     HOI_ADMIN: ROLES.HEAD_OF_INSTITUTION,
     HOI: ROLES.HEAD_OF_INSTITUTION,
-    D_HOI: ROLES.HEAD_OF_INSTITUTION,
-    DEPUTY_HOI: ROLES.HEAD_OF_INSTITUTION,
-    DEPUTY_HEAD_OF_INSTITUTION: ROLES.HEAD_OF_INSTITUTION,
+    D_HOI: ROLES.DEPUTY_HEAD_OF_INSTITUTION,
+    DEPUTY_HOI: ROLES.DEPUTY_HEAD_OF_INSTITUTION,
+    DEPUTY_HEAD_OF_INSTITUTION: ROLES.DEPUTY_HEAD_OF_INSTITUTION,
+    DEPUTY_PRINCIPAL: ROLES.DEPUTY_HEAD_OF_INSTITUTION,
     HEAD: ROLES.HEAD_OF_INSTITUTION,
     HEAD_TEACHER: ROLES.HEAD_OF_INSTITUTION,
     SENIOR_TEACHER: ROLES.SENIOR_TEACHER,
@@ -439,6 +809,11 @@ function normalizeRole(value) {
     HOD: ROLES.HEAD_OF_DEPARTMENT,
     HEAD_OF_DEPARTMENT: ROLES.HEAD_OF_DEPARTMENT,
     HEAD_DEPARTMENT: ROLES.HEAD_OF_DEPARTMENT,
+    HOI2: ROLES.HEAD_OF_INSTITUTION_2,
+    HOI_2: ROLES.HEAD_OF_INSTITUTION_2,
+    PRINCIPAL_HOI2: ROLES.HEAD_OF_INSTITUTION_2,
+    PRINCIPAL_HOI_2: ROLES.HEAD_OF_INSTITUTION_2,
+    HEAD_OF_INSTITUTION_2: ROLES.HEAD_OF_INSTITUTION_2,
     PRINCIPAL: ROLES.HEAD_OF_INSTITUTION,
     HEAD_OF_SCHOOL: ROLES.HEAD_OF_INSTITUTION,
     SR_TEACHER: ROLES.SENIOR_TEACHER,
@@ -484,6 +859,11 @@ function cleanOptionalValue(value) {
   return cleaned || null;
 }
 
+function optionalUpper(value) {
+  const cleaned = cleanOptionalValue(value);
+  return cleaned ? cleaned.toUpperCase() : null;
+}
+
 function normalizePhoneInput(value) {
   const cleaned = cleanValue(value);
   if (!cleaned) return null;
@@ -512,52 +892,184 @@ function hasAllowedPhonePrefix(value) {
   );
 }
 
-const PUBLIC_ROLE_OPTIONS = [
-  ROLES.SUPER_SYSTEM_DEVELOPER,
-  ROLES.SYSTEM_DEVELOPER,
-  ROLES.SYSTEM_ADMINISTRATOR,
-  ROLES.MOD,
-  ROLES.TSC,
-  ROLES.HEAD_OF_INSTITUTION,
-  ROLES.ADMIN,
-  ROLES.TEACHER,
-  ROLES.SENIOR_TEACHER,
-  ROLES.HEAD_OF_DEPARTMENT,
-  ROLES.BOM,
-  ROLES.NON_TEACHING_STAFF,
-  ROLES.PARENT,
-  ROLES.SUPPLIER,
-  ROLES.CONTRACTOR
-];
+const PUBLIC_ROLE_OPTIONS = Array.from(
+  new Set([...getAllPortalRoleValues(), ROLES.SYSTEM_DEVELOPER])
+);
 const HIGH_PRIVILEGE_REGISTRATION_ROLES = new Set([
   ROLES.SUPER_SYSTEM_DEVELOPER,
   ROLES.SYSTEM_DEVELOPER,
   ROLES.MOD,
-  ROLES.TSC
+  ROLES.TSC,
+  ROLES.HEAD_OF_INSTITUTION,
+  ROLES.HEAD_OF_INSTITUTION_2,
+  ROLES.DEPUTY_HEAD_OF_INSTITUTION,
+  ROLES.ICT_MANAGER,
+  ROLES.ADMIN
 ]);
 
 const AGREEMENT_COMPANY = {
-  name: "Mwendegu Enterprise Limited",
+  name: "THE IMIS ENTERPRISE LIMITED",
   email: "mwendeguenterpriseltd@gmail.com",
   phone: "+254 725 757 767"
 };
 const RECYCLE_BIN_RETENTION_YEARS = Number(process.env.RECYCLE_BIN_RETENTION_YEARS || 15);
+const {
+  INSTITUTION_RECYCLE_RETENTION_YEARS,
+  ENTERPRISE_RECYCLE_RETENTION_YEARS,
+  ALLOW_RECYCLE_PHYSICAL_PURGE
+} = require("./config/dataRetentionPolicy");
+const {
+  applyRecycleRetentionPolicy,
+  backfillRecycleBinFromDeleteLogs,
+  backfillAllInstitutionsRecycleBin,
+  normalizeRecycleListRow,
+  filterRecycleRowsForActor
+} = require("./services/recycleBinService");
+const {
+  provisionInstitutionPortalDefaults,
+  ensureInstitutionRecycleBinAccess
+} = require("./services/institutionProvisioningService");
+const {
+  isAnyPrincipalHoiRole,
+  getPeerHoiUserIds,
+  excludePeerHoiUsers,
+  excludePeerHoiActivityLogs,
+  buildPeerHoiHiddenRolesForDeleter,
+  excludePeerHoiRecycleItems,
+  isSuperSystemDeveloperActor,
+  roleMatchesEnforcement
+} = require("./services/hoiPeerIsolationService");
+const {
+  syncFromUserRegistry,
+  syncFromBioProfile,
+  syncAllProfilesFromUserRegistry,
+  enrichTeacherRowsFromRegistry,
+  ensureBioProfileForUser,
+  isTpVlTeacherProfile
+} = require("./services/institutionStaffIdentitySyncService");
+const {
+  syncFromLearnerRegistry,
+  handleLearnerDeletedFromDownstream
+} = require("./services/institutionLearnerIdentitySyncService");
 
 const PASSWORD_ROTATION_DAYS = Number(process.env.PASSWORD_ROTATION_DAYS || 90);
 const PASSWORD_ROTATION_EXEMPT_ROLES = new Set([ROLES.SUPER_SYSTEM_DEVELOPER]);
-const PASSWORD_MIN_LENGTH = Number(process.env.PASSWORD_MIN_LENGTH || 12);
+
+const SUPER_SYSTEM_DEVELOPER_ONLY_MODULE_KEYS = new Set([
+  MODULE_KEYS.SYSTEM_CONFIG,
+  MODULE_KEYS.AI_SETTINGS
+]);
+
+const institutionModuleKeyCache = new Map();
+const INSTITUTION_MODULE_CACHE_TTL_MS = 30_000;
+
+function moduleAccessAliasKeys(moduleKey = "") {
+  if (
+    moduleKey === MODULE_KEYS.CURRICULUM_MANAGEMENT ||
+    moduleKey === MODULE_KEYS.CONTENT_MANAGEMENT ||
+    moduleKey === MODULE_KEYS.LAWS
+  ) {
+    return [
+      MODULE_KEYS.LAWS,
+      MODULE_KEYS.CURRICULUM_MANAGEMENT,
+      MODULE_KEYS.CONTENT_MANAGEMENT,
+      "content-management"
+    ];
+  }
+  if (moduleKey === MODULE_KEYS.ACCESS_CONTROL || moduleKey === MODULE_KEYS.SECURITY_AUDIT) {
+    return [MODULE_KEYS.ACCESS_CONTROL, MODULE_KEYS.SECURITY_AUDIT, "security-login-audit"];
+  }
+  if (moduleKey === MODULE_KEYS.COMMS_CENTER || moduleKey === MODULE_KEYS.COMMUNICATION_MESSAGES) {
+    return [MODULE_KEYS.COMMS_CENTER, MODULE_KEYS.COMMUNICATION_MESSAGES];
+  }
+  if (
+    moduleKey === MODULE_KEYS.INSTITUTION_PROFILE_SETTINGS ||
+    moduleKey === MODULE_KEYS.INSTITUTION_LETTERHEAD_UPLOAD
+  ) {
+    return [MODULE_KEYS.INSTITUTION_PROFILE_SETTINGS, MODULE_KEYS.INSTITUTION_LETTERHEAD_UPLOAD];
+  }
+  return [moduleKey];
+}
+
+function filterInstitutionModuleKey(moduleKey = "") {
+  const key = String(moduleKey || "").trim();
+  if (!key) return "";
+  if (isInstitutionForbiddenModuleKey(key)) return "";
+  if (isInstitutionForbiddenRightsKey(key, "")) return "";
+  if (isInstitutionSecurityModuleKey(key)) return "";
+  if (SUPER_SYSTEM_DEVELOPER_ONLY_MODULE_KEYS.has(key)) return "";
+  return key;
+}
+
+async function listInstitutionApprovedModuleKeys(institutionId) {
+  const instId = Number(institutionId || 0);
+  if (!instId) return new Set();
+  const cacheKey = String(instId);
+  const cached = institutionModuleKeyCache.get(cacheKey);
+  if (cached && Date.now() - cached.at < INSTITUTION_MODULE_CACHE_TTL_MS) {
+    return cached.keys;
+  }
+  const keys = new Set();
+  try {
+    const grantRows = await query(
+      `SELECT DISTINCT module_key
+       FROM module_access_grants
+       WHERE institution_id = ? AND approved = 1
+         AND (permission_key = 'ACCESS' OR permission_key IS NULL OR permission_key = '')`,
+      [instId]
+    );
+    grantRows.forEach((row) => {
+      const key = filterInstitutionModuleKey(row.module_key);
+      if (key) keys.add(key);
+    });
+    const overrideRows = await query(
+      `SELECT DISTINCT module_key
+       FROM user_module_access_overrides
+       WHERE institution_id = ? AND can_access = 1
+         AND (permission_key = 'ACCESS' OR permission_key IS NULL OR permission_key = '')`,
+      [instId]
+    );
+    overrideRows.forEach((row) => {
+      const key = filterInstitutionModuleKey(row.module_key);
+      if (key) keys.add(key);
+    });
+  } catch (_) {
+    /* grants tables may be absent on first boot */
+  }
+  institutionModuleKeyCache.set(cacheKey, { at: Date.now(), keys });
+  return keys;
+}
+
+function invalidateInstitutionModuleKeyCache(institutionId) {
+  if (institutionId) institutionModuleKeyCache.delete(String(Number(institutionId)));
+  else institutionModuleKeyCache.clear();
+}
+
+async function institutionHasApprovedModule(institutionId, moduleKey) {
+  const keys = await listInstitutionApprovedModuleKeys(institutionId);
+  const aliases = [...new Set(moduleAccessAliasKeys(moduleKey).filter(Boolean))];
+  return aliases.some((key) => keys.has(key));
+}
+
+function newUserMustChangePassword(role, autoGenerated = true) {
+  if (PASSWORD_ROTATION_EXEMPT_ROLES.has(normalizeRole(role))) return 0;
+  return autoGenerated ? 1 : 0;
+}
+const PASSWORD_MIN_LENGTH = Number(process.env.PASSWORD_MIN_LENGTH || 6);
 const USERNAME_MIN_LENGTH = Number(process.env.USERNAME_MIN_LENGTH || 5);
 const LOGIN_MAX_ATTEMPTS = Number(process.env.LOGIN_MAX_ATTEMPTS || 5);
 const LOGIN_LOCKOUT_MINUTES = Number(process.env.LOGIN_LOCKOUT_MINUTES || 15);
-const OTP_MAX_VERIFY_ATTEMPTS = Number(process.env.OTP_MAX_VERIFY_ATTEMPTS || 5);
+const OTP_MAX_VERIFY_ATTEMPTS = Number(process.env.OTP_MAX_VERIFY_ATTEMPTS || 999999);
+const SESSION_MAX_HOURS = Math.max(Number(process.env.SESSION_MAX_HOURS || 12), 1);
+const SESSION_MAX_MS = SESSION_MAX_HOURS * 60 * 60 * 1000;
 const OTP_RESEND_COOLDOWN_SECONDS = Number(process.env.OTP_RESEND_COOLDOWN_SECONDS || 30);
 const ACCOUNT_MUTATION_COOLDOWN_SECONDS = Number(process.env.ACCOUNT_MUTATION_COOLDOWN_SECONDS || 5);
-const LOGIN_JITTER_MAX_MS = Number(process.env.LOGIN_JITTER_MAX_MS || 350);
+const LOGIN_JITTER_MAX_MS = Number(process.env.LOGIN_JITTER_MAX_MS || 0);
 const SYSTEM_DEVELOPER_MAX_ACCOUNTS = Number(process.env.SYSTEM_DEVELOPER_MAX_ACCOUNTS || 5000);
 const SUPER_SYSTEM_DEVELOPER_MAX_ACCOUNTS = Number(process.env.SUPER_SYSTEM_DEVELOPER_MAX_ACCOUNTS || 3);
 const SUPER_SYSTEM_DEVELOPER_USERNAMES = Array.from(
   new Set(
-    cleanValue(process.env.SUPER_SYSTEM_DEVELOPER_USERNAMES || "29645654,952252")
+    cleanValue(process.env.SUPER_SYSTEM_DEVELOPER_USERNAMES || "952252")
       .split(",")
       .map((item) => cleanValue(item))
       .filter(Boolean)
@@ -578,6 +1090,37 @@ function parseTruthy(value) {
   const normalized = cleanValue(value).toLowerCase();
   if (!normalized) return false;
   return ["1", "true", "yes", "y", "on"].includes(normalized);
+}
+
+function buildWelcomeCredentialSmsText({
+  fullName,
+  institutionCode,
+  username,
+  temporaryPassword
+}) {
+  return [
+    "IMIS SYSTEM: Welcome",
+    fullName || "User",
+    `Inst: ${institutionCode || "—"}.`,
+    `User: ${username || "—"}.`,
+    `Temp password: ${temporaryPassword || "—"}.`,
+    "Change password on first login."
+  ].join(" ");
+}
+
+function shouldExposeOtpToLoginClient({ nodeEnv, allDeliveriesFailed }) {
+  if (parseTruthy(process.env.IMIS_RETURN_OTP_IN_LOGIN_RESPONSE)) return true;
+  if (String(nodeEnv || "").toLowerCase() !== "production") return true;
+  if (allDeliveriesFailed && parseTruthy(process.env.IMIS_RETURN_OTP_ON_DISPATCH_FAILURE ?? "true")) {
+    return true;
+  }
+  return false;
+}
+
+function clientLoginOtpPayload(otpSession, { nodeEnv, allDeliveriesFailed }) {
+  if (!otpSession?.code) return {};
+  if (!shouldExposeOtpToLoginClient({ nodeEnv, allDeliveriesFailed })) return {};
+  return { login_otp: otpSession.code, dev_otp: otpSession.code };
 }
 
 function parseBoundedInt(value, { fallback = 0, min = 0, max = Number.MAX_SAFE_INTEGER } = {}) {
@@ -654,14 +1197,41 @@ async function augmentAuthAuditDetailsWithInstitution(authDetails, institutionId
 }
 
 function buildAuthAuditDetails(req, username, extra = {}) {
+  const institutionCode = extra.institution_code
+    ? optionalUpper(extra.institution_code)
+    : optionalUpper(req.body?.institution_code);
   return {
     username: cleanValue(username),
+    institution_code: institutionCode,
+    portal_role: normalizeRole(cleanValue(req.body?.portal_role)) || null,
+    portal_tab: cleanOptionalValue(req.body?.portal_tab),
     ip_address: getClientIp(req),
     machine_name: getClientMachineName(req),
     user_agent: cleanValue(req.headers["user-agent"]),
     request_time: dayjs().format("YYYY-MM-DD HH:mm:ss"),
-    ...extra
+    ...extra,
+    institution_code: institutionCode || extra.institution_code || null
   };
+}
+
+function describeLoginFailureDetail(reason = "", field = "") {
+  const normalizedReason = cleanValue(reason).toUpperCase();
+  const normalizedField = cleanValue(field).toLowerCase();
+  if (normalizedReason === "INVALID_INSTITUTION_CODE") {
+    return "Wrong institution code (not registered or inactive)";
+  }
+  if (normalizedReason === "MISSING_CREDENTIALS") return "Username or password missing";
+  if (normalizedReason === "INVALID_USERNAME_FORMAT") return "Username format invalid";
+  if (normalizedReason === "PORTAL_ROLE_MISMATCH") return "Portal role does not match account";
+  if (normalizedReason === "ACCOUNT_TEMPORARILY_LOCKED") return "Account temporarily locked";
+  if (normalizedReason === "PASSWORD_EXPIRED") return "Password expired";
+  if (normalizedReason === "INVALID_CREDENTIALS") {
+    if (normalizedField === "institution_code") return "Wrong institution code for this username";
+    if (normalizedField === "username") return "Wrong username";
+    if (normalizedField === "password") return "Wrong password";
+    return "Invalid credentials";
+  }
+  return cleanValue(reason) || "Login failed";
 }
 
 function buildRecycleDeleteDetails(req, user, description = "", extra = {}) {
@@ -720,21 +1290,18 @@ function enforceAccountMutationCooldown() {
         retry_after_seconds: retryAfter
       });
     }
-    ACCOUNT_MUTATION_TRACKER.set(key, now);
+    res.on("finish", () => {
+      if (res.statusCode >= 200 && res.statusCode < 300) {
+        ACCOUNT_MUTATION_TRACKER.set(key, Date.now());
+      }
+    });
     return next();
   };
 }
 
-const authLoginRateLimit = enforceRateLimit({
-  bucket: "auth-login",
-  maxRequests: Number(process.env.RATE_LIMIT_AUTH_LOGIN_MAX || 40),
-  windowMs: REQUEST_RATE_WINDOW_MS
-});
-const otpVerifyRateLimit = enforceRateLimit({
-  bucket: "auth-otp-verify",
-  maxRequests: Number(process.env.RATE_LIMIT_OTP_VERIFY_MAX || 80),
-  windowMs: REQUEST_RATE_WINDOW_MS
-});
+// Login/OTP must never return 429 from per-route buckets — global limiter already skips /api/auth/*.
+const authLoginRateLimit = skipRateLimit;
+const otpVerifyRateLimit = skipRateLimit;
 const publicWriteRateLimit = enforceRateLimit({
   bucket: "public-write",
   maxRequests: Number(process.env.RATE_LIMIT_PUBLIC_WRITE_MAX || 60),
@@ -819,6 +1386,60 @@ function validateUsername(username, fieldLabel = "username") {
   return null;
 }
 
+function isPortalIdentifierLoginRole(role) {
+  const normalized = normalizeRole(role);
+  return [ROLES.LEARNER, ROLES.PARENT, ROLES.BOM, "GUARDIAN"].includes(normalized);
+}
+
+function isOtpExemptRole(role) {
+  return isPortalIdentifierLoginRole(role);
+}
+
+/** Login OTP gate — set IMIS_OTP_DISABLED=1 or IMIS_LOGIN_REQUIRE_OTP=false to bypass (exam period). */
+function isLoginOtpRequired() {
+  if (parseTruthy(process.env.IMIS_OTP_DISABLED)) return false;
+  return parseTruthy(process.env.IMIS_LOGIN_REQUIRE_OTP ?? "true");
+}
+
+function loginRequiresInstitutionCode(portalRole) {
+  const normalized = normalizeRole(portalRole);
+  if (!normalized) return true;
+  if (isAnySystemDeveloperRole(normalized)) return false;
+  if ([ROLES.TSC, ROLES.MOD].includes(normalized)) return false;
+  if (isOtpExemptRole(normalized)) return true;
+  return true;
+}
+
+async function resolveInstitutionByCode(institutionCode = "") {
+  const normalizedCode = cleanValue(institutionCode).toUpperCase();
+  if (!normalizedCode) return null;
+  const rows = await query(
+    `SELECT id, institution_code, institution_name, is_active
+     FROM institutions
+     WHERE UPPER(institution_code) = ?
+     LIMIT 1`,
+    [normalizedCode]
+  );
+  return rows.length ? rows[0] : null;
+}
+
+async function userExistsWithUsername(username) {
+  const normalizedUsername = cleanValue(username);
+  if (!normalizedUsername) return false;
+  const rows = await query(
+    `SELECT id FROM users WHERE LOWER(username) = LOWER(?) AND is_active = 1 LIMIT 1`,
+    [normalizedUsername]
+  );
+  return rows.length > 0;
+}
+
+function validatePortalLoginIdentity(value, fieldLabel = "username") {
+  if (!cleanValue(value)) {
+    return `${fieldLabel} is required.`;
+  }
+  return null;
+}
+
 async function checkSystemDeveloperAccountCapacity(role) {
   const normalizedRole = normalizeRole(role);
   if (normalizedRole !== ROLES.SYSTEM_DEVELOPER && normalizedRole !== ROLES.SUPER_SYSTEM_DEVELOPER) {
@@ -850,6 +1471,125 @@ async function checkSystemDeveloperAccountCapacity(role) {
   return { allowed: true, max: SYSTEM_DEVELOPER_MAX_ACCOUNTS, total };
 }
 
+/** One active Principal/HOI (slot 1) and one Principal/HOI 2 (slot 2) per institution. */
+async function checkHeadOfInstitutionInstitutionCapacity(institutionId, role) {
+  const normalizedRole = normalizeRole(role);
+  const slot1Roles = [ROLES.HEAD_OF_INSTITUTION, ROLES.ADMIN];
+  const slot2Roles = [ROLES.HEAD_OF_INSTITUTION_2];
+  const isSlot1 = slot1Roles.includes(normalizedRole);
+  const isSlot2 = slot2Roles.includes(normalizedRole);
+  if (!isSlot1 && !isSlot2) {
+    return { allowed: true, max: 1, total: null };
+  }
+  const instId = Number(institutionId || 0);
+  if (!instId) {
+    return {
+      allowed: false,
+      max: 1,
+      total: 0,
+      error: "institution_id is required to register Principal/HOI."
+    };
+  }
+  const rolesToCheck = isSlot2 ? slot2Roles : slot1Roles;
+  const roleLabel = isSlot2 ? "Principal / HOI 2" : "Principal / HOI";
+  const placeholders = rolesToCheck.map(() => "?").join(", ");
+  const rows = await query(
+    `SELECT COUNT(*) AS total
+     FROM users
+     WHERE institution_id = ?
+       AND role IN (${placeholders})
+       AND is_active = 1`,
+    [instId, ...rolesToCheck]
+  );
+  const total = Number(rows[0]?.total || 0);
+  if (total >= 1) {
+    const existingRows = await query(
+      `SELECT id, full_name, username, role, is_active
+       FROM users
+       WHERE institution_id = ?
+         AND role IN (${placeholders})
+       ORDER BY is_active DESC, id DESC
+       LIMIT 1`,
+      [instId, ...rolesToCheck]
+    );
+    const existing = existingRows[0] || null;
+    const occupant =
+      existing && existing.full_name
+        ? ` (${existing.full_name}, username: ${existing.username || "—"})`
+        : "";
+    return {
+      allowed: false,
+      max: 1,
+      total,
+      existing_user_id: existing?.id || null,
+      error: `This institution already has a ${roleLabel} account${occupant}. Register Principal / HOI and Principal / HOI 2 as separate accounts with different usernames.`
+    };
+  }
+  return { allowed: true, max: 1, total };
+}
+
+async function getHoiAdminSlotStatus(institutionId) {
+  const instId = Number(institutionId || 0);
+  if (!instId) {
+    return {
+      slot1: { allowed: false, label: "Principal / HOI", occupied: false },
+      slot2: { allowed: false, label: "Principal / HOI 2", occupied: false }
+    };
+  }
+  const slot1 = await checkHeadOfInstitutionInstitutionCapacity(instId, ROLES.HEAD_OF_INSTITUTION);
+  const slot2 = await checkHeadOfInstitutionInstitutionCapacity(instId, ROLES.HEAD_OF_INSTITUTION_2);
+  return {
+    slot1: {
+      label: "Principal / HOI",
+      allowed: slot1.allowed,
+      occupied: !slot1.allowed,
+      total: slot1.total
+    },
+    slot2: {
+      label: "Principal / HOI 2",
+      allowed: slot2.allowed,
+      occupied: !slot2.allowed,
+      total: slot2.total
+    }
+  };
+}
+
+async function findInstitutionUsernameOwner(institutionId, username) {
+  const rows = await query(
+    `SELECT id, username, full_name, role, is_active
+     FROM users
+     WHERE institution_id = ?
+       AND LOWER(username) = LOWER(?)
+     LIMIT 1`,
+    [Number(institutionId || 0), cleanValue(username)]
+  );
+  return rows[0] || null;
+}
+
+function formatRoleLabel(role = "") {
+  const normalized = normalizeRole(role);
+  if (normalized === ROLES.HEAD_OF_INSTITUTION_2) return "Principal / HOI 2";
+  if (normalized === ROLES.HEAD_OF_INSTITUTION || normalized === ROLES.ADMIN) return "Principal / HOI";
+  return normalized.replace(/_/g, " ");
+}
+
+function buildInstitutionUsernameConflictError(existingUser, requestedRole = "") {
+  const roleLabel = formatRoleLabel(existingUser?.role);
+  const name = cleanValue(existingUser?.full_name) || "another user";
+  const username = cleanValue(existingUser?.username) || "";
+  const activeNote = Number(existingUser?.is_active) === 0 ? " (inactive account)" : "";
+  const requestedLabel = formatRoleLabel(requestedRole);
+  if (
+    [ROLES.HEAD_OF_INSTITUTION, ROLES.HEAD_OF_INSTITUTION_2, ROLES.ADMIN].includes(normalizeRole(existingUser?.role)) &&
+    [ROLES.HEAD_OF_INSTITUTION, ROLES.HEAD_OF_INSTITUTION_2].includes(normalizeRole(requestedRole))
+  ) {
+    return `Username "${username}" is already used by ${name} (${roleLabel})${activeNote}. Principal / HOI and Principal / HOI 2 must use different usernames — e.g. hoi1 and hoi2.`;
+  }
+  return `Username "${username}" is already registered to ${name} (${roleLabel})${activeNote} in this institution. Choose a different username for ${requestedLabel || "this account"}.`;
+}
+
+const PEOPLE_DELETE_ENTITY_TABLES = new Set(["learners", "users"]);
+
 function normalizeDateTime(value) {
   if (!value) return null;
   const parsed = dayjs(value);
@@ -857,7 +1597,8 @@ function normalizeDateTime(value) {
   return parsed.format("YYYY-MM-DD HH:mm:ss");
 }
 
-function isAccountLocked(user = {}) {
+function isAccountLocked(user) {
+  if (!user || typeof user !== "object") return false;
   const lockedUntil = normalizeDateTime(user.locked_until);
   if (!lockedUntil) return false;
   return dayjs(lockedUntil).isAfter(dayjs());
@@ -865,6 +1606,7 @@ function isAccountLocked(user = {}) {
 
 async function recordFailedLoginAttempt(user = {}) {
   const userId = Number(user.id || 0);
+  const institutionId = Number(user.institution_id || 0);
   if (!userId) {
     return { attempts: 0, remainingAttempts: LOGIN_MAX_ATTEMPTS, lockedUntil: null };
   }
@@ -873,12 +1615,17 @@ async function recordFailedLoginAttempt(user = {}) {
   const lockedUntil = shouldLock
     ? dayjs().add(LOGIN_LOCKOUT_MINUTES, "minute").format("YYYY-MM-DD HH:mm:ss")
     : null;
-  await query(
-    `UPDATE users
-     SET failed_login_attempts = ?, last_failed_login_at = NOW(), locked_until = ?
-     WHERE id = ?`,
-    [nextAttempts, lockedUntil, userId]
-  );
+  const sql = institutionId
+    ? `UPDATE users
+       SET failed_login_attempts = ?, last_failed_login_at = NOW(), locked_until = ?
+       WHERE id = ? AND institution_id = ?`
+    : `UPDATE users
+       SET failed_login_attempts = ?, last_failed_login_at = NOW(), locked_until = ?
+       WHERE id = ?`;
+  const params = institutionId
+    ? [nextAttempts, lockedUntil, userId, institutionId]
+    : [nextAttempts, lockedUntil, userId];
+  await query(sql, params);
   return {
     attempts: nextAttempts,
     remainingAttempts: Math.max(LOGIN_MAX_ATTEMPTS - nextAttempts, 0),
@@ -886,49 +1633,80 @@ async function recordFailedLoginAttempt(user = {}) {
   };
 }
 
-async function resetLoginFailureState(userId) {
-  if (!Number(userId)) return;
+async function resetLoginFailureState(userId, institutionId = 0) {
+  const uid = Number(userId || 0);
+  if (!uid) return;
+  const iid = Number(institutionId || 0);
+  if (iid) {
+    await query(
+      `UPDATE users
+       SET failed_login_attempts = 0, locked_until = NULL
+       WHERE id = ? AND institution_id = ?`,
+      [uid, iid]
+    );
+    return;
+  }
   await query(
     `UPDATE users
      SET failed_login_attempts = 0, locked_until = NULL
      WHERE id = ?`,
-    [userId]
+    [uid]
   );
 }
 
-async function getActiveUserSecurityState(username) {
+async function getActiveUserSecurityState(username, institutionCode = "") {
+  const normalizedUsername = cleanValue(username);
+  const normalizedCode = cleanValue(institutionCode).toUpperCase();
+  if (normalizedCode) {
+    const rows = await query(
+      `SELECT u.id, u.role, u.institution_id, u.failed_login_attempts, u.locked_until, u.is_suspended, u.suspended_reason
+       FROM users u
+       INNER JOIN institutions i ON i.id = u.institution_id
+       WHERE LOWER(u.username) = LOWER(?)
+         AND UPPER(i.institution_code) = ?
+         AND u.is_active = 1
+         ORDER BY u.id DESC
+         LIMIT 1`,
+      [normalizedUsername, normalizedCode]
+    );
+    return rows.length ? rows[0] : null;
+  }
   const rows = await query(
     `SELECT id, role, institution_id, failed_login_attempts, locked_until, is_suspended, suspended_reason
      FROM users
-     WHERE username = ? AND is_active = 1
+     WHERE LOWER(username) = LOWER(?) AND is_active = 1
      ORDER BY id DESC
      LIMIT 1`,
-    [cleanValue(username)]
+    [normalizedUsername]
   );
   return rows.length ? rows[0] : null;
 }
 
 async function purgeExpiredRecycleBinItems() {
-  await query(
-    `UPDATE recycle_bin_items
-     SET status = 'DELETED',
-         permanently_deleted_at = NOW()
-     WHERE status = 'TRASHED'
-       AND deleted_at <= DATE_SUB(NOW(), INTERVAL ${RECYCLE_BIN_RETENTION_YEARS} YEAR)`
-  );
-  await query(
-    `DELETE FROM recycle_bin_items
-     WHERE status = 'DELETED'
-       AND hidden_for_roles_json IS NOT NULL
-       AND permanently_deleted_at IS NOT NULL
-       AND permanently_deleted_at <= DATE_SUB(NOW(), INTERVAL 7 YEAR)`
-  );
+  if (ALLOW_RECYCLE_PHYSICAL_PURGE) {
+    await query(
+      `UPDATE recycle_bin_items
+       SET status = 'DELETED',
+           permanently_deleted_at = NOW()
+       WHERE status = 'TRASHED'
+         AND deleted_at <= DATE_SUB(NOW(), INTERVAL ${ENTERPRISE_RECYCLE_RETENTION_YEARS} YEAR)`
+    );
+    await query(
+      `DELETE FROM recycle_bin_items
+       WHERE status = 'DELETED'
+         AND hidden_for_roles_json IS NOT NULL
+         AND permanently_deleted_at IS NOT NULL
+         AND permanently_deleted_at <= DATE_SUB(NOW(), INTERVAL 7 YEAR)`
+    );
+    return;
+  }
+  await applyRecycleRetentionPolicy(query);
 }
 
 async function normalizeLegacyRecycleBinVisibility() {
   await query(
     `UPDATE recycle_bin_items
-     SET hidden_for_roles_json = JSON_ARRAY('ADMIN', 'HEAD_OF_INSTITUTION')
+     SET hidden_for_roles_json = JSON_ARRAY('ADMIN', 'HEAD_OF_INSTITUTION', 'HEAD_OF_INSTITUTION_2')
      WHERE status = 'DELETED'
        AND hidden_for_roles_json IS NULL`
   );
@@ -995,18 +1773,16 @@ async function recordOtpFailure(identity) {
   }
   const active = activeRows[0];
   const attempts = Number(active.verify_attempts || 0) + 1;
-  const maxAttempts = Math.max(Number(active.max_attempts || OTP_MAX_VERIFY_ATTEMPTS), 1);
-  const exhausted = attempts >= maxAttempts;
   await query(
     `UPDATE otp_sessions
-     SET verify_attempts = ?, last_attempt_at = NOW(), is_used = ?
+     SET verify_attempts = ?, last_attempt_at = NOW()
      WHERE id = ?`,
-    [attempts, exhausted ? 1 : 0, active.id]
+    [attempts, active.id]
   );
   return {
     attempts,
-    remainingAttempts: Math.max(maxAttempts - attempts, 0),
-    exhausted
+    remainingAttempts: null,
+    exhausted: false
   };
 }
 
@@ -1099,39 +1875,465 @@ async function nextInstitutionCode({ countyCode, categoryCode }) {
 }
 
 function formatLearnerSerial(serialNumber) {
-  const serial = Number(serialNumber || 0);
-  if (!serial || !Number.isFinite(serial)) return "";
-  return String(serial).padStart(3, "0");
+  return formatLearnerSchoolIdentity(serialNumber);
 }
 
 function normalizeAdmissionSeed(seedValue = "") {
   return String(seedValue || "")
     .trim()
     .replace(/[^a-z0-9/-]/gi, "")
-    .slice(0, 28)
+    .slice(0, 48)
     .toUpperCase();
 }
 
-async function nextAdmissionNumber({ institutionId, seed = "" }) {
-  const normalizedSeed = normalizeAdmissionSeed(seed);
-  const prefix = normalizedSeed ? `ADM/${normalizedSeed}` : "ADM";
+function extractLinGradePart(grade = "", formName = "") {
+  const level = String(grade || formName || "").trim();
+  const match = level.match(/(\d+)/);
+  if (match) return match[1];
+  const lower = level.toLowerCase();
+  if (lower.includes("play")) return "PG";
+  if (lower === "pp1") return "PP1";
+  if (lower === "pp2") return "PP2";
+  return "";
+}
+
+function streamInitialLetter(stream = "") {
+  const value = String(stream || "").trim();
+  return value ? value.charAt(0).toUpperCase() : "";
+}
+
+function buildLinSerialSeed({ grade = "", form_name = "", stream = "", sequence = 0 } = {}) {
+  const gradePart = extractLinGradePart(grade, form_name);
+  const streamPart = streamInitialLetter(stream);
+  const seqToken = String(Math.max(Number(sequence) || 0, 1)).padStart(3, "0");
+  if (gradePart && streamPart) return `LIN/${gradePart}/${streamPart}/${seqToken}`;
+  if (gradePart) return `LIN/${gradePart}/${seqToken}`;
+  return `LIN/${seqToken}`;
+}
+
+function admissionRegisterGradeSortRank(row = {}) {
+  const label = String(row.grade || row.form_name || "").trim();
+  const match = label.match(/(\d+|PP1|PP2|PG)/i);
+  if (!match) return 0;
+  const token = match[1].toUpperCase();
+  if (token === "PG") return 0;
+  if (token === "PP1") return 1;
+  if (token === "PP2") return 2;
+  return Number(token) || 0;
+}
+
+function sortLearnerRegisterRows(rows = []) {
+  return [...rows].sort((a, b) => {
+    const gradeDiff = admissionRegisterGradeSortRank(b) - admissionRegisterGradeSortRank(a);
+    if (gradeDiff !== 0) return gradeDiff;
+    const streamA = String(a.stream || "").trim().toLowerCase();
+    const streamB = String(b.stream || "").trim().toLowerCase();
+    if (streamA !== streamB) return streamA.localeCompare(streamB);
+    return String(a.full_name || "")
+      .trim()
+      .toLowerCase()
+      .localeCompare(String(b.full_name || "").trim().toLowerCase());
+  });
+}
+
+function formatAdmissionRegisterGroupLabel(gradeLabel = "", streamLabel = "") {
+  const gradeMatch = String(gradeLabel || "").match(/(\d+|PP1|PP2|PG)/i);
+  const gradePart = gradeMatch
+    ? `GRADE ${gradeMatch[1].toUpperCase()}`
+    : String(gradeLabel || "GRADE").trim().toUpperCase() || "GRADE";
+  const stream = String(streamLabel || "").trim();
+  if (!stream || stream === "—") return gradePart;
+  return `${gradePart}-${stream.toUpperCase()}`;
+}
+
+function buildAdmissionRegisterScopedDocumentTitle(query = {}) {
+  const scope = cleanValue(query.scope || query.admission_scope || "whole").toLowerCase();
+  const gradeForm = cleanValue(query.grade_form || query.gradeForm || query.grade || "");
+  const stream = cleanValue(query.stream || "");
+  const learnerName = cleanValue(query.learner_name || query.learnerName || "");
+  if (scope === "learner" && learnerName) {
+    return `${learnerName.toUpperCase()} — LEARNER REGISTER`;
+  }
+  if (["gradeform", "class", "stream"].includes(scope) && gradeForm) {
+    const gradeMatch = String(gradeForm).match(/(\d+|PP1|PP2|PG)/i);
+    const gradePart = gradeMatch
+      ? `GRADE ${gradeMatch[1].toUpperCase()}`
+      : String(gradeForm).trim().toUpperCase();
+    if ((scope === "class" || scope === "stream") && stream) {
+      return `${gradePart} ${stream.toUpperCase()} MASTER REGISTER`;
+    }
+    return `${gradePart} MASTER REGISTER`;
+  }
+  return "LEARNERS MASTER REGISTER";
+}
+
+function admissionRegisterScopedFileBase(query = {}) {
+  return buildAdmissionRegisterScopedDocumentTitle(query)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    || "learners-master-register";
+}
+
+function mapLearnerRegisterRow(row = {}, groupSeq = 1) {
+  const lin =
+    cleanValue(row.learner_system_id) ||
+    buildLinSerialSeed({
+      grade: row.grade,
+      form_name: row.form_name,
+      stream: row.stream,
+      sequence: groupSeq
+    });
+  let admNo = cleanValue(row.admission_number);
+  if (/^LIN-\d+$/i.test(admNo)) admNo = admNo.toUpperCase();
+  return {
+    no: groupSeq,
+    learner_name: cleanValue(row.full_name) || "—",
+    upi: [row.upi_number, row.assessment_number].map((v) => cleanValue(v)).filter(Boolean).join(" / ") || "—",
+    birth_cert: cleanValue(row.birth_certificate_number) || "—",
+    lin,
+    adm_no: admNo || "—",
+    parent: cleanValue(row.parent_full_name) || "—",
+    mobile: cleanValue(row.parent_phone) || "—",
+    residence: cleanValue(row.residence || row.parent_residence) || "—",
+    status: cleanValue(row.status) || "—"
+  };
+}
+
+async function resolveAdmissionRegisterDocumentTitle(institutionId = 0, totalCount = 0, academicYear = "") {
+  let institutionName = "Institution";
+  if (institutionId) {
+    const instRows = await query(`SELECT institution_name FROM institutions WHERE id = ? LIMIT 1`, [institutionId]);
+    institutionName = cleanValue(instRows[0]?.institution_name) || institutionName;
+  }
+  const year =
+    cleanValue(academicYear) ||
+    `${new Date().getFullYear()}/${new Date().getFullYear() + 1}`;
+  const total = Math.max(Number(totalCount) || 0, 0);
+  return `${String(institutionName).trim().toUpperCase()} LEARNERS MASTER REGISTER-${year}-total ${total}`;
+}
+
+function isJoelOminoInstitutionRecord(meta = {}) {
+  const name = String(meta.institution_name || "").toLowerCase();
+  return Number(meta.institution_id) === 3 || /joel\s*omino/.test(name);
+}
+
+function isWanyamaInstitutionRecord(meta = {}) {
+  const name = String(meta.institution_name || "").toLowerCase();
+  const code = String(meta.institution_code || "").trim();
+  return Number(meta.institution_id) === 4 || code === "043/CS/001" || /wanyama/.test(name);
+}
+
+function applyRegisterLetterheadContactDefaults(meta = {}) {
+  if (isJoelOminoInstitutionRecord(meta)) {
+    return {
+      ...meta,
+      phone: "0724553402",
+      email: "joelominopri06@yahoo.com",
+      postal_address: "P.O. Box 4286-40100, Kisumu",
+      po_box: "PO BOX 4286-40100",
+      town: "KISUMU",
+      institution_code: cleanValue(meta.institution_code) || "042/CS/001",
+      principal_hoi_name: cleanValue(meta.principal_hoi_name) || "Mrs. Veronica Otieno"
+    };
+  }
+  if (isWanyamaInstitutionRecord(meta)) {
+    const phones = Array.isArray(meta.institution_phones) && meta.institution_phones.length
+      ? meta.institution_phones
+      : ["0720739573", "0143441781"];
+    const emails = Array.isArray(meta.institution_emails) && meta.institution_emails.length
+      ? meta.institution_emails
+      : ["wanyamaprimary@gmail.com", "wanyamajuniorschool@gmail.com"];
+    return {
+      ...meta,
+      institution_motto: cleanValue(meta.institution_motto) || "Strive to Excel",
+      institution_phones: phones,
+      institution_emails: emails,
+      phone: phones[0],
+      email: emails[0],
+      postal_address: cleanValue(meta.postal_address) || "P. O. BOX 243-40305; MBITA",
+      po_box: cleanValue(meta.po_box) || "PO BOX 243-40305",
+      town: cleanValue(meta.town) || "MBITA",
+      letterhead_file_path: cleanValue(meta.letterhead_file_path) || "/images/wanyama-school-logo.png",
+      institution_code: cleanValue(meta.institution_code) || "043/CS/001"
+    };
+  }
+  return meta;
+}
+
+async function buildInstitutionLetterheadBootstrap(institutionId = 0) {
+  const scopedId = Number(institutionId) || 0;
+  if (!scopedId) return {};
+  try {
+    const profileRow = await getInstitutionProfile(query, scopedId);
+    if (!profileRow) return {};
+    const meta = buildLetterheadBootstrapMeta(profileRow);
+    return applyRegisterLetterheadContactDefaults({
+      ...meta,
+      institution_id: scopedId
+    });
+  } catch (_) {
+    return {};
+  }
+}
+
+async function resolveRegisterPrincipalHoiName(institutionId = 0, institutionName = "") {
+  if (!institutionId) return "";
+  try {
+    const rows = await query(
+      `SELECT full_name, role FROM users
+       WHERE institution_id = ?
+         AND full_name IS NOT NULL AND TRIM(full_name) != ''
+         AND (status IS NULL OR status = '' OR LOWER(status) IN ('active', 'approved'))
+         AND role IN ('HEAD_OF_INSTITUTION', 'ADMIN', 'HEAD_OF_INSTITUTION_2')
+       ORDER BY CASE role
+         WHEN 'HEAD_OF_INSTITUTION' THEN 1
+         WHEN 'ADMIN' THEN 2
+         WHEN 'HEAD_OF_INSTITUTION_2' THEN 3
+         ELSE 9 END, id ASC
+       LIMIT 1`,
+      [institutionId]
+    );
+    const name = cleanValue(rows[0]?.full_name);
+    if (name) return name;
+  } catch (_) {
+    /* users lookup optional */
+  }
+  if (isJoelOminoInstitutionRecord({ institution_id: institutionId, institution_name: institutionName })) {
+    return "Mrs. Veronica Otieno";
+  }
+  return "";
+}
+
+async function loadInstitutionRegisterHeaderMeta(institutionId = 0, queryMeta = {}) {
+  const cols = await getExistingColumns("institutions", [
+    "institution_name",
+    "institution_code",
+    "email",
+    "phone",
+    "postal_address",
+    "postal_code",
+    "town",
+    "county",
+    "letterhead_file_path",
+    "watermark_file_path"
+  ]);
+  const selectCols = cols.length ? cols.join(", ") : "institution_name";
+  const instRows = institutionId
+    ? await query(`SELECT ${selectCols} FROM institutions WHERE id = ? LIMIT 1`, [institutionId])
+    : [];
+  const inst = instRows[0] || {};
+  if (!institutionId && !cleanValue(inst.institution_name)) return null;
+
+  const postalCode = cleanValue(inst.postal_code || "");
+  const postalAddress = cleanValue(inst.postal_address || "");
+  const poBox = formatInstitutionPoBox(postalAddress, postalCode);
+  const postalDetails = postalCode ? getPostalDetails(postalCode) : null;
+
+  const month = new Date().getMonth() + 1;
+  const defaultTerm = month >= 1 && month <= 4 ? "Term One" : month <= 8 ? "Term Two" : "Term Three";
+  const academicYear =
+    cleanValue(queryMeta.academic_year || queryMeta.academicYear || "") ||
+    `${new Date().getFullYear()}/${new Date().getFullYear() + 1}`;
+  const totalCount = Math.max(Number(queryMeta.total_count) || 0, 0);
+  const serialNo =
+    cleanValue(queryMeta.serial_no || "") ||
+    `LMR-${institutionId || 0}-${String(academicYear).replace(/\//g, "")}-${totalCount}`;
+  const publicBase = String(process.env.IMIS_PUBLIC_BASE_URL || "https://www.theimis.com").replace(/\/+$/, "");
+  const verifyUrl = `${publicBase}/verify/${encodeURIComponent(serialNo)}`;
+  let qrDataUrl = null;
+  try {
+    const { buildQrDataUrlForVerifyUrl } = require("./services/meritDocumentSerialService");
+    qrDataUrl = await buildQrDataUrlForVerifyUrl(verifyUrl);
+  } catch (_) {
+    qrDataUrl = null;
+  }
+  const principalHoiName = await resolveRegisterPrincipalHoiName(
+    Number(institutionId) || 0,
+    cleanValue(inst.institution_name) || ""
+  );
+  let profileMeta = {};
+  try {
+    const profileRow = await getInstitutionProfile(query, Number(institutionId) || 0);
+    if (profileRow) profileMeta = buildLetterheadBootstrapMeta(profileRow);
+  } catch (_) {
+    profileMeta = {};
+  }
+  const mergedPostalAddress = cleanValue(profileMeta.postal_address || postalAddress);
+  const mergedPoBox = cleanValue(profileMeta.po_box) || poBox;
+  const mergedTown = (
+    cleanValue(profileMeta.town)
+    || extractTownFromPostalAddress(mergedPostalAddress)
+    || cleanValue(inst.town)
+    || cleanValue(postalDetails?.town)
+    || cleanValue(inst.county)
+    || "KISUMU"
+  ).toUpperCase();
+  return applyRegisterLetterheadContactDefaults({
+    institution_id: Number(institutionId) || 0,
+    institution_name: cleanValue(inst.institution_name) || "Institution",
+    institution_code: cleanValue(inst.institution_code) || "",
+    phone: cleanValue(profileMeta.phone || inst.phone) || "",
+    email: cleanValue(profileMeta.email || inst.email) || "",
+    institution_motto: cleanValue(profileMeta.institution_motto) || "",
+    institution_phones: profileMeta.institution_phones || [],
+    institution_emails: profileMeta.institution_emails || [],
+    po_box: mergedPoBox,
+    postal_address: mergedPostalAddress,
+    town: mergedTown,
+    document_title: cleanValue(queryMeta.document_title || "") || "LEARNERS MASTER REGISTER",
+    academic_year: academicYear,
+    term: cleanValue(queryMeta.term || "") || defaultTerm,
+    total_count: totalCount,
+    letterhead_file_path: cleanValue(profileMeta.letterhead_file_path || inst.letterhead_file_path || ""),
+    watermark_file_path: "",
+    serial_no: serialNo,
+    verify_url: verifyUrl,
+    qr_data_url: qrDataUrl,
+    principal_hoi_name: principalHoiName
+  });
+}
+
+function buildAdmissionRegisterExportFilter(query = {}) {
+  const scope = cleanValue(query.scope || query.admission_scope || "whole").toLowerCase();
+  const gradeForm = cleanValue(query.grade_form || query.gradeForm || "");
+  const stream = cleanValue(query.stream || "");
+  const learnerId = Number(query.learner_id || query.learnerId || 0);
+  const parts = [];
+  const params = [];
+
+  if (scope === "learner" && learnerId > 0) {
+    parts.push(" AND id = ?");
+    params.push(learnerId);
+  }
+  if (gradeForm && ["gradeform", "class", "stream"].includes(scope)) {
+    parts.push(" AND (grade = ? OR form_name = ?)");
+    params.push(gradeForm, gradeForm);
+  }
+  if (stream && ["class", "stream"].includes(scope)) {
+    parts.push(" AND LOWER(TRIM(COALESCE(stream, ''))) = LOWER(?)");
+    params.push(stream);
+  }
+
+  return { where: parts.join(""), params };
+}
+
+function buildAdmissionRegisterGroupedSections(rows = []) {
+  const sorted = sortLearnerRegisterRows(rows);
+  const sections = [];
+  let current = null;
+  let groupSeq = 0;
+  sorted.forEach((row) => {
+    const gradeLabel = cleanValue(row.grade || row.form_name) || "-";
+    const streamLabel = cleanValue(row.stream) || "—";
+    const groupKey = `${gradeLabel}|||${streamLabel}`;
+    if (!current || current.key !== groupKey) {
+      current = {
+        key: groupKey,
+        label: formatAdmissionRegisterGroupLabel(gradeLabel, streamLabel),
+        rows: [],
+        total: 0
+      };
+      sections.push(current);
+      groupSeq = 0;
+    }
+    groupSeq += 1;
+    current.rows.push(mapLearnerRegisterRow(row, groupSeq));
+    current.total += 1;
+  });
+  return sections;
+}
+
+function formatLearnerRegisterExportRows(rows = []) {
+  const sections = buildAdmissionRegisterGroupedSections(rows);
+  const flat = [];
+  sections.forEach((section) => {
+    flat.push({
+      NO: section.label,
+      "Learner name": "",
+      "UPI / Assessment No.": "",
+      "Birth cert. No.": "",
+      LIN: "",
+      "ADM No.": "",
+      "Parent/Guardian": "",
+      Mobile: "",
+      Residence: "",
+      Status: ""
+    });
+    section.rows.forEach((row) => {
+      flat.push({
+        NO: row.no,
+        "Learner name": row.learner_name,
+        "UPI / Assessment No.": row.upi,
+        "Birth cert. No.": row.birth_cert,
+        LIN: row.lin,
+        "ADM No.": row.adm_no,
+        "Parent/Guardian": row.parent,
+        Mobile: row.mobile,
+        Residence: row.residence,
+        Status: row.status
+      });
+    });
+    flat.push({
+      NO: `Total learners: ${section.total}`,
+      "Learner name": "",
+      "UPI / Assessment No.": "",
+      "Birth cert. No.": "",
+      LIN: "",
+      "ADM No.": "",
+      "Parent/Guardian": "",
+      Mobile: "",
+      Residence: "",
+      Status: ""
+    });
+  });
+  return flat;
+}
+
+async function nextLinAdmissionSequence(institutionId = 0) {
+  const scopedId = Number(institutionId || 0);
+  if (!scopedId) return 1;
   const rows = await query(
     `SELECT admission_number
      FROM learners
      WHERE institution_id = ?
-       AND admission_number LIKE ?
-     ORDER BY id DESC
-     LIMIT 2000`,
-    [institutionId, `${prefix}%`]
+     ORDER BY id ASC
+     LIMIT 50000`,
+    [scopedId]
   );
-  const nextSerial = rows.reduce((maxValue, row) => {
-    const admissionNumber = cleanValue(row?.admission_number || "");
-    const match = admissionNumber.match(/(\d+)\s*$/);
-    if (!match) return maxValue;
-    const value = Number(match[1] || 0);
-    return Number.isFinite(value) && value > maxValue ? value : maxValue;
-  }, 0) + 1;
-  return `${prefix}-${String(nextSerial).padStart(3, "0")}`;
+  let maxSerial = 0;
+  rows.forEach((row) => {
+    const admissionNumber = cleanValue(row?.admission_number || "").toUpperCase();
+    const linMatch = admissionNumber.match(/^LIN-(\d+)$/);
+    const legacyMatch = admissionNumber.match(/(\d+)\s*$/);
+    const value = Number(linMatch?.[1] || legacyMatch?.[1] || 0);
+    if (Number.isFinite(value) && value > maxSerial) maxSerial = value;
+  });
+  if (!maxSerial) {
+    const [countRow] = await query(
+      `SELECT COUNT(*) AS total FROM learners WHERE institution_id = ?`,
+      [scopedId]
+    );
+    maxSerial = Number(countRow?.total || 0);
+  }
+  return maxSerial + 1;
+}
+
+async function nextAdmissionNumber({ institutionId, seed = "", grade = "", form_name = "", stream = "" } = {}) {
+  const sequence = await nextLinAdmissionSequence(institutionId);
+  const admission_number = `LIN-${String(sequence).padStart(3, "0")}`;
+  const lin_serial_seed = buildLinSerialSeed({
+    grade: grade || seed,
+    form_name,
+    stream,
+    sequence
+  });
+  return {
+    admission_number,
+    lin_serial_seed,
+    sequence,
+    seed: lin_serial_seed
+  };
 }
 
 function generateStrongPassword(length = 12) {
@@ -1149,9 +2351,32 @@ function generateStrongPassword(length = 12) {
   return `Aa1!${uuidv4().replace(/-/g, "").slice(0, Math.max(targetLength - 4, 8))}`;
 }
 
+function portalRoleMatchesLoginSelection(requestedRole, accountRole) {
+  const requested = normalizeRole(requestedRole);
+  const account = normalizeRole(accountRole);
+  if (!requested) return true;
+  if (requested === account) return true;
+  const hoiPrincipalGroup = new Set([ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION]);
+  if (hoiPrincipalGroup.has(requested) && hoiPrincipalGroup.has(account)) return true;
+  if (normalizeRole(requested) === ROLES.HEAD_OF_INSTITUTION_2 && normalizeRole(account) === ROLES.HEAD_OF_INSTITUTION_2) {
+    return true;
+  }
+  if (requested === ROLES.ICT_MANAGER && account === ROLES.ICT_MANAGER) return true;
+  if (
+    requested === ROLES.SUPER_SYSTEM_DEVELOPER &&
+    account === ROLES.SUPER_SYSTEM_DEVELOPER
+  ) {
+    return true;
+  }
+  return false;
+}
+
 function canRegisterInstitution(user) {
+  if (isPrimarySuperSystemDeveloperUser(user)) return true;
   const role = normalizeRole(user?.role);
-  return isAnySystemDeveloperRole(role);
+  if (!isAnySystemDeveloperRole(role)) return false;
+  const username = cleanValue(user?.username || "");
+  return username === "952252" || isRegisteredSuperSystemDeveloperUser(user);
 }
 
 function canRegisterPrivilegedUsers(user) {
@@ -1160,7 +2385,7 @@ function canRegisterPrivilegedUsers(user) {
 
 function canRegisterInstitutionUsers(user) {
   const role = normalizeRole(user?.role);
-  return [ROLES.SUPER_SYSTEM_DEVELOPER, ROLES.SYSTEM_DEVELOPER, ROLES.SYSTEM_ADMINISTRATOR, ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION].includes(role);
+  return [ROLES.SUPER_SYSTEM_DEVELOPER, ROLES.SYSTEM_DEVELOPER, ROLES.SYSTEM_ADMINISTRATOR, ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION, ROLES.HEAD_OF_INSTITUTION_2].includes(role);
 }
 
 function getAssignableRolesForActor(user) {
@@ -1176,35 +2401,53 @@ function getAssignableRolesForActor(user) {
       (item) => ![ROLES.SUPER_SYSTEM_DEVELOPER, ROLES.SYSTEM_DEVELOPER].includes(item)
     );
   }
-  if ([ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION].includes(role)) {
-    return PUBLIC_ROLE_OPTIONS.filter(
-      (item) =>
-        !HIGH_PRIVILEGE_REGISTRATION_ROLES.has(item) &&
-        ![ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION].includes(item)
-    );
+  if ([ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION, ROLES.HEAD_OF_INSTITUTION_2].includes(role)) {
+    return getInstitutionUserRegistrationRoleValues();
   }
   return [];
 }
 
-async function dispatchCredentialNotice({ email, phone, subject, message }) {
-  const report = { emailSent: false, smsSent: false, errors: [] };
+function getInstitutionAdminAssignableRolesForActor(user) {
+  const role = normalizeRole(user?.role);
+  if (isAnySystemDeveloperRole(role)) {
+    return getInstitutionAdminRegistrationRoleValues();
+  }
+  if ([ROLES.HEAD_OF_INSTITUTION, ROLES.HEAD_OF_INSTITUTION_2].includes(role)) {
+    return [ROLES.DEPUTY_HEAD_OF_INSTITUTION, ROLES.ICT_MANAGER];
+  }
+  return [];
+}
 
-  if (email && process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS) {
+async function tryCommsRelayWelcomeSms({ phone, body, institutionId }) {
+  if (!phone || !body || !institutionId) return { ok: false, error: "missing phone or institution" };
+  try {
+    const { ensureInstitutionComms, queueStaffSms } = require("./services/comms/commsService");
+    await ensureInstitutionComms(query, institutionId);
+    const result = await queueStaffSms(query, {
+      institutionId,
+      staffRecipients: [{ phone, name: "Recipient" }],
+      body,
+      priority: "high"
+    });
+    const sent = (result.messageIds || []).length > 0;
+    return sent ? { ok: true } : { ok: false, error: "comms relay queue returned no message ids" };
+  } catch (err) {
+    return { ok: false, error: err?.message || "comms relay failed" };
+  }
+}
+
+async function dispatchCredentialNotice({ email, phone, subject, message, html, preheader, smsText, institutionId }) {
+  const report = { emailSent: false, smsSent: false, errors: [] };
+  const smsBody = String(smsText || message || "").trim();
+
+  if (email && (message || html)) {
     try {
-      const transporter = nodemailer.createTransport({
-        host: process.env.SMTP_HOST,
-        port: Number(process.env.SMTP_PORT || 587),
-        secure: String(process.env.SMTP_SECURE || "false") === "true",
-        auth: {
-          user: process.env.SMTP_USER,
-          pass: process.env.SMTP_PASS
-        }
-      });
-      await transporter.sendMail({
-        from: process.env.SMTP_USER,
+      await sendTransactionalEmail({
         to: email,
         subject,
-        text: message
+        text: message || "",
+        html: html || undefined,
+        preheader: preheader || undefined
       });
       report.emailSent = true;
     } catch (error) {
@@ -1212,22 +2455,26 @@ async function dispatchCredentialNotice({ email, phone, subject, message }) {
     }
   }
 
-  if (
-    phone &&
-    process.env.TWILIO_ACCOUNT_SID &&
-    process.env.TWILIO_AUTH_TOKEN &&
-    process.env.TWILIO_FROM
-  ) {
-    try {
-      const client = twilio(process.env.TWILIO_ACCOUNT_SID, process.env.TWILIO_AUTH_TOKEN);
-      await client.messages.create({
-        from: process.env.TWILIO_FROM,
-        to: phone,
-        body: message
-      });
-      report.smsSent = true;
-    } catch (error) {
-      report.errors.push(`SMS not sent: ${error.message}`);
+  if (phone && smsBody) {
+    if (smsChannelReady()) {
+      try {
+        await sendTransactionalSms({ to: phone, text: smsBody, skipQueue: true });
+        report.smsSent = true;
+      } catch (error) {
+        report.errors.push(`SMS not sent: ${error.message}`);
+      }
+    }
+    if (!report.smsSent && institutionId) {
+      const relay = await tryCommsRelayWelcomeSms({ phone, body: smsBody, institutionId });
+      if (relay.ok) {
+        report.smsSent = true;
+        report.smsProvider = "comms_relay";
+      } else if (relay.error) {
+        report.errors.push(`Safaricom relay SMS: ${relay.error}`);
+      }
+    }
+    if (!report.smsSent && !smsChannelReady() && !institutionId) {
+      report.errors.push("SMS channel unavailable (configure Africa's Talking AT_* or institution comms relay).");
     }
   }
 
@@ -1235,6 +2482,64 @@ async function dispatchCredentialNotice({ email, phone, subject, message }) {
   // eslint-disable-next-line no-console
   console.log(`[IMIS NOTICE] ${subject}\n${message}`);
   return report;
+}
+
+async function dispatchImisWelcomeNotice({
+  email,
+  phone,
+  fullName,
+  institutionName,
+  institutionCode,
+  username,
+  temporaryPassword,
+  role,
+  mode = "welcome",
+  institutionId = null
+}) {
+  const tpl = buildImisWelcomeEmail({
+    fullName: fullName || "User",
+    institutionName: institutionName || "Institution",
+    institutionCode: institutionCode || "—",
+    username: username || "—",
+    temporaryPassword: temporaryPassword || "—",
+    role: role || "User",
+    mode
+  });
+  return dispatchCredentialNotice({
+    email,
+    phone,
+    subject: tpl.subject,
+    message: tpl.text,
+    html: tpl.html,
+    preheader: tpl.preheader,
+    institutionId,
+    smsText: buildWelcomeCredentialSmsText({
+      fullName,
+      institutionCode,
+      username,
+      temporaryPassword
+    })
+  });
+}
+
+function buildInstitutionRegisteredNotice({ institutionName, institutionCode, email, phone }) {
+  const loginUrl = String(process.env.FRONTEND_ORIGIN || process.env.IMIS_LOGIN_URL || "https://www.theimis.com").replace(/\/$/, "");
+  const text = [
+    "WELCOME TO IMIS SYSTEM FOR BASIC EDUCATION LEARNING INSTITUTIONS.",
+    "",
+    `Institution: ${institutionName}`,
+    `Institution Code: ${institutionCode}`,
+    "",
+    "Your institution has been registered on THE-IMIS platform.",
+    "Next step: your System Developer will register the Principal/HOI account.",
+    "Once registered, login credentials will be sent to the official email and phone on file.",
+    "",
+    `Login portal: ${loginUrl}`,
+    "",
+    `Support: support@theimis.com`
+  ].join("\n");
+  const smsText = `IMIS SYSTEM: ${institutionName} registered. Code: ${institutionCode}. HOI login credentials will follow by email/SMS. Login: ${loginUrl}`;
+  return { subject: `IMIS Institution Registered — ${institutionCode}`, text, smsText };
 }
 
 function evaluatePasswordRotation(user = {}) {
@@ -1269,6 +2574,9 @@ const DEFAULT_MODULE_ACCESS_BY_ROLE = {
   [ROLES.SYSTEM_ADMINISTRATOR]: [],
   [ROLES.ADMIN]: [],
   [ROLES.HEAD_OF_INSTITUTION]: [],
+  [ROLES.HEAD_OF_INSTITUTION_2]: [],
+  [ROLES.DEPUTY_HEAD_OF_INSTITUTION]: [],
+  [ROLES.ICT_MANAGER]: [],
   [ROLES.MOD]: [],
   [ROLES.TSC]: [],
   [ROLES.TEACHER]: [],
@@ -1283,6 +2591,53 @@ const DEFAULT_MODULE_ACCESS_BY_ROLE = {
 };
 
 async function hasModuleAccessSingle(user, normalizedRole, moduleKey) {
+  if (isModuleAccessForbiddenForInstitutionUser(user, moduleKey)) {
+    return false;
+  }
+  const aliasKeys = [];
+  if (
+    moduleKey === MODULE_KEYS.CURRICULUM_MANAGEMENT ||
+    moduleKey === MODULE_KEYS.CONTENT_MANAGEMENT ||
+    moduleKey === MODULE_KEYS.LAWS
+  ) {
+    aliasKeys.push(
+      MODULE_KEYS.LAWS,
+      MODULE_KEYS.CURRICULUM_MANAGEMENT,
+      MODULE_KEYS.CONTENT_MANAGEMENT,
+      "content-management"
+    );
+  } else if (moduleKey === MODULE_KEYS.ACCESS_CONTROL || moduleKey === MODULE_KEYS.SECURITY_AUDIT) {
+    aliasKeys.push(MODULE_KEYS.ACCESS_CONTROL, MODULE_KEYS.SECURITY_AUDIT, "security-login-audit");
+  } else {
+    aliasKeys.push(moduleKey);
+  }
+  const uniqueKeys = [...new Set(aliasKeys.filter(Boolean))];
+  for (const key of uniqueKeys) {
+    // eslint-disable-next-line no-await-in-loop
+    const allowed = await hasModuleAccessSingleCore(user, normalizedRole, key);
+    if (allowed) return true;
+  }
+  return false;
+}
+
+async function hasModuleAccessSingleCore(user, normalizedRole, moduleKey) {
+  if (
+    isInstitutionAccessManagementRole(normalizedRole) &&
+    user?.institution_id &&
+    isInstitutionAccessManagementModuleKey(moduleKey)
+  ) {
+    return true;
+  }
+  if (isModuleAccessForbiddenForInstitutionUser(user, moduleKey)) {
+    return false;
+  }
+  if (
+    isInstitutionLeadershipRole(normalizedRole) &&
+    user?.institution_id &&
+    (await institutionHasApprovedModule(user.institution_id, moduleKey))
+  ) {
+    return true;
+  }
   // rev46 (approval gate): non-developer users start with NO access until an
   // approved row exists in module_access_grants. Existing
   // user_module_access_overrides remain authoritative if present.
@@ -1297,6 +2652,9 @@ async function hasModuleAccessSingle(user, normalizedRole, moduleKey) {
     [user.id, moduleKey]
   );
   if (overrides.length) {
+    if (Number(overrides[0].can_access) === 1 && isModuleAccessForbiddenForInstitutionUser(user, moduleKey)) {
+      return false;
+    }
     return Number(overrides[0].can_access) === 1;
   }
   // If approval-gate is enabled (default true), require an explicit grant for
@@ -1323,20 +2681,56 @@ async function hasModuleAccessSingle(user, normalizedRole, moduleKey) {
 }
 
 async function hasModuleAccess(user, moduleKey) {
-  if (!moduleKey || !user?.id) {
+  if (!moduleKey) {
     return true;
+  }
+  if (!user?.id) {
+    return false;
   }
   const normalizedRole = normalizeRole(user.role);
   if (normalizedRole === ROLES.SUPER_SYSTEM_DEVELOPER || normalizedRole === ROLES.SYSTEM_DEVELOPER) {
     return true;
   }
+  if (isInstitutionLeadershipRole(normalizedRole)) {
+    if (SUPER_SYSTEM_DEVELOPER_ONLY_MODULE_KEYS.has(moduleKey)) {
+      return false;
+    }
+    if (isModuleAccessForbiddenForInstitutionUser(user, moduleKey)) {
+      return false;
+    }
+    return hasModuleAccessSingle(user, normalizedRole, moduleKey);
+  }
+  if (isTeachingStaffRole(normalizedRole) && moduleKey === MODULE_KEYS.DASHBOARD) {
+    return true;
+  }
+  if (SUPER_SYSTEM_DEVELOPER_ONLY_MODULE_KEYS.has(moduleKey)) {
+    return false;
+  }
   const staffBundleKeys = [
     MODULE_KEYS.STAFF_SERVICE_PROVIDERS,
     MODULE_KEYS.MANAGEMENT_TEACHERS,
-    MODULE_KEYS.MANAGEMENT_NON_TEACHING
+    MODULE_KEYS.MANAGEMENT_NON_TEACHING,
+    MODULE_KEYS.MANAGEMENT_BOM,
+    MODULE_KEYS.MANAGEMENT_PA,
+    MODULE_KEYS.MANAGEMENT_SPONSORS,
+    MODULE_KEYS.MANAGEMENT_SERVICE_PROVIDERS
   ];
   if (staffBundleKeys.includes(moduleKey)) {
     for (const bundledKey of staffBundleKeys) {
+      // eslint-disable-next-line no-await-in-loop
+      if (await hasModuleAccessSingle(user, normalizedRole, bundledKey)) {
+        return true;
+      }
+    }
+    return false;
+  }
+  const examStackKeys = [
+    MODULE_KEYS.CBC_CURRICULUM_EDITOR,
+    MODULE_KEYS.ACADEMIC_EXAMS,
+    MODULE_KEYS.ACADEMIC_MARKS
+  ];
+  if (examStackKeys.includes(moduleKey)) {
+    for (const bundledKey of examStackKeys) {
       // eslint-disable-next-line no-await-in-loop
       if (await hasModuleAccessSingle(user, normalizedRole, bundledKey)) {
         return true;
@@ -1365,14 +2759,18 @@ async function userHasDelegatedAccessControl(user) {
 function enforceAccessControlActors() {
   return asyncHandler(async (req, res, next) => {
     const role = normalizeRole(req.user.role);
-    if (isAnySystemDeveloperRole(role) || role === ROLES.HEAD_OF_INSTITUTION || role === ROLES.SYSTEM_ADMINISTRATOR) {
+    if (
+      isAnySystemDeveloperRole(role) ||
+      isPrincipalHoiRole(role) ||
+      role === ROLES.SYSTEM_ADMINISTRATOR
+    ) {
       return next();
     }
     const delegated = await userHasDelegatedAccessControl(req.user);
     if (!delegated) {
       return res.status(403).json({
         error:
-          "Access Control is reserved for System Developer / Head of Institution unless the System Developer has granted you delegated access."
+          "Access Control is reserved for System Developer / Principal / HOI (including HOI 2) unless the System Developer has granted you delegated access."
       });
     }
     return next();
@@ -1430,7 +2828,53 @@ function enforceAnyModuleAccess(moduleKeys = []) {
 }
 
 function canManageAcrossInstitutions(user) {
-  return isSuperSystemDeveloperRole(user?.role);
+  const role = normalizeRole(user?.role);
+  return (
+    isSuperSystemDeveloperRole(role) ||
+    isAnySystemDeveloperRole(role) ||
+    isSuperSystemDeveloperUsername(user?.username) ||
+    role === ROLES.MOD ||
+    role === ROLES.TSC
+  );
+}
+
+const NATIONAL_OVERSIGHT_INSTITUTION_CODE = cleanValue(
+  process.env.NATIONAL_OVERSIGHT_INSTITUTION_CODE || "000/MOE/001"
+);
+
+async function resolveNationalOversightInstitutionId() {
+  const fromEnv = Number(process.env.NATIONAL_OVERSIGHT_INSTITUTION_ID || 0);
+  if (Number.isFinite(fromEnv) && fromEnv > 0) {
+    return fromEnv;
+  }
+  const existing = await query(
+    `SELECT id
+     FROM institutions
+     WHERE institution_code = ?
+     LIMIT 1`,
+    [NATIONAL_OVERSIGHT_INSTITUTION_CODE]
+  );
+  if (existing.length) {
+    return Number(existing[0].id);
+  }
+  const insert = await query(
+    `INSERT INTO institutions
+      (institution_name, institution_code, email, phone, county, category, sub_county, location, village, postal_address, is_active)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)`,
+    [
+      "MoE & TSC National Platform",
+      NATIONAL_OVERSIGHT_INSTITUTION_CODE,
+      cleanValue(process.env.NATIONAL_OVERSIGHT_EMAIL || "national@theimis.com"),
+      cleanValue(process.env.NATIONAL_OVERSIGHT_PHONE || "+254700000000"),
+      "Nairobi",
+      "National Oversight",
+      "National",
+      "National",
+      "National",
+      "P.O Box 30040-00100"
+    ]
+  );
+  return Number(insert.insertId || 0);
 }
 
 function resolveTenantInstitutionId(req) {
@@ -1441,6 +2885,46 @@ function resolveTenantInstitutionId(req) {
     return Number.isFinite(picked) && picked > 0 ? picked : 0;
   }
   return Number.isFinite(ownId) && ownId > 0 ? ownId : 0;
+}
+
+function resolveActorInstitutionId(req, options = {}) {
+  const ownId = Number(req.user?.institution_id || 0);
+  const overrideId = Number(
+    req.query?.institution_id || req.body?.institution_id || req.headers["x-institution-id"] || 0
+  );
+  if (canManageAcrossInstitutions(req.user)) {
+    if (overrideId > 0) return overrideId;
+    if (options.allowCrossScopeDefault !== false && ownId > 0) return ownId;
+    return 0;
+  }
+  return ownId > 0 ? ownId : 0;
+}
+
+async function findModuleConfigRecord(req, config, recordId) {
+  const scopedFilter = getScopedFilter(config, req.user);
+  const id = Number(recordId || 0);
+  if (!id) return { error: { status: 400, error: "Valid record id is required." } };
+  if (canManageAcrossInstitutions(req.user)) {
+    const rows = await query(
+      `SELECT * FROM ${config.table} WHERE id = ?${scopedFilter.where} LIMIT 1`,
+      [id, ...scopedFilter.params]
+    );
+    if (!rows.length) return { error: { status: 404, error: "Record not found." } };
+    const scopeError = await assertInstitutionScopeAccess(
+      req,
+      rows[0].institution_id,
+      "You are not allowed to access this institution scope."
+    );
+    if (scopeError) return { error: scopeError };
+    return { row: rows[0], institutionId: Number(rows[0].institution_id || 0) };
+  }
+  const institutionId = Number(req.user.institution_id || 0);
+  const rows = await query(
+    `SELECT * FROM ${config.table} WHERE id = ? AND institution_id = ?${scopedFilter.where} LIMIT 1`,
+    [id, institutionId, ...scopedFilter.params]
+  );
+  if (!rows.length) return { error: { status: 404, error: "Record not found." } };
+  return { row: rows[0], institutionId };
 }
 
 async function getSystemDeveloperAssignedInstitutionIds(userId) {
@@ -1520,7 +3004,11 @@ async function loadInstitutionScopeOptions(user) {
 function buildModuleRightsErrorMessage(moduleKey, user) {
   const role = normalizeRole(user?.role);
   if (isAnySystemDeveloperRole(role)) return null;
-  return `Access denied for ${moduleKey}. Request rights from the System Developer.`;
+  const label = String(moduleKey || "this module").replace(/-/g, " ");
+  if (isInstitutionLeadershipRole(role) || isInstitutionAccessManagementRole(role)) {
+    return `You are not allowed to access ${label}. Grant this module under Institution Authentication & Permissions, or contact the Super System Developer.`;
+  }
+  return `You are not allowed to access ${label}. Contact your Principal/HOI or ICT Manager to request module access.`;
 }
 
 function determineRecycleVisibilityScope(user) {
@@ -1596,12 +3084,18 @@ async function archiveRecycleBinItem({
   const effectiveRole = normalizeRole(
     deletedByRole || mergedMeta?.deleted_by_role || ""
   );
+  if (effectiveRole === ROLES.SUPER_SYSTEM_DEVELOPER && !mergedMeta.backfilled) {
+    return;
+  }
   const isDeveloperDeletion =
     effectiveRole === ROLES.SUPER_SYSTEM_DEVELOPER ||
     effectiveRole === ROLES.SYSTEM_DEVELOPER;
+  const peerHiddenRoles = buildPeerHoiHiddenRolesForDeleter(effectiveRole);
   const hiddenRoles = isDeveloperDeletion
-    ? JSON.stringify(["ADMIN", "HEAD_OF_INSTITUTION"])
-    : null;
+    ? JSON.stringify(["ADMIN", "HEAD_OF_INSTITUTION", "HEAD_OF_INSTITUTION_2", "ICT_MANAGER", "DEPUTY_HEAD_OF_INSTITUTION"])
+    : peerHiddenRoles.length
+      ? JSON.stringify(peerHiddenRoles)
+      : null;
   await query(
     `INSERT INTO recycle_bin_items
       (institution_id, entity_name, entity_id, archived_payload_json, deleted_by_user_id, status, hidden_for_roles_json)
@@ -1638,6 +3132,95 @@ function buildRecycleContextFromRequest(req, extra = {}) {
 
 function isSafeTableIdentifier(name) {
   return /^[a-z_][a-z0-9_]*$/i.test(cleanValue(name));
+}
+
+/** Legacy recycle-bin entity labels → real MySQL table names */
+const RECYCLE_ENTITY_TABLE_ALIASES = Object.freeze({
+  exam_batch_number: "exam_batch_numbers"
+});
+
+function resolveRecycleRestoreTable(entityName) {
+  const raw = cleanValue(entityName);
+  const key = raw.toLowerCase();
+  return RECYCLE_ENTITY_TABLE_ALIASES[key] || raw;
+}
+
+const RECYCLE_JSON_COLUMNS = new Set([
+  "batch_json",
+  "mapping_json",
+  "schedule_json",
+  "plan_json",
+  "grades_json",
+  "streams_json",
+  "learning_areas_json",
+  "papers_json",
+  "metadata_json",
+  "marks_json",
+  "list_json",
+  "hidden_for_roles_json"
+]);
+
+const cachedTableColumnMeta = new Map();
+
+async function getTableColumnMeta(tableName) {
+  if (!isSafeTableIdentifier(tableName)) return new Map();
+  const cacheKey = String(tableName || "").trim().toLowerCase();
+  if (cachedTableColumnMeta.has(cacheKey)) {
+    return cachedTableColumnMeta.get(cacheKey);
+  }
+  const rows = await query(
+    `SELECT COLUMN_NAME, DATA_TYPE, COLUMN_TYPE
+     FROM INFORMATION_SCHEMA.COLUMNS
+     WHERE TABLE_SCHEMA = DATABASE()
+       AND TABLE_NAME = ?`,
+    [tableName]
+  );
+  const meta = new Map(
+    rows.map((row) => [row.COLUMN_NAME, { dataType: String(row.DATA_TYPE || "").toLowerCase(), columnType: row.COLUMN_TYPE }])
+  );
+  cachedTableColumnMeta.set(cacheKey, meta);
+  return meta;
+}
+
+function normalizeRecycleFieldValue(columnName, value, columnMeta) {
+  if (value === undefined) return undefined;
+  if (value === null) return null;
+  const dataType = columnMeta?.dataType || "";
+  const columnType = String(columnMeta?.columnType || "").toLowerCase();
+  if (RECYCLE_JSON_COLUMNS.has(columnName) || dataType === "json" || columnType.startsWith("json")) {
+    if (typeof value === "object") return JSON.stringify(value);
+    return value;
+  }
+  if (["datetime", "timestamp", "date", "time"].includes(dataType)) {
+    if (value instanceof Date) {
+      return dayjs(value).format(dataType === "date" ? "YYYY-MM-DD" : "YYYY-MM-DD HH:mm:ss");
+    }
+    const raw = String(value).trim();
+    if (/^\d{4}-\d{2}-\d{2}T/.test(raw)) {
+      const parsed = dayjs(raw);
+      if (parsed.isValid()) {
+        return parsed.format(dataType === "date" ? "YYYY-MM-DD" : "YYYY-MM-DD HH:mm:ss");
+      }
+    }
+  }
+  if (typeof value === "boolean" && (dataType === "tinyint" || dataType === "bit")) {
+    return value ? 1 : 0;
+  }
+  return value;
+}
+
+async function prepareRecycleInsertPayload(payload, tableName) {
+  const source = payload && typeof payload === "object" ? { ...payload } : {};
+  delete source.__recycle_meta;
+  const columns = await getTableColumns(tableName);
+  const columnMeta = await getTableColumnMeta(tableName);
+  const insertPayload = {};
+  for (const column of columns) {
+    if (!Object.prototype.hasOwnProperty.call(source, column)) continue;
+    const normalized = normalizeRecycleFieldValue(column, source[column], columnMeta.get(column));
+    if (normalized !== undefined) insertPayload[column] = normalized;
+  }
+  return insertPayload;
 }
 
 const cachedTableColumns = new Map();
@@ -1678,8 +3261,33 @@ async function filterRowByTableColumns(tableName, row) {
   return out;
 }
 
+function getClassTeacherLearnerFilter(user) {
+  const normalizedRole = normalizeRole(user.role);
+  if (normalizedRole !== ROLES.CLASS_TEACHER) {
+    return { where: "", params: [] };
+  }
+  const assignment = cleanValue(user.assigned_grade);
+  if (!assignment) {
+    return { where: " AND 1 = 0", params: [] };
+  }
+  const stream = cleanValue(user.assigned_stream);
+  if (/^form\s/i.test(assignment)) {
+    if (stream) {
+      return { where: " AND form_name = ? AND stream = ?", params: [assignment, stream] };
+    }
+    return { where: " AND form_name = ?", params: [assignment] };
+  }
+  if (stream) {
+    return { where: " AND grade = ? AND stream = ?", params: [assignment, stream] };
+  }
+  return { where: " AND grade = ?", params: [assignment] };
+}
+
 function getScopedFilter(config, user) {
   const normalizedRole = normalizeRole(user.role);
+  if (config?.table === "learners" && normalizedRole === ROLES.CLASS_TEACHER) {
+    return getClassTeacherLearnerFilter(user);
+  }
   const resolveScopedIdentity = (columnName) => {
     const normalizedColumn = cleanValue(columnName || "").toLowerCase();
     if (normalizedColumn.endsWith("_user_id") || normalizedColumn === "created_by_user_id") {
@@ -1750,6 +3358,21 @@ app.get("/api/public/registration/meta", (_, res) => {
   return res.status(403).json({
     error:
       "Registration metadata is not available on the public login page. Sign in and open Register (Institution/User) in the dashboard."
+  });
+});
+
+app.get("/api/public/auth-config", (_, res) => {
+  const emailReady = emailChannelReady();
+  const smsReady = smsChannelReady();
+  const otpRequired = isLoginOtpRequired();
+  res.json({
+    login_otp_required: otpRequired,
+    otp_default_channel: "email",
+    otp_email_enabled: true,
+    otp_sms_enabled: smsReady,
+    otp_channels: ["email", ...(smsReady ? ["sms", "sms_email"] : [])],
+    otp_email_provider_ready: emailReady,
+    otp_sms_provider_ready: smsReady
   });
 });
 
@@ -2171,6 +3794,28 @@ function buildForgotPasswordOtpDeliveryPlan(requestedChannel, contactDestination
     }
     return { parallel: false, channels: [{ channel: "console", destination: dest }], primaryChannel: "console", primaryDestination: dest };
   }
+  if (normalized === "sms_email") {
+    const parts = dest.split("|");
+    const emailDest = cleanValue(parts[0]);
+    const phoneDest = cleanValue(parts[1] || parts[0]);
+    const channels = [];
+    if (emailReady && emailDest) channels.push({ channel: "email", destination: emailDest });
+    if (smsReady && phoneDest) channels.push({ channel: "sms", destination: phoneDest });
+    if (!channels.length) {
+      return {
+        parallel: false,
+        channels: [{ channel: "console", destination: dest }],
+        primaryChannel: "console",
+        primaryDestination: dest
+      };
+    }
+    return {
+      parallel: channels.length > 1,
+      channels,
+      primaryChannel: "sms_email",
+      primaryDestination: dest
+    };
+  }
   return null;
 }
 
@@ -2181,10 +3826,12 @@ async function createOtpSession({
   payload,
   destination,
   channel,
-  deliveryPlan = null
+  deliveryPlan = null,
+  otpContext = {}
 }) {
   const code = generateOtpCode();
   const expiresAt = buildOtpExpiry();
+  const isDevOtp = String(process.env.NODE_ENV || "").toLowerCase() !== "production";
   await query(
     `INSERT INTO otp_sessions
       (session_id, identity_value, role_name, institution_id, payload_json, otp_code, expires_at, otp_channel, destination, verify_attempts, max_attempts, last_attempt_at)
@@ -2202,13 +3849,31 @@ async function createOtpSession({
       OTP_MAX_VERIFY_ATTEMPTS
     ]
   );
-  const OTP_DISPATCH_TIMEOUT_MS = Number(process.env.OTP_DISPATCH_TIMEOUT_MS || 32000);
+  const OTP_DISPATCH_TIMEOUT_MS = isDevOtp
+    ? Number(process.env.OTP_DISPATCH_TIMEOUT_MS || 500)
+    : Number(process.env.OTP_DISPATCH_TIMEOUT_MS || 32000);
   const dispatchWithTimeout = async (entry) => {
+    if (isDevOtp && entry.channel === "console") {
+      try {
+        await sendOtp({ channel: entry.channel, destination: entry.destination, code, context: otpContext });
+        return `${entry.channel}:ok`;
+      } catch (err) {
+        return `${entry.channel}:fail:${err?.message || "error"}`;
+      }
+    }
+    if (isDevOtp && entry.channel !== "console") {
+      void sendOtp({ channel: entry.channel, destination: entry.destination, code, context: otpContext }).catch((err) => {
+        // eslint-disable-next-line no-console
+        console.warn(`[otp][dev background] ${entry.channel} failed: ${err?.message || "error"}`);
+      });
+      return `${entry.channel}:pending`;
+    }
     return Promise.race([
       sendOtp({
         channel: entry.channel,
         destination: entry.destination,
-        code
+        code,
+        context: otpContext
       }).then(() => `${entry.channel}:ok`).catch((err) => `${entry.channel}:fail:${err?.message || "error"}`),
       new Promise((resolve) =>
         setTimeout(() => resolve(`${entry.channel}:timeout`), OTP_DISPATCH_TIMEOUT_MS)
@@ -2234,14 +3899,23 @@ async function createOtpSession({
       console.warn("[otp] dispatch timeout; delivery may still arrive — check provider logs.");
     }
   }
-  return { code, expiresAt, sendResults };
+  return { code, expiresAt, sendResults, dev_otp: isDevOtp ? code : undefined };
 }
 
-async function authenticateByUserTable(username, password) {
-  const users = await query(
-    "SELECT * FROM users WHERE username = ? LIMIT 1",
-    [username]
-  );
+async function authenticateByUserTable(username, password, institutionCode = "") {
+  const normalizedUsername = cleanValue(username);
+  const normalizedCode = cleanValue(institutionCode).toUpperCase();
+  const users = normalizedCode
+    ? await query(
+        `SELECT u.*
+         FROM users u
+         INNER JOIN institutions i ON i.id = u.institution_id
+         WHERE LOWER(u.username) = LOWER(?)
+           AND UPPER(i.institution_code) = ?
+         LIMIT 1`,
+        [normalizedUsername, normalizedCode]
+      )
+    : await query("SELECT * FROM users WHERE LOWER(username) = LOWER(?) LIMIT 1", [normalizedUsername]);
   if (!users.length) {
     return null;
   }
@@ -2292,6 +3966,8 @@ async function authenticateByUserTable(username, password) {
       institution_id: user.institution_id,
       full_name: user.full_name,
       username: user.username,
+      assigned_grade: cleanOptionalValue(user.assigned_grade) || null,
+      assigned_stream: cleanOptionalValue(user.assigned_stream) || null,
       password_last_changed_at: user.password_last_changed_at || null,
       password_expires_at: user.password_expires_at || null,
       must_change_password: Number(user.must_change_password || 0) === 1
@@ -2300,13 +3976,23 @@ async function authenticateByUserTable(username, password) {
 }
 
 async function authenticateParentByLearner(username, password) {
+  const userKey = cleanValue(username);
+  const passKey = cleanValue(password);
+  if (!userKey || !passKey) return null;
+
   const learners = await query(
-    `SELECT id, institution_id, full_name, parent_full_name, parent_phone, parent_email, parent_id_number
+    `SELECT id, institution_id, full_name, parent_full_name, parent_phone, parent_email, parent_id_number,
+            upi_number, assessment_number, birth_certificate_number
      FROM learners
-     WHERE (birth_certificate_number = ? OR upi_number = ? OR assessment_number = ?)
-       AND parent_id_number = ?
+     WHERE parent_id_number IS NOT NULL AND TRIM(parent_id_number) != ''
+       AND parent_id_number IN (?, ?)
+       AND (
+         upi_number IN (?, ?)
+         OR assessment_number IN (?, ?)
+         OR birth_certificate_number IN (?, ?)
+       )
      LIMIT 1`,
-    [username, username, username, password]
+    [userKey, passKey, userKey, passKey, userKey, passKey, userKey, passKey]
   );
 
   if (!learners.length) {
@@ -2314,33 +4000,49 @@ async function authenticateParentByLearner(username, password) {
   }
 
   const learner = learners[0];
+  const parentId = cleanValue(learner.parent_id_number) || userKey;
+  const learnerLabel = cleanValue(learner.full_name) || `Learner #${learner.id}`;
   return {
-    identity: username,
+    identity: userKey,
     role: ROLES.PARENT,
     institution_id: learner.institution_id,
     otp_email: cleanValue(learner.parent_email) || null,
     otp_phone: cleanValue(learner.parent_phone) || null,
-    destination: learner.parent_email || learner.parent_phone || username,
+    destination: learner.parent_email || learner.parent_phone || userKey,
     payload: {
       id: `PARENT-${learner.id}`,
       role: ROLES.PARENT,
       institution_id: learner.institution_id,
       learner_id: learner.id,
-      learner_name: learner.full_name,
-      full_name: learner.parent_full_name || "Parent User",
-      username
+      learner_name: learnerLabel,
+      parent_id_number: parentId,
+      full_name: cleanValue(learner.parent_full_name) || `Parent of ${learnerLabel}`,
+      username: userKey
     }
   };
 }
 
+function learnerIdentifierMatches(value, learner = {}) {
+  const key = cleanValue(value);
+  if (!key) return false;
+  return [learner.upi_number, learner.assessment_number, learner.birth_certificate_number]
+    .map((item) => cleanValue(item))
+    .filter(Boolean)
+    .includes(key);
+}
+
 async function authenticateLearner(username, password) {
+  const identity = cleanValue(username);
+  const passKey = cleanValue(password);
+  if (!identity) return null;
+
   const learners = await query(
     `SELECT id, institution_id, full_name, upi_number, assessment_number, birth_certificate_number,
             learner_password_hash, parent_phone, parent_email
      FROM learners
      WHERE upi_number = ? OR assessment_number = ? OR birth_certificate_number = ?
      LIMIT 1`,
-    [username, username, username]
+    [identity, identity, identity]
   );
 
   if (!learners.length) {
@@ -2349,26 +4051,432 @@ async function authenticateLearner(username, password) {
 
   const learner = learners[0];
   const valid = learner.learner_password_hash
-    ? await verifyPassword(password, learner.learner_password_hash)
-    : password === "1234";
+    ? await verifyPassword(passKey, learner.learner_password_hash)
+    : passKey === identity || passKey === "1234" || learnerIdentifierMatches(passKey, learner);
   if (!valid) {
     return null;
   }
 
   return {
-    identity: username,
+    identity,
     role: ROLES.LEARNER,
     institution_id: learner.institution_id,
     otp_email: cleanValue(learner.parent_email) || null,
     otp_phone: cleanValue(learner.parent_phone) || null,
-    destination: learner.parent_email || learner.parent_phone || username,
+    destination: learner.parent_email || learner.parent_phone || identity,
     payload: {
       id: `LEARNER-${learner.id}`,
       role: ROLES.LEARNER,
       institution_id: learner.institution_id,
       learner_id: learner.id,
-      full_name: learner.full_name,
-      username
+      full_name: cleanValue(learner.full_name) || `Learner #${learner.id}`,
+      username: identity
+    }
+  };
+}
+
+async function completeDirectPortalLogin(req, res, account, username) {
+  const securitySessionService = require("./services/securitySessionService");
+  const payload = buildAuthTokenPayload({
+    ...account.payload,
+    role: normalizeRole(account.role),
+    username: cleanValue(account.payload?.username || account.identity || username),
+    login_session_started_at: dayjs().format("YYYY-MM-DD HH:mm:ss")
+  });
+  const sessionRec = await securitySessionService.createLoginSession(payload.id, req, { mfaVerified: true }).catch(() => null);
+  if (sessionRec?.session_id) payload.login_session_id = sessionRec.session_id;
+  const token = issueToken(payload);
+  if (sessionRec?.session_id) {
+    await securitySessionService.attachSessionToken(sessionRec.session_id, token).catch(() => {});
+  }
+  const loginAuditDetails = await augmentAuthAuditDetailsWithInstitution(
+    buildAuthAuditDetails(req, payload.username || username, {
+      password_correct: true,
+      otp_correct: true,
+      otp_bypassed: true,
+      login_time: payload.login_session_started_at,
+      activity_done: "LOGIN_SUCCESS",
+      role: payload.role
+    }),
+    payload.institution_id
+  );
+  await auditLog(payload, "LOGIN_SUCCESS", "auth", payload.id, loginAuditDetails);
+  const requiresPasswordChange = Boolean(payload.must_change_password);
+  return res.json({
+    token,
+    role: payload.role,
+    portal: toPortal(payload.role),
+    requires_password_change: requiresPasswordChange,
+    user: {
+      ...payload,
+      must_change_password: requiresPasswordChange
+    }
+  });
+}
+
+async function buildInstitutionScopedPortalMeta(institutionId = 0) {
+  const scopedId = parseBoundedInt(institutionId, { fallback: 0, min: 0, max: 999999999 });
+  if (!scopedId) return {};
+  const rows = await query(
+    `SELECT institution_level, category, institution_name, institution_code
+     FROM institutions
+     WHERE id = ?
+     LIMIT 1`,
+    [scopedId]
+  );
+  if (!rows.length) return {};
+  const inst = rows[0];
+  let levelCode = normalizeInstitutionLevelCode(inst.institution_level, inst.category);
+  if (!levelCode && inst.institution_code) {
+    const codeParts = String(inst.institution_code || "").split("/");
+    if (codeParts[1]) {
+      levelCode = normalizeInstitutionLevelCode(codeParts[1], inst.category);
+    }
+  }
+  const gradeOptions = getGradesForInstitutionLevelCode(levelCode) || [];
+  const formOptions = getFormsForInstitutionLevelCode(levelCode) || [];
+  return {
+    institution_level: levelCode || inst.institution_level || "",
+    institution_category: inst.category || "",
+    scoped_grade_options: gradeOptions.length ? gradeOptions : null,
+    scoped_form_options: formOptions.length ? formOptions : null,
+    scoped_learning_area_options: getLearningAreasForInstitutionLevelCode(levelCode) || []
+  };
+}
+
+const INSTITUTION_USER_SERIAL_EXEMPT_ROLES = new Set([
+  ROLES.SUPER_SYSTEM_DEVELOPER,
+  ROLES.SYSTEM_DEVELOPER,
+  ROLES.MOD,
+  ROLES.TSC
+]);
+
+function formatInstitutionUserSerial(value = 0) {
+  const parsed = Number.parseInt(String(value ?? ""), 10);
+  if (!Number.isFinite(parsed) || parsed < 1) return "";
+  return String(parsed).padStart(3, "0");
+}
+
+function shouldAssignInstitutionUserSerial(role = "") {
+  return !INSTITUTION_USER_SERIAL_EXEMPT_ROLES.has(normalizeRole(role));
+}
+
+async function nextInstitutionUserSerial(institutionId = 0) {
+  const scopedId = parseBoundedInt(institutionId, { fallback: 0, min: 1, max: 999999999 });
+  if (!scopedId) return 1;
+  const rows = await query(
+    `SELECT COALESCE(MAX(institution_user_serial), 0) AS max_serial
+     FROM users
+     WHERE institution_id = ?`,
+    [scopedId]
+  );
+  return Number(rows[0]?.max_serial || 0) + 1;
+}
+
+function normalizeRegistryPersonName(value = "") {
+  return cleanValue(value)
+    .toUpperCase()
+    .replace(/^(MRS?|MD|MISS|TR|DR|PROF)\.?\s+/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function registryNameTokenMatches(left = "", right = "") {
+  const a = String(left || "")
+    .replace(/\./g, "")
+    .trim()
+    .toUpperCase();
+  const b = String(right || "")
+    .replace(/\./g, "")
+    .trim()
+    .toUpperCase();
+  if (!a || !b) return false;
+  if (a === b) return true;
+  if (a.length === 1 && b.startsWith(a)) return true;
+  if (b.length === 1 && a.startsWith(b)) return true;
+  if (a.length >= 4 && b.length >= 4) {
+    if (a.startsWith(b.slice(0, 3)) || b.startsWith(a.slice(0, 3))) {
+      let diff = Math.abs(a.length - b.length);
+      const maxLen = Math.max(a.length, b.length);
+      for (let index = 0; index < maxLen; index += 1) {
+        if (a[index] !== b[index]) diff += 1;
+      }
+      if (diff <= 2) return true;
+    }
+  }
+  return false;
+}
+
+function registryPersonNameMatches(candidateName = "", targetName = "") {
+  const candidate = normalizeRegistryPersonName(candidateName);
+  const target = normalizeRegistryPersonName(targetName);
+  if (!candidate || !target) return false;
+  if (candidate === target) return true;
+  if (candidate.includes(target) || target.includes(candidate)) return true;
+  const candidateTokens = candidate.split(" ").filter(Boolean);
+  const targetTokens = target.split(" ").filter(Boolean);
+  if (!candidateTokens.length || !targetTokens.length) return false;
+  const candidateLast = candidateTokens[candidateTokens.length - 1];
+  const targetLast = targetTokens[targetTokens.length - 1];
+  if (candidateLast.length >= 2 && targetLast.length >= 2 && candidateLast === targetLast) {
+    return candidateTokens[0] === targetTokens[0] || candidateTokens[0].startsWith(targetTokens[0].slice(0, 1));
+  }
+  const matchedTokens = candidateTokens.filter((token) =>
+    targetTokens.some((other) => registryNameTokenMatches(token, other))
+  );
+  if (matchedTokens.length >= 2) return true;
+  const surnameTokens = candidateTokens.filter((token) => token.length > 1);
+  const initialTokens = candidateTokens.filter((token) => token.length === 1);
+  if (surnameTokens.length && initialTokens.length) {
+    return surnameTokens.some((surname) =>
+      targetTokens.some(
+        (other) =>
+          registryNameTokenMatches(surname, other) &&
+          initialTokens.some((initial) => targetTokens.some((namePart) => namePart.startsWith(initial)))
+      )
+    );
+  }
+  return false;
+}
+
+const JOEL_OMINO_TEACHER_REGISTRY_ORDER = [
+  "MRS. VERONICA OTIENO",
+  "MRS. VINCENCIA ORIGA",
+  "MISS BILHA OPONDO",
+  "MR. OKELO F",
+  "MR. OLILA SETH",
+  "MR. BARACK GAVO",
+  "MR. AWUONDA WILLIAM",
+  "MR. BONYO S",
+  "MISS RACHEL ANJEJO",
+  "MD. CONCEPTA A.",
+  "MD. ABIGAEL OKELO",
+  "MD. CAROLYNE MORAA",
+  "MR. METRY JUMA",
+  "MD. MILLICENT A.",
+  "MD. GRACE AJODE",
+  "MD. WINNIE ODIPO",
+  "MD. BELLAH ODUOR",
+  "MD. CAROLYNE OYULA",
+  "MD. CHRISTINE ODWA",
+  "MR. CALVIN OBOGNO",
+  "MR. BENSON AMWAYI",
+  "MD. JACKLINE ADHIAMBO",
+  "MD. MAURINE ATIENO",
+  "MD. MARGRETTE OGUTU",
+  "MR. RODGERS OKUNGU",
+  "MD. VERA AUMA",
+  "MD. BERYL A.",
+  "MR. STEVE O",
+  "MR. TYRUS OMONDI",
+  "MD. MAURINE ACHIENG",
+  "MD. SHARON A",
+  "MR. KEVIN OBUNDE",
+  "MD. VAILLARY A.",
+  "MD. PHEOBE",
+  "MD. TRACY",
+  "TR. KEVIN OM",
+  "MR. EDWIN O."
+];
+
+async function ensureInstitutionUserSerialAssignments() {
+  const serialColumnRows = await query(
+    `SELECT COUNT(*) total
+     FROM INFORMATION_SCHEMA.COLUMNS
+     WHERE TABLE_SCHEMA = DATABASE()
+       AND TABLE_NAME = 'users'
+       AND COLUMN_NAME = 'institution_user_serial'`
+  );
+  if (!Number(serialColumnRows[0]?.total || 0)) return;
+
+  const joelRows = await query(
+    `SELECT id
+     FROM institutions
+     WHERE LOWER(institution_name) LIKE '%joel omino%'
+     ORDER BY id ASC
+     LIMIT 1`
+  );
+  const joelInstitutionId = Number(joelRows[0]?.id || 0);
+  if (joelInstitutionId) {
+    const joelUsers = await query(
+      `SELECT id, full_name, institution_user_serial, created_at
+       FROM users
+       WHERE institution_id = ?
+         AND role NOT IN (?, ?, ?, ?)
+       ORDER BY created_at ASC, id ASC`,
+      [
+        joelInstitutionId,
+        ROLES.SUPER_SYSTEM_DEVELOPER,
+        ROLES.SYSTEM_DEVELOPER,
+        ROLES.MOD,
+        ROLES.TSC
+      ]
+    );
+    const assignedIds = new Set();
+    for (let index = 0; index < JOEL_OMINO_TEACHER_REGISTRY_ORDER.length; index += 1) {
+      const seedName = JOEL_OMINO_TEACHER_REGISTRY_ORDER[index];
+      const match = joelUsers.find(
+        (row) => !assignedIds.has(Number(row.id)) && registryPersonNameMatches(row.full_name, seedName)
+      );
+      if (!match) continue;
+      assignedIds.add(Number(match.id));
+      await query(
+        `UPDATE users
+         SET institution_user_serial = ?
+         WHERE id = ? AND institution_id = ?`,
+        [index + 1, match.id, joelInstitutionId]
+      );
+    }
+  }
+
+  const institutions = await query(`SELECT id FROM institutions ORDER BY id ASC`);
+  for (const institution of institutions) {
+    const institutionId = Number(institution.id || 0);
+    if (!institutionId) continue;
+    const users = await query(
+      `SELECT id, institution_user_serial, created_at
+       FROM users
+       WHERE institution_id = ?
+         AND role NOT IN (?, ?, ?, ?)
+       ORDER BY COALESCE(institution_user_serial, 999999) ASC, created_at ASC, id ASC`,
+      [institutionId, ROLES.SUPER_SYSTEM_DEVELOPER, ROLES.SYSTEM_DEVELOPER, ROLES.MOD, ROLES.TSC]
+    );
+    let nextSerial =
+      users.reduce((max, row) => Math.max(max, Number(row.institution_user_serial || 0)), 0) + 1;
+    for (const user of users) {
+      if (Number(user.institution_user_serial || 0) > 0) continue;
+      await query(
+        `UPDATE users
+         SET institution_user_serial = ?
+         WHERE id = ? AND institution_id = ?`,
+        [nextSerial, user.id, institutionId]
+      );
+      nextSerial += 1;
+    }
+  }
+}
+
+async function ensureJoelOminoLearnerLinAssignments() {
+  const joelRows = await query(
+    `SELECT id, institution_code
+     FROM institutions
+     WHERE UPPER(institution_code) = ?
+        OR LOWER(institution_name) LIKE '%joel omino%'
+     ORDER BY id ASC
+     LIMIT 1`,
+    ["042/CS/001"]
+  );
+  const institutionId = Number(joelRows[0]?.id || 0);
+  if (!institutionId) return;
+
+  const learners = await query(
+    `SELECT id, grade, form_name, stream, admission_number, learner_serial_number
+     FROM learners
+     WHERE institution_id = ?
+     ORDER BY
+       CAST(REGEXP_SUBSTR(COALESCE(grade, form_name, ''), '[0-9]+') AS UNSIGNED) DESC,
+       CASE WHEN LOWER(COALESCE(stream, '')) = 'blue' THEN 0 ELSE 1 END,
+       stream ASC,
+       id ASC`,
+    [institutionId]
+  );
+  if (!learners.length) return;
+
+  const pending = learners.filter(
+    (row) => !/^LIN-\d+$/i.test(cleanValue(row.admission_number || ""))
+  );
+  if (!pending.length) return;
+
+  const usedNumbers = new Set(
+    learners
+      .map((row) => cleanValue(row.admission_number || "").toUpperCase())
+      .filter((value) => /^LIN-\d+$/.test(value))
+  );
+  let nextSequence = learners.reduce((max, row) => {
+    const match = /^LIN-(\d+)$/i.exec(cleanValue(row.admission_number || ""));
+    return match ? Math.max(max, Number(match[1])) : max;
+  }, 0);
+
+  for (const learner of pending) {
+    let admissionNumber = "";
+    do {
+      nextSequence += 1;
+      admissionNumber = `LIN-${String(nextSequence).padStart(3, "0")}`;
+    } while (usedNumbers.has(admissionNumber.toUpperCase()));
+
+    usedNumbers.add(admissionNumber.toUpperCase());
+    // eslint-disable-next-line no-await-in-loop
+    await query(
+      `UPDATE learners
+       SET admission_number = ?,
+           learner_serial_number = COALESCE(learner_serial_number, ?)
+       WHERE id = ? AND institution_id = ?
+         AND (admission_number IS NULL OR admission_number NOT REGEXP ?)`,
+      [admissionNumber, nextSequence, learner.id, institutionId, "^LIN-[0-9]+$"]
+    );
+  }
+}
+
+async function buildNationalDashboardExtras() {
+  const [learnerRow] = await query(
+    `SELECT COUNT(*) c
+     FROM learners l
+     INNER JOIN institutions i ON i.id = l.institution_id
+     WHERE i.is_active = 1`
+  ).catch(() => [[{ c: 0 }]]);
+  const [activeRow] = await query(
+    `SELECT COUNT(*) c
+     FROM learners l
+     INNER JOIN institutions i ON i.id = l.institution_id
+     WHERE i.is_active = 1
+       AND (
+         l.status IS NULL
+         OR TRIM(l.status) = ''
+         OR LOWER(l.status) IN ('active', 'in session', 'continuing')
+       )`
+  ).catch(() => [[{ c: 0 }]]);
+  const [instRow] = await query(
+    "SELECT COUNT(*) c FROM institutions WHERE is_active = 1"
+  ).catch(() => [[{ c: 0 }]]);
+  const [userRow] = await query(
+    "SELECT COUNT(*) c FROM users WHERE is_active = 1"
+  ).catch(() => [[{ c: 0 }]]);
+  const institutionRows = await query(
+    `SELECT i.id AS institution_id,
+            i.institution_name,
+            i.institution_code,
+            i.county,
+            i.institution_level,
+            i.category,
+            COUNT(l.id) AS learner_count
+     FROM institutions i
+     LEFT JOIN learners l ON l.institution_id = i.id
+     WHERE i.is_active = 1
+     GROUP BY i.id, i.institution_name, i.institution_code, i.county, i.institution_level, i.category
+     ORDER BY learner_count DESC, i.institution_name ASC
+     LIMIT 500`
+  ).catch(() => []);
+  const pickerOptions = (Array.isArray(institutionRows) ? institutionRows : []).map((row) => ({
+    institution_id: Number(row.institution_id || 0),
+    id: Number(row.institution_id || 0),
+    institution_name: row.institution_name,
+    institution_code: row.institution_code,
+    county: row.county,
+    institution_level: row.institution_level,
+    category: row.category,
+    learner_count: Number(row.learner_count || 0)
+  }));
+  return {
+    nationalLearners: Number(learnerRow?.c || 0),
+    nationalActiveLearners: Number(activeRow?.c || 0),
+    institutionPickerOptions: pickerOptions,
+    institutionUsageTop: pickerOptions.slice(0, 20).map((row) => ({
+      ...row,
+      activity_score: row.learner_count
+    })),
+    enterpriseOverview: {
+      totalInstitutions: Number(instRow?.c || 0),
+      totalUsers: Number(userRow?.c || 0)
     }
   };
 }
@@ -2376,23 +4484,33 @@ async function authenticateLearner(username, password) {
 async function getPaginatedRows({
   table,
   institutionId,
+  scopeAllInstitutions = false,
   searchFields,
   q,
   extraWhere = "",
   extraParams = [],
+  gradeFilter = "",
+  streamFilter = "",
   limit = 50,
   offset = 0
 }) {
-  const normalizePaginationValue = (value, { fallback, min = 0, max = 5000 }) => {
+  const normalizePaginationValue = (value, { fallback, min = 0, max = 5000, unlimited = false }) => {
     const parsed = Number.parseInt(String(value ?? ""), 10);
+    const cap = unlimited ? getUnlimitedListMax() : max;
     if (!Number.isFinite(parsed)) return fallback;
     if (parsed < min) return min;
-    if (parsed > max) return max;
+    if (parsed > cap) return cap;
     return parsed;
   };
+  const unlimitedPeople = isPeopleRegistryTable(table);
   const scopedInstitutionId = parseBoundedInt(institutionId, { fallback: 0, min: 0, max: 999999999 });
-  if (!scopedInstitutionId) return [];
-  const safeLimit = normalizePaginationValue(limit, { fallback: 50, min: 1, max: 5000 });
+  if (!scopeAllInstitutions && !scopedInstitutionId) return [];
+  const safeLimit = normalizePaginationValue(limit, {
+    fallback: unlimitedPeople ? getUnlimitedListMax() : 50,
+    min: 1,
+    max: unlimitedPeople ? getUnlimitedListMax() : 5000,
+    unlimited: unlimitedPeople
+  });
   const safeOffset = normalizePaginationValue(offset, { fallback: 0, min: 0, max: 1000000 });
   const usableFields = Array.isArray(searchFields)
     ? await getExistingColumns(table, searchFields)
@@ -2400,13 +4518,35 @@ async function getPaginatedRows({
   const search = buildSearchWhere({
     fields: usableFields,
     queryValue: q,
-    params: [scopedInstitutionId, ...(Array.isArray(extraParams) ? extraParams : [])]
+    params: [
+      ...(scopeAllInstitutions ? [] : [scopedInstitutionId]),
+      ...(Array.isArray(extraParams) ? extraParams : [])
+    ]
   });
+  let gradeStreamWhere = "";
+  const gradeStreamParams = [];
+  if (table === "learners") {
+    const { buildGradeColumnWhere, buildStreamColumnWhere } = require("./utils/gradeLabels");
+    const gradeQ = cleanValue(gradeFilter);
+    const streamQ = cleanValue(streamFilter);
+    if (gradeQ && !/^all$/i.test(gradeQ)) {
+      const gradeWhere = buildGradeColumnWhere("", gradeQ);
+      gradeStreamWhere += gradeWhere.sql;
+      gradeStreamParams.push(...gradeWhere.params);
+    }
+    if (streamQ && !/^all$/i.test(streamQ)) {
+      const streamWhere = buildStreamColumnWhere("", streamQ);
+      gradeStreamWhere += streamWhere.sql;
+      gradeStreamParams.push(...streamWhere.params);
+    }
+  }
+  const institutionWhere = scopeAllInstitutions ? "1=1" : "institution_id = ?";
+  const orderBy = table === "learners" ? "grade, stream, full_name" : "id DESC";
   const sql = `SELECT * FROM ${table}
-               WHERE institution_id = ? ${extraWhere}${search.where}
-               ORDER BY id DESC
+               WHERE ${institutionWhere} ${extraWhere}${gradeStreamWhere}${search.where}
+               ORDER BY ${orderBy}
                LIMIT ${safeLimit} OFFSET ${safeOffset}`;
-  return query(sql, search.params);
+  return query(sql, [...search.params, ...gradeStreamParams]);
 }
 
 async function getExistingColumns(tableName, candidateColumns = []) {
@@ -2429,13 +4569,26 @@ function sendBuildInfoJson(req, res) {
     public_index: PUBLIC_INDEX_FINGERPRINT,
     public_dashboard: PUBLIC_DASHBOARD_FINGERPRINT,
     server_time: new Date().toISOString(),
+    password_policy: {
+      min_length: PASSWORD_MIN_LENGTH,
+      requires_uppercase: true,
+      requires_lowercase: true,
+      requires_number: true,
+      requires_special: true
+    },
     endpoints: ["/api/build-info", "/api/building-info"],
+    security_posture: {
+      csrf_enabled: String(process.env.IIMS_CSRF_ENABLED || "false").toLowerCase() === "true",
+      backup_encryption: String(process.env.BACKUP_ENCRYPTION_ENABLED || "false").toLowerCase() === "true",
+      lockdown_gate: Boolean(app.get("securityStateGateActive")),
+      build: "v156-comprehensive"
+    },
     tip:
-      "Use ONLY the URL:port printed in this server banner. Stop all stray Node.exe (different port = old bundle). Reload dashboard with Ctrl+F5 / Ctrl+Shift+R. With DevTools open (F12), Network tab → Enable 'Disable cache' while verifying UI.",
+      "Use ONLY the URL:port printed in this server banner. Stop all stray Node.exe (different port = old bundle). Reload dashboard with Ctrl+F5 / Ctrl+Shift+R. With DevTools open (F12), Network tab â†’ Enable 'Disable cache' while verifying UI.",
     shortcuts: {
       hard_reload_windows_linux: ["Ctrl+F5", "Ctrl+Shift+R"],
       devtools_disable_cache:
-        "F12 → Network → check 'Disable cache' (applies while DevTools stays open)."
+        "F12 â†’ Network â†’ check 'Disable cache' (applies while DevTools stays open)."
     }
   };
   if (hideServerBuildIdentifiersFromPublicEndpoints()) {
@@ -2452,6 +4605,9 @@ function sendBuildInfoJson(req, res) {
 app.get("/api/build-info", (req, res) => sendBuildInfoJson(req, res));
 // Common typo when testing in the browser
 app.get("/api/building-info", (req, res) => sendBuildInfoJson(req, res));
+app.get("/api/lan-access", (req, res) => {
+  res.json({ ok: true, lan: true, host: req.hostname || "localhost" });
+});
 
 app.get("/api/meta", (_, res) => {
   const cbcLearningAreas = Array.from(
@@ -2483,7 +4639,7 @@ app.get("/api/meta", (_, res) => {
         (Array.isArray(KENYA_POSTAL_CODES) ? KENYA_POSTAL_CODES : []).map((row) => {
           const code = cleanValue(row?.postal_code || "");
           const town = cleanValue(row?.town || row?.area || "");
-          return `${code} — ${town || "Town"}`;
+          return `${code} - ${town || "Town"}`;
         })
       )
     ),
@@ -2492,7 +4648,7 @@ app.get("/api/meta", (_, res) => {
       const town = cleanValue(row?.town || row?.area || "");
       return {
         value: code,
-        label: `${code} — ${town || "Town"}`,
+        label: `${code} - ${town || "Town"}`,
         town: town || ""
       };
     }),
@@ -2510,7 +4666,9 @@ app.get("/api/meta", (_, res) => {
     exportFormats: EXPORT_FORMATS,
     moduleKeys: MODULE_KEYS,
     defaultModuleAccessByRole: DEFAULT_MODULE_ACCESS_BY_ROLE,
-    otpChannels: ["console", "email", "sms", "sms_email"]
+    otpChannels: ["console", "email", "sms", "sms_email"],
+    institutionModulePolicy: getClientPolicySnapshot(),
+    unlimitedPeopleListMax: getUnlimitedListMax()
   });
 });
 
@@ -2613,10 +4771,80 @@ app.post(
   })
 );
 
+app.get("/api/health/live", (_, res) => {
+  res.json({ status: "ok", service: "IIMS API", live: true });
+});
+
 app.get("/api/health", asyncHandler(async (_, res) => {
-  await query("SELECT 1");
-  res.json({ status: "ok", service: "IIMS API" });
+  const timeoutMs = Number(process.env.HEALTH_DB_TIMEOUT_MS || 5000);
+  try {
+    await Promise.race([
+      query("SELECT 1"),
+      new Promise((_, reject) => {
+        setTimeout(() => reject(new Error("health_db_timeout")), timeoutMs);
+      })
+    ]);
+    res.json({ status: "ok", service: "IIMS API", db: "ok" });
+  } catch (err) {
+    res.status(503).json({
+      status: "degraded",
+      service: "IIMS API",
+      db: "timeout",
+      error: err.message || "Database health check failed."
+    });
+  }
 }));
+
+function collectLanIpv4Candidates() {
+  const nets = os.networkInterfaces();
+  const candidates = [];
+  for (const [ifaceName, entries] of Object.entries(nets)) {
+    for (const entry of entries || []) {
+      if (!entry || entry.family !== "IPv4" || entry.internal) continue;
+      const address = String(entry.address || "").trim();
+      if (!address || address.startsWith("127.")) continue;
+      candidates.push({
+        interface: ifaceName,
+        address,
+        isVirtual: /^(172\.(1[6-9]|2\d|3[01])\.|169\.254\.)/.test(address)
+      });
+    }
+  }
+  return candidates;
+}
+
+function pickPreferredLanAddress(candidates = []) {
+  const physical = candidates.filter((row) => !row.isVirtual);
+  const pool = physical.length ? physical : candidates;
+  const wifiFirst =
+    pool.find((row) => /wi-?fi|wlan|wireless/i.test(row.interface)) ||
+    pool.find((row) => row.address.startsWith("192.168.")) ||
+    pool.find((row) => row.address.startsWith("10.")) ||
+    pool[0];
+  return wifiFirst?.address || "";
+}
+
+app.get("/api/system/host-lan-url", (req, res) => {
+  const port = Number(process.env.PORT || 5080);
+  const candidates = collectLanIpv4Candidates();
+  const host = pickPreferredLanAddress(candidates);
+  const baseUrl = host ? `http://${host}:${port}` : "";
+  res.json({
+    port,
+    host,
+    login_url: baseUrl ? `${baseUrl}/` : "",
+    mobile_connect_url: baseUrl ? `${baseUrl}/mobile-connect.html` : "",
+    candidates: candidates.map((row) => ({
+      interface: row.interface,
+      address: row.address,
+      url: `http://${row.address}:${port}/`,
+      virtual: row.isVirtual
+    })),
+    hint: host
+      ? "Use this URL on phones or other laptops on the same Wi-Fi. Do not use localhost on mobile."
+      : "No LAN IPv4 detected. Connect Wi-Fi and ensure HOST=0.0.0.0 in .env."
+  });
+});
 
 app.get("/api/health/messaging", (_, res) => {
   const payload = {
@@ -2634,10 +4862,17 @@ app.get("/api/health/messaging", (_, res) => {
 });
 
 app.post("/api/auth/login", authLoginRateLimit, asyncHandler(async (req, res) => {
-  const { username, password, otpChannel } = req.body;
+  const username = cleanValue(req.body?.username);
+  const password = cleanValue(req.body?.password);
+  const otpChannel = req.body?.otpChannel;
+  const institutionCode = cleanOptionalValue(req.body?.institution_code);
+  const portalRoleRequested = normalizeRole(cleanValue(req.body?.portal_role));
+  const portalTab = cleanOptionalValue(req.body?.portal_tab);
+  const normalizedInstitutionCode = institutionCode ? cleanValue(institutionCode).toUpperCase() : null;
   const auditBase = buildAuthAuditDetails(req, username, {
     password_correct: false,
-    otp_correct: false
+    otp_correct: false,
+    institution_code: normalizedInstitutionCode
   });
   if (!username || !password) {
     await auditLog(
@@ -2652,7 +4887,16 @@ app.post("/api/auth/login", authLoginRateLimit, asyncHandler(async (req, res) =>
     );
     return res.status(400).json({ error: "Username and password are required." });
   }
-  const usernameValidationError = validateUsername(username, "username");
+  if (!portalRoleRequested) {
+    return res.status(400).json({
+      error: "Portal role is required.",
+      field: "portal_role",
+      credentials_verified: false
+    });
+  }
+  const usernameValidationError = isPortalIdentifierLoginRole(portalRoleRequested)
+    ? validatePortalLoginIdentity(username, "username")
+    : validateUsername(username, "username");
   if (usernameValidationError) {
     await auditLog(
       { institution_id: null, id: null, role: "PUBLIC" },
@@ -2664,10 +4908,79 @@ app.post("/api/auth/login", authLoginRateLimit, asyncHandler(async (req, res) =>
         reason: "INVALID_USERNAME_FORMAT"
       }
     );
-    await delayWithRandomJitter();
-    return res.status(400).json({ error: usernameValidationError });
+    return res.status(400).json({ error: usernameValidationError, field: "username" });
   }
-  const securityUser = await getActiveUserSecurityState(username);
+
+  const institutionRequired = loginRequiresInstitutionCode(portalRoleRequested);
+  if (institutionRequired && !institutionCode) {
+    return res.status(400).json({
+      error: "Institution code is required.",
+      field: "institution_code",
+      credentials_verified: false
+    });
+  }
+
+  let institutionRow = null;
+  if (institutionRequired) {
+    if (!institutionCode) {
+      return res.status(400).json({
+        error: "Institution code is required.",
+        field: "institution_code",
+        credentials_verified: false
+      });
+    }
+    institutionRow = await resolveInstitutionByCode(institutionCode);
+    if (!institutionRow) {
+      await auditLog(
+        { institution_id: null, id: null, role: "PUBLIC" },
+        "LOGIN_FAILED",
+        "auth",
+        null,
+        { ...auditBase, reason: "INVALID_INSTITUTION_CODE", institution_code: normalizedInstitutionCode, failure_detail: describeLoginFailureDetail("INVALID_INSTITUTION_CODE") }
+      );
+      return res.status(401).json({
+        error: "Institution code is incorrect. Enter the exact uppercase code issued at registration.",
+        field: "institution_code",
+        credentials_verified: false,
+        otp_sent: false,
+        error_code: "WRONG_INSTITUTION_CODE"
+      });
+    }
+    if (Number(institutionRow.is_active || 0) !== 1) {
+      return res.status(403).json({
+        error: "Institution is deactivated. Contact the System Developer.",
+        field: "institution_code",
+        credentials_verified: false
+      });
+    }
+  } else if (institutionCode) {
+    institutionRow = await resolveInstitutionByCode(institutionCode);
+    if (!institutionRow) {
+      await auditLog(
+        { institution_id: null, id: null, role: "PUBLIC" },
+        "LOGIN_FAILED",
+        "auth",
+        null,
+        { ...auditBase, reason: "INVALID_INSTITUTION_CODE", institution_code: normalizedInstitutionCode, failure_detail: describeLoginFailureDetail("INVALID_INSTITUTION_CODE") }
+      );
+      return res.status(401).json({
+        error: "Institution code is incorrect. Enter the exact uppercase code issued at registration.",
+        field: "institution_code",
+        credentials_verified: false,
+        otp_sent: false,
+        error_code: "WRONG_INSTITUTION_CODE"
+      });
+    }
+    if (Number(institutionRow.is_active || 0) !== 1) {
+      return res.status(403).json({
+        error: "Institution is deactivated. Contact the System Developer.",
+        field: "institution_code",
+        credentials_verified: false
+      });
+    }
+  }
+
+  const securityUser = await getActiveUserSecurityState(username, institutionCode);
   if (isAccountLocked(securityUser)) {
     await auditLog(
       {
@@ -2684,14 +4997,13 @@ app.post("/api/auth/login", authLoginRateLimit, asyncHandler(async (req, res) =>
         locked_until: normalizeDateTime(securityUser?.locked_until)
       }
     );
-    await delayWithRandomJitter();
     return res.status(423).json({
       error: "Account temporarily locked due to repeated failed login attempts.",
-      locked_until: normalizeDateTime(securityUser.locked_until)
+      locked_until: normalizeDateTime(securityUser?.locked_until)
     });
   }
 
-  const userAccount = await authenticateByUserTable(username, password);
+  const userAccount = await authenticateByUserTable(username, password, institutionCode);
   if (userAccount?.blocked) {
     await auditLog(
       {
@@ -2708,7 +5020,6 @@ app.post("/api/auth/login", authLoginRateLimit, asyncHandler(async (req, res) =>
         reason: "PASSWORD_EXPIRED"
       }
     );
-    await delayWithRandomJitter();
     return res.status(403).json({
       error: userAccount.error,
       role: userAccount.role,
@@ -2722,9 +5033,34 @@ app.post("/api/auth/login", authLoginRateLimit, asyncHandler(async (req, res) =>
 
   if (!account) {
     const failureState = await recordFailedLoginAttempt(securityUser || {});
+    let field = "password";
+    let message = "Password is incorrect.";
+    if (institutionCode && (await userExistsWithUsername(username))) {
+      const scopedRows = await query(
+        `SELECT u.id
+         FROM users u
+         INNER JOIN institutions i ON i.id = u.institution_id
+         WHERE LOWER(u.username) = LOWER(?)
+           AND UPPER(i.institution_code) = ?
+           AND u.is_active = 1
+         LIMIT 1`,
+        [username, cleanValue(institutionCode).toUpperCase()]
+      );
+      if (!scopedRows.length) {
+        field = "institution_code";
+        message = "Institution code is incorrect.";
+      }
+    } else if (!(await userExistsWithUsername(username))) {
+      const parentProbe = await authenticateParentByLearner(username, password);
+      const learnerProbe = await authenticateLearner(username, password);
+      if (!parentProbe && !learnerProbe) {
+        field = "username";
+        message = "Username is incorrect.";
+      }
+    }
     await auditLog(
       {
-        institution_id: securityUser?.institution_id || null,
+        institution_id: securityUser?.institution_id || institutionRow?.id || null,
         id: securityUser?.id || null,
         role: securityUser?.role || "PUBLIC"
       },
@@ -2735,51 +5071,77 @@ app.post("/api/auth/login", authLoginRateLimit, asyncHandler(async (req, res) =>
         ...auditBase,
         remaining_attempts: failureState?.remainingAttempts ?? null,
         locked_until: failureState?.lockedUntil || null,
-        reason: "INVALID_PASSWORD_OR_UNKNOWN_USER"
+        reason: "INVALID_CREDENTIALS",
+        field,
+        failure_detail: describeLoginFailureDetail("INVALID_CREDENTIALS", field),
+        institution_code: normalizedInstitutionCode || auditBase.institution_code || null
       }
     );
-    await delayWithRandomJitter();
+    const errorCode =
+      field === "institution_code"
+        ? "WRONG_INSTITUTION_CODE"
+        : field === "username"
+          ? "WRONG_USERNAME"
+          : "WRONG_PASSWORD";
     return res.status(failureState?.lockedUntil ? 423 : 401).json({
       error: failureState?.lockedUntil
         ? "Account temporarily locked due to repeated failed login attempts."
-        : "Invalid username or password.",
+        : message,
+      field,
+      otp_sent: false,
+      credentials_verified: false,
       remaining_attempts: failureState?.remainingAttempts,
-      locked_until: failureState?.lockedUntil
+      locked_until: failureState?.lockedUntil,
+      error_code: failureState?.lockedUntil ? "ACCOUNT_LOCKED" : errorCode
     });
   }
   if (securityUser?.id) {
-    await resetLoginFailureState(securityUser.id);
+    await resetLoginFailureState(securityUser.id, securityUser.institution_id);
   }
-  const isSuperSystemDeveloperLogin =
-    isSuperSystemDeveloperRole(account?.role) ||
-    (isAnySystemDeveloperRole(account?.role) && isSuperSystemDeveloperUsername(account?.payload?.username || account?.identity));
-  if (isSuperSystemDeveloperLogin) {
-    const directPayload = {
-      ...(account.payload || {}),
-      role: normalizeRole(account.role),
-      login_session_started_at: dayjs().format("YYYY-MM-DD HH:mm:ss")
-    };
-    const directToken = issueToken(directPayload);
-    const superLoginAuditDetails = await augmentAuthAuditDetailsWithInstitution(
-      buildAuthAuditDetails(req, directPayload.username || username, {
+
+  if (
+    portalRoleRequested &&
+    !isPortalIdentifierLoginRole(account.role) &&
+    !portalRoleMatchesLoginSelection(portalRoleRequested, account.role)
+  ) {
+    await auditLog(
+      {
+        institution_id: account?.institution_id || securityUser?.institution_id || null,
+        id: account?.payload?.id || securityUser?.id || null,
+        role: account?.role || securityUser?.role || "PUBLIC"
+      },
+      "LOGIN_FAILED",
+      "auth",
+      account?.payload?.id || securityUser?.id || null,
+      {
+        ...auditBase,
         password_correct: true,
-        otp_correct: true,
-        otp_bypassed: true,
-        role: directPayload.role,
-        activity_done: "LOGIN_SUCCESS"
-      }),
-      directPayload.institution_id
+        reason: "PORTAL_ROLE_MISMATCH",
+        portal_role_requested: portalRoleRequested,
+        account_role: normalizeRole(account.role)
+      }
     );
-    await auditLog(directPayload, "LOGIN_SUCCESS", "auth", directPayload.id, superLoginAuditDetails);
-    return res.json({
-      message: "Super System Developer login successful.",
-      token: directToken,
-      role: directPayload.role,
-      portal: toPortal(directPayload.role),
-      otp_required: false,
-      user: directPayload
+    return res.status(403).json({
+      error: "Portal role is incorrect for this account.",
+      field: "portal_role",
+      otp_sent: false,
+      credentials_verified: false,
+      role: normalizeRole(account.role)
     });
   }
+
+  if (isOtpExemptRole(account.role)) {
+    return completeDirectPortalLogin(req, res, account, username);
+  }
+
+  if (portalTab === "developer" && isAnySystemDeveloperRole(account.role)) {
+    return completeDirectPortalLogin(req, res, account, username);
+  }
+
+  if (!isLoginOtpRequired()) {
+    return completeDirectPortalLogin(req, res, account, username);
+  }
+
   const otpCooldown = checkOtpRequestCooldown(account.identity);
   if (!otpCooldown.allowed) {
     await auditLog(
@@ -2806,11 +5168,21 @@ app.post("/api/auth/login", authLoginRateLimit, asyncHandler(async (req, res) =>
   }
 
   const requestedChannel =
-    cleanValue(otpChannel || process.env.OTP_CHANNEL || "sms_email").toLowerCase() || "sms_email";
-  const deliveryPlan =
+    cleanValue(
+      otpChannel || process.env.IMIS_LOGIN_OTP_DEFAULT_CHANNEL || process.env.OTP_CHANNEL || "email"
+    ).toLowerCase() || "email";
+  const nodeEnvLower = String(process.env.NODE_ENV || "").toLowerCase();
+  let deliveryPlan =
     buildParallelOtpDeliveries(requestedChannel, account) ||
     buildParallelOtpDeliveries("sms_email", account) ||
     buildParallelOtpDeliveries("console", account);
+  if (nodeEnvLower !== "production") {
+    const envChannel = cleanValue(process.env.OTP_CHANNEL || "console").toLowerCase();
+    const providersReady = emailChannelReady() || smsChannelReady();
+    if (envChannel === "console" || !providersReady || !otpDeliveryConfigured()) {
+      deliveryPlan = buildParallelOtpDeliveries("console", account) || deliveryPlan;
+    }
+  }
   const effectiveChannel = deliveryPlan?.primaryChannel || "console";
   const effectiveDestination =
     deliveryPlan?.primaryDestination || cleanValue(account.destination) || cleanValue(account.identity) || "console";
@@ -2821,20 +5193,37 @@ app.post("/api/auth/login", authLoginRateLimit, asyncHandler(async (req, res) =>
     payload: account.payload,
     destination: effectiveDestination,
     channel: effectiveChannel,
-    deliveryPlan
+    deliveryPlan,
+    otpContext: {
+      fullName: account.payload?.full_name || account.full_name || username,
+      institutionName: account.institution_name || "Institution",
+      username: account.payload?.username || username,
+      ipAddress: buildAuthAuditDetails(req, username).ip_address || "Unknown",
+      deviceName: String(req.headers["user-agent"] || "Unknown device").slice(0, 120)
+    }
   });
   const sendLog = otpSession.sendResults || [];
-  const okSteps = sendLog.filter((line) => typeof line === "string" && line.endsWith(":ok"));
+  const otpDispatchOk = (line) =>
+    typeof line === "string" && (line.endsWith(":ok") || (nodeEnvLower !== "production" && line.endsWith(":pending")));
+  const okSteps = sendLog.filter(otpDispatchOk);
+  const hardFailures = sendLog.filter(
+    (line) => typeof line === "string" && !otpDispatchOk(line)
+  );
   const allDeliveriesFailed = sendLog.length > 0 && okSteps.length === 0;
-  const nodeEnvLower = String(process.env.NODE_ENV || "").toLowerCase();
   const consoleOtpOnFailure =
     nodeEnvLower !== "production" &&
     parseTruthy(process.env.IMIS_CONSOLE_OTP_ON_DISPATCH_FAILURE || process.env.IMIS_CONSOLE_OTP_ON_FAILURE);
   if (consoleOtpOnFailure && allDeliveriesFailed) {
     // eslint-disable-next-line no-console
     console.warn(
-      `[OTP][development console fallback only] OTP for ${cleanValue(username)} after failed dispatch: ${otpSession.code}`
+      `[OTP][dev] Dispatch failed for ${cleanValue(username)} — check SMTP/SMS config. Channels: ${hardFailures.join(", ") || "none"}`
     );
+  } else if (nodeEnvLower !== "production" && okSteps.some((line) => line.endsWith(":pending"))) {
+    logOtpToDevConsole({
+      identity: username,
+      destination: account.destination || username,
+      reason: "queued for delivery — check inbox"
+    });
   }
   const loggedOtpDetails = await augmentAuthAuditDetailsWithInstitution(
     buildAuthAuditDetails(req, username, {
@@ -2869,13 +5258,13 @@ app.post("/api/auth/login", authLoginRateLimit, asyncHandler(async (req, res) =>
   let messageBody = "OTP sent. Check SMS and Email for your code.";
   if (effectiveChannel === "console" || (sendLog.length && !okSteps.length)) {
     messageBody =
-      "OTP could not be delivered through SMS or Email. Configure SendGrid/SMTP and Africa's Talking/Twilio, ensure your profile lists email/mobile, then try again.";
+      "OTP could not be delivered through SMS or Email. Enter the code shown below or configure SendGrid/SMTP and Africa's Talking.";
   } else if (smsEmailPartial) {
     messageBody =
-      `OTP reached ${okSteps.length} channel(s); another destination failed — see otp_delivery_log in the developer tools network response.`;
+      `OTP reached ${okSteps.length} channel(s); another destination failed â€” see otp_delivery_log in the developer tools network response.`;
   } else if (usedFallbackFromLogin) {
     messageBody =
-      `Login requested ${requestedChannel}; delivery fell back because a provider is missing — verify SMTP/SMS credentials and profile contacts.`;
+      `Login requested ${requestedChannel}; delivery fell back because a provider is missing â€” verify SMTP/SMS credentials and profile contacts.`;
   }
 
   const otpExpirySeconds = Math.max(Number(process.env.OTP_EXPIRY_MINUTES || 10), 1) * 60;
@@ -2884,12 +5273,15 @@ app.post("/api/auth/login", authLoginRateLimit, asyncHandler(async (req, res) =>
     message: messageBody,
     role: account.role,
     portal: toPortal(account.role),
+    credentials_verified: true,
+    otp_sent: true,
     otp_channel: effectiveChannel,
     otp_channel_requested: requestedChannel,
     otp_channel_used: effectiveChannel,
     otp_delivery_log: otpSession.sendResults || [],
     otp_resend_available_after_seconds: OTP_RESEND_COOLDOWN_SECONDS,
-    otp_expires_in_seconds: otpExpirySeconds
+    otp_expires_in_seconds: otpExpirySeconds,
+    ...clientLoginOtpPayload(otpSession, { nodeEnv: nodeEnvLower, allDeliveriesFailed })
   });
 }));
 
@@ -2970,28 +5362,43 @@ app.post("/api/auth/verify-otp", otpVerifyRateLimit, asyncHandler(async (req, re
   await recordOtpSuccess(session.id);
   payload.role = normalizeRole(payload.role);
   payload.login_session_started_at = dayjs().format("YYYY-MM-DD HH:mm:ss");
-  const token = issueToken(payload);
+  const effectivePayload = buildAuthTokenPayload(payload);
+  const securitySessionService = require("./services/securitySessionService");
+  const sessionRec = await securitySessionService.createLoginSession(effectivePayload.id, req, { mfaVerified: true }).catch(() => null);
+  if (sessionRec?.session_id) effectivePayload.login_session_id = sessionRec.session_id;
+  const token = issueToken(effectivePayload);
+  if (sessionRec?.session_id) {
+    await securitySessionService.attachSessionToken(sessionRec.session_id, token).catch(() => {});
+  }
   const loginAuditDetails = await augmentAuthAuditDetailsWithInstitution(
-    buildAuthAuditDetails(req, payload.username || username, {
+    buildAuthAuditDetails(req, effectivePayload.username || username, {
       password_correct: true,
       otp_correct: true,
-      login_time: payload.login_session_started_at,
+      login_time: effectivePayload.login_session_started_at,
       activity_done: "LOGIN_SUCCESS",
-      role: payload.role
+      role: effectivePayload.role
     }),
-    payload.institution_id
+    effectivePayload.institution_id
   );
-  await auditLog(payload, "LOGIN_SUCCESS", "auth", payload.id, loginAuditDetails);
+  await auditLog(effectivePayload, "LOGIN_SUCCESS", "auth", effectivePayload.id, loginAuditDetails);
 
   res.json({
     token,
-    role: payload.role,
-    portal: toPortal(payload.role),
-    user: payload
+    role: effectivePayload.role,
+    portal: toPortal(effectivePayload.role),
+    requires_password_change: Boolean(effectivePayload.must_change_password),
+    user: {
+      ...effectivePayload,
+      must_change_password: Boolean(effectivePayload.must_change_password)
+    }
   });
 }));
 
 app.get("/api/auth/me", auth, asyncHandler(async (req, res) => {
+  const sessionStartedAt = resolveSessionStartedAt(req.user || {});
+  const sessionExpiresAt = sessionStartedAt
+    ? sessionStartedAt.add(SESSION_MAX_HOURS, "hour").format("YYYY-MM-DD HH:mm:ss")
+    : null;
   if (!req.user?.id || String(req.user.id).startsWith("PARENT-") || String(req.user.id).startsWith("LEARNER-")) {
     return res.json({
       id: req.user?.id || null,
@@ -3002,14 +5409,21 @@ app.get("/api/auth/me", auth, asyncHandler(async (req, res) => {
       password_last_changed_at: null,
       password_expires_at: null,
       must_change_password: false,
-      password_days_remaining: null
+      password_days_remaining: null,
+      session_started_at: sessionStartedAt ? sessionStartedAt.format("YYYY-MM-DD HH:mm:ss") : null,
+      session_expires_at: sessionExpiresAt,
+      session_max_hours: SESSION_MAX_HOURS
     });
   }
 
   const rows = await query(
-    `SELECT u.id, u.role, u.institution_id, u.full_name, u.username, u.email, u.phone, u.password_last_changed_at, u.password_expires_at, u.must_change_password,
+    `SELECT u.id, u.role, u.institution_id, u.full_name, u.username, u.email, u.phone,
+            u.assigned_grade, u.assigned_stream,
+            u.password_last_changed_at, u.password_expires_at, u.must_change_password,
             u.is_active, u.is_suspended, u.status_reason, u.suspended_reason,
-            i.institution_name, i.institution_code, i.letterhead_file_path
+            COALESCE(u.marks_entry_suspended, 0) AS marks_entry_suspended,
+            i.institution_name, i.institution_code, i.letterhead_file_path, i.watermark_file_path,
+            i.postal_address, i.postal_code, i.town, i.county, i.institution_level, i.category
      FROM users u
      INNER JOIN institutions i ON i.id = u.institution_id
      WHERE u.id = ? AND u.institution_id = ?
@@ -3035,14 +5449,139 @@ app.get("/api/auth/me", auth, asyncHandler(async (req, res) => {
     });
   }
   const passwordPolicy = evaluatePasswordRotation(user);
+  const levelCode = normalizeInstitutionLevelCode(user.institution_level, user.category);
+  let tscNumber = null;
+  let teacherProfileId = null;
+  if (normalizeRole(user.role) === ROLES.TEACHER) {
+    const { lookupTeacherProfile } = require("./utils/teacherProfileLookup");
+    const tpRow = await lookupTeacherProfile(query, {
+      institutionId: user.institution_id,
+      userId: user.id,
+      fullName: user.full_name,
+      email: user.email,
+      username: user.username
+    });
+    if (tpRow) {
+      teacherProfileId = tpRow.id;
+      tscNumber = cleanValue(tpRow.tsc_number) || null;
+    }
+  }
+  const letterheadMeta = user.institution_id
+    ? await buildInstitutionLetterheadBootstrap(user.institution_id)
+    : {};
   res.json({
     ...user,
+    ...letterheadMeta,
+    tsc_number: tscNumber,
+    teacher_profile_id: teacherProfileId,
+    institution_level: levelCode || user.institution_level || "",
+    scoped_grade_options: getGradesForInstitutionLevelCode(levelCode) || [],
+    scoped_form_options: getFormsForInstitutionLevelCode(levelCode) || [],
+    scoped_learning_area_options: getLearningAreasForInstitutionLevelCode(levelCode) || [],
     must_change_password: Number(user.must_change_password || 0) === 1,
-    password_days_remaining: passwordPolicy.remainingDays
+    requires_password_change: Number(user.must_change_password || 0) === 1,
+    password_days_remaining: passwordPolicy.remainingDays,
+    session_started_at: sessionStartedAt ? sessionStartedAt.format("YYYY-MM-DD HH:mm:ss") : null,
+    session_expires_at: sessionExpiresAt,
+    session_max_hours: SESSION_MAX_HOURS
   });
 }));
 
+app.post(
+  "/api/auth/change-required-password",
+  auth,
+  accountMutationRateLimit,
+  asyncHandler(async (req, res) => {
+    const currentPassword = cleanValue(req.body?.current_password);
+    const newPassword = cleanValue(req.body?.new_password);
+    const confirmPassword = cleanValue(req.body?.confirm_password || req.body?.confirm_new_password);
+    if (!currentPassword || !newPassword || !confirmPassword) {
+      return res.status(400).json({
+        error: "Current password, new password, and confirmation are required."
+      });
+    }
+    if (newPassword !== confirmPassword) {
+      return res.status(400).json({ error: "New password and confirmation do not match." });
+    }
+    const weakPasswordError = requireStrongPassword(newPassword, "New password");
+    if (weakPasswordError) {
+      return res.status(400).json({
+        error: weakPasswordError,
+        password_requirements: evaluatePasswordStrength(newPassword)
+      });
+    }
+    const users = await query(
+      `SELECT id, institution_id, username, password_hash, role, full_name, must_change_password, is_active
+       FROM users
+       WHERE id = ? AND institution_id = ?
+       LIMIT 1`,
+      [req.user.id, req.user.institution_id]
+    );
+    if (!users.length) {
+      return res.status(404).json({ error: "User account not found." });
+    }
+    const user = users[0];
+    if (Number(user.is_active || 0) !== 1) {
+      return res.status(403).json({ error: "Account is not active." });
+    }
+    const validCurrent = await verifyPassword(currentPassword, user.password_hash);
+    if (!validCurrent) {
+      return res.status(401).json({ error: "Current password is incorrect." });
+    }
+    const normalizedRole = normalizeRole(user.role);
+    const isRotationExempt = PASSWORD_ROTATION_EXEMPT_ROLES.has(normalizedRole);
+    const passwordHash = await hashPassword(newPassword);
+    await query(
+      `UPDATE users
+       SET password_hash = ?,
+           password_last_changed_at = NOW(),
+           password_expires_at = ?,
+           must_change_password = 0,
+           failed_login_attempts = 0,
+           locked_until = NULL,
+           last_failed_login_at = NULL
+       WHERE id = ? AND institution_id = ?`,
+      [
+        passwordHash,
+        isRotationExempt ? null : dayjs().add(PASSWORD_ROTATION_DAYS, "day").format("YYYY-MM-DD HH:mm:ss"),
+        user.id,
+        user.institution_id
+      ]
+    );
+    const refreshedPayload = {
+      id: user.id,
+      role: normalizedRole,
+      institution_id: user.institution_id,
+      full_name: user.full_name,
+      username: user.username,
+      must_change_password: false
+    };
+    const token = issueToken({
+      ...refreshedPayload,
+      login_session_started_at: dayjs().format("YYYY-MM-DD HH:mm:ss")
+    });
+    await auditLog(refreshedPayload, "REQUIRED_PASSWORD_CHANGED", "auth", user.id, {
+      username: user.username
+    });
+    res.json({
+      message: "Password updated successfully. You can now use IMIS.",
+      token,
+      requires_password_change: false,
+      must_change_password: false
+    });
+  })
+);
+
+async function revokeAuthTokenOnLogout(req) {
+  const token = String(req.authToken || "").trim();
+  if (!token) return;
+  const tokenBlacklistService = require("./services/tokenBlacklistService");
+  const ttlSeconds = Math.max(3600, SESSION_MAX_HOURS * 3600);
+  await tokenBlacklistService.blacklistToken(token, ttlSeconds).catch(() => {});
+}
+
 app.post("/api/auth/logout", auth, asyncHandler(async (req, res) => {
+  await revokeAuthTokenOnLogout(req);
   const logoutDetails = await augmentAuthAuditDetailsWithInstitution(
     buildAuthAuditDetails(req, req.user?.username, {
       password_correct: true,
@@ -3058,12 +5597,70 @@ app.post("/api/auth/logout", auth, asyncHandler(async (req, res) => {
   res.json({ message: "Logged out successfully." });
 }));
 
+app.post("/api/auth/rotate-token", auth, asyncHandler(async (req, res) => {
+  const securitySessionService = require("./services/securitySessionService");
+  let sessionId = Number(req.user?.login_session_id || 0);
+  try {
+    if (sessionId) {
+      const active = await securitySessionService.isSessionActive(sessionId);
+      if (!active && req.user?.id) {
+        const created = await securitySessionService.createLoginSession(req.user.id, req);
+        sessionId = Number(created?.session_id || 0);
+      }
+    } else if (req.user?.id) {
+      const created = await securitySessionService.createLoginSession(req.user.id, req);
+      sessionId = Number(created?.session_id || 0);
+    }
+    if (sessionId) {
+      await securitySessionService.touchSession(sessionId).catch(() => {});
+    }
+  } catch (sessionErr) {
+    console.warn("[rotate-token] session persistence skipped:", sessionErr?.message || sessionErr);
+    sessionId = 0;
+  }
+  const sessionStartedAt = dayjs().format("YYYY-MM-DD HH:mm:ss");
+  const payload = buildAuthTokenPayload({
+    id: req.user.id,
+    username: cleanValue(req.user?.username),
+    role: req.user.role,
+    institution_id: req.user.institution_id,
+    login_session_started_at: sessionStartedAt,
+    ...(sessionId ? { login_session_id: sessionId } : {})
+  });
+  let token;
+  try {
+    token = issueToken(payload);
+  } catch (tokenErr) {
+    console.error("[rotate-token] token issue failed:", tokenErr?.message || tokenErr);
+    return res.status(500).json({
+      error: "Could not extend your session. Please sign in again.",
+      session_extend_failed: true
+    });
+  }
+  if (sessionId) {
+    await securitySessionService.attachSessionToken(sessionId, token).catch(() => {});
+  }
+  res.json({
+    token,
+    session_started_at: sessionStartedAt,
+    session_expires_at: dayjs(sessionStartedAt).add(SESSION_MAX_HOURS, "hour").format("YYYY-MM-DD HH:mm:ss"),
+    session_max_hours: SESSION_MAX_HOURS
+  });
+}));
+
 app.patch("/api/users/:id/force-reset-password", auth, accountMutationRateLimit, accountMutationCooldown, enforceRole([ROLES.SYSTEM_DEVELOPER]), asyncHandler(async (req, res) => {
   const userId = Number(req.params.id);
   if (!userId) {
     return res.status(400).json({ error: "Valid user id is required." });
   }
-  const users = await query("SELECT id, full_name, username, email, phone, institution_id FROM users WHERE id = ? LIMIT 1", [userId]);
+  const users = await query(
+    `SELECT u.id, u.full_name, u.username, u.email, u.phone, u.institution_id, i.institution_code
+     FROM users u
+     LEFT JOIN institutions i ON i.id = u.institution_id
+     WHERE u.id = ?
+     LIMIT 1`,
+    [userId]
+  );
   if (!users.length) {
     return res.status(404).json({ error: "User account not found." });
   }
@@ -3079,22 +5676,25 @@ app.patch("/api/users/:id/force-reset-password", auth, accountMutationRateLimit,
          failed_login_attempts = 0,
          locked_until = NULL,
          last_failed_login_at = NULL
-     WHERE id = ?`,
-    [passwordHash, userId]
+     WHERE id = ? AND institution_id = ?`,
+    [passwordHash, userId, users[0].institution_id]
   );
 
   const user = users[0];
-  const credentialDispatch = await dispatchCredentialNotice({
+  const instRows = await query(
+    `SELECT institution_name, institution_code FROM institutions WHERE id = ? LIMIT 1`,
+    [user.institution_id]
+  ).catch(() => []);
+  const credentialDispatch = await dispatchImisWelcomeNotice({
     email: user.email,
     phone: user.phone,
-    subject: "IMIS Password Reset by System Developer",
-    message: [
-      "Your IMIS password has been reset by the system developer.",
-      `Institution ID: ${user.institution_id}`,
-      `Username: ${user.username}`,
-      `Password: ${generatedPassword}`,
-      "Please change your password immediately after login."
-    ].join("\n")
+    fullName: user.full_name,
+    institutionName: instRows[0]?.institution_name || "Institution",
+    institutionCode: user.institution_code || instRows[0]?.institution_code || "—",
+    username: user.username,
+    temporaryPassword: generatedPassword,
+    role: user.role || "User",
+    mode: "password_reset"
   });
 
   await auditLog(req.user, "SYSTEM_DEVELOPER_FORCE_RESET_PASSWORD", "users", userId, {
@@ -3222,10 +5822,17 @@ app.post("/api/public/institutions/:id/agreement/send", publicWriteRateLimit, en
   });
 }));
 
+let institutionsSummaryCache = { at: 0, payload: null };
+const INSTITUTIONS_SUMMARY_CACHE_MS = Math.max(15000, Number(process.env.INSTITUTIONS_SUMMARY_CACHE_MS || 60000));
+
 app.get(
   "/api/public/online-admission/institutions-summary",
   publicReadRateLimit,
   asyncHandler(async (_, res) => {
+    const now = Date.now();
+    if (institutionsSummaryCache.payload && now - institutionsSummaryCache.at < INSTITUTIONS_SUMMARY_CACHE_MS) {
+      return res.json(institutionsSummaryCache.payload);
+    }
     const rows = await query(
       `SELECT id, institution_name, institution_code
        FROM institutions
@@ -3233,13 +5840,15 @@ app.get(
        ORDER BY institution_name ASC
        LIMIT 500`
     );
-    res.json({
+    const payload = {
       institutions: rows.map((row) => ({
         id: row.id,
         institution_name: cleanValue(row.institution_name || ""),
-        institution_code: cleanValue(row.institution_code || "")
+        institution_code: cleanValue(row.institution_code || "").toUpperCase()
       }))
-    });
+    };
+    institutionsSummaryCache = { at: now, payload };
+    res.json(payload);
   })
 );
 
@@ -3373,9 +5982,9 @@ app.post(
             ? extras.learning_areas.join("; ")
             : "n/a"
         }`,
-        "Open Admission → Admission Processing Hub to review.",
+        "Open Admission â†’ Admission Processing Hub to review.",
         "",
-        "(Automated admission notification — do not reply.)"
+        "(Automated admission notification â€” do not reply.)"
       ];
       const emailBodyText = emailBodyLines.join("\n");
       const smsTemplate = `${reference}: ${learnerName} admission for ${institutionLabel}.`;
@@ -3403,7 +6012,7 @@ app.post(
         const trackerUrlLine = trackerBase ? [`Or open directly: ${trackerBase}/admission-portal.html`] : [];
         await sendTransactionalEmail({
           to: applicantEmail,
-          subject: "IMIS — Admission Request Received",
+          subject: "IMIS â€” Admission Request Received",
           text: [
             "REQUEST RECEIVED:",
             institutionLabel,
@@ -3416,7 +6025,7 @@ app.post(
             "Please wait for the institution to respond.",
             `Reference ID: ${result.insertId}`,
             "",
-            "Track status: open Admission Portal (/admission-portal.html) → Track application → enter Reference ID and this exact email.",
+            "Track status: open Admission Portal (/admission-portal.html) â†’ Track application â†’ enter Reference ID and this exact email.",
             ...trackerUrlLine,
             "",
             "(Do not reply unless your deployment configures inbound mail.)"
@@ -3535,6 +6144,9 @@ app.post("/api/public/forgot-password", publicWriteRateLimit, enforcePublicSecur
   const otp = cleanOptionalValue(req.body?.otp);
   const newPassword = cleanOptionalValue(req.body?.new_password);
   const mode = otp && newPassword ? "verify" : "request";
+  const effectiveOtpChannel = requestedOtpChannel || (mode === "request" ? "email" : null);
+  let resolvedContactMethod = contactMethod;
+  let resolvedOtpChannel = effectiveOtpChannel;
 
   if (!institutionCode) {
     return res.status(400).json({ error: "institution_code is required." });
@@ -3542,17 +6154,33 @@ app.post("/api/public/forgot-password", publicWriteRateLimit, enforcePublicSecur
   if (!username) {
     return res.status(400).json({ error: "username is required." });
   }
-  if (!contactMethod || !["email", "phone"].includes(contactMethod)) {
+
+  if (mode === "request") {
+    if (!resolvedOtpChannel || !["sms", "email", "sms_email"].includes(resolvedOtpChannel)) {
+      return res.status(400).json({ error: "otp_channel must be 'sms', 'email', or 'sms_email'." });
+    }
+    if (resolvedOtpChannel === "sms_email") {
+      if (!email || !phone) {
+        return res.status(400).json({ error: "Both email and mobile number are required when using Both delivery." });
+      }
+      resolvedContactMethod = "email";
+    } else if (resolvedOtpChannel === "email") {
+      resolvedContactMethod = "email";
+      if (!email) {
+        return res.status(400).json({ error: "Email is required when contact method is email." });
+      }
+    } else if (resolvedOtpChannel === "sms") {
+      resolvedContactMethod = "phone";
+      if (!phone) {
+        return res.status(400).json({ error: "Mobile number is required when contact method is phone." });
+      }
+    }
+  } else if (!resolvedContactMethod || !["email", "phone"].includes(resolvedContactMethod)) {
     return res.status(400).json({ error: "contact_method must be either 'email' or 'phone'." });
-  }
-  if (contactMethod === "email" && !email) {
+  } else if (resolvedContactMethod === "email" && !email) {
     return res.status(400).json({ error: "Email is required when contact method is email." });
-  }
-  if (contactMethod === "phone" && !phone) {
+  } else if (resolvedContactMethod === "phone" && !phone) {
     return res.status(400).json({ error: "Mobile number is required when contact method is phone." });
-  }
-  if (mode === "request" && (!requestedOtpChannel || !["sms", "email"].includes(requestedOtpChannel))) {
-    return res.status(400).json({ error: "otp_channel must be either 'sms' or 'email'." });
   }
   if (mode === "verify") {
     const weakNewPasswordError = requireStrongPassword(newPassword, "new_password");
@@ -3580,10 +6208,13 @@ app.post("/api/public/forgot-password", publicWriteRateLimit, enforcePublicSecur
   }
 
   const user = rows[0];
-  if (contactMethod === "email" && cleanValue(user.email) !== cleanValue(email)) {
+  if (resolvedOtpChannel === "sms_email") {
+    if (cleanValue(user.email) !== cleanValue(email) || cleanValue(user.phone) !== cleanValue(phone)) {
+      return res.status(401).json({ error: "Email and phone do not match our records." });
+    }
+  } else if (resolvedContactMethod === "email" && cleanValue(user.email) !== cleanValue(email)) {
     return res.status(401).json({ error: "Email does not match our records." });
-  }
-  if (contactMethod === "phone" && cleanValue(user.phone) !== cleanValue(phone)) {
+  } else if (resolvedContactMethod === "phone" && cleanValue(user.phone) !== cleanValue(phone)) {
     return res.status(401).json({ error: "Phone does not match our records." });
   }
 
@@ -3597,15 +6228,20 @@ app.post("/api/public/forgot-password", publicWriteRateLimit, enforcePublicSecur
       });
     }
 
-    const contactDestination = contactMethod === "phone" ? cleanValue(phone) : cleanValue(email);
-    const channel = requestedOtpChannel;
+    const contactDestination =
+      resolvedOtpChannel === "sms_email"
+        ? `${cleanValue(email)}|${cleanValue(phone)}`
+        : resolvedContactMethod === "phone"
+          ? cleanValue(phone)
+          : cleanValue(email);
+    const channel = resolvedOtpChannel;
     if (!contactDestination) {
       return res.status(400).json({ error: "Selected contact destination is missing." });
     }
-    if (channel === "sms" && contactMethod !== "phone") {
+    if (channel === "sms" && resolvedContactMethod !== "phone") {
       return res.status(400).json({ error: "SMS delivery requires mobile number contact method." });
     }
-    if (channel === "email" && contactMethod !== "email") {
+    if (channel === "email" && resolvedContactMethod !== "email") {
       return res.status(400).json({ error: "Email delivery requires email contact method." });
     }
     const payload = {
@@ -3614,7 +6250,8 @@ app.post("/api/public/forgot-password", publicWriteRateLimit, enforcePublicSecur
       recovery_type: "PASSWORD_RESET",
       email: cleanValue(email) || null,
       phone: cleanValue(phone) || null,
-      contact_method: contactMethod
+      contact_method: resolvedContactMethod,
+      otp_channel: channel
     };
     const recoveryDeliveryPlan = buildForgotPasswordOtpDeliveryPlan(channel, contactDestination);
     const effectiveRecoveryChannel = recoveryDeliveryPlan?.primaryChannel || channel;
@@ -3664,7 +6301,7 @@ app.post("/api/public/forgot-password", publicWriteRateLimit, enforcePublicSecur
      SET password_hash = ?,
          password_last_changed_at = NOW(),
          password_expires_at = DATE_ADD(NOW(), INTERVAL ? DAY),
-         must_change_password = 1,
+         must_change_password = 0,
          failed_login_attempts = 0,
          locked_until = NULL,
          last_failed_login_at = NULL
@@ -3694,6 +6331,197 @@ app.post("/api/public/forgot-password", publicWriteRateLimit, enforcePublicSecur
   });
 }));
 
+const HOI_UNBLOCK_ROLES = [ROLES.HEAD_OF_INSTITUTION, ROLES.DEPUTY_HEAD_OF_INSTITUTION, ROLES.ADMIN];
+
+async function findHoiUnblockAccount(institutionCode, email, phone) {
+  const code = cleanValue(institutionCode);
+  const emailValue = cleanOptionalValue(email);
+  const phoneValue = cleanOptionalValue(phone);
+  if (!code) {
+    return { error: "institution_code is required.", status: 400 };
+  }
+  if (!emailValue && !phoneValue) {
+    return { error: "Registered email or phone is required.", status: 400 };
+  }
+  const rolePlaceholders = HOI_UNBLOCK_ROLES.map(() => "?").join(", ");
+  const params = [code, ...HOI_UNBLOCK_ROLES];
+  let contactClause = "";
+  if (emailValue && phoneValue) {
+    contactClause = " AND u.email = ? AND u.phone = ?";
+    params.push(emailValue, phoneValue);
+  } else if (emailValue) {
+    contactClause = " AND u.email = ?";
+    params.push(emailValue);
+  } else {
+    contactClause = " AND u.phone = ?";
+    params.push(phoneValue);
+  }
+  const rows = await query(
+    `SELECT u.id, u.username, u.email, u.phone, u.role, u.institution_id, u.locked_until
+     FROM users u
+     INNER JOIN institutions i ON i.id = u.institution_id
+     WHERE i.institution_code = ?
+       AND u.role IN (${rolePlaceholders})
+       AND u.is_active = 1
+       ${contactClause}
+     ORDER BY u.id DESC
+     LIMIT 1`,
+    params
+  );
+  if (!rows.length) {
+    return { error: "No Principal/HOI account matched the supplied details.", status: 404 };
+  }
+  const account = rows[0];
+  if (emailValue && cleanValue(account.email) !== cleanValue(emailValue)) {
+    return { error: "Email does not match our records.", status: 401 };
+  }
+  if (phoneValue && cleanValue(account.phone) !== cleanValue(phoneValue)) {
+    return { error: "Phone does not match our records.", status: 401 };
+  }
+  return { account };
+}
+
+app.post("/api/public/hoi-unblock/send-otp", publicWriteRateLimit, enforcePublicSecurity, asyncHandler(async (req, res) => {
+  const institution_code = cleanOptionalValue(req.body?.institution_code);
+  const email = cleanOptionalValue(req.body?.email);
+  const phone = cleanOptionalValue(req.body?.phone);
+  const lookup = await findHoiUnblockAccount(institution_code, email, phone);
+  if (lookup.error) {
+    return res.status(lookup.status || 400).json({ error: lookup.error });
+  }
+  const account = lookup.account;
+  const identity = `hoiunblock:${account.username.toLowerCase()}`;
+  const otpCooldown = checkOtpRequestCooldown(identity);
+  if (!otpCooldown.allowed) {
+    return res.status(429).json({
+      error: "OTP already requested recently. Please wait before requesting another code.",
+      otp_resend_available_after_seconds: otpCooldown.remainingSeconds
+    });
+  }
+  const emailDest = cleanValue(account.email);
+  const phoneDest = cleanValue(account.phone);
+  const deliveryPlan =
+    buildParallelOtpDeliveries("sms_email", {
+      otp_email: emailDest,
+      otp_phone: phoneDest,
+      identity,
+      destination: emailDest || phoneDest
+    }) ||
+    buildParallelOtpDeliveries(emailDest ? "email" : "sms", {
+      otp_email: emailDest,
+      otp_phone: phoneDest,
+      identity,
+      destination: emailDest || phoneDest
+    });
+  if (!deliveryPlan) {
+    return res.status(400).json({ error: "No OTP delivery channel is available for this account." });
+  }
+  const otpSession = await createOtpSession({
+    identity,
+    role: "PUBLIC_HOI_UNBLOCK",
+    institutionId: account.institution_id,
+    payload: {
+      username: account.username,
+      institution_id: account.institution_id,
+      recovery_type: "HOI_UNBLOCK",
+      email: emailDest || null,
+      phone: phoneDest || null
+    },
+    destination: deliveryPlan.primaryDestination,
+    channel: deliveryPlan.primaryChannel,
+    deliveryPlan
+  });
+  await auditLog(
+    { institution_id: account.institution_id || null, id: account.id || null, role: "PUBLIC" },
+    "PUBLIC_HOI_UNBLOCK_OTP_REQUESTED",
+    "otp_sessions",
+    null,
+    { username: account.username, otp_expires_at: otpSession.expiresAt }
+  );
+  return res.json({
+    message: "OTP sent to the registered Principal/HOI contact.",
+    otp_channel_used: deliveryPlan.primaryChannel,
+    otp_delivery_log: otpSession.sendResults || [],
+    otp_resend_available_after_seconds: OTP_RESEND_COOLDOWN_SECONDS
+  });
+}));
+
+app.post("/api/public/hoi-unblock", publicWriteRateLimit, enforcePublicSecurity, asyncHandler(async (req, res) => {
+  const institution_code = cleanOptionalValue(req.body?.institution_code);
+  const email = cleanOptionalValue(req.body?.email);
+  const phone = cleanOptionalValue(req.body?.phone);
+  const otp = cleanOptionalValue(req.body?.otp);
+  const newPassword = cleanOptionalValue(req.body?.new_password);
+  const confirmPassword = cleanOptionalValue(req.body?.confirm_password);
+  if (!otp) {
+    return res.status(400).json({ error: "OTP code is required." });
+  }
+  if (!newPassword || !confirmPassword) {
+    return res.status(400).json({ error: "New password and confirm password are required." });
+  }
+  if (newPassword !== confirmPassword) {
+    return res.status(400).json({ error: "New password and confirm password must match." });
+  }
+  const weakNewPasswordError = requireStrongPassword(newPassword, "new_password");
+  if (weakNewPasswordError) {
+    return res.status(400).json({ error: weakNewPasswordError });
+  }
+  const lookup = await findHoiUnblockAccount(institution_code, email, phone);
+  if (lookup.error) {
+    return res.status(lookup.status || 400).json({ error: lookup.error });
+  }
+  const account = lookup.account;
+  const sessions = await query(
+    `SELECT * FROM otp_sessions
+     WHERE identity_value = ?
+       AND role_name = 'PUBLIC_HOI_UNBLOCK'
+       AND otp_code = ?
+       AND is_used = 0
+       AND expires_at > NOW()
+     ORDER BY id DESC
+     LIMIT 1`,
+    [`hoiunblock:${account.username.toLowerCase()}`, otp]
+  );
+  if (!sessions.length) {
+    return res.status(401).json({ error: "Invalid or expired OTP." });
+  }
+  await query("UPDATE otp_sessions SET is_used = 1 WHERE id = ?", [sessions[0].id]);
+  const passwordHash = await hashPassword(newPassword);
+  await query(
+    `UPDATE users
+     SET password_hash = ?,
+         password_last_changed_at = NOW(),
+         password_expires_at = DATE_ADD(NOW(), INTERVAL ? DAY),
+         must_change_password = 0,
+         failed_login_attempts = 0,
+         locked_until = NULL,
+         last_failed_login_at = NULL
+     WHERE id = ? AND institution_id = ?`,
+    [passwordHash, PASSWORD_ROTATION_DAYS, account.id, account.institution_id]
+  );
+  const credentialDispatch = await dispatchCredentialNotice({
+    email: account.email,
+    phone: account.phone,
+    subject: "IMIS Principal/HOI Account Unblocked",
+    message: [
+      "Your Principal/HOI IMIS account has been unblocked.",
+      `Username: ${account.username}`,
+      "You can now sign in with your new password."
+    ].join("\n")
+  });
+  await auditLog(
+    { institution_id: account.institution_id || null, id: account.id || null, role: "PUBLIC" },
+    "PUBLIC_HOI_UNBLOCK",
+    "users",
+    account.id,
+    { username: account.username, credential_dispatch: credentialDispatch }
+  );
+  return res.json({
+    message: "Principal/HOI account unblocked successfully. You can now log in.",
+    credential_dispatch: credentialDispatch
+  });
+}));
+
 app.post("/api/public/institutions/register", publicWriteRateLimit, enforcePublicSecurity, asyncHandler(async (req, res) => {
   return res.status(403).json({
     error:
@@ -3712,6 +6540,7 @@ app.post(
   "/api/auth/logout",
   auth,
   asyncHandler(async (req, res) => {
+    await revokeAuthTokenOnLogout(req);
     await auditLog(req.user, "LOGOUT", "auth", req.user?.id || null, {
       ...buildAuthAuditDetails(req, req.user?.username, {
         password_correct: true,
@@ -3789,8 +6618,10 @@ app.post("/api/public/recovery/password", publicWriteRateLimit, enforcePublicSec
   const institutionId = institutions[0].id;
 
   const users = await query(
-    `SELECT id, email, phone FROM users
-     WHERE institution_id = ? AND username = ? LIMIT 1`,
+    `SELECT u.id, u.email, u.phone, u.full_name, u.role, i.institution_name, i.institution_code
+     FROM users u
+     LEFT JOIN institutions i ON i.id = u.institution_id
+     WHERE u.institution_id = ? AND u.username = ? LIMIT 1`,
     [institutionId, username]
   );
   if (!users.length) {
@@ -3814,19 +6645,19 @@ app.post("/api/public/recovery/password", publicWriteRateLimit, enforcePublicSec
          failed_login_attempts = 0,
          locked_until = NULL,
          last_failed_login_at = NULL
-     WHERE id = ?`,
-    [passwordHash, PASSWORD_ROTATION_DAYS, account.id]
+     WHERE id = ? AND institution_id = ?`,
+    [passwordHash, PASSWORD_ROTATION_DAYS, account.id, institutionId]
   );
-  const credentialDispatch = await dispatchCredentialNotice({
+  const credentialDispatch = await dispatchImisWelcomeNotice({
     email: account.email,
     phone: account.phone,
-    subject: "IMIS Password Reset Confirmation",
-    message: [
-      "Your IMIS password has been reset.",
-      `Username: ${username}`,
-      `New Password: ${new_password}`,
-      "Please log in and change your password immediately."
-    ].join("\n")
+    fullName: account.full_name,
+    institutionName: account.institution_name || "Institution",
+    institutionCode: account.institution_code || "—",
+    username,
+    temporaryPassword: new_password,
+    role: account.role || "User",
+    mode: "password_reset"
   });
   await auditLog(
     { institution_id: institutionId, id: null, role: "PUBLIC" },
@@ -3852,12 +6683,54 @@ app.get("/api/portal/current", auth, asyncHandler(async (req, res) => {
       allowedModules.push(moduleKey);
     }
   }
+  if (
+    isTeachingStaffRole(req.user.role)
+    && req.user.institution_id
+    && !isInstitutionLeadershipRole(req.user.role)
+  ) {
+    const hasEntryAuth = await userHasActiveEntryAuth(req.user.id, req.user.institution_id);
+    if (hasEntryAuth) {
+      [MODULE_KEYS.ACADEMIC_EXAMS, MODULE_KEYS.ACADEMIC_MARKS].forEach((key) => {
+        if (!allowedModules.includes(key)) allowedModules.push(key);
+      });
+    }
+  }
   const passwordPolicy = evaluatePasswordRotation(req.user);
   const institution_scope_options = await loadInstitutionScopeOptions(req.user);
+  const institutionMeta = await buildInstitutionScopedPortalMeta(req.user.institution_id);
+  const letterheadMeta = req.user.institution_id
+    ? await buildInstitutionLetterheadBootstrap(req.user.institution_id)
+    : {};
+  const institutionAllowedModules = isInstitutionLeadershipRole(req.user.role) && req.user.institution_id
+    ? [...await listInstitutionApprovedModuleKeys(req.user.institution_id)]
+    : [];
+  let institutionName = "";
+  let institutionCode = "";
+  if (req.user.institution_id) {
+    const instRows = await query(
+      `SELECT institution_name, institution_code FROM institutions WHERE id = ? LIMIT 1`,
+      [req.user.institution_id]
+    );
+    if (instRows.length) {
+      institutionName = cleanValue(instRows[0].institution_name);
+      institutionCode = cleanValue(instRows[0].institution_code);
+    }
+  }
   res.json({
     role: req.user.role,
+    username: cleanValue(req.user.username || ""),
     portal: toPortal(req.user.role),
+    portal_type: req.user.portal_type || (req.user.is_super_system_developer ? "enterprise" : "institution"),
+    is_institution_portal: Boolean(req.user.is_institution_portal),
+    is_super_system_developer: Boolean(req.user.is_super_system_developer),
+    is_primary_super_system_developer: Boolean(req.user.is_primary_super_system_developer),
     institution_id: req.user.institution_id,
+    institution_name: institutionName,
+    institution_code: institutionCode,
+    assigned_grade: cleanOptionalValue(req.user.assigned_grade) || null,
+    assigned_stream: cleanOptionalValue(req.user.assigned_stream) || null,
+    institution_module_policy: getClientPolicySnapshot(),
+    institution_allowed_modules: institutionAllowedModules,
     permissions: ROLE_PERMISSIONS[req.user.role] || [],
     allowed_modules: allowedModules,
     assignable_roles: getAssignableRolesForActor(req.user),
@@ -3868,7 +6741,9 @@ app.get("/api/portal/current", auth, asyncHandler(async (req, res) => {
     password_last_changed_at: req.user.password_last_changed_at || null,
     password_expires_at: req.user.password_expires_at || null,
     password_days_remaining: passwordPolicy.remainingDays,
-    institution_scope_options
+    institution_scope_options,
+    ...institutionMeta,
+    ...letterheadMeta
   });
 }));
 
@@ -3990,7 +6865,7 @@ app.delete(
 app.post(
   "/api/portal/switch-institution",
   auth,
-  enforceRole([ROLES.SYSTEM_DEVELOPER]),
+  enforceRole([ROLES.SUPER_SYSTEM_DEVELOPER, ROLES.SYSTEM_DEVELOPER, ROLES.MOD, ROLES.TSC]),
   asyncHandler(async (req, res) => {
     const institutionId = Number(req.body?.institution_id || 0);
     if (!institutionId) {
@@ -4015,9 +6890,11 @@ app.post(
       institution_id: institutionId
     };
     const token = issueToken(switchedPayload);
-    await auditLog(req.user, "SYSTEM_DEVELOPER_SWITCH_INSTITUTION", "institutions", institutionId, {
+    await auditLog(req.user, "OVERSIGHT_SWITCH_INSTITUTION", "institutions", institutionId, {
       from_institution_id: req.user.institution_id,
-      to_institution_id: institutionId
+      to_institution_id: institutionId,
+      actor_role: req.user.role,
+      session_note: "New JWT issued; scope is token-bound not server-global"
     });
     res.json({
       message: "Institution scope switched successfully.",
@@ -4073,17 +6950,26 @@ app.get(
           postalCodes: KENYA_POSTAL_CODES
         }
       : null;
+    const institutionMeta = institutionScopeId
+      ? await buildInstitutionScopedPortalMeta(institutionScopeId)
+      : {};
     res.json({
       requester_role: normalizeRole(req.user.role),
       can_manage_all_institutions: canSeeAllInstitutions,
       institution_scope_id: institutionScopeId,
       can_view_registry_institutions: canSeeAllInstitutions || normalizeRole(req.user.role) === ROLES.SYSTEM_DEVELOPER,
       assignable_roles: getAssignableRolesForActor(req.user),
+      institution_user_registration_roles: getInstitutionUserRegistrationRoleValues(),
+      institution_user_registration_role_options: getInstitutionUserRegistrationRoleOptions(),
+      institution_admin_registration_roles: getInstitutionAdminAssignableRolesForActor(req.user),
+      hoi_admin_slot_status: institutionScopeId ? await getHoiAdminSlotStatus(institutionScopeId) : null,
+      portal_role_labels: getPortalRoleLabelsMap(),
       can_register_institution: canRegisterInstitution(req.user),
       can_register_users: canRegisterInstitutionUsers(req.user),
       can_register_privileged_users: canRegisterPrivilegedUsers(req.user),
       registration_meta: registrationMeta,
-      institutions
+      institutions,
+      ...institutionMeta
     });
   })
 );
@@ -4240,38 +7126,63 @@ app.post(
     let credentialDispatch = null;
     if (shouldCreateAdminAccount) {
       const passwordHash = await hashPassword(adminPassword);
-      await query(
+      const adminInsert = await query(
         `INSERT INTO users
-          (institution_id, full_name, username, password_hash, password_last_changed_at, password_expires_at, role, email, phone, is_active)
-         VALUES (?, ?, ?, ?, NOW(), DATE_ADD(NOW(), INTERVAL ? DAY), ?, ?, ?, 1)`,
+          (institution_id, full_name, username, password_hash, password_last_changed_at, password_expires_at, must_change_password, role, email, phone, is_active)
+         VALUES (?, ?, ?, ?, NOW(), DATE_ADD(NOW(), INTERVAL ? DAY), ?, ?, ?, ?, 1)`,
         [
           institutionId,
           adminFullName,
           adminUsername,
           passwordHash,
           PASSWORD_ROTATION_DAYS,
+          newUserMustChangePassword(portalRole, true),
           portalRole,
           institutionEmail,
           institutionPhone
         ]
       );
+      const adminUserId = Number(adminInsert?.insertId || 0);
+      if (adminUserId) {
+        await provisionInstitutionPortalDefaults(query, {
+          institutionId,
+          userId: adminUserId,
+          role: portalRole,
+          createdByUserId: req.user?.id || null
+        });
+      }
 
-      const credentialMessage = [
-        "Welcome to IMIS for Basic Education Learning Institution.",
-        "Your institution account has been registered successfully.",
-        `Institution: ${institutionName}`,
-        `Institution Code: ${institutionCode}`,
-        `Username: ${adminUsername}`,
-        `Password: ${adminPassword}`,
-        "",
-        "Login Link: www.theimis.com",
-        "Please log in and change this password immediately after first sign-in."
-      ].join("\n");
+      credentialDispatch = await dispatchImisWelcomeNotice({
+        email: institutionEmail,
+        phone: institutionPhone,
+        fullName: adminFullName,
+        institutionName,
+        institutionCode,
+        username: adminUsername,
+        temporaryPassword: adminPassword,
+        role: portalRole,
+        mode: "welcome",
+        institutionId
+      });
+    } else if (institutionEmail || institutionPhone) {
+      const notice = buildInstitutionRegisteredNotice({
+        institutionName,
+        institutionCode,
+        email: institutionEmail,
+        phone: institutionPhone
+      });
       credentialDispatch = await dispatchCredentialNotice({
         email: institutionEmail,
         phone: institutionPhone,
-        subject: "IMIS Institution Administrator Credentials",
-        message: credentialMessage
+        subject: notice.subject,
+        message: notice.text,
+        smsText: notice.smsText,
+        institutionId
+      });
+    } else {
+      await ensureInstitutionRecycleBinAccess(query, {
+        institutionId,
+        createdByUserId: req.user?.id || null
       });
     }
 
@@ -4287,15 +7198,23 @@ app.post(
 
     let agreementEmailDispatch = null;
     if (sendAgreementEmail && institutionEmail) {
-      agreementEmailDispatch = await dispatchCredentialNotice({
-        email: institutionEmail,
-        phone: null,
-        subject: "IMIS Service Agreement Letter",
-        message: buildAgreementLines({
-          institution: institutionRecord,
-          adminUser: { username: adminUsername }
-        }).join("\n")
-      });
+      try {
+        agreementEmailDispatch = await dispatchCredentialNotice({
+          email: institutionEmail,
+          phone: null,
+          subject: "IMIS Service Agreement Letter",
+          message: buildAgreementLines({
+            institution: institutionRecord,
+            adminUser: { username: adminUsername }
+          }).join("\n")
+        });
+      } catch (agreementErr) {
+        agreementEmailDispatch = {
+          emailSent: false,
+          smsSent: false,
+          errors: [agreementErr?.message || "Agreement email dispatch failed."]
+        };
+      }
     }
 
     await auditLog(req.user, "REGISTER_INSTITUTION", "institutions", institutionId, {
@@ -4507,25 +7426,51 @@ app.get(
   enforceModuleAccess(MODULE_KEYS.DASHBOARD),
   enforcePermission(PERMISSIONS.VIEW),
   asyncHandler(async (req, res) => {
-    const institutionId = req.user.institution_id;
+    const summaryScope = String(req.query.scope || "institution").toLowerCase();
+    const institutionOverride = parseBoundedInt(req.query.institution_id, { fallback: 0, min: 0, max: 999999999 });
+    const nationalScopes = new Set(["enterprise", "moe", "tsc"]);
+    const isNationalAggregate = nationalScopes.has(summaryScope) && institutionOverride <= 0;
+    let institutionId = institutionOverride > 0 ? institutionOverride : Number(req.user.institution_id || 0);
+    if (!institutionId && !isNationalAggregate) {
+      institutionId = Number(req.user.institution_id || 0);
+    }
     const toNumber = (value) => Number(value || 0);
     const toMoney = (value) => Number(toNumber(value).toFixed(2));
 
-    const [population] = await query(
-      "SELECT COUNT(*) totalLearners FROM learners WHERE institution_id = ?",
-      [institutionId]
-    );
-    const [activeLearners] = await query(
-      `SELECT COUNT(*) totalActiveLearners
-       FROM learners
-       WHERE institution_id = ?
-         AND (
-           status IS NULL
-           OR TRIM(status) = ''
-           OR LOWER(status) IN ('active', 'in session', 'continuing')
-         )`,
-      [institutionId]
-    );
+    const [population] = isNationalAggregate
+      ? await query(
+          `SELECT COUNT(*) totalLearners
+           FROM learners l
+           INNER JOIN institutions i ON i.id = l.institution_id
+           WHERE i.is_active = 1`
+        ).catch(() => [[{ totalLearners: 0 }]])
+      : await query(
+          "SELECT COUNT(*) totalLearners FROM learners WHERE institution_id = ?",
+          [institutionId]
+        );
+    const [activeLearners] = isNationalAggregate
+      ? await query(
+          `SELECT COUNT(*) totalActiveLearners
+           FROM learners l
+           INNER JOIN institutions i ON i.id = l.institution_id
+           WHERE i.is_active = 1
+             AND (
+               l.status IS NULL
+               OR TRIM(l.status) = ''
+               OR LOWER(l.status) IN ('active', 'in session', 'continuing')
+             )`
+        ).catch(() => [[{ totalActiveLearners: 0 }]])
+      : await query(
+          `SELECT COUNT(*) totalActiveLearners
+           FROM learners
+           WHERE institution_id = ?
+             AND (
+               status IS NULL
+               OR TRIM(status) = ''
+               OR LOWER(status) IN ('active', 'in session', 'continuing')
+             )`,
+          [institutionId]
+        );
     const [present] = await query(
       `SELECT COUNT(*) totalPresent
        FROM attendance_records
@@ -4604,6 +7549,10 @@ app.get(
       "SELECT COUNT(*) totalTeachers FROM teacher_profiles WHERE institution_id = ?",
       [institutionId]
     );
+    const [supportStaffTotal] = await query(
+      "SELECT COUNT(*) totalSupportStaff FROM non_teaching_staff_profiles WHERE institution_id = ?",
+      [institutionId]
+    ).catch(() => [[{ totalSupportStaff: 0 }]]);
     const [teachersPresent] = await query(
       `SELECT COUNT(*) totalTeachersPresent
        FROM attendance_records
@@ -4874,8 +7823,51 @@ app.get(
     };
 
     const financeSession = financeSessionRows || null;
+    const nationalExtras = nationalScopes.has(summaryScope) ? await buildNationalDashboardExtras() : null;
+    const institutionMeta = institutionId > 0 ? await buildInstitutionScopedPortalMeta(institutionId) : {};
+    const dashGradeFilter = cleanValue(req.query.grade || "");
+    const dashStreamFilter = cleanValue(req.query.stream || "");
+    const dashTermFilter = cleanValue(req.query.term_name || req.query.term || "");
+    const dashAcademicYear = cleanValue(req.query.academic_year || "");
+    const dashExamType = cleanValue(req.query.exam_type || "");
+    const dashMatrixDate = cleanValue(req.query.matrix_date || "");
+    const dashHeatmapPeriod = cleanValue(req.query.heatmap_period || "week");
+    const dashHeatmapAnchor = cleanValue(req.query.heatmap_anchor || "");
+    const dashboardExtras =
+      institutionId > 0 && !isNationalAggregate
+        ? await buildInstitutionDashboardExtras(query, institutionId, {
+            grade: dashGradeFilter,
+            stream: dashStreamFilter,
+            term: dashTermFilter,
+            academic_year: dashAcademicYear,
+            exam_type: dashExamType,
+            matrix_date: dashMatrixDate,
+            heatmap_period: dashHeatmapPeriod,
+            heatmap_anchor: dashHeatmapAnchor
+          })
+        : {
+            learnersByGrade: [],
+            gradePopulationSummary: { grades: [] },
+            performanceTrendByTerm: [],
+            institutionStreams: []
+          };
+    const extraStats =
+      institutionId > 0 && !isNationalAggregate
+        ? await buildInstitutionSummaryStats(query, institutionId)
+        : {};
+    const budgetTotal =
+      toNumber(financeSession?.capitation_received) +
+      toNumber(financeSession?.fee_paid) +
+      toNumber(financeSession?.grant_other);
+    const budgetUtilPct = budgetTotal > 0
+      ? Math.round((toNumber(financeSession?.liabilities) / budgetTotal) * 100)
+      : 0;
     res.json({
       generated_at: dayjs().format("YYYY-MM-DD HH:mm:ss"),
+      scope: summaryScope,
+      scopedInstitutionId: institutionOverride > 0 ? institutionOverride : (isNationalAggregate ? 0 : institutionId),
+      institutionLevel: institutionMeta.institution_level || "",
+      ...(nationalExtras || {}),
       stats: {
         totalLearners: toNumber(population.totalLearners),
         totalActiveLearners: toNumber(activeLearners.totalActiveLearners),
@@ -4890,6 +7882,7 @@ app.get(
         totalTransferred: toNumber(learnersTransferred.totalTransferred),
         totalCompletion: toNumber(completedLearners.totalCompletion),
         totalTeachers: toNumber(teachersTotal.totalTeachers),
+        totalSupportStaff: toNumber(supportStaffTotal.totalSupportStaff),
         totalTeachersPresent: toNumber(teachersPresent.totalTeachersPresent),
         totalTeachersOfficialLeave: toNumber(teachersOfficialLeave.totalTeachersOfficialLeave),
         totalTeachersAbsentWithApology: toNumber(teachersAbsentWithApology.totalTeachersAbsentWithApology),
@@ -4899,7 +7892,13 @@ app.get(
         totalTeachersInterdicted: toNumber(teachersInterdicted.totalTeachersInterdicted),
         totalTeachersTransferred: toNumber(teachersTransferred.totalTeachersTransferred),
         totalTeachersRetired: toNumber(teachersRetired.totalTeachersRetired),
-        totalFeesCollectedToday: toMoney(feesToday.totalFees)
+        totalFeesCollectedToday: toMoney(feesToday.totalFees),
+        frequentlyActiveLearners: toNumber(dashboardExtras.frequentlyActiveLearners || 0),
+        totalPwd: toNumber(extraStats.totalPwd || dashboardExtras.totalPwd || 0),
+        totalSupportPresent: toNumber(extraStats.totalSupportPresent || 0),
+        totalClasses: toNumber(extraStats.totalClasses || dashboardExtras.totalClasses || 0),
+        totalStreams: toNumber(extraStats.totalStreams || dashboardExtras.totalStreams || 0),
+        lessonsToday: toNumber(extraStats.lessonsToday || dashboardExtras.lessonsToday || 0)
       },
       attendanceBreakdown,
       dailyAttendanceList,
@@ -4914,13 +7913,154 @@ app.get(
           grant_other: toMoney(financeSession.grant_other),
           available_balance: toMoney(financeSession.available_balance),
           outstanding_balance: toMoney(financeSession.outstanding_balance),
-          liabilities: toMoney(financeSession.liabilities)
+          liabilities: toMoney(financeSession.liabilities),
+          budget_util_pct: budgetUtilPct
         }
         : null,
       pending_online_admission_requests: pendingOnlineAdmissionCount,
       alerts,
-      announcements
+      announcements,
+      ...dashboardExtras
     });
+  })
+);
+
+const pendingAlertsCache = { value: null, expiresAt: 0 };
+
+app.get(
+  "/api/dashboard/pending-alerts",
+  auth,
+  asyncHandler(async (req, res) => {
+    const now = Date.now();
+    if (pendingAlertsCache.value && pendingAlertsCache.expiresAt > now) {
+      return res.json(pendingAlertsCache.value);
+    }
+    const normalizedRole = normalizeRole(req.user.role);
+    const privilegedRoles = new Set([
+      ROLES.ADMIN,
+      ROLES.HEAD_OF_INSTITUTION,
+      ROLES.SYSTEM_ADMINISTRATOR,
+      ROLES.SYSTEM_DEVELOPER,
+      ROLES.SUPER_SYSTEM_DEVELOPER
+    ]);
+    let pendingOnlineAdmissionCount = 0;
+    if (privilegedRoles.has(normalizedRole)) {
+      try {
+        if (isAnySystemDeveloperRole(normalizedRole)) {
+          const rows = await query(
+            `SELECT COUNT(*) pending_count FROM online_admission_requests WHERE status = 'PENDING'`
+          );
+          pendingOnlineAdmissionCount = Number(rows[0]?.pending_count || 0);
+        } else {
+          const rows = await query(
+            `SELECT COUNT(*) pending_count
+             FROM online_admission_requests
+             WHERE institution_id = ? AND status = 'PENDING'`,
+            [req.user.institution_id]
+          );
+          pendingOnlineAdmissionCount = Number(rows[0]?.pending_count || 0);
+        }
+      } catch (_) {
+        pendingOnlineAdmissionCount = 0;
+      }
+    }
+    const payload = { pending_online_admission_requests: pendingOnlineAdmissionCount };
+    pendingAlertsCache.value = payload;
+    pendingAlertsCache.expiresAt = now + 45_000;
+    res.json(payload);
+  })
+);
+
+app.get(
+  "/api/notifications/centre",
+  auth,
+  asyncHandler(async (req, res) => {
+    const normalizedRole = normalizeRole(req.user.role);
+    const institutionId = Number(req.user.institution_id || 0);
+    const items = [];
+    const pendingStatuses = ["PENDING", "SUBMITTED", "UNDER_REVIEW", "NEW", "MORE_INFO", "INTERVIEW_REQUESTED"];
+
+    try {
+      let admissionSql = `
+        SELECT id, institution_id, learner_name, status, created_at
+        FROM online_admission_requests
+        WHERE status IN (${pendingStatuses.map(() => "?").join(", ")})`;
+      const admissionParams = [...pendingStatuses];
+      if (!isAnySystemDeveloperRole(normalizedRole)) {
+        admissionSql += " AND institution_id = ?";
+        admissionParams.push(institutionId);
+      }
+      admissionSql += " ORDER BY created_at DESC LIMIT 40";
+      const admissionRows = await query(admissionSql, admissionParams);
+      admissionRows.forEach((row) => {
+        items.push({
+          id: row.id,
+          kind: "admission_request",
+          title: row.learner_name
+            ? `Admission request â€” ${row.learner_name}`
+            : `Admission request #${row.id}`,
+          status: row.status,
+          created_at: row.created_at,
+          institution_id: row.institution_id
+        });
+      });
+    } catch (_) {
+      /* optional table */
+    }
+
+    if (isAnySystemDeveloperRole(normalizedRole)) {
+      try {
+        const appRows = await query(
+          `SELECT id, reference_number, school_level, status, created_at, application_type
+           FROM institution_applications
+           WHERE status IN ('SUBMITTED', 'UNDER_REVIEW', 'ACCEPTED')
+           ORDER BY created_at DESC
+           LIMIT 30`
+        );
+        appRows.forEach((row) => {
+          items.push({
+            id: row.id,
+            kind: "institution_application",
+            title: row.application_type || row.school_level || row.reference_number || `Application #${row.id}`,
+            status: row.status,
+            created_at: row.created_at
+          });
+        });
+      } catch (_) {
+        /* optional table */
+      }
+    }
+
+    try {
+      let vacancySql = `
+        SELECT id, institution_id, job_type, category, major_learning_area, status, created_at
+        FROM vacancy_requests
+        WHERE status IN ('SUBMITTED', 'UNDER_REVIEW')`;
+      const vacancyParams = [];
+      if (!isAnySystemDeveloperRole(normalizedRole)) {
+        vacancySql += " AND institution_id = ?";
+        vacancyParams.push(institutionId);
+      }
+      vacancySql += " ORDER BY created_at DESC LIMIT 30";
+      const vacancyRows = await query(vacancySql, vacancyParams);
+      vacancyRows.forEach((row) => {
+        items.push({
+          id: row.id,
+          kind: "vacancy_request",
+          title: row.job_type || row.category || row.major_learning_area
+            ? `Vacancy request â€” ${row.job_type || row.category || row.major_learning_area}`
+            : `Vacancy request #${row.id}`,
+          status: row.status,
+          created_at: row.created_at,
+          institution_id: row.institution_id
+        });
+      });
+    } catch (_) {
+      /* optional table */
+    }
+
+    items.sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
+    res.json({ items: items.slice(0, 60) });
   })
 );
 
@@ -5000,7 +8140,14 @@ app.post(
 app.get(
   "/api/search/global",
   auth,
-  enforceModuleAccess(MODULE_KEYS.SEARCH),
+  enforceAnyModuleAccess([
+    MODULE_KEYS.SEARCH,
+    MODULE_KEYS.DASHBOARD,
+    MODULE_KEYS.ADMISSION,
+    MODULE_KEYS.MANAGEMENT_TEACHERS,
+    MODULE_KEYS.MANAGEMENT_NON_TEACHING,
+    MODULE_KEYS.INSTITUTIONS_USERS_REGISTRY
+  ]),
   enforcePermission(PERMISSIONS.VIEW),
   asyncHandler(async (req, res) => {
     try {
@@ -5015,11 +8162,23 @@ app.get(
       limit = 20
     } = req.query;
     const institutionId = req.user.institution_id;
+    const scopeAllInstitutions = canManageAcrossInstitutions(req.user);
+    const isSystemDeveloper =
+      isAnySystemDeveloperRole(req.user?.role) || isSuperSystemDeveloperUsername(req.user?.username);
     const normalizedTarget = cleanValue(target).toLowerCase();
-    const rowLimit = parseBoundedInt(limit, { fallback: 20, min: 1, max: 100 });
+    const peopleSearch =
+      ["all", "learners", "learner", "grade", "stream", "teachers", "teacher", "staff", "parents", "parent", "bom"].includes(
+        normalizedTarget
+      );
+    const rowLimit = parseBoundedInt(limit, {
+      fallback: peopleSearch ? getUnlimitedListMax() : 20,
+      min: 1,
+      max: peopleSearch ? getUnlimitedListMax() : 100
+    });
 
     const includeLearners = ["all", "learners", "learner", "grade", "stream"].includes(normalizedTarget);
-    const includeTeachers = ["all", "teachers", "teacher"].includes(normalizedTarget);
+    const includeTeachers = ["all", "teachers", "teacher", "staff"].includes(normalizedTarget);
+    const includeSupportStaff = ["all", "staff"].includes(normalizedTarget);
     const includeParents = ["all", "parents", "parent"].includes(normalizedTarget);
     const includeBom = ["all", "bom"].includes(normalizedTarget);
     const includeInstitutions = ["all", "institutions", "institution"].includes(normalizedTarget);
@@ -5114,7 +8273,8 @@ app.get(
     const learnerRows = includeLearners
       ? await safeSearchRows(() => getPaginatedRows({
         table: "learners",
-        institutionId,
+        institutionId: scopeAllInstitutions ? null : institutionId,
+        scopeAllInstitutions,
         searchFields: learnerSearchFields,
         q,
         extraWhere: learnerExtraWhere,
@@ -5139,7 +8299,8 @@ app.get(
           : ["full_name", "id_number", "tsc_number"];
         return getPaginatedRows({
           table: "teacher_profiles",
-          institutionId,
+          institutionId: scopeAllInstitutions ? null : institutionId,
+          scopeAllInstitutions,
           searchFields: fallbackTeacherFields,
           q,
           extraWhere: teacherExtraWhere,
@@ -5151,10 +8312,36 @@ app.get(
     const sortedTeacherRows = teacherRows
       .slice()
       .sort((a, b) => String(a.full_name || "").localeCompare(String(b.full_name || "")));
+    const supportStaffRows = includeSupportStaff
+      ? await safeSearchRows(async () => {
+        const supportSearchFields = await getExistingColumns("non_teaching_staff_profiles", [
+          "full_name",
+          "id_number",
+          "staff_number",
+          "job_title",
+          "department"
+        ]);
+        const fallbackSupportFields = supportSearchFields.length
+          ? supportSearchFields
+          : ["full_name", "id_number", "staff_number"];
+        return getPaginatedRows({
+          table: "non_teaching_staff_profiles",
+          institutionId: scopeAllInstitutions ? null : institutionId,
+          scopeAllInstitutions,
+          searchFields: fallbackSupportFields,
+          q,
+          limit: rowLimit
+        });
+      })
+      : [];
+    const sortedSupportStaffRows = supportStaffRows
+      .slice()
+      .sort((a, b) => String(a.full_name || "").localeCompare(String(b.full_name || "")));
     const parentRows = includeParents
       ? await safeSearchRows(() => getPaginatedRows({
         table: "learners",
-        institutionId,
+        institutionId: scopeAllInstitutions ? null : institutionId,
+        scopeAllInstitutions,
         searchFields: parentSearchFields,
         q,
         extraWhere: learnerExtraWhere,
@@ -5257,29 +8444,34 @@ app.get(
       ? (isSystemDeveloper
         ? await safeSearchRows(async () => {
           const selectable = [
-            usersColumnSet.has("id") ? "id" : "NULL AS id",
-            usersColumnSet.has("institution_id") ? "institution_id" : "NULL AS institution_id",
-            usersColumnSet.has("full_name") ? "full_name" : "NULL AS full_name",
-            usersColumnSet.has("username") ? "username" : "NULL AS username",
-            usersColumnSet.has("role") ? "role" : "NULL AS role",
-            usersColumnSet.has("email") ? "email" : "NULL AS email",
-            usersColumnSet.has("phone") ? "phone" : "NULL AS phone",
-            usersColumnSet.has("is_active") ? "is_active" : "1 AS is_active",
-            usersColumnSet.has("created_at") ? "created_at" : "NULL AS created_at"
+            usersColumnSet.has("id") ? "u.id" : "NULL AS id",
+            usersColumnSet.has("institution_id") ? "u.institution_id" : "NULL AS institution_id",
+            usersColumnSet.has("full_name") ? "u.full_name" : "NULL AS full_name",
+            usersColumnSet.has("username") ? "u.username" : "NULL AS username",
+            usersColumnSet.has("role") ? "u.role" : "NULL AS role",
+            usersColumnSet.has("email") ? "u.email" : "NULL AS email",
+            usersColumnSet.has("phone") ? "u.phone" : "NULL AS phone",
+            usersColumnSet.has("is_active") ? "u.is_active" : "1 AS is_active",
+            usersColumnSet.has("created_at") ? "u.created_at" : "NULL AS created_at",
+            "i.institution_code AS institution_code"
           ];
-          const searchable = ["full_name", "username", "role", "email", "phone"]
-            .filter((column) => usersColumnSet.has(column));
+          const searchable = ["u.full_name", "u.username", "u.role", "u.email", "u.phone", "i.institution_code"]
+            .filter((column) => {
+              const bare = column.includes(".") ? column.split(".")[1] : column;
+              return usersColumnSet.has(bare) || bare === "institution_code";
+            });
           const whereClause = searchable.length
             ? `? = '' OR ${searchable.map((column) => `${column} LIKE CONCAT('%', ?, '%')`).join(" OR ")}`
             : "? = ''";
           const orderColumn = usersColumnSet.has("full_name")
-            ? "full_name"
+            ? "u.full_name"
             : usersColumnSet.has("username")
-              ? "username"
-              : "id";
+              ? "u.username"
+              : "u.id";
           return query(
             `SELECT ${selectable.join(", ")}
-             FROM users
+             FROM users u
+             LEFT JOIN institutions i ON i.id = u.institution_id
              WHERE ${whereClause}
              ORDER BY ${orderColumn} ASC
              LIMIT ${rowLimit}`,
@@ -5311,6 +8503,7 @@ app.get(
       totals: {
         learners: filteredLearnerRows.length,
         teachers: sortedTeacherRows.length,
+        supportStaff: sortedSupportStaffRows.length,
         parents: sortedParentRows.length,
         bom: bomRows.length,
         institutions: institutionRows.length,
@@ -5318,6 +8511,7 @@ app.get(
       },
       learners: filteredLearnerRows,
       teachers: sortedTeacherRows,
+      supportStaff: sortedSupportStaffRows,
       parents: sortedParentRows,
       bom: bomRows,
       institutions: institutionRows,
@@ -5372,11 +8566,20 @@ app.post(
 app.get(
   "/api/users",
   auth,
-  enforceRole([ROLES.SUPER_SYSTEM_DEVELOPER, ROLES.SYSTEM_DEVELOPER, ROLES.SYSTEM_ADMINISTRATOR, ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION]),
+  enforceRole([
+    ROLES.SUPER_SYSTEM_DEVELOPER,
+    ROLES.SYSTEM_DEVELOPER,
+    ROLES.SYSTEM_ADMINISTRATOR,
+    ROLES.ADMIN,
+    ROLES.HEAD_OF_INSTITUTION,
+    ROLES.ICT_MANAGER,
+    ROLES.DEPUTY_HEAD_OF_INSTITUTION
+  ]),
   asyncHandler(async (req, res) => {
     if (canManageAcrossInstitutions(req.user)) {
       const users = await query(
         `SELECT u.id, u.institution_id, u.full_name, u.username, u.role, u.email, u.phone, u.is_active, u.created_at,
+                u.institution_user_serial,
                 u.is_suspended, u.suspended_reason, u.status_reason,
                 i.institution_name, i.institution_code
          FROM users u
@@ -5385,18 +8588,34 @@ app.get(
       );
       return res.json(users);
     }
+    if (!isInstitutionLeadershipRole(req.user.role)) {
+      const selfRows = await query(
+        `SELECT u.id, u.institution_id, u.full_name, u.username, u.role, u.email, u.phone, u.is_active, u.created_at,
+                u.institution_user_serial,
+                u.is_suspended, u.suspended_reason, u.status_reason,
+                i.institution_name, i.institution_code
+         FROM users u
+         INNER JOIN institutions i ON i.id = u.institution_id
+         WHERE u.id = ? AND u.institution_id = ?
+         LIMIT 1`,
+        [req.user.id, req.user.institution_id]
+      );
+      return res.json(selfRows);
+    }
     const users = await query(
       `SELECT u.id, u.institution_id, u.full_name, u.username, u.role, u.email, u.phone, u.is_active, u.created_at,
+              u.institution_user_serial,
               u.is_suspended, u.suspended_reason, u.status_reason,
               i.institution_name, i.institution_code
        FROM users u
        INNER JOIN institutions i ON i.id = u.institution_id
        WHERE u.institution_id = ?
          AND u.role NOT IN (?, ?)
-       ORDER BY u.id DESC`,
+       ORDER BY COALESCE(u.institution_user_serial, 999999) ASC, u.full_name ASC, u.id ASC`,
       [req.user.institution_id, ROLES.SUPER_SYSTEM_DEVELOPER, ROLES.SYSTEM_DEVELOPER]
     );
-    res.json(users);
+    const peerIds = await getPeerHoiUserIds(query, req.user.institution_id, req.user.id, req.user.role);
+    res.json(excludePeerHoiUsers(users, peerIds));
   })
 );
 
@@ -5406,13 +8625,15 @@ app.post(
   accountMutationRateLimit,
   accountMutationCooldown,
   enforceModuleAccess(MODULE_KEYS.REGISTRATION),
-  enforceRole([ROLES.SUPER_SYSTEM_DEVELOPER, ROLES.SYSTEM_DEVELOPER, ROLES.SYSTEM_ADMINISTRATOR, ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION]),
+  enforceRole([ROLES.SUPER_SYSTEM_DEVELOPER, ROLES.SYSTEM_DEVELOPER, ROLES.SYSTEM_ADMINISTRATOR, ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION, ROLES.HEAD_OF_INSTITUTION_2]),
   asyncHandler(async (req, res) => {
     const { full_name, username, role, email, phone } = req.body;
+    const cleanedEmail = cleanOptionalValue(email);
+    const cleanedPhone = cleanOptionalValue(phone);
     if (!full_name || !username || !role) {
       return res.status(400).json({ error: "full_name, username, and role are required." });
     }
-    if (!cleanOptionalValue(email) && !cleanOptionalValue(phone)) {
+    if (!cleanedEmail && !cleanedPhone) {
       return res.status(400).json({ error: "Either email or phone is required." });
     }
     const requestedPassword = cleanOptionalValue(req.body?.password);
@@ -5433,10 +8654,14 @@ app.post(
       });
     }
     const assignableRoles = getAssignableRolesForActor(req.user);
-    if (!assignableRoles.includes(normalizedRole)) {
+    const institutionAdminRoles = getInstitutionAdminAssignableRolesForActor(req.user);
+    const assignableForRequest = institutionAdminRoles.includes(normalizedRole)
+      ? institutionAdminRoles
+      : assignableRoles;
+    if (!assignableForRequest.includes(normalizedRole)) {
       return res.status(403).json({
         error:
-          "You are not allowed to register this role. HoI/Administrator can only register users for their institution and cannot create System Developer, MoE, or TSC users."
+          "You are not allowed to register this role. Principal/HOI accounts are registered by the Super System Developer only. Principal/HOI and Principal/HOI 2 may register Deputy Principal/HOI and ICT Manager accounts."
       });
     }
     const roleCapacity = await checkSystemDeveloperAccountCapacity(normalizedRole);
@@ -5450,15 +8675,28 @@ app.post(
         max_allowed: roleCapacity.max
       });
     }
-    const passwordHash = await hashPassword(password);
-    const isRotationExempt = PASSWORD_ROTATION_EXEMPT_ROLES.has(normalizedRole);
-    const targetInstitutionId =
+    const isNationalOversightRole = [ROLES.MOD, ROLES.TSC].includes(normalizedRole);
+    let targetInstitutionId =
       isAnySystemDeveloperRole(req.user.role)
         ? Number(req.body?.institution_id || req.user.institution_id)
         : req.user.institution_id;
+    if (!targetInstitutionId && isNationalOversightRole) {
+      targetInstitutionId = await resolveNationalOversightInstitutionId();
+    }
     if (!targetInstitutionId) {
       return res.status(400).json({ error: "institution_id is required for this operation." });
     }
+    const hoiCapacity = await checkHeadOfInstitutionInstitutionCapacity(targetInstitutionId, normalizedRole);
+    if (!hoiCapacity.allowed) {
+      return res.status(409).json({
+        error: hoiCapacity.error || "Only one Principal/HOI account is allowed per institution.",
+        current_total: hoiCapacity.total,
+        max_allowed: hoiCapacity.max,
+        existing_user_id: hoiCapacity.existing_user_id || null
+      });
+    }
+    const isRotationExempt = PASSWORD_ROTATION_EXEMPT_ROLES.has(normalizedRole);
+    const passwordHash = await hashPassword(password);
     if (isAnySystemDeveloperRole(req.user.role) && !canManageAcrossInstitutions(req.user)) {
       const scopeError = await assertInstitutionScopeAccess(
         req,
@@ -5469,26 +8707,45 @@ app.post(
         return res.status(scopeError.status).json({ error: scopeError.error });
       }
     }
-    const existingUser = await query(
-      "SELECT id FROM users WHERE institution_id = ? AND username = ? LIMIT 1",
-      [targetInstitutionId, username]
-    );
-    if (existingUser.length) {
-      return res.status(409).json({ error: "Username already exists for this institution." });
+    const existingUser = await findInstitutionUsernameOwner(targetInstitutionId, username);
+    if (existingUser) {
+      return res.status(409).json({
+        error: buildInstitutionUsernameConflictError(existingUser, normalizedRole),
+        existing_user_id: existingUser.id,
+        existing_role: existingUser.role
+      });
+    }
+    const mustChangePassword = newUserMustChangePassword(normalizedRole, shouldAutoGeneratePassword);
+    const assignedGradeInput = cleanOptionalValue(req.body?.assigned_grade);
+    const assignedStreamInput = cleanOptionalValue(req.body?.assigned_stream);
+    let assignedGrade = null;
+    let assignedStream = null;
+    if (normalizedRole === ROLES.CLASS_TEACHER) {
+      if (!assignedGradeInput) {
+        return res.status(400).json({ error: "assigned_grade is required for Class Teacher registration." });
+      }
+      assignedGrade = assignedGradeInput;
+      assignedStream = assignedStreamInput || null;
     }
     const result = await query(
       `INSERT INTO users
-        (institution_id, full_name, username, password_hash, password_last_changed_at, password_expires_at, role, email, phone, is_active, created_by)
-       VALUES (?, ?, ?, ?, NOW(), ?, ?, ?, ?, 1, ?)`,
+        (institution_id, full_name, username, password_hash, password_last_changed_at, password_expires_at, must_change_password, role, email, phone, assigned_grade, assigned_stream, institution_user_serial, is_active, created_by)
+       VALUES (?, ?, ?, ?, NOW(), ?, ?, ?, ?, ?, ?, ?, ?, 1, ?)`,
       [
         targetInstitutionId,
         full_name,
         username,
         passwordHash,
         isRotationExempt ? null : dayjs().add(PASSWORD_ROTATION_DAYS, "day").format("YYYY-MM-DD HH:mm:ss"),
+        mustChangePassword,
         normalizedRole,
-        email || null,
-        phone || null,
+        cleanedEmail || null,
+        cleanedPhone || null,
+        assignedGrade,
+        assignedStream,
+        shouldAssignInstitutionUserSerial(normalizedRole)
+          ? await nextInstitutionUserSerial(targetInstitutionId)
+          : null,
         req.user.id
       ]
     );
@@ -5504,12 +8761,14 @@ app.post(
     await auditLog(req.user, "CREATE_USER", "users", result.insertId, {
       username,
       role: normalizedRole,
-      institution_id: targetInstitutionId
+      institution_id: targetInstitutionId,
+      assigned_grade: assignedGrade,
+      assigned_stream: assignedStream
     });
     const welcomeDispatchMode = cleanValue(req.body?.send_welcome_via).toUpperCase() || "BOTH";
     const welcomeDestination = {
-      email: cleanOptionalValue(email),
-      phone: cleanOptionalValue(phone)
+      email: cleanedEmail,
+      phone: cleanedPhone
     };
     if (welcomeDispatchMode === "EMAIL") {
       welcomeDestination.phone = null;
@@ -5531,18 +8790,41 @@ app.post(
       "By accessing this account, you agree to authorized use, confidentiality, and compliance policies.",
       "Please change this password immediately after first login."
     ].join("\n");
-    const credentialDispatch = await dispatchCredentialNotice({
-      email: welcomeDestination.email,
-      phone: welcomeDestination.phone,
-      subject: "IMIS User Account Credentials",
-      message: credentialMessage
-    });
+    let credentialDispatch = { email: false, sms: false };
+    try {
+      credentialDispatch = await dispatchImisWelcomeNotice({
+        email: welcomeDestination.email,
+        phone: welcomeDestination.phone,
+        fullName: full_name,
+        institutionName,
+        institutionCode,
+        username,
+        temporaryPassword: password,
+        role: normalizedRole,
+        mode: "welcome",
+        institutionId: targetInstitutionId
+      });
+    } catch (dispatchErr) {
+      // eslint-disable-next-line no-console
+      console.error("[CREATE_USER] welcome dispatch failed:", dispatchErr?.message || dispatchErr);
+      credentialDispatch = { email: false, sms: false, error: dispatchErr?.message || "dispatch failed" };
+    }
+    const staffIdentitySync = await syncFromUserRegistry(query, targetInstitutionId, {
+      userId: result.insertId,
+      previous: {},
+      updates: {
+        full_name,
+        email: cleanedEmail,
+        phone: cleanedPhone
+      }
+    }).catch(() => ({ synced: false, reason: "sync_failed" }));
     res.status(201).json({
       id: result.insertId,
       message: "User created successfully.",
       credential_dispatch: credentialDispatch,
       welcome_dispatch_mode: welcomeDispatchMode,
-      generated_password: isAnySystemDeveloperRole(req.user.role) ? password : null
+      generated_password: isAnySystemDeveloperRole(req.user.role) ? password : null,
+      staff_identity_sync: staffIdentitySync
     });
   })
 );
@@ -5600,14 +8882,15 @@ app.post(
     }
     const result = await query(
       `INSERT INTO users
-        (institution_id, full_name, username, password_hash, password_last_changed_at, password_expires_at, role, email, phone, is_active, created_by)
-       VALUES (?, ?, ?, ?, NOW(), ?, ?, ?, ?, 1, ?)`,
+        (institution_id, full_name, username, password_hash, password_last_changed_at, password_expires_at, must_change_password, role, email, phone, is_active, created_by)
+       VALUES (?, ?, ?, ?, NOW(), ?, ?, ?, ?, ?, 1, ?)`,
       [
         targetInstitutionId,
         full_name,
         username,
         passwordHash,
         isRotationExempt ? null : dayjs().add(PASSWORD_ROTATION_DAYS, "day").format("YYYY-MM-DD HH:mm:ss"),
+        newUserMustChangePassword(role, true),
         role,
         email || null,
         phone || null,
@@ -5624,27 +8907,39 @@ app.post(
       role,
       institution_id: targetInstitutionId
     });
-    const credentialMessage = [
-      "WELCOME TO IMIS — Staff & Service Providers portal access.",
-      `Institution: ${institutionName}`,
-      `Institution Code: ${institutionCode}`,
-      `Username: ${username}`,
-      `Temporary Password: ${password}`,
-      `Role: ${role}`,
-      "",
-      "Please sign in at your institution portal, complete OTP verification, and change this password immediately."
-    ].join("\n");
-    const credentialDispatch = await dispatchCredentialNotice({
-      email: email || null,
-      phone: phone || null,
-      subject: "IMIS Staff Portal Login Instructions",
-      message: credentialMessage
-    });
+    let credentialDispatch = { email: false, sms: false };
+    try {
+      credentialDispatch = await dispatchImisWelcomeNotice({
+        email: email || null,
+        phone: phone || null,
+        fullName: full_name,
+        institutionName,
+        institutionCode,
+        username,
+        temporaryPassword: password,
+        role,
+        mode: "welcome"
+      });
+    } catch (dispatchErr) {
+      // eslint-disable-next-line no-console
+      console.error("[CREATE_STAFF_PORTAL_USER] welcome dispatch failed:", dispatchErr?.message || dispatchErr);
+      credentialDispatch = { email: false, sms: false, error: dispatchErr?.message || "dispatch failed" };
+    }
+    const staffIdentitySync = await syncFromUserRegistry(query, targetInstitutionId, {
+      userId: result.insertId,
+      previous: {},
+      updates: {
+        full_name,
+        email,
+        phone
+      }
+    }).catch(() => ({ synced: false, reason: "sync_failed" }));
     res.status(201).json({
       id: result.insertId,
       message: "Portal user registered; login instructions dispatched via email/SMS where configured.",
       credential_dispatch: credentialDispatch,
-      username
+      username,
+      staff_identity_sync: staffIdentitySync
     });
   })
 );
@@ -5654,13 +8949,37 @@ app.get(
   "/api/institutions/streams",
   auth,
   asyncHandler(async (req, res) => {
-    const institutionId = Number(req.user.institution_id);
+    const requestedInstitutionId = Number(req.query?.institution_id || 0);
+    let institutionId = Number(req.user.institution_id);
+    if (requestedInstitutionId > 0) {
+      if (requestedInstitutionId !== institutionId) {
+        if (canManageAcrossInstitutions(req.user)) {
+          institutionId = requestedInstitutionId;
+        } else if (isAnySystemDeveloperRole(req.user.role)) {
+          const scopeError = await assertInstitutionScopeAccess(
+            req,
+            requestedInstitutionId,
+            "You can only load streams for institutions in your assignment scope."
+          );
+          if (scopeError) {
+            return res.status(scopeError.status).json({ error: scopeError.error });
+          }
+          institutionId = requestedInstitutionId;
+        } else {
+          return res.status(403).json({ error: "You cannot load streams for another institution." });
+        }
+      } else {
+        institutionId = requestedInstitutionId;
+      }
+    }
     const grade = cleanValue(req.query?.grade || "");
     const rows = grade
       ? await query(
           `SELECT id, grade_or_form, stream_name, is_active, created_at
            FROM institution_streams
-           WHERE institution_id = ? AND (grade_or_form = ? OR grade_or_form IS NULL OR grade_or_form = '')
+           WHERE institution_id = ?
+             AND COALESCE(is_active, 1) = 1
+             AND (grade_or_form = ? OR grade_or_form IS NULL OR grade_or_form = '')
            ORDER BY stream_name ASC`,
           [institutionId, grade]
         )
@@ -5668,6 +8987,7 @@ app.get(
           `SELECT id, grade_or_form, stream_name, is_active, created_at
            FROM institution_streams
            WHERE institution_id = ?
+             AND COALESCE(is_active, 1) = 1
            ORDER BY grade_or_form, stream_name ASC`,
           [institutionId]
         );
@@ -5704,10 +9024,27 @@ app.post(
 app.delete(
   "/api/institutions/streams/:id",
   auth,
-  enforceRole([ROLES.SYSTEM_DEVELOPER, ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION]),
+  enforceRole([ROLES.SUPER_SYSTEM_DEVELOPER, ROLES.SYSTEM_DEVELOPER, ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION, ROLES.ICT_MANAGER]),
   asyncHandler(async (req, res) => {
     const institutionId = Number(req.user.institution_id);
     const id = Number(req.params.id || 0);
+    const existingRows = await query(
+      `SELECT * FROM institution_streams WHERE id = ? AND institution_id = ? LIMIT 1`,
+      [id, institutionId]
+    );
+    if (!existingRows.length) return res.status(404).json({ error: "Stream not found." });
+    const target = existingRows[0];
+    await archiveRecycleBinItem({
+      institutionId,
+      entityName: "institution_streams",
+      entityId: id,
+      payload: target,
+      deletedByUserId: req.user.id,
+      deletedByRole: req.user.role,
+      recycleContext: buildRecycleContextFromRequest(req, {
+        description: `Stream "${cleanValue(target.stream_name || target.stream)}" removed`
+      })
+    });
     const result = await query(
       `DELETE FROM institution_streams WHERE id = ? AND institution_id = ?`,
       [id, institutionId]
@@ -5715,6 +9052,27 @@ app.delete(
     if (!result.affectedRows) return res.status(404).json({ error: "Stream not found." });
     await auditLog(req.user, "DELETE_STREAM", "institution_streams", id, {});
     res.json({ message: "Stream removed." });
+  })
+);
+
+app.patch(
+  "/api/institutions/streams/:id",
+  auth,
+  enforceRole([ROLES.SUPER_SYSTEM_DEVELOPER, ROLES.SYSTEM_DEVELOPER, ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION, ROLES.ICT_MANAGER, ROLES.TEACHER]),
+  asyncHandler(async (req, res) => {
+    const institutionId = Number(req.user.institution_id);
+    const id = Number(req.params.id || 0);
+    const streamName = cleanValue(req.body?.stream_name || "");
+    if (!streamName) return res.status(400).json({ error: "stream_name is required." });
+    const result = await query(
+      `UPDATE institution_streams
+       SET stream_name = ?
+       WHERE id = ? AND institution_id = ?`,
+      [streamName, id, institutionId]
+    );
+    if (!result.affectedRows) return res.status(404).json({ error: "Stream not found." });
+    await auditLog(req.user, "UPDATE_STREAM", "institution_streams", id, { stream_name: streamName });
+    res.json({ message: "Stream updated.", id, stream_name: streamName });
   })
 );
 
@@ -5739,7 +9097,7 @@ app.get(
 app.post(
   "/api/institutions/streams/bulk",
   auth,
-  enforceRole([ROLES.SUPER_SYSTEM_DEVELOPER, ROLES.SYSTEM_DEVELOPER]),
+  enforceRole([ROLES.SUPER_SYSTEM_DEVELOPER, ROLES.SYSTEM_DEVELOPER, ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION, ROLES.TEACHER]),
   asyncHandler(async (req, res) => {
     const institutionId = Number(req.user.institution_id);
     const entries = Array.isArray(req.body?.entries) ? req.body.entries : [];
@@ -5779,6 +9137,70 @@ app.post(
       skipped
     });
     res.json({ message: "Streams bulk upload processed.", attempted: entries.length, created, skipped });
+  })
+);
+
+app.post(
+  "/api/institutions/streams/sync-from-learners",
+  auth,
+  enforceModuleAccess(MODULE_KEYS.ADMISSION),
+  enforceRole([ROLES.SUPER_SYSTEM_DEVELOPER, ROLES.SYSTEM_DEVELOPER, ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION, ROLES.TEACHER]),
+  asyncHandler(async (req, res) => {
+    const institutionId = Number(req.user.institution_id);
+    if (!institutionId) return res.status(400).json({ error: "Institution scope required." });
+    const pairs = await query(
+      `SELECT DISTINCT TRIM(grade) AS grade_or_form, TRIM(stream) AS stream_name
+       FROM learners
+       WHERE institution_id = ?
+         AND TRIM(COALESCE(stream, '')) <> ''
+         AND TRIM(COALESCE(grade, '')) <> ''
+       UNION
+       SELECT DISTINCT TRIM(form_name) AS grade_or_form, TRIM(stream) AS stream_name
+       FROM learners
+       WHERE institution_id = ?
+         AND TRIM(COALESCE(stream, '')) <> ''
+         AND TRIM(COALESCE(form_name, '')) <> ''`,
+      [institutionId, institutionId]
+    );
+    let created = 0;
+    let skipped = 0;
+    for (const row of pairs) {
+      const grade = cleanOptionalValue(row.grade_or_form);
+      const streamName = cleanValue(row.stream_name || "");
+      if (!streamName) {
+        skipped += 1;
+        // eslint-disable-next-line no-continue
+        continue;
+      }
+      try {
+        // eslint-disable-next-line no-await-in-loop
+        await query(
+          `INSERT INTO institution_streams (institution_id, grade_or_form, stream_name, created_by_user_id)
+           VALUES (?, ?, ?, ?)`,
+          [institutionId, grade, streamName, String(req.user.id || "")]
+        );
+        created += 1;
+      } catch (error) {
+        if (error?.code === "ER_DUP_ENTRY") {
+          skipped += 1;
+          // eslint-disable-next-line no-continue
+          continue;
+        }
+        throw error;
+      }
+    }
+    await auditLog(req.user, "SYNC_STREAMS_FROM_LEARNERS", "institution_streams", null, {
+      institution_id: institutionId,
+      attempted: pairs.length,
+      created,
+      skipped
+    });
+    res.json({
+      message: `Imported ${created} stream(s) from learner records (${skipped} already existed or skipped).`,
+      attempted: pairs.length,
+      created,
+      skipped
+    });
   })
 );
 
@@ -5929,11 +9351,38 @@ app.get(
 app.get(
   "/api/institutions/letterhead",
   auth,
-  enforceRole([ROLES.SYSTEM_DEVELOPER, ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION, ROLES.SYSTEM_ADMINISTRATOR]),
+  enforceRole([
+    ROLES.SUPER_SYSTEM_DEVELOPER,
+    ROLES.SYSTEM_DEVELOPER,
+    ROLES.SYSTEM_ADMINISTRATOR,
+    ROLES.ADMIN,
+    ROLES.HEAD_OF_INSTITUTION,
+    ROLES.ICT_MANAGER,
+    ROLES.DEPUTY_HEAD_OF_INSTITUTION
+  ]),
   asyncHandler(async (req, res) => {
-    const institutionId = Number(req.user.institution_id);
+    const institutionId = resolveActorInstitutionId(req);
+    if (!institutionId) {
+      return res.status(400).json({ error: "institution_id is required for this account." });
+    }
+    const scopeError = await assertInstitutionScopeAccess(req, institutionId, "You cannot view this institution branding.");
+    if (scopeError) return res.status(scopeError.status).json({ error: scopeError.error });
+    const cols = await getExistingColumns("institutions", [
+      "institution_name",
+      "institution_code",
+      "email",
+      "phone",
+      "postal_address",
+      "postal_code",
+      "town",
+      "county",
+      "letterhead_file_path",
+      "watermark_file_path",
+      "admission_letter_template_text",
+      "admission_letter_template_file_url"
+    ]);
     const rows = await query(
-      `SELECT id, institution_name, institution_code, letterhead_file_path, admission_letter_template_text, admission_letter_template_file_url
+      `SELECT id, ${cols.join(", ")}
        FROM institutions
        WHERE id = ?
        LIMIT 1`,
@@ -5949,26 +9398,90 @@ app.get(
 app.patch(
   "/api/institutions/letterhead",
   auth,
-  enforceRole([ROLES.SYSTEM_DEVELOPER, ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION, ROLES.SYSTEM_ADMINISTRATOR]),
+  enforceRole([
+    ROLES.SUPER_SYSTEM_DEVELOPER,
+    ROLES.SYSTEM_DEVELOPER,
+    ROLES.SYSTEM_ADMINISTRATOR,
+    ROLES.ADMIN,
+    ROLES.HEAD_OF_INSTITUTION,
+    ROLES.ICT_MANAGER,
+    ROLES.DEPUTY_HEAD_OF_INSTITUTION
+  ]),
   asyncHandler(async (req, res) => {
-    const institutionId = Number(req.user.institution_id);
-    const letterheadFilePath = cleanOptionalValue(req.body?.letterhead_file_path);
-    const admissionLetterTemplateText = cleanOptionalValue(req.body?.admission_letter_template_text);
-    const admissionLetterTemplateFileUrl = cleanOptionalValue(req.body?.admission_letter_template_file_url);
-    await query(
-      `UPDATE institutions
-       SET letterhead_file_path = COALESCE(?, letterhead_file_path),
-           admission_letter_template_text = COALESCE(?, admission_letter_template_text),
-           admission_letter_template_file_url = COALESCE(?, admission_letter_template_file_url)
-       WHERE id = ?`,
-      [letterheadFilePath, admissionLetterTemplateText, admissionLetterTemplateFileUrl, institutionId]
+    const institutionId = resolveActorInstitutionId(req);
+    if (!institutionId) {
+      return res.status(400).json({ error: "institution_id is required for this account." });
+    }
+    const scopeError = await assertInstitutionScopeAccess(req, institutionId, "You cannot update this institution branding.");
+    if (scopeError) return res.status(scopeError.status).json({ error: scopeError.error });
+
+    const removeLetterhead = Boolean(req.body?.remove_letterhead);
+    const removeWatermark = Boolean(req.body?.remove_watermark);
+    const letterheadFilePath = removeLetterhead
+      ? null
+      : Object.prototype.hasOwnProperty.call(req.body || {}, "letterhead_file_path")
+        ? cleanOptionalValue(req.body.letterhead_file_path)
+        : undefined;
+    const watermarkFilePath = removeWatermark
+      ? null
+      : Object.prototype.hasOwnProperty.call(req.body || {}, "watermark_file_path")
+        ? cleanOptionalValue(req.body.watermark_file_path)
+        : undefined;
+    const admissionLetterTemplateText = Object.prototype.hasOwnProperty.call(req.body || {}, "admission_letter_template_text")
+      ? cleanOptionalValue(req.body.admission_letter_template_text)
+      : undefined;
+    const admissionLetterTemplateFileUrl = Object.prototype.hasOwnProperty.call(req.body || {}, "admission_letter_template_file_url")
+      ? cleanOptionalValue(req.body.admission_letter_template_file_url)
+      : undefined;
+
+    const sets = [];
+    const params = [];
+    if (letterheadFilePath !== undefined) {
+      sets.push("letterhead_file_path = ?");
+      params.push(letterheadFilePath);
+    }
+    if (watermarkFilePath !== undefined) {
+      sets.push("watermark_file_path = ?");
+      params.push(watermarkFilePath);
+    }
+    if (admissionLetterTemplateText !== undefined) {
+      sets.push("admission_letter_template_text = ?");
+      params.push(admissionLetterTemplateText);
+    }
+    if (admissionLetterTemplateFileUrl !== undefined) {
+      sets.push("admission_letter_template_file_url = ?");
+      params.push(admissionLetterTemplateFileUrl);
+    }
+    if (!sets.length) {
+      return res.status(400).json({ error: "No branding fields supplied to update." });
+    }
+    const brandingPaths = [letterheadFilePath, watermarkFilePath, admissionLetterTemplateFileUrl].filter((p) => p);
+    const globalTemplateLeak = brandingPaths.some((p) =>
+      /institution-templates\/global\b/i.test(String(p)) || /\/global\//i.test(String(p))
     );
+    if (globalTemplateLeak) {
+      return res.status(403).json({
+        error: "Institution branding cannot reference shared global template files. Upload institution-specific assets only.",
+        code: "GLOBAL_TEMPLATE_PATH_FORBIDDEN"
+      });
+    }
+    params.push(institutionId);
+    await query(`UPDATE institutions SET ${sets.join(", ")} WHERE id = ?`, params);
     await auditLog(req.user, "UPDATE_INSTITUTION_LETTERHEAD", "institutions", institutionId, {
       letterhead_file_path: letterheadFilePath,
+      watermark_file_path: watermarkFilePath,
+      remove_letterhead: removeLetterhead,
+      remove_watermark: removeWatermark,
       has_admission_letter_template_text: Boolean(admissionLetterTemplateText),
       admission_letter_template_file_url: admissionLetterTemplateFileUrl
     });
-    res.json({ message: "Letterhead and admission letter template saved." });
+    const refreshed = await query(
+      `SELECT id, institution_name, institution_code, letterhead_file_path, watermark_file_path,
+              admission_letter_template_text, admission_letter_template_file_url
+       FROM institutions WHERE id = ? LIMIT 1`,
+      [institutionId]
+    );
+    res.json({ message: "Institution letterhead and watermark saved.", institution: refreshed[0] || null });
   })
 );
 
@@ -6111,6 +9624,514 @@ app.delete(
     );
     if (!result.affectedRows) return res.status(404).json({ error: "Lesson not found." });
     res.json({ message: "Lesson removed." });
+  })
+);
+
+const DEFAULT_TIMETABLE_SLOT_PRESETS_SERVER = [
+  { label: "Period 1", start: "08:00", end: "08:40", type: "lesson" },
+  { label: "Period 2", start: "08:40", end: "09:20", type: "lesson" },
+  { label: "Period 3", start: "09:20", end: "10:00", type: "lesson" },
+  { label: "Break", start: "10:00", end: "10:30", type: "break" },
+  { label: "Period 4", start: "10:30", end: "11:10", type: "lesson" },
+  { label: "Period 5", start: "11:10", end: "11:50", type: "lesson" },
+  { label: "Period 6", start: "11:50", end: "12:30", type: "lesson" },
+  { label: "Lunch", start: "12:30", end: "14:00", type: "break" },
+  { label: "Period 7", start: "14:00", end: "14:40", type: "lesson" },
+  { label: "Period 8", start: "14:40", end: "15:20", type: "lesson" }
+];
+
+app.get(
+  "/api/staff/timetable-settings",
+  auth,
+  asyncHandler(async (req, res) => {
+    const institutionId = Number(req.user.institution_id);
+    const lessonType = cleanValue(req.query?.lesson_type || "Normal") || "Normal";
+    const rows = await query(
+      `SELECT * FROM staff_timetable_settings WHERE institution_id = ? AND lesson_type = ? LIMIT 1`,
+      [institutionId, lessonType]
+    ).catch(() => []);
+    if (!rows.length) {
+      return res.json({
+        lesson_type: lessonType,
+        day_start: "08:00",
+        day_end: "16:00",
+        slots: DEFAULT_TIMETABLE_SLOT_PRESETS_SERVER
+      });
+    }
+    const row = rows[0];
+    let slots = DEFAULT_TIMETABLE_SLOT_PRESETS_SERVER;
+    try {
+      const parsed = typeof row.slots_json === "string" ? JSON.parse(row.slots_json) : row.slots_json;
+      if (Array.isArray(parsed) && parsed.length) slots = parsed;
+    } catch (_) { /* keep defaults */ }
+    res.json({
+      lesson_type: row.lesson_type,
+      day_start: row.day_start || "08:00",
+      day_end: row.day_end || "16:00",
+      slots
+    });
+  })
+);
+
+app.put(
+  "/api/staff/timetable-settings",
+  auth,
+  enforceRole([ROLES.SYSTEM_DEVELOPER, ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION]),
+  asyncHandler(async (req, res) => {
+    const institutionId = Number(req.user.institution_id);
+    const lessonType = cleanValue(req.body?.lesson_type || "Normal") || "Normal";
+    const dayStart = cleanValue(req.body?.day_start || "08:00");
+    const dayEnd = cleanValue(req.body?.day_end || "16:00");
+    const slots = Array.isArray(req.body?.slots) ? req.body.slots : DEFAULT_TIMETABLE_SLOT_PRESETS_SERVER;
+    const slotsJson = JSON.stringify(slots);
+    const existing = await query(
+      `SELECT id FROM staff_timetable_settings WHERE institution_id = ? AND lesson_type = ? LIMIT 1`,
+      [institutionId, lessonType]
+    ).catch(() => []);
+    if (existing.length) {
+      await query(
+        `UPDATE staff_timetable_settings SET day_start=?, day_end=?, slots_json=?, updated_by_user_id=?, updated_at=NOW()
+         WHERE institution_id = ? AND lesson_type = ?`,
+        [dayStart, dayEnd, slotsJson, String(req.user.id || ""), institutionId, lessonType]
+      );
+    } else {
+      await query(
+        `INSERT INTO staff_timetable_settings (institution_id, lesson_type, day_start, day_end, slots_json, updated_by_user_id)
+         VALUES (?, ?, ?, ?, ?, ?)`,
+        [institutionId, lessonType, dayStart, dayEnd, slotsJson, String(req.user.id || "")]
+      );
+    }
+    res.json({ message: "Timetable settings saved.", lesson_type: lessonType, day_start: dayStart, day_end: dayEnd, slots });
+  })
+);
+
+const LESSON_ALLOCATION_MANAGE_ROLES = [
+  ROLES.SYSTEM_DEVELOPER,
+  ROLES.ADMIN,
+  ROLES.HEAD_OF_INSTITUTION,
+  ROLES.DEPUTY_HEAD_OF_INSTITUTION,
+  ROLES.DIRECTOR_OF_STUDIES,
+  ROLES.ICT_MANAGER
+];
+
+app.get(
+  "/api/staff/lesson-allocation",
+  auth,
+  asyncHandler(async (req, res) => {
+    const institutionId = Number(req.user.institution_id);
+    const lessonType = cleanValue(req.query?.lesson_type || "");
+    const params = [institutionId];
+    let sql = `SELECT * FROM staff_lesson_allocations WHERE institution_id = ?`;
+    if (lessonType) {
+      sql += ` AND lesson_type = ?`;
+      params.push(lessonType);
+    }
+    sql += ` ORDER BY teacher_name, day_of_week, start_time LIMIT 50000`;
+    const rows = await query(sql, params).catch(() => []);
+    res.json({ rows });
+  })
+);
+
+app.get(
+  "/api/staff/lesson-allocation/mine",
+  auth,
+  asyncHandler(async (req, res) => {
+    const institutionId = Number(req.user.institution_id);
+    const lessonType = cleanValue(req.query?.lesson_type || "Normal") || "Normal";
+    const userId = Number(req.user.id || 0);
+    const userName = cleanValue(req.user.full_name || req.user.name || req.user.username);
+    const keys = new Set();
+    if (userId) {
+      keys.add(String(userId));
+      keys.add(`uid:${userId}`);
+    }
+    const teachers = await query(
+      `SELECT id, full_name, tsc_number, email_address FROM teacher_profiles
+       WHERE institution_id = ? AND (
+         LOWER(TRIM(full_name)) = LOWER(?) OR LOWER(TRIM(email_address)) = LOWER(?)
+       ) LIMIT 5`,
+      [institutionId, userName, cleanValue(req.user.email || "")]
+    ).catch(() => []);
+    for (const t of teachers) {
+      const pid = Number(t.id || 0);
+      if (pid) {
+        keys.add(String(pid));
+        keys.add(`tp:${pid}`);
+      }
+      const tsc = cleanValue(t.tsc_number);
+      if (tsc) keys.add(`tsc:${tsc}`);
+    }
+    const allRows = await query(
+      `SELECT * FROM staff_lesson_allocations WHERE institution_id = ? AND lesson_type = ? ORDER BY day_of_week, start_time`,
+      [institutionId, lessonType]
+    ).catch(() => []);
+    const nameLower = userName.toLowerCase();
+    const rows = allRows.filter((r) => {
+      const tk = String(r.teacher_key || "");
+      if (keys.has(tk)) return true;
+      if (Number(r.teacher_profile_id || 0) && keys.has(String(r.teacher_profile_id))) return true;
+      if (Number(r.teacher_profile_id || 0) && keys.has(`tp:${r.teacher_profile_id}`)) return true;
+      return nameLower && String(r.teacher_name || "").trim().toLowerCase() === nameLower;
+    });
+    res.json({ rows, teacher_profile_ids: teachers.map((t) => t.id).filter(Boolean) });
+  })
+);
+
+function parseTeacherProfileIdFromKey(teacherKey = "") {
+  const raw = cleanValue(teacherKey);
+  if (!raw) return 0;
+  const tp = raw.match(/^tp:(\d+)$/i);
+  if (tp) return Number(tp[1] || 0);
+  if (/^\d+$/.test(raw)) return Number(raw);
+  return 0;
+}
+
+async function deleteLessonAllocationScope(queryFn, institutionId, lessonType, scope = {}, archiveOpts = null) {
+  const teacherKey = cleanValue(scope.teacher_key || scope.teacherKey || "");
+  const teacherName = cleanValue(scope.teacher_name || scope.teacherName || "");
+  const dayOfWeek = cleanValue(scope.day_of_week || scope.dayOfWeek || "");
+  const profileId = parseTeacherProfileIdFromKey(teacherKey) || Number(scope.teacher_profile_id || 0);
+
+  const buildSelectSql = () => {
+    const params = [institutionId, lessonType];
+    let sql = `SELECT * FROM staff_lesson_allocations WHERE institution_id = ? AND lesson_type = ?`;
+    if (dayOfWeek) {
+      sql += ` AND day_of_week = ?`;
+      params.push(dayOfWeek);
+    }
+    if (teacherKey || profileId || teacherName) {
+      const orParts = [];
+      if (teacherKey) {
+        orParts.push(`teacher_key = ?`);
+        params.push(teacherKey);
+      }
+      if (profileId) {
+        orParts.push(`teacher_profile_id = ?`, `teacher_key = ?`, `teacher_key = ?`);
+        params.push(profileId, String(profileId), `tp:${profileId}`);
+      }
+      if (teacherName) {
+        orParts.push(`LOWER(TRIM(teacher_name)) = LOWER(?)`, `teacher_key = ?`);
+        params.push(teacherName, teacherName);
+      }
+      if (orParts.length) {
+        sql += ` AND (${orParts.join(" OR ")})`;
+      }
+    }
+    return { sql, params };
+  };
+
+  const archiveMatchingRows = async () => {
+    if (!archiveOpts?.archiveFn) return;
+    const { sql, params } = buildSelectSql();
+    const rows = await queryFn(sql, params).catch(() => []);
+    for (const row of rows) {
+      // eslint-disable-next-line no-await-in-loop
+      await archiveOpts.archiveFn({
+        institutionId,
+        entityName: "staff_lesson_allocations",
+        entityId: Number(row.id || 0) || null,
+        payload: row,
+        deletedByUserId: archiveOpts.deletedByUserId || null,
+        deletedByRole: archiveOpts.deletedByRole || null,
+        recycleContext: {
+          ...(archiveOpts.recycleContext || {}),
+          description: `Lesson allocation #${row.id || ""} deleted (${cleanValue(row.teacher_name || row.teacher_key || "teacher")}, ${cleanValue(row.day_of_week || "")})`
+        }
+      });
+    }
+  };
+
+  if (scope.replace_all) {
+    if (archiveOpts?.archiveFn) {
+      const allRows = await queryFn(
+        `SELECT * FROM staff_lesson_allocations WHERE institution_id = ? AND lesson_type = ?`,
+        [institutionId, lessonType]
+      ).catch(() => []);
+      for (const row of allRows) {
+        // eslint-disable-next-line no-await-in-loop
+        await archiveOpts.archiveFn({
+          institutionId,
+          entityName: "staff_lesson_allocations",
+          entityId: Number(row.id || 0) || null,
+          payload: row,
+          deletedByUserId: archiveOpts.deletedByUserId || null,
+          deletedByRole: archiveOpts.deletedByRole || null,
+          recycleContext: archiveOpts.recycleContext || null
+        });
+      }
+    }
+    const result = await queryFn(`DELETE FROM staff_lesson_allocations WHERE institution_id = ? AND lesson_type = ?`, [
+      institutionId,
+      lessonType
+    ]);
+    return Number(result?.affectedRows || 0);
+  }
+
+  await archiveMatchingRows();
+
+  const params = [institutionId, lessonType];
+  let sql = `DELETE FROM staff_lesson_allocations WHERE institution_id = ? AND lesson_type = ?`;
+
+  if (dayOfWeek) {
+    sql += ` AND day_of_week = ?`;
+    params.push(dayOfWeek);
+  }
+
+  if (teacherKey || profileId || teacherName) {
+    const orParts = [];
+    if (teacherKey) {
+      orParts.push(`teacher_key = ?`);
+      params.push(teacherKey);
+    }
+    if (profileId) {
+      orParts.push(`teacher_profile_id = ?`, `teacher_key = ?`, `teacher_key = ?`);
+      params.push(profileId, String(profileId), `tp:${profileId}`);
+    }
+    if (teacherName) {
+      orParts.push(`LOWER(TRIM(teacher_name)) = LOWER(?)`, `teacher_key = ?`);
+      params.push(teacherName, teacherName);
+    }
+    if (orParts.length) {
+      sql += ` AND (${orParts.join(" OR ")})`;
+    }
+  }
+
+  const result = await queryFn(sql, params);
+  return Number(result?.affectedRows || 0);
+}
+
+app.post(
+  "/api/staff/lesson-allocation",
+  auth,
+  enforceRole(LESSON_ALLOCATION_MANAGE_ROLES),
+  asyncHandler(async (req, res) => {
+    const institutionId = Number(req.user.institution_id);
+    const lessonType = cleanValue(req.body?.lesson_type || "Normal") || "Normal";
+    const assignments = Array.isArray(req.body?.assignments) ? req.body.assignments : [];
+    const scopeTeacher = cleanValue(req.body?.teacher_key || "");
+    const scopeDay = cleanValue(req.body?.day_of_week || "");
+    const replaceAll = Boolean(req.body?.replace_all);
+
+    const archiveOpts = {
+      archiveFn: archiveRecycleBinItem,
+      deletedByUserId: req.user.id,
+      deletedByRole: req.user.role,
+      recycleContext: buildRecycleContextFromRequest(req, { description: "Lesson allocation replaced or removed" })
+    };
+
+    if (scopeTeacher || scopeDay || replaceAll) {
+      await deleteLessonAllocationScope(query, institutionId, lessonType, {
+        teacher_key: scopeTeacher,
+        day_of_week: scopeDay,
+        replace_all: replaceAll
+      }, archiveOpts);
+    } else if (assignments.length) {
+      const slices = new Map();
+      for (const row of assignments) {
+        const tk = cleanValue(row.teacher_key || row.teacher_user_id || "");
+        const dow = cleanValue(row.day_of_week || "Monday") || "Monday";
+        if (!tk) continue;
+        slices.set(`${tk}|||${dow}`, { teacher_key: tk, day_of_week: dow, teacher_profile_id: row.teacher_profile_id });
+      }
+      for (const slice of slices.values()) {
+        await deleteLessonAllocationScope(query, institutionId, lessonType, slice, archiveOpts);
+      }
+    }
+
+    let saved = 0;
+    for (const row of assignments) {
+      let teacherKey = cleanValue(row.teacher_key || row.teacher_user_id || "");
+      const profileId = Number(row.teacher_profile_id || parseTeacherProfileIdFromKey(teacherKey) || 0);
+      if (profileId && !teacherKey.startsWith("tp:")) teacherKey = `tp:${profileId}`;
+      if (!teacherKey) continue;
+      await query(
+        `INSERT INTO staff_lesson_allocations
+          (institution_id, lesson_type, teacher_key, teacher_name, teacher_profile_id, grade, stream,
+           learning_area, day_of_week, slot_label, start_time, end_time, created_by_user_id)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        [
+          institutionId,
+          lessonType,
+          teacherKey,
+          cleanValue(row.teacher_name || ""),
+          profileId || null,
+          cleanValue(row.grade || ""),
+          cleanValue(row.stream || ""),
+          cleanValue(row.learning_area || ""),
+          cleanValue(row.day_of_week || "Monday"),
+          cleanValue(row.slot_label || ""),
+          cleanValue(row.start_time || ""),
+          cleanValue(row.end_time || ""),
+          String(req.user.id || "")
+        ]
+      );
+      saved += 1;
+    }
+    res.status(201).json({ message: `Saved ${saved} lesson allocation(s).`, count: saved });
+  })
+);
+
+app.delete(
+  "/api/staff/lesson-allocation",
+  auth,
+  enforceRole(LESSON_ALLOCATION_MANAGE_ROLES),
+  asyncHandler(async (req, res) => {
+    const institutionId = Number(req.user.institution_id);
+    const lessonType = cleanValue(req.query?.lesson_type || req.body?.lesson_type || "Normal") || "Normal";
+    const teacherKey = cleanValue(req.query?.teacher_key || req.body?.teacher_key || "");
+    const dayOfWeek = cleanValue(req.query?.day_of_week || req.body?.day_of_week || "");
+    const replaceAll = Boolean(req.query?.replace_all || req.body?.replace_all);
+    if (!teacherKey && !dayOfWeek && !replaceAll) {
+      return res.status(400).json({ error: "teacher_key, day_of_week, or replace_all is required." });
+    }
+    const deleted = await deleteLessonAllocationScope(query, institutionId, lessonType, {
+      teacher_key: teacherKey,
+      day_of_week: dayOfWeek,
+      teacher_profile_id: req.query?.teacher_profile_id || req.body?.teacher_profile_id,
+      teacher_name: req.query?.teacher_name || req.body?.teacher_name,
+      replace_all: replaceAll
+    }, {
+      archiveFn: archiveRecycleBinItem,
+      deletedByUserId: req.user.id,
+      deletedByRole: req.user.role,
+      recycleContext: buildRecycleContextFromRequest(req, {
+        description: "Lesson allocation deleted",
+        teacher_key: teacherKey,
+        day_of_week: dayOfWeek
+      })
+    });
+    if (!deleted) {
+      return res.status(404).json({
+        error: "No matching lesson allocations found to delete.",
+        ok: false,
+        deleted: 0
+      });
+    }
+    await auditLog(req.user, "DELETE_LESSON_ALLOCATION", "staff_lesson_allocations", null, {
+      deleted,
+      lesson_type: lessonType,
+      teacher_key: teacherKey,
+      day_of_week: dayOfWeek,
+      replace_all: replaceAll
+    });
+    res.json({ message: `Deleted ${deleted} lesson allocation(s).`, ok: true, deleted });
+  })
+);
+
+app.post(
+  "/api/staff/teacher-timetable/ai-auto-generate",
+  auth,
+  enforceRole([ROLES.SYSTEM_DEVELOPER, ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION]),
+  asyncHandler(async (req, res) => {
+    const institutionId = Number(req.user.institution_id);
+    const lessonType = cleanValue(req.body?.lesson_type || "Normal") || "Normal";
+    const gradeFilter = cleanValue(req.body?.grade || "");
+    const streamFilter = cleanValue(req.body?.stream || "");
+    const term = cleanValue(req.body?.term || "");
+    const allocRows = await query(
+      `SELECT * FROM staff_lesson_allocations WHERE institution_id = ? AND lesson_type = ?`,
+      [institutionId, lessonType]
+    ).catch(() => []);
+    let rows = allocRows;
+    if (gradeFilter) rows = rows.filter((r) => cleanValue(r.grade) === gradeFilter);
+    if (streamFilter) rows = rows.filter((r) => cleanValue(r.stream) === streamFilter);
+    if (!rows.length) {
+      return res.status(400).json({
+        error: "No lesson allocations found. Save lesson allocation matrix first, then generate."
+      });
+    }
+    const teacherMap = new Map();
+    for (const r of rows) {
+      let profileId = Number(r.teacher_profile_id || 0);
+      if (!profileId) {
+        const lookup = await query(
+          `SELECT id FROM teacher_profiles WHERE institution_id = ? AND full_name = ? LIMIT 1`,
+          [institutionId, cleanValue(r.teacher_name || r.teacher_key)]
+        );
+        profileId = Number(lookup[0]?.id || 0);
+      }
+      if (!profileId) continue;
+      const key = String(profileId);
+      if (!teacherMap.has(key)) {
+        teacherMap.set(key, {
+          teacher_profile_id: profileId,
+          teacher_name: cleanValue(r.teacher_name || r.teacher_key),
+          lessons: []
+        });
+      }
+      teacherMap.get(key).lessons.push({
+        grade: cleanValue(r.grade),
+        stream: cleanValue(r.stream),
+        learning_area: cleanValue(r.learning_area),
+        day_of_week: cleanValue(r.day_of_week || "Monday"),
+        start_time: cleanValue(r.start_time || "08:00"),
+        end_time: cleanValue(r.end_time || "08:40")
+      });
+    }
+    const entries = [...teacherMap.values()].map((t) => ({
+      teacher_profile_id: t.teacher_profile_id,
+      teacher_name: t.teacher_name,
+      timetable_category: lessonType,
+      term,
+      grade: gradeFilter,
+      stream: streamFilter,
+      lessons_per_week: t.lessons.length,
+      manual_lessons: t.lessons.map((l) => ({
+        day: l.day_of_week,
+        start_time: l.start_time,
+        end_time: l.end_time,
+        grade: l.grade,
+        stream: l.stream,
+        learning_area: l.learning_area
+      }))
+    }));
+    const generated = [];
+    for (const entry of entries) {
+      const teacherProfileId = Number(entry.teacher_profile_id || 0);
+      const teacherName = cleanValue(entry.teacher_name || "");
+      for (const manual of entry.manual_lessons || []) {
+        const day = cleanValue(manual.day) || "Monday";
+        const s = cleanValue(manual.start_time) || "08:00";
+        const e = cleanValue(manual.end_time) || "08:40";
+        const clash = await query(
+          `SELECT id FROM teacher_timetable
+           WHERE institution_id = ? AND teacher_profile_id = ? AND day_of_week = ? AND start_time = ?`,
+          [institutionId, teacherProfileId, day, s]
+        );
+        if (clash.length) continue;
+        const insert = await query(
+          `INSERT INTO teacher_timetable
+            (institution_id, teacher_profile_id, teacher_name, timetable_category, term, grade, stream, learning_area,
+             day_of_week, lesson_order, start_time, end_time, lessons_per_week, is_manual_time, generated_by_user_id)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?, ?, 1, ?)`,
+          [
+            institutionId,
+            teacherProfileId,
+            teacherName,
+            lessonType,
+            term,
+            cleanValue(manual.grade || entry.grade),
+            cleanValue(manual.stream || entry.stream),
+            cleanValue(manual.learning_area),
+            day,
+            s,
+            e,
+            entry.lessons_per_week,
+            String(req.user.id || "")
+          ]
+        );
+        generated.push({ id: insert.insertId, teacher_name: teacherName, day, start_time: s });
+      }
+    }
+    await auditLog(req.user, "AI_AUTO_GENERATE_TIMETABLE", "teacher_timetable", null, {
+      lesson_type: lessonType,
+      generated_count: generated.length
+    });
+    res.status(201).json({
+      message: `AI Auto Timetable generated ${generated.length} lesson slot(s) from allocation data.`,
+      lessons: generated,
+      rows: generated.length
+    });
   })
 );
 
@@ -6345,7 +10366,11 @@ app.patch(
     if (!statusScopeAllowed) {
       return res.status(403).json({ error: "You can only change user status within your assigned institution scope." });
     }
-    await query("UPDATE users SET is_active = ? WHERE id = ?", [Number(Boolean(is_active)), userId]);
+    await query("UPDATE users SET is_active = ? WHERE id = ? AND institution_id = ?", [
+      Number(Boolean(is_active)),
+      userId,
+      users[0].institution_id
+    ]);
     await auditLog(req.user, "CHANGE_USER_STATUS", "users", req.params.id, { is_active });
     res.json({ message: "User status updated." });
   })
@@ -6371,9 +10396,11 @@ app.patch(
     }
 
     const users = await query(
-      `SELECT id, institution_id, username, email, phone
-       FROM users
-       WHERE id = ?
+      `SELECT u.id, u.institution_id, u.username, u.email, u.phone, u.full_name, u.role,
+              i.institution_name, i.institution_code
+       FROM users u
+       LEFT JOIN institutions i ON i.id = u.institution_id
+       WHERE u.id = ?
        LIMIT 1`,
       [userId]
     );
@@ -6402,16 +10429,16 @@ app.patch(
     let credentialDispatch = null;
     if (autoGeneratePassword) {
       const account = users[0];
-      credentialDispatch = await dispatchCredentialNotice({
+      credentialDispatch = await dispatchImisWelcomeNotice({
         email: account.email,
         phone: account.phone,
-        subject: "IMIS Administrator Password Reset",
-        message: [
-          "Your institution administrator has reset your password.",
-          `Username: ${account.username}`,
-          `New Password: ${newPassword}`,
-          "Please log in and change this password immediately."
-        ].join("\n")
+        fullName: account.full_name,
+        institutionName: account.institution_name || "Institution",
+        institutionCode: account.institution_code || "—",
+        username: account.username,
+        temporaryPassword: newPassword,
+        role: account.role || "User",
+        mode: "password_reset"
       });
     }
 
@@ -6438,9 +10465,15 @@ app.delete(
     ROLES.SUPER_SYSTEM_DEVELOPER,
     ROLES.SYSTEM_DEVELOPER,
     ROLES.ADMIN,
-    ROLES.HEAD_OF_INSTITUTION
+    ROLES.HEAD_OF_INSTITUTION,
+    ROLES.HEAD_OF_INSTITUTION_2
   ]),
   asyncHandler(async (req, res) => {
+    if (!canActorDeletePeopleRecords(req.user)) {
+      return res.status(403).json({
+        error: "Not allowed. Only the Super System Developer, Principal/HOI, or HOI 2 may delete user accounts."
+      });
+    }
     const userId = Number(req.params.id);
     if (!userId) {
       return res.status(400).json({ error: "Valid user id is required." });
@@ -6465,7 +10498,10 @@ app.delete(
       });
     }
     // Verify the actor's password.
-    const actorRows = await query("SELECT password_hash FROM users WHERE id = ? LIMIT 1", [req.user.id]);
+    const actorRows = await query(
+      "SELECT password_hash FROM users WHERE id = ? AND institution_id = ? LIMIT 1",
+      [req.user.id, req.user.institution_id]
+    );
     if (!actorRows.length) return res.status(401).json({ error: "Auth context missing." });
     const passwordOk = await verifyPassword(passwordConfirm, actorRows[0].password_hash);
     if (!passwordOk) {
@@ -6514,12 +10550,14 @@ app.delete(
         reason: deletionReason
       })
     });
-    await query("DELETE FROM users WHERE id = ?", [userId]);
+    await deleteUserDependentRows(userId);
+    await query("DELETE FROM users WHERE id = ? AND institution_id = ?", [userId, targetUser.institution_id]);
     await auditLog(req.user, "DELETE_USER", "users", userId, {
       username: targetUser.username,
       role: targetUser.role,
+      institution_id: targetUser.institution_id,
       deletion_reason: deletionReason
-    });
+    }, { institutionId: targetUser.institution_id });
     res.json({ message: "User deleted successfully and archived to recycle bin." });
   })
 );
@@ -6700,6 +10738,14 @@ app.post(
     }
 
     const targetUser = users[0];
+    if (
+      isInstitutionScopedActor(targetUser.role) &&
+      isInstitutionForbiddenRightsKey(moduleKey)
+    ) {
+      return res.status(403).json({
+        error: "This module cannot be granted to institution users. It is reserved for the Super System Developer platform."
+      });
+    }
     const accessScopeAllowed = await hasInstitutionScopeAccess(req.user, targetUser.institution_id);
     if (!accessScopeAllowed) {
       return res.status(403).json({ error: "Cannot change module access for users outside your assigned institution scope." });
@@ -6760,23 +10806,28 @@ app.post(
         permission_key: cleanValue(item?.action_key || item?.permission_key || "ACCESS").toUpperCase(),
         can_access: parseTruthy(item?.can_access)
       }))
-      .filter((item) => item.module_key);
+      .filter((item) => item.module_key)
+      .filter((item) => {
+        if (!isInstitutionScopedActor(targetUser.role)) return true;
+        if (!Number(item.can_access)) return true;
+        return !isInstitutionForbiddenRightsKey(item.module_key);
+      });
     if (!normalizedEntries.length) {
       return res.status(400).json({ error: "No valid module access entries provided." });
     }
-    for (const entry of normalizedEntries) {
-      // eslint-disable-next-line no-await-in-loop
-      await query(
-        `INSERT INTO user_module_access_overrides
-          (institution_id, user_id, module_key, permission_key, can_access, created_by_user_id)
-         VALUES (?, ?, ?, ?, ?, ?)`,
-        [targetUser.institution_id, userId, entry.module_key, entry.permission_key, Number(entry.can_access), req.user.id]
-      );
-    }
-    await auditLog(req.user, "MODULE_ACCESS_BULK_OVERRIDE", "user_module_access_overrides", userId, {
-      entries: normalizedEntries.length
+    const bulkResult = await saveBulkModuleAccessOverrides({
+      targetUser,
+      actorUserId: req.user.id,
+      entries: normalizedEntries
     });
-    res.json({ message: "Module access matrix saved successfully.", user_id: userId, entries: normalizedEntries.length });
+    await auditLog(req.user, "MODULE_ACCESS_BULK_OVERRIDE", "user_module_access_overrides", userId, {
+      entries: bulkResult.saved
+    });
+    res.json({
+      message: "Module access matrix saved successfully.",
+      user_id: userId,
+      entries: bulkResult.saved
+    });
   })
 );
 
@@ -6829,15 +10880,18 @@ app.get(
     ROLES.SYSTEM_DEVELOPER,
     ROLES.SYSTEM_ADMINISTRATOR,
     ROLES.ADMIN,
-    ROLES.HEAD_OF_INSTITUTION
+    ROLES.HEAD_OF_INSTITUTION,
+    ROLES.HEAD_OF_INSTITUTION_2,
+    ROLES.DEPUTY_HEAD_OF_INSTITUTION,
+    ROLES.ICT_MANAGER
   ]),
   asyncHandler(async (req, res) => {
     const limit = parseBoundedInt(req.query?.limit, { fallback: 200, min: 1, max: 1000 });
     const institutionScope = canManageAcrossInstitutions(req.user)
       ? Number(req.query?.institution_id || 0)
       : req.user.institution_id;
-    const whereClause = institutionScope ? "WHERE a.institution_id = ?" : "";
-    const params = institutionScope ? [institutionScope] : [];
+    let whereClause = "";
+    let params = [];
     const auditColumns = await getExistingColumns("activity_logs", [
       "id",
       "institution_id",
@@ -6852,13 +10906,34 @@ app.get(
     const institutionColumns = await getExistingColumns("institutions", ["institution_code"]);
     const hasAuditDetails = auditColumns.includes("details_json");
     const hasInstitutionCode = institutionColumns.includes("institution_code");
+    let scopeCode = "";
+    let legacyJsonWhere = "";
+    let legacyJsonParams = [];
+    if (institutionScope) {
+      whereClause = "WHERE a.institution_id = ?";
+      params = [institutionScope];
+      if (hasInstitutionCode) {
+        const scopeRows = await query(`SELECT institution_code FROM institutions WHERE id = ? LIMIT 1`, [
+          institutionScope
+        ]);
+        scopeCode = cleanValue(scopeRows[0]?.institution_code || "").toUpperCase();
+      }
+      if (hasAuditDetails && scopeCode) {
+        legacyJsonWhere =
+          "WHERE a.institution_id IS NULL AND UPPER(JSON_UNQUOTE(JSON_EXTRACT(a.details_json, '$.institution_code'))) = ?";
+        legacyJsonParams = [scopeCode];
+      }
+    }
     const auditOrderBy = auditColumns.includes("id") ? "a.id DESC" : (auditColumns.includes("created_at") ? "a.created_at DESC" : "1 DESC");
     const hasCreatedAt = auditColumns.includes("created_at");
+    const actorUserColumns = await getExistingColumns("users", ["username", "full_name"]);
+    const hasActorUsername = actorUserColumns.includes("username");
     const safeAuditSelect = [
       auditColumns.includes("id") ? "a.id AS id" : "NULL AS id",
       auditColumns.includes("institution_id") ? "a.institution_id AS institution_id" : "NULL AS institution_id",
       hasInstitutionCode ? "i.institution_code AS joined_institution_code" : "NULL AS joined_institution_code",
       auditColumns.includes("actor_user_id") ? "a.actor_user_id AS actor_user_id" : "NULL AS actor_user_id",
+      hasActorUsername ? "u.username AS actor_username" : "NULL AS actor_username",
       auditColumns.includes("actor_role") ? "a.actor_role AS actor_role" : "NULL AS actor_role",
       auditColumns.includes("action") ? "a.action AS action" : "'UNKNOWN' AS action",
       auditColumns.includes("entity_name") ? "a.entity_name AS entity_name" : "NULL AS entity_name",
@@ -6866,21 +10941,48 @@ app.get(
       hasAuditDetails ? "a.details_json AS details_json" : "NULL AS details_json",
       auditColumns.includes("created_at") ? "a.created_at AS created_at" : "NOW() AS created_at"
     ];
-    const logs = await query(
-      `SELECT ${safeAuditSelect.join(", ")}
-       FROM activity_logs a
+    const auditFromJoin = `FROM activity_logs a
        LEFT JOIN institutions i ON i.id = a.institution_id
-       ${whereClause}
-       ORDER BY ${auditOrderBy}
-       LIMIT ${limit}`,
-      params
+       ${hasActorUsername ? "LEFT JOIN users u ON u.id = a.actor_user_id" : ""}`;
+    const recentIds = await fetchRecentActivityLogIds(query, {
+      institutionId: institutionScope || null,
+      limit,
+      orderBy: auditColumns.includes("id") ? "id" : "created_at"
+    });
+    let logs = await fetchActivityLogsByIds(
+      query,
+      recentIds,
+      safeAuditSelect.join(", "),
+      auditFromJoin
     );
+    if (legacyJsonWhere && logs.length < limit) {
+      const legacyIdRows = await query(
+        `SELECT a.id FROM activity_logs a ${legacyJsonWhere} LIMIT 50`,
+        legacyJsonParams
+      ).catch(() => []);
+      const seen = new Set(logs.map((row) => Number(row.id)));
+      const legacyIds = legacyIdRows
+        .map((row) => Number(row.id))
+        .filter((id) => id > 0 && !seen.has(id))
+        .slice(0, Math.max(0, limit - logs.length));
+      if (legacyIds.length) {
+        const legacyLogs = await fetchActivityLogsByIds(
+          query,
+          legacyIds,
+          safeAuditSelect.join(", "),
+          auditFromJoin
+        );
+        logs = [...logs, ...legacyLogs];
+        logs.sort((a, b) => Number(b.id || 0) - Number(a.id || 0));
+        logs = logs.slice(0, limit);
+      }
+    }
     const normalizedLogs = logs.map((row) => {
       const details = parseStoredJson(row.details_json) || {};
       return {
         ...row,
         institution_code: cleanValue(details.institution_code || row.joined_institution_code) || null,
-        username: cleanValue(details.username || details.user_name) || null,
+        username: cleanValue(details.username || details.user_name || row.actor_username) || null,
         password_correct: parseTruthy(details.password_correct),
         otp_correct: parseTruthy(details.otp_correct),
         ip_address: cleanValue(details.ip_address) || null,
@@ -6889,12 +10991,19 @@ app.get(
         login_time: normalizeDateTime(details.login_time || details.request_time) || normalizeDateTime(row.created_at),
         logout_time: normalizeDateTime(details.logout_time) || null,
         activity_done: cleanValue(details.activity_done || details.action_note || row.action) || row.action,
+        failure_reason:
+          cleanValue(details.failure_detail) ||
+          describeLoginFailureDetail(details.reason, details.field),
+        failure_field: cleanOptionalValue(details.field),
         details_json: details
       };
     });
     const filteredLogs = isSuperSystemDeveloperRole(req.user.role)
       ? normalizedLogs
-      : normalizedLogs.filter((row) => normalizeRole(row.actor_role) !== ROLES.SUPER_SYSTEM_DEVELOPER);
+      : excludePeerHoiActivityLogs(
+          normalizedLogs.filter((row) => normalizeRole(row.actor_role) !== ROLES.SUPER_SYSTEM_DEVELOPER),
+          await getPeerHoiUserIds(query, req.user.institution_id, req.user.id, req.user.role)
+        );
     const [failedLoginsRow] = await query(
       `SELECT COUNT(*) total
        FROM activity_logs a
@@ -6943,10 +11052,110 @@ app.get(
 );
 
 app.get(
+  "/api/system/performance",
+  auth,
+  enforceRole([ROLES.SUPER_SYSTEM_DEVELOPER, ROLES.SYSTEM_DEVELOPER]),
+  asyncHandler(async (req, res) => {
+    void req;
+    const started = Date.now();
+    const dbName = process.env.DB_NAME || "iims_school_system";
+    const [[dbStats]] = await query(
+      `SELECT
+        (SELECT COUNT(*) FROM information_schema.processlist WHERE db = ?) AS active_connections,
+        (SELECT VARIABLE_VALUE FROM information_schema.global_status WHERE VARIABLE_NAME = 'Slow_queries') AS slow_queries,
+        (SELECT VARIABLE_VALUE FROM information_schema.global_status WHERE VARIABLE_NAME = 'Threads_connected') AS threads_connected,
+        (SELECT VARIABLE_VALUE FROM information_schema.global_status WHERE VARIABLE_NAME = 'Threads_running') AS threads_running`,
+      [dbName]
+    ).catch(() => [{}]);
+    const tableSizes = await query(
+      `SELECT TABLE_NAME, TABLE_ROWS,
+        ROUND((DATA_LENGTH + INDEX_LENGTH) / 1024 / 1024, 2) AS size_mb
+       FROM information_schema.TABLES
+       WHERE TABLE_SCHEMA = DATABASE()
+       ORDER BY (DATA_LENGTH + INDEX_LENGTH) DESC
+       LIMIT 20`
+    ).catch(() => []);
+    const cpus = os.cpus();
+    const dbQueryTime = Date.now() - started;
+    const memUsedPct = Math.round(((os.totalmem() - os.freemem()) / os.totalmem()) * 100);
+    const recommendations = [];
+    if (memUsedPct > 85) {
+      recommendations.push({
+        level: "CRITICAL",
+        msg: `Memory at ${memUsedPct}% — consider upgrading VPS RAM or restarting PM2`
+      });
+    }
+    if (Number(dbStats?.threads_running || 0) > 20) {
+      recommendations.push({
+        level: "HIGH",
+        msg: `${dbStats.threads_running} DB threads running — possible query pile-up`
+      });
+    }
+    if (Number(dbStats?.active_connections || 0) > 100) {
+      recommendations.push({
+        level: "MEDIUM",
+        msg: `${dbStats.active_connections} DB connections active`
+      });
+    }
+    if (!recommendations.length) {
+      recommendations.push({ level: "OK", msg: "All systems operating within normal parameters" });
+    }
+    res.json({
+      timestamp: new Date().toISOString(),
+      system: {
+        uptime_hours: Math.round(process.uptime() / 3600),
+        node_version: process.version,
+        platform: os.platform(),
+        hostname: os.hostname()
+      },
+      cpu: {
+        cores: cpus.length,
+        load_avg_1m: Number(os.loadavg()[0].toFixed(2)),
+        load_avg_5m: Number(os.loadavg()[1].toFixed(2))
+      },
+      memory: {
+        total_mb: Math.round(os.totalmem() / 1048576),
+        free_mb: Math.round(os.freemem() / 1048576),
+        used_pct: memUsedPct,
+        process_mb: Math.round(process.memoryUsage().heapUsed / 1048576)
+      },
+      database: {
+        ...dbStats,
+        query_time_ms: dbQueryTime,
+        status: dbQueryTime < 100 ? "FAST" : dbQueryTime < 500 ? "OK" : "SLOW"
+      },
+      cache: getCacheStats(),
+      table_sizes: tableSizes,
+      recommendations
+    });
+  })
+);
+
+app.post(
+  "/api/system/staff-profiles/sync-from-registry",
+  auth,
+  enforceModuleAccess(MODULE_KEYS.INSTITUTIONS_USERS_REGISTRY),
+  asyncHandler(async (req, res) => {
+    const institutionId = Number(req.body?.institution_id || req.user?.institution_id || 0);
+    if (!institutionId) {
+      return res.status(400).json({ error: "institution_id is required." });
+    }
+    const scopeError = await assertInstitutionScopeAccess(
+      req,
+      institutionId,
+      "You can only sync staff profiles within your institution."
+    );
+    if (scopeError) return res.status(scopeError.status).json({ error: scopeError.error });
+    const result = await syncAllProfilesFromUserRegistry(query, institutionId);
+    res.json({ ok: true, ...result, message: `Synced ${result.synced || 0} staff profile(s) from user registry.` });
+  })
+);
+
+app.get(
   "/api/system/registry",
   auth,
   enforceModuleAccess(MODULE_KEYS.INSTITUTIONS_USERS_REGISTRY),
-  enforceRole([ROLES.SUPER_SYSTEM_DEVELOPER, ROLES.SYSTEM_DEVELOPER, ROLES.SYSTEM_ADMINISTRATOR, ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION]),
+  enforceRole([ROLES.SUPER_SYSTEM_DEVELOPER, ROLES.SYSTEM_DEVELOPER, ROLES.SYSTEM_ADMINISTRATOR, ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION, ROLES.ICT_MANAGER, ROLES.MOD, ROLES.TSC]),
   asyncHandler(async (req, res) => {
     const scopedInstitutions = await loadInstitutionScopeOptions(req.user);
     const includeInstitutionRegistry = scopedInstitutions.length > 0;
@@ -6963,6 +11172,7 @@ app.get(
       "town",
       "institution_type",
       "institution_level",
+      "category",
       "email",
       "phone",
       "is_active",
@@ -6981,18 +11191,35 @@ app.get(
       )
       : [];
     const placeholders = scopedInstitutionIds.map(() => "?").join(", ");
-    const users = scopedInstitutionIds.length
+    const canSeeAllUsers = canManageAcrossInstitutions(req.user);
+    let users = scopedInstitutionIds.length
       ? await query(
-        `SELECT u.id, u.institution_id, u.full_name, u.username, u.role, u.email, u.phone, u.is_active, u.created_at,
-                i.institution_name, i.institution_code
+        `SELECT u.id, u.institution_id, u.full_name, u.username, u.role, u.email, u.phone, u.is_active, u.is_suspended,
+                u.institution_user_serial, u.created_at,
+                i.institution_name, i.institution_code, i.county, i.category, i.institution_level
          FROM users u
-         INNER JOIN institutions i ON i.id = u.institution_id
+         LEFT JOIN institutions i ON i.id = u.institution_id
          WHERE u.institution_id IN (${placeholders})
            AND ( ? = 1 OR u.role NOT IN (?, ?))
-         ORDER BY u.id DESC`,
-        [...scopedInstitutionIds, Number(canManageAcrossInstitutions(req.user)), ROLES.SUPER_SYSTEM_DEVELOPER, ROLES.SYSTEM_DEVELOPER]
+         ORDER BY COALESCE(u.institution_user_serial, 999999) ASC, u.full_name ASC, u.username ASC, u.id ASC`,
+        [...scopedInstitutionIds, Number(canSeeAllUsers), ROLES.SUPER_SYSTEM_DEVELOPER, ROLES.SYSTEM_DEVELOPER]
       )
       : [];
+    if (canSeeAllUsers) {
+      const platformUsers = await query(
+        `SELECT u.id, u.institution_id, u.full_name, u.username, u.role, u.email, u.phone, u.is_active, u.is_suspended,
+                u.institution_user_serial, u.created_at,
+                i.institution_name, i.institution_code, i.county, i.category, i.institution_level
+         FROM users u
+         LEFT JOIN institutions i ON i.id = u.institution_id
+         WHERE u.role IN (?, ?)
+         ORDER BY COALESCE(u.institution_user_serial, 999999) ASC, u.full_name ASC, u.username ASC, u.id ASC`,
+        [ROLES.SUPER_SYSTEM_DEVELOPER, ROLES.SYSTEM_DEVELOPER]
+      );
+      const merged = new Map(users.map((row) => [Number(row.id), row]));
+      platformUsers.forEach((row) => merged.set(Number(row.id), row));
+      users = Array.from(merged.values());
+    }
     res.json({
       include_institution_registry: includeInstitutionRegistry,
       institutions,
@@ -7103,9 +11330,24 @@ app.delete(
   asyncHandler(async (req, res) => {
     const id = Number(req.params.id || 0);
     if (!id) return res.status(400).json({ error: "Valid document id is required." });
-    const result = await query("DELETE FROM institution_documents WHERE id = ?", [id]);
+    const rows = await query(
+      "SELECT id, institution_id FROM institution_documents WHERE id = ? LIMIT 1",
+      [id]
+    );
+    if (!rows.length) return res.status(404).json({ error: "Institution document not found." });
+    const docInstitutionId = Number(rows[0].institution_id || 0);
+    const actorInstitutionId = Number(req.user?.institution_id || 0);
+    if (docInstitutionId && actorInstitutionId && docInstitutionId !== actorInstitutionId) {
+      return res.status(403).json({ error: "Document is outside your institution scope." });
+    }
+    const result = await query(
+      "DELETE FROM institution_documents WHERE id = ? AND institution_id = ?",
+      [id, docInstitutionId || actorInstitutionId]
+    );
     if (!result.affectedRows) return res.status(404).json({ error: "Institution document not found." });
-    await auditLog(req.user, "DELETE_INSTITUTION_DOCUMENT", "institution_documents", id, {});
+    await auditLog(req.user, "DELETE_INSTITUTION_DOCUMENT", "institution_documents", id, {
+      institution_id: docInstitutionId || actorInstitutionId
+    });
     res.json({ message: "Institution document removed." });
   })
 );
@@ -7291,24 +11533,17 @@ app.patch(
            WHERE id = ?`,
           [passwordHash, PASSWORD_ROTATION_DAYS, Number(user.id || 0)]
         );
-        const message = [
-          "WELCOME TO IMIS SYSTEM FOR BASIC EDUCATION LEARNING INSTITUTIONS.",
-          `Institution: ${nextInstitutionName || "Institution"}`,
-          `Institution Code: ${existingInstitution.institution_code || "-"}`,
-          `Username: ${user.username || "-"}`,
-          `Temporary Password: ${generatedPassword}`,
-          `Role: ${user.role || "-"}`,
-          `Institution Contact Email: ${nextInstitutionEmail || "-"}`,
-          `Institution Contact Phone: ${nextInstitutionPhone || "-"}`,
-          "",
-          "Please sign in and change this password immediately."
-        ].join("\n");
         // eslint-disable-next-line no-await-in-loop
-        await dispatchCredentialNotice({
+        await dispatchImisWelcomeNotice({
           email: cleanOptionalValue(user.email),
           phone: cleanOptionalValue(user.phone),
-          subject: "IMIS Updated Institution Welcome Credentials",
-          message
+          fullName: user.full_name,
+          institutionName: nextInstitutionName || "Institution",
+          institutionCode: existingInstitution.institution_code || "—",
+          username: user.username || "—",
+          temporaryPassword: generatedPassword,
+          role: user.role || "User",
+          mode: "welcome"
         });
         usersNotified += 1;
       }
@@ -7491,15 +11726,18 @@ app.get(
   "/api/system/registry/users/:id/view",
   auth,
   enforceModuleAccess(MODULE_KEYS.INSTITUTIONS_USERS_REGISTRY),
-  enforceRole([ROLES.SUPER_SYSTEM_DEVELOPER, ROLES.SYSTEM_DEVELOPER, ROLES.SYSTEM_ADMINISTRATOR, ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION]),
+  enforceRole([ROLES.SUPER_SYSTEM_DEVELOPER, ROLES.SYSTEM_DEVELOPER, ROLES.SYSTEM_ADMINISTRATOR, ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION, ROLES.HEAD_OF_INSTITUTION_2, ROLES.DEPUTY_HEAD_OF_INSTITUTION]),
   asyncHandler(async (req, res) => {
     const userId = Number(req.params.id);
     if (!userId) return res.status(400).json({ error: "Valid user id is required." });
     const rows = await query(
-      `SELECT id, institution_id, full_name, username, role, email, phone, is_active, is_suspended,
-              status_reason, suspended_reason, created_at
-       FROM users
-       WHERE id = ?
+      `SELECT u.id, u.institution_id, u.full_name, u.username, u.role, u.email, u.phone, u.is_active, u.is_suspended,
+              u.assigned_grade, u.assigned_stream, u.institution_user_serial,
+              u.status_reason, u.suspended_reason, u.created_at,
+              i.institution_name, i.institution_code
+       FROM users u
+       LEFT JOIN institutions i ON i.id = u.institution_id
+       WHERE u.id = ?
        LIMIT 1`,
       [userId]
     );
@@ -7517,7 +11755,7 @@ app.patch(
   "/api/system/registry/users/:id",
   auth,
   enforceModuleAccess(MODULE_KEYS.INSTITUTIONS_USERS_REGISTRY),
-  enforceRole([ROLES.SUPER_SYSTEM_DEVELOPER, ROLES.SYSTEM_DEVELOPER, ROLES.SYSTEM_ADMINISTRATOR, ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION]),
+  enforceRole([ROLES.SUPER_SYSTEM_DEVELOPER, ROLES.SYSTEM_DEVELOPER, ROLES.SYSTEM_ADMINISTRATOR, ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION, ROLES.HEAD_OF_INSTITUTION_2, ROLES.DEPUTY_HEAD_OF_INSTITUTION]),
   asyncHandler(async (req, res) => {
     const userId = Number(req.params.id);
     if (!userId) return res.status(400).json({ error: "Valid user id is required." });
@@ -7598,21 +11836,16 @@ app.patch(
       );
       const institutionName = cleanValue(institutionRows[0]?.institution_name || "-");
       const institutionCode = cleanValue(institutionRows[0]?.institution_code || "-");
-      credentialDispatch = await dispatchCredentialNotice({
+      credentialDispatch = await dispatchImisWelcomeNotice({
         email: nextEmail,
         phone: nextPhone,
-        subject: "IMIS Updated Welcome Credentials",
-        message: [
-          "Your profile details were updated in IMIS.",
-          `Institution: ${institutionName}`,
-          `Institution Code: ${institutionCode}`,
-          `Username: ${username || user.username || "-"}`,
-          `Temporary Password: ${generatedPassword}`,
-          `Role: ${user.role || "-"}`,
-          `Name: ${nextName || "-"}`,
-          "",
-          "Use the new password and change it immediately at first login."
-        ].join("\n")
+        fullName: nextName || user.full_name,
+        institutionName,
+        institutionCode,
+        username: username || user.username || "—",
+        temporaryPassword: generatedPassword,
+        role: user.role || "User",
+        mode: "password_reset"
       });
     } else {
       await query(
@@ -7625,19 +11858,41 @@ app.patch(
         [full_name, username, email, phone, userId]
       );
     }
+    let staffIdentitySync = null;
+    const identityTouched =
+      (full_name !== null && cleanValue(full_name) !== cleanValue(user.full_name)) ||
+      (email !== null && cleanValue(email) !== cleanValue(user.email)) ||
+      (phone !== null && cleanValue(phone) !== cleanValue(user.phone));
+    if (identityTouched) {
+      staffIdentitySync = await syncFromUserRegistry(query, user.institution_id, {
+        userId,
+        previous: {
+          full_name: user.full_name,
+          email: user.email,
+          phone: user.phone
+        },
+        updates: {
+          full_name: nextName,
+          email: nextEmail,
+          phone: nextPhone
+        }
+      }).catch(() => ({ synced: false, reason: "sync_failed" }));
+    }
     await auditLog(req.user, "UPDATE_REGISTRY_USER", "users", userId, {
       username,
       full_name,
       email,
       phone,
       details_changed: detailsChanged,
-      fresh_welcome_dispatched: detailsChanged
+      fresh_welcome_dispatched: detailsChanged,
+      staff_identity_sync: staffIdentitySync
     });
     res.json({
       message: "User saved successfully.",
       fresh_welcome_dispatched: detailsChanged,
       generated_password: canManageAcrossInstitutions(req.user) ? generatedPassword : null,
-      credential_dispatch: credentialDispatch
+      credential_dispatch: credentialDispatch,
+      staff_identity_sync: staffIdentitySync
     });
   })
 );
@@ -7646,7 +11901,7 @@ app.patch(
   "/api/system/registry/users/:id/status",
   auth,
   enforceModuleAccess(MODULE_KEYS.INSTITUTIONS_USERS_REGISTRY),
-  enforceRole([ROLES.SUPER_SYSTEM_DEVELOPER, ROLES.SYSTEM_DEVELOPER, ROLES.SYSTEM_ADMINISTRATOR, ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION]),
+  enforceRole([ROLES.SUPER_SYSTEM_DEVELOPER, ROLES.SYSTEM_DEVELOPER, ROLES.SYSTEM_ADMINISTRATOR, ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION, ROLES.HEAD_OF_INSTITUTION_2, ROLES.DEPUTY_HEAD_OF_INSTITUTION]),
   asyncHandler(async (req, res) => {
     const userId = Number(req.params.id);
     if (!userId) return res.status(400).json({ error: "Valid user id is required." });
@@ -7711,15 +11966,41 @@ app.get(
   "/api/system/recycle-bin",
   auth,
   enforceModuleAccess(MODULE_KEYS.RECYCLE_BIN),
-  enforceRole([ROLES.SUPER_SYSTEM_DEVELOPER, ROLES.SYSTEM_DEVELOPER, ROLES.SYSTEM_ADMINISTRATOR, ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION]),
+  enforceRole([
+    ROLES.SUPER_SYSTEM_DEVELOPER,
+    ROLES.SYSTEM_DEVELOPER,
+    ROLES.SYSTEM_ADMINISTRATOR,
+    ROLES.ADMIN,
+    ROLES.HEAD_OF_INSTITUTION,
+    ROLES.HEAD_OF_INSTITUTION_2,
+    ROLES.ICT_MANAGER,
+    ROLES.DEPUTY_HEAD_OF_INSTITUTION
+  ]),
   asyncHandler(async (req, res) => {
     await purgeExpiredRecycleBinItems();
     await normalizeLegacyRecycleBinVisibility();
     const limit = parseBoundedInt(req.query?.limit, { fallback: 200, min: 1, max: 1000 });
     const statusFilter = cleanValue(req.query?.status).toUpperCase();
     const visibilityScope = determineRecycleVisibilityScope(req.user);
-    const requestedScope = Number(req.query?.institution_id || 0) || null;
+    const scopeParam = cleanValue(req.query?.scope).toLowerCase();
+    const requestedScope =
+      Number(req.query?.institution_id || 0) ||
+      (scopeParam === "institution" ? Number(req.user?.institution_id || 0) : 0) ||
+      null;
     const institutionScopeWhenGlobal = visibilityScope.includeAllInstitutions ? requestedScope : null;
+
+    if (!visibilityScope.includeAllInstitutions && visibilityScope.scopeInstitutionId) {
+      await backfillRecycleBinFromDeleteLogs(query, archiveRecycleBinItem, {
+        institutionId: visibilityScope.scopeInstitutionId
+      });
+    } else if (institutionScopeWhenGlobal) {
+      await backfillRecycleBinFromDeleteLogs(query, archiveRecycleBinItem, {
+        institutionId: institutionScopeWhenGlobal
+      });
+    } else if (visibilityScope.includeAllInstitutions && !institutionScopeWhenGlobal) {
+      await backfillAllInstitutionsRecycleBin(query, archiveRecycleBinItem, { limit: 500 });
+    }
+
     let sql = `SELECT id, institution_id, entity_name, entity_id, archived_payload_json, deleted_by_user_id, deleted_at,
                       restored_at, restored_by_user_id, permanently_deleted_at, permanently_deleted_by_user_id,
                       status, hidden_for_roles_json
@@ -7736,7 +12017,8 @@ app.get(
       if (!scopedId) {
         return res.json({
           items: [],
-          retention_years: RECYCLE_BIN_RETENTION_YEARS,
+          retention_years: INSTITUTION_RECYCLE_RETENTION_YEARS,
+          enterprise_retention_years: ENTERPRISE_RECYCLE_RETENTION_YEARS,
           recycle_scope_notice: "Recycle bin scoped to institution, but no institution id is linked to your user."
         });
       }
@@ -7744,45 +12026,32 @@ app.get(
       params.push(scopedId);
     }
     if (statusFilter) {
-      sql += " AND status = ?";
-      params.push(statusFilter);
+      if (statusFilter === "TRASHED" && isAnySystemDeveloperRole(req.user.role)) {
+        sql += " AND status IN ('TRASHED', 'DELETED', 'ARCHIVED_RETAINED')";
+      } else {
+        sql += " AND status = ?";
+        params.push(statusFilter);
+      }
     }
     sql += ` ORDER BY id DESC LIMIT ${limit}`;
     const rows = await query(sql, params);
-    const normalizedRows = rows
-      .filter((row) => !roleHiddenFromItem(req.user.role, row))
-      .filter((row) => shouldRecycleBinEntryExposeDeleterViewer(req.user.role, row))
-      .map((row) => {
-        const payload = parseStoredJson(row.archived_payload_json) || {};
-        const recycleMeta = parseArchivedRecycleMeta(row.archived_payload_json);
-        return {
-          ...row,
-          deleted_by_name:
-            cleanValue(recycleMeta.deleted_by_full_name) ||
-            cleanValue(payload.deleted_by_name) ||
-            null,
-          deleted_by_username:
-            cleanValue(recycleMeta.deleted_by_username) ||
-            cleanValue(payload.deleted_by_username) ||
-            null,
-          deleted_ip_address:
-            cleanValue(recycleMeta.deleted_ip_address) ||
-            cleanValue(payload.deleted_ip_address) ||
-            null,
-          deleted_machine_name:
-            cleanValue(recycleMeta.deleted_machine_name) ||
-            cleanValue(payload.deleted_machine_name) ||
-            null,
-          delete_description:
-            cleanValue(recycleMeta.description) ||
-            cleanValue(payload.description) ||
-            cleanValue(payload.entity_description) ||
-            null
-        };
-      });
+    const peerIds = isSuperSystemDeveloperRole(req.user.role)
+      ? []
+      : await getPeerHoiUserIds(query, req.user.institution_id, req.user.id, req.user.role);
+    const filteredRows = excludePeerHoiRecycleItems(rows, peerIds, req.user.id);
+    const normalizedRows = filterRecycleRowsForActor(req.user.role, filteredRows, {
+      roleHiddenFromItem,
+      shouldRecycleBinEntryExposeDeleterViewer,
+      isAnySystemDeveloperRole
+    }).map((row) => normalizeRecycleListRow(row, parseArchivedRecycleMeta));
     res.json({
       items: normalizedRows,
-      retention_years: RECYCLE_BIN_RETENTION_YEARS
+      retention_years: isAnySystemDeveloperRole(req.user.role)
+        ? ENTERPRISE_RECYCLE_RETENTION_YEARS
+        : INSTITUTION_RECYCLE_RETENTION_YEARS,
+      institution_retention_years: INSTITUTION_RECYCLE_RETENTION_YEARS,
+      enterprise_retention_years: ENTERPRISE_RECYCLE_RETENTION_YEARS,
+      data_retention_policy: "Records are never auto-destroyed; institution visibility minimum 5 years, SSD archive minimum 15 years."
     });
   })
 );
@@ -7791,7 +12060,15 @@ app.post(
   "/api/system/recycle-bin/:id/restore",
   auth,
   enforceModuleAccess(MODULE_KEYS.RECYCLE_BIN),
-  enforceRole([ROLES.SUPER_SYSTEM_DEVELOPER, ROLES.SYSTEM_DEVELOPER, ROLES.SYSTEM_ADMINISTRATOR, ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION]),
+  enforceRole([
+    ROLES.SUPER_SYSTEM_DEVELOPER,
+    ROLES.SYSTEM_DEVELOPER,
+    ROLES.SYSTEM_ADMINISTRATOR,
+    ROLES.ADMIN,
+    ROLES.HEAD_OF_INSTITUTION,
+    ROLES.ICT_MANAGER,
+    ROLES.DEPUTY_HEAD_OF_INSTITUTION
+  ]),
   enforcePermission(PERMISSIONS.UPDATE),
   asyncHandler(async (req, res) => {
     const recycleId = Number(req.params.id);
@@ -7817,7 +12094,7 @@ app.post(
     if (cleanValue(item.status).toUpperCase() !== "TRASHED") {
       return res.status(409).json({ error: "Only trashed items can be restored." });
     }
-    const entityName = cleanValue(item.entity_name);
+    const entityName = resolveRecycleRestoreTable(item.entity_name);
     if (!isSafeTableIdentifier(entityName)) {
       return res.status(400).json({ error: "Stored entity cannot be restored safely." });
     }
@@ -7829,16 +12106,32 @@ app.post(
     if (!payload || typeof payload !== "object") {
       return res.status(400).json({ error: "Archived payload is invalid and cannot be restored." });
     }
-    const insertPayload = columns.reduce((acc, column) => {
-      if (Object.prototype.hasOwnProperty.call(payload, column)) {
-        acc[column] = payload[column];
-      }
-      return acc;
-    }, {});
+    const insertPayload = await prepareRecycleInsertPayload(payload, entityName);
     if (!Object.keys(insertPayload).length) {
-      return res.status(400).json({ error: "No matching columns found for restoration." });
+      const backfilled = payload?.__recycle_meta?.backfilled;
+      if (backfilled) {
+        return res.status(422).json({
+          error: "This item was rebuilt from audit logs only and does not contain the full deleted record. It cannot be restored automatically. Records deleted after the archive fix include a full snapshot and can be restored."
+        });
+      }
+      return res.status(400).json({
+        error: "No matching columns found for restoration.",
+        hint: "The archived payload does not match the current database table. Contact ICT if this item was deleted before the recycle-bin fix."
+      });
     }
     const restoredRecordId = Number(insertPayload.id || item.entity_id || 0);
+    if (entityName === "exam_batch_numbers" && insertPayload.batch_number) {
+      const instId = Number(insertPayload.institution_id || item.institution_id || 0);
+      const dup = await query(
+        `SELECT id FROM exam_batch_numbers WHERE institution_id = ? AND batch_number = ? LIMIT 1`,
+        [instId, insertPayload.batch_number]
+      );
+      if (dup.length) {
+        return res.status(409).json({
+          error: `Batch ${insertPayload.batch_number} already exists (id ${dup[0].id}). Open Batch Number Database to confirm it is active.`
+        });
+      }
+    }
     if (restoredRecordId) {
       const existing = await query(`SELECT id FROM ${entityName} WHERE id = ? LIMIT 1`, [restoredRecordId]);
       if (existing.length) {
@@ -7877,9 +12170,21 @@ app.delete(
   "/api/system/recycle-bin/:id",
   auth,
   enforceModuleAccess(MODULE_KEYS.RECYCLE_BIN),
-  enforceRole([ROLES.SUPER_SYSTEM_DEVELOPER, ROLES.SYSTEM_DEVELOPER, ROLES.SYSTEM_ADMINISTRATOR, ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION]),
+  enforceRole([
+    ROLES.SUPER_SYSTEM_DEVELOPER,
+    ROLES.SYSTEM_DEVELOPER,
+    ROLES.SYSTEM_ADMINISTRATOR,
+    ROLES.ADMIN,
+    ROLES.HEAD_OF_INSTITUTION,
+    ROLES.ICT_MANAGER
+  ]),
   enforcePermission(PERMISSIONS.DELETE),
   asyncHandler(async (req, res) => {
+    if (!canActorDeleteAnyRecords(req.user)) {
+      return res.status(403).json({
+        error: "Deputy Principal/HOI cannot permanently delete recycle bin items."
+      });
+    }
     const recycleId = Number(req.params.id);
     if (!recycleId) return res.status(400).json({ error: "Valid recycle bin item id is required." });
     const rows = await query(
@@ -10505,7 +14810,16 @@ const moduleConfigs = [
       "form_name",
       "stream"
     ],
-    allowedRoles: [ROLES.SUPER_SYSTEM_DEVELOPER, ROLES.SYSTEM_DEVELOPER, ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION, ROLES.TEACHER],
+    allowedRoles: [
+      ROLES.SUPER_SYSTEM_DEVELOPER,
+      ROLES.SYSTEM_DEVELOPER,
+      ROLES.ADMIN,
+      ROLES.HEAD_OF_INSTITUTION,
+      ROLES.HEAD_OF_INSTITUTION_2,
+      ROLES.DEPUTY_HEAD_OF_INSTITUTION,
+      ROLES.TEACHER,
+      ROLES.CLASS_TEACHER
+    ],
     fields: [
       "full_name",
       "first_name",
@@ -10569,7 +14883,7 @@ const moduleConfigs = [
     table: "teacher_profiles",
     moduleKey: MODULE_KEYS.MANAGEMENT_TEACHERS,
     searchFields: ["full_name", "id_number", "tsc_number", "phone_number", "employment_status", "leave_status", "accountability_status"],
-    allowedRoles: [ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION],
+    allowedRoles: [ROLES.SUPER_SYSTEM_DEVELOPER, ROLES.SYSTEM_DEVELOPER, ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION, ROLES.HEAD_OF_INSTITUTION_2],
     fields: [
       "full_name",
       "tsc_number",
@@ -10597,7 +14911,7 @@ const moduleConfigs = [
     table: "non_teaching_staff_profiles",
     moduleKey: MODULE_KEYS.MANAGEMENT_NON_TEACHING,
     searchFields: ["full_name", "staff_number", "id_number", "position_department"],
-    allowedRoles: [ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION],
+    allowedRoles: [ROLES.SUPER_SYSTEM_DEVELOPER, ROLES.SYSTEM_DEVELOPER, ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION],
     fields: [
       "full_name",
       "staff_number",
@@ -10621,7 +14935,7 @@ const moduleConfigs = [
     table: "service_provider_profiles",
     moduleKey: MODULE_KEYS.MANAGEMENT_SERVICE_PROVIDERS,
     searchFields: ["full_name", "company_name", "service_rendered", "id_number"],
-    allowedRoles: [ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION],
+    allowedRoles: [ROLES.SUPER_SYSTEM_DEVELOPER, ROLES.SYSTEM_DEVELOPER, ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION],
     fields: [
       "full_name",
       "company_name",
@@ -10644,11 +14958,50 @@ const moduleConfigs = [
     route: "/api/management/bom",
     table: "bom_profiles",
     moduleKey: MODULE_KEYS.MANAGEMENT_BOM,
-    searchFields: ["full_name", "id_number"],
-    allowedRoles: [ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION],
+    searchFields: ["full_name", "id_number", "position"],
+    allowedRoles: [ROLES.SUPER_SYSTEM_DEVELOPER, ROLES.SYSTEM_DEVELOPER, ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION],
     fields: [
       "full_name",
       "id_number",
+      "position",
+      "postal_address",
+      "town",
+      "postal_code",
+      "phone_number",
+      "email_address",
+      "passport_photo_path",
+      "employment_status"
+    ]
+  },
+  {
+    route: "/api/management/pa",
+    table: "pa_profiles",
+    moduleKey: MODULE_KEYS.MANAGEMENT_PA,
+    searchFields: ["full_name", "id_number", "position"],
+    allowedRoles: [ROLES.SUPER_SYSTEM_DEVELOPER, ROLES.SYSTEM_DEVELOPER, ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION],
+    fields: [
+      "full_name",
+      "id_number",
+      "position",
+      "postal_address",
+      "town",
+      "postal_code",
+      "phone_number",
+      "email_address",
+      "passport_photo_path",
+      "employment_status"
+    ]
+  },
+  {
+    route: "/api/management/sponsors",
+    table: "sponsor_profiles",
+    moduleKey: MODULE_KEYS.MANAGEMENT_SPONSORS,
+    searchFields: ["full_name", "id_number", "organisation_name"],
+    allowedRoles: [ROLES.SUPER_SYSTEM_DEVELOPER, ROLES.SYSTEM_DEVELOPER, ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION],
+    fields: [
+      "full_name",
+      "id_number",
+      "organisation_name",
       "postal_address",
       "town",
       "postal_code",
@@ -10707,7 +15060,13 @@ const moduleConfigs = [
     table: "academic_exams",
     moduleKey: MODULE_KEYS.ACADEMIC_EXAMS,
     searchFields: ["title", "grade", "subject", "strand", "sub_strand"],
-    allowedRoles: [ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION, ROLES.TEACHER],
+    allowedRoles: [
+      ROLES.ADMIN,
+      ROLES.HEAD_OF_INSTITUTION,
+      ROLES.DIRECTOR_OF_STUDIES,
+      ROLES.EXAMINATION_OFFICER,
+      ROLES.TEACHER
+    ],
     fields: [
       "title",
       "grade",
@@ -10742,6 +15101,8 @@ const moduleConfigs = [
       ROLES.SYSTEM_DEVELOPER,
       ROLES.ADMIN,
       ROLES.HEAD_OF_INSTITUTION,
+      ROLES.DIRECTOR_OF_STUDIES,
+      ROLES.EXAMINATION_OFFICER,
       ROLES.TEACHER,
       ROLES.BOM
     ],
@@ -10792,7 +15153,7 @@ const moduleConfigs = [
     table: "hr_recruitment_records",
     moduleKey: MODULE_KEYS.HR_RECRUITMENT,
     searchFields: ["record_type", "position_name", "candidate_name", "terms_of_service"],
-    allowedRoles: [ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION],
+    allowedRoles: [ROLES.SUPER_SYSTEM_DEVELOPER, ROLES.SYSTEM_DEVELOPER, ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION],
     fields: [
       "record_type",
       "position_name",
@@ -10812,7 +15173,7 @@ const moduleConfigs = [
     table: "finance_fee_structures",
     moduleKey: MODULE_KEYS.FINANCE_FEE_STRUCTURE,
     searchFields: ["grade", "stream", "term", "year"],
-    allowedRoles: [ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION],
+    allowedRoles: [ROLES.SUPER_SYSTEM_DEVELOPER, ROLES.SYSTEM_DEVELOPER, ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION],
     fields: ["grade", "stream", "term", "year", "amount_required", "description"]
   },
   {
@@ -10919,7 +15280,7 @@ const moduleConfigs = [
     table: "communication_messages",
     moduleKey: MODULE_KEYS.COMMUNICATION_MESSAGES,
     searchFields: ["message_type", "recipient_role", "recipient_contact", "status"],
-    allowedRoles: [ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION],
+    allowedRoles: [ROLES.SUPER_SYSTEM_DEVELOPER, ROLES.SYSTEM_DEVELOPER, ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION],
     fields: [
       "message_type",
       "recipient_role",
@@ -10934,7 +15295,7 @@ const moduleConfigs = [
     table: "communication_announcements",
     moduleKey: MODULE_KEYS.COMMUNICATION_ANNOUNCEMENTS,
     searchFields: ["title", "message", "audience"],
-    allowedRoles: [ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION],
+    allowedRoles: [ROLES.SUPER_SYSTEM_DEVELOPER, ROLES.SYSTEM_DEVELOPER, ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION],
     fields: ["title", "message", "audience", "start_date", "end_date"]
   },
   {
@@ -11048,16 +15409,67 @@ moduleConfigs.forEach((config) => {
     enforcePermission(PERMISSIONS.VIEW),
     asyncHandler(async (req, res) => {
       const scopedFilter = getScopedFilter(config, req.user);
-      const rows = await getPaginatedRows({
+      const exportInstitutionId = resolveActorInstitutionId(req);
+      const crossScope = canManageAcrossInstitutions(req.user);
+      const listInstitutionId = crossScope ? exportInstitutionId : req.user.institution_id;
+      if (
+        listInstitutionId
+        && (config.table === "teacher_profiles" || config.table === "non_teaching_staff_profiles")
+      ) {
+        const orphanUsers = await query(
+          `SELECT u.id, u.full_name, u.email, u.phone, u.role
+           FROM users u
+           LEFT JOIN teacher_profiles tp ON tp.institution_id = u.institution_id AND tp.user_id = u.id
+           LEFT JOIN non_teaching_staff_profiles nt ON nt.institution_id = u.institution_id AND nt.user_id = u.id
+           WHERE u.institution_id = ?
+             AND u.is_active = 1
+             AND tp.id IS NULL
+             AND nt.id IS NULL
+             AND u.role NOT IN (?, ?, ?, ?, ?, ?)
+           ORDER BY u.id DESC
+           LIMIT 25`,
+          [
+            listInstitutionId,
+            ROLES.SUPER_SYSTEM_DEVELOPER,
+            ROLES.SYSTEM_DEVELOPER,
+            ROLES.SYSTEM_ADMINISTRATOR,
+            ROLES.ADMIN,
+            ROLES.MOD,
+            ROLES.TSC
+          ]
+        ).catch(() => []);
+        for (const orphan of orphanUsers) {
+          // eslint-disable-next-line no-await-in-loop
+          await ensureBioProfileForUser(query, listInstitutionId, orphan).catch(() => null);
+        }
+        await syncAllProfilesFromUserRegistry(query, listInstitutionId).catch(() => null);
+      }
+      let rows = await getPaginatedRows({
         table: config.table,
-        institutionId: req.user.institution_id,
+        institutionId: crossScope ? exportInstitutionId : req.user.institution_id,
+        scopeAllInstitutions: crossScope && !exportInstitutionId,
         searchFields: config.searchFields,
-        q: req.query.q || "",
+        q: req.query.q || req.query.search || "",
         extraWhere: scopedFilter.where,
         extraParams: scopedFilter.params,
-        limit: req.query.limit || 100,
+        gradeFilter: config.table === "learners" ? (req.query.grade || req.query.grade_form || "") : "",
+        streamFilter: config.table === "learners" ? (req.query.stream || "") : "",
+        limit: isPeopleRegistryTable(config.table)
+          ? (req.query.limit || getUnlimitedListMax())
+          : (req.query.limit || 100),
         offset: req.query.offset || 0
       });
+
+      if (config.table === "teacher_profiles" && listInstitutionId) {
+        rows = await enrichTeacherRowsFromRegistry(query, listInstitutionId, rows);
+        const bioCategory = cleanValue(req.query?.bio_category || req.query?.staff_bio_view || "").toLowerCase();
+        if (bioCategory === "tp-vl" || bioCategory === "teacher") {
+          rows = rows.filter((row) => {
+            const isTp = isTpVlTeacherProfile(row, row.user_role || row.registry_role || "");
+            return bioCategory === "tp-vl" ? isTp : !isTp;
+          });
+        }
+      }
 
       res.json(rows);
     })
@@ -11070,17 +15482,11 @@ moduleConfigs.forEach((config) => {
     enforceRole(config.allowedRoles),
     enforcePermission(PERMISSIONS.VIEW),
     asyncHandler(async (req, res) => {
-      const scopedFilter = getScopedFilter(config, req.user);
-      const rows = await query(
-        `SELECT * FROM ${config.table}
-         WHERE id = ? AND institution_id = ?${scopedFilter.where}
-         LIMIT 1`,
-        [req.params.id, req.user.institution_id, ...scopedFilter.params]
-      );
-      if (!rows.length) {
-        return res.status(404).json({ error: "Record not found." });
+      const found = await findModuleConfigRecord(req, config, req.params.id);
+      if (found.error) {
+        return res.status(found.error.status).json({ error: found.error.error });
       }
-      return res.json(rows[0]);
+      return res.json(found.row);
     })
   );
 
@@ -11119,6 +15525,14 @@ moduleConfigs.forEach((config) => {
         data.staff_number = `NTS-${Date.now()}`;
       }
 
+      if (config.table === "teacher_profiles") {
+        if (!cleanValue(data.tsc_number)) data.tsc_number = "";
+        if (!cleanValue(data.id_number)) data.id_number = "";
+        if (!cleanValue(data.full_name)) {
+          return res.status(400).json({ error: "full_name is required." });
+        }
+      }
+
       if (config.table === "finance_fee_payments" && !data.receipt_number) {
         data.receipt_number = `RCPT-${Date.now()}`;
       }
@@ -11152,6 +15566,17 @@ moduleConfigs.forEach((config) => {
       if (config.table === "learners") {
         if (Object.prototype.hasOwnProperty.call(data, "learner_serial_number")) {
           delete data.learner_serial_number;
+        }
+        const firstName = cleanValue(data.first_name || "");
+        const lastName = cleanValue(data.last_name || "");
+        if (!firstName || !lastName) {
+          return res.status(400).json({ error: "Learner first name and last name are required." });
+        }
+        if (!cleanValue(data.full_name || "")) {
+          data.full_name = [firstName, cleanValue(data.middle_name || ""), lastName, cleanValue(data.other_names || "")]
+            .filter(Boolean)
+            .join(" ")
+            .trim();
         }
         const gradePart = cleanValue(data.grade || "");
         const formPart = cleanValue(data.form_name || "");
@@ -11190,15 +15615,27 @@ moduleConfigs.forEach((config) => {
       const sql = `INSERT INTO ${config.table} (${columns.join(", ")}) VALUES (${placeholders})`;
       const result = await query(sql, Object.values(data));
       if (config.table === "learners" && assignLearnerSerialAfterInsert) {
+        const learnerId = Number(result.insertId || 0);
+        const nextSerial = await nextLearnerSerialForInstitution(req.user.institution_id);
         await query(
           `UPDATE learners
-           SET learner_serial_number = COALESCE(learner_serial_number, ?)
+           SET learner_serial_number = ?
            WHERE id = ? AND institution_id = ?`,
-          [Number(result.insertId || 0), Number(result.insertId || 0), req.user.institution_id]
+          [nextSerial, learnerId, req.user.institution_id]
         );
+        await assignLearnerSystemId(learnerId, req.user.institution_id);
       }
       await auditLog(req.user, "CREATE", config.table, result.insertId, data);
-      res.status(201).json({ id: result.insertId, message: "Record created." });
+      let staffIdentitySync = null;
+      if (config.table === "teacher_profiles" || config.table === "non_teaching_staff_profiles") {
+        staffIdentitySync = await syncFromBioProfile(query, req.user.institution_id, {
+          profileId: Number(result.insertId),
+          profileTable: config.table,
+          previous: {},
+          updates: data
+        }).catch(() => ({ synced: false, reason: "sync_failed" }));
+      }
+      res.status(201).json({ id: result.insertId, message: "Record created.", staff_identity_sync: staffIdentitySync });
     })
   );
 
@@ -11210,13 +15647,18 @@ moduleConfigs.forEach((config) => {
     enforcePermission(PERMISSIONS.UPDATE),
     asyncHandler(async (req, res) => {
       const scopedFilter = getScopedFilter(config, req.user);
+      const found = await findModuleConfigRecord(req, config, req.params.id);
+      if (found.error) {
+        return res.status(found.error.status).json({ error: found.error.error });
+      }
+      const recordInstitutionId = found.institutionId;
       let data = pickFields(req.body, config.fields);
       if (config.table === "learners") {
         const mergeRows = await query(
           `SELECT grade, form_name, learner_condition, has_medical_condition FROM ${config.table}
            WHERE id = ? AND institution_id = ?${scopedFilter.where}
            LIMIT 1`,
-          [req.params.id, req.user.institution_id, ...scopedFilter.params]
+          [req.params.id, recordInstitutionId, ...scopedFilter.params]
         );
         if (!mergeRows.length) {
           return res.status(404).json({ error: "Record not found." });
@@ -11253,6 +15695,29 @@ moduleConfigs.forEach((config) => {
         if (mc !== "yes") {
           data.medical_condition_notes = null;
         }
+        const learnerSerialCols = await getExistingColumns("learners", ["learner_serial_number", "first_name"]);
+        let assignedLearnerSerial = null;
+        if (learnerSerialCols.includes("learner_serial_number")) {
+          const [prevSerial] = await query(
+            `SELECT learner_serial_number, first_name
+             FROM learners
+             WHERE id = ? AND institution_id = ?${scopedFilter.where}
+             LIMIT 1`,
+            [req.params.id, recordInstitutionId, ...scopedFilter.params]
+          );
+          const mergedFirst = cleanValue(
+            Object.prototype.hasOwnProperty.call(data, "first_name") ? data.first_name : prevSerial?.first_name
+          );
+          if (!Number(prevSerial?.learner_serial_number || 0) && mergedFirst) {
+            assignedLearnerSerial = await nextLearnerSerialForInstitution(recordInstitutionId);
+          }
+        }
+        if (Object.prototype.hasOwnProperty.call(data, "learner_serial_number")) {
+          delete data.learner_serial_number;
+        }
+        if (assignedLearnerSerial) {
+          data.learner_serial_number = assignedLearnerSerial;
+        }
       }
       if (config.table === "academic_exams") {
         const touchesExam =
@@ -11264,7 +15729,7 @@ moduleConfigs.forEach((config) => {
           if (examCols.includes("serials_processed_at")) {
             const prevRows = await query(
               `SELECT serials_processed_at FROM academic_exams WHERE id = ? AND institution_id = ?${scopedFilter.where} LIMIT 1`,
-              [req.params.id, req.user.institution_id, ...scopedFilter.params]
+              [req.params.id, recordInstitutionId, ...scopedFilter.params]
             );
             processedAt = prevRows[0]?.serials_processed_at;
           }
@@ -11277,8 +15742,10 @@ moduleConfigs.forEach((config) => {
               req.body?.force_override_processed_exam === true ||
               req.body?.force_override_processed_exam === "true" ||
               req.body?.force_override_processed_exam === 1;
-            const ssd = isAnySystemDeveloperRole(normalizeRole(req.user.role));
-            if (!(envAllow || (ssd && force))) {
+            const actorRole = normalizeRole(req.user.role);
+            const privilegedExamEditor =
+              isAnySystemDeveloperRole(actorRole) || isPrincipalHoiRole(actorRole);
+            if (!(envAllow || privilegedExamEditor || (isAnySystemDeveloperRole(actorRole) && force))) {
               return res.status(409).json({
                 error:
                   "This exam has already been processed for serial numbers / QR payloads. Use Generate for a new paper, set EXAM_ALLOW_EDIT_AFTER_SERIAL_PROCESS for controlled pilots, or have a System Developer retry with force_override_processed_exam."
@@ -11300,9 +15767,40 @@ moduleConfigs.forEach((config) => {
       const sql = `UPDATE ${config.table}
                    SET ${setClause}, updated_at = NOW()
                    WHERE id = ? AND institution_id = ?${scopedFilter.where}`;
-      await query(sql, [...Object.values(data), req.params.id, req.user.institution_id, ...scopedFilter.params]);
-      await auditLog(req.user, "UPDATE", config.table, req.params.id, data);
-      res.json({ message: "Record updated." });
+      await query(sql, [...Object.values(data), req.params.id, recordInstitutionId, ...scopedFilter.params]);
+      if (config.table === "learners") {
+        await assignLearnerSystemId(req.params.id, recordInstitutionId);
+      }
+      let staffIdentitySync = null;
+      let learnerIdentitySync = null;
+      if (config.table === "teacher_profiles" || config.table === "non_teaching_staff_profiles") {
+        const prevRow = found.row || {};
+        const identityTouched =
+          Object.prototype.hasOwnProperty.call(data, "full_name") ||
+          Object.prototype.hasOwnProperty.call(data, "email_address") ||
+          Object.prototype.hasOwnProperty.call(data, "phone_number");
+        if (identityTouched) {
+          staffIdentitySync = await syncFromBioProfile(query, recordInstitutionId, {
+            profileId: Number(req.params.id),
+            profileTable: config.table,
+            previous: prevRow,
+            updates: data
+          }).catch(() => ({ synced: false, reason: "sync_failed" }));
+        }
+      }
+      if (config.table === "learners") {
+        learnerIdentitySync = await syncFromLearnerRegistry(query, recordInstitutionId, {
+          learnerId: Number(req.params.id),
+          previous: found.row || {},
+          updates: data
+        }).catch(() => ({ synced: false, reason: "sync_failed" }));
+      }
+      await auditLog(req.user, "UPDATE", config.table, req.params.id, {
+        ...data,
+        staff_identity_sync: staffIdentitySync,
+        learner_identity_sync: learnerIdentitySync
+      });
+      res.json({ message: "Record updated.", staff_identity_sync: staffIdentitySync, learner_identity_sync: learnerIdentitySync });
     })
   );
 
@@ -11313,32 +15811,53 @@ moduleConfigs.forEach((config) => {
     enforceRole(config.allowedRoles),
     enforcePermission(PERMISSIONS.DELETE),
     asyncHandler(async (req, res) => {
-      const scopedFilter = getScopedFilter(config, req.user);
-      const existingRows = await query(
-        `SELECT *
-         FROM ${config.table}
-         WHERE id = ? AND institution_id = ?${scopedFilter.where}
-         LIMIT 1`,
-        [req.params.id, req.user.institution_id, ...scopedFilter.params]
-      );
-      if (!existingRows.length) {
-        return res.status(404).json({ error: "Record not found." });
+      if (config.table === "academic_marks") {
+        return res.status(403).json({
+          error: "Exam marks cannot be deleted. Edit the mark instead — all entered results are kept permanently."
+        });
       }
-      const targetRecord = existingRows[0];
+      if (PEOPLE_DELETE_ENTITY_TABLES.has(config.table) && !canActorDeletePeopleRecords(req.user)) {
+        return res.status(403).json({
+          error:
+            "Not allowed. Only the Super System Developer or Principal/HOI may delete learners, parents/guardians, or user accounts."
+        });
+      }
+      const scopedFilter = getScopedFilter(config, req.user);
+      const found = await findModuleConfigRecord(req, config, req.params.id);
+      if (found.error) {
+        return res.status(found.error.status).json({ error: found.error.error });
+      }
+      const targetRecord = found.row;
+      const recordInstitutionId = found.institutionId;
+      let learnerIdentitySync = null;
+      if (config.table === "learners") {
+        const learnerId = Number(targetRecord.id || req.params.id);
+        await deleteLearnerDependentRows(learnerId, recordInstitutionId);
+        learnerIdentitySync = await handleLearnerDeletedFromDownstream(query, recordInstitutionId, {
+          learnerId
+        });
+      }
       await archiveRecycleBinItem({
-        institutionId: req.user.institution_id,
+        institutionId: recordInstitutionId,
         entityName: config.table,
         entityId: targetRecord.id || req.params.id,
         payload: targetRecord,
-        deletedByUserId: req.user.id
+        deletedByUserId: req.user.id,
+        deletedByRole: req.user.role,
+        recycleContext: buildRecycleContextFromRequest(req, {
+          description: `${config.table} record #${targetRecord.id || req.params.id} deleted`,
+          entity_label: cleanValue(targetRecord.full_name || targetRecord.title || targetRecord.name) || null
+        })
       });
       await query(
         `DELETE FROM ${config.table}
          WHERE id = ? AND institution_id = ?${scopedFilter.where}`,
-        [req.params.id, req.user.institution_id, ...scopedFilter.params]
+        [req.params.id, recordInstitutionId, ...scopedFilter.params]
       );
-      await auditLog(req.user, "DELETE", config.table, req.params.id);
-      res.json({ message: "Record deleted." });
+      await auditLog(req.user, "DELETE", config.table, req.params.id, {
+        learner_identity_sync: learnerIdentitySync
+      });
+      res.json({ message: "Record deleted.", learner_identity_sync: learnerIdentitySync });
     })
   );
 
@@ -11350,17 +15869,68 @@ moduleConfigs.forEach((config) => {
     enforcePermission(PERMISSIONS.VIEW),
     asyncHandler(async (req, res) => {
       const scopedFilter = getScopedFilter(config, req.user);
+      const exportInstitutionId = resolveActorInstitutionId(req);
+      const crossScope = canManageAcrossInstitutions(req.user);
+      const registerFilter = config.table === "learners" ? buildAdmissionRegisterExportFilter(req.query) : { where: "", params: [] };
       const rows = await getPaginatedRows({
         table: config.table,
-        institutionId: req.user.institution_id,
+        institutionId: crossScope ? exportInstitutionId : req.user.institution_id,
+        scopeAllInstitutions: crossScope && !exportInstitutionId,
         searchFields: config.searchFields,
         q: req.query.q || "",
-        extraWhere: scopedFilter.where,
-        extraParams: scopedFilter.params,
+        extraWhere: `${scopedFilter.where}${registerFilter.where}`,
+        extraParams: [...scopedFilter.params, ...registerFilter.params],
         limit: 5000
       });
 
-      const lines = rows.map((row) => JSON.stringify(row));
+      if (config.table === "learners") {
+        const sections = buildAdmissionRegisterGroupedSections(rows);
+        if (!sections.length) {
+          return sendSimplePdf(res, "admission-register", ["No learners found."]);
+        }
+        const targetInstitutionId = exportInstitutionId || Number(rows[0]?.institution_id || 0) || Number(req.user.institution_id || 0);
+        const scopedDocTitle = buildAdmissionRegisterScopedDocumentTitle(req.query);
+        const fileBase = admissionRegisterScopedFileBase(req.query);
+        const headerMeta = await loadInstitutionRegisterHeaderMeta(targetInstitutionId, {
+          academic_year: req.query.academic_year || req.query.academicYear || "",
+          term: req.query.term || "",
+          total_count: rows.length,
+          document_title: scopedDocTitle
+        });
+        const printMeta = {
+          printed_by: cleanValue(req.user?.full_name || req.user?.username || "User"),
+          printed_at: formatPrintTimestamp()
+        };
+        return sendAdmissionRegisterPdf(res, scopedDocTitle, sections, headerMeta, printMeta, { fileBaseName: fileBase });
+      }
+      if (config.table === "teacher_profiles" || config.table === "non_teaching_staff_profiles") {
+        const docTitle =
+          config.table === "teacher_profiles" ? "TEACHERS BIO DATA REGISTER" : "SUPPORT STAFF BIO DATA REGISTER";
+        const targetInstitutionId = exportInstitutionId || Number(rows[0]?.institution_id || 0) || Number(req.user.institution_id || 0);
+        const headerMeta = await loadInstitutionRegisterHeaderMeta(targetInstitutionId, {
+          total_count: rows.length,
+          document_title: docTitle
+        });
+        if (headerMeta) {
+          const printMeta = {
+            printed_by: cleanValue(req.user?.full_name || req.user?.username || "User"),
+            printed_at: formatPrintTimestamp()
+          };
+          const headers = config.fields || (rows.length ? Object.keys(rows[0]) : []);
+          return sendInstitutionBioDataPdf(res, {
+            title: docTitle.toLowerCase().replace(/\s+/g, "-"),
+            headerMeta,
+            printMeta,
+            headers,
+            rows
+          });
+        }
+      }
+      const exportRows = rows;
+      const headers = exportRows.length ? Object.keys(exportRows[0]) : ["No Data"];
+      const lines = exportRows.length
+        ? exportRows.map((row) => headers.map((header) => `${header}: ${row[header] ?? ""}`).join(" | "))
+        : ["No Data"];
       sendSimplePdf(res, `${config.table}-report`, lines);
     })
   );
@@ -11373,17 +15943,26 @@ moduleConfigs.forEach((config) => {
     enforcePermission(PERMISSIONS.VIEW),
     asyncHandler(async (req, res) => {
       const scopedFilter = getScopedFilter(config, req.user);
+      const exportInstitutionId = resolveActorInstitutionId(req);
+      const crossScope = canManageAcrossInstitutions(req.user);
+      const registerFilter = config.table === "learners" ? buildAdmissionRegisterExportFilter(req.query) : { where: "", params: [] };
       const rows = await getPaginatedRows({
         table: config.table,
-        institutionId: req.user.institution_id,
+        institutionId: crossScope ? exportInstitutionId : req.user.institution_id,
+        scopeAllInstitutions: crossScope && !exportInstitutionId,
         searchFields: config.searchFields,
         q: req.query.q || "",
-        extraWhere: scopedFilter.where,
-        extraParams: scopedFilter.params,
+        extraWhere: `${scopedFilter.where}${registerFilter.where}`,
+        extraParams: [...scopedFilter.params, ...registerFilter.params],
         limit: 5000
       });
-      const headers = rows.length ? Object.keys(rows[0]) : ["No Data"];
-      const dataRows = rows.length ? rows.map((row) => headers.map((header) => row[header])) : [];
+      if (config.table === "learners") {
+        const sections = buildAdmissionRegisterGroupedSections(rows);
+        return sendAdmissionRegisterExcel(res, "admission-register", sections);
+      }
+      const exportRows = rows;
+      const headers = exportRows.length ? Object.keys(exportRows[0]) : ["No Data"];
+      const dataRows = exportRows.length ? exportRows.map((row) => headers.map((header) => row[header])) : [];
       await sendSimpleExcel(res, config.table, headers, dataRows);
     })
   );
@@ -11393,7 +15972,15 @@ app.post(
   "/api/admission/learners/bulk-import",
   auth,
   enforceModuleAccess(MODULE_KEYS.ADMISSION),
-  enforceRole([ROLES.SUPER_SYSTEM_DEVELOPER, ROLES.SYSTEM_DEVELOPER, ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION, ROLES.TEACHER]),
+  enforceRole([
+    ROLES.SUPER_SYSTEM_DEVELOPER,
+    ROLES.SYSTEM_DEVELOPER,
+    ROLES.ADMIN,
+    ROLES.HEAD_OF_INSTITUTION,
+    ROLES.HEAD_OF_INSTITUTION_2,
+    ROLES.DEPUTY_HEAD_OF_INSTITUTION,
+    ROLES.TEACHER
+  ]),
   enforcePermission(PERMISSIONS.CREATE),
   asyncHandler(async (req, res) => {
     const admissionCfg = moduleConfigs.find((c) => c.route === "/api/admission/learners");
@@ -11402,8 +15989,8 @@ app.post(
     if (!rowsIn.length) {
       return res.status(400).json({ error: "rows array is required (parsed CSV)." });
     }
-    if (rowsIn.length > 500) {
-      return res.status(400).json({ error: "Maximum 500 learner rows per upload." });
+    if (rowsIn.length > 5000) {
+      return res.status(400).json({ error: "Maximum 5000 learner rows per upload." });
     }
     const learnerSerialColumn = await getExistingColumns("learners", ["learner_serial_number"]);
     const hasSerialCol = learnerSerialColumn.includes("learner_serial_number");
@@ -11436,10 +16023,18 @@ app.post(
       }
       dataPrep.institution_id = req.user.institution_id;
       dataPrep.created_by_user_id = req.user.id;
-      if (!cleanValue(dataPrep.full_name || "")) {
-        errors.push({ index: i, error: "full_name is required (or provide first_name / last_name)." });
+      const firstName = cleanValue(dataPrep.first_name || "");
+      const lastName = cleanValue(dataPrep.last_name || "");
+      if (!firstName || !lastName) {
+        errors.push({ index: i, error: "first_name and last_name are required." });
         // eslint-disable-next-line no-continue
         continue;
+      }
+      if (!cleanValue(dataPrep.full_name || "")) {
+        dataPrep.full_name = [firstName, cleanValue(dataPrep.middle_name || ""), lastName, cleanValue(dataPrep.other_names || "")]
+          .filter(Boolean)
+          .join(" ")
+          .trim();
       }
       const gradePart = cleanValue(dataPrep.grade || "");
       const formPart = cleanValue(dataPrep.form_name || "");
@@ -11479,13 +16074,16 @@ app.post(
         // eslint-disable-next-line no-await-in-loop
         const result = await query(sql, Object.values(insertRow));
         if (hasSerialCol && result.insertId) {
+          const nextSerial = await nextLearnerSerialForInstitution(req.user.institution_id);
           // eslint-disable-next-line no-await-in-loop
           await query(
             `UPDATE learners
-             SET learner_serial_number = COALESCE(learner_serial_number, ?)
+             SET learner_serial_number = ?
              WHERE id = ? AND institution_id = ?`,
-            [Number(result.insertId), Number(result.insertId), req.user.institution_id]
+            [nextSerial, Number(result.insertId), req.user.institution_id]
           );
+          // eslint-disable-next-line no-await-in-loop
+          await assignLearnerSystemId(Number(result.insertId), req.user.institution_id);
         }
         await auditLog(req.user, "BULK_CREATE", "learners", result.insertId, { row_index: i });
         created += 1;
@@ -11663,7 +16261,7 @@ function examPaperSplitSentences(text) {
     .filter((s) => s.length > 18);
 }
 
-/** Labels used only for curriculum tagging — must not leak into learner-facing questions */
+/** Labels used only for curriculum tagging â€” must not leak into learner-facing questions */
 function examPaperRefNeedles(ref = {}) {
   const out = [];
   [ref?.strand, ref?.sub_strand].forEach((x) => {
@@ -11695,10 +16293,10 @@ function examPaperStripStrandNoise(text, ref = {}) {
   });
   t = t.replace(/^\s*(?:strand|sub[-\s]?strand)\s*(?:description)?\s*[:.\-]\s*/i, "").trim();
   t = t.replace(/^\s*\d+(?:\.\d+)+\s+/, "").trim();
-  return t.replace(/^[,;:)»"'“”]+/, "").trim();
+  return t.replace(/^[,;:)Â»"'â€œâ€]+/, "").trim();
 }
 
-/** Stem source: teaching notes / experiences only — avoids pasting sub-strand description lines */
+/** Stem source: teaching notes / experiences only â€” avoids pasting sub-strand description lines */
 function examPaperStemContentPool(ref) {
   const merged = `${cleanOptionalValue(ref?.notes)} ${cleanOptionalValue(ref?.learning_experiences)}`;
   return examPaperSplitSentences(merged)
@@ -12315,7 +16913,7 @@ function examPaperCompactDurationLabel(hours, minutes) {
   const parts = [];
   if (h > 0) parts.push(`${h}hr`);
   if (m > 0) parts.push(`${m} Min`);
-  if (!parts.length) return "—";
+  if (!parts.length) return "â€”";
   return parts.join(" ");
 }
 
@@ -12376,7 +16974,7 @@ function examPaperPaginateAfterHeader(headerLines, contentLines, linesPerPage = 
 function buildTeacherExamSupplementBlocks({ mcqKeys, templateSampleText }) {
   const lines = [
     "",
-    "===== TEACHER / EXAMINER MATERIAL — DO NOT DISTRIBUTE TO LEARNERS =====",
+    "===== TEACHER / EXAMINER MATERIAL â€” DO NOT DISTRIBUTE TO LEARNERS =====",
     ""
   ];
   if (mcqKeys && mcqKeys.length) {
@@ -12385,7 +16983,7 @@ function buildTeacherExamSupplementBlocks({ mcqKeys, templateSampleText }) {
   if (cleanOptionalValue(templateSampleText)) {
     lines.push("ANNEX (OPTIONAL STRUCTURE TEMPLATE BASIS FOR TEACHERS)", cleanOptionalValue(templateSampleText), "");
   }
-  lines.push("PRINT / LAYOUT FOOTER GUIDE:", "LEFT — learner details   CENTRE — page markers   RIGHT — subject / level", "");
+  lines.push("PRINT / LAYOUT FOOTER GUIDE:", "LEFT â€” learner details   CENTRE â€” page markers   RIGHT â€” subject / level", "");
   return lines.join("\n");
 }
 
@@ -12438,7 +17036,7 @@ function buildCbcKenyaHeaderBlock({
     "",
     "INSTRUCTIONS",
     "1) Follow all directions on this paper.",
-    "2) Section A: one letter (A–D) per question unless otherwise stated.",
+    "2) Section A: one letter (Aâ€“D) per question unless otherwise stated.",
     "3) Section B: write clearly; show working where needed.",
     "4) Mobile phones and unauthorised materials are not allowed.",
     ""
@@ -12752,7 +17350,22 @@ const QUESTION_BANK_ROLES = [
   ROLES.SYSTEM_DEVELOPER,
   ROLES.ADMIN,
   ROLES.HEAD_OF_INSTITUTION,
+  ROLES.DIRECTOR_OF_STUDIES,
+  ROLES.EXAMINATION_OFFICER,
   ROLES.SYSTEM_ADMINISTRATOR,
+  ROLES.TEACHER,
+  ROLES.SENIOR_TEACHER,
+  ROLES.HEAD_OF_DEPARTMENT
+];
+
+const EXAM_ASSESSMENT_FULL_ACCESS_ROLES = [
+  ROLES.SUPER_SYSTEM_DEVELOPER,
+  ROLES.SYSTEM_DEVELOPER,
+  ROLES.ADMIN,
+  ROLES.HEAD_OF_INSTITUTION,
+  ROLES.HEAD_OF_INSTITUTION_2,
+  ROLES.DIRECTOR_OF_STUDIES,
+  ROLES.EXAMINATION_OFFICER,
   ROLES.TEACHER,
   ROLES.SENIOR_TEACHER,
   ROLES.HEAD_OF_DEPARTMENT
@@ -13203,7 +17816,7 @@ app.post(
       .join("\n");
     const materialSnippets = filteredMaterialRows
       .flatMap((row) => {
-        const line = [cleanValue(row.title), cleanOptionalValue(row.description)].filter(Boolean).join(" — ");
+        const line = [cleanValue(row.title), cleanOptionalValue(row.description)].filter(Boolean).join(" ΓÇö ");
         return line.length > 40 ? [line.replace(/\s+/g, " ").trim().slice(0, 2200)] : [];
       })
       .slice(0, 20);
@@ -13529,7 +18142,7 @@ app.get(
   ]),
   asyncHandler(async (req, res) => {
     const normalizedRole = normalizeRole(req.user.role);
-    const statusFilter = cleanOptionalValue(req.query?.status).toUpperCase() || null;
+    const statusFilter = optionalUpper(req.query?.status);
     const limit = parseBoundedInt(req.query?.limit, { fallback: 400, min: 1, max: 1000 });
     let sql = `
       SELECT *
@@ -13684,7 +18297,7 @@ app.patch(
         applicantEmail && emailChannelReady()
           ? sendTransactionalEmail({
             to: applicantEmail,
-            subject: `${institutionName} — Admission update`,
+            subject: `${institutionName} ΓÇö Admission update`,
             text: [`Status: ${statusLabel}`, learnerName ? `Learner: ${learnerName}` : "", "", reviewComment || ""].join(
               "\n"
             )
@@ -13706,17 +18319,97 @@ app.patch(
 );
 
 app.get(
+  "/api/admission/learners/register-header-meta",
+  auth,
+  enforceModuleAccess(MODULE_KEYS.ADMISSION),
+  enforceRole([
+    ROLES.SUPER_SYSTEM_DEVELOPER,
+    ROLES.SYSTEM_DEVELOPER,
+    ROLES.ADMIN,
+    ROLES.HEAD_OF_INSTITUTION,
+    ROLES.HEAD_OF_INSTITUTION_2,
+    ROLES.DEPUTY_HEAD_OF_INSTITUTION,
+    ROLES.ICT_MANAGER,
+    ROLES.SYSTEM_ADMINISTRATOR,
+    ROLES.TEACHER,
+    ROLES.CLASS_TEACHER
+  ]),
+  asyncHandler(async (req, res) => {
+    const institutionId = resolveActorInstitutionId(req) || Number(req.user?.institution_id || 0);
+    if (!institutionId) {
+      return res.status(400).json({ error: "institution_id is required for this account." });
+    }
+    const scopedDocTitle = buildAdmissionRegisterScopedDocumentTitle(req.query);
+    const totalCount = Math.max(Number(req.query.total_count || req.query.totalCount || 0), 0);
+    const headerMeta = await loadInstitutionRegisterHeaderMeta(institutionId, {
+      academic_year: req.query.academic_year || req.query.academicYear || "",
+      term: req.query.term || "",
+      total_count: totalCount,
+      document_title: scopedDocTitle
+    });
+    if (!headerMeta) {
+      return res.status(404).json({ error: "Institution not found." });
+    }
+    res.json(headerMeta);
+  })
+);
+
+app.get(
   "/api/admission/learners/next-admission-number",
   auth,
   enforceModuleAccess(MODULE_KEYS.ADMISSION),
-  enforceRole([ROLES.SYSTEM_DEVELOPER, ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION, ROLES.SYSTEM_ADMINISTRATOR, ROLES.TEACHER]),
+  enforceRole([
+    ROLES.SYSTEM_DEVELOPER,
+    ROLES.ADMIN,
+    ROLES.HEAD_OF_INSTITUTION,
+    ROLES.HEAD_OF_INSTITUTION_2,
+    ROLES.DEPUTY_HEAD_OF_INSTITUTION,
+    ROLES.SYSTEM_ADMINISTRATOR,
+    ROLES.TEACHER
+  ]),
   asyncHandler(async (req, res) => {
     const seed = cleanOptionalValue(req.query?.seed);
-    const admissionNumber = await nextAdmissionNumber({
+    const grade = cleanOptionalValue(req.query?.grade);
+    const formName = cleanOptionalValue(req.query?.form_name);
+    const stream = cleanOptionalValue(req.query?.stream);
+    const preview = await nextAdmissionNumber({
       institutionId: Number(req.user.institution_id),
-      seed: seed || ""
+      seed: seed || "",
+      grade: grade || seed || "",
+      form_name: formName,
+      stream
     });
-    res.json({ admission_number: admissionNumber });
+    res.json({
+      admission_number: preview.admission_number,
+      lin_serial_seed: preview.lin_serial_seed,
+      sequence: preview.sequence,
+      seed: preview.lin_serial_seed
+    });
+  })
+);
+
+app.get(
+  "/api/admission/learners/preview-personal-number",
+  auth,
+  enforceModuleAccess(MODULE_KEYS.ADMISSION),
+  enforceRole([
+    ROLES.SYSTEM_DEVELOPER,
+    ROLES.ADMIN,
+    ROLES.HEAD_OF_INSTITUTION,
+    ROLES.HEAD_OF_INSTITUTION_2,
+    ROLES.DEPUTY_HEAD_OF_INSTITUTION,
+    ROLES.SYSTEM_ADMINISTRATOR,
+    ROLES.TEACHER
+  ]),
+  asyncHandler(async (req, res) => {
+    const preview = await previewLearnerPersonalNumber(req.user.institution_id, {
+      first_name: cleanValue(req.query?.first_name),
+      learner_id: Number(req.query?.learner_id || 0),
+      grade: cleanValue(req.query?.grade),
+      form_name: cleanValue(req.query?.form_name),
+      stream: cleanValue(req.query?.stream)
+    });
+    res.json(preview);
   })
 );
 
@@ -13724,18 +18417,26 @@ app.get(
   "/api/admission/learners/next-learner-code",
   auth,
   enforceModuleAccess(MODULE_KEYS.ADMISSION),
-  enforceRole([ROLES.SYSTEM_DEVELOPER, ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION, ROLES.SYSTEM_ADMINISTRATOR, ROLES.TEACHER]),
+  enforceRole([
+    ROLES.SYSTEM_DEVELOPER,
+    ROLES.ADMIN,
+    ROLES.HEAD_OF_INSTITUTION,
+    ROLES.HEAD_OF_INSTITUTION_2,
+    ROLES.DEPUTY_HEAD_OF_INSTITUTION,
+    ROLES.SYSTEM_ADMINISTRATOR,
+    ROLES.TEACHER
+  ]),
   asyncHandler(async (req, res) => {
     const learnerSerialColumns = await getExistingColumns("learners", ["learner_serial_number"]);
     const useSerialColumn = learnerSerialColumns.includes("learner_serial_number");
     const [row] = await query(
-      `SELECT MAX(${useSerialColumn ? "COALESCE(learner_serial_number, id)" : "id"}) AS max_serial
+      `SELECT MAX(learner_serial_number) AS max_serial
        FROM learners
        WHERE institution_id = ?`,
       [Number(req.user.institution_id || 0)]
     );
     const nextSerial = Number(row?.max_serial || 0) + 1;
-    const learnerCode = `LC-${padThree(nextSerial)}`;
+    const learnerCode = formatLearnerSchoolIdentity(nextSerial);
     res.json({
       next_serial: nextSerial,
       learner_code: learnerCode
@@ -13747,18 +18448,38 @@ app.post(
   "/api/admission/learners/next-admission-number",
   auth,
   enforceModuleAccess(MODULE_KEYS.ADMISSION),
-  enforceRole([ROLES.SYSTEM_DEVELOPER, ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION, ROLES.SYSTEM_ADMINISTRATOR, ROLES.TEACHER]),
+  enforceRole([
+    ROLES.SYSTEM_DEVELOPER,
+    ROLES.ADMIN,
+    ROLES.HEAD_OF_INSTITUTION,
+    ROLES.HEAD_OF_INSTITUTION_2,
+    ROLES.DEPUTY_HEAD_OF_INSTITUTION,
+    ROLES.SYSTEM_ADMINISTRATOR,
+    ROLES.TEACHER
+  ]),
   enforcePermission(PERMISSIONS.CREATE),
   asyncHandler(async (req, res) => {
     const mode = cleanValue(req.body?.mode || "auto").toLowerCase();
     const seed = mode.includes("seed")
       ? cleanOptionalValue(req.body?.seed || "")
       : "";
-    const admissionNumber = await nextAdmissionNumber({
+    const grade = cleanOptionalValue(req.body?.grade || req.body?.grade_or_form || "");
+    const formName = cleanOptionalValue(req.body?.form_name || "");
+    const stream = cleanOptionalValue(req.body?.stream || "");
+    const preview = await nextAdmissionNumber({
       institutionId: Number(req.user.institution_id),
-      seed
+      seed,
+      grade: grade || seed,
+      form_name: formName,
+      stream
     });
-    res.json({ admission_number: admissionNumber, mode });
+    res.json({
+      admission_number: preview.admission_number,
+      lin_serial_seed: preview.lin_serial_seed,
+      sequence: preview.sequence,
+      mode,
+      seed: preview.lin_serial_seed
+    });
   })
 );
 
@@ -13766,7 +18487,15 @@ app.get(
   "/api/admission/learners/:id/admission-form",
   auth,
   enforceModuleAccess(MODULE_KEYS.ADMISSION),
-  enforceRole([ROLES.SYSTEM_DEVELOPER, ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION, ROLES.SYSTEM_ADMINISTRATOR, ROLES.TEACHER]),
+  enforceRole([
+    ROLES.SYSTEM_DEVELOPER,
+    ROLES.ADMIN,
+    ROLES.HEAD_OF_INSTITUTION,
+    ROLES.HEAD_OF_INSTITUTION_2,
+    ROLES.DEPUTY_HEAD_OF_INSTITUTION,
+    ROLES.SYSTEM_ADMINISTRATOR,
+    ROLES.TEACHER
+  ]),
   asyncHandler(async (req, res) => {
     const learnerId = Number(req.params.id || 0);
     if (!learnerId) {
@@ -13797,6 +18526,7 @@ app.get(
       );
       resolvedLetterhead = cleanOptionalValue(letterheadDocs[0]?.file_path);
     }
+    const letterheadMeta = await buildInstitutionLetterheadBootstrap(learner.institution_id);
     const learnerSerialLabel = formatLearnerSerial(learner.learner_serial_number || learner.id);
     const referenceNo = `ADM-FORM-${learnerSerialLabel || learner.id}-${dayjs().format("YYYYMMDDHHmmss")}`;
     res.json({
@@ -13805,7 +18535,8 @@ app.get(
       learner_serial_label: learnerSerialLabel || null,
       generated_at: dayjs().format("YYYY-MM-DD HH:mm:ss"),
       title: "Institution Admission Form",
-      letterhead_file_path: resolvedLetterhead || null,
+      letterhead_file_path: letterheadMeta.letterhead_file_path || resolvedLetterhead || null,
+      ...letterheadMeta,
       learner_details: learner,
       parent_guardian_details: {
         parent_full_name: learner.parent_full_name,
@@ -13842,7 +18573,15 @@ app.get(
   "/api/admission/learners/:id/admission-letter",
   auth,
   enforceModuleAccess(MODULE_KEYS.ADMISSION),
-  enforceRole([ROLES.SYSTEM_DEVELOPER, ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION, ROLES.SYSTEM_ADMINISTRATOR, ROLES.TEACHER]),
+  enforceRole([
+    ROLES.SYSTEM_DEVELOPER,
+    ROLES.ADMIN,
+    ROLES.HEAD_OF_INSTITUTION,
+    ROLES.HEAD_OF_INSTITUTION_2,
+    ROLES.DEPUTY_HEAD_OF_INSTITUTION,
+    ROLES.SYSTEM_ADMINISTRATOR,
+    ROLES.TEACHER
+  ]),
   asyncHandler(async (req, res) => {
     const learnerId = Number(req.params.id || 0);
     if (!learnerId) {
@@ -13907,6 +18646,7 @@ app.get(
       .replaceAll("{{STREAM}}", cleanValue(learner.stream || "-"))
       .replaceAll("{{REPORTING_DATE}}", dayjs().add(7, "day").format("YYYY-MM-DD"))
       .replaceAll("{{DATE_TIME}}", dayjs().format("YYYY-MM-DD HH:mm:ss"));
+    const letterheadMeta = await buildInstitutionLetterheadBootstrap(learner.institution_id);
     res.json({
       learner_id: learner.id,
       learner_serial_number: learner.learner_serial_number || null,
@@ -13914,7 +18654,8 @@ app.get(
       learner_name: learner.full_name,
       admission_number: learner.admission_number,
       generated_at: dayjs().format("YYYY-MM-DD HH:mm:ss"),
-      letterhead_file_path: resolvedLetterhead || null,
+      letterhead_file_path: letterheadMeta.letterhead_file_path || resolvedLetterhead || null,
+      ...letterheadMeta,
       template_file_url: resolvedTemplateFile || null,
       letter_text: renderedLetter
     });
@@ -14114,7 +18855,7 @@ app.get(
   })
 );
 
-// === rev43: Examination Management — exam serial, result scripts, assessment report ===
+// === rev43: Examination Management ΓÇö exam serial, result scripts, assessment report ===
 function buildExamSerialSegment({
   grade,
   form,
@@ -14176,7 +18917,7 @@ app.post(
   "/api/academic/exams/allocate-serials",
   auth,
   enforceAnyModuleAccess([MODULE_KEYS.ACADEMIC_EXAMS, MODULE_KEYS.CBC_CURRICULUM_EDITOR]),
-  enforceRole([ROLES.SUPER_SYSTEM_DEVELOPER, ROLES.SYSTEM_DEVELOPER, ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION, ROLES.TEACHER]),
+  enforceRole(EXAM_ASSESSMENT_FULL_ACCESS_ROLES),
   enforcePermission(PERMISSIONS.CREATE),
   asyncHandler(async (req, res) => {
     const institutionId = Number(req.user.institution_id);
@@ -14365,7 +19106,7 @@ app.post(
   "/api/academic/exams/resolve-serial",
   auth,
   enforceAnyModuleAccess([MODULE_KEYS.ACADEMIC_EXAMS, MODULE_KEYS.CBC_CURRICULUM_EDITOR, MODULE_KEYS.ACADEMIC_MARKS]),
-  enforceRole([ROLES.SUPER_SYSTEM_DEVELOPER, ROLES.SYSTEM_DEVELOPER, ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION, ROLES.TEACHER]),
+  enforceRole(EXAM_ASSESSMENT_FULL_ACCESS_ROLES),
   enforcePermission(PERMISSIONS.VIEW),
   asyncHandler(async (req, res) => {
     const body = req.body || {};
@@ -14453,7 +19194,7 @@ app.post(
   "/api/academic/exams/serials/qr.png",
   auth,
   enforceAnyModuleAccess([MODULE_KEYS.ACADEMIC_EXAMS, MODULE_KEYS.CBC_CURRICULUM_EDITOR, MODULE_KEYS.ACADEMIC_MARKS]),
-  enforceRole([ROLES.SUPER_SYSTEM_DEVELOPER, ROLES.SYSTEM_DEVELOPER, ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION, ROLES.SENIOR_TEACHER, ROLES.HEAD_OF_DEPARTMENT, ROLES.TEACHER]),
+  enforceRole(EXAM_ASSESSMENT_FULL_ACCESS_ROLES),
   enforcePermission(PERMISSIONS.VIEW),
   asyncHandler(async (req, res) => {
     const payload = cleanValue(req.body?.payload || "");
@@ -15270,7 +20011,7 @@ app.get(
         event_type: "MARK_ENTRY",
         entity_type: "academic_marks",
         entity_id: Number(row.id || 0),
-        title: `${cleanValue(row.learner_name || "Learner")} · ${cleanValue(row.subject || "Learning Area")}`,
+        title: `${cleanValue(row.learner_name || "Learner")} ┬╖ ${cleanValue(row.subject || "Learning Area")}`,
         details: {
           learner_id: Number(row.learner_id || 0),
           exam_type: cleanValue(row.exam_type),
@@ -16540,20 +21281,6 @@ app.get("/llms.txt", (_, res) => {
   res.sendFile(path.join(process.cwd(), "public", "llms.txt"));
 });
 
-app.use((req, res, next) => {
-  if (String(req.path || "").startsWith("/api/")) {
-    return res.status(404).json({ error: "API endpoint not found." });
-  }
-  return next();
-});
-
-app.use((req, res, next) => {
-  if (req.method !== "GET") {
-    return next();
-  }
-  return res.status(404).sendFile(path.join(process.cwd(), "public", "404.html"));
-});
-
 // =====================================================================
 // rev47-finalize-extras: AI queue/cache stats, social-studies maps,
 // AI settings, CSRF (double-submit cookie).
@@ -16610,6 +21337,8 @@ app.post(
     if (!title) return res.status(400).json({ error: "title is required." });
     const role = normalizeRole(req.user.role);
     const isDev = role === ROLES.SUPER_SYSTEM_DEVELOPER || role === ROLES.SYSTEM_DEVELOPER;
+    const { rejectGlobalScopeBody } = require("./utils/globalTemplateGuard");
+    if (rejectGlobalScopeBody(req, res)) return;
     const scope = isDev && cleanValue(b.scope || "").toUpperCase() === "GLOBAL" ? "GLOBAL" : "INSTITUTION";
     const features = Array.isArray(b.features) ? b.features.slice(0, 200) : [];
     const result = await query(
@@ -16771,7 +21500,7 @@ app.put(
   })
 );
 
-// === rev47 (item 43): CSRF — double-submit cookie ===
+// === rev47 (item 43): CSRF ΓÇö double-submit cookie ===
 function generateCsrfToken() {
   return crypto.randomBytes(24).toString("hex");
 }
@@ -16799,12 +21528,13 @@ function csrfProtection(req, res, next) {
   const safeMethods = new Set(["GET", "HEAD", "OPTIONS"]);
   if (safeMethods.has(req.method)) return next();
   if (req.path.startsWith("/api/public/")) return next();
+  if (req.path === "/api/auth/rotate-token") return next();
   // Skip if not enabled (default off until you turn it on with env var).
   if (String(process.env.IIMS_CSRF_ENABLED || "false").toLowerCase() !== "true") return next();
   const cookieToken = String(req.cookies?.imis_csrf || "");
   const headerToken = String(req.get("x-csrf-token") || "");
   if (!cookieToken || !headerToken || cookieToken !== headerToken) {
-    return res.status(419).json({ error: "CSRF token mismatch — refresh the page and retry." });
+    return res.status(419).json({ error: "CSRF token mismatch ΓÇö refresh the page and retry." });
   }
   return next();
 }
@@ -16965,7 +21695,7 @@ app.post(
 );
 
 // =====================================================================
-// rev51: Exam QR scan → marks pre-fill
+// rev51: Exam QR scan ΓåÆ marks pre-fill
 // =====================================================================
 app.get(
   "/api/exam/scan",
@@ -17103,6 +21833,8 @@ app.post(
   rev52TemplateUpload.single("file"),
   enforceRole([ROLES.SUPER_SYSTEM_DEVELOPER, ROLES.SYSTEM_DEVELOPER, ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION]),
   asyncHandler(async (req, res) => {
+    const { rejectGlobalScopeBody } = require("./utils/globalTemplateGuard");
+    if (rejectGlobalScopeBody(req, res)) return;
     const file = req.file;
     if (!file) return res.status(400).json({ error: "file is required." });
     const kind = cleanValue(req.body?.template_kind || "").toUpperCase().slice(0, 80);
@@ -17127,7 +21859,18 @@ app.post(
     } else {
       await query(`UPDATE institution_templates SET is_active = 0 WHERE template_kind = ? AND institution_id IS NULL`, [kind]);
     }
-    const storagePath = `/uploads/institution-templates/${file.filename}`;
+    const storagePath = institutionId
+      ? `/uploads/institution-templates/${institutionId}/${file.filename}`
+      : `/uploads/institution-templates/global/${file.filename}`;
+    if (institutionId) {
+      const scopedDir = path.join(uploadsPath, "institution-templates", String(institutionId));
+      if (!fs.existsSync(scopedDir)) fs.mkdirSync(scopedDir, { recursive: true });
+      const src = path.join(uploadsPath, file.filename);
+      const dest = path.join(scopedDir, file.filename);
+      if (fs.existsSync(src)) {
+        try { fs.renameSync(src, dest); } catch (_) { /* keep flat path if move fails */ }
+      }
+    }
     const result = await query(
       `INSERT INTO institution_templates
         (institution_id, template_kind, title, format, storage_path, version, is_active, uploaded_by_user_id)
@@ -17154,6 +21897,8 @@ app.post(
     const r = rows[0];
     const role = normalizeRole(req.user.role);
     const isDev = role === ROLES.SUPER_SYSTEM_DEVELOPER || role === ROLES.SYSTEM_DEVELOPER;
+    const { rejectGlobalTemplateRowAccess } = require("./utils/globalTemplateGuard");
+    if (rejectGlobalTemplateRowAccess(req, res, r)) return;
     if (!isDev && Number(r.institution_id) !== Number(req.user.institution_id)) {
       return res.status(403).json({ error: "Out of institution scope." });
     }
@@ -17352,19 +22097,23 @@ app.post(
     const password = cleanValue(req.body?.password || "");
     const fullName = cleanValue(req.body?.full_name || "");
     const phone = cleanValue(req.body?.phone || "");
+    const institutionId = Number(req.body?.institution_id || 0) || null;
     if (!email || !password) return res.status(400).json({ error: "email and password are required." });
     if (password.length < 10) return res.status(400).json({ error: "password must be at least 10 characters." });
-    const existing = await query(`SELECT id FROM admission_applicants WHERE email = ? LIMIT 1`, [email]);
+    const existing = await query(
+      `SELECT id FROM admission_applicants WHERE email = ? AND (institution_id <=> ?) LIMIT 1`,
+      [email, institutionId]
+    );
     if (existing.length) return res.status(409).json({ error: "An applicant with that email already exists." });
     const passwordHash = await hashPassword(password);
     const verifyToken = crypto.randomBytes(24).toString("hex");
     const verifyExpires = dayjs().add(48, "hour").format("YYYY-MM-DD HH:mm:ss");
     await query(
       `INSERT INTO admission_applicants
-        (email, password_hash, full_name, phone, email_verified,
+        (institution_id, email, password_hash, full_name, phone, email_verified,
          email_verification_token, email_verification_expires_at)
-       VALUES (?, ?, ?, ?, 0, ?, ?)`,
-      [email, passwordHash, fullName || null, phone || null, verifyToken, verifyExpires]
+       VALUES (?, ?, ?, ?, ?, 0, ?, ?)`,
+      [institutionId, email, passwordHash, fullName || null, phone || null, verifyToken, verifyExpires]
     );
     const verifyUrl = `${cleanValue(req.headers["x-forwarded-host"] || req.get("host"))}/admission-portal.html?verify=${verifyToken}`;
     if (emailChannelReady()) {
@@ -17453,7 +22202,7 @@ app.post(
         try {
           await sendTransactionalEmail({
             to: email,
-            subject: "IMIS Admission Portal — password reset",
+            subject: "IMIS Admission Portal ΓÇö password reset",
             text: `Use this link within 2 hours to reset your password:\n${resetUrl}`
           });
         } catch (err) {
@@ -17636,6 +22385,7 @@ app.post(
     await auditLog(req.user, "MODULE_ACCESS_GRANTED", "module_access_grants", target.id, {
       module_keys: moduleKeys, permissions, note
     });
+    invalidateInstitutionModuleKeyCache(target.institution_id);
     res.json({ approved });
   })
 );
@@ -17670,9 +22420,964 @@ app.post(
       [target.id, target.institution_id, ...moduleKeys.map((m) => cleanValue(m).slice(0, 120))]
     );
     await auditLog(req.user, "MODULE_ACCESS_REVOKED", "module_access_grants", target.id, { module_keys: moduleKeys });
+    invalidateInstitutionModuleKeyCache(target.institution_id);
     res.json({ revoked: moduleKeys.length });
   })
 );
+
+
+// === Modular route registrations (restored after disk cleanup) ===
+function resolvePlatformServiceInstitutionScope(user, requestedInstitutionId) {
+  const requested = Number(requestedInstitutionId || 0);
+  if (canManageAcrossInstitutions(user) && requested) return requested;
+  return Number(user?.institution_id || 0) || null;
+}
+
+try {
+  const mountExamEngineStubs = require("../routes/exam-engine");
+  mountExamEngineStubs(app, {
+    auth,
+    asyncHandler,
+    enforceModuleAccess,
+    enforcePermission,
+    PERMISSIONS,
+    MODULE_KEYS,
+    query,
+    auditLog,
+    resolvePlatformServiceInstitutionScope
+  });
+} catch (stubErr) {
+  console.warn("Exam engine stub routes not mounted:", stubErr.message);
+}
+
+try {
+  const { mountExamResultDatabaseRoutes } = require("../routes/exam-result-database");
+  mountExamResultDatabaseRoutes(app, {
+    auth,
+    asyncHandler,
+    enforceModuleAccess,
+    enforceAnyModuleAccess,
+    MODULE_KEYS,
+    query,
+    resolvePlatformServiceInstitutionScope,
+    assertInstitutionScopeAccess
+  });
+  console.log("[IIMS] Exam result database API mounted at /api/exam-engine/result-database");
+} catch (rdbErr) {
+  console.warn("Exam result database routes not mounted:", rdbErr.message);
+}
+
+try {
+  const { ensureExamPhaseTables } = require("./services/examPhaseTablesService");
+  ensureExamPhaseTables(query).catch((err) => {
+    console.warn("Exam phase 2-6 schema migration skipped:", err.message);
+  });
+  const phaseRouteMounts = [
+    { mount: require("../routes/exam-planning").mountExamPlanningRoutes },
+    { mount: require("../routes/exam-registration").mountExamRegistrationRoutes },
+    { mount: require("../routes/exam-marking").mountExamMarkingRoutes },
+    { mount: require("../routes/exam-creation-extended").mountExamCreationExtendedRoutes },
+    { mount: require("../routes/exam-results").mountExamResultsRoutes },
+    { mount: require("../routes/exam-cbc").mountExamCbcRoutes },
+    { mount: require("../routes/exam-analytics").mountExamAnalyticsRoutes },
+    { mount: require("../routes/exam-ai").mountExamAiRoutes },
+    { mount: require("../routes/exam-comm").mountExamCommRoutes },
+    { mount: require("../routes/exam-archives").mountExamArchivesRoutes }
+  ];
+  const phaseDeps = {
+    auth,
+    asyncHandler,
+    enforceModuleAccess,
+    enforcePermission,
+    PERMISSIONS,
+    MODULE_KEYS,
+    query,
+    auditLog,
+    resolvePlatformServiceInstitutionScope
+  };
+  phaseRouteMounts.forEach(({ mount }) => {
+    try {
+      mount(app, phaseDeps);
+    } catch (phaseMountErr) {
+      console.warn("Exam phase route mount failed:", phaseMountErr.message);
+    }
+  });
+} catch (phaseErr) {
+  console.warn("Exam phase 2-6 routes not mounted:", phaseErr.message);
+}
+
+try {
+  const { mountCurriculumRoutes } = require("../routes/exam-planning");
+  mountCurriculumRoutes(app, {
+    auth,
+    asyncHandler,
+    query,
+    auditLog,
+    resolvePlatformServiceInstitutionScope
+  });
+  console.log("[IIMS] Curriculum Design API mounted at /api/exam-engine/planning/curriculum/* and /api/exam-engine/curriculum-design/*");
+} catch (curriculumMountErr) {
+  console.warn("[IIMS] Curriculum Design API mount failed:", curriculumMountErr.message);
+}
+
+try {
+  const { mountAcademicCurriculumEngine } = require("../routes/academic-curriculum-engine");
+  mountAcademicCurriculumEngine(app, {
+    auth,
+    asyncHandler,
+    enforceModuleAccess,
+    enforcePermission,
+    PERMISSIONS,
+    MODULE_KEYS,
+    query,
+    resolvePlatformServiceInstitutionScope
+  });
+} catch (curErr) {
+  console.warn("Academic curriculum engine not mounted:", curErr.message);
+}
+
+try {
+  const { mountDashboardIntelligence } = require("../routes/dashboard-intelligence");
+  mountDashboardIntelligence(app, {
+    auth,
+    asyncHandler,
+    enforceModuleAccess,
+    enforcePermission,
+    PERMISSIONS,
+    MODULE_KEYS,
+    query,
+    normalizeRole
+  });
+} catch (intelErr) {
+  console.warn("Dashboard intelligence routes not mounted:", intelErr.message);
+}
+
+try {
+  const { mountEnterpriseHealthRoutes } = require("../routes/enterprise-health");
+  mountEnterpriseHealthRoutes(app, { auth, asyncHandler, query, normalizeRole });
+} catch (entErr) {
+  console.warn("Enterprise health routes not mounted:", entErr.message);
+}
+
+try {
+  const { mountNationalCommunicationRoutes } = require("../routes/national-communication");
+  mountNationalCommunicationRoutes(app, {
+    query,
+    sendTransactionalEmail,
+    sendTransactionalSms
+  });
+} catch (commErr) {
+  console.warn("National communication routes not mounted:", commErr.message);
+}
+
+try {
+  const { mountEnterprisePlatform } = require("../routes/enterprise-platform");
+  mountEnterprisePlatform(app, {
+    auth,
+    asyncHandler,
+    enforceModuleAccess,
+    enforcePermission,
+    PERMISSIONS,
+    MODULE_KEYS,
+    query,
+    auditLog,
+    resolvePlatformServiceInstitutionScope
+  });
+} catch (entErr) {
+  console.warn("Enterprise platform routes not mounted:", entErr.message);
+}
+
+try {
+  const { mountGovernanceEngine } = require("../routes/governance-engine");
+  mountGovernanceEngine(app, {
+    auth,
+    asyncHandler,
+    enforceModuleAccess,
+    enforcePermission,
+    PERMISSIONS,
+    MODULE_KEYS,
+    query,
+    auditLog,
+    resolvePlatformServiceInstitutionScope
+  });
+} catch (govErr) {
+  console.warn("Governance engine routes not mounted:", govErr.message);
+}
+
+try {
+  const { mountAttendanceIntelligence } = require("../routes/attendance-intelligence");
+  mountAttendanceIntelligence(app, {
+    auth,
+    asyncHandler,
+    enforceModuleAccess,
+    enforcePermission,
+    PERMISSIONS,
+    MODULE_KEYS,
+    query,
+    resolvePlatformServiceInstitutionScope
+  });
+} catch (attErr) {
+  console.warn("Attendance intelligence routes not mounted:", attErr.message);
+}
+
+try {
+  const { mountAttendanceEcosystem } = require("../routes/attendance-ecosystem");
+  mountAttendanceEcosystem(app, {
+    auth,
+    asyncHandler,
+    enforceModuleAccess,
+    enforcePermission,
+    PERMISSIONS,
+    MODULE_KEYS,
+    query,
+    auditLog,
+    resolvePlatformServiceInstitutionScope
+  });
+} catch (attEcoErr) {
+  console.warn("Attendance ecosystem routes not mounted:", attEcoErr.message);
+}
+
+try {
+  const { ensureBiometricTables } = require("./services/biometricPlatformService");
+  ensureBiometricTables(query).catch((err) => {
+    console.warn("Biometric platform schema migration skipped:", err.message);
+  });
+  const { mountBiometricRoutes } = require("../routes/biometric");
+  mountBiometricRoutes(app, {
+    auth,
+    asyncHandler,
+    enforceModuleAccess,
+    enforcePermission,
+    PERMISSIONS,
+    MODULE_KEYS,
+    query,
+    auditLog,
+    resolvePlatformServiceInstitutionScope
+  });
+} catch (bioErr) {
+  console.warn("Biometric identity routes not mounted:", bioErr.message);
+}
+
+try {
+  const { mountStaffWorkforceManagement } = require("../routes/staff-workforce-management");
+  mountStaffWorkforceManagement(app, {
+    auth,
+    asyncHandler,
+    enforceModuleAccess,
+    enforcePermission,
+    PERMISSIONS,
+    MODULE_KEYS,
+    query,
+    auditLog,
+    resolvePlatformServiceInstitutionScope
+  });
+} catch (swfErr) {
+  console.warn("Staff workforce management routes not mounted:", swfErr.message);
+}
+
+try {
+  const { mountLearnerAttendanceManagement } = require("../routes/learner-attendance-management");
+  mountLearnerAttendanceManagement(app, {
+    auth,
+    asyncHandler,
+    enforceModuleAccess,
+    enforcePermission,
+    PERMISSIONS,
+    MODULE_KEYS,
+    query,
+    auditLog,
+    resolvePlatformServiceInstitutionScope
+  });
+} catch (lamErr) {
+  console.warn("Learner attendance management routes not mounted:", lamErr.message);
+}
+
+try {
+  const { mountLessonAttendanceCompliance } = require("../routes/lesson-attendance-compliance");
+  mountLessonAttendanceCompliance(app, {
+    auth,
+    asyncHandler,
+    enforceModuleAccess,
+    enforcePermission,
+    PERMISSIONS,
+    MODULE_KEYS,
+    query,
+    auditLog,
+    resolvePlatformServiceInstitutionScope
+  });
+} catch (lacErr) {
+  console.warn("Lesson attendance compliance routes not mounted:", lacErr.message);
+}
+
+try {
+  const { ensureAssignmentTables } = require("../routes/assignments");
+  ensureAssignmentTables(query).catch((err) => {
+    console.warn("Assignments schema migration skipped:", err.message);
+  });
+  const { mountAssignmentsHub } = require("../routes/assignments");
+  mountAssignmentsHub(app, {
+    auth,
+    asyncHandler,
+    enforceModuleAccess,
+    enforcePermission,
+    PERMISSIONS,
+    MODULE_KEYS,
+    query,
+    auditLog,
+    resolvePlatformServiceInstitutionScope
+  });
+} catch (assignErr) {
+  console.warn("Assignments hub routes not mounted:", assignErr.message);
+}
+
+try {
+  const { mountVacanciesHub } = require("../routes/vacancies-hub");
+  mountVacanciesHub(app, { auth, asyncHandler, query, auditLog });
+} catch (vacErr) {
+  console.warn("Vacancies hub routes not mounted:", vacErr.message);
+}
+
+try {
+  const { mountDocumentTemplatesHub } = require("../routes/document-templates-hub");
+  mountDocumentTemplatesHub(app, {
+    auth,
+    asyncHandler,
+    query
+  });
+} catch (tplHubErr) {
+  console.warn("Document templates hub routes not mounted:", tplHubErr.message);
+}
+
+try {
+  const { ensurePdTables } = require("../routes/professional-documents-engine");
+  ensurePdTables(query).catch((err) => {
+    console.warn("Professional documents schema migration skipped:", err.message);
+  });
+  const { mountProfessionalDocumentsEngine } = require("../routes/professional-documents-engine");
+  mountProfessionalDocumentsEngine(app, {
+    auth,
+    asyncHandler,
+    enforceModuleAccess,
+    enforcePermission,
+    PERMISSIONS,
+    MODULE_KEYS,
+    query,
+    auditLog,
+    resolvePlatformServiceInstitutionScope
+  });
+} catch (pdErr) {
+  console.warn("Professional documents engine routes not mounted:", pdErr.message);
+}
+
+try {
+  const { mountLessonCoverageEngine } = require("../routes/lesson-coverage-engine");
+  mountLessonCoverageEngine(app, {
+    auth,
+    asyncHandler,
+    enforceModuleAccess,
+    enforcePermission,
+    PERMISSIONS,
+    MODULE_KEYS,
+    query,
+    resolvePlatformServiceInstitutionScope
+  });
+} catch (lcErr) {
+  console.warn("Lesson coverage engine routes not mounted:", lcErr.message);
+}
+
+try {
+  const { mountLessonClockEvents } = require("../routes/lesson-clock-events");
+  mountLessonClockEvents(app, {
+    auth,
+    asyncHandler,
+    enforceModuleAccess,
+    enforcePermission,
+    PERMISSIONS,
+    MODULE_KEYS,
+    query,
+    resolvePlatformServiceInstitutionScope
+  });
+} catch (lceErr) {
+  console.warn("Lesson clock events routes not mounted:", lceErr.message);
+}
+
+try {
+  const { mountPortalAccess } = require("../routes/portal-access");
+  mountPortalAccess(app, { auth, asyncHandler, enforceRole, ROLES, query });
+} catch (portalAccessErr) {
+  console.warn("Portal access routes not mounted:", portalAccessErr.message);
+}
+
+app.runStartupMaintenance = async () => {
+  await ensureInstitutionUserSerialAssignments();
+  await ensureJoelOminoLearnerLinAssignments();
+};
+
+try {
+  const { mountUserProfileRegistration } = require("../routes/user-profile-registration");
+  mountUserProfileRegistration(app, { auth, asyncHandler, enforceRole, ROLES });
+} catch (profileRegErr) {
+  console.warn("User profile registration routes not mounted:", profileRegErr.message);
+}
+
+try {
+  const { mountLeaveRecovery } = require("../routes/leave-recovery");
+  mountLeaveRecovery(app, { auth, asyncHandler, enforceRole, ROLES });
+} catch (leaveRecoveryErr) {
+  console.warn("Leave recovery routes not mounted:", leaveRecoveryErr.message);
+}
+
+try {
+  const { mountImisModuleAudit } = require("../routes/imis-module-audit");
+  mountImisModuleAudit(app, { auth, asyncHandler });
+} catch (auditErr) {
+  console.warn("IMIS module audit routes not mounted:", auditErr.message);
+}
+
+try {
+  const { mountImisModuleGap } = require("../routes/imis-module-gap");
+  mountImisModuleGap(app, { auth, asyncHandler });
+} catch (gapErr) {
+  console.warn("IMIS module gap routes not mounted:", gapErr.message);
+}
+
+try {
+  const { ensureLabTables } = require("../routes/laboratory-management");
+  ensureLabTables(query).catch((err) => {
+    console.warn("Laboratory schema migration skipped:", err.message);
+  });
+  const { mountLaboratoryManagement } = require("../routes/laboratory-management");
+  mountLaboratoryManagement(app, {
+    auth,
+    asyncHandler,
+    enforceModuleAccess,
+    enforcePermission,
+    PERMISSIONS,
+    MODULE_KEYS,
+    query,
+    auditLog,
+    resolvePlatformServiceInstitutionScope
+  });
+} catch (labErr) {
+  console.warn("Laboratory management routes not mounted:", labErr.message);
+}
+
+try {
+  const { mountLessonReminders } = require("../routes/lesson-reminders");
+  mountLessonReminders(app, {
+    auth,
+    asyncHandler,
+    enforceRole,
+    query,
+    auditLog,
+    resolvePlatformServiceInstitutionScope
+  });
+} catch (lessonReminderErr) {
+  console.warn("Lesson reminder routes not mounted:", lessonReminderErr.message);
+}
+
+try {
+  const { mountIctDutyDevotionRoutes } = require("../routes/ict-duty-devotion");
+  mountIctDutyDevotionRoutes(app, {
+    auth,
+    asyncHandler,
+    enforceModuleAccess,
+    MODULE_KEYS,
+    query,
+    resolvePlatformServiceInstitutionScope
+  });
+} catch (ictDutyErr) {
+  console.warn("ICT duty/devotion routes not mounted:", ictDutyErr.message);
+}
+
+try {
+  const { mountInstitutionCommandCenterRoutes } = require("../routes/institution-command-center");
+  mountInstitutionCommandCenterRoutes(app, {
+    auth,
+    asyncHandler,
+    enforceModuleAccess,
+    MODULE_KEYS,
+    query,
+    resolvePlatformServiceInstitutionScope
+  });
+} catch (iccErr) {
+  console.warn("Institution command center routes not mounted:", iccErr.message);
+}
+
+try {
+  const { mountInstitutionApplicationsRoutes } = require("../routes/institution-applications");
+  mountInstitutionApplicationsRoutes(app, {
+    auth,
+    asyncHandler,
+    query,
+    enforceRole,
+    ROLES
+  });
+} catch (instAppErr) {
+  console.warn("Institution applications routes not mounted:", instAppErr.message);
+}
+
+try {
+  const { mountInstitutionProfileRoutes } = require("../routes/institution-profile");
+  mountInstitutionProfileRoutes(app, {
+    auth,
+    asyncHandler,
+    query,
+    auditLog,
+    resolvePlatformServiceInstitutionScope
+  });
+} catch (instProfileErr) {
+  console.warn("Institution profile routes not mounted:", instProfileErr.message);
+}
+
+try {
+  const { mountDashboardApiRoutes } = require("../routes/dashboard-api");
+  mountDashboardApiRoutes(app, {
+    auth,
+    asyncHandler,
+    query,
+    resolvePlatformServiceInstitutionScope
+  });
+} catch (dashApiErr) {
+  console.warn("Dashboard API routes not mounted:", dashApiErr.message);
+}
+
+try {
+  const { mountStaffAppraisal } = require("../routes/staff-appraisal");
+  mountStaffAppraisal(app, { auth, asyncHandler, query, auditLog });
+} catch (apprErr) {
+  console.warn("Staff appraisal routes not mounted:", apprErr.message);
+}
+
+try {
+  const { mountDeploymentCenterRoutes } = require("../routes/deployment-center");
+  mountDeploymentCenterRoutes(app, { auth, asyncHandler, enforceRole, ROLES });
+} catch (deployErr) {
+  console.warn("Deployment center routes not mounted:", deployErr.message);
+}
+
+try {
+  const { mountSmsConfig } = require("../routes/sms-config");
+  mountSmsConfig(app, { auth, asyncHandler, enforceRole, ROLES });
+} catch (smsErr) {
+  console.warn("SMS config routes not mounted:", smsErr.message);
+}
+
+try {
+  const { mountSecurityEmergency } = require("../routes/security-emergency");
+  mountSecurityEmergency(app, {
+    auth,
+    asyncHandler,
+    enforceModuleAccess,
+    enforcePermission,
+    PERMISSIONS,
+    MODULE_KEYS,
+    query,
+    auditLog,
+    resolvePlatformServiceInstitutionScope
+  });
+} catch (secErr) {
+  console.warn("Security emergency routes not mounted:", secErr.message);
+}
+
+try {
+  const { mountSecurityModuleV527 } = require("../routes/security-module-v527");
+  mountSecurityModuleV527(app, {
+    auth,
+    asyncHandler,
+    enforceRole,
+    ROLES,
+    query
+  });
+} catch (secV527Err) {
+  console.warn("Security module v527 routes not mounted:", secV527Err.message);
+}
+
+try {
+  const { mountJoelOminoExamRoutes } = require("../routes/joel-omino-exam");
+  mountJoelOminoExamRoutes(app, { auth, asyncHandler, query });
+} catch (joelExamErr) {
+  console.warn("Joel Omino exam routes not mounted:", joelExamErr.message);
+}
+
+try {
+  const { mountSeoDiscoverability } = require("../routes/seo-discoverability");
+  mountSeoDiscoverability(app, {
+    auth,
+    asyncHandler,
+    enforceModuleAccess,
+    enforcePermission,
+    PERMISSIONS,
+    MODULE_KEYS,
+    query,
+    auditLog,
+    resolvePlatformServiceInstitutionScope
+  });
+} catch (seoErr) {
+  console.warn("SEO discoverability routes not mounted:", seoErr.message);
+}
+
+try {
+  const { mountSelfHealing } = require("../routes/self-healing");
+  mountSelfHealing(app, {
+    auth,
+    asyncHandler,
+    enforceModuleAccess,
+    enforcePermission,
+    PERMISSIONS,
+    MODULE_KEYS,
+    query,
+    auditLog,
+    resolvePlatformServiceInstitutionScope
+  });
+} catch (healErr) {
+  console.warn("Self-healing routes not mounted:", healErr.message);
+}
+
+try {
+  const { mountContentManagementRoutes } = require("../routes/content-management");
+  mountContentManagementRoutes(app, {
+    auth,
+    asyncHandler,
+    enforceModuleAccess,
+    enforcePermission,
+    PERMISSIONS,
+    MODULE_KEYS,
+    query,
+    auditLog,
+    cleanValue,
+    resolvePlatformServiceInstitutionScope
+  });
+} catch (cmErr) {
+  console.warn("Content management routes not mounted:", cmErr.message);
+}
+
+try {
+  const { mountSecurityUsersRoutes } = require("../routes/security-users");
+  mountSecurityUsersRoutes(app, {
+    auth,
+    asyncHandler,
+    enforceModuleAccess,
+    enforceRole,
+    MODULE_KEYS,
+    query,
+    auditLog,
+    cleanValue,
+    cleanOptionalValue,
+    parseStoredJson,
+    normalizeRole,
+    normalizeDateTime,
+    hasInstitutionScopeAccess,
+    isSuperSystemDeveloperRole,
+    hashPassword,
+    generateStrongPassword,
+    requireStrongPassword,
+    dispatchCredentialNotice,
+    PASSWORD_ROTATION_DAYS,
+    validateUsername,
+    assertInstitutionScopeAccess,
+    resolveTenantInstitutionId,
+    ROLES
+  });
+} catch (secUsersErr) {
+  console.warn("Security users routes not mounted:", secUsersErr.message);
+}
+
+try {
+  const { mountMisconductRoutes } = require("../routes/misconduct");
+  mountMisconductRoutes(app, {
+    auth,
+    asyncHandler,
+    query,
+    cleanValue,
+    cleanOptionalValue,
+    resolveTenantInstitutionId,
+    isSuperSystemDeveloperRole,
+    assertInstitutionScopeAccess
+  });
+} catch (misconductErr) {
+  console.warn("Misconduct routes not mounted:", misconductErr.message);
+}
+
+try {
+  const { mountAdmissionExtRoutes } = require("../routes/admission-ext");
+  mountAdmissionExtRoutes(app, {
+    auth,
+    asyncHandler,
+    enforceModuleAccess,
+    enforceRole,
+    enforcePermission,
+    PERMISSIONS,
+    MODULE_KEYS,
+    query,
+    auditLog,
+    cleanValue,
+    resolveTenantInstitutionId,
+    assertInstitutionScopeAccess,
+    isSuperSystemDeveloperRole,
+    parseStoredJson,
+    ROLES
+  });
+} catch (admExtErr) {
+  console.warn("Admission extension routes not mounted:", admExtErr.message);
+}
+
+try {
+  const { mountExamWorkflowPipelineRoutes } = require("../routes/exam-workflow-pipeline");
+  mountExamWorkflowPipelineRoutes(app, {
+    auth,
+    asyncHandler,
+    enforceModuleAccess,
+    enforcePermission,
+    PERMISSIONS,
+    MODULE_KEYS,
+    query,
+    auditLog,
+    resolvePlatformServiceInstitutionScope,
+    archiveRecycleBinItem,
+    buildRecycleContextFromRequest,
+    normalizeRole,
+    ROLES
+  });
+} catch (wfErr) {
+  console.warn("Exam workflow pipeline routes not mounted:", wfErr.message);
+}
+
+try {
+  const wfSvc = require("../src/services/examWorkflowPipelineService");
+  const { ensureExamPhaseTables } = require("../src/services/examPhaseTablesService");
+  const wfBase = "/api/exam-engine/workflow";
+  app.post(
+    `${wfBase}/entry-auth/dates`,
+    auth,
+    asyncHandler(async (req, res) => {
+      await ensureExamPhaseTables(query);
+      const institutionId = await resolvePlatformServiceInstitutionScope(
+        req.user,
+        req.body?.institution_id || req.query?.institution_id
+      );
+      if (!institutionId) return res.status(400).json({ error: "Institution scope required." });
+      const result = await wfSvc.saveEntryAuthBatchDates(
+        query,
+        institutionId,
+        req.body?.batch_id,
+        req.body?.entry_start || req.body?.entryStart,
+        req.body?.entry_end || req.body?.entryEnd,
+        {
+          notify_window: req.body?.notify_window === true || req.body?.notifyWindow === true || req.body?.open_window === true,
+          open_window: req.body?.open_window === true || req.body?.openWindow === true,
+          close_window: req.body?.close_window === true || req.body?.closeWindow === true,
+          resend: Boolean(req.body?.resend)
+        }
+      );
+      if (result?.error) return res.status(result.status || 400).json({ error: result.error });
+      res.json(result);
+    })
+  );
+} catch (eaDatesErr) {
+  console.warn("Entry auth dates fallback route not mounted:", eaDatesErr.message);
+}
+
+try {
+  const wfSvcBatch = require("../src/services/examWorkflowPipelineService");
+  const { ensureExamPhaseTables: ensureExamTablesBatch } = require("../src/services/examPhaseTablesService");
+  const wfBatchBase = "/api/exam-engine/workflow";
+  const batchStatusHandler = (mode) => asyncHandler(async (req, res) => {
+    await ensureExamTablesBatch(query);
+    const institutionId = await resolvePlatformServiceInstitutionScope(
+      req.user,
+      req.body?.institution_id || req.query?.institution_id
+    );
+    if (!institutionId) return res.status(400).json({ error: "Institution scope required." });
+    const batchId = Number(req.params.id || 0);
+    if (!batchId) return res.status(400).json({ error: "Batch id required." });
+    const result =
+      mode === "active"
+        ? await wfSvcBatch.activateBatch(query, institutionId, batchId)
+        : await wfSvcBatch.deactivateBatch(query, institutionId, batchId);
+    if (result?.error) return res.status(result.status || 400).json({ error: result.error });
+    res.json({
+      ...result,
+      message:
+        mode === "active"
+          ? "Batch activated for Marks Entry, Moderation, and Provisional Merit List."
+          : "Batch deactivated for Marks Entry, Moderation, and Provisional Merit List."
+    });
+  });
+  app.post(`${wfBatchBase}/batches/:id/activate`, auth, batchStatusHandler("active"));
+  app.post(`${wfBatchBase}/batches/:id/deactivate`, auth, batchStatusHandler("inactive"));
+} catch (batchStatusErr) {
+  console.warn("Batch status fallback routes not mounted:", batchStatusErr.message);
+}
+
+try {
+  const { mountExamResultsHubRoutes } = require("../routes/exam-results-hub");
+  mountExamResultsHubRoutes(app, {
+    auth,
+    asyncHandler,
+    enforceModuleAccess,
+    enforceAnyModuleAccess,
+    MODULE_KEYS,
+    query,
+    auditLog,
+    resolvePlatformServiceInstitutionScope,
+    assertInstitutionScopeAccess
+  });
+} catch (hubErr) {
+  console.warn("Exam results hub routes not mounted:", hubErr.message);
+}
+
+try {
+  const { mountLearnersProgressionRoutes } = require("../routes/learners-progression");
+  mountLearnersProgressionRoutes(app, {
+    auth,
+    asyncHandler,
+    enforceModuleAccess,
+    enforceRole,
+    enforcePermission,
+    PERMISSIONS,
+    MODULE_KEYS,
+    query,
+    auditLog,
+    cleanValue,
+    resolveTenantInstitutionId,
+    assertInstitutionScopeAccess,
+    resolvePlatformServiceInstitutionScope,
+    ROLES
+  });
+} catch (progErr) {
+  console.warn("Learners progression routes not mounted:", progErr.message);
+}
+
+try {
+  const { mountSystemConfigRoutes } = require("../routes/system-config");
+  mountSystemConfigRoutes(app, {
+    auth,
+    asyncHandler,
+    enforceModuleAccess,
+    enforceRole,
+    MODULE_KEYS,
+    query,
+    auditLog,
+    ROLES
+  });
+} catch (cfgErr) {
+  console.warn("System config routes not mounted:", cfgErr.message);
+}
+
+// Merit-list exclude/include — fallback if workflow route bundle on server is older than UI.
+try {
+  const wfSvcMerit = require("../src/services/examWorkflowPipelineService");
+  const { ensureExamPhaseTables: ensureExamTablesMerit } = require("../src/services/examPhaseTablesService");
+  const { requireExamRole: requireExamRoleMerit } = require("../src/utils/examRouteRoleGuard");
+  const wfMeritBase = "/api/exam-engine/workflow";
+  const wfMeritRev = "rev-merit-exclude-fallback-v1";
+
+  app.post(
+    `${wfMeritBase}/merit-list/:batchId/exclude-learner`,
+    auth,
+    asyncHandler(async (req, res) => {
+      if (!requireExamRoleMerit(req, res, "moderate", wfMeritRev)) return;
+      await ensureExamTablesMerit(query);
+      const institutionId = await resolvePlatformServiceInstitutionScope(
+        req.user,
+        req.body?.institution_id || req.query?.institution_id
+      );
+      if (!institutionId) return res.status(400).json({ error: "Institution scope required.", rev: wfMeritRev });
+      const batchId = Number(req.params.batchId);
+      const learnerId = Number(req.body?.learner_id || 0);
+      const result = await wfSvcMerit.excludeLearnerFromMeritList(
+        query, institutionId, batchId, learnerId, req.user?.id
+      );
+      if (result?.error) return res.status(result.status || 400).json({ ...result, rev: wfMeritRev });
+      if (auditLog) {
+        await auditLog(req.user, "EXAM_WF_MERIT_EXCLUDE_LEARNER", "exam_batch_numbers", batchId, {
+          learner_id: learnerId
+        });
+      }
+      return res.json({ ...result, rev: wfMeritRev });
+    })
+  );
+
+  app.post(
+    `${wfMeritBase}/merit-list/:batchId/include-learner`,
+    auth,
+    asyncHandler(async (req, res) => {
+      if (!requireExamRoleMerit(req, res, "moderate", wfMeritRev)) return;
+      await ensureExamTablesMerit(query);
+      const institutionId = await resolvePlatformServiceInstitutionScope(
+        req.user,
+        req.body?.institution_id || req.query?.institution_id
+      );
+      if (!institutionId) return res.status(400).json({ error: "Institution scope required.", rev: wfMeritRev });
+      const batchId = Number(req.params.batchId);
+      const learnerId = Number(req.body?.learner_id || 0);
+      const result = await wfSvcMerit.includeLearnerInMeritList(
+        query, institutionId, batchId, learnerId, req.user?.id
+      );
+      if (result?.error) return res.status(result.status || 400).json({ ...result, rev: wfMeritRev });
+      if (auditLog) {
+        await auditLog(req.user, "EXAM_WF_MERIT_INCLUDE_LEARNER", "exam_batch_numbers", batchId, {
+          learner_id: learnerId
+        });
+      }
+      return res.json({ ...result, rev: wfMeritRev });
+    })
+  );
+} catch (meritExcludeErr) {
+  console.warn("Merit exclude/include fallback routes not mounted:", meritExcludeErr.message);
+}
+
+try {
+  const { mountMeritVerifyRoutes } = require("../routes/merit-verify");
+  mountMeritVerifyRoutes(app, { query, asyncHandler });
+} catch (meritVerifyErr) {
+  console.warn("Merit verification routes not mounted:", meritVerifyErr.message);
+}
+
+try {
+  const { mountCommsRoutes } = require("../routes/comms");
+  mountCommsRoutes(app, {
+    auth,
+    asyncHandler,
+    enforceRole,
+    query,
+    auditLog,
+    resolvePlatformServiceInstitutionScope
+  });
+} catch (commsCenterErr) {
+  console.warn("Communication Center routes not mounted:", commsCenterErr.message);
+}
+
+try {
+  const { mountCentralSmsGatewayRoutes } = require("../routes/central-sms-gateway");
+  mountCentralSmsGatewayRoutes(app, {
+    auth,
+    asyncHandler,
+    enforceRole,
+    query,
+    resolvePlatformServiceInstitutionScope
+  });
+} catch (csgErr) {
+  console.warn("Central SMS Gateway routes not mounted:", csgErr.message);
+}
+
+// API 404 — must stay after every /api/* route registration.
+app.use((req, res, next) => {
+  if (String(req.path || "").startsWith("/api/")) {
+    return res.status(404).json({ error: "API endpoint not found." });
+  }
+  return next();
+});
+
+app.use((req, res, next) => {
+  if (req.method !== "GET") {
+    return next();
+  }
+  return res.status(404).sendFile(path.join(process.cwd(), "public", "404.html"));
+});
+
+attachDashboardLiveRoutes(app, { auth, asyncHandler, query });
 
 app.use((err, req, res, next) => {
   if (res.headersSent) {

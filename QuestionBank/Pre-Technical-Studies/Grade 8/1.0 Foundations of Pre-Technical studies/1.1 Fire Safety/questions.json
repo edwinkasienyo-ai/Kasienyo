@@ -1,0 +1,1242 @@
+{
+  "grade": "Grade 8",
+  "strand": "1.0 Foundations of Pre-Technical studies",
+  "sub_strand": "1.1 Fire Safety",
+  "learning_area": "Pre-Technical Studies",
+  "section_a_count": 80,
+  "section_b_count": 45,
+  "section_a": [
+    {
+      "number": 1,
+      "stem": "In fire safety, Fuel refers to:",
+      "options": [
+        "Musical note",
+        "A type of pencil",
+        "Sports score",
+        "Material that burns"
+      ],
+      "correct": "Material that burns",
+      "answer_letter": "D"
+    },
+    {
+      "number": 2,
+      "stem": "In fire safety, Heat refers to:",
+      "options": [
+        "A type of pencil",
+        "Musical note",
+        "Raises temperature to ignition",
+        "Sports score"
+      ],
+      "correct": "Raises temperature to ignition",
+      "answer_letter": "C"
+    },
+    {
+      "number": 3,
+      "stem": "In fire safety, Oxygen refers to:",
+      "options": [
+        "Musical note",
+        "Sports score",
+        "Supports combustion",
+        "A type of pencil"
+      ],
+      "correct": "Supports combustion",
+      "answer_letter": "C"
+    },
+    {
+      "number": 4,
+      "stem": "In fire safety, Remove fuel refers to:",
+      "options": [
+        "A type of pencil",
+        "Musical note",
+        "Sports score",
+        "Starve fire"
+      ],
+      "correct": "Starve fire",
+      "answer_letter": "D"
+    },
+    {
+      "number": 5,
+      "stem": "In fire safety, Cooling refers to:",
+      "options": [
+        "Sports score",
+        "A type of pencil",
+        "Remove heat",
+        "Musical note"
+      ],
+      "correct": "Remove heat",
+      "answer_letter": "C"
+    },
+    {
+      "number": 6,
+      "stem": "In fire safety, Smothering refers to:",
+      "options": [
+        "A type of pencil",
+        "Musical note",
+        "Sports score",
+        "Exclude oxygen"
+      ],
+      "correct": "Exclude oxygen",
+      "answer_letter": "D"
+    },
+    {
+      "number": 7,
+      "stem": "Which extinguisher is suitable for electrical fires (if trained)?",
+      "options": [
+        "None ever",
+        "CO₂ extinguisher",
+        "Water on live circuits",
+        "Paper only"
+      ],
+      "correct": "CO₂ extinguisher",
+      "answer_letter": "B"
+    },
+    {
+      "number": 8,
+      "stem": "When you discover fire you should first:",
+      "options": [
+        "Hide",
+        "Take photos only",
+        "Add fuel",
+        "Raise alarm and evacuate safely"
+      ],
+      "correct": "Raise alarm and evacuate safely",
+      "answer_letter": "D"
+    },
+    {
+      "number": 9,
+      "stem": "In Pre-Technical Studies, in fire safety, Fuel refers to:",
+      "options": [
+        "Material that burns",
+        "A type of pencil",
+        "Musical note",
+        "Sports score"
+      ],
+      "correct": "Material that burns",
+      "answer_letter": "A"
+    },
+    {
+      "number": 10,
+      "stem": "In Pre-Technical Studies, in fire safety, Heat refers to:",
+      "options": [
+        "Raises temperature to ignition",
+        "Musical note",
+        "Sports score",
+        "A type of pencil"
+      ],
+      "correct": "Raises temperature to ignition",
+      "answer_letter": "A"
+    },
+    {
+      "number": 11,
+      "stem": "In Pre-Technical Studies, in fire safety, Oxygen refers to:",
+      "options": [
+        "Musical note",
+        "A type of pencil",
+        "Supports combustion",
+        "Sports score"
+      ],
+      "correct": "Supports combustion",
+      "answer_letter": "C"
+    },
+    {
+      "number": 12,
+      "stem": "In Pre-Technical Studies, in fire safety, Remove fuel refers to:",
+      "options": [
+        "Sports score",
+        "Musical note",
+        "Starve fire",
+        "A type of pencil"
+      ],
+      "correct": "Starve fire",
+      "answer_letter": "C"
+    },
+    {
+      "number": 13,
+      "stem": "In Pre-Technical Studies, in fire safety, Cooling refers to:",
+      "options": [
+        "Sports score",
+        "Musical note",
+        "Remove heat",
+        "A type of pencil"
+      ],
+      "correct": "Remove heat",
+      "answer_letter": "C"
+    },
+    {
+      "number": 14,
+      "stem": "In Pre-Technical Studies, in fire safety, Smothering refers to:",
+      "options": [
+        "Musical note",
+        "Sports score",
+        "Exclude oxygen",
+        "A type of pencil"
+      ],
+      "correct": "Exclude oxygen",
+      "answer_letter": "C"
+    },
+    {
+      "number": 15,
+      "stem": "Which extinguisher is suitable for electrical fires (if trained)?",
+      "options": [
+        "None ever",
+        "CO₂ extinguisher",
+        "Paper only",
+        "Water on live circuits"
+      ],
+      "correct": "CO₂ extinguisher",
+      "answer_letter": "B"
+    },
+    {
+      "number": 16,
+      "stem": "In Pre-Technical Studies, when you discover fire you should first:",
+      "options": [
+        "Raise alarm and evacuate safely",
+        "Take photos only",
+        "Add fuel",
+        "Hide"
+      ],
+      "correct": "Raise alarm and evacuate safely",
+      "answer_letter": "A"
+    },
+    {
+      "number": 17,
+      "stem": "During a practical lesson, in fire safety, Fuel refers to:",
+      "options": [
+        "A type of pencil",
+        "Sports score",
+        "Material that burns",
+        "Musical note"
+      ],
+      "correct": "Material that burns",
+      "answer_letter": "C"
+    },
+    {
+      "number": 18,
+      "stem": "During a practical lesson, in fire safety, Fuel refers to:",
+      "options": [
+        "A type of pencil",
+        "Material that burns",
+        "Musical note",
+        "Sports score"
+      ],
+      "correct": "Musical note",
+      "answer_letter": "C"
+    },
+    {
+      "number": 19,
+      "stem": "During a practical lesson, in fire safety, Heat refers to:",
+      "options": [
+        "Raises temperature to ignition",
+        "Musical note",
+        "Sports score",
+        "A type of pencil"
+      ],
+      "correct": "Raises temperature to ignition",
+      "answer_letter": "A"
+    },
+    {
+      "number": 20,
+      "stem": "During a practical lesson, in fire safety, Heat refers to:",
+      "options": [
+        "Raises temperature to ignition",
+        "A type of pencil",
+        "Musical note",
+        "Sports score"
+      ],
+      "correct": "Musical note",
+      "answer_letter": "C"
+    },
+    {
+      "number": 21,
+      "stem": "During a practical lesson, in fire safety, Oxygen refers to:",
+      "options": [
+        "Sports score",
+        "Musical note",
+        "A type of pencil",
+        "Supports combustion"
+      ],
+      "correct": "Supports combustion",
+      "answer_letter": "D"
+    },
+    {
+      "number": 22,
+      "stem": "During a practical lesson, in fire safety, Oxygen refers to:",
+      "options": [
+        "Sports score",
+        "Supports combustion",
+        "A type of pencil",
+        "Musical note"
+      ],
+      "correct": "Sports score",
+      "answer_letter": "A"
+    },
+    {
+      "number": 23,
+      "stem": "During a practical lesson, in fire safety, Remove fuel refers to:",
+      "options": [
+        "Sports score",
+        "A type of pencil",
+        "Musical note",
+        "Starve fire"
+      ],
+      "correct": "Starve fire",
+      "answer_letter": "D"
+    },
+    {
+      "number": 24,
+      "stem": "During a practical lesson, in fire safety, Remove fuel refers to:",
+      "options": [
+        "Sports score",
+        "Musical note",
+        "Starve fire",
+        "A type of pencil"
+      ],
+      "correct": "A type of pencil",
+      "answer_letter": "D"
+    },
+    {
+      "number": 25,
+      "stem": "During a practical lesson, in fire safety, Cooling refers to:",
+      "options": [
+        "A type of pencil",
+        "Sports score",
+        "Musical note",
+        "Remove heat"
+      ],
+      "correct": "Remove heat",
+      "answer_letter": "D"
+    },
+    {
+      "number": 26,
+      "stem": "During a practical lesson, in fire safety, Cooling refers to:",
+      "options": [
+        "A type of pencil",
+        "Remove heat",
+        "Musical note",
+        "Sports score"
+      ],
+      "correct": "Musical note",
+      "answer_letter": "C"
+    },
+    {
+      "number": 27,
+      "stem": "During a practical lesson, in fire safety, Smothering refers to:",
+      "options": [
+        "Sports score",
+        "Exclude oxygen",
+        "A type of pencil",
+        "Musical note"
+      ],
+      "correct": "Exclude oxygen",
+      "answer_letter": "B"
+    },
+    {
+      "number": 28,
+      "stem": "During a practical lesson, in fire safety, Smothering refers to:",
+      "options": [
+        "Musical note",
+        "Exclude oxygen",
+        "A type of pencil",
+        "Sports score"
+      ],
+      "correct": "A type of pencil",
+      "answer_letter": "C"
+    },
+    {
+      "number": 29,
+      "stem": "Which extinguisher is suitable for electrical fires (if trained)?",
+      "options": [
+        "None ever",
+        "Water on live circuits",
+        "CO₂ extinguisher",
+        "Paper only"
+      ],
+      "correct": "CO₂ extinguisher",
+      "answer_letter": "C"
+    },
+    {
+      "number": 30,
+      "stem": "Which extinguisher is suitable for electrical fires (if trained) — which option is LEAST appropriate?",
+      "options": [
+        "None ever",
+        "Water on live circuits",
+        "Paper only",
+        "CO₂ extinguisher"
+      ],
+      "correct": "Paper only",
+      "answer_letter": "C"
+    },
+    {
+      "number": 31,
+      "stem": "During a practical lesson, when you discover fire you should first:",
+      "options": [
+        "Take photos only",
+        "Add fuel",
+        "Raise alarm and evacuate safely",
+        "Hide"
+      ],
+      "correct": "Raise alarm and evacuate safely",
+      "answer_letter": "C"
+    },
+    {
+      "number": 32,
+      "stem": "During a practical lesson, when you discover fire you should first:",
+      "options": [
+        "Raise alarm and evacuate safely",
+        "Hide",
+        "Take photos only",
+        "Add fuel"
+      ],
+      "correct": "Add fuel",
+      "answer_letter": "D"
+    },
+    {
+      "number": 33,
+      "stem": "According to CBC expectations, in fire safety, Fuel refers to:",
+      "options": [
+        "Sports score",
+        "Musical note",
+        "Material that burns",
+        "A type of pencil"
+      ],
+      "correct": "Material that burns",
+      "answer_letter": "C"
+    },
+    {
+      "number": 34,
+      "stem": "According to CBC expectations, in fire safety, Heat refers to:",
+      "options": [
+        "Musical note",
+        "Raises temperature to ignition",
+        "A type of pencil",
+        "Sports score"
+      ],
+      "correct": "Raises temperature to ignition",
+      "answer_letter": "B"
+    },
+    {
+      "number": 35,
+      "stem": "According to CBC expectations, in fire safety, Oxygen refers to:",
+      "options": [
+        "Supports combustion",
+        "Sports score",
+        "Musical note",
+        "A type of pencil"
+      ],
+      "correct": "Supports combustion",
+      "answer_letter": "A"
+    },
+    {
+      "number": 36,
+      "stem": "According to CBC expectations, in fire safety, Remove fuel refers to:",
+      "options": [
+        "Musical note",
+        "A type of pencil",
+        "Starve fire",
+        "Sports score"
+      ],
+      "correct": "Starve fire",
+      "answer_letter": "C"
+    },
+    {
+      "number": 37,
+      "stem": "According to CBC expectations, in fire safety, Cooling refers to:",
+      "options": [
+        "Sports score",
+        "Remove heat",
+        "Musical note",
+        "A type of pencil"
+      ],
+      "correct": "Remove heat",
+      "answer_letter": "B"
+    },
+    {
+      "number": 38,
+      "stem": "According to CBC expectations, in fire safety, Smothering refers to:",
+      "options": [
+        "Exclude oxygen",
+        "A type of pencil",
+        "Sports score",
+        "Musical note"
+      ],
+      "correct": "Exclude oxygen",
+      "answer_letter": "A"
+    },
+    {
+      "number": 39,
+      "stem": "Which extinguisher is suitable for electrical fires (if trained)?",
+      "options": [
+        "CO₂ extinguisher",
+        "Paper only",
+        "Water on live circuits",
+        "None ever"
+      ],
+      "correct": "CO₂ extinguisher",
+      "answer_letter": "A"
+    },
+    {
+      "number": 40,
+      "stem": "According to CBC expectations, when you discover fire you should first:",
+      "options": [
+        "Take photos only",
+        "Raise alarm and evacuate safely",
+        "Hide",
+        "Add fuel"
+      ],
+      "correct": "Raise alarm and evacuate safely",
+      "answer_letter": "B"
+    },
+    {
+      "number": 41,
+      "stem": "Which statement is correct? in fire safety, Fuel refers to:",
+      "options": [
+        "Musical note",
+        "A type of pencil",
+        "Sports score",
+        "Material that burns"
+      ],
+      "correct": "Material that burns",
+      "answer_letter": "D"
+    },
+    {
+      "number": 42,
+      "stem": "Which statement is correct? in fire safety, Heat refers to:",
+      "options": [
+        "Sports score",
+        "Musical note",
+        "A type of pencil",
+        "Raises temperature to ignition"
+      ],
+      "correct": "Raises temperature to ignition",
+      "answer_letter": "D"
+    },
+    {
+      "number": 43,
+      "stem": "Which statement is correct? in fire safety, Oxygen refers to:",
+      "options": [
+        "Sports score",
+        "Musical note",
+        "A type of pencil",
+        "Supports combustion"
+      ],
+      "correct": "Supports combustion",
+      "answer_letter": "D"
+    },
+    {
+      "number": 44,
+      "stem": "Which statement is correct? in fire safety, Remove fuel refers to:",
+      "options": [
+        "Musical note",
+        "Sports score",
+        "A type of pencil",
+        "Starve fire"
+      ],
+      "correct": "Starve fire",
+      "answer_letter": "D"
+    },
+    {
+      "number": 45,
+      "stem": "Which statement is correct? in fire safety, Cooling refers to:",
+      "options": [
+        "Sports score",
+        "Musical note",
+        "A type of pencil",
+        "Remove heat"
+      ],
+      "correct": "Remove heat",
+      "answer_letter": "D"
+    },
+    {
+      "number": 46,
+      "stem": "Which statement is correct? in fire safety, Smothering refers to:",
+      "options": [
+        "A type of pencil",
+        "Exclude oxygen",
+        "Musical note",
+        "Sports score"
+      ],
+      "correct": "Exclude oxygen",
+      "answer_letter": "B"
+    },
+    {
+      "number": 47,
+      "stem": "Which extinguisher is suitable for electrical fires (if trained)?",
+      "options": [
+        "Paper only",
+        "CO₂ extinguisher",
+        "None ever",
+        "Water on live circuits"
+      ],
+      "correct": "CO₂ extinguisher",
+      "answer_letter": "B"
+    },
+    {
+      "number": 48,
+      "stem": "Which statement is correct? when you discover fire you should first:",
+      "options": [
+        "Take photos only",
+        "Add fuel",
+        "Hide",
+        "Raise alarm and evacuate safely"
+      ],
+      "correct": "Raise alarm and evacuate safely",
+      "answer_letter": "D"
+    },
+    {
+      "number": 49,
+      "stem": "in fire safety, Fuel refers to:",
+      "options": [
+        "Material that burns",
+        "Musical note",
+        "Sports score",
+        "A type of pencil"
+      ],
+      "correct": "Material that burns",
+      "answer_letter": "A"
+    },
+    {
+      "number": 50,
+      "stem": "in fire safety, Fuel refers to:",
+      "options": [
+        "A type of pencil",
+        "Material that burns",
+        "Sports score",
+        "Musical note"
+      ],
+      "correct": "A type of pencil",
+      "answer_letter": "A"
+    },
+    {
+      "number": 51,
+      "stem": "in fire safety, Heat refers to:",
+      "options": [
+        "Musical note",
+        "Sports score",
+        "Raises temperature to ignition",
+        "A type of pencil"
+      ],
+      "correct": "Raises temperature to ignition",
+      "answer_letter": "C"
+    },
+    {
+      "number": 52,
+      "stem": "in fire safety, Heat refers to:",
+      "options": [
+        "Raises temperature to ignition",
+        "Musical note",
+        "Sports score",
+        "A type of pencil"
+      ],
+      "correct": "Musical note",
+      "answer_letter": "B"
+    },
+    {
+      "number": 53,
+      "stem": "in fire safety, Oxygen refers to:",
+      "options": [
+        "Sports score",
+        "Supports combustion",
+        "Musical note",
+        "A type of pencil"
+      ],
+      "correct": "Supports combustion",
+      "answer_letter": "B"
+    },
+    {
+      "number": 54,
+      "stem": "in fire safety, Oxygen refers to:",
+      "options": [
+        "Supports combustion",
+        "Musical note",
+        "A type of pencil",
+        "Sports score"
+      ],
+      "correct": "A type of pencil",
+      "answer_letter": "C"
+    },
+    {
+      "number": 55,
+      "stem": "in fire safety, Remove fuel refers to:",
+      "options": [
+        "A type of pencil",
+        "Musical note",
+        "Sports score",
+        "Starve fire"
+      ],
+      "correct": "Starve fire",
+      "answer_letter": "D"
+    },
+    {
+      "number": 56,
+      "stem": "in fire safety, Remove fuel refers to:",
+      "options": [
+        "Starve fire",
+        "A type of pencil",
+        "Sports score",
+        "Musical note"
+      ],
+      "correct": "Musical note",
+      "answer_letter": "D"
+    },
+    {
+      "number": 57,
+      "stem": "in fire safety, Cooling refers to:",
+      "options": [
+        "Remove heat",
+        "A type of pencil",
+        "Musical note",
+        "Sports score"
+      ],
+      "correct": "Remove heat",
+      "answer_letter": "A"
+    },
+    {
+      "number": 58,
+      "stem": "in fire safety, Cooling refers to:",
+      "options": [
+        "A type of pencil",
+        "Sports score",
+        "Remove heat",
+        "Musical note"
+      ],
+      "correct": "Sports score",
+      "answer_letter": "B"
+    },
+    {
+      "number": 59,
+      "stem": "in fire safety, Smothering refers to:",
+      "options": [
+        "A type of pencil",
+        "Exclude oxygen",
+        "Sports score",
+        "Musical note"
+      ],
+      "correct": "Exclude oxygen",
+      "answer_letter": "B"
+    },
+    {
+      "number": 60,
+      "stem": "in fire safety, Smothering refers to:",
+      "options": [
+        "Exclude oxygen",
+        "A type of pencil",
+        "Sports score",
+        "Musical note"
+      ],
+      "correct": "A type of pencil",
+      "answer_letter": "B"
+    },
+    {
+      "number": 61,
+      "stem": "Which extinguisher is suitable for electrical fires (if trained) — which option is LEAST appropriate?",
+      "options": [
+        "Water on live circuits",
+        "None ever",
+        "Paper only",
+        "CO₂ extinguisher"
+      ],
+      "correct": "Water on live circuits",
+      "answer_letter": "A"
+    },
+    {
+      "number": 62,
+      "stem": "when you discover fire you should first:",
+      "options": [
+        "Take photos only",
+        "Hide",
+        "Raise alarm and evacuate safely",
+        "Add fuel"
+      ],
+      "correct": "Raise alarm and evacuate safely",
+      "answer_letter": "C"
+    },
+    {
+      "number": 63,
+      "stem": "when you discover fire you should first:",
+      "options": [
+        "Raise alarm and evacuate safely",
+        "Hide",
+        "Add fuel",
+        "Take photos only"
+      ],
+      "correct": "Take photos only",
+      "answer_letter": "D"
+    },
+    {
+      "number": 64,
+      "stem": "In Pre-Technical Studies, in fire safety, Fuel refers to:",
+      "options": [
+        "A type of pencil",
+        "Sports score",
+        "Musical note",
+        "Material that burns"
+      ],
+      "correct": "Material that burns",
+      "answer_letter": "D"
+    },
+    {
+      "number": 65,
+      "stem": "In Pre-Technical Studies, in fire safety, Heat refers to:",
+      "options": [
+        "Sports score",
+        "Raises temperature to ignition",
+        "A type of pencil",
+        "Musical note"
+      ],
+      "correct": "Raises temperature to ignition",
+      "answer_letter": "B"
+    },
+    {
+      "number": 66,
+      "stem": "In Pre-Technical Studies, in fire safety, Oxygen refers to:",
+      "options": [
+        "A type of pencil",
+        "Supports combustion",
+        "Musical note",
+        "Sports score"
+      ],
+      "correct": "Supports combustion",
+      "answer_letter": "B"
+    },
+    {
+      "number": 67,
+      "stem": "In Pre-Technical Studies, in fire safety, Remove fuel refers to:",
+      "options": [
+        "A type of pencil",
+        "Starve fire",
+        "Sports score",
+        "Musical note"
+      ],
+      "correct": "Starve fire",
+      "answer_letter": "B"
+    },
+    {
+      "number": 68,
+      "stem": "In Pre-Technical Studies, in fire safety, Cooling refers to:",
+      "options": [
+        "A type of pencil",
+        "Remove heat",
+        "Sports score",
+        "Musical note"
+      ],
+      "correct": "Remove heat",
+      "answer_letter": "B"
+    },
+    {
+      "number": 69,
+      "stem": "In Pre-Technical Studies, in fire safety, Smothering refers to:",
+      "options": [
+        "Musical note",
+        "A type of pencil",
+        "Exclude oxygen",
+        "Sports score"
+      ],
+      "correct": "Exclude oxygen",
+      "answer_letter": "C"
+    },
+    {
+      "number": 70,
+      "stem": "In Pre-Technical Studies, when you discover fire you should first:",
+      "options": [
+        "Raise alarm and evacuate safely",
+        "Add fuel",
+        "Hide",
+        "Take photos only"
+      ],
+      "correct": "Raise alarm and evacuate safely",
+      "answer_letter": "A"
+    },
+    {
+      "number": 71,
+      "stem": "During a practical lesson, in fire safety, Fuel refers to:",
+      "options": [
+        "A type of pencil",
+        "Material that burns",
+        "Sports score",
+        "Musical note"
+      ],
+      "correct": "Material that burns",
+      "answer_letter": "B"
+    },
+    {
+      "number": 72,
+      "stem": "During a practical lesson, in fire safety, Remove fuel refers to:",
+      "options": [
+        "Starve fire",
+        "A type of pencil",
+        "Musical note",
+        "Sports score"
+      ],
+      "correct": "Starve fire",
+      "answer_letter": "A"
+    },
+    {
+      "number": 73,
+      "stem": "During a practical lesson, in fire safety, Cooling refers to:",
+      "options": [
+        "Sports score",
+        "Remove heat",
+        "Musical note",
+        "A type of pencil"
+      ],
+      "correct": "Remove heat",
+      "answer_letter": "B"
+    },
+    {
+      "number": 74,
+      "stem": "During a practical lesson, in fire safety, Smothering refers to:",
+      "options": [
+        "Exclude oxygen",
+        "A type of pencil",
+        "Musical note",
+        "Sports score"
+      ],
+      "correct": "Exclude oxygen",
+      "answer_letter": "A"
+    },
+    {
+      "number": 75,
+      "stem": "Which extinguisher is suitable for electrical fires (if trained)?",
+      "options": [
+        "Paper only",
+        "None ever",
+        "CO₂ extinguisher",
+        "Water on live circuits"
+      ],
+      "correct": "CO₂ extinguisher",
+      "answer_letter": "C"
+    },
+    {
+      "number": 76,
+      "stem": "According to CBC expectations, in fire safety, Fuel refers to:",
+      "options": [
+        "Sports score",
+        "Material that burns",
+        "A type of pencil",
+        "Musical note"
+      ],
+      "correct": "Material that burns",
+      "answer_letter": "B"
+    },
+    {
+      "number": 77,
+      "stem": "According to CBC expectations, in fire safety, Fuel refers to:",
+      "options": [
+        "Musical note",
+        "Sports score",
+        "Material that burns",
+        "A type of pencil"
+      ],
+      "correct": "Musical note",
+      "answer_letter": "A"
+    },
+    {
+      "number": 78,
+      "stem": "According to CBC expectations, in fire safety, Heat refers to:",
+      "options": [
+        "Raises temperature to ignition",
+        "Sports score",
+        "Musical note",
+        "A type of pencil"
+      ],
+      "correct": "Raises temperature to ignition",
+      "answer_letter": "A"
+    },
+    {
+      "number": 79,
+      "stem": "According to CBC expectations, in fire safety, Heat refers to:",
+      "options": [
+        "Sports score",
+        "Musical note",
+        "Raises temperature to ignition",
+        "A type of pencil"
+      ],
+      "correct": "Sports score",
+      "answer_letter": "A"
+    },
+    {
+      "number": 80,
+      "stem": "According to CBC expectations, in fire safety, Oxygen refers to:",
+      "options": [
+        "Musical note",
+        "Sports score",
+        "A type of pencil",
+        "Supports combustion"
+      ],
+      "correct": "Supports combustion",
+      "answer_letter": "D"
+    }
+  ],
+  "section_b": [
+    {
+      "number": 1,
+      "stem": "List any 2 ways to extinguish fire. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Starve\nb. Smother"
+    },
+    {
+      "number": 2,
+      "stem": "List any 2 ways to extinguish fire. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Cool\nb. Remove fuel"
+    },
+    {
+      "number": 3,
+      "stem": "Explain key concepts in 1.1 Fire Safety. (3 marks)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 4,
+      "stem": "List three facts learners should know about 1.1 Fire Safety. (3 marks)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 5,
+      "stem": "Describe one practical activity for 1.1 Fire Safety. (2 marks)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 6,
+      "stem": "State two assessment strategies for 1.1 Fire Safety. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 7,
+      "stem": "Give two real-life applications of 1.1 Fire Safety. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 8,
+      "stem": "Outline two safety practices related to 1.1 Fire Safety. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 9,
+      "stem": "List any 2 ways to extinguish fire. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Starve\nb. Smother"
+    },
+    {
+      "number": 10,
+      "stem": "List any 2 ways to extinguish fire. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Cool\nb. Remove fuel"
+    },
+    {
+      "number": 11,
+      "stem": "Explain key concepts in 1.1 Fire Safety. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 12,
+      "stem": "List three facts learners should know about 1.1 Fire Safety. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 13,
+      "stem": "Describe one practical activity for 1.1 Fire Safety. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 14,
+      "stem": "State two assessment strategies for 1.1 Fire Safety. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 15,
+      "stem": "Give two real-life applications of 1.1 Fire Safety. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 16,
+      "stem": "Outline two safety practices related to 1.1 Fire Safety. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 17,
+      "stem": "List any 2 ways to extinguish fire. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Starve\nb. Smother"
+    },
+    {
+      "number": 18,
+      "stem": "List any 2 ways to extinguish fire. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Cool\nb. Remove fuel"
+    },
+    {
+      "number": 19,
+      "stem": "Explain key concepts in 1.1 Fire Safety. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 20,
+      "stem": "List three facts learners should know about 1.1 Fire Safety. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 21,
+      "stem": "Describe one practical activity for 1.1 Fire Safety. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 22,
+      "stem": "State two assessment strategies for 1.1 Fire Safety. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 23,
+      "stem": "Give two real-life applications of 1.1 Fire Safety. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 24,
+      "stem": "Outline two safety practices related to 1.1 Fire Safety. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 25,
+      "stem": "List any 2 ways to extinguish fire. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Starve\nb. Smother"
+    },
+    {
+      "number": 26,
+      "stem": "List any 2 ways to extinguish fire. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Cool\nb. Remove fuel"
+    },
+    {
+      "number": 27,
+      "stem": "Explain key concepts in 1.1 Fire Safety. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 28,
+      "stem": "List three facts learners should know about 1.1 Fire Safety. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 29,
+      "stem": "Describe one practical activity for 1.1 Fire Safety. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 30,
+      "stem": "State two assessment strategies for 1.1 Fire Safety. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 31,
+      "stem": "Give two real-life applications of 1.1 Fire Safety. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 32,
+      "stem": "Outline two safety practices related to 1.1 Fire Safety. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 33,
+      "stem": "List any 2 ways to extinguish fire. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Starve\nb. Smother"
+    },
+    {
+      "number": 34,
+      "stem": "List any 2 ways to extinguish fire. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Cool\nb. Remove fuel"
+    },
+    {
+      "number": 35,
+      "stem": "Explain key concepts in 1.1 Fire Safety. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 36,
+      "stem": "List three facts learners should know about 1.1 Fire Safety. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 37,
+      "stem": "Describe one practical activity for 1.1 Fire Safety. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 38,
+      "stem": "State two assessment strategies for 1.1 Fire Safety. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 39,
+      "stem": "Give two real-life applications of 1.1 Fire Safety. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 40,
+      "stem": "Outline two safety practices related to 1.1 Fire Safety. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 41,
+      "stem": "List any 2 ways to extinguish fire. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Starve\nb. Smother"
+    },
+    {
+      "number": 42,
+      "stem": "List any 2 ways to extinguish fire. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Cool\nb. Remove fuel"
+    },
+    {
+      "number": 43,
+      "stem": "Explain key concepts in 1.1 Fire Safety. (3 marks — item 6)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 44,
+      "stem": "List three facts learners should know about 1.1 Fire Safety. (3 marks — item 6)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 45,
+      "stem": "Describe one practical activity for 1.1 Fire Safety. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    }
+  ]
+}

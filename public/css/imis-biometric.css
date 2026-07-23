@@ -1,0 +1,299 @@
+/* IMIS Biometric Platform UI (rev357) — compact inline row */
+.imis-bio-camera-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 12000;
+  background: rgba(0, 0, 0, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+.imis-bio-camera-card {
+  background: var(--panel-bg, #fff);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  max-width: 720px;
+  width: 100%;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+.imis-bio-camera-video {
+  width: 100%;
+  max-height: 420px;
+  min-height: 240px;
+  background: #111;
+  border-radius: 8px;
+  object-fit: contain;
+}
+.imis-bio-camera-video--mirror {
+  transform: scaleX(-1);
+}
+.imis-bio-camera-card__head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+.imis-bio-camera-card__head h4 {
+  margin: 0;
+  flex: 1;
+  font-size: 0.95rem;
+}
+.imis-bio-camera-overlay--panel {
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.72);
+}
+.imis-bio-camera-overlay--panel .imis-bio-camera-card {
+  width: min(520px, 92vw);
+  max-width: min(520px, 92vw);
+  max-height: none;
+  overflow: visible;
+}
+.imis-bio-camera-overlay--panel .imis-bio-camera-video {
+  max-height: 320px;
+  min-height: 240px;
+  object-fit: contain;
+}
+.imis-bio-camera-overlay--panel .imis-bio-camera-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid #e2e8f0;
+}
+.imis-bio-camera-overlay--panel .imis-bio-camera-actions .ax-btn {
+  flex: 1 1 auto;
+  min-width: 6.5rem;
+}
+.imis-bio-camera-overlay--panel .imis-bio-camera-back {
+  flex: 0 0 auto;
+  min-width: auto;
+}
+.imis-bio-camera-overlay--panel .imis-bio-device-select {
+  width: 100%;
+  margin: 0.35rem 0 0.25rem;
+  font-size: 0.8rem;
+}
+.imis-bio-camera-pose-guide--compact {
+  display: none;
+}
+.imis-bio-camera-overlay--error .imis-bio-camera-error {
+  color: #b42318;
+  font-weight: 600;
+}
+.imis-bio-quality-bar {
+  display: flex;
+  gap: 1rem;
+  margin: 0.5rem 0;
+  font-size: 0.875rem;
+}
+.imis-bio-diag-output {
+  max-height: 200px;
+  overflow: auto;
+  font-size: 0.75rem;
+  background: #f4f4f5;
+  padding: 0.5rem;
+  border-radius: 6px;
+  margin-top: 0.5rem;
+}
+.imis-bio-device-select {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+.imis-bio-enroll-wizard .imis-bio-enroll-steps {
+  display: flex;
+  gap: 0.35rem;
+  margin: 0.75rem 0;
+}
+.imis-bio-enroll-step {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #e4e4e7;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.imis-bio-enroll-step.is-active {
+  background: #ca8a04;
+  color: #fff;
+}
+.imis-bio-enroll-step.is-done {
+  background: #16a34a;
+  color: #fff;
+}
+
+/* Compact single-line face biometric (matches profile field row height) */
+.imis-bio-inline-row .reg-field--bio-inline {
+  flex: 1 1 100%;
+  min-width: 0;
+  padding: 0;
+}
+.imis-bio-compact {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+  width: 100%;
+  min-height: 2rem;
+  padding: 0.2rem 0.45rem;
+  border: 1px solid rgba(202, 138, 4, 0.35);
+  border-radius: 6px;
+  background: #fffef8;
+  font-size: 0.72rem;
+  overflow-x: auto;
+}
+.imis-bio-compact__lbl {
+  font-weight: 700;
+  color: #1e3a5f;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.imis-bio-compact__lbl em {
+  color: #b42318;
+  font-style: normal;
+}
+.imis-bio-compact__count {
+  font-weight: 700;
+  color: #854d0e;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.imis-bio-compact__steps {
+  display: flex;
+  gap: 0.2rem;
+  flex-shrink: 0;
+}
+.imis-bio-compact__step {
+  width: 1.15rem;
+  height: 1.15rem;
+  font-size: 0.6rem;
+}
+.imis-bio-compact__thumb {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #27272a;
+  flex-shrink: 0;
+}
+.imis-bio-compact__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.imis-bio-compact__m {
+  white-space: nowrap;
+  color: #64748b;
+  flex-shrink: 0;
+}
+.imis-bio-compact__m strong {
+  color: #1e3a5f;
+}
+.imis-bio-compact__consent {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  white-space: nowrap;
+  margin: 0;
+  flex-shrink: 0;
+  font-size: 0.68rem;
+}
+.imis-bio-compact__status {
+  flex: 1 1 auto;
+  min-width: 80px;
+  color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.imis-bio-compact__ok {
+  color: #166534;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.imis-bio-compact__warn {
+  font-size: 0.65rem;
+  flex-shrink: 0;
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.imis-bio-summary-dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.35rem 1rem;
+  margin: 0.75rem 0;
+}
+.imis-bio-summary-dl dt {
+  font-weight: 600;
+  color: #52525b;
+}
+.imis-bio-profile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.imis-bio-warn {
+  color: #b45309;
+  font-weight: 600;
+}
+.imis-bio-success-card {
+  border: 1px solid #16a34a;
+  background: #f0fdf4;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-top: 1rem;
+}
+.imis-bio-consent {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0;
+  font-size: 0.72rem;
+}
+.imis-bio-dash-kpi {
+  margin: 0.75rem 0 1rem;
+}
+
+.imis-bio-inline-row {
+  width: 100%;
+  margin-top: 0;
+}
+
+/* Learner registration — visible Yes / No / Later pills */
+.admission-bio-panel .imis-biometric-section--learner {
+  display: block;
+  width: 100%;
+  margin: 12px 0 0;
+}
+.admission-bio-panel .imis-biometric-wizard__pills--visible {
+  display: inline-flex !important;
+  flex-wrap: wrap;
+  gap: 8px;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+.admission-bio-panel .imis-biometric-wizard__pill span {
+  color: #1a5276;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+.admission-bio-panel .imis-biometric-wizard__pill--yes:has(input:checked) {
+  background: #fef3c7;
+  border-color: #c9a227;
+}
+.imis-bio-learner-inline {
+  margin-top: 8px;
+}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="120" viewBox="0 0 220 120">
+  <path d="M20 100 A80 80 0 0 1 180 100 Z" fill="#e2e8f0" stroke="#111" stroke-width="2"/>
+  <text x="30" y="95" font-size="9" fill="#111">0</text>
+  <text x="100" y="35" font-size="9" fill="#111">90</text>
+  <text x="165" y="95" font-size="9" fill="#111">180</text>
+  <text x="95" y="110" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Protractor</text>
+</svg>

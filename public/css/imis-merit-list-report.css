@@ -1,0 +1,241 @@
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+.iml-page,.iml-page *{box-sizing:border-box;margin:0;padding:0;}
+.iml-page{font-family:'Inter',sans-serif;background:#f0f2f5;color:#1a1a2e;font-size:11px;print-color-adjust:exact;-webkit-print-color-adjust:exact;}
+.iml-page .page{width:100%;max-width:1200px;background:#fff;margin:10px auto;box-shadow:0 4px 24px rgba(0,0,0,0.12);}
+.iml-page .letterhead{background:linear-gradient(135deg,#0d1b2e 0%,#1a2a4a 60%,#0d1b2e 100%);padding:14px 20px 10px;display:flex;align-items:center;gap:16px;border-bottom:3px solid #ffa500;}
+.iml-page .lh-logo{width:72px;height:72px;background:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:2px solid #ffa500;overflow:hidden;padding:2px;}
+.iml-page .lh-logo img{width:100%;height:100%;object-fit:contain;display:block;}
+.iml-page .lh-center{flex:1;text-align:center;min-width:0;}
+.iml-page .lh-school{font-family:'Rajdhani',sans-serif;font-size:24px;font-weight:700;color:#ffa500;letter-spacing:1px;text-transform:uppercase;}
+.iml-page .lh-motto{font-size:10px;color:#aac;font-style:italic;margin:1px 0 4px;}
+.iml-page .lh-contacts{font-size:9px;color:#ccc;}
+.iml-page .lh-contacts span{margin:0 6px;}
+.iml-page .lh-doc-title{background:rgba(255,165,0,0.15);border:1px solid #ffa500;border-radius:6px;padding:6px 14px;text-align:center;margin-top:6px;}
+.iml-page .lh-doc-title .title-main{font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:700;color:#ffa500;letter-spacing:1px;text-transform:uppercase;line-height:1.25;}
+.iml-page .lh-doc-title .title-sub{font-size:9px;color:#aac;}
+.iml-page .lh-qr{flex-shrink:0;text-align:center;max-width:110px;min-width:88px;}
+.iml-page .qr-box{width:72px;height:72px;background:#fff;border-radius:4px;display:flex;align-items:center;justify-content:center;padding:2px;overflow:hidden;border:1px solid #ccc;margin:0 auto;}
+.iml-page .qr-box img,.iml-page .qr-box svg,.iml-page .iml-qr-img{max-width:100%;max-height:100%;width:auto;height:auto;display:block;}
+.iml-page .lh-qr-title{font-size:7px;font-weight:700;color:#ffa500;text-transform:uppercase;margin-top:3px;line-height:1.2;}
+.iml-page .lh-qr-meta{font-size:5.5px;color:#aac;line-height:1.15;margin-top:1px;}
+.iml-page .lh-qr-serial{font-size:5px;color:#7dd3fc;font-family:monospace;margin-top:1px;word-break:break-all;}
+.iml-page .lh-qr-label{font-size:6px;color:#aac;margin-top:2px;line-height:1.1;}
+.iml-page .meta-bar{background:#eef2f8;display:flex;flex-wrap:wrap;border-bottom:2px solid #ffa500;border-top:1px solid #cbd5e1;}
+.iml-page .meta-item{flex:1;min-width:88px;max-width:140px;padding:6px 8px;border-right:1px solid #cbd5e1;background:#fff;}
+.iml-page .meta-label{font-size:7px;color:#7a4a00;text-transform:uppercase;letter-spacing:0.7px;font-weight:700;}
+.iml-page .meta-value{font-size:9px;color:#0d1b2e;font-weight:700;margin-top:2px;word-break:break-word;line-height:1.3;background:#fff7e6;border:1px solid #fbbf24;border-radius:3px;padding:2px 4px;}
+.iml-page .meta-value--ip{font-family:monospace;font-size:8px;}
+.iml-page .table-wrap{padding:0 14px 10px;overflow:visible;}
+.iml-page table{font-size:7px;}
+.iml-page .exam-info{background:#ffa500;display:flex;flex-wrap:wrap;}
+.iml-page .ei-item{flex:1;min-width:80px;padding:5px 10px;border-right:1px solid rgba(0,0,0,0.15);}
+.iml-page .ei-item:last-child{border-right:none;}
+.iml-page .ei-label{font-size:6.5px;color:#7a4a00;text-transform:uppercase;letter-spacing:0.8px;}
+.iml-page .ei-value{font-size:9.5px;color:#1a1a00;font-weight:700;margin-top:1px;}
+.iml-page .section-head{background:#0d1b2e;color:#ffa500;font-family:'Rajdhani',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;padding:5px 14px;display:flex;align-items:center;gap:8px;}
+.iml-page .section-head::after{content:'';flex:1;height:1px;background:rgba(255,165,0,0.3);}
+.iml-page .section-head.iml-head-center{display:block;width:100%;text-align:center;justify-content:center;}
+.iml-page .section-head.iml-head-center::after{display:none;}
+.iml-page .section-head.iml-pergrade-anchor{font-size:20px;font-weight:800;letter-spacing:0.5px;padding:8px 14px;}
+.iml-page .section-head-green.iml-head-center{border-left:none;border-bottom:3px solid #4ade80;}
+.iml-page .section-head-blue.iml-head-center{border-left:none;border-bottom:3px solid #60a5fa;}
+.iml-page .grade-header.iml-grade-header-center{text-align:center!important;padding-left:0!important;}
+.iml-page .analysis-card .ac-head.iml-head-center,.iml-page .teacher-card .tc-head{text-align:center;}
+.iml-page .joel-la-missing{color:#64748b;font-weight:600;}
+.iml-page .joel-la-cancel{color:#7c3aed;font-weight:700;}
+.iml-page .section-head-green{background:#0d2e1b;border-left:4px solid #4ade80;}
+.iml-page .section-head-blue{background:#0d1b3e;border-left:4px solid #60a5fa;}
+.iml-page .grade-mean-note{font-size:7px;font-weight:600;color:#bbf7d0;letter-spacing:0.2px;}
+.iml-page .tc-head .grade-mean-note{display:inline-block;margin-left:4px;}
+.iml-page .band8-key{display:flex;flex-wrap:wrap;gap:6px;padding:8px 14px;background:#f8fafc;border-bottom:1px solid #e2e8f0;}
+.iml-page .band8-key span{font-size:7px;font-weight:700;padding:2px 5px;border-radius:4px;border:1px solid #cbd5e1;background:#fff;color:#0d1b2e;}
+.iml-page .school-kpi{background:linear-gradient(135deg,#0d1b2e,#1a2a4a);padding:12px 14px;display:flex;flex-wrap:nowrap;gap:6px;border-bottom:2px solid #ffa500;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.iml-page .skpi-card{flex:0 0 auto;min-width:72px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,165,0,0.3);border-top:3px solid #ffa500;border-radius:6px;padding:6px 8px;text-align:center;}
+.iml-page .skpi-val{font-family:'Rajdhani',sans-serif;font-size:22px;font-weight:700;color:#ffa500;line-height:1;}
+.iml-page .skpi-val.green{color:#4ade80;}
+.iml-page .skpi-val.red{color:#f87171;}
+.iml-page .skpi-val.blue{color:#60a5fa;}
+.iml-page .skpi-val.white{color:#fff;}
+.iml-page .skpi-lbl{font-size:7.5px;color:#aac;text-transform:uppercase;letter-spacing:0.5px;margin-top:2px;}
+.iml-page .table-wrap{padding:0 14px 10px;overflow-x:auto;}
+.iml-page table{width:100%;border-collapse:collapse;font-size:8px;}
+.iml-page table thead tr th{background:#0d1b2e;color:#ffa500;padding:5px 4px;text-align:center;font-family:'Rajdhani',sans-serif;font-size:7.5px;font-weight:700;letter-spacing:0.5px;white-space:nowrap;border:1px solid #1a2a4a;}
+.iml-page table thead tr.sub-head th{background:#1a2a4a;font-size:7px;color:#aac;padding:3px 4px;font-weight:500;font-family:'Inter',sans-serif;letter-spacing:0;}
+.iml-page table tbody tr td{padding:3px 4px;border:1px solid #333;text-align:center;vertical-align:middle;color:#0d1b2e;}
+.iml-page table tbody tr:nth-child(even) td{background:#f5f7fc;}
+.iml-page tr.pos-1 td{background:#fff9e6!important;border-left:3px solid #ffa500;}
+.iml-page tr.pos-2 td{background:#f0f4ff!important;}
+.iml-page tr.pos-3 td{background:#f0fff4!important;}
+.iml-page tr.school-total td{background:#0d1b2e!important;color:#ffa500!important;font-weight:700;font-size:9px;}
+.iml-page table.iml-merit-table{table-layout:fixed;width:100%;}
+.iml-page td.iml-merit-seq,
+.iml-page th.iml-merit-seq{
+  width:24px;max-width:30px;min-width:20px;
+  padding:2px 1px;font-size:10px;font-weight:800;
+}
+.iml-page td.iml-merit-compact,
+.iml-page th.iml-merit-compact{
+  width:28px;max-width:36px;min-width:22px;
+  padding:2px 1px;font-size:12px;font-weight:900;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.iml-page td.name-cell{text-align:left;padding-left:3px;white-space:normal;word-break:break-word;line-height:1.2;}
+.iml-page td.iml-merit-em,
+.iml-page table thead tr th.iml-merit-th-em{
+  font-weight:800;
+  font-size:11px;
+  color:#0d1b2e;
+  letter-spacing:0;
+}
+.iml-page td.name-cell.iml-merit-em,
+.iml-page td.iml-merit-name{
+  font-size:10px;
+  font-weight:900;
+  text-transform:uppercase;
+  width:14%;
+  max-width:96px;
+}
+.iml-page th.iml-merit-name{max-width:96px;}
+.iml-page td.iml-merit-stream{
+  text-transform:uppercase;
+  font-size:12px;
+  font-weight:900;
+}
+.iml-page td.iml-merit-em.joel-la-tot,
+.iml-page td.total-cell.iml-merit-em{font-size:12px;font-weight:900;}
+.iml-page td.pos-cell.iml-merit-compact{font-size:12px;font-weight:900;}
+.iml-page table thead tr th.iml-merit-th-em{color:#ffa500;font-size:7.5px;padding:4px 2px;}
+.iml-page table.joel-composite-merit td.iml-merit-em{font-size:11.5px;font-weight:900;}
+.iml-page table.joel-composite-merit thead tr th.iml-merit-th-em{font-size:7px;padding:3px 2px;}
+.iml-page td.pos-cell{font-family:'Rajdhani',sans-serif;font-weight:900;font-size:12px;color:#0d1b2e;}
+.iml-page td.total-cell{font-weight:900;color:#0d1b2e;font-size:12px;}
+.iml-page .grade-badge{display:inline-block;padding:1px 4px;border-radius:8px;font-size:7px;font-weight:700;letter-spacing:0.3px;border:1px solid rgba(0,0,0,0.15);}
+.iml-page .grade-EE{background:#1a7a3a;color:#fff;border-color:#14532d;}
+.iml-page .grade-ME{background:#2563eb;color:#fff;border-color:#1e40af;}
+.iml-page .grade-AE{background:#d97706;color:#fff;border-color:#b45309;}
+.iml-page .grade-BE{background:#dc2626;color:#fff;border-color:#991b1b;}
+.iml-page .grade-header{background:#1a3a5a!important;color:#fff!important;font-size:9px!important;font-weight:700!important;text-align:left!important;padding-left:8px!important;letter-spacing:1px!important;}
+.iml-page .bar-wrap{display:flex;align-items:center;gap:3px;}
+.iml-page .bar-track{flex:1;height:5px;background:#e8eaf0;border-radius:3px;overflow:hidden;}
+.iml-page .bar-fill{height:100%;border-radius:3px;}
+.iml-page .bar-fill.ee{background:#1a7a3a;}
+.iml-page .bar-fill.me{background:#2563eb;}
+.iml-page .bar-fill.ae{background:#d97706;}
+.iml-page .bar-fill.be{background:#dc2626;}
+.iml-page .bar-pct{font-size:7px;color:#445;min-width:24px;text-align:right;}
+.iml-page .analysis-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 14px 10px;}
+.iml-page .analysis-card{border:1px solid #dde;border-radius:6px;overflow:hidden;}
+.iml-page .analysis-card .ac-head{background:#1a2a4a;color:#ffa500;font-family:'Rajdhani',sans-serif;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 10px;}
+.iml-page .analysis-card table thead tr th{background:#2a3a5a;font-size:7px;padding:4px 5px;}
+.iml-page .analysis-card table tbody tr td{font-size:7.5px;padding:3px 5px;}
+.iml-page .teacher-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:0 14px 10px;}
+.iml-page .teacher-card{border:1px solid #dde;border-radius:6px;overflow:hidden;}
+.iml-page .teacher-card .tc-head{background:#1a3a2a;color:#4ade80;font-family:'Rajdhani',sans-serif;font-size:8.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 10px;}
+.iml-page .teacher-card table thead tr th{background:#1a3a2a;font-size:7px;padding:3px 5px;color:#86efac;}
+.iml-page .teacher-card table tbody tr td{font-size:7.5px;padding:3px 5px;}
+.iml-page .sig-block{display:flex;gap:16px;padding:10px 20px;background:#f8f9fc;border-top:1px solid #e0e4ef;flex-wrap:wrap;page-break-inside:avoid;}
+.iml-page .sig-item{flex:1;min-width:110px;max-width:180px;}
+.iml-page .sig-line{border-bottom:1px solid #445;margin-bottom:3px;height:22px;min-height:22px;}
+.iml-page .sig-label{font-size:7.5px;color:#667;font-weight:600;text-transform:uppercase;letter-spacing:0.3px;}
+.iml-page .sig-name{font-size:8.5px;font-weight:600;color:#0d1b2e;margin-top:1px;min-height:10px;}
+.iml-page .doc-footer{background:#0d1b2e;padding:8px 20px;display:flex;align-items:center;justify-content:space-between;border-top:2px solid #ffa500;}
+.iml-page .footer-left{font-size:8px;color:#aac;line-height:1.6;}
+.iml-page .footer-center{font-family:'Rajdhani',sans-serif;font-size:10px;color:#ffa500;font-weight:700;text-align:center;letter-spacing:1px;}
+.iml-page .footer-right{font-size:8px;color:#aac;text-align:right;line-height:1.6;}
+.iml-page .rank-badge{display:inline-block;padding:1px 6px;border-radius:10px;font-size:8px;font-weight:700;}
+.iml-page .rank-1{background:#ffa500;color:#0d1b2e;}
+.iml-page .rank-2{background:#c0c0c0;color:#000;}
+.iml-page .rank-3{background:#cd7f32;color:#fff;}
+.iml-page .rank-n{background:#e8eaf0;color:#445;}
+@media print{
+  @page{size:A4 landscape;margin:8mm;}
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;color-adjust:exact!important;}
+  .imis-no-print,.ex-wf-merit-toolbar,.ex-wf-merit-refresh-panel,.ex-wf-mod-merit-sync-panel{display:none!important;}
+  body{background:#fff!important;}
+  .iml-page{background:#fff!important;color:#000!important;}
+  .iml-page .page{box-shadow:none;margin:0;width:100%;max-width:none;}
+  .iml-page .letterhead{background:#fff!important;color:#000!important;border-bottom:2px solid #000;}
+  .iml-page .lh-school,.iml-page .lh-doc-title .title-main,.iml-page .section-head{color:#000!important;background:#fff!important;letter-spacing:0.3px!important;}
+  .iml-page .section-head.iml-head-center::after{display:none!important;}
+  .iml-page .section-head-green.iml-head-center,.iml-page .section-head-blue.iml-head-center{border-left:none!important;border-bottom:3px solid #000!important;}
+  .iml-page .grade-header.iml-grade-header-center{text-align:center!important;padding-left:0!important;}
+  .iml-page .lh-motto,.iml-page .lh-contacts,.iml-page .lh-qr-label{color:#333!important;}
+  .iml-page .meta-bar,.iml-page .exam-info{background:#fff!important;border-color:#000!important;}
+  .iml-page .meta-item,.iml-page .ei-item{background:#fff!important;border-color:#999!important;}
+  .iml-page .meta-label,.iml-page .ei-label{color:#000!important;}
+  .iml-page .meta-value,.iml-page .ei-value{color:#000!important;background:#f5f5f5!important;border-color:#666!important;}
+  .iml-page .school-kpi{background:#fff!important;border-color:#000!important;}
+  .iml-page .skpi-card{background:#fff!important;border:1px solid #333!important;border-top:3px solid #000!important;}
+  .iml-page .skpi-val,.iml-page .skpi-val.green,.iml-page .skpi-val.red,.iml-page .skpi-val.blue,.iml-page .skpi-val.white{color:#000!important;}
+  .iml-page .skpi-lbl{color:#333!important;}
+  .iml-page .band8-key{background:#fff!important;border-color:#666!important;}
+  .iml-page .band8-key span{border:1px solid #000!important;background:#f5f5f5!important;color:#000!important;font-weight:700!important;}
+  .iml-page table.iml-merit-table td.iml-merit-em,
+  .iml-page table.iml-merit-table td.iml-merit-name{font-size:10px!important;font-weight:900!important;}
+  .iml-page table.iml-merit-table td.iml-merit-compact,
+  .iml-page table.iml-merit-table td.iml-merit-seq{font-size:11px!important;font-weight:900!important;}
+  .iml-page table.joel-composite-merit td.iml-merit-em{font-size:11px!important;}
+  .iml-page table tbody tr td{border-color:#333!important;color:#000!important;}
+  .iml-page table tbody tr:nth-child(even) td{background:#f7f7f7!important;}
+  .iml-page tr.pos-1 td{background:#fff!important;border-left:4px solid #000!important;font-weight:700!important;}
+  .iml-page tr.pos-2 td{background:#f3f3f3!important;border-left:3px solid #666!important;}
+  .iml-page tr.pos-3 td{background:#fafafa!important;border-left:2px solid #999!important;}
+  .iml-page tr.school-total td{background:#eee!important;color:#000!important;border:2px solid #000!important;}
+  .iml-page .grade-badge{border:2px solid #000!important;font-weight:800!important;color:#000!important;background:#fff!important;}
+  .iml-page .grade-EE{background:#e8e8e8!important;border-style:solid!important;}
+  .iml-page .grade-ME{background:#fff!important;border-style:dashed!important;}
+  .iml-page .grade-AE{background:#f5f5f5!important;border-style:dotted!important;}
+  .iml-page .grade-BE{background:#fff!important;border-style:double!important;border-width:3px!important;}
+  .iml-page .bar-fill.ee{background:#000!important;}
+  .iml-page .bar-fill.me{background:repeating-linear-gradient(90deg,#000 0 2px,#fff 2px 4px)!important;}
+  .iml-page .bar-fill.ae{background:repeating-linear-gradient(45deg,#666 0 1px,#fff 1px 3px)!important;}
+  .iml-page .bar-fill.be{background:#999!important;}
+  .iml-page .bar-track{border:1px solid #000!important;background:#fff!important;}
+  .iml-page .rank-badge{border:1px solid #000!important;color:#000!important;background:#fff!important;}
+  .iml-page .rank-1{background:#eee!important;font-weight:800!important;}
+  .iml-page .joel-la-tot{background:#f0f0f0!important;font-weight:700!important;border:1px solid #666!important;}
+  .iml-page .joel-la-code{font-weight:700!important;}
+  .iml-page .sig-block{background:#fff!important;border-top:2px solid #000!important;page-break-inside:avoid;}
+  .iml-page .sig-line{border-bottom:1.5px solid #000!important;}
+  .iml-page .sig-label,.iml-page .sig-name{color:#000!important;}
+  .iml-page .doc-footer{background:#fff!important;color:#000!important;border-top:2px solid #000;}
+  .iml-page .footer-left,.iml-page .footer-right,.iml-page .footer-center{color:#000!important;}
+  .iml-page .analysis-card .ac-head,.iml-page .teacher-card .tc-head{background:#eee!important;color:#000!important;border-bottom:1px solid #000;}
+  .iml-page .section-head-green,.iml-page .section-head-blue{background:#fff!important;color:#000!important;border:2px solid #000!important;border-left:6px solid #000!important;}
+  .iml-page .grade-mean-note,.iml-page .tc-head .grade-mean-note,.iml-page .tc-head .small-note{color:#000!important;font-weight:700!important;opacity:1!important;}
+  .iml-page .teacher-card{border:1px solid #000!important;page-break-inside:avoid;}
+  .iml-page .teacher-card table thead tr th{background:#eee!important;color:#000!important;border:1px solid #000!important;}
+  .iml-page .teacher-card table tbody tr td{color:#000!important;border-color:#333!important;}
+  .iml-page .analysis-card{border:1px solid #000!important;}
+  .iml-page .analysis-card table thead tr th{background:#eee!important;color:#000!important;border-color:#000!important;}
+  .iml-page .grade-header{background:#eee!important;color:#000!important;border:1px solid #000!important;}
+  .iml-page .bar-pct{color:#000!important;}
+  .iml-page .lh-qr{max-width:48px;}
+  .iml-page .qr-box{width:44px;height:44px;border:1px solid #000!important;}
+}
+.ex-wf-merit-report-preview{margin-top:12px;}
+.ex-wf-merit-report-frame{background:#f0f2f5;border:1px solid rgba(255,166,35,0.25);border-radius:8px;padding:8px;max-height:none;overflow:visible;}
+.ex-wf-merit-report-preview .iml-page .page{max-width:none;margin:0;box-shadow:none;}
+.ex-wf-merit-ssd-note{color:#F5A623;margin:8px 0;}
+.imis-print-overlay{position:fixed;inset:0;z-index:99999;background:#1a1a2e;display:flex;flex-direction:column;}
+.imis-print-overlay-bar{display:flex;align-items:center;gap:12px;padding:10px 16px;background:#0d1b2e;border-bottom:2px solid #ffa500;color:#fff;}
+.imis-print-back-btn{background:#ffa500;color:#0d1b2e;border:none;border-radius:6px;padding:8px 14px;font-weight:700;cursor:pointer;}
+.imis-print-overlay-title{font-size:13px;color:#aac;}
+.imis-print-frame{flex:1;width:100%;border:0;background:#fff;}
+.imis-secure-delete-overlay{position:fixed;inset:0;z-index:99998;background:rgba(0,0,0,0.55);display:flex;align-items:center;justify-content:center;padding:16px;}
+.imis-secure-delete-modal{background:#fff;border-radius:10px;padding:18px;max-width:420px;width:100%;box-shadow:0 8px 32px rgba(0,0,0,0.25);}
+.imis-secure-delete-modal label{display:block;margin:10px 0;font-size:13px;}
+.imis-secure-delete-modal textarea,.imis-secure-delete-modal input{width:100%;margin-top:4px;padding:8px;border:1px solid #cbd5e1;border-radius:6px;}
+.imis-secure-delete-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;}
+.imis-secure-delete-msg--error{color:#dc2626;}
+.imis-secure-delete-msg--success{color:#16a34a;}
+.ex-wf-role-hint{color:#64748b;font-size:12px;align-self:center;}
+.ex-wf-merit-pending-banner{background:#fef2f2;border:1px solid #fca5a5;color:#991b1b;padding:12px 14px;border-radius:8px;margin:8px 0;font-weight:600;}
+.ex-wf-merit-toolbar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;}
+.ex-wf-merit-toolbar .ex-wf-field{margin:0;}
+.ex-wf-learner-pick-grid{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;}
+.ex-wf-learner-pick-item{display:flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid rgba(255,166,35,0.35);border-radius:6px;background:#fff;font-size:12px;min-width:140px;flex:0 1 calc(12.5% - 8px);}
+.ex-wf-learner-pick-item input{margin:0;}
+.iml-page .joel-composite-merit table{font-size:8px;}
+.iml-page .joel-composite-merit .sub-head.joel-la-sub th{background:#1a2a4a;color:#ffa500;font-size:7px;padding:3px 2px;}
+.iml-page .joel-composite-merit td.joel-la-tot{font-weight:700;background:#fffbeb;}

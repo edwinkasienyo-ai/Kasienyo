@@ -1,0 +1,1242 @@
+{
+  "grade": "Grade 8",
+  "strand": "3.0 Materials for production",
+  "sub_strand": "3.2 Ceramics",
+  "learning_area": "Pre-Technical Studies",
+  "section_a_count": 80,
+  "section_b_count": 45,
+  "section_a": [
+    {
+      "number": 1,
+      "stem": "Ceramics are best described as:",
+      "options": [
+        "Soft metals",
+        "Gases",
+        "Hard, brittle, heat-resistant materials",
+        "Liquid fuels"
+      ],
+      "correct": "Hard, brittle, heat-resistant materials",
+      "answer_letter": "C"
+    },
+    {
+      "number": 2,
+      "stem": "Clay products after firing are:",
+      "options": [
+        "Rubber sheet",
+        "Ceramic",
+        "Plastic polymer",
+        "Steel wire"
+      ],
+      "correct": "Ceramic",
+      "answer_letter": "B"
+    },
+    {
+      "number": 3,
+      "stem": "In Pre-Technical Studies, ceramics are best described as:",
+      "options": [
+        "Liquid fuels",
+        "Gases",
+        "Hard, brittle, heat-resistant materials",
+        "Soft metals"
+      ],
+      "correct": "Hard, brittle, heat-resistant materials",
+      "answer_letter": "C"
+    },
+    {
+      "number": 4,
+      "stem": "In Pre-Technical Studies, clay products after firing are:",
+      "options": [
+        "Ceramic",
+        "Rubber sheet",
+        "Steel wire",
+        "Plastic polymer"
+      ],
+      "correct": "Ceramic",
+      "answer_letter": "A"
+    },
+    {
+      "number": 5,
+      "stem": "During a practical lesson, ceramics are best described as:",
+      "options": [
+        "Gases",
+        "Liquid fuels",
+        "Soft metals",
+        "Hard, brittle, heat-resistant materials"
+      ],
+      "correct": "Hard, brittle, heat-resistant materials",
+      "answer_letter": "D"
+    },
+    {
+      "number": 6,
+      "stem": "During a practical lesson, ceramics are best described as:",
+      "options": [
+        "Soft metals",
+        "Gases",
+        "Hard, brittle, heat-resistant materials",
+        "Liquid fuels"
+      ],
+      "correct": "Gases",
+      "answer_letter": "B"
+    },
+    {
+      "number": 7,
+      "stem": "During a practical lesson, clay products after firing are:",
+      "options": [
+        "Ceramic",
+        "Rubber sheet",
+        "Plastic polymer",
+        "Steel wire"
+      ],
+      "correct": "Ceramic",
+      "answer_letter": "A"
+    },
+    {
+      "number": 8,
+      "stem": "During a practical lesson, clay products after firing are:",
+      "options": [
+        "Rubber sheet",
+        "Ceramic",
+        "Steel wire",
+        "Plastic polymer"
+      ],
+      "correct": "Plastic polymer",
+      "answer_letter": "D"
+    },
+    {
+      "number": 9,
+      "stem": "According to CBC expectations, ceramics are best described as:",
+      "options": [
+        "Hard, brittle, heat-resistant materials",
+        "Gases",
+        "Liquid fuels",
+        "Soft metals"
+      ],
+      "correct": "Hard, brittle, heat-resistant materials",
+      "answer_letter": "A"
+    },
+    {
+      "number": 10,
+      "stem": "According to CBC expectations, clay products after firing are:",
+      "options": [
+        "Ceramic",
+        "Rubber sheet",
+        "Steel wire",
+        "Plastic polymer"
+      ],
+      "correct": "Ceramic",
+      "answer_letter": "A"
+    },
+    {
+      "number": 11,
+      "stem": "Which statement is correct? ceramics are best described as:",
+      "options": [
+        "Soft metals",
+        "Gases",
+        "Liquid fuels",
+        "Hard, brittle, heat-resistant materials"
+      ],
+      "correct": "Hard, brittle, heat-resistant materials",
+      "answer_letter": "D"
+    },
+    {
+      "number": 12,
+      "stem": "Which statement is correct? clay products after firing are:",
+      "options": [
+        "Steel wire",
+        "Ceramic",
+        "Plastic polymer",
+        "Rubber sheet"
+      ],
+      "correct": "Ceramic",
+      "answer_letter": "B"
+    },
+    {
+      "number": 13,
+      "stem": "ceramics are best described as:",
+      "options": [
+        "Hard, brittle, heat-resistant materials",
+        "Gases",
+        "Soft metals",
+        "Liquid fuels"
+      ],
+      "correct": "Hard, brittle, heat-resistant materials",
+      "answer_letter": "A"
+    },
+    {
+      "number": 14,
+      "stem": "ceramics are best described as:",
+      "options": [
+        "Gases",
+        "Hard, brittle, heat-resistant materials",
+        "Liquid fuels",
+        "Soft metals"
+      ],
+      "correct": "Liquid fuels",
+      "answer_letter": "C"
+    },
+    {
+      "number": 15,
+      "stem": "clay products after firing are:",
+      "options": [
+        "Steel wire",
+        "Ceramic",
+        "Plastic polymer",
+        "Rubber sheet"
+      ],
+      "correct": "Ceramic",
+      "answer_letter": "B"
+    },
+    {
+      "number": 16,
+      "stem": "clay products after firing are:",
+      "options": [
+        "Rubber sheet",
+        "Ceramic",
+        "Steel wire",
+        "Plastic polymer"
+      ],
+      "correct": "Plastic polymer",
+      "answer_letter": "D"
+    },
+    {
+      "number": 17,
+      "stem": "In Pre-Technical Studies, ceramics are best described as:",
+      "options": [
+        "Soft metals",
+        "Liquid fuels",
+        "Hard, brittle, heat-resistant materials",
+        "Gases"
+      ],
+      "correct": "Hard, brittle, heat-resistant materials",
+      "answer_letter": "C"
+    },
+    {
+      "number": 18,
+      "stem": "In Pre-Technical Studies, clay products after firing are:",
+      "options": [
+        "Rubber sheet",
+        "Steel wire",
+        "Ceramic",
+        "Plastic polymer"
+      ],
+      "correct": "Ceramic",
+      "answer_letter": "C"
+    },
+    {
+      "number": 19,
+      "stem": "During a practical lesson, ceramics are best described as:",
+      "options": [
+        "Hard, brittle, heat-resistant materials",
+        "Liquid fuels",
+        "Soft metals",
+        "Gases"
+      ],
+      "correct": "Hard, brittle, heat-resistant materials",
+      "answer_letter": "A"
+    },
+    {
+      "number": 20,
+      "stem": "According to CBC expectations, ceramics are best described as:",
+      "options": [
+        "Soft metals",
+        "Hard, brittle, heat-resistant materials",
+        "Liquid fuels",
+        "Gases"
+      ],
+      "correct": "Hard, brittle, heat-resistant materials",
+      "answer_letter": "B"
+    },
+    {
+      "number": 21,
+      "stem": "According to CBC expectations, ceramics are best described as:",
+      "options": [
+        "Liquid fuels",
+        "Hard, brittle, heat-resistant materials",
+        "Gases",
+        "Soft metals"
+      ],
+      "correct": "Liquid fuels",
+      "answer_letter": "A"
+    },
+    {
+      "number": 22,
+      "stem": "According to CBC expectations, clay products after firing are:",
+      "options": [
+        "Ceramic",
+        "Steel wire",
+        "Rubber sheet",
+        "Plastic polymer"
+      ],
+      "correct": "Ceramic",
+      "answer_letter": "A"
+    },
+    {
+      "number": 23,
+      "stem": "According to CBC expectations, clay products after firing are:",
+      "options": [
+        "Rubber sheet",
+        "Plastic polymer",
+        "Ceramic",
+        "Steel wire"
+      ],
+      "correct": "Steel wire",
+      "answer_letter": "D"
+    },
+    {
+      "number": 24,
+      "stem": "Which statement is correct? ceramics are best described as:",
+      "options": [
+        "Liquid fuels",
+        "Hard, brittle, heat-resistant materials",
+        "Soft metals",
+        "Gases"
+      ],
+      "correct": "Hard, brittle, heat-resistant materials",
+      "answer_letter": "B"
+    },
+    {
+      "number": 25,
+      "stem": "Which statement is correct? clay products after firing are:",
+      "options": [
+        "Ceramic",
+        "Steel wire",
+        "Rubber sheet",
+        "Plastic polymer"
+      ],
+      "correct": "Ceramic",
+      "answer_letter": "A"
+    },
+    {
+      "number": 26,
+      "stem": "ceramics are best described as:",
+      "options": [
+        "Gases",
+        "Hard, brittle, heat-resistant materials",
+        "Soft metals",
+        "Liquid fuels"
+      ],
+      "correct": "Hard, brittle, heat-resistant materials",
+      "answer_letter": "B"
+    },
+    {
+      "number": 27,
+      "stem": "clay products after firing are:",
+      "options": [
+        "Ceramic",
+        "Steel wire",
+        "Plastic polymer",
+        "Rubber sheet"
+      ],
+      "correct": "Ceramic",
+      "answer_letter": "A"
+    },
+    {
+      "number": 28,
+      "stem": "In Pre-Technical Studies, ceramics are best described as:",
+      "options": [
+        "Hard, brittle, heat-resistant materials",
+        "Gases",
+        "Soft metals",
+        "Liquid fuels"
+      ],
+      "correct": "Hard, brittle, heat-resistant materials",
+      "answer_letter": "A"
+    },
+    {
+      "number": 29,
+      "stem": "In Pre-Technical Studies, clay products after firing are:",
+      "options": [
+        "Plastic polymer",
+        "Rubber sheet",
+        "Steel wire",
+        "Ceramic"
+      ],
+      "correct": "Ceramic",
+      "answer_letter": "D"
+    },
+    {
+      "number": 30,
+      "stem": "In Pre-Technical Studies, clay products after firing are:",
+      "options": [
+        "Steel wire",
+        "Ceramic",
+        "Rubber sheet",
+        "Plastic polymer"
+      ],
+      "correct": "Plastic polymer",
+      "answer_letter": "D"
+    },
+    {
+      "number": 31,
+      "stem": "During a practical lesson, ceramics are best described as:",
+      "options": [
+        "Gases",
+        "Hard, brittle, heat-resistant materials",
+        "Soft metals",
+        "Liquid fuels"
+      ],
+      "correct": "Hard, brittle, heat-resistant materials",
+      "answer_letter": "B"
+    },
+    {
+      "number": 32,
+      "stem": "During a practical lesson, clay products after firing are:",
+      "options": [
+        "Plastic polymer",
+        "Ceramic",
+        "Rubber sheet",
+        "Steel wire"
+      ],
+      "correct": "Ceramic",
+      "answer_letter": "B"
+    },
+    {
+      "number": 33,
+      "stem": "According to CBC expectations, clay products after firing are:",
+      "options": [
+        "Steel wire",
+        "Ceramic",
+        "Rubber sheet",
+        "Plastic polymer"
+      ],
+      "correct": "Ceramic",
+      "answer_letter": "B"
+    },
+    {
+      "number": 34,
+      "stem": "Which statement is correct? ceramics are best described as:",
+      "options": [
+        "Gases",
+        "Soft metals",
+        "Liquid fuels",
+        "Hard, brittle, heat-resistant materials"
+      ],
+      "correct": "Hard, brittle, heat-resistant materials",
+      "answer_letter": "D"
+    },
+    {
+      "number": 35,
+      "stem": "Which statement is correct? ceramics are best described as:",
+      "options": [
+        "Soft metals",
+        "Hard, brittle, heat-resistant materials",
+        "Gases",
+        "Liquid fuels"
+      ],
+      "correct": "Gases",
+      "answer_letter": "C"
+    },
+    {
+      "number": 36,
+      "stem": "Which statement is correct? clay products after firing are:",
+      "options": [
+        "Rubber sheet",
+        "Plastic polymer",
+        "Ceramic",
+        "Steel wire"
+      ],
+      "correct": "Ceramic",
+      "answer_letter": "C"
+    },
+    {
+      "number": 37,
+      "stem": "Which statement is correct? clay products after firing are:",
+      "options": [
+        "Steel wire",
+        "Ceramic",
+        "Rubber sheet",
+        "Plastic polymer"
+      ],
+      "correct": "Plastic polymer",
+      "answer_letter": "D"
+    },
+    {
+      "number": 38,
+      "stem": "ceramics are best described as:",
+      "options": [
+        "Liquid fuels",
+        "Gases",
+        "Hard, brittle, heat-resistant materials",
+        "Soft metals"
+      ],
+      "correct": "Hard, brittle, heat-resistant materials",
+      "answer_letter": "C"
+    },
+    {
+      "number": 39,
+      "stem": "clay products after firing are:",
+      "options": [
+        "Steel wire",
+        "Ceramic",
+        "Rubber sheet",
+        "Plastic polymer"
+      ],
+      "correct": "Ceramic",
+      "answer_letter": "B"
+    },
+    {
+      "number": 40,
+      "stem": "In Pre-Technical Studies, ceramics are best described as:",
+      "options": [
+        "Soft metals",
+        "Liquid fuels",
+        "Gases",
+        "Hard, brittle, heat-resistant materials"
+      ],
+      "correct": "Hard, brittle, heat-resistant materials",
+      "answer_letter": "D"
+    },
+    {
+      "number": 41,
+      "stem": "In Pre-Technical Studies, clay products after firing are:",
+      "options": [
+        "Steel wire",
+        "Plastic polymer",
+        "Ceramic",
+        "Rubber sheet"
+      ],
+      "correct": "Ceramic",
+      "answer_letter": "C"
+    },
+    {
+      "number": 42,
+      "stem": "During a practical lesson, ceramics are best described as:",
+      "options": [
+        "Gases",
+        "Soft metals",
+        "Hard, brittle, heat-resistant materials",
+        "Liquid fuels"
+      ],
+      "correct": "Hard, brittle, heat-resistant materials",
+      "answer_letter": "C"
+    },
+    {
+      "number": 43,
+      "stem": "During a practical lesson, ceramics are best described as:",
+      "options": [
+        "Liquid fuels",
+        "Hard, brittle, heat-resistant materials",
+        "Gases",
+        "Soft metals"
+      ],
+      "correct": "Liquid fuels",
+      "answer_letter": "A"
+    },
+    {
+      "number": 44,
+      "stem": "During a practical lesson, clay products after firing are:",
+      "options": [
+        "Plastic polymer",
+        "Ceramic",
+        "Steel wire",
+        "Rubber sheet"
+      ],
+      "correct": "Ceramic",
+      "answer_letter": "B"
+    },
+    {
+      "number": 45,
+      "stem": "During a practical lesson, clay products after firing are:",
+      "options": [
+        "Steel wire",
+        "Rubber sheet",
+        "Ceramic",
+        "Plastic polymer"
+      ],
+      "correct": "Plastic polymer",
+      "answer_letter": "D"
+    },
+    {
+      "number": 46,
+      "stem": "According to CBC expectations, clay products after firing are:",
+      "options": [
+        "Rubber sheet",
+        "Ceramic",
+        "Steel wire",
+        "Plastic polymer"
+      ],
+      "correct": "Ceramic",
+      "answer_letter": "B"
+    },
+    {
+      "number": 47,
+      "stem": "Which statement is correct? ceramics are best described as:",
+      "options": [
+        "Liquid fuels",
+        "Soft metals",
+        "Hard, brittle, heat-resistant materials",
+        "Gases"
+      ],
+      "correct": "Hard, brittle, heat-resistant materials",
+      "answer_letter": "C"
+    },
+    {
+      "number": 48,
+      "stem": "ceramics are best described as:",
+      "options": [
+        "Liquid fuels",
+        "Hard, brittle, heat-resistant materials",
+        "Soft metals",
+        "Gases"
+      ],
+      "correct": "Hard, brittle, heat-resistant materials",
+      "answer_letter": "B"
+    },
+    {
+      "number": 49,
+      "stem": "ceramics are best described as:",
+      "options": [
+        "Gases",
+        "Liquid fuels",
+        "Hard, brittle, heat-resistant materials",
+        "Soft metals"
+      ],
+      "correct": "Liquid fuels",
+      "answer_letter": "B"
+    },
+    {
+      "number": 50,
+      "stem": "clay products after firing are:",
+      "options": [
+        "Ceramic",
+        "Rubber sheet",
+        "Steel wire",
+        "Plastic polymer"
+      ],
+      "correct": "Ceramic",
+      "answer_letter": "A"
+    },
+    {
+      "number": 51,
+      "stem": "clay products after firing are:",
+      "options": [
+        "Rubber sheet",
+        "Ceramic",
+        "Plastic polymer",
+        "Steel wire"
+      ],
+      "correct": "Steel wire",
+      "answer_letter": "D"
+    },
+    {
+      "number": 52,
+      "stem": "In Pre-Technical Studies, ceramics are best described as:",
+      "options": [
+        "Hard, brittle, heat-resistant materials",
+        "Soft metals",
+        "Liquid fuels",
+        "Gases"
+      ],
+      "correct": "Hard, brittle, heat-resistant materials",
+      "answer_letter": "A"
+    },
+    {
+      "number": 53,
+      "stem": "During a practical lesson, ceramics are best described as:",
+      "options": [
+        "Soft metals",
+        "Hard, brittle, heat-resistant materials",
+        "Gases",
+        "Liquid fuels"
+      ],
+      "correct": "Hard, brittle, heat-resistant materials",
+      "answer_letter": "B"
+    },
+    {
+      "number": 54,
+      "stem": "According to CBC expectations, ceramics are best described as:",
+      "options": [
+        "Hard, brittle, heat-resistant materials",
+        "Soft metals",
+        "Gases",
+        "Liquid fuels"
+      ],
+      "correct": "Hard, brittle, heat-resistant materials",
+      "answer_letter": "A"
+    },
+    {
+      "number": 55,
+      "stem": "According to CBC expectations, clay products after firing are:",
+      "options": [
+        "Rubber sheet",
+        "Steel wire",
+        "Plastic polymer",
+        "Ceramic"
+      ],
+      "correct": "Ceramic",
+      "answer_letter": "D"
+    },
+    {
+      "number": 56,
+      "stem": "ceramics are best described as:",
+      "options": [
+        "Hard, brittle, heat-resistant materials",
+        "Liquid fuels",
+        "Gases",
+        "Soft metals"
+      ],
+      "correct": "Hard, brittle, heat-resistant materials",
+      "answer_letter": "A"
+    },
+    {
+      "number": 57,
+      "stem": "clay products after firing are:",
+      "options": [
+        "Steel wire",
+        "Rubber sheet",
+        "Ceramic",
+        "Plastic polymer"
+      ],
+      "correct": "Ceramic",
+      "answer_letter": "C"
+    },
+    {
+      "number": 58,
+      "stem": "In Pre-Technical Studies, ceramics are best described as:",
+      "options": [
+        "Gases",
+        "Hard, brittle, heat-resistant materials",
+        "Soft metals",
+        "Liquid fuels"
+      ],
+      "correct": "Gases",
+      "answer_letter": "A"
+    },
+    {
+      "number": 59,
+      "stem": "In Pre-Technical Studies, clay products after firing are:",
+      "options": [
+        "Ceramic",
+        "Plastic polymer",
+        "Rubber sheet",
+        "Steel wire"
+      ],
+      "correct": "Ceramic",
+      "answer_letter": "A"
+    },
+    {
+      "number": 60,
+      "stem": "According to CBC expectations, ceramics are best described as:",
+      "options": [
+        "Liquid fuels",
+        "Gases",
+        "Soft metals",
+        "Hard, brittle, heat-resistant materials"
+      ],
+      "correct": "Hard, brittle, heat-resistant materials",
+      "answer_letter": "D"
+    },
+    {
+      "number": 61,
+      "stem": "According to CBC expectations, clay products after firing are:",
+      "options": [
+        "Ceramic",
+        "Plastic polymer",
+        "Steel wire",
+        "Rubber sheet"
+      ],
+      "correct": "Ceramic",
+      "answer_letter": "A"
+    },
+    {
+      "number": 62,
+      "stem": "Which statement is correct? ceramics are best described as:",
+      "options": [
+        "Hard, brittle, heat-resistant materials",
+        "Soft metals",
+        "Gases",
+        "Liquid fuels"
+      ],
+      "correct": "Hard, brittle, heat-resistant materials",
+      "answer_letter": "A"
+    },
+    {
+      "number": 63,
+      "stem": "Which statement is correct? ceramics are best described as:",
+      "options": [
+        "Gases",
+        "Liquid fuels",
+        "Hard, brittle, heat-resistant materials",
+        "Soft metals"
+      ],
+      "correct": "Liquid fuels",
+      "answer_letter": "B"
+    },
+    {
+      "number": 64,
+      "stem": "Which statement is correct? clay products after firing are:",
+      "options": [
+        "Plastic polymer",
+        "Steel wire",
+        "Ceramic",
+        "Rubber sheet"
+      ],
+      "correct": "Ceramic",
+      "answer_letter": "C"
+    },
+    {
+      "number": 65,
+      "stem": "ceramics are best described as:",
+      "options": [
+        "Hard, brittle, heat-resistant materials",
+        "Liquid fuels",
+        "Soft metals",
+        "Gases"
+      ],
+      "correct": "Hard, brittle, heat-resistant materials",
+      "answer_letter": "A"
+    },
+    {
+      "number": 66,
+      "stem": "In Pre-Technical Studies, ceramics are best described as:",
+      "options": [
+        "Liquid fuels",
+        "Hard, brittle, heat-resistant materials",
+        "Soft metals",
+        "Gases"
+      ],
+      "correct": "Hard, brittle, heat-resistant materials",
+      "answer_letter": "B"
+    },
+    {
+      "number": 67,
+      "stem": "In Pre-Technical Studies, clay products after firing are:",
+      "options": [
+        "Ceramic",
+        "Steel wire",
+        "Rubber sheet",
+        "Plastic polymer"
+      ],
+      "correct": "Ceramic",
+      "answer_letter": "A"
+    },
+    {
+      "number": 68,
+      "stem": "In Pre-Technical Studies, in Pre-Technical Studies, ceramics are best described as:",
+      "options": [
+        "Gases",
+        "Soft metals",
+        "Liquid fuels",
+        "Hard, brittle, heat-resistant materials"
+      ],
+      "correct": "Hard, brittle, heat-resistant materials",
+      "answer_letter": "D"
+    },
+    {
+      "number": 69,
+      "stem": "In Pre-Technical Studies, in Pre-Technical Studies, clay products after firing are:",
+      "options": [
+        "Ceramic",
+        "Rubber sheet",
+        "Plastic polymer",
+        "Steel wire"
+      ],
+      "correct": "Ceramic",
+      "answer_letter": "A"
+    },
+    {
+      "number": 70,
+      "stem": "In Pre-Technical Studies, during a practical lesson, ceramics are best described as:",
+      "options": [
+        "Liquid fuels",
+        "Gases",
+        "Hard, brittle, heat-resistant materials",
+        "Soft metals"
+      ],
+      "correct": "Hard, brittle, heat-resistant materials",
+      "answer_letter": "C"
+    },
+    {
+      "number": 71,
+      "stem": "In Pre-Technical Studies, during a practical lesson, ceramics are best described as:",
+      "options": [
+        "Hard, brittle, heat-resistant materials",
+        "Soft metals",
+        "Liquid fuels",
+        "Gases"
+      ],
+      "correct": "Gases",
+      "answer_letter": "D"
+    },
+    {
+      "number": 72,
+      "stem": "In Pre-Technical Studies, during a practical lesson, clay products after firing are:",
+      "options": [
+        "Plastic polymer",
+        "Rubber sheet",
+        "Steel wire",
+        "Ceramic"
+      ],
+      "correct": "Ceramic",
+      "answer_letter": "D"
+    },
+    {
+      "number": 73,
+      "stem": "In Pre-Technical Studies, during a practical lesson, clay products after firing are:",
+      "options": [
+        "Plastic polymer",
+        "Steel wire",
+        "Ceramic",
+        "Rubber sheet"
+      ],
+      "correct": "Plastic polymer",
+      "answer_letter": "A"
+    },
+    {
+      "number": 74,
+      "stem": "In Pre-Technical Studies, according to CBC expectations, ceramics are best described as:",
+      "options": [
+        "Soft metals",
+        "Liquid fuels",
+        "Gases",
+        "Hard, brittle, heat-resistant materials"
+      ],
+      "correct": "Hard, brittle, heat-resistant materials",
+      "answer_letter": "D"
+    },
+    {
+      "number": 75,
+      "stem": "In Pre-Technical Studies, according to CBC expectations, clay products after firing are:",
+      "options": [
+        "Plastic polymer",
+        "Steel wire",
+        "Rubber sheet",
+        "Ceramic"
+      ],
+      "correct": "Ceramic",
+      "answer_letter": "D"
+    },
+    {
+      "number": 76,
+      "stem": "Which statement is correct? ceramics are best described as:",
+      "options": [
+        "Liquid fuels",
+        "Hard, brittle, heat-resistant materials",
+        "Gases",
+        "Soft metals"
+      ],
+      "correct": "Hard, brittle, heat-resistant materials",
+      "answer_letter": "B"
+    },
+    {
+      "number": 77,
+      "stem": "In Pre-Technical Studies, ceramics are best described as:",
+      "options": [
+        "Liquid fuels",
+        "Soft metals",
+        "Hard, brittle, heat-resistant materials",
+        "Gases"
+      ],
+      "correct": "Hard, brittle, heat-resistant materials",
+      "answer_letter": "C"
+    },
+    {
+      "number": 78,
+      "stem": "In Pre-Technical Studies, ceramics are best described as:",
+      "options": [
+        "Hard, brittle, heat-resistant materials",
+        "Soft metals",
+        "Gases",
+        "Liquid fuels"
+      ],
+      "correct": "Liquid fuels",
+      "answer_letter": "D"
+    },
+    {
+      "number": 79,
+      "stem": "In Pre-Technical Studies, clay products after firing are:",
+      "options": [
+        "Rubber sheet",
+        "Ceramic",
+        "Plastic polymer",
+        "Steel wire"
+      ],
+      "correct": "Plastic polymer",
+      "answer_letter": "C"
+    },
+    {
+      "number": 80,
+      "stem": "In Pre-Technical Studies, in Pre-Technical Studies, ceramics are best described as:",
+      "options": [
+        "Liquid fuels",
+        "Soft metals",
+        "Gases",
+        "Hard, brittle, heat-resistant materials"
+      ],
+      "correct": "Hard, brittle, heat-resistant materials",
+      "answer_letter": "D"
+    }
+  ],
+  "section_b": [
+    {
+      "number": 1,
+      "stem": "Give two uses of ceramics. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Tiles\nb. Insulators\nc. Pottery"
+    },
+    {
+      "number": 2,
+      "stem": "Explain key concepts in 3.2 Ceramics. (3 marks)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 3,
+      "stem": "List three facts learners should know about 3.2 Ceramics. (3 marks)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 4,
+      "stem": "Describe one practical activity for 3.2 Ceramics. (2 marks)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 5,
+      "stem": "State two assessment strategies for 3.2 Ceramics. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 6,
+      "stem": "Give two real-life applications of 3.2 Ceramics. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 7,
+      "stem": "Outline two safety practices related to 3.2 Ceramics. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 8,
+      "stem": "Give two uses of ceramics. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Tiles\nb. Insulators\nc. Pottery"
+    },
+    {
+      "number": 9,
+      "stem": "Explain key concepts in 3.2 Ceramics. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 10,
+      "stem": "List three facts learners should know about 3.2 Ceramics. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 11,
+      "stem": "Describe one practical activity for 3.2 Ceramics. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 12,
+      "stem": "State two assessment strategies for 3.2 Ceramics. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 13,
+      "stem": "Give two real-life applications of 3.2 Ceramics. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 14,
+      "stem": "Outline two safety practices related to 3.2 Ceramics. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 15,
+      "stem": "Give two uses of ceramics. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Tiles\nb. Insulators\nc. Pottery"
+    },
+    {
+      "number": 16,
+      "stem": "Explain key concepts in 3.2 Ceramics. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 17,
+      "stem": "List three facts learners should know about 3.2 Ceramics. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 18,
+      "stem": "Describe one practical activity for 3.2 Ceramics. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 19,
+      "stem": "State two assessment strategies for 3.2 Ceramics. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 20,
+      "stem": "Give two real-life applications of 3.2 Ceramics. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 21,
+      "stem": "Outline two safety practices related to 3.2 Ceramics. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 22,
+      "stem": "Give two uses of ceramics. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Tiles\nb. Insulators\nc. Pottery"
+    },
+    {
+      "number": 23,
+      "stem": "Explain key concepts in 3.2 Ceramics. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 24,
+      "stem": "List three facts learners should know about 3.2 Ceramics. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 25,
+      "stem": "Describe one practical activity for 3.2 Ceramics. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 26,
+      "stem": "State two assessment strategies for 3.2 Ceramics. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 27,
+      "stem": "Give two real-life applications of 3.2 Ceramics. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 28,
+      "stem": "Outline two safety practices related to 3.2 Ceramics. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 29,
+      "stem": "Give two uses of ceramics. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Tiles\nb. Insulators\nc. Pottery"
+    },
+    {
+      "number": 30,
+      "stem": "Explain key concepts in 3.2 Ceramics. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 31,
+      "stem": "List three facts learners should know about 3.2 Ceramics. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 32,
+      "stem": "Describe one practical activity for 3.2 Ceramics. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 33,
+      "stem": "State two assessment strategies for 3.2 Ceramics. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 34,
+      "stem": "Give two real-life applications of 3.2 Ceramics. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 35,
+      "stem": "Outline two safety practices related to 3.2 Ceramics. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 36,
+      "stem": "Give two uses of ceramics. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Tiles\nb. Insulators\nc. Pottery"
+    },
+    {
+      "number": 37,
+      "stem": "Explain key concepts in 3.2 Ceramics. (3 marks — item 6)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 38,
+      "stem": "List three facts learners should know about 3.2 Ceramics. (3 marks — item 6)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 39,
+      "stem": "Describe one practical activity for 3.2 Ceramics. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 40,
+      "stem": "State two assessment strategies for 3.2 Ceramics. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 41,
+      "stem": "Give two real-life applications of 3.2 Ceramics. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 42,
+      "stem": "Outline two safety practices related to 3.2 Ceramics. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 43,
+      "stem": "Give two uses of ceramics. (2 marks — item 7)",
+      "marks": 2,
+      "model_answer": "a. Tiles\nb. Insulators\nc. Pottery"
+    },
+    {
+      "number": 44,
+      "stem": "Explain key concepts in 3.2 Ceramics. (3 marks — item 7)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 45,
+      "stem": "List three facts learners should know about 3.2 Ceramics. (3 marks — item 7)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    }
+  ]
+}

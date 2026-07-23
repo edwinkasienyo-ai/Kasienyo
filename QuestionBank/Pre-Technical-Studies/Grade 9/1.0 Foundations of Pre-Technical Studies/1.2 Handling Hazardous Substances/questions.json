@@ -1,0 +1,1242 @@
+{
+  "grade": "Grade 9",
+  "strand": "1.0 Foundations of Pre-Technical Studies",
+  "sub_strand": "1.2 Handling Hazardous Substances",
+  "learning_area": "Pre-Technical Studies",
+  "section_a_count": 80,
+  "section_b_count": 45,
+  "section_a": [
+    {
+      "number": 1,
+      "stem": "When handling acids you should:",
+      "options": [
+        "Wear PPE and follow MSDS instructions",
+        "Taste them",
+        "Pour down drains carelessly",
+        "Mix unknown bottles"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "A"
+    },
+    {
+      "number": 2,
+      "stem": "When handling solvents you should:",
+      "options": [
+        "Mix unknown bottles",
+        "Pour down drains carelessly",
+        "Wear PPE and follow MSDS instructions",
+        "Taste them"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "C"
+    },
+    {
+      "number": 3,
+      "stem": "When handling pesticides you should:",
+      "options": [
+        "Wear PPE and follow MSDS instructions",
+        "Taste them",
+        "Mix unknown bottles",
+        "Pour down drains carelessly"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "A"
+    },
+    {
+      "number": 4,
+      "stem": "When handling cleaning chemicals you should:",
+      "options": [
+        "Wear PPE and follow MSDS instructions",
+        "Mix unknown bottles",
+        "Pour down drains carelessly",
+        "Taste them"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "A"
+    },
+    {
+      "number": 5,
+      "stem": "In Pre-Technical Studies, when handling acids you should:",
+      "options": [
+        "Mix unknown bottles",
+        "Wear PPE and follow MSDS instructions",
+        "Taste them",
+        "Pour down drains carelessly"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "B"
+    },
+    {
+      "number": 6,
+      "stem": "In Pre-Technical Studies, when handling solvents you should:",
+      "options": [
+        "Pour down drains carelessly",
+        "Wear PPE and follow MSDS instructions",
+        "Taste them",
+        "Mix unknown bottles"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "B"
+    },
+    {
+      "number": 7,
+      "stem": "In Pre-Technical Studies, when handling pesticides you should:",
+      "options": [
+        "Wear PPE and follow MSDS instructions",
+        "Pour down drains carelessly",
+        "Taste them",
+        "Mix unknown bottles"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "A"
+    },
+    {
+      "number": 8,
+      "stem": "In Pre-Technical Studies, when handling cleaning chemicals you should:",
+      "options": [
+        "Mix unknown bottles",
+        "Wear PPE and follow MSDS instructions",
+        "Taste them",
+        "Pour down drains carelessly"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "B"
+    },
+    {
+      "number": 9,
+      "stem": "During a practical lesson, when handling acids you should:",
+      "options": [
+        "Pour down drains carelessly",
+        "Mix unknown bottles",
+        "Taste them",
+        "Wear PPE and follow MSDS instructions"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "D"
+    },
+    {
+      "number": 10,
+      "stem": "During a practical lesson, when handling acids you should:",
+      "options": [
+        "Wear PPE and follow MSDS instructions",
+        "Pour down drains carelessly",
+        "Mix unknown bottles",
+        "Taste them"
+      ],
+      "correct": "Taste them",
+      "answer_letter": "D"
+    },
+    {
+      "number": 11,
+      "stem": "During a practical lesson, when handling solvents you should:",
+      "options": [
+        "Mix unknown bottles",
+        "Pour down drains carelessly",
+        "Taste them",
+        "Wear PPE and follow MSDS instructions"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "D"
+    },
+    {
+      "number": 12,
+      "stem": "During a practical lesson, when handling solvents you should:",
+      "options": [
+        "Mix unknown bottles",
+        "Wear PPE and follow MSDS instructions",
+        "Taste them",
+        "Pour down drains carelessly"
+      ],
+      "correct": "Mix unknown bottles",
+      "answer_letter": "A"
+    },
+    {
+      "number": 13,
+      "stem": "During a practical lesson, when handling pesticides you should:",
+      "options": [
+        "Wear PPE and follow MSDS instructions",
+        "Taste them",
+        "Pour down drains carelessly",
+        "Mix unknown bottles"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "A"
+    },
+    {
+      "number": 14,
+      "stem": "During a practical lesson, when handling pesticides you should:",
+      "options": [
+        "Mix unknown bottles",
+        "Taste them",
+        "Wear PPE and follow MSDS instructions",
+        "Pour down drains carelessly"
+      ],
+      "correct": "Taste them",
+      "answer_letter": "B"
+    },
+    {
+      "number": 15,
+      "stem": "During a practical lesson, when handling cleaning chemicals you should:",
+      "options": [
+        "Pour down drains carelessly",
+        "Wear PPE and follow MSDS instructions",
+        "Taste them",
+        "Mix unknown bottles"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "B"
+    },
+    {
+      "number": 16,
+      "stem": "During a practical lesson, when handling cleaning chemicals you should:",
+      "options": [
+        "Mix unknown bottles",
+        "Pour down drains carelessly",
+        "Taste them",
+        "Wear PPE and follow MSDS instructions"
+      ],
+      "correct": "Mix unknown bottles",
+      "answer_letter": "A"
+    },
+    {
+      "number": 17,
+      "stem": "According to CBC expectations, when handling acids you should:",
+      "options": [
+        "Taste them",
+        "Wear PPE and follow MSDS instructions",
+        "Pour down drains carelessly",
+        "Mix unknown bottles"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "B"
+    },
+    {
+      "number": 18,
+      "stem": "According to CBC expectations, when handling solvents you should:",
+      "options": [
+        "Pour down drains carelessly",
+        "Mix unknown bottles",
+        "Taste them",
+        "Wear PPE and follow MSDS instructions"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "D"
+    },
+    {
+      "number": 19,
+      "stem": "According to CBC expectations, when handling pesticides you should:",
+      "options": [
+        "Pour down drains carelessly",
+        "Taste them",
+        "Mix unknown bottles",
+        "Wear PPE and follow MSDS instructions"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "D"
+    },
+    {
+      "number": 20,
+      "stem": "According to CBC expectations, when handling cleaning chemicals you should:",
+      "options": [
+        "Taste them",
+        "Mix unknown bottles",
+        "Pour down drains carelessly",
+        "Wear PPE and follow MSDS instructions"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "D"
+    },
+    {
+      "number": 21,
+      "stem": "Which statement is correct? when handling acids you should:",
+      "options": [
+        "Pour down drains carelessly",
+        "Wear PPE and follow MSDS instructions",
+        "Mix unknown bottles",
+        "Taste them"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "B"
+    },
+    {
+      "number": 22,
+      "stem": "Which statement is correct? when handling solvents you should:",
+      "options": [
+        "Wear PPE and follow MSDS instructions",
+        "Mix unknown bottles",
+        "Pour down drains carelessly",
+        "Taste them"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "A"
+    },
+    {
+      "number": 23,
+      "stem": "Which statement is correct? when handling pesticides you should:",
+      "options": [
+        "Pour down drains carelessly",
+        "Mix unknown bottles",
+        "Wear PPE and follow MSDS instructions",
+        "Taste them"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "C"
+    },
+    {
+      "number": 24,
+      "stem": "Which statement is correct? when handling cleaning chemicals you should:",
+      "options": [
+        "Taste them",
+        "Pour down drains carelessly",
+        "Wear PPE and follow MSDS instructions",
+        "Mix unknown bottles"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "C"
+    },
+    {
+      "number": 25,
+      "stem": "when handling acids you should:",
+      "options": [
+        "Taste them",
+        "Mix unknown bottles",
+        "Pour down drains carelessly",
+        "Wear PPE and follow MSDS instructions"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "D"
+    },
+    {
+      "number": 26,
+      "stem": "when handling acids you should:",
+      "options": [
+        "Wear PPE and follow MSDS instructions",
+        "Taste them",
+        "Pour down drains carelessly",
+        "Mix unknown bottles"
+      ],
+      "correct": "Mix unknown bottles",
+      "answer_letter": "D"
+    },
+    {
+      "number": 27,
+      "stem": "when handling solvents you should:",
+      "options": [
+        "Wear PPE and follow MSDS instructions",
+        "Taste them",
+        "Mix unknown bottles",
+        "Pour down drains carelessly"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "A"
+    },
+    {
+      "number": 28,
+      "stem": "when handling solvents you should:",
+      "options": [
+        "Taste them",
+        "Pour down drains carelessly",
+        "Wear PPE and follow MSDS instructions",
+        "Mix unknown bottles"
+      ],
+      "correct": "Pour down drains carelessly",
+      "answer_letter": "B"
+    },
+    {
+      "number": 29,
+      "stem": "when handling pesticides you should:",
+      "options": [
+        "Taste them",
+        "Wear PPE and follow MSDS instructions",
+        "Pour down drains carelessly",
+        "Mix unknown bottles"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "B"
+    },
+    {
+      "number": 30,
+      "stem": "when handling pesticides you should:",
+      "options": [
+        "Wear PPE and follow MSDS instructions",
+        "Taste them",
+        "Pour down drains carelessly",
+        "Mix unknown bottles"
+      ],
+      "correct": "Taste them",
+      "answer_letter": "B"
+    },
+    {
+      "number": 31,
+      "stem": "when handling cleaning chemicals you should:",
+      "options": [
+        "Pour down drains carelessly",
+        "Wear PPE and follow MSDS instructions",
+        "Mix unknown bottles",
+        "Taste them"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "B"
+    },
+    {
+      "number": 32,
+      "stem": "when handling cleaning chemicals you should:",
+      "options": [
+        "Taste them",
+        "Pour down drains carelessly",
+        "Mix unknown bottles",
+        "Wear PPE and follow MSDS instructions"
+      ],
+      "correct": "Taste them",
+      "answer_letter": "A"
+    },
+    {
+      "number": 33,
+      "stem": "In Pre-Technical Studies, when handling acids you should:",
+      "options": [
+        "Wear PPE and follow MSDS instructions",
+        "Mix unknown bottles",
+        "Taste them",
+        "Pour down drains carelessly"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "A"
+    },
+    {
+      "number": 34,
+      "stem": "In Pre-Technical Studies, when handling solvents you should:",
+      "options": [
+        "Mix unknown bottles",
+        "Wear PPE and follow MSDS instructions",
+        "Taste them",
+        "Pour down drains carelessly"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "B"
+    },
+    {
+      "number": 35,
+      "stem": "In Pre-Technical Studies, when handling pesticides you should:",
+      "options": [
+        "Pour down drains carelessly",
+        "Wear PPE and follow MSDS instructions",
+        "Taste them",
+        "Mix unknown bottles"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "B"
+    },
+    {
+      "number": 36,
+      "stem": "In Pre-Technical Studies, when handling cleaning chemicals you should:",
+      "options": [
+        "Mix unknown bottles",
+        "Taste them",
+        "Wear PPE and follow MSDS instructions",
+        "Pour down drains carelessly"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "C"
+    },
+    {
+      "number": 37,
+      "stem": "During a practical lesson, when handling acids you should:",
+      "options": [
+        "Pour down drains carelessly",
+        "Wear PPE and follow MSDS instructions",
+        "Mix unknown bottles",
+        "Taste them"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "B"
+    },
+    {
+      "number": 38,
+      "stem": "During a practical lesson, when handling solvents you should:",
+      "options": [
+        "Taste them",
+        "Pour down drains carelessly",
+        "Mix unknown bottles",
+        "Wear PPE and follow MSDS instructions"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "D"
+    },
+    {
+      "number": 39,
+      "stem": "During a practical lesson, when handling pesticides you should:",
+      "options": [
+        "Pour down drains carelessly",
+        "Wear PPE and follow MSDS instructions",
+        "Taste them",
+        "Mix unknown bottles"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "B"
+    },
+    {
+      "number": 40,
+      "stem": "During a practical lesson, when handling cleaning chemicals you should:",
+      "options": [
+        "Pour down drains carelessly",
+        "Taste them",
+        "Mix unknown bottles",
+        "Wear PPE and follow MSDS instructions"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "D"
+    },
+    {
+      "number": 41,
+      "stem": "According to CBC expectations, when handling acids you should:",
+      "options": [
+        "Mix unknown bottles",
+        "Taste them",
+        "Wear PPE and follow MSDS instructions",
+        "Pour down drains carelessly"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "C"
+    },
+    {
+      "number": 42,
+      "stem": "According to CBC expectations, when handling acids you should:",
+      "options": [
+        "Mix unknown bottles",
+        "Pour down drains carelessly",
+        "Wear PPE and follow MSDS instructions",
+        "Taste them"
+      ],
+      "correct": "Taste them",
+      "answer_letter": "D"
+    },
+    {
+      "number": 43,
+      "stem": "According to CBC expectations, when handling solvents you should:",
+      "options": [
+        "Pour down drains carelessly",
+        "Taste them",
+        "Mix unknown bottles",
+        "Wear PPE and follow MSDS instructions"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "D"
+    },
+    {
+      "number": 44,
+      "stem": "According to CBC expectations, when handling solvents you should:",
+      "options": [
+        "Pour down drains carelessly",
+        "Wear PPE and follow MSDS instructions",
+        "Mix unknown bottles",
+        "Taste them"
+      ],
+      "correct": "Mix unknown bottles",
+      "answer_letter": "C"
+    },
+    {
+      "number": 45,
+      "stem": "According to CBC expectations, when handling pesticides you should:",
+      "options": [
+        "Wear PPE and follow MSDS instructions",
+        "Mix unknown bottles",
+        "Taste them",
+        "Pour down drains carelessly"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "A"
+    },
+    {
+      "number": 46,
+      "stem": "According to CBC expectations, when handling pesticides you should:",
+      "options": [
+        "Mix unknown bottles",
+        "Wear PPE and follow MSDS instructions",
+        "Taste them",
+        "Pour down drains carelessly"
+      ],
+      "correct": "Taste them",
+      "answer_letter": "C"
+    },
+    {
+      "number": 47,
+      "stem": "According to CBC expectations, when handling cleaning chemicals you should:",
+      "options": [
+        "Taste them",
+        "Pour down drains carelessly",
+        "Wear PPE and follow MSDS instructions",
+        "Mix unknown bottles"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "C"
+    },
+    {
+      "number": 48,
+      "stem": "According to CBC expectations, when handling cleaning chemicals you should:",
+      "options": [
+        "Taste them",
+        "Pour down drains carelessly",
+        "Mix unknown bottles",
+        "Wear PPE and follow MSDS instructions"
+      ],
+      "correct": "Mix unknown bottles",
+      "answer_letter": "C"
+    },
+    {
+      "number": 49,
+      "stem": "Which statement is correct? when handling acids you should:",
+      "options": [
+        "Taste them",
+        "Wear PPE and follow MSDS instructions",
+        "Pour down drains carelessly",
+        "Mix unknown bottles"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "B"
+    },
+    {
+      "number": 50,
+      "stem": "Which statement is correct? when handling solvents you should:",
+      "options": [
+        "Taste them",
+        "Pour down drains carelessly",
+        "Wear PPE and follow MSDS instructions",
+        "Mix unknown bottles"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "C"
+    },
+    {
+      "number": 51,
+      "stem": "Which statement is correct? when handling pesticides you should:",
+      "options": [
+        "Mix unknown bottles",
+        "Taste them",
+        "Pour down drains carelessly",
+        "Wear PPE and follow MSDS instructions"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "D"
+    },
+    {
+      "number": 52,
+      "stem": "Which statement is correct? when handling cleaning chemicals you should:",
+      "options": [
+        "Taste them",
+        "Mix unknown bottles",
+        "Wear PPE and follow MSDS instructions",
+        "Pour down drains carelessly"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "C"
+    },
+    {
+      "number": 53,
+      "stem": "when handling acids you should:",
+      "options": [
+        "Wear PPE and follow MSDS instructions",
+        "Pour down drains carelessly",
+        "Mix unknown bottles",
+        "Taste them"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "A"
+    },
+    {
+      "number": 54,
+      "stem": "when handling solvents you should:",
+      "options": [
+        "Mix unknown bottles",
+        "Taste them",
+        "Wear PPE and follow MSDS instructions",
+        "Pour down drains carelessly"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "C"
+    },
+    {
+      "number": 55,
+      "stem": "when handling pesticides you should:",
+      "options": [
+        "Pour down drains carelessly",
+        "Wear PPE and follow MSDS instructions",
+        "Mix unknown bottles",
+        "Taste them"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "B"
+    },
+    {
+      "number": 56,
+      "stem": "when handling cleaning chemicals you should:",
+      "options": [
+        "Wear PPE and follow MSDS instructions",
+        "Taste them",
+        "Pour down drains carelessly",
+        "Mix unknown bottles"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "A"
+    },
+    {
+      "number": 57,
+      "stem": "In Pre-Technical Studies, when handling acids you should:",
+      "options": [
+        "Taste them",
+        "Pour down drains carelessly",
+        "Mix unknown bottles",
+        "Wear PPE and follow MSDS instructions"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "D"
+    },
+    {
+      "number": 58,
+      "stem": "In Pre-Technical Studies, when handling acids you should:",
+      "options": [
+        "Wear PPE and follow MSDS instructions",
+        "Taste them",
+        "Pour down drains carelessly",
+        "Mix unknown bottles"
+      ],
+      "correct": "Mix unknown bottles",
+      "answer_letter": "D"
+    },
+    {
+      "number": 59,
+      "stem": "In Pre-Technical Studies, when handling solvents you should:",
+      "options": [
+        "Mix unknown bottles",
+        "Wear PPE and follow MSDS instructions",
+        "Pour down drains carelessly",
+        "Taste them"
+      ],
+      "correct": "Mix unknown bottles",
+      "answer_letter": "A"
+    },
+    {
+      "number": 60,
+      "stem": "In Pre-Technical Studies, when handling pesticides you should:",
+      "options": [
+        "Taste them",
+        "Wear PPE and follow MSDS instructions",
+        "Pour down drains carelessly",
+        "Mix unknown bottles"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "B"
+    },
+    {
+      "number": 61,
+      "stem": "In Pre-Technical Studies, when handling pesticides you should:",
+      "options": [
+        "Taste them",
+        "Pour down drains carelessly",
+        "Wear PPE and follow MSDS instructions",
+        "Mix unknown bottles"
+      ],
+      "correct": "Pour down drains carelessly",
+      "answer_letter": "B"
+    },
+    {
+      "number": 62,
+      "stem": "In Pre-Technical Studies, when handling cleaning chemicals you should:",
+      "options": [
+        "Pour down drains carelessly",
+        "Wear PPE and follow MSDS instructions",
+        "Mix unknown bottles",
+        "Taste them"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "B"
+    },
+    {
+      "number": 63,
+      "stem": "In Pre-Technical Studies, when handling cleaning chemicals you should:",
+      "options": [
+        "Taste them",
+        "Pour down drains carelessly",
+        "Mix unknown bottles",
+        "Wear PPE and follow MSDS instructions"
+      ],
+      "correct": "Taste them",
+      "answer_letter": "A"
+    },
+    {
+      "number": 64,
+      "stem": "During a practical lesson, when handling acids you should:",
+      "options": [
+        "Pour down drains carelessly",
+        "Taste them",
+        "Wear PPE and follow MSDS instructions",
+        "Mix unknown bottles"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "C"
+    },
+    {
+      "number": 65,
+      "stem": "During a practical lesson, when handling solvents you should:",
+      "options": [
+        "Wear PPE and follow MSDS instructions",
+        "Pour down drains carelessly",
+        "Mix unknown bottles",
+        "Taste them"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "A"
+    },
+    {
+      "number": 66,
+      "stem": "During a practical lesson, when handling pesticides you should:",
+      "options": [
+        "Taste them",
+        "Mix unknown bottles",
+        "Wear PPE and follow MSDS instructions",
+        "Pour down drains carelessly"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "C"
+    },
+    {
+      "number": 67,
+      "stem": "During a practical lesson, when handling cleaning chemicals you should:",
+      "options": [
+        "Wear PPE and follow MSDS instructions",
+        "Pour down drains carelessly",
+        "Mix unknown bottles",
+        "Taste them"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "A"
+    },
+    {
+      "number": 68,
+      "stem": "According to CBC expectations, when handling solvents you should:",
+      "options": [
+        "Taste them",
+        "Pour down drains carelessly",
+        "Wear PPE and follow MSDS instructions",
+        "Mix unknown bottles"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "C"
+    },
+    {
+      "number": 69,
+      "stem": "According to CBC expectations, when handling pesticides you should:",
+      "options": [
+        "Taste them",
+        "Pour down drains carelessly",
+        "Wear PPE and follow MSDS instructions",
+        "Mix unknown bottles"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "C"
+    },
+    {
+      "number": 70,
+      "stem": "According to CBC expectations, when handling cleaning chemicals you should:",
+      "options": [
+        "Taste them",
+        "Wear PPE and follow MSDS instructions",
+        "Mix unknown bottles",
+        "Pour down drains carelessly"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "B"
+    },
+    {
+      "number": 71,
+      "stem": "Which statement is correct? when handling acids you should:",
+      "options": [
+        "Mix unknown bottles",
+        "Taste them",
+        "Pour down drains carelessly",
+        "Wear PPE and follow MSDS instructions"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "D"
+    },
+    {
+      "number": 72,
+      "stem": "Which statement is correct? when handling acids you should:",
+      "options": [
+        "Wear PPE and follow MSDS instructions",
+        "Mix unknown bottles",
+        "Pour down drains carelessly",
+        "Taste them"
+      ],
+      "correct": "Taste them",
+      "answer_letter": "D"
+    },
+    {
+      "number": 73,
+      "stem": "Which statement is correct? when handling solvents you should:",
+      "options": [
+        "Mix unknown bottles",
+        "Taste them",
+        "Pour down drains carelessly",
+        "Wear PPE and follow MSDS instructions"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "D"
+    },
+    {
+      "number": 74,
+      "stem": "Which statement is correct? when handling solvents you should:",
+      "options": [
+        "Taste them",
+        "Mix unknown bottles",
+        "Wear PPE and follow MSDS instructions",
+        "Pour down drains carelessly"
+      ],
+      "correct": "Mix unknown bottles",
+      "answer_letter": "B"
+    },
+    {
+      "number": 75,
+      "stem": "Which statement is correct? when handling pesticides you should:",
+      "options": [
+        "Pour down drains carelessly",
+        "Taste them",
+        "Wear PPE and follow MSDS instructions",
+        "Mix unknown bottles"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "C"
+    },
+    {
+      "number": 76,
+      "stem": "Which statement is correct? when handling pesticides you should:",
+      "options": [
+        "Wear PPE and follow MSDS instructions",
+        "Taste them",
+        "Mix unknown bottles",
+        "Pour down drains carelessly"
+      ],
+      "correct": "Taste them",
+      "answer_letter": "B"
+    },
+    {
+      "number": 77,
+      "stem": "Which statement is correct? when handling cleaning chemicals you should:",
+      "options": [
+        "Wear PPE and follow MSDS instructions",
+        "Taste them",
+        "Pour down drains carelessly",
+        "Mix unknown bottles"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "A"
+    },
+    {
+      "number": 78,
+      "stem": "Which statement is correct? when handling cleaning chemicals you should:",
+      "options": [
+        "Mix unknown bottles",
+        "Taste them",
+        "Pour down drains carelessly",
+        "Wear PPE and follow MSDS instructions"
+      ],
+      "correct": "Mix unknown bottles",
+      "answer_letter": "A"
+    },
+    {
+      "number": 79,
+      "stem": "when handling acids you should:",
+      "options": [
+        "Taste them",
+        "Pour down drains carelessly",
+        "Wear PPE and follow MSDS instructions",
+        "Mix unknown bottles"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "C"
+    },
+    {
+      "number": 80,
+      "stem": "when handling solvents you should:",
+      "options": [
+        "Taste them",
+        "Pour down drains carelessly",
+        "Mix unknown bottles",
+        "Wear PPE and follow MSDS instructions"
+      ],
+      "correct": "Wear PPE and follow MSDS instructions",
+      "answer_letter": "D"
+    }
+  ],
+  "section_b": [
+    {
+      "number": 1,
+      "stem": "State two rules for hazardous substances. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Label containers\nb. Store securely\nc. Use PPE"
+    },
+    {
+      "number": 2,
+      "stem": "Explain key concepts in 1.2 Handling Hazardous Substances. (3 marks)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 3,
+      "stem": "List three facts learners should know about 1.2 Handling Hazardous Substances. (3 marks)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 4,
+      "stem": "Describe one practical activity for 1.2 Handling Hazardous Substances. (2 marks)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 5,
+      "stem": "State two assessment strategies for 1.2 Handling Hazardous Substances. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 6,
+      "stem": "Give two real-life applications of 1.2 Handling Hazardous Substances. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 7,
+      "stem": "Outline two safety practices related to 1.2 Handling Hazardous Substances. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 8,
+      "stem": "State two rules for hazardous substances. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Label containers\nb. Store securely\nc. Use PPE"
+    },
+    {
+      "number": 9,
+      "stem": "Explain key concepts in 1.2 Handling Hazardous Substances. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 10,
+      "stem": "List three facts learners should know about 1.2 Handling Hazardous Substances. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 11,
+      "stem": "Describe one practical activity for 1.2 Handling Hazardous Substances. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 12,
+      "stem": "State two assessment strategies for 1.2 Handling Hazardous Substances. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 13,
+      "stem": "Give two real-life applications of 1.2 Handling Hazardous Substances. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 14,
+      "stem": "Outline two safety practices related to 1.2 Handling Hazardous Substances. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 15,
+      "stem": "State two rules for hazardous substances. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Label containers\nb. Store securely\nc. Use PPE"
+    },
+    {
+      "number": 16,
+      "stem": "Explain key concepts in 1.2 Handling Hazardous Substances. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 17,
+      "stem": "List three facts learners should know about 1.2 Handling Hazardous Substances. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 18,
+      "stem": "Describe one practical activity for 1.2 Handling Hazardous Substances. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 19,
+      "stem": "State two assessment strategies for 1.2 Handling Hazardous Substances. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 20,
+      "stem": "Give two real-life applications of 1.2 Handling Hazardous Substances. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 21,
+      "stem": "Outline two safety practices related to 1.2 Handling Hazardous Substances. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 22,
+      "stem": "State two rules for hazardous substances. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Label containers\nb. Store securely\nc. Use PPE"
+    },
+    {
+      "number": 23,
+      "stem": "Explain key concepts in 1.2 Handling Hazardous Substances. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 24,
+      "stem": "List three facts learners should know about 1.2 Handling Hazardous Substances. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 25,
+      "stem": "Describe one practical activity for 1.2 Handling Hazardous Substances. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 26,
+      "stem": "State two assessment strategies for 1.2 Handling Hazardous Substances. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 27,
+      "stem": "Give two real-life applications of 1.2 Handling Hazardous Substances. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 28,
+      "stem": "Outline two safety practices related to 1.2 Handling Hazardous Substances. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 29,
+      "stem": "State two rules for hazardous substances. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Label containers\nb. Store securely\nc. Use PPE"
+    },
+    {
+      "number": 30,
+      "stem": "Explain key concepts in 1.2 Handling Hazardous Substances. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 31,
+      "stem": "List three facts learners should know about 1.2 Handling Hazardous Substances. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 32,
+      "stem": "Describe one practical activity for 1.2 Handling Hazardous Substances. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 33,
+      "stem": "State two assessment strategies for 1.2 Handling Hazardous Substances. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 34,
+      "stem": "Give two real-life applications of 1.2 Handling Hazardous Substances. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 35,
+      "stem": "Outline two safety practices related to 1.2 Handling Hazardous Substances. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 36,
+      "stem": "State two rules for hazardous substances. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Label containers\nb. Store securely\nc. Use PPE"
+    },
+    {
+      "number": 37,
+      "stem": "Explain key concepts in 1.2 Handling Hazardous Substances. (3 marks — item 6)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 38,
+      "stem": "List three facts learners should know about 1.2 Handling Hazardous Substances. (3 marks — item 6)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 39,
+      "stem": "Describe one practical activity for 1.2 Handling Hazardous Substances. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 40,
+      "stem": "State two assessment strategies for 1.2 Handling Hazardous Substances. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 41,
+      "stem": "Give two real-life applications of 1.2 Handling Hazardous Substances. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 42,
+      "stem": "Outline two safety practices related to 1.2 Handling Hazardous Substances. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 43,
+      "stem": "State two rules for hazardous substances. (2 marks — item 7)",
+      "marks": 2,
+      "model_answer": "a. Label containers\nb. Store securely\nc. Use PPE"
+    },
+    {
+      "number": 44,
+      "stem": "Explain key concepts in 1.2 Handling Hazardous Substances. (3 marks — item 7)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 45,
+      "stem": "List three facts learners should know about 1.2 Handling Hazardous Substances. (3 marks — item 7)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    }
+  ]
+}

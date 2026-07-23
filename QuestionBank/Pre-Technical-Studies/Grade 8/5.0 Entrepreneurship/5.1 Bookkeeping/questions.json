@@ -1,0 +1,1242 @@
+{
+  "grade": "Grade 8",
+  "strand": "5.0 Entrepreneurship",
+  "sub_strand": "5.1 Bookkeeping",
+  "learning_area": "Pre-Technical Studies",
+  "section_a_count": 80,
+  "section_b_count": 45,
+  "section_a": [
+    {
+      "number": 1,
+      "stem": "Bookkeeping records:",
+      "options": [
+        "Financial transactions",
+        "Drawing lines",
+        "Weather only",
+        "Sports scores only"
+      ],
+      "correct": "Financial transactions",
+      "answer_letter": "A"
+    },
+    {
+      "number": 2,
+      "stem": "A ledger is used to:",
+      "options": [
+        "Measure angles",
+        "Classify accounts",
+        "Cut wood",
+        "Paint walls"
+      ],
+      "correct": "Classify accounts",
+      "answer_letter": "B"
+    },
+    {
+      "number": 3,
+      "stem": "In Pre-Technical Studies, bookkeeping records:",
+      "options": [
+        "Drawing lines",
+        "Financial transactions",
+        "Weather only",
+        "Sports scores only"
+      ],
+      "correct": "Financial transactions",
+      "answer_letter": "B"
+    },
+    {
+      "number": 4,
+      "stem": "In Pre-Technical Studies, a ledger is used to:",
+      "options": [
+        "Measure angles",
+        "Classify accounts",
+        "Paint walls",
+        "Cut wood"
+      ],
+      "correct": "Classify accounts",
+      "answer_letter": "B"
+    },
+    {
+      "number": 5,
+      "stem": "During a practical lesson, bookkeeping records:",
+      "options": [
+        "Sports scores only",
+        "Weather only",
+        "Drawing lines",
+        "Financial transactions"
+      ],
+      "correct": "Financial transactions",
+      "answer_letter": "D"
+    },
+    {
+      "number": 6,
+      "stem": "During a practical lesson, a ledger is used to:",
+      "options": [
+        "Measure angles",
+        "Cut wood",
+        "Classify accounts",
+        "Paint walls"
+      ],
+      "correct": "Classify accounts",
+      "answer_letter": "C"
+    },
+    {
+      "number": 7,
+      "stem": "During a practical lesson, a ledger is used to:",
+      "options": [
+        "Paint walls",
+        "Measure angles",
+        "Classify accounts",
+        "Cut wood"
+      ],
+      "correct": "Cut wood",
+      "answer_letter": "D"
+    },
+    {
+      "number": 8,
+      "stem": "According to CBC expectations, bookkeeping records:",
+      "options": [
+        "Drawing lines",
+        "Financial transactions",
+        "Sports scores only",
+        "Weather only"
+      ],
+      "correct": "Financial transactions",
+      "answer_letter": "B"
+    },
+    {
+      "number": 9,
+      "stem": "According to CBC expectations, a ledger is used to:",
+      "options": [
+        "Classify accounts",
+        "Cut wood",
+        "Paint walls",
+        "Measure angles"
+      ],
+      "correct": "Classify accounts",
+      "answer_letter": "A"
+    },
+    {
+      "number": 10,
+      "stem": "Which statement is correct? bookkeeping records:",
+      "options": [
+        "Weather only",
+        "Financial transactions",
+        "Drawing lines",
+        "Sports scores only"
+      ],
+      "correct": "Financial transactions",
+      "answer_letter": "B"
+    },
+    {
+      "number": 11,
+      "stem": "Which statement is correct? a ledger is used to:",
+      "options": [
+        "Paint walls",
+        "Measure angles",
+        "Cut wood",
+        "Classify accounts"
+      ],
+      "correct": "Classify accounts",
+      "answer_letter": "D"
+    },
+    {
+      "number": 12,
+      "stem": "bookkeeping records:",
+      "options": [
+        "Weather only",
+        "Financial transactions",
+        "Drawing lines",
+        "Sports scores only"
+      ],
+      "correct": "Financial transactions",
+      "answer_letter": "B"
+    },
+    {
+      "number": 13,
+      "stem": "bookkeeping records:",
+      "options": [
+        "Drawing lines",
+        "Weather only",
+        "Sports scores only",
+        "Financial transactions"
+      ],
+      "correct": "Sports scores only",
+      "answer_letter": "C"
+    },
+    {
+      "number": 14,
+      "stem": "a ledger is used to:",
+      "options": [
+        "Paint walls",
+        "Cut wood",
+        "Classify accounts",
+        "Measure angles"
+      ],
+      "correct": "Classify accounts",
+      "answer_letter": "C"
+    },
+    {
+      "number": 15,
+      "stem": "a ledger is used to:",
+      "options": [
+        "Measure angles",
+        "Classify accounts",
+        "Cut wood",
+        "Paint walls"
+      ],
+      "correct": "Paint walls",
+      "answer_letter": "D"
+    },
+    {
+      "number": 16,
+      "stem": "In Pre-Technical Studies, bookkeeping records:",
+      "options": [
+        "Drawing lines",
+        "Weather only",
+        "Financial transactions",
+        "Sports scores only"
+      ],
+      "correct": "Financial transactions",
+      "answer_letter": "C"
+    },
+    {
+      "number": 17,
+      "stem": "In Pre-Technical Studies, a ledger is used to:",
+      "options": [
+        "Cut wood",
+        "Measure angles",
+        "Paint walls",
+        "Classify accounts"
+      ],
+      "correct": "Classify accounts",
+      "answer_letter": "D"
+    },
+    {
+      "number": 18,
+      "stem": "During a practical lesson, bookkeeping records:",
+      "options": [
+        "Sports scores only",
+        "Weather only",
+        "Financial transactions",
+        "Drawing lines"
+      ],
+      "correct": "Financial transactions",
+      "answer_letter": "C"
+    },
+    {
+      "number": 19,
+      "stem": "According to CBC expectations, bookkeeping records:",
+      "options": [
+        "Sports scores only",
+        "Weather only",
+        "Drawing lines",
+        "Financial transactions"
+      ],
+      "correct": "Financial transactions",
+      "answer_letter": "D"
+    },
+    {
+      "number": 20,
+      "stem": "According to CBC expectations, bookkeeping records:",
+      "options": [
+        "Weather only",
+        "Sports scores only",
+        "Drawing lines",
+        "Financial transactions"
+      ],
+      "correct": "Sports scores only",
+      "answer_letter": "B"
+    },
+    {
+      "number": 21,
+      "stem": "According to CBC expectations, a ledger is used to:",
+      "options": [
+        "Paint walls",
+        "Cut wood",
+        "Classify accounts",
+        "Measure angles"
+      ],
+      "correct": "Classify accounts",
+      "answer_letter": "C"
+    },
+    {
+      "number": 22,
+      "stem": "According to CBC expectations, a ledger is used to:",
+      "options": [
+        "Classify accounts",
+        "Measure angles",
+        "Paint walls",
+        "Cut wood"
+      ],
+      "correct": "Cut wood",
+      "answer_letter": "D"
+    },
+    {
+      "number": 23,
+      "stem": "Which statement is correct? bookkeeping records:",
+      "options": [
+        "Drawing lines",
+        "Financial transactions",
+        "Sports scores only",
+        "Weather only"
+      ],
+      "correct": "Financial transactions",
+      "answer_letter": "B"
+    },
+    {
+      "number": 24,
+      "stem": "Which statement is correct? a ledger is used to:",
+      "options": [
+        "Classify accounts",
+        "Cut wood",
+        "Paint walls",
+        "Measure angles"
+      ],
+      "correct": "Classify accounts",
+      "answer_letter": "A"
+    },
+    {
+      "number": 25,
+      "stem": "bookkeeping records:",
+      "options": [
+        "Drawing lines",
+        "Weather only",
+        "Financial transactions",
+        "Sports scores only"
+      ],
+      "correct": "Financial transactions",
+      "answer_letter": "C"
+    },
+    {
+      "number": 26,
+      "stem": "a ledger is used to:",
+      "options": [
+        "Cut wood",
+        "Classify accounts",
+        "Paint walls",
+        "Measure angles"
+      ],
+      "correct": "Classify accounts",
+      "answer_letter": "B"
+    },
+    {
+      "number": 27,
+      "stem": "In Pre-Technical Studies, bookkeeping records:",
+      "options": [
+        "Financial transactions",
+        "Sports scores only",
+        "Weather only",
+        "Drawing lines"
+      ],
+      "correct": "Financial transactions",
+      "answer_letter": "A"
+    },
+    {
+      "number": 28,
+      "stem": "In Pre-Technical Studies, bookkeeping records:",
+      "options": [
+        "Drawing lines",
+        "Sports scores only",
+        "Weather only",
+        "Financial transactions"
+      ],
+      "correct": "Drawing lines",
+      "answer_letter": "A"
+    },
+    {
+      "number": 29,
+      "stem": "In Pre-Technical Studies, a ledger is used to:",
+      "options": [
+        "Paint walls",
+        "Classify accounts",
+        "Cut wood",
+        "Measure angles"
+      ],
+      "correct": "Classify accounts",
+      "answer_letter": "B"
+    },
+    {
+      "number": 30,
+      "stem": "In Pre-Technical Studies, a ledger is used to:",
+      "options": [
+        "Measure angles",
+        "Paint walls",
+        "Classify accounts",
+        "Cut wood"
+      ],
+      "correct": "Cut wood",
+      "answer_letter": "D"
+    },
+    {
+      "number": 31,
+      "stem": "During a practical lesson, bookkeeping records:",
+      "options": [
+        "Weather only",
+        "Financial transactions",
+        "Drawing lines",
+        "Sports scores only"
+      ],
+      "correct": "Financial transactions",
+      "answer_letter": "B"
+    },
+    {
+      "number": 32,
+      "stem": "According to CBC expectations, bookkeeping records:",
+      "options": [
+        "Drawing lines",
+        "Weather only",
+        "Financial transactions",
+        "Sports scores only"
+      ],
+      "correct": "Financial transactions",
+      "answer_letter": "C"
+    },
+    {
+      "number": 33,
+      "stem": "According to CBC expectations, a ledger is used to:",
+      "options": [
+        "Classify accounts",
+        "Paint walls",
+        "Measure angles",
+        "Cut wood"
+      ],
+      "correct": "Classify accounts",
+      "answer_letter": "A"
+    },
+    {
+      "number": 34,
+      "stem": "Which statement is correct? bookkeeping records:",
+      "options": [
+        "Drawing lines",
+        "Weather only",
+        "Sports scores only",
+        "Financial transactions"
+      ],
+      "correct": "Financial transactions",
+      "answer_letter": "D"
+    },
+    {
+      "number": 35,
+      "stem": "Which statement is correct? a ledger is used to:",
+      "options": [
+        "Classify accounts",
+        "Measure angles",
+        "Cut wood",
+        "Paint walls"
+      ],
+      "correct": "Classify accounts",
+      "answer_letter": "A"
+    },
+    {
+      "number": 36,
+      "stem": "Which statement is correct? a ledger is used to:",
+      "options": [
+        "Paint walls",
+        "Classify accounts",
+        "Measure angles",
+        "Cut wood"
+      ],
+      "correct": "Cut wood",
+      "answer_letter": "D"
+    },
+    {
+      "number": 37,
+      "stem": "bookkeeping records:",
+      "options": [
+        "Drawing lines",
+        "Sports scores only",
+        "Financial transactions",
+        "Weather only"
+      ],
+      "correct": "Financial transactions",
+      "answer_letter": "C"
+    },
+    {
+      "number": 38,
+      "stem": "a ledger is used to:",
+      "options": [
+        "Cut wood",
+        "Paint walls",
+        "Classify accounts",
+        "Measure angles"
+      ],
+      "correct": "Classify accounts",
+      "answer_letter": "C"
+    },
+    {
+      "number": 39,
+      "stem": "During a practical lesson, bookkeeping records:",
+      "options": [
+        "Drawing lines",
+        "Weather only",
+        "Financial transactions",
+        "Sports scores only"
+      ],
+      "correct": "Financial transactions",
+      "answer_letter": "C"
+    },
+    {
+      "number": 40,
+      "stem": "During a practical lesson, bookkeeping records:",
+      "options": [
+        "Drawing lines",
+        "Sports scores only",
+        "Weather only",
+        "Financial transactions"
+      ],
+      "correct": "Sports scores only",
+      "answer_letter": "B"
+    },
+    {
+      "number": 41,
+      "stem": "During a practical lesson, a ledger is used to:",
+      "options": [
+        "Paint walls",
+        "Classify accounts",
+        "Cut wood",
+        "Measure angles"
+      ],
+      "correct": "Classify accounts",
+      "answer_letter": "B"
+    },
+    {
+      "number": 42,
+      "stem": "During a practical lesson, a ledger is used to:",
+      "options": [
+        "Classify accounts",
+        "Cut wood",
+        "Measure angles",
+        "Paint walls"
+      ],
+      "correct": "Paint walls",
+      "answer_letter": "D"
+    },
+    {
+      "number": 43,
+      "stem": "According to CBC expectations, bookkeeping records:",
+      "options": [
+        "Financial transactions",
+        "Weather only",
+        "Drawing lines",
+        "Sports scores only"
+      ],
+      "correct": "Financial transactions",
+      "answer_letter": "A"
+    },
+    {
+      "number": 44,
+      "stem": "According to CBC expectations, a ledger is used to:",
+      "options": [
+        "Paint walls",
+        "Measure angles",
+        "Cut wood",
+        "Classify accounts"
+      ],
+      "correct": "Classify accounts",
+      "answer_letter": "D"
+    },
+    {
+      "number": 45,
+      "stem": "Which statement is correct? bookkeeping records:",
+      "options": [
+        "Financial transactions",
+        "Sports scores only",
+        "Weather only",
+        "Drawing lines"
+      ],
+      "correct": "Financial transactions",
+      "answer_letter": "A"
+    },
+    {
+      "number": 46,
+      "stem": "Which statement is correct? a ledger is used to:",
+      "options": [
+        "Measure angles",
+        "Classify accounts",
+        "Cut wood",
+        "Paint walls"
+      ],
+      "correct": "Classify accounts",
+      "answer_letter": "B"
+    },
+    {
+      "number": 47,
+      "stem": "bookkeeping records:",
+      "options": [
+        "Sports scores only",
+        "Drawing lines",
+        "Weather only",
+        "Financial transactions"
+      ],
+      "correct": "Financial transactions",
+      "answer_letter": "D"
+    },
+    {
+      "number": 48,
+      "stem": "a ledger is used to:",
+      "options": [
+        "Classify accounts",
+        "Cut wood",
+        "Paint walls",
+        "Measure angles"
+      ],
+      "correct": "Classify accounts",
+      "answer_letter": "A"
+    },
+    {
+      "number": 49,
+      "stem": "a ledger is used to:",
+      "options": [
+        "Paint walls",
+        "Measure angles",
+        "Classify accounts",
+        "Cut wood"
+      ],
+      "correct": "Cut wood",
+      "answer_letter": "D"
+    },
+    {
+      "number": 50,
+      "stem": "In Pre-Technical Studies, bookkeeping records:",
+      "options": [
+        "Sports scores only",
+        "Drawing lines",
+        "Financial transactions",
+        "Weather only"
+      ],
+      "correct": "Financial transactions",
+      "answer_letter": "C"
+    },
+    {
+      "number": 51,
+      "stem": "In Pre-Technical Studies, a ledger is used to:",
+      "options": [
+        "Classify accounts",
+        "Paint walls",
+        "Cut wood",
+        "Measure angles"
+      ],
+      "correct": "Classify accounts",
+      "answer_letter": "A"
+    },
+    {
+      "number": 52,
+      "stem": "During a practical lesson, bookkeeping records:",
+      "options": [
+        "Drawing lines",
+        "Financial transactions",
+        "Weather only",
+        "Sports scores only"
+      ],
+      "correct": "Financial transactions",
+      "answer_letter": "B"
+    },
+    {
+      "number": 53,
+      "stem": "During a practical lesson, a ledger is used to:",
+      "options": [
+        "Classify accounts",
+        "Paint walls",
+        "Cut wood",
+        "Measure angles"
+      ],
+      "correct": "Classify accounts",
+      "answer_letter": "A"
+    },
+    {
+      "number": 54,
+      "stem": "According to CBC expectations, bookkeeping records:",
+      "options": [
+        "Weather only",
+        "Sports scores only",
+        "Financial transactions",
+        "Drawing lines"
+      ],
+      "correct": "Financial transactions",
+      "answer_letter": "C"
+    },
+    {
+      "number": 55,
+      "stem": "According to CBC expectations, a ledger is used to:",
+      "options": [
+        "Cut wood",
+        "Paint walls",
+        "Classify accounts",
+        "Measure angles"
+      ],
+      "correct": "Classify accounts",
+      "answer_letter": "C"
+    },
+    {
+      "number": 56,
+      "stem": "According to CBC expectations, a ledger is used to:",
+      "options": [
+        "Measure angles",
+        "Classify accounts",
+        "Paint walls",
+        "Cut wood"
+      ],
+      "correct": "Cut wood",
+      "answer_letter": "D"
+    },
+    {
+      "number": 57,
+      "stem": "Which statement is correct? bookkeeping records:",
+      "options": [
+        "Weather only",
+        "Drawing lines",
+        "Financial transactions",
+        "Sports scores only"
+      ],
+      "correct": "Financial transactions",
+      "answer_letter": "C"
+    },
+    {
+      "number": 58,
+      "stem": "Which statement is correct? a ledger is used to:",
+      "options": [
+        "Cut wood",
+        "Classify accounts",
+        "Measure angles",
+        "Paint walls"
+      ],
+      "correct": "Classify accounts",
+      "answer_letter": "B"
+    },
+    {
+      "number": 59,
+      "stem": "bookkeeping records:",
+      "options": [
+        "Financial transactions",
+        "Weather only",
+        "Drawing lines",
+        "Sports scores only"
+      ],
+      "correct": "Financial transactions",
+      "answer_letter": "A"
+    },
+    {
+      "number": 60,
+      "stem": "a ledger is used to:",
+      "options": [
+        "Measure angles",
+        "Paint walls",
+        "Classify accounts",
+        "Cut wood"
+      ],
+      "correct": "Classify accounts",
+      "answer_letter": "C"
+    },
+    {
+      "number": 61,
+      "stem": "In Pre-Technical Studies, bookkeeping records:",
+      "options": [
+        "Sports scores only",
+        "Drawing lines",
+        "Weather only",
+        "Financial transactions"
+      ],
+      "correct": "Financial transactions",
+      "answer_letter": "D"
+    },
+    {
+      "number": 62,
+      "stem": "In Pre-Technical Studies, a ledger is used to:",
+      "options": [
+        "Classify accounts",
+        "Cut wood",
+        "Measure angles",
+        "Paint walls"
+      ],
+      "correct": "Classify accounts",
+      "answer_letter": "A"
+    },
+    {
+      "number": 63,
+      "stem": "In Pre-Technical Studies, a ledger is used to:",
+      "options": [
+        "Classify accounts",
+        "Measure angles",
+        "Paint walls",
+        "Cut wood"
+      ],
+      "correct": "Cut wood",
+      "answer_letter": "D"
+    },
+    {
+      "number": 64,
+      "stem": "During a practical lesson, bookkeeping records:",
+      "options": [
+        "Financial transactions",
+        "Sports scores only",
+        "Drawing lines",
+        "Weather only"
+      ],
+      "correct": "Financial transactions",
+      "answer_letter": "A"
+    },
+    {
+      "number": 65,
+      "stem": "According to CBC expectations, bookkeeping records:",
+      "options": [
+        "Weather only",
+        "Drawing lines",
+        "Financial transactions",
+        "Sports scores only"
+      ],
+      "correct": "Financial transactions",
+      "answer_letter": "C"
+    },
+    {
+      "number": 66,
+      "stem": "According to CBC expectations, a ledger is used to:",
+      "options": [
+        "Cut wood",
+        "Paint walls",
+        "Measure angles",
+        "Classify accounts"
+      ],
+      "correct": "Classify accounts",
+      "answer_letter": "D"
+    },
+    {
+      "number": 67,
+      "stem": "Which statement is correct? bookkeeping records:",
+      "options": [
+        "Drawing lines",
+        "Financial transactions",
+        "Weather only",
+        "Sports scores only"
+      ],
+      "correct": "Financial transactions",
+      "answer_letter": "B"
+    },
+    {
+      "number": 68,
+      "stem": "Which statement is correct? bookkeeping records:",
+      "options": [
+        "Sports scores only",
+        "Weather only",
+        "Drawing lines",
+        "Financial transactions"
+      ],
+      "correct": "Sports scores only",
+      "answer_letter": "A"
+    },
+    {
+      "number": 69,
+      "stem": "Which statement is correct? a ledger is used to:",
+      "options": [
+        "Cut wood",
+        "Classify accounts",
+        "Paint walls",
+        "Measure angles"
+      ],
+      "correct": "Classify accounts",
+      "answer_letter": "B"
+    },
+    {
+      "number": 70,
+      "stem": "Which statement is correct? a ledger is used to:",
+      "options": [
+        "Measure angles",
+        "Cut wood",
+        "Classify accounts",
+        "Paint walls"
+      ],
+      "correct": "Paint walls",
+      "answer_letter": "D"
+    },
+    {
+      "number": 71,
+      "stem": "bookkeeping records:",
+      "options": [
+        "Drawing lines",
+        "Financial transactions",
+        "Weather only",
+        "Sports scores only"
+      ],
+      "correct": "Financial transactions",
+      "answer_letter": "B"
+    },
+    {
+      "number": 72,
+      "stem": "a ledger is used to:",
+      "options": [
+        "Paint walls",
+        "Cut wood",
+        "Measure angles",
+        "Classify accounts"
+      ],
+      "correct": "Classify accounts",
+      "answer_letter": "D"
+    },
+    {
+      "number": 73,
+      "stem": "In Pre-Technical Studies, bookkeeping records:",
+      "options": [
+        "Financial transactions",
+        "Weather only",
+        "Sports scores only",
+        "Drawing lines"
+      ],
+      "correct": "Financial transactions",
+      "answer_letter": "A"
+    },
+    {
+      "number": 74,
+      "stem": "In Pre-Technical Studies, bookkeeping records:",
+      "options": [
+        "Financial transactions",
+        "Drawing lines",
+        "Sports scores only",
+        "Weather only"
+      ],
+      "correct": "Financial transactions",
+      "answer_letter": "A"
+    },
+    {
+      "number": 75,
+      "stem": "In Pre-Technical Studies, in Pre-Technical Studies, bookkeeping records:",
+      "options": [
+        "Weather only",
+        "Drawing lines",
+        "Sports scores only",
+        "Financial transactions"
+      ],
+      "correct": "Financial transactions",
+      "answer_letter": "D"
+    },
+    {
+      "number": 76,
+      "stem": "In Pre-Technical Studies, in Pre-Technical Studies, a ledger is used to:",
+      "options": [
+        "Paint walls",
+        "Classify accounts",
+        "Cut wood",
+        "Measure angles"
+      ],
+      "correct": "Classify accounts",
+      "answer_letter": "B"
+    },
+    {
+      "number": 77,
+      "stem": "In Pre-Technical Studies, during a practical lesson, bookkeeping records:",
+      "options": [
+        "Financial transactions",
+        "Drawing lines",
+        "Weather only",
+        "Sports scores only"
+      ],
+      "correct": "Financial transactions",
+      "answer_letter": "A"
+    },
+    {
+      "number": 78,
+      "stem": "In Pre-Technical Studies, during a practical lesson, a ledger is used to:",
+      "options": [
+        "Paint walls",
+        "Classify accounts",
+        "Cut wood",
+        "Measure angles"
+      ],
+      "correct": "Classify accounts",
+      "answer_letter": "B"
+    },
+    {
+      "number": 79,
+      "stem": "In Pre-Technical Studies, during a practical lesson, a ledger is used to:",
+      "options": [
+        "Classify accounts",
+        "Cut wood",
+        "Measure angles",
+        "Paint walls"
+      ],
+      "correct": "Cut wood",
+      "answer_letter": "B"
+    },
+    {
+      "number": 80,
+      "stem": "In Pre-Technical Studies, according to CBC expectations, bookkeeping records:",
+      "options": [
+        "Weather only",
+        "Sports scores only",
+        "Financial transactions",
+        "Drawing lines"
+      ],
+      "correct": "Financial transactions",
+      "answer_letter": "C"
+    }
+  ],
+  "section_b": [
+    {
+      "number": 1,
+      "stem": "State two source documents. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Receipt\nb. Invoice"
+    },
+    {
+      "number": 2,
+      "stem": "Explain key concepts in 5.1 Bookkeeping. (3 marks)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 3,
+      "stem": "List three facts learners should know about 5.1 Bookkeeping. (3 marks)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 4,
+      "stem": "Describe one practical activity for 5.1 Bookkeeping. (2 marks)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 5,
+      "stem": "State two assessment strategies for 5.1 Bookkeeping. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 6,
+      "stem": "Give two real-life applications of 5.1 Bookkeeping. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 7,
+      "stem": "Outline two safety practices related to 5.1 Bookkeeping. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 8,
+      "stem": "State two source documents. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Receipt\nb. Invoice"
+    },
+    {
+      "number": 9,
+      "stem": "Explain key concepts in 5.1 Bookkeeping. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 10,
+      "stem": "List three facts learners should know about 5.1 Bookkeeping. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 11,
+      "stem": "Describe one practical activity for 5.1 Bookkeeping. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 12,
+      "stem": "State two assessment strategies for 5.1 Bookkeeping. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 13,
+      "stem": "Give two real-life applications of 5.1 Bookkeeping. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 14,
+      "stem": "Outline two safety practices related to 5.1 Bookkeeping. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 15,
+      "stem": "State two source documents. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Receipt\nb. Invoice"
+    },
+    {
+      "number": 16,
+      "stem": "Explain key concepts in 5.1 Bookkeeping. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 17,
+      "stem": "List three facts learners should know about 5.1 Bookkeeping. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 18,
+      "stem": "Describe one practical activity for 5.1 Bookkeeping. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 19,
+      "stem": "State two assessment strategies for 5.1 Bookkeeping. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 20,
+      "stem": "Give two real-life applications of 5.1 Bookkeeping. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 21,
+      "stem": "Outline two safety practices related to 5.1 Bookkeeping. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 22,
+      "stem": "State two source documents. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Receipt\nb. Invoice"
+    },
+    {
+      "number": 23,
+      "stem": "Explain key concepts in 5.1 Bookkeeping. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 24,
+      "stem": "List three facts learners should know about 5.1 Bookkeeping. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 25,
+      "stem": "Describe one practical activity for 5.1 Bookkeeping. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 26,
+      "stem": "State two assessment strategies for 5.1 Bookkeeping. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 27,
+      "stem": "Give two real-life applications of 5.1 Bookkeeping. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 28,
+      "stem": "Outline two safety practices related to 5.1 Bookkeeping. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 29,
+      "stem": "State two source documents. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Receipt\nb. Invoice"
+    },
+    {
+      "number": 30,
+      "stem": "Explain key concepts in 5.1 Bookkeeping. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 31,
+      "stem": "List three facts learners should know about 5.1 Bookkeeping. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 32,
+      "stem": "Describe one practical activity for 5.1 Bookkeeping. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 33,
+      "stem": "State two assessment strategies for 5.1 Bookkeeping. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 34,
+      "stem": "Give two real-life applications of 5.1 Bookkeeping. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 35,
+      "stem": "Outline two safety practices related to 5.1 Bookkeeping. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 36,
+      "stem": "State two source documents. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Receipt\nb. Invoice"
+    },
+    {
+      "number": 37,
+      "stem": "Explain key concepts in 5.1 Bookkeeping. (3 marks — item 6)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 38,
+      "stem": "List three facts learners should know about 5.1 Bookkeeping. (3 marks — item 6)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 39,
+      "stem": "Describe one practical activity for 5.1 Bookkeeping. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 40,
+      "stem": "State two assessment strategies for 5.1 Bookkeeping. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 41,
+      "stem": "Give two real-life applications of 5.1 Bookkeeping. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 42,
+      "stem": "Outline two safety practices related to 5.1 Bookkeeping. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 43,
+      "stem": "State two source documents. (2 marks — item 7)",
+      "marks": 2,
+      "model_answer": "a. Receipt\nb. Invoice"
+    },
+    {
+      "number": 44,
+      "stem": "Explain key concepts in 5.1 Bookkeeping. (3 marks — item 7)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 45,
+      "stem": "List three facts learners should know about 5.1 Bookkeeping. (3 marks — item 7)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    }
+  ]
+}

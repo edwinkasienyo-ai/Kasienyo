@@ -1,0 +1,37 @@
+# OWASP ZAP automation — passive baseline scan (Tier 1, production-safe)
+# https://www.zaproxy.org/docs/desktop/addons/automation-framework/
+env:
+  contexts:
+    - name: imis-public
+      urls:
+        - https://www.theimis.com
+      includePaths:
+        - https://www.theimis.com.*
+      excludePaths:
+        - https://www.theimis.com/api/.*
+  parameters:
+    failOnError: true
+    failOnWarning: false
+    progressToStdout: true
+
+jobs:
+  - type: passiveScan-config
+    parameters:
+      maxAlertsPerRule: 10
+  - type: spider
+    parameters:
+      context: imis-public
+      maxDuration: 10
+  - type: passiveScan-wait
+    parameters:
+      maxDuration: 5
+  - type: report
+    parameters:
+      template: traditional-html
+      reportDir: security/reports/html
+      reportFile: imis-zap-baseline
+  - type: report
+    parameters:
+      template: traditional-json
+      reportDir: security/reports/json
+      reportFile: imis-zap-baseline

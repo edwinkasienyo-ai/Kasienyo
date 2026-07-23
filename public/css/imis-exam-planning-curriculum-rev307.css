@@ -1,0 +1,545 @@
+/* IMIS Exam Planning — Curriculum horizontal rows (Rev 310) */
+
+.imis-exam-curr-add-only { gap: 0; min-height: 0; }
+.imis-exam-curr-form--add-only { margin: 0; padding: 6px 8px; }
+.imis-exam-planning-curriculum.imis-exam-curr-add-only { min-height: 0; }
+.imis-exam-curr-hint { margin: 0.25rem 0 0; font-size: 0.65rem; color: #64748b; }
+.imis-exam-curr-field { display: flex; flex-direction: column; gap: 0.15rem; flex: 0 0 auto; min-width: 7rem; font-size: 0.65rem; font-weight: 700; color: #334155; }
+.imis-exam-curr-field input, .imis-exam-curr-field select { font-size: 0.72rem; padding: 4px 6px; border: 1px solid #e2e8f0; border-radius: 4px; min-width: 7rem; }
+.imis-exam-curr-field--wide { min-width: 9rem; }
+.imis-exam-curr-new-input { margin-top: 0.15rem; font-size: 0.68rem; padding: 3px 6px; border: 1px dashed #0d5e6e; border-radius: 4px; }
+.imis-exam-curr-new-input.is-hidden { display: none; }
+.imis-exam-curr-form__row--compact {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  gap: 0.2rem;
+  overflow-x: visible;
+  min-width: 0;
+  width: 100%;
+}
+
+.imis-exam-curr-form__row--compact.imis-exam-curr-form__row--entry {
+  min-width: 0 !important;
+  overflow-x: visible;
+  flex-wrap: nowrap;
+  gap: 0.15rem;
+}
+
+.imis-exam-curr-add-only .imis-exam-curr-form__row {
+  overflow-x: visible;
+  min-width: 0;
+}
+
+.imis-exam-curr-field--compact {
+  min-width: 4.2rem !important;
+  max-width: 5.8rem;
+  flex: 0 1 auto;
+}
+
+.imis-exam-curr-field--compact input,
+.imis-exam-curr-field--compact select {
+  min-width: 4.2rem !important;
+  max-width: 5.8rem;
+  padding: 2px 4px;
+  font-size: 0.65rem;
+}
+
+.imis-exam-curr-form__row--compact .imis-exam-curr-add-icon {
+  margin-left: 0.15rem;
+}
+.imis-exam-curr-add-icon { flex: 0 0 auto; align-self: flex-end; width: 1.75rem; height: 1.75rem; min-width: 1.75rem; padding: 0; border: none; border-radius: 6px; background: #0d5e6e; color: #fff; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 2px; }
+.imis-exam-curr-form__row--filters { margin-bottom: 0.35rem; }
+.imis-exam-curr-builder { margin-top: 0.35rem; padding: 0.45rem 0.5rem; border: 1px solid #e2e8f0; border-radius: 8px; background: #fafbfc; }
+.imis-exam-curr-strand-setup, .imis-exam-curr-sub-setup { align-items: flex-end; flex-wrap: wrap; gap: 0.35rem; margin: 0.35rem 0; }
+.imis-exam-curr-strand-tabs { display: flex; gap: 0.25rem; margin: 0.35rem 0; flex-wrap: nowrap; overflow-x: auto; }
+.imis-exam-curr-strand-tab { border: 1px solid #cbd5e1; background: #fff; border-radius: 6px; padding: 0.25rem 0.55rem; font-size: 0.68rem; cursor: pointer; white-space: nowrap; }
+.imis-exam-curr-strand-tab.is-active { background: #0d5e6e; color: #fff; border-color: #0d5e6e; }
+.imis-exam-curr-btn { border: 1px solid #0d5e6e; background: #fff; color: #0d5e6e; border-radius: 6px; padding: 0.3rem 0.55rem; font-size: 0.68rem; font-weight: 700; cursor: pointer; align-self: flex-end; margin-bottom: 2px; }
+.imis-exam-curr-btn--apply { background: #ecfdf5; }
+.imis-exam-curr-btn--save { background: #0d5e6e; color: #fff; }
+.imis-exam-curr-sub-table { margin: 0.35rem 0; max-height: 320px; overflow-y: auto; }
+.imis-exam-curr-row--design .imis-exam-curr-row__cell input { width: 100%; min-width: 6rem; }
+.imis-exam-curr-saved-tag { font-size: 0.58rem; color: #16a34a; font-weight: 700; margin-left: 0.15rem; }
+.imis-exam-curr-save-row { margin-top: 0.5rem; }
+.imis-exam-curr-status--ok { color: #16a34a; }
+.ex-wf-tt-la-field { min-width: 12rem; }
+.ex-wf-tt-la-pick { display: flex; flex-wrap: wrap; gap: 0.25rem; max-width: 420px; margin-top: 0.15rem; }
+.imis-exam-curr-db-meta { margin: 0 0 0.35rem; font-size: 0.68rem; color: #64748b; }
+.imis-exam-curr-icon-actions { gap: 2px; min-width: 6.5rem; }
+.imis-exam-curr-icon-btn { width: 1.55rem; height: 1.55rem; min-width: 1.55rem; padding: 0; border: 1px solid rgba(15,35,65,.15); border-radius: 4px; background: #fff; color: #0d5e6e; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.imis-exam-curr-icon-btn i { font-size: 0.62rem; pointer-events: none; }
+.imis-exam-curr-icon-btn--danger { color: #b91c1c; border-color: rgba(185,28,28,.25); }
+.imis-exam-curr-icon-btn--inline {
+  width: 2rem;
+  height: 2rem;
+  min-width: 2rem;
+  align-self: flex-end;
+  margin-bottom: 2px;
+  background: #0d5e6e;
+  color: #fff;
+  border-color: #0d5e6e;
+}
+.imis-exam-curr-row--design .imis-exam-curr-row__actions { min-width: 2.5rem; }
+.imis-exam-curr-db-select { width: 100%; min-width: 6.5rem; font-size: 0.65rem; padding: 2px 4px; }
+.imis-exam-curr-view { margin-top: 0.5rem; padding: 0.5rem 0.65rem; border: 1px solid #e2e8f0; border-radius: 6px; background: #f8fafc; }
+.imis-exam-curr-view__head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem; }
+.imis-exam-curr-view__body { display: grid; grid-template-columns: 8rem 1fr; gap: 0.2rem 0.5rem; margin: 0; font-size: 0.68rem; }
+.imis-exam-curr-view__body dt { font-weight: 700; color: #475569; margin: 0; }
+.imis-exam-curr-view__body dd { margin: 0; color: #0f172a; }
+
+.imis-exam-phase-standalone {
+  min-width: 0;
+  max-width: 100%;
+  overflow: visible;
+}
+
+.imis-exam-planning-curriculum,
+.imis-exam-curr-horizontal {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.imis-exam-curr-status {
+  font-size: 0.68rem;
+  color: var(--ex-gray, #64748b);
+  margin: 0;
+}
+
+.imis-exam-curr-form {
+  background: #fff;
+  border: 1px solid rgba(13, 27, 62, 0.09);
+  border-radius: 7px;
+  border-top: 3px solid var(--ex-gold, #f5a623);
+  padding: 8px 10px;
+}
+
+.imis-exam-curr-form__title {
+  margin: 0 0 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ex-navy, #0d1b3e);
+}
+
+.imis-exam-curr-form__row {
+  align-items: flex-end;
+  padding: 0.25rem 0;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+  gap: 0.35rem;
+}
+
+.imis-exam-curr-form__row--entry {
+  min-width: max-content;
+}
+
+.imis-exam-curr-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--ex-slate, #334155);
+  flex: 0 0 auto;
+  min-width: 7rem;
+}
+
+.imis-exam-curr-form label input,
+.imis-exam-curr-form label select {
+  font-size: 0.72rem;
+  padding: 4px 7px;
+  border: 1px solid var(--ex-muted, #e2e8f0);
+  border-radius: 4px;
+  min-width: 7rem;
+}
+
+.imis-exam-curr-field--wide {
+  min-width: 9rem !important;
+}
+
+.imis-exam-curr-add-entry {
+  flex: 0 0 auto;
+  align-self: flex-end;
+  margin-bottom: 2px;
+  background: var(--ex-teal, #0d5e6e) !important;
+  color: #fff !important;
+  white-space: nowrap;
+}
+
+.imis-exam-curr-list {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.imis-exam-curr-level-group {
+  border-radius: 7px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  margin-bottom: 0.35rem;
+}
+
+.imis-exam-curr-level-group__title {
+  margin: 0;
+  padding: 6px 10px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--curr-bg, #334155);
+  color: var(--curr-fg, #fff);
+  border-bottom: 2px solid var(--curr-border, #f5a623);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.imis-exam-curr-level-group__count {
+  font-size: 0.62rem;
+  font-weight: 700;
+  opacity: 0.85;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 1px 6px;
+  border-radius: 10px;
+}
+
+.imis-exam-curr-rows-scroll {
+  overflow-x: auto;
+  overflow-y: visible;
+  max-width: 100%;
+  scrollbar-width: thin;
+  background: #f8fafc;
+  padding: 4px;
+}
+
+.imis-exam-curr-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: max-content;
+}
+
+.imis-exam-curr-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 4px;
+  min-width: max-content;
+  background: var(--curr-bg, #fff);
+  color: var(--curr-fg, #0f172a);
+  border-left: 4px solid var(--curr-border, #f5a623);
+  border-radius: 4px;
+  padding: 4px 6px;
+  font-size: 0.68rem;
+}
+
+.imis-exam-curr-row--head {
+  background: var(--ex-navy, #0d1b3e);
+  color: #fff;
+  border-left-color: var(--ex-gold, #f5a623);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-size: 0.6rem;
+}
+
+.imis-exam-curr-row--edit {
+  background: #fff;
+  color: var(--ex-slate, #334155);
+  box-shadow: inset 0 0 0 2px var(--curr-border, #f5a623);
+}
+
+.imis-exam-curr-row__num {
+  flex: 0 0 1.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  background: rgba(0, 0, 0, 0.12);
+  border-radius: 4px;
+}
+
+.imis-exam-curr-row--head .imis-exam-curr-row__num {
+  background: transparent;
+}
+
+.imis-exam-curr-row__cell {
+  flex: 0 0 auto;
+  min-width: 7rem;
+  max-width: 14rem;
+  padding: 4px 5px;
+  align-self: center;
+  word-break: break-word;
+}
+
+.imis-exam-curr-row__cell--level { min-width: 6.5rem; font-weight: 700; }
+.imis-exam-curr-row__cell--la { min-width: 9rem; max-width: 16rem; }
+.imis-exam-curr-row__cell--substrand { min-width: 9rem; max-width: 14rem; }
+.imis-exam-curr-row__cell--wide { min-width: 11rem; max-width: 18rem; }
+
+.imis-exam-curr-row__cell input {
+  width: 100%;
+  min-width: 6rem;
+  font-size: 0.68rem;
+  padding: 3px 5px;
+  border: 1px solid var(--ex-muted, #e2e8f0);
+  border-radius: 3px;
+}
+
+.imis-exam-curr-row__actions {
+  flex: 0 0 auto;
+  display: inline-flex;
+  gap: 3px;
+  align-items: center;
+  min-width: 9.5rem;
+}
+
+.imis-exam-curr-btn-del {
+  background: var(--ex-red, #b91c1c) !important;
+  color: #fff !important;
+}
+
+.imis-exam-curr-row--senior-secondary { --curr-bg: #7c2d12; --curr-fg: #fff; --curr-border: #fbbf24; }
+.imis-exam-curr-row--junior-secondary { --curr-bg: #b45309; --curr-fg: #fff; --curr-border: #fde68a; }
+.imis-exam-curr-row--upper-primary { --curr-bg: #a16207; --curr-fg: #fff; --curr-border: #fef08a; }
+.imis-exam-curr-row--lower-primary { --curr-bg: #c2410c; --curr-fg: #fff; --curr-border: #fed7aa; }
+.imis-exam-curr-row--pre-primary { --curr-bg: #92400e; --curr-fg: #fff; --curr-border: #fcd34d; }
+
+.imis-exam-curr-level-group--senior-secondary { --curr-bg: #7c2d12; --curr-fg: #fff; --curr-border: #fbbf24; }
+.imis-exam-curr-level-group--junior-secondary { --curr-bg: #b45309; --curr-fg: #fff; --curr-border: #fde68a; }
+.imis-exam-curr-level-group--upper-primary { --curr-bg: #a16207; --curr-fg: #fff; --curr-border: #fef08a; }
+.imis-exam-curr-level-group--lower-primary { --curr-bg: #c2410c; --curr-fg: #fff; --curr-border: #fed7aa; }
+.imis-exam-curr-level-group--pre-primary { --curr-bg: #92400e; --curr-fg: #fff; --curr-border: #fcd34d; }
+
+.dashboard-page .form-area .imis-exam-phase-standalone--exam-planning-curriculum,
+.dashboard-page .form-area .imis-exam-phase-standalone--exam-planning-curriculum-database {
+  overflow: visible;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.imis-exam-phase-standalone--exam-planning-curriculum .imis-exam-phase-module,
+.imis-exam-phase-standalone--exam-planning-curriculum-database .imis-exam-phase-module {
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+}
+
+/* Curriculum Design — larger fields, tight gaps */
+.imis-exam-curr-form--design { padding: 10px 12px; }
+.imis-exam-curr-form__row--design {
+  gap: 0.35rem;
+  min-width: 0;
+  flex-wrap: nowrap;
+}
+.imis-exam-curr-field--design {
+  min-width: 9rem !important;
+  max-width: 11rem;
+  gap: 0.2rem;
+  font-size: 0.72rem;
+}
+.imis-exam-curr-field--design input,
+.imis-exam-curr-field--design select {
+  min-width: 9rem !important;
+  max-width: 11rem;
+  padding: 7px 9px;
+  font-size: 0.82rem;
+}
+.imis-exam-curr-add-icon--design {
+  width: 2.25rem;
+  height: 2.25rem;
+  min-width: 2.25rem;
+  background: #b45309 !important;
+}
+
+/* Curriculum Database — filter bar + compact sync */
+.imis-exam-curr-db-filterbar {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  gap: 0.35rem 0.5rem;
+  margin-bottom: 0.45rem;
+  padding: 6px 8px;
+  border: 1px solid rgba(245, 166, 35, 0.28);
+  border-radius: 6px;
+  background: linear-gradient(180deg, #fffdf7, #fef9ee);
+  overflow-x: auto;
+}
+.imis-exam-curr-db-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+.imis-exam-curr-db-filter span {
+  font-size: 0.58rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #92400e;
+  line-height: 1;
+}
+.imis-exam-curr-db-filter select,
+.imis-exam-curr-db-filter input[type="search"] {
+  font-size: 0.65rem;
+  padding: 3px 6px;
+  min-height: 24px;
+  border: 1px solid rgba(146, 64, 14, 0.25);
+  border-radius: 4px;
+  background: #fff;
+  max-width: 9rem;
+}
+.imis-exam-curr-db-filter--search {
+  flex: 1 1 8rem;
+  min-width: 7rem;
+}
+.imis-exam-curr-db-filter--search input[type="search"] {
+  max-width: none;
+  width: 100%;
+}
+.imis-exam-curr-search-btn {
+  align-self: flex-end;
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border-radius: 4px;
+  border: 1px solid rgba(146, 64, 14, 0.35);
+  background: #fef3c7;
+  color: #92400e;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+}
+.imis-exam-curr-search-btn:hover { background: #fde68a; }
+.imis-exam-curr-sync-btn--compact {
+  font-size: 0.6rem;
+  padding: 3px 8px;
+  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.imis-exam-curr-sync-btn--compact i { font-size: 0.62rem; }
+
+/* Curriculum Database — horizontal bands */
+.imis-exam-curr-db-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+.imis-exam-curr-sync-btn {
+  font-size: 0.65rem;
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 1px solid rgba(245, 166, 35, 0.5);
+  background: #fef3c7;
+  color: #92400e;
+  font-weight: 700;
+  cursor: pointer;
+}
+.imis-exam-curr-sync-btn:hover { background: #fde68a; }
+
+.imis-exam-curr-level-group__title {
+  font-size: 0.78rem;
+}
+.imis-exam-curr-grade-band {
+  margin-bottom: 0.65rem;
+  padding-left: 4px;
+}
+.imis-exam-curr-grade-band__title {
+  margin: 0 0 0.45rem;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 8px;
+  color: var(--curr-fg, #fff);
+  background: var(--curr-bg, #b45309);
+  border: 2px solid var(--curr-border, #fde68a);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+.imis-exam-curr-grade-band__las {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.imis-exam-curr-la-band {
+  border: 1px solid rgba(245, 166, 35, 0.25);
+  border-radius: 6px;
+  background: #fffbeb;
+  padding: 4px 6px;
+  margin-bottom: 0.25rem;
+}
+.imis-exam-curr-la-band__title {
+  margin: 0 0 0.25rem;
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #92400e;
+  border-bottom: 1px dashed rgba(245, 166, 35, 0.35);
+  padding-bottom: 2px;
+}
+.imis-exam-curr-row--data {
+  background: #fff;
+  color: #0f172a;
+  border-left: 4px solid var(--curr-border, #f5a623);
+}
+.imis-exam-curr-row__cell--strand { min-width: 8rem; max-width: 14rem; }
+.imis-exam-curr-row__cell--substrand { min-width: 9rem; max-width: 16rem; }
+.imis-exam-curr-row__actions { min-width: 5.5rem; }
+.imis-exam-curr-row--empty {
+  background: #fff;
+  color: #64748b;
+  font-size: 0.65rem;
+  font-style: italic;
+  padding: 4px 8px;
+}
+.imis-exam-curr-rows {
+  min-width: 0;
+  width: 100%;
+}
+.imis-exam-curr-rows-scroll {
+  overflow-x: visible;
+}
+.imis-exam-curr-row {
+  min-width: 0;
+  width: 100%;
+}
+
+.imis-exam-curr-flash {
+  margin: 0 0 0.45rem;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.imis-exam-curr-flash--success {
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #6ee7b7;
+}
+.imis-exam-curr-flash--error {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fca5a5;
+}
+.imis-exam-curr-flash[hidden] { display: none; }
+

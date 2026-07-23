@@ -1,0 +1,1242 @@
+{
+  "grade": "Grade 7",
+  "strand": "3.0 Materials for Production",
+  "sub_strand": "3.1 Introduction to Materials",
+  "learning_area": "Pre-Technical Studies",
+  "section_a_count": 80,
+  "section_b_count": 45,
+  "section_a": [
+    {
+      "number": 1,
+      "stem": "Which example is a natural materials?",
+      "options": [
+        "Wood",
+        "Steel ore in ground as plastic",
+        "Water vapour as timber",
+        "Concrete block only as metal"
+      ],
+      "correct": "Wood",
+      "answer_letter": "A"
+    },
+    {
+      "number": 2,
+      "stem": "Natural materials are best described as materials that:",
+      "options": [
+        "Found in nature with little processing",
+        "Only for cooking",
+        "Never used in school",
+        "Banned in Kenya"
+      ],
+      "correct": "Found in nature with little processing",
+      "answer_letter": "A"
+    },
+    {
+      "number": 3,
+      "stem": "Which example is a processed materials?",
+      "options": [
+        "Steel ore in ground as plastic",
+        "Plastic sheet",
+        "Water vapour as timber",
+        "Concrete block only as metal"
+      ],
+      "correct": "Plastic sheet",
+      "answer_letter": "B"
+    },
+    {
+      "number": 4,
+      "stem": "Processed materials are best described as materials that:",
+      "options": [
+        "Banned in Kenya",
+        "Never used in school",
+        "Changed by manufacturing",
+        "Only for cooking"
+      ],
+      "correct": "Changed by manufacturing",
+      "answer_letter": "C"
+    },
+    {
+      "number": 5,
+      "stem": "Which example is a smart materials?",
+      "options": [
+        "Steel ore in ground as plastic",
+        "Concrete block only as metal",
+        "Photochromic glass",
+        "Water vapour as timber"
+      ],
+      "correct": "Photochromic glass",
+      "answer_letter": "C"
+    },
+    {
+      "number": 6,
+      "stem": "Smart materials are best described as materials that:",
+      "options": [
+        "Only for cooking",
+        "Never used in school",
+        "Respond to conditions",
+        "Banned in Kenya"
+      ],
+      "correct": "Respond to conditions",
+      "answer_letter": "C"
+    },
+    {
+      "number": 7,
+      "stem": "Which example is a natural materials?",
+      "options": [
+        "Concrete block only as metal",
+        "Wood",
+        "Water vapour as timber",
+        "Steel ore in ground as plastic"
+      ],
+      "correct": "Wood",
+      "answer_letter": "B"
+    },
+    {
+      "number": 8,
+      "stem": "In Pre-Technical Studies, natural materials are best described as materials that:",
+      "options": [
+        "Only for cooking",
+        "Never used in school",
+        "Found in nature with little processing",
+        "Banned in Kenya"
+      ],
+      "correct": "Found in nature with little processing",
+      "answer_letter": "C"
+    },
+    {
+      "number": 9,
+      "stem": "Which example is a processed materials?",
+      "options": [
+        "Water vapour as timber",
+        "Plastic sheet",
+        "Concrete block only as metal",
+        "Steel ore in ground as plastic"
+      ],
+      "correct": "Plastic sheet",
+      "answer_letter": "B"
+    },
+    {
+      "number": 10,
+      "stem": "In Pre-Technical Studies, processed materials are best described as materials that:",
+      "options": [
+        "Changed by manufacturing",
+        "Banned in Kenya",
+        "Never used in school",
+        "Only for cooking"
+      ],
+      "correct": "Changed by manufacturing",
+      "answer_letter": "A"
+    },
+    {
+      "number": 11,
+      "stem": "Which example is a smart materials?",
+      "options": [
+        "Concrete block only as metal",
+        "Water vapour as timber",
+        "Steel ore in ground as plastic",
+        "Photochromic glass"
+      ],
+      "correct": "Photochromic glass",
+      "answer_letter": "D"
+    },
+    {
+      "number": 12,
+      "stem": "In Pre-Technical Studies, smart materials are best described as materials that:",
+      "options": [
+        "Never used in school",
+        "Respond to conditions",
+        "Only for cooking",
+        "Banned in Kenya"
+      ],
+      "correct": "Respond to conditions",
+      "answer_letter": "B"
+    },
+    {
+      "number": 13,
+      "stem": "Which example is a natural materials?",
+      "options": [
+        "Water vapour as timber",
+        "Wood",
+        "Concrete block only as metal",
+        "Steel ore in ground as plastic"
+      ],
+      "correct": "Wood",
+      "answer_letter": "B"
+    },
+    {
+      "number": 14,
+      "stem": "Which example is a natural materials — which option is LEAST appropriate?",
+      "options": [
+        "Steel ore in ground as plastic",
+        "Wood",
+        "Concrete block only as metal",
+        "Water vapour as timber"
+      ],
+      "correct": "Concrete block only as metal",
+      "answer_letter": "C"
+    },
+    {
+      "number": 15,
+      "stem": "During a practical lesson, natural materials are best described as materials that:",
+      "options": [
+        "Banned in Kenya",
+        "Never used in school",
+        "Found in nature with little processing",
+        "Only for cooking"
+      ],
+      "correct": "Found in nature with little processing",
+      "answer_letter": "C"
+    },
+    {
+      "number": 16,
+      "stem": "During a practical lesson, natural materials are best described as materials that:",
+      "options": [
+        "Banned in Kenya",
+        "Never used in school",
+        "Only for cooking",
+        "Found in nature with little processing"
+      ],
+      "correct": "Only for cooking",
+      "answer_letter": "C"
+    },
+    {
+      "number": 17,
+      "stem": "Which example is a processed materials?",
+      "options": [
+        "Steel ore in ground as plastic",
+        "Water vapour as timber",
+        "Plastic sheet",
+        "Concrete block only as metal"
+      ],
+      "correct": "Plastic sheet",
+      "answer_letter": "C"
+    },
+    {
+      "number": 18,
+      "stem": "Which example is a processed materials — which option is LEAST appropriate?",
+      "options": [
+        "Plastic sheet",
+        "Concrete block only as metal",
+        "Steel ore in ground as plastic",
+        "Water vapour as timber"
+      ],
+      "correct": "Water vapour as timber",
+      "answer_letter": "D"
+    },
+    {
+      "number": 19,
+      "stem": "During a practical lesson, processed materials are best described as materials that:",
+      "options": [
+        "Never used in school",
+        "Only for cooking",
+        "Banned in Kenya",
+        "Changed by manufacturing"
+      ],
+      "correct": "Changed by manufacturing",
+      "answer_letter": "D"
+    },
+    {
+      "number": 20,
+      "stem": "During a practical lesson, processed materials are best described as materials that:",
+      "options": [
+        "Never used in school",
+        "Banned in Kenya",
+        "Changed by manufacturing",
+        "Only for cooking"
+      ],
+      "correct": "Never used in school",
+      "answer_letter": "A"
+    },
+    {
+      "number": 21,
+      "stem": "Which example is a smart materials — which option is LEAST appropriate?",
+      "options": [
+        "Water vapour as timber",
+        "Concrete block only as metal",
+        "Photochromic glass",
+        "Steel ore in ground as plastic"
+      ],
+      "correct": "Concrete block only as metal",
+      "answer_letter": "B"
+    },
+    {
+      "number": 22,
+      "stem": "During a practical lesson, smart materials are best described as materials that:",
+      "options": [
+        "Banned in Kenya",
+        "Never used in school",
+        "Only for cooking",
+        "Respond to conditions"
+      ],
+      "correct": "Respond to conditions",
+      "answer_letter": "D"
+    },
+    {
+      "number": 23,
+      "stem": "Which example is a natural materials?",
+      "options": [
+        "Steel ore in ground as plastic",
+        "Concrete block only as metal",
+        "Wood",
+        "Water vapour as timber"
+      ],
+      "correct": "Wood",
+      "answer_letter": "C"
+    },
+    {
+      "number": 24,
+      "stem": "According to CBC expectations, natural materials are best described as materials that:",
+      "options": [
+        "Never used in school",
+        "Banned in Kenya",
+        "Found in nature with little processing",
+        "Only for cooking"
+      ],
+      "correct": "Found in nature with little processing",
+      "answer_letter": "C"
+    },
+    {
+      "number": 25,
+      "stem": "Which example is a processed materials?",
+      "options": [
+        "Concrete block only as metal",
+        "Water vapour as timber",
+        "Plastic sheet",
+        "Steel ore in ground as plastic"
+      ],
+      "correct": "Plastic sheet",
+      "answer_letter": "C"
+    },
+    {
+      "number": 26,
+      "stem": "According to CBC expectations, processed materials are best described as materials that:",
+      "options": [
+        "Never used in school",
+        "Changed by manufacturing",
+        "Only for cooking",
+        "Banned in Kenya"
+      ],
+      "correct": "Changed by manufacturing",
+      "answer_letter": "B"
+    },
+    {
+      "number": 27,
+      "stem": "Which example is a smart materials?",
+      "options": [
+        "Concrete block only as metal",
+        "Photochromic glass",
+        "Water vapour as timber",
+        "Steel ore in ground as plastic"
+      ],
+      "correct": "Photochromic glass",
+      "answer_letter": "B"
+    },
+    {
+      "number": 28,
+      "stem": "According to CBC expectations, smart materials are best described as materials that:",
+      "options": [
+        "Never used in school",
+        "Banned in Kenya",
+        "Respond to conditions",
+        "Only for cooking"
+      ],
+      "correct": "Respond to conditions",
+      "answer_letter": "C"
+    },
+    {
+      "number": 29,
+      "stem": "Which example is a natural materials?",
+      "options": [
+        "Water vapour as timber",
+        "Wood",
+        "Steel ore in ground as plastic",
+        "Concrete block only as metal"
+      ],
+      "correct": "Wood",
+      "answer_letter": "B"
+    },
+    {
+      "number": 30,
+      "stem": "Which statement is correct? natural materials are best described as materials that:",
+      "options": [
+        "Found in nature with little processing",
+        "Never used in school",
+        "Banned in Kenya",
+        "Only for cooking"
+      ],
+      "correct": "Found in nature with little processing",
+      "answer_letter": "A"
+    },
+    {
+      "number": 31,
+      "stem": "Which example is a processed materials?",
+      "options": [
+        "Water vapour as timber",
+        "Concrete block only as metal",
+        "Plastic sheet",
+        "Steel ore in ground as plastic"
+      ],
+      "correct": "Plastic sheet",
+      "answer_letter": "C"
+    },
+    {
+      "number": 32,
+      "stem": "Which statement is correct? processed materials are best described as materials that:",
+      "options": [
+        "Changed by manufacturing",
+        "Banned in Kenya",
+        "Only for cooking",
+        "Never used in school"
+      ],
+      "correct": "Changed by manufacturing",
+      "answer_letter": "A"
+    },
+    {
+      "number": 33,
+      "stem": "Which example is a smart materials?",
+      "options": [
+        "Concrete block only as metal",
+        "Steel ore in ground as plastic",
+        "Photochromic glass",
+        "Water vapour as timber"
+      ],
+      "correct": "Photochromic glass",
+      "answer_letter": "C"
+    },
+    {
+      "number": 34,
+      "stem": "Which statement is correct? smart materials are best described as materials that:",
+      "options": [
+        "Respond to conditions",
+        "Banned in Kenya",
+        "Only for cooking",
+        "Never used in school"
+      ],
+      "correct": "Respond to conditions",
+      "answer_letter": "A"
+    },
+    {
+      "number": 35,
+      "stem": "Which example is a natural materials?",
+      "options": [
+        "Concrete block only as metal",
+        "Water vapour as timber",
+        "Wood",
+        "Steel ore in ground as plastic"
+      ],
+      "correct": "Wood",
+      "answer_letter": "C"
+    },
+    {
+      "number": 36,
+      "stem": "Which example is a natural materials — which option is LEAST appropriate?",
+      "options": [
+        "Water vapour as timber",
+        "Wood",
+        "Concrete block only as metal",
+        "Steel ore in ground as plastic"
+      ],
+      "correct": "Concrete block only as metal",
+      "answer_letter": "C"
+    },
+    {
+      "number": 37,
+      "stem": "natural materials are best described as materials that:",
+      "options": [
+        "Only for cooking",
+        "Found in nature with little processing",
+        "Banned in Kenya",
+        "Never used in school"
+      ],
+      "correct": "Found in nature with little processing",
+      "answer_letter": "B"
+    },
+    {
+      "number": 38,
+      "stem": "natural materials are best described as materials that:",
+      "options": [
+        "Only for cooking",
+        "Banned in Kenya",
+        "Never used in school",
+        "Found in nature with little processing"
+      ],
+      "correct": "Never used in school",
+      "answer_letter": "C"
+    },
+    {
+      "number": 39,
+      "stem": "Which example is a processed materials?",
+      "options": [
+        "Concrete block only as metal",
+        "Plastic sheet",
+        "Steel ore in ground as plastic",
+        "Water vapour as timber"
+      ],
+      "correct": "Plastic sheet",
+      "answer_letter": "B"
+    },
+    {
+      "number": 40,
+      "stem": "Which example is a processed materials — which option is LEAST appropriate?",
+      "options": [
+        "Plastic sheet",
+        "Water vapour as timber",
+        "Concrete block only as metal",
+        "Steel ore in ground as plastic"
+      ],
+      "correct": "Steel ore in ground as plastic",
+      "answer_letter": "D"
+    },
+    {
+      "number": 41,
+      "stem": "processed materials are best described as materials that:",
+      "options": [
+        "Changed by manufacturing",
+        "Banned in Kenya",
+        "Only for cooking",
+        "Never used in school"
+      ],
+      "correct": "Changed by manufacturing",
+      "answer_letter": "A"
+    },
+    {
+      "number": 42,
+      "stem": "processed materials are best described as materials that:",
+      "options": [
+        "Never used in school",
+        "Only for cooking",
+        "Changed by manufacturing",
+        "Banned in Kenya"
+      ],
+      "correct": "Never used in school",
+      "answer_letter": "A"
+    },
+    {
+      "number": 43,
+      "stem": "Which example is a smart materials?",
+      "options": [
+        "Concrete block only as metal",
+        "Steel ore in ground as plastic",
+        "Water vapour as timber",
+        "Photochromic glass"
+      ],
+      "correct": "Photochromic glass",
+      "answer_letter": "D"
+    },
+    {
+      "number": 44,
+      "stem": "Which example is a smart materials — which option is LEAST appropriate?",
+      "options": [
+        "Water vapour as timber",
+        "Steel ore in ground as plastic",
+        "Photochromic glass",
+        "Concrete block only as metal"
+      ],
+      "correct": "Steel ore in ground as plastic",
+      "answer_letter": "B"
+    },
+    {
+      "number": 45,
+      "stem": "smart materials are best described as materials that:",
+      "options": [
+        "Never used in school",
+        "Respond to conditions",
+        "Banned in Kenya",
+        "Only for cooking"
+      ],
+      "correct": "Respond to conditions",
+      "answer_letter": "B"
+    },
+    {
+      "number": 46,
+      "stem": "smart materials are best described as materials that:",
+      "options": [
+        "Banned in Kenya",
+        "Never used in school",
+        "Only for cooking",
+        "Respond to conditions"
+      ],
+      "correct": "Only for cooking",
+      "answer_letter": "C"
+    },
+    {
+      "number": 47,
+      "stem": "In Pre-Technical Studies, natural materials are best described as materials that:",
+      "options": [
+        "Found in nature with little processing",
+        "Only for cooking",
+        "Banned in Kenya",
+        "Never used in school"
+      ],
+      "correct": "Found in nature with little processing",
+      "answer_letter": "A"
+    },
+    {
+      "number": 48,
+      "stem": "Which example is a processed materials?",
+      "options": [
+        "Water vapour as timber",
+        "Steel ore in ground as plastic",
+        "Plastic sheet",
+        "Concrete block only as metal"
+      ],
+      "correct": "Plastic sheet",
+      "answer_letter": "C"
+    },
+    {
+      "number": 49,
+      "stem": "In Pre-Technical Studies, processed materials are best described as materials that:",
+      "options": [
+        "Never used in school",
+        "Banned in Kenya",
+        "Changed by manufacturing",
+        "Only for cooking"
+      ],
+      "correct": "Changed by manufacturing",
+      "answer_letter": "C"
+    },
+    {
+      "number": 50,
+      "stem": "Which example is a smart materials?",
+      "options": [
+        "Photochromic glass",
+        "Concrete block only as metal",
+        "Water vapour as timber",
+        "Steel ore in ground as plastic"
+      ],
+      "correct": "Photochromic glass",
+      "answer_letter": "A"
+    },
+    {
+      "number": 51,
+      "stem": "In Pre-Technical Studies, smart materials are best described as materials that:",
+      "options": [
+        "Only for cooking",
+        "Banned in Kenya",
+        "Respond to conditions",
+        "Never used in school"
+      ],
+      "correct": "Respond to conditions",
+      "answer_letter": "C"
+    },
+    {
+      "number": 52,
+      "stem": "Which example is a processed materials?",
+      "options": [
+        "Concrete block only as metal",
+        "Plastic sheet",
+        "Water vapour as timber",
+        "Steel ore in ground as plastic"
+      ],
+      "correct": "Plastic sheet",
+      "answer_letter": "B"
+    },
+    {
+      "number": 53,
+      "stem": "During a practical lesson, processed materials are best described as materials that:",
+      "options": [
+        "Banned in Kenya",
+        "Only for cooking",
+        "Never used in school",
+        "Changed by manufacturing"
+      ],
+      "correct": "Changed by manufacturing",
+      "answer_letter": "D"
+    },
+    {
+      "number": 54,
+      "stem": "Which example is a smart materials?",
+      "options": [
+        "Water vapour as timber",
+        "Concrete block only as metal",
+        "Steel ore in ground as plastic",
+        "Photochromic glass"
+      ],
+      "correct": "Photochromic glass",
+      "answer_letter": "D"
+    },
+    {
+      "number": 55,
+      "stem": "During a practical lesson, smart materials are best described as materials that:",
+      "options": [
+        "Never used in school",
+        "Only for cooking",
+        "Banned in Kenya",
+        "Respond to conditions"
+      ],
+      "correct": "Respond to conditions",
+      "answer_letter": "D"
+    },
+    {
+      "number": 56,
+      "stem": "Which example is a natural materials?",
+      "options": [
+        "Wood",
+        "Steel ore in ground as plastic",
+        "Concrete block only as metal",
+        "Water vapour as timber"
+      ],
+      "correct": "Wood",
+      "answer_letter": "A"
+    },
+    {
+      "number": 57,
+      "stem": "According to CBC expectations, natural materials are best described as materials that:",
+      "options": [
+        "Never used in school",
+        "Banned in Kenya",
+        "Only for cooking",
+        "Found in nature with little processing"
+      ],
+      "correct": "Only for cooking",
+      "answer_letter": "C"
+    },
+    {
+      "number": 58,
+      "stem": "Which example is a processed materials?",
+      "options": [
+        "Plastic sheet",
+        "Steel ore in ground as plastic",
+        "Water vapour as timber",
+        "Concrete block only as metal"
+      ],
+      "correct": "Plastic sheet",
+      "answer_letter": "A"
+    },
+    {
+      "number": 59,
+      "stem": "According to CBC expectations, processed materials are best described as materials that:",
+      "options": [
+        "Banned in Kenya",
+        "Only for cooking",
+        "Never used in school",
+        "Changed by manufacturing"
+      ],
+      "correct": "Changed by manufacturing",
+      "answer_letter": "D"
+    },
+    {
+      "number": 60,
+      "stem": "According to CBC expectations, processed materials are best described as materials that:",
+      "options": [
+        "Banned in Kenya",
+        "Never used in school",
+        "Changed by manufacturing",
+        "Only for cooking"
+      ],
+      "correct": "Banned in Kenya",
+      "answer_letter": "A"
+    },
+    {
+      "number": 61,
+      "stem": "Which example is a smart materials — which option is LEAST appropriate?",
+      "options": [
+        "Steel ore in ground as plastic",
+        "Concrete block only as metal",
+        "Photochromic glass",
+        "Water vapour as timber"
+      ],
+      "correct": "Concrete block only as metal",
+      "answer_letter": "B"
+    },
+    {
+      "number": 62,
+      "stem": "According to CBC expectations, smart materials are best described as materials that:",
+      "options": [
+        "Never used in school",
+        "Banned in Kenya",
+        "Only for cooking",
+        "Respond to conditions"
+      ],
+      "correct": "Respond to conditions",
+      "answer_letter": "D"
+    },
+    {
+      "number": 63,
+      "stem": "Which example is a natural materials?",
+      "options": [
+        "Steel ore in ground as plastic",
+        "Water vapour as timber",
+        "Wood",
+        "Concrete block only as metal"
+      ],
+      "correct": "Wood",
+      "answer_letter": "C"
+    },
+    {
+      "number": 64,
+      "stem": "Which statement is correct? natural materials are best described as materials that:",
+      "options": [
+        "Never used in school",
+        "Only for cooking",
+        "Banned in Kenya",
+        "Found in nature with little processing"
+      ],
+      "correct": "Found in nature with little processing",
+      "answer_letter": "D"
+    },
+    {
+      "number": 65,
+      "stem": "Which statement is correct? processed materials are best described as materials that:",
+      "options": [
+        "Never used in school",
+        "Only for cooking",
+        "Banned in Kenya",
+        "Changed by manufacturing"
+      ],
+      "correct": "Changed by manufacturing",
+      "answer_letter": "D"
+    },
+    {
+      "number": 66,
+      "stem": "Which example is a smart materials?",
+      "options": [
+        "Water vapour as timber",
+        "Photochromic glass",
+        "Concrete block only as metal",
+        "Steel ore in ground as plastic"
+      ],
+      "correct": "Photochromic glass",
+      "answer_letter": "B"
+    },
+    {
+      "number": 67,
+      "stem": "Which statement is correct? smart materials are best described as materials that:",
+      "options": [
+        "Never used in school",
+        "Only for cooking",
+        "Banned in Kenya",
+        "Respond to conditions"
+      ],
+      "correct": "Respond to conditions",
+      "answer_letter": "D"
+    },
+    {
+      "number": 68,
+      "stem": "natural materials are best described as materials that:",
+      "options": [
+        "Found in nature with little processing",
+        "Banned in Kenya",
+        "Never used in school",
+        "Only for cooking"
+      ],
+      "correct": "Found in nature with little processing",
+      "answer_letter": "A"
+    },
+    {
+      "number": 69,
+      "stem": "Which example is a processed materials?",
+      "options": [
+        "Plastic sheet",
+        "Concrete block only as metal",
+        "Steel ore in ground as plastic",
+        "Water vapour as timber"
+      ],
+      "correct": "Plastic sheet",
+      "answer_letter": "A"
+    },
+    {
+      "number": 70,
+      "stem": "processed materials are best described as materials that:",
+      "options": [
+        "Changed by manufacturing",
+        "Never used in school",
+        "Only for cooking",
+        "Banned in Kenya"
+      ],
+      "correct": "Changed by manufacturing",
+      "answer_letter": "A"
+    },
+    {
+      "number": 71,
+      "stem": "smart materials are best described as materials that:",
+      "options": [
+        "Respond to conditions",
+        "Never used in school",
+        "Only for cooking",
+        "Banned in Kenya"
+      ],
+      "correct": "Respond to conditions",
+      "answer_letter": "A"
+    },
+    {
+      "number": 72,
+      "stem": "Which example is a natural materials?",
+      "options": [
+        "Water vapour as timber",
+        "Concrete block only as metal",
+        "Wood",
+        "Steel ore in ground as plastic"
+      ],
+      "correct": "Wood",
+      "answer_letter": "C"
+    },
+    {
+      "number": 73,
+      "stem": "In Pre-Technical Studies, natural materials are best described as materials that:",
+      "options": [
+        "Never used in school",
+        "Only for cooking",
+        "Banned in Kenya",
+        "Found in nature with little processing"
+      ],
+      "correct": "Found in nature with little processing",
+      "answer_letter": "D"
+    },
+    {
+      "number": 74,
+      "stem": "In Pre-Technical Studies, processed materials are best described as materials that:",
+      "options": [
+        "Only for cooking",
+        "Changed by manufacturing",
+        "Never used in school",
+        "Banned in Kenya"
+      ],
+      "correct": "Changed by manufacturing",
+      "answer_letter": "B"
+    },
+    {
+      "number": 75,
+      "stem": "In Pre-Technical Studies, smart materials are best described as materials that:",
+      "options": [
+        "Respond to conditions",
+        "Banned in Kenya",
+        "Never used in school",
+        "Only for cooking"
+      ],
+      "correct": "Respond to conditions",
+      "answer_letter": "A"
+    },
+    {
+      "number": 76,
+      "stem": "In Pre-Technical Studies, in Pre-Technical Studies, natural materials are best described as materials that:",
+      "options": [
+        "Banned in Kenya",
+        "Found in nature with little processing",
+        "Only for cooking",
+        "Never used in school"
+      ],
+      "correct": "Found in nature with little processing",
+      "answer_letter": "B"
+    },
+    {
+      "number": 77,
+      "stem": "In Pre-Technical Studies, in Pre-Technical Studies, processed materials are best described as materials that:",
+      "options": [
+        "Banned in Kenya",
+        "Only for cooking",
+        "Changed by manufacturing",
+        "Never used in school"
+      ],
+      "correct": "Changed by manufacturing",
+      "answer_letter": "C"
+    },
+    {
+      "number": 78,
+      "stem": "Which example is a smart materials?",
+      "options": [
+        "Concrete block only as metal",
+        "Water vapour as timber",
+        "Photochromic glass",
+        "Steel ore in ground as plastic"
+      ],
+      "correct": "Photochromic glass",
+      "answer_letter": "C"
+    },
+    {
+      "number": 79,
+      "stem": "In Pre-Technical Studies, in Pre-Technical Studies, smart materials are best described as materials that:",
+      "options": [
+        "Respond to conditions",
+        "Never used in school",
+        "Banned in Kenya",
+        "Only for cooking"
+      ],
+      "correct": "Respond to conditions",
+      "answer_letter": "A"
+    },
+    {
+      "number": 80,
+      "stem": "Which example is a natural materials?",
+      "options": [
+        "Concrete block only as metal",
+        "Water vapour as timber",
+        "Steel ore in ground as plastic",
+        "Wood"
+      ],
+      "correct": "Wood",
+      "answer_letter": "D"
+    }
+  ],
+  "section_b": [
+    {
+      "number": 1,
+      "stem": "Define the term material. (2 marks)",
+      "marks": 2,
+      "model_answer": "Matter used to make products or structures."
+    },
+    {
+      "number": 2,
+      "stem": "Give two reasons for classifying materials. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Choose correct material\nb. Safe handling\nc. Cost control"
+    },
+    {
+      "number": 3,
+      "stem": "List two natural materials. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Wood\nb. Cotton\nc. Clay"
+    },
+    {
+      "number": 4,
+      "stem": "Explain key concepts in 3.1 Introduction to Materials. (3 marks)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 5,
+      "stem": "List three facts learners should know about 3.1 Introduction to Materials. (3 marks)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 6,
+      "stem": "Describe one practical activity for 3.1 Introduction to Materials. (2 marks)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 7,
+      "stem": "State two assessment strategies for 3.1 Introduction to Materials. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 8,
+      "stem": "Give two real-life applications of 3.1 Introduction to Materials. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 9,
+      "stem": "Outline two safety practices related to 3.1 Introduction to Materials. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 10,
+      "stem": "Define the term material. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "Matter used to make products or structures."
+    },
+    {
+      "number": 11,
+      "stem": "Give two reasons for classifying materials. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Choose correct material\nb. Safe handling\nc. Cost control"
+    },
+    {
+      "number": 12,
+      "stem": "List two natural materials. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Wood\nb. Cotton\nc. Clay"
+    },
+    {
+      "number": 13,
+      "stem": "Explain key concepts in 3.1 Introduction to Materials. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 14,
+      "stem": "List three facts learners should know about 3.1 Introduction to Materials. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 15,
+      "stem": "Describe one practical activity for 3.1 Introduction to Materials. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 16,
+      "stem": "State two assessment strategies for 3.1 Introduction to Materials. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 17,
+      "stem": "Give two real-life applications of 3.1 Introduction to Materials. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 18,
+      "stem": "Outline two safety practices related to 3.1 Introduction to Materials. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 19,
+      "stem": "Define the term material. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "Matter used to make products or structures."
+    },
+    {
+      "number": 20,
+      "stem": "Give two reasons for classifying materials. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Choose correct material\nb. Safe handling\nc. Cost control"
+    },
+    {
+      "number": 21,
+      "stem": "List two natural materials. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Wood\nb. Cotton\nc. Clay"
+    },
+    {
+      "number": 22,
+      "stem": "Explain key concepts in 3.1 Introduction to Materials. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 23,
+      "stem": "List three facts learners should know about 3.1 Introduction to Materials. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 24,
+      "stem": "Describe one practical activity for 3.1 Introduction to Materials. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 25,
+      "stem": "State two assessment strategies for 3.1 Introduction to Materials. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 26,
+      "stem": "Give two real-life applications of 3.1 Introduction to Materials. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 27,
+      "stem": "Outline two safety practices related to 3.1 Introduction to Materials. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 28,
+      "stem": "Define the term material. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "Matter used to make products or structures."
+    },
+    {
+      "number": 29,
+      "stem": "Give two reasons for classifying materials. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Choose correct material\nb. Safe handling\nc. Cost control"
+    },
+    {
+      "number": 30,
+      "stem": "List two natural materials. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Wood\nb. Cotton\nc. Clay"
+    },
+    {
+      "number": 31,
+      "stem": "Explain key concepts in 3.1 Introduction to Materials. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 32,
+      "stem": "List three facts learners should know about 3.1 Introduction to Materials. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 33,
+      "stem": "Describe one practical activity for 3.1 Introduction to Materials. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 34,
+      "stem": "State two assessment strategies for 3.1 Introduction to Materials. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 35,
+      "stem": "Give two real-life applications of 3.1 Introduction to Materials. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 36,
+      "stem": "Outline two safety practices related to 3.1 Introduction to Materials. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 37,
+      "stem": "Define the term material. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "Matter used to make products or structures."
+    },
+    {
+      "number": 38,
+      "stem": "Give two reasons for classifying materials. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Choose correct material\nb. Safe handling\nc. Cost control"
+    },
+    {
+      "number": 39,
+      "stem": "List two natural materials. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Wood\nb. Cotton\nc. Clay"
+    },
+    {
+      "number": 40,
+      "stem": "Explain key concepts in 3.1 Introduction to Materials. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 41,
+      "stem": "List three facts learners should know about 3.1 Introduction to Materials. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 42,
+      "stem": "Describe one practical activity for 3.1 Introduction to Materials. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 43,
+      "stem": "State two assessment strategies for 3.1 Introduction to Materials. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 44,
+      "stem": "Give two real-life applications of 3.1 Introduction to Materials. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 45,
+      "stem": "Outline two safety practices related to 3.1 Introduction to Materials. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    }
+  ]
+}

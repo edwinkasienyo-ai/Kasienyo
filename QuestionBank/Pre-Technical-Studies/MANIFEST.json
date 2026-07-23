@@ -1,0 +1,430 @@
+{
+  "generated_at": "2026-05-28T11:05:42.177Z",
+  "learning_area": "Pre-Technical Studies",
+  "pdf_sources": [
+    "C:\\Users\\PSC-0013\\Desktop\\Grade 7.pdf",
+    "C:\\Users\\PSC-0013\\Desktop\\Grade 8 Pre.pdf",
+    "C:\\Users\\PSC-0013\\Desktop\\Grade 9 Pre.pdf"
+  ],
+  "pdf_text_extraction": "scanned_image_only_no_embedded_text",
+  "targets_per_sub_strand": {
+    "mcq": 80,
+    "sectionB": 45
+  },
+  "sub_strands": 41,
+  "total_section_a": 3280,
+  "total_section_b": 1845,
+  "output_root": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies",
+  "items": [
+    {
+      "grade": "Grade 7",
+      "strand": "1.0 Foundations of Pre-Technical Studies",
+      "subStrand": "1.1 Introduction to Pre-Technical Studies",
+      "mcq": 80,
+      "sectionB": 45,
+      "examPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 7\\1.0 Foundations of Pre-Technical Studies\\1.1 Introduction to Pre-Technical Studies\\WordFiles\\1.1 Introduction to Pre-Technical Studies - Section A and B.docx",
+      "schemePath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 7\\1.0 Foundations of Pre-Technical Studies\\1.1 Introduction to Pre-Technical Studies\\AnswerSchemes\\1.1 Introduction to Pre-Technical Studies - Marking Scheme.txt",
+      "jsonPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 7\\1.0 Foundations of Pre-Technical Studies\\1.1 Introduction to Pre-Technical Studies\\questions.json"
+    },
+    {
+      "grade": "Grade 7",
+      "strand": "1.0 Foundations of Pre-Technical Studies",
+      "subStrand": "1.2 Safety in the Immediate environment",
+      "mcq": 80,
+      "sectionB": 45,
+      "examPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 7\\1.0 Foundations of Pre-Technical Studies\\1.2 Safety in the Immediate environment\\WordFiles\\1.2 Safety in the Immediate environment - Section A and B.docx",
+      "schemePath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 7\\1.0 Foundations of Pre-Technical Studies\\1.2 Safety in the Immediate environment\\AnswerSchemes\\1.2 Safety in the Immediate environment - Marking Scheme.txt",
+      "jsonPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 7\\1.0 Foundations of Pre-Technical Studies\\1.2 Safety in the Immediate environment\\questions.json"
+    },
+    {
+      "grade": "Grade 7",
+      "strand": "1.0 Foundations of Pre-Technical Studies",
+      "subStrand": "1.3 Computer Concepts",
+      "mcq": 80,
+      "sectionB": 45,
+      "examPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 7\\1.0 Foundations of Pre-Technical Studies\\1.3 Computer Concepts\\WordFiles\\1.3 Computer Concepts - Section A and B.docx",
+      "schemePath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 7\\1.0 Foundations of Pre-Technical Studies\\1.3 Computer Concepts\\AnswerSchemes\\1.3 Computer Concepts - Marking Scheme.txt",
+      "jsonPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 7\\1.0 Foundations of Pre-Technical Studies\\1.3 Computer Concepts\\questions.json"
+    },
+    {
+      "grade": "Grade 7",
+      "strand": "2.0 Communication in Pre-Technical studies",
+      "subStrand": "2.1 Introduction to Drawing",
+      "mcq": 80,
+      "sectionB": 45,
+      "examPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 7\\2.0 Communication in Pre-Technical studies\\2.1 Introduction to Drawing\\WordFiles\\2.1 Introduction to Drawing - Section A and B.docx",
+      "schemePath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 7\\2.0 Communication in Pre-Technical studies\\2.1 Introduction to Drawing\\AnswerSchemes\\2.1 Introduction to Drawing - Marking Scheme.txt",
+      "jsonPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 7\\2.0 Communication in Pre-Technical studies\\2.1 Introduction to Drawing\\questions.json"
+    },
+    {
+      "grade": "Grade 7",
+      "strand": "2.0 Communication in Pre-Technical studies",
+      "subStrand": "2.2 Free-hand sketching",
+      "mcq": 80,
+      "sectionB": 45,
+      "examPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 7\\2.0 Communication in Pre-Technical studies\\2.2 Free-hand sketching\\WordFiles\\2.2 Free-hand sketching - Section A and B.docx",
+      "schemePath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 7\\2.0 Communication in Pre-Technical studies\\2.2 Free-hand sketching\\AnswerSchemes\\2.2 Free-hand sketching - Marking Scheme.txt",
+      "jsonPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 7\\2.0 Communication in Pre-Technical studies\\2.2 Free-hand sketching\\questions.json"
+    },
+    {
+      "grade": "Grade 7",
+      "strand": "2.0 Communication in Pre-Technical studies",
+      "subStrand": "2.3 ICT tools in Communication",
+      "mcq": 80,
+      "sectionB": 45,
+      "examPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 7\\2.0 Communication in Pre-Technical studies\\2.3 ICT tools in Communication\\WordFiles\\2.3 ICT tools in Communication - Section A and B.docx",
+      "schemePath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 7\\2.0 Communication in Pre-Technical studies\\2.3 ICT tools in Communication\\AnswerSchemes\\2.3 ICT tools in Communication - Marking Scheme.txt",
+      "jsonPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 7\\2.0 Communication in Pre-Technical studies\\2.3 ICT tools in Communication\\questions.json"
+    },
+    {
+      "grade": "Grade 7",
+      "strand": "3.0 Materials for Production",
+      "subStrand": "3.1 Introduction to Materials",
+      "mcq": 80,
+      "sectionB": 45,
+      "examPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 7\\3.0 Materials for Production\\3.1 Introduction to Materials\\WordFiles\\3.1 Introduction to Materials - Section A and B.docx",
+      "schemePath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 7\\3.0 Materials for Production\\3.1 Introduction to Materials\\AnswerSchemes\\3.1 Introduction to Materials - Marking Scheme.txt",
+      "jsonPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 7\\3.0 Materials for Production\\3.1 Introduction to Materials\\questions.json"
+    },
+    {
+      "grade": "Grade 7",
+      "strand": "3.0 Materials for Production",
+      "subStrand": "3.2 Metallic Materials",
+      "mcq": 80,
+      "sectionB": 45,
+      "examPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 7\\3.0 Materials for Production\\3.2 Metallic Materials\\WordFiles\\3.2 Metallic Materials - Section A and B.docx",
+      "schemePath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 7\\3.0 Materials for Production\\3.2 Metallic Materials\\AnswerSchemes\\3.2 Metallic Materials - Marking Scheme.txt",
+      "jsonPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 7\\3.0 Materials for Production\\3.2 Metallic Materials\\questions.json"
+    },
+    {
+      "grade": "Grade 7",
+      "strand": "3.0 Materials for Production",
+      "subStrand": "3.3 Non-Metallic Materials",
+      "mcq": 80,
+      "sectionB": 45,
+      "examPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 7\\3.0 Materials for Production\\3.3 Non-Metallic Materials\\WordFiles\\3.3 Non-Metallic Materials - Section A and B.docx",
+      "schemePath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 7\\3.0 Materials for Production\\3.3 Non-Metallic Materials\\AnswerSchemes\\3.3 Non-Metallic Materials - Marking Scheme.txt",
+      "jsonPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 7\\3.0 Materials for Production\\3.3 Non-Metallic Materials\\questions.json"
+    },
+    {
+      "grade": "Grade 7",
+      "strand": "4.0 Tools and Production",
+      "subStrand": "4.1 Measuring and Marking Out Tools",
+      "mcq": 80,
+      "sectionB": 45,
+      "examPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 7\\4.0 Tools and Production\\4.1 Measuring and Marking Out Tools\\WordFiles\\4.1 Measuring and Marking Out Tools - Section A and B.docx",
+      "schemePath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 7\\4.0 Tools and Production\\4.1 Measuring and Marking Out Tools\\AnswerSchemes\\4.1 Measuring and Marking Out Tools - Marking Scheme.txt",
+      "jsonPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 7\\4.0 Tools and Production\\4.1 Measuring and Marking Out Tools\\questions.json"
+    },
+    {
+      "grade": "Grade 7",
+      "strand": "4.0 Tools and Production",
+      "subStrand": "4.2 computer hardware",
+      "mcq": 80,
+      "sectionB": 45,
+      "examPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 7\\4.0 Tools and Production\\4.2 computer hardware\\WordFiles\\4.2 computer hardware - Section A and B.docx",
+      "schemePath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 7\\4.0 Tools and Production\\4.2 computer hardware\\AnswerSchemes\\4.2 computer hardware - Marking Scheme.txt",
+      "jsonPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 7\\4.0 Tools and Production\\4.2 computer hardware\\questions.json"
+    },
+    {
+      "grade": "Grade 7",
+      "strand": "5.0 Entrepreneurship",
+      "subStrand": "5.1 Introduction to Entrepreneurship",
+      "mcq": 80,
+      "sectionB": 45,
+      "examPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 7\\5.0 Entrepreneurship\\5.1 Introduction to Entrepreneurship\\WordFiles\\5.1 Introduction to Entrepreneurship - Section A and B.docx",
+      "schemePath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 7\\5.0 Entrepreneurship\\5.1 Introduction to Entrepreneurship\\AnswerSchemes\\5.1 Introduction to Entrepreneurship - Marking Scheme.txt",
+      "jsonPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 7\\5.0 Entrepreneurship\\5.1 Introduction to Entrepreneurship\\questions.json"
+    },
+    {
+      "grade": "Grade 7",
+      "strand": "5.0 Entrepreneurship",
+      "subStrand": "5.2 Production Unit",
+      "mcq": 80,
+      "sectionB": 45,
+      "examPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 7\\5.0 Entrepreneurship\\5.2 Production Unit\\WordFiles\\5.2 Production Unit - Section A and B.docx",
+      "schemePath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 7\\5.0 Entrepreneurship\\5.2 Production Unit\\AnswerSchemes\\5.2 Production Unit - Marking Scheme.txt",
+      "jsonPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 7\\5.0 Entrepreneurship\\5.2 Production Unit\\questions.json"
+    },
+    {
+      "grade": "Grade 7",
+      "strand": "5.0 Entrepreneurship",
+      "subStrand": "5.3 Financial Goals",
+      "mcq": 80,
+      "sectionB": 45,
+      "examPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 7\\5.0 Entrepreneurship\\5.3 Financial Goals\\WordFiles\\5.3 Financial Goals - Section A and B.docx",
+      "schemePath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 7\\5.0 Entrepreneurship\\5.3 Financial Goals\\AnswerSchemes\\5.3 Financial Goals - Marking Scheme.txt",
+      "jsonPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 7\\5.0 Entrepreneurship\\5.3 Financial Goals\\questions.json"
+    },
+    {
+      "grade": "Grade 8",
+      "strand": "1.0 Foundations of Pre-Technical studies",
+      "subStrand": "1.1 Fire Safety",
+      "mcq": 80,
+      "sectionB": 45,
+      "examPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 8\\1.0 Foundations of Pre-Technical studies\\1.1 Fire Safety\\WordFiles\\1.1 Fire Safety - Section A and B.docx",
+      "schemePath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 8\\1.0 Foundations of Pre-Technical studies\\1.1 Fire Safety\\AnswerSchemes\\1.1 Fire Safety - Marking Scheme.txt",
+      "jsonPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 8\\1.0 Foundations of Pre-Technical studies\\1.1 Fire Safety\\questions.json"
+    },
+    {
+      "grade": "Grade 8",
+      "strand": "1.0 Foundations of Pre-Technical studies",
+      "subStrand": "1.2 Data Safety",
+      "mcq": 80,
+      "sectionB": 45,
+      "examPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 8\\1.0 Foundations of Pre-Technical studies\\1.2 Data Safety\\WordFiles\\1.2 Data Safety - Section A and B.docx",
+      "schemePath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 8\\1.0 Foundations of Pre-Technical studies\\1.2 Data Safety\\AnswerSchemes\\1.2 Data Safety - Marking Scheme.txt",
+      "jsonPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 8\\1.0 Foundations of Pre-Technical studies\\1.2 Data Safety\\questions.json"
+    },
+    {
+      "grade": "Grade 8",
+      "strand": "2.0 Communication",
+      "subStrand": "2.1 Plane Geometry",
+      "mcq": 80,
+      "sectionB": 45,
+      "examPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 8\\2.0 Communication\\2.1 Plane Geometry\\WordFiles\\2.1 Plane Geometry - Section A and B.docx",
+      "schemePath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 8\\2.0 Communication\\2.1 Plane Geometry\\AnswerSchemes\\2.1 Plane Geometry - Marking Scheme.txt",
+      "jsonPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 8\\2.0 Communication\\2.1 Plane Geometry\\questions.json"
+    },
+    {
+      "grade": "Grade 8",
+      "strand": "2.0 Communication",
+      "subStrand": "2.2 Dimensioning",
+      "mcq": 80,
+      "sectionB": 45,
+      "examPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 8\\2.0 Communication\\2.2 Dimensioning\\WordFiles\\2.2 Dimensioning - Section A and B.docx",
+      "schemePath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 8\\2.0 Communication\\2.2 Dimensioning\\AnswerSchemes\\2.2 Dimensioning - Marking Scheme.txt",
+      "jsonPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 8\\2.0 Communication\\2.2 Dimensioning\\questions.json"
+    },
+    {
+      "grade": "Grade 8",
+      "strand": "2.0 Communication",
+      "subStrand": "2.3 Plain scale drawing",
+      "mcq": 80,
+      "sectionB": 45,
+      "examPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 8\\2.0 Communication\\2.3 Plain scale drawing\\WordFiles\\2.3 Plain scale drawing - Section A and B.docx",
+      "schemePath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 8\\2.0 Communication\\2.3 Plain scale drawing\\AnswerSchemes\\2.3 Plain scale drawing - Marking Scheme.txt",
+      "jsonPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 8\\2.0 Communication\\2.3 Plain scale drawing\\questions.json"
+    },
+    {
+      "grade": "Grade 8",
+      "strand": "2.0 Communication",
+      "subStrand": "2.4 Visual programming",
+      "mcq": 80,
+      "sectionB": 45,
+      "examPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 8\\2.0 Communication\\2.4 Visual programming\\WordFiles\\2.4 Visual programming - Section A and B.docx",
+      "schemePath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 8\\2.0 Communication\\2.4 Visual programming\\AnswerSchemes\\2.4 Visual programming - Marking Scheme.txt",
+      "jsonPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 8\\2.0 Communication\\2.4 Visual programming\\questions.json"
+    },
+    {
+      "grade": "Grade 8",
+      "strand": "3.0 Materials for production",
+      "subStrand": "3.1 Composite Materials",
+      "mcq": 80,
+      "sectionB": 45,
+      "examPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 8\\3.0 Materials for production\\3.1 Composite Materials\\WordFiles\\3.1 Composite Materials - Section A and B.docx",
+      "schemePath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 8\\3.0 Materials for production\\3.1 Composite Materials\\AnswerSchemes\\3.1 Composite Materials - Marking Scheme.txt",
+      "jsonPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 8\\3.0 Materials for production\\3.1 Composite Materials\\questions.json"
+    },
+    {
+      "grade": "Grade 8",
+      "strand": "3.0 Materials for production",
+      "subStrand": "3.2 Ceramics",
+      "mcq": 80,
+      "sectionB": 45,
+      "examPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 8\\3.0 Materials for production\\3.2 Ceramics\\WordFiles\\3.2 Ceramics - Section A and B.docx",
+      "schemePath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 8\\3.0 Materials for production\\3.2 Ceramics\\AnswerSchemes\\3.2 Ceramics - Marking Scheme.txt",
+      "jsonPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 8\\3.0 Materials for production\\3.2 Ceramics\\questions.json"
+    },
+    {
+      "grade": "Grade 8",
+      "strand": "4.0 Tools and Production",
+      "subStrand": "4.1 Cutting Tools",
+      "mcq": 80,
+      "sectionB": 45,
+      "examPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 8\\4.0 Tools and Production\\4.1 Cutting Tools\\WordFiles\\4.1 Cutting Tools - Section A and B.docx",
+      "schemePath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 8\\4.0 Tools and Production\\4.1 Cutting Tools\\AnswerSchemes\\4.1 Cutting Tools - Marking Scheme.txt",
+      "jsonPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 8\\4.0 Tools and Production\\4.1 Cutting Tools\\questions.json"
+    },
+    {
+      "grade": "Grade 8",
+      "strand": "4.0 Tools and Production",
+      "subStrand": "4.2 Computer Software",
+      "mcq": 80,
+      "sectionB": 45,
+      "examPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 8\\4.0 Tools and Production\\4.2 Computer Software\\WordFiles\\4.2 Computer Software - Section A and B.docx",
+      "schemePath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 8\\4.0 Tools and Production\\4.2 Computer Software\\AnswerSchemes\\4.2 Computer Software - Marking Scheme.txt",
+      "jsonPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 8\\4.0 Tools and Production\\4.2 Computer Software\\questions.json"
+    },
+    {
+      "grade": "Grade 8",
+      "strand": "5.0 Entrepreneurship",
+      "subStrand": "5.1 Bookkeeping",
+      "mcq": 80,
+      "sectionB": 45,
+      "examPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 8\\5.0 Entrepreneurship\\5.1 Bookkeeping\\WordFiles\\5.1 Bookkeeping - Section A and B.docx",
+      "schemePath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 8\\5.0 Entrepreneurship\\5.1 Bookkeeping\\AnswerSchemes\\5.1 Bookkeeping - Marking Scheme.txt",
+      "jsonPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 8\\5.0 Entrepreneurship\\5.1 Bookkeeping\\questions.json"
+    },
+    {
+      "grade": "Grade 8",
+      "strand": "5.0 Entrepreneurship",
+      "subStrand": "5.2 Income and Budgeting",
+      "mcq": 80,
+      "sectionB": 45,
+      "examPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 8\\5.0 Entrepreneurship\\5.2 Income and Budgeting\\WordFiles\\5.2 Income and Budgeting - Section A and B.docx",
+      "schemePath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 8\\5.0 Entrepreneurship\\5.2 Income and Budgeting\\AnswerSchemes\\5.2 Income and Budgeting - Marking Scheme.txt",
+      "jsonPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 8\\5.0 Entrepreneurship\\5.2 Income and Budgeting\\questions.json"
+    },
+    {
+      "grade": "Grade 8",
+      "strand": "5.0 Entrepreneurship",
+      "subStrand": "5.3 Marketing goods and Services",
+      "mcq": 80,
+      "sectionB": 45,
+      "examPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 8\\5.0 Entrepreneurship\\5.3 Marketing goods and Services\\WordFiles\\5.3 Marketing goods and Services - Section A and B.docx",
+      "schemePath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 8\\5.0 Entrepreneurship\\5.3 Marketing goods and Services\\AnswerSchemes\\5.3 Marketing goods and Services - Marking Scheme.txt",
+      "jsonPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 8\\5.0 Entrepreneurship\\5.3 Marketing goods and Services\\questions.json"
+    },
+    {
+      "grade": "Grade 8",
+      "strand": "5.0 Entrepreneurship",
+      "subStrand": "5.4 Distribution of Goods and Services",
+      "mcq": 80,
+      "sectionB": 45,
+      "examPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 8\\5.0 Entrepreneurship\\5.4 Distribution of Goods and Services\\WordFiles\\5.4 Distribution of Goods and Services - Section A and B.docx",
+      "schemePath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 8\\5.0 Entrepreneurship\\5.4 Distribution of Goods and Services\\AnswerSchemes\\5.4 Distribution of Goods and Services - Marking Scheme.txt",
+      "jsonPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 8\\5.0 Entrepreneurship\\5.4 Distribution of Goods and Services\\questions.json"
+    },
+    {
+      "grade": "Grade 9",
+      "strand": "1.0 Foundations of Pre-Technical Studies",
+      "subStrand": "1.1 Safety on Raised Platforms",
+      "mcq": 80,
+      "sectionB": 45,
+      "examPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 9\\1.0 Foundations of Pre-Technical Studies\\1.1 Safety on Raised Platforms\\WordFiles\\1.1 Safety on Raised Platforms - Section A and B.docx",
+      "schemePath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 9\\1.0 Foundations of Pre-Technical Studies\\1.1 Safety on Raised Platforms\\AnswerSchemes\\1.1 Safety on Raised Platforms - Marking Scheme.txt",
+      "jsonPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 9\\1.0 Foundations of Pre-Technical Studies\\1.1 Safety on Raised Platforms\\questions.json"
+    },
+    {
+      "grade": "Grade 9",
+      "strand": "1.0 Foundations of Pre-Technical Studies",
+      "subStrand": "1.2 Handling Hazardous Substances",
+      "mcq": 80,
+      "sectionB": 45,
+      "examPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 9\\1.0 Foundations of Pre-Technical Studies\\1.2 Handling Hazardous Substances\\WordFiles\\1.2 Handling Hazardous Substances - Section A and B.docx",
+      "schemePath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 9\\1.0 Foundations of Pre-Technical Studies\\1.2 Handling Hazardous Substances\\AnswerSchemes\\1.2 Handling Hazardous Substances - Marking Scheme.txt",
+      "jsonPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 9\\1.0 Foundations of Pre-Technical Studies\\1.2 Handling Hazardous Substances\\questions.json"
+    },
+    {
+      "grade": "Grade 9",
+      "strand": "1.0 Foundations of Pre-Technical Studies",
+      "subStrand": "1.3 Self-Exploration and Career Development",
+      "mcq": 80,
+      "sectionB": 45,
+      "examPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 9\\1.0 Foundations of Pre-Technical Studies\\1.3 Self-Exploration and Career Development\\WordFiles\\1.3 Self-Exploration and Career Development - Section A and B.docx",
+      "schemePath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 9\\1.0 Foundations of Pre-Technical Studies\\1.3 Self-Exploration and Career Development\\AnswerSchemes\\1.3 Self-Exploration and Career Development - Marking Scheme.txt",
+      "jsonPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 9\\1.0 Foundations of Pre-Technical Studies\\1.3 Self-Exploration and Career Development\\questions.json"
+    },
+    {
+      "grade": "Grade 9",
+      "strand": "2.0 Communication in Pre-Technical Studies",
+      "subStrand": "2.1 Oblique Projection",
+      "mcq": 80,
+      "sectionB": 45,
+      "examPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 9\\2.0 Communication in Pre-Technical Studies\\2.1 Oblique Projection\\WordFiles\\2.1 Oblique Projection - Section A and B.docx",
+      "schemePath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 9\\2.0 Communication in Pre-Technical Studies\\2.1 Oblique Projection\\AnswerSchemes\\2.1 Oblique Projection - Marking Scheme.txt",
+      "jsonPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 9\\2.0 Communication in Pre-Technical Studies\\2.1 Oblique Projection\\questions.json"
+    },
+    {
+      "grade": "Grade 9",
+      "strand": "2.0 Communication in Pre-Technical Studies",
+      "subStrand": "2.2 Visual Programming",
+      "mcq": 80,
+      "sectionB": 45,
+      "examPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 9\\2.0 Communication in Pre-Technical Studies\\2.2 Visual Programming\\WordFiles\\2.2 Visual Programming - Section A and B.docx",
+      "schemePath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 9\\2.0 Communication in Pre-Technical Studies\\2.2 Visual Programming\\AnswerSchemes\\2.2 Visual Programming - Marking Scheme.txt",
+      "jsonPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 9\\2.0 Communication in Pre-Technical Studies\\2.2 Visual Programming\\questions.json"
+    },
+    {
+      "grade": "Grade 9",
+      "strand": "3.0 Materials for Production",
+      "subStrand": "3.1 Wood",
+      "mcq": 80,
+      "sectionB": 45,
+      "examPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 9\\3.0 Materials for Production\\3.1 Wood\\WordFiles\\3.1 Wood - Section A and B.docx",
+      "schemePath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 9\\3.0 Materials for Production\\3.1 Wood\\AnswerSchemes\\3.1 Wood - Marking Scheme.txt",
+      "jsonPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 9\\3.0 Materials for Production\\3.1 Wood\\questions.json"
+    },
+    {
+      "grade": "Grade 9",
+      "strand": "3.0 Materials for Production",
+      "subStrand": "3.2 Handling Waste Materials",
+      "mcq": 80,
+      "sectionB": 45,
+      "examPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 9\\3.0 Materials for Production\\3.2 Handling Waste Materials\\WordFiles\\3.2 Handling Waste Materials - Section A and B.docx",
+      "schemePath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 9\\3.0 Materials for Production\\3.2 Handling Waste Materials\\AnswerSchemes\\3.2 Handling Waste Materials - Marking Scheme.txt",
+      "jsonPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 9\\3.0 Materials for Production\\3.2 Handling Waste Materials\\questions.json"
+    },
+    {
+      "grade": "Grade 9",
+      "strand": "4.0 Tools and Production",
+      "subStrand": "4.1 Holding Tools",
+      "mcq": 80,
+      "sectionB": 45,
+      "examPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 9\\4.0 Tools and Production\\4.1 Holding Tools\\WordFiles\\4.1 Holding Tools - Section A and B.docx",
+      "schemePath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 9\\4.0 Tools and Production\\4.1 Holding Tools\\AnswerSchemes\\4.1 Holding Tools - Marking Scheme.txt",
+      "jsonPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 9\\4.0 Tools and Production\\4.1 Holding Tools\\questions.json"
+    },
+    {
+      "grade": "Grade 9",
+      "strand": "4.0 Tools and Production",
+      "subStrand": "4.2 Driving Tools",
+      "mcq": 80,
+      "sectionB": 45,
+      "examPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 9\\4.0 Tools and Production\\4.2 Driving Tools\\WordFiles\\4.2 Driving Tools - Section A and B.docx",
+      "schemePath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 9\\4.0 Tools and Production\\4.2 Driving Tools\\AnswerSchemes\\4.2 Driving Tools - Marking Scheme.txt",
+      "jsonPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 9\\4.0 Tools and Production\\4.2 Driving Tools\\questions.json"
+    },
+    {
+      "grade": "Grade 9",
+      "strand": "4.0 Tools and Production",
+      "subStrand": "4.3 Project",
+      "mcq": 80,
+      "sectionB": 45,
+      "examPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 9\\4.0 Tools and Production\\4.3 Project\\WordFiles\\4.3 Project - Section A and B.docx",
+      "schemePath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 9\\4.0 Tools and Production\\4.3 Project\\AnswerSchemes\\4.3 Project - Marking Scheme.txt",
+      "jsonPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 9\\4.0 Tools and Production\\4.3 Project\\questions.json"
+    },
+    {
+      "grade": "Grade 9",
+      "strand": "5.0 Entrepreneurship",
+      "subStrand": "5.1 Financial Services",
+      "mcq": 80,
+      "sectionB": 45,
+      "examPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 9\\5.0 Entrepreneurship\\5.1 Financial Services\\WordFiles\\5.1 Financial Services - Section A and B.docx",
+      "schemePath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 9\\5.0 Entrepreneurship\\5.1 Financial Services\\AnswerSchemes\\5.1 Financial Services - Marking Scheme.txt",
+      "jsonPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 9\\5.0 Entrepreneurship\\5.1 Financial Services\\questions.json"
+    },
+    {
+      "grade": "Grade 9",
+      "strand": "5.0 Entrepreneurship",
+      "subStrand": "5.2 Government and Business",
+      "mcq": 80,
+      "sectionB": 45,
+      "examPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 9\\5.0 Entrepreneurship\\5.2 Government and Business\\WordFiles\\5.2 Government and Business - Section A and B.docx",
+      "schemePath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 9\\5.0 Entrepreneurship\\5.2 Government and Business\\AnswerSchemes\\5.2 Government and Business - Marking Scheme.txt",
+      "jsonPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 9\\5.0 Entrepreneurship\\5.2 Government and Business\\questions.json"
+    },
+    {
+      "grade": "Grade 9",
+      "strand": "5.0 Entrepreneurship",
+      "subStrand": "5.3 Business Plan",
+      "mcq": 80,
+      "sectionB": 45,
+      "examPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 9\\5.0 Entrepreneurship\\5.3 Business Plan\\WordFiles\\5.3 Business Plan - Section A and B.docx",
+      "schemePath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 9\\5.0 Entrepreneurship\\5.3 Business Plan\\AnswerSchemes\\5.3 Business Plan - Marking Scheme.txt",
+      "jsonPath": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\QuestionBank\\Pre-Technical-Studies\\Grade 9\\5.0 Entrepreneurship\\5.3 Business Plan\\questions.json"
+    }
+  ]
+}

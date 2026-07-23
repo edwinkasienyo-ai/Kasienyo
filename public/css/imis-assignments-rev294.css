@@ -1,0 +1,75 @@
+/* IMIS Assignments hub — rev294 gold theme */
+.imis-asgn-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 10px;
+  margin: 12px 0 16px;
+}
+.imis-asgn-kpi {
+  background: linear-gradient(145deg, #fffdf7, #f8f0dc);
+  border: 1px solid rgba(201, 162, 39, 0.35);
+  border-radius: 8px;
+  padding: 10px 12px;
+  text-align: center;
+}
+.imis-asgn-kpi__value {
+  display: block;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #1a5276;
+  line-height: 1.2;
+}
+.imis-asgn-kpi__label {
+  display: block;
+  font-size: 0.72rem;
+  color: #5c4a1f;
+  margin-top: 4px;
+}
+.imis-asgn-kpi--warn .imis-asgn-kpi__value { color: #c0392b; }
+.imis-asgn-kpi--done .imis-asgn-kpi__value { color: #1e8449; }
+.imis-asgn-kpi--active .imis-asgn-kpi__value { color: #c9a227; }
+.imis-asgn-charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 8px;
+}
+.imis-asgn-chart-wrap {
+  background: #fff;
+  border: 1px solid rgba(201, 162, 39, 0.25);
+  border-radius: 8px;
+  padding: 8px;
+  min-height: 200px;
+}
+.imis-asgn-chart-wrap--wide { grid-column: 1 / -1; }
+.imis-asgn-form .reg-field { min-width: 140px; }
+.imis-asgn-toolbar { flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.imis-asgn-preview {
+  background: #fffef8;
+  border: 1px dashed rgba(201, 162, 39, 0.5);
+  padding: 10px;
+  border-radius: 6px;
+  max-height: 200px;
+  overflow: auto;
+}
+.imis-asgn-status {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  text-transform: capitalize;
+}
+.imis-asgn-status--published,
+.imis-asgn-status--submitted,
+.imis-asgn-status--marked { background: #d5f5e3; color: #145a32; }
+.imis-asgn-status--draft,
+.imis-asgn-status--pending { background: #fdebd0; color: #7d6608; }
+.imis-asgn-status--overdue,
+.imis-asgn-status--missing { background: #fadbd8; color: #922b21; }
+.imis-asgn-sub--submitted td { background: rgba(39, 174, 96, 0.06); }
+.imis-asgn-sub--pending td { background: rgba(243, 156, 18, 0.06); }
+.imis-asgn-sub--marked td { background: rgba(26, 82, 118, 0.06); }
+@media (max-width: 768px) {
+  .imis-asgn-kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  .imis-asgn-charts { grid-template-columns: 1fr; }
+}

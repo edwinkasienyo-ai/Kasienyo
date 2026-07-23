@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Reload .env into imis_app — host .env is correct but container still has old env.
+# (docker compose restart does NOT reload env_file; --no-wait is not on older compose.)
+# Run: cd /var/www/imis && bash PASTE-RELOAD-ENV-NOW.txt
+
+set -euo pipefail
+cd /var/www/imis
+
+echo "=== Host .env ==="
+grep -E '^(SMTP_|EMAIL_|AT_|OTP_CHANNEL)' .env 2>/dev/null | sed 's/=.*/=<set>/' || true
+
+echo ""
+echo "=== Recreate app (loads .env into container) ==="
+docker compose -f docker-compose.prod.yml up -d --force-recreate app
+echo "Waiting 50s for Node..."
+sleep 50
+
+echo ""
+echo "=== Container env (must show SMTP_HOST and AT_USERNAME) ==="
+docker exec imis_app printenv SMTP_HOST SMTP_USER AT_API_KEY AT_USERNAME AT_FROM 2>/dev/null | \
+  sed 's/^\(SMTP_PASS\|AT_API_KEY\)=.*/\1=<hidden>/; s/=.*/=<set>/' || echo "ERROR: container not up"
+
+echo ""
+echo "=== Messaging health ==="
+curl -sS http://127.0.0.1:8080/api/health/messaging | python3 -m json.tool 2>/dev/null || \
+  curl -sS http://127.0.0.1:8080/api/health/messaging
+echo ""
+docker logs imis_app --tail 25 2>&1 | grep -iE 'Email provider|SMS provider' || true

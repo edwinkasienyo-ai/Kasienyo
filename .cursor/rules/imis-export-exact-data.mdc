@@ -1,0 +1,30 @@
+---
+description: Register export/print/view must show exact institution-scoped data only
+globs: src/services/exportService.js,routes/exam-workflow-pipeline.js,public/js/imis-exam-workflow-pipeline.js,src/app.js
+alwaysApply: false
+---
+
+# IMIS register export — exact data only
+
+## Scope and isolation
+
+- Every download, view, and print must use data from the **active institution only** (`institution_id` from auth / dashboard scope).
+- Never reuse another institution's letterhead, watermark, branding, or learner rows.
+- Letterhead images must resolve only from paths under `uploads/institution-templates/{institutionId}/` for that institution.
+
+## Nominal roll vs master register
+
+- **Learners Nominal Roll** exports use `exam_candidate_registrations` via `/api/exam-engine/workflow/nominal-roll/export/pdf`.
+- Filename pattern: `learners-nominal-roll-{batch}.pdf` with document title **LEARNERS NOMINAL ROLL**.
+- **Learners Master Register** (Admission) uses `/api/admission/learners/export/pdf` with title **LEARNERS MASTER REGISTER**.
+- Do not point nominal roll download/print at the admission register API.
+
+## PDF content
+
+- Do not overlay institution watermarks or photocopy security grids on register PDFs (they break layout).
+- Export only the filtered rows shown in the UI (grade, stream, batch filters must match).
+- Group rows by grade/stream with red group headers; include academic year, term, and total count in header.
+
+## Verification
+
+- After changes, confirm PDF has table data (not blank pages), correct institution name, and correct filename/title for the module.

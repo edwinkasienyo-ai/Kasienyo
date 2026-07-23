@@ -1,0 +1,30 @@
+# VPS — deploy Comprehensive (CS) + institution guards (backend not in public/ hotfix)
+# Run AFTER public sync succeeded. SSH: ssh root@46.202.135.220
+
+cd /var/www/imis
+
+# 1) Copy backend files from PC first (PowerShell):
+#    .\scripts\hotfix-backend-to-vps.ps1
+# OR upload manually: registrationData.js, cbcLibrary.js, platformQuestionBankFileService.js, server.js, app.js
+
+# 2) On VPS — inject into container and restart
+docker cp src/config/registrationData.js imis_app:/app/src/config/registrationData.js
+docker cp src/config/cbcLibrary.js imis_app:/app/src/config/cbcLibrary.js
+docker cp src/services/platformQuestionBankFileService.js imis_app:/app/src/services/platformQuestionBankFileService.js
+docker cp src/server.js imis_app:/app/src/server.js
+docker cp src/app.js imis_app:/app/src/app.js
+
+docker restart imis_app
+sleep 30
+
+# 3) Health (may show unhealthy in docker but API can still work)
+docker logs imis_app --tail 40
+docker exec imis_app wget -qO- http://127.0.0.1:5002/api/health 2>/dev/null | head -c 300
+echo ""
+
+# 4) Confirm build still rev200 but registration categories include CS
+docker exec imis_app node -e "const r=require('./src/config/registrationData'); console.log(r.INSTITUTION_CATEGORIES.map(x=>x.code).join(','));"
+
+# Expected output includes: P,CS,JS,SS
+
+# 5) Browser: Ctrl+Shift+R on dashboard -> Register -> Comprehensive (CS) -> County -> code preview NOT "Auto"

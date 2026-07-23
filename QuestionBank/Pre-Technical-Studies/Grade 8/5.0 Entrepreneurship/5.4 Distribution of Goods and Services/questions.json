@@ -1,0 +1,1242 @@
+{
+  "grade": "Grade 8",
+  "strand": "5.0 Entrepreneurship",
+  "sub_strand": "5.4 Distribution of Goods and Services",
+  "learning_area": "Pre-Technical Studies",
+  "section_a_count": 80,
+  "section_b_count": 45,
+  "section_a": [
+    {
+      "number": 1,
+      "stem": "Which distribution channel?",
+      "options": [
+        "Retail shop",
+        "Online store",
+        "Wholesaler",
+        "Direct delivery"
+      ],
+      "correct": "Retail shop",
+      "answer_letter": "A"
+    },
+    {
+      "number": 2,
+      "stem": "Which distribution channel?",
+      "options": [
+        "Retail shop",
+        "Online store",
+        "Direct delivery",
+        "Wholesaler"
+      ],
+      "correct": "Wholesaler",
+      "answer_letter": "D"
+    },
+    {
+      "number": 3,
+      "stem": "Which distribution channel?",
+      "options": [
+        "Retail shop",
+        "Direct delivery",
+        "Wholesaler",
+        "Online store"
+      ],
+      "correct": "Direct delivery",
+      "answer_letter": "B"
+    },
+    {
+      "number": 4,
+      "stem": "Which distribution channel?",
+      "options": [
+        "Direct delivery",
+        "Retail shop",
+        "Wholesaler",
+        "Online store"
+      ],
+      "correct": "Online store",
+      "answer_letter": "D"
+    },
+    {
+      "number": 5,
+      "stem": "Which distribution channel?",
+      "options": [
+        "Direct delivery",
+        "Wholesaler",
+        "Online store",
+        "Retail shop"
+      ],
+      "correct": "Wholesaler",
+      "answer_letter": "B"
+    },
+    {
+      "number": 6,
+      "stem": "Which distribution channel?",
+      "options": [
+        "Online store",
+        "Retail shop",
+        "Direct delivery",
+        "Wholesaler"
+      ],
+      "correct": "Direct delivery",
+      "answer_letter": "C"
+    },
+    {
+      "number": 7,
+      "stem": "Which distribution channel?",
+      "options": [
+        "Wholesaler",
+        "Retail shop",
+        "Online store",
+        "Direct delivery"
+      ],
+      "correct": "Online store",
+      "answer_letter": "C"
+    },
+    {
+      "number": 8,
+      "stem": "Which distribution channel?",
+      "options": [
+        "Direct delivery",
+        "Online store",
+        "Wholesaler",
+        "Retail shop"
+      ],
+      "correct": "Retail shop",
+      "answer_letter": "D"
+    },
+    {
+      "number": 9,
+      "stem": "Which distribution channel — which option is LEAST appropriate?",
+      "options": [
+        "Wholesaler",
+        "Direct delivery",
+        "Online store",
+        "Retail shop"
+      ],
+      "correct": "Direct delivery",
+      "answer_letter": "B"
+    },
+    {
+      "number": 10,
+      "stem": "Which distribution channel?",
+      "options": [
+        "Wholesaler",
+        "Direct delivery",
+        "Retail shop",
+        "Online store"
+      ],
+      "correct": "Wholesaler",
+      "answer_letter": "A"
+    },
+    {
+      "number": 11,
+      "stem": "Which distribution channel — which option is LEAST appropriate?",
+      "options": [
+        "Direct delivery",
+        "Online store",
+        "Retail shop",
+        "Wholesaler"
+      ],
+      "correct": "Online store",
+      "answer_letter": "B"
+    },
+    {
+      "number": 12,
+      "stem": "Which distribution channel — which option is LEAST appropriate?",
+      "options": [
+        "Online store",
+        "Wholesaler",
+        "Direct delivery",
+        "Retail shop"
+      ],
+      "correct": "Retail shop",
+      "answer_letter": "D"
+    },
+    {
+      "number": 13,
+      "stem": "Which distribution channel — which option is LEAST appropriate?",
+      "options": [
+        "Retail shop",
+        "Online store",
+        "Wholesaler",
+        "Direct delivery"
+      ],
+      "correct": "Wholesaler",
+      "answer_letter": "C"
+    },
+    {
+      "number": 14,
+      "stem": "Which distribution channel?",
+      "options": [
+        "Online store",
+        "Wholesaler",
+        "Direct delivery",
+        "Retail shop"
+      ],
+      "correct": "Retail shop",
+      "answer_letter": "D"
+    },
+    {
+      "number": 15,
+      "stem": "Which distribution channel?",
+      "options": [
+        "Direct delivery",
+        "Wholesaler",
+        "Retail shop",
+        "Online store"
+      ],
+      "correct": "Direct delivery",
+      "answer_letter": "A"
+    },
+    {
+      "number": 16,
+      "stem": "Which distribution channel?",
+      "options": [
+        "Retail shop",
+        "Direct delivery",
+        "Online store",
+        "Wholesaler"
+      ],
+      "correct": "Retail shop",
+      "answer_letter": "A"
+    },
+    {
+      "number": 17,
+      "stem": "Which distribution channel — which option is LEAST appropriate?",
+      "options": [
+        "Retail shop",
+        "Online store",
+        "Direct delivery",
+        "Wholesaler"
+      ],
+      "correct": "Direct delivery",
+      "answer_letter": "C"
+    },
+    {
+      "number": 18,
+      "stem": "Which distribution channel?",
+      "options": [
+        "Direct delivery",
+        "Retail shop",
+        "Online store",
+        "Wholesaler"
+      ],
+      "correct": "Direct delivery",
+      "answer_letter": "A"
+    },
+    {
+      "number": 19,
+      "stem": "Which distribution channel — which option is LEAST appropriate?",
+      "options": [
+        "Online store",
+        "Direct delivery",
+        "Retail shop",
+        "Wholesaler"
+      ],
+      "correct": "Online store",
+      "answer_letter": "A"
+    },
+    {
+      "number": 20,
+      "stem": "Which distribution channel?",
+      "options": [
+        "Direct delivery",
+        "Online store",
+        "Retail shop",
+        "Wholesaler"
+      ],
+      "correct": "Wholesaler",
+      "answer_letter": "D"
+    },
+    {
+      "number": 21,
+      "stem": "Which distribution channel — which option is LEAST appropriate?",
+      "options": [
+        "Direct delivery",
+        "Wholesaler",
+        "Online store",
+        "Retail shop"
+      ],
+      "correct": "Retail shop",
+      "answer_letter": "D"
+    },
+    {
+      "number": 22,
+      "stem": "Which distribution channel?",
+      "options": [
+        "Wholesaler",
+        "Retail shop",
+        "Direct delivery",
+        "Online store"
+      ],
+      "correct": "Online store",
+      "answer_letter": "D"
+    },
+    {
+      "number": 23,
+      "stem": "Which distribution channel — which option is LEAST appropriate?",
+      "options": [
+        "Wholesaler",
+        "Online store",
+        "Direct delivery",
+        "Retail shop"
+      ],
+      "correct": "Wholesaler",
+      "answer_letter": "A"
+    },
+    {
+      "number": 24,
+      "stem": "Which distribution channel?",
+      "options": [
+        "Wholesaler",
+        "Online store",
+        "Direct delivery",
+        "Retail shop"
+      ],
+      "correct": "Direct delivery",
+      "answer_letter": "C"
+    },
+    {
+      "number": 25,
+      "stem": "Which distribution channel — which option is LEAST appropriate?",
+      "options": [
+        "Retail shop",
+        "Wholesaler",
+        "Direct delivery",
+        "Online store"
+      ],
+      "correct": "Direct delivery",
+      "answer_letter": "C"
+    },
+    {
+      "number": 26,
+      "stem": "Which distribution channel — which option is LEAST appropriate?",
+      "options": [
+        "Retail shop",
+        "Wholesaler",
+        "Online store",
+        "Direct delivery"
+      ],
+      "correct": "Wholesaler",
+      "answer_letter": "B"
+    },
+    {
+      "number": 27,
+      "stem": "Which distribution channel?",
+      "options": [
+        "Online store",
+        "Direct delivery",
+        "Retail shop",
+        "Wholesaler"
+      ],
+      "correct": "Retail shop",
+      "answer_letter": "C"
+    },
+    {
+      "number": 28,
+      "stem": "Which distribution channel?",
+      "options": [
+        "Wholesaler",
+        "Direct delivery",
+        "Online store",
+        "Retail shop"
+      ],
+      "correct": "Online store",
+      "answer_letter": "C"
+    },
+    {
+      "number": 29,
+      "stem": "Which distribution channel?",
+      "options": [
+        "Online store",
+        "Retail shop",
+        "Wholesaler",
+        "Direct delivery"
+      ],
+      "correct": "Wholesaler",
+      "answer_letter": "C"
+    },
+    {
+      "number": 30,
+      "stem": "Which distribution channel — which option is LEAST appropriate?",
+      "options": [
+        "Wholesaler",
+        "Retail shop",
+        "Online store",
+        "Direct delivery"
+      ],
+      "correct": "Retail shop",
+      "answer_letter": "B"
+    },
+    {
+      "number": 31,
+      "stem": "Which distribution channel — which option is LEAST appropriate?",
+      "options": [
+        "Online store",
+        "Retail shop",
+        "Direct delivery",
+        "Wholesaler"
+      ],
+      "correct": "Wholesaler",
+      "answer_letter": "D"
+    },
+    {
+      "number": 32,
+      "stem": "Which distribution channel?",
+      "options": [
+        "Retail shop",
+        "Wholesaler",
+        "Online store",
+        "Direct delivery"
+      ],
+      "correct": "Direct delivery",
+      "answer_letter": "D"
+    },
+    {
+      "number": 33,
+      "stem": "Which distribution channel?",
+      "options": [
+        "Online store",
+        "Wholesaler",
+        "Retail shop",
+        "Direct delivery"
+      ],
+      "correct": "Retail shop",
+      "answer_letter": "C"
+    },
+    {
+      "number": 34,
+      "stem": "Which distribution channel — which option is LEAST appropriate?",
+      "options": [
+        "Online store",
+        "Wholesaler",
+        "Retail shop",
+        "Direct delivery"
+      ],
+      "correct": "Retail shop",
+      "answer_letter": "C"
+    },
+    {
+      "number": 35,
+      "stem": "Which distribution channel — which option is LEAST appropriate?",
+      "options": [
+        "Retail shop",
+        "Direct delivery",
+        "Online store",
+        "Wholesaler"
+      ],
+      "correct": "Wholesaler",
+      "answer_letter": "D"
+    },
+    {
+      "number": 36,
+      "stem": "Which distribution channel — which option is LEAST appropriate?",
+      "options": [
+        "Direct delivery",
+        "Online store",
+        "Wholesaler",
+        "Retail shop"
+      ],
+      "correct": "Direct delivery",
+      "answer_letter": "A"
+    },
+    {
+      "number": 37,
+      "stem": "Which distribution channel — which option is LEAST appropriate?",
+      "options": [
+        "Direct delivery",
+        "Retail shop",
+        "Wholesaler",
+        "Online store"
+      ],
+      "correct": "Wholesaler",
+      "answer_letter": "C"
+    },
+    {
+      "number": 38,
+      "stem": "Which distribution channel — which option is LEAST appropriate?",
+      "options": [
+        "Online store",
+        "Retail shop",
+        "Wholesaler",
+        "Direct delivery"
+      ],
+      "correct": "Direct delivery",
+      "answer_letter": "D"
+    },
+    {
+      "number": 39,
+      "stem": "Which distribution channel?",
+      "options": [
+        "Wholesaler",
+        "Online store",
+        "Retail shop",
+        "Direct delivery"
+      ],
+      "correct": "Direct delivery",
+      "answer_letter": "D"
+    },
+    {
+      "number": 40,
+      "stem": "Which distribution channel — which option is LEAST appropriate?",
+      "options": [
+        "Wholesaler",
+        "Retail shop",
+        "Online store",
+        "Direct delivery"
+      ],
+      "correct": "Wholesaler",
+      "answer_letter": "A"
+    },
+    {
+      "number": 41,
+      "stem": "Which distribution channel — which option is LEAST appropriate?",
+      "options": [
+        "Online store",
+        "Wholesaler",
+        "Retail shop",
+        "Direct delivery"
+      ],
+      "correct": "Retail shop",
+      "answer_letter": "C"
+    },
+    {
+      "number": 42,
+      "stem": "Which distribution channel — which option is LEAST appropriate?",
+      "options": [
+        "Online store",
+        "Direct delivery",
+        "Retail shop",
+        "Wholesaler"
+      ],
+      "correct": "Online store",
+      "answer_letter": "A"
+    },
+    {
+      "number": 43,
+      "stem": "Which distribution channel — which option is LEAST appropriate?",
+      "options": [
+        "Wholesaler",
+        "Online store",
+        "Retail shop",
+        "Direct delivery"
+      ],
+      "correct": "Direct delivery",
+      "answer_letter": "D"
+    },
+    {
+      "number": 44,
+      "stem": "Which distribution channel — which option is LEAST appropriate?",
+      "options": [
+        "Wholesaler",
+        "Retail shop",
+        "Online store",
+        "Direct delivery"
+      ],
+      "correct": "Online store",
+      "answer_letter": "C"
+    },
+    {
+      "number": 45,
+      "stem": "Which distribution channel — which option is LEAST appropriate?",
+      "options": [
+        "Retail shop",
+        "Wholesaler",
+        "Online store",
+        "Direct delivery"
+      ],
+      "correct": "Wholesaler",
+      "answer_letter": "B"
+    },
+    {
+      "number": 46,
+      "stem": "Which distribution channel — which option is LEAST appropriate?",
+      "options": [
+        "Online store",
+        "Retail shop",
+        "Wholesaler",
+        "Direct delivery"
+      ],
+      "correct": "Direct delivery",
+      "answer_letter": "D"
+    },
+    {
+      "number": 47,
+      "stem": "Which distribution channel — which option is LEAST appropriate — which option is LEAST appropriate?",
+      "options": [
+        "Direct delivery",
+        "Retail shop",
+        "Wholesaler",
+        "Online store"
+      ],
+      "correct": "Online store",
+      "answer_letter": "D"
+    },
+    {
+      "number": 48,
+      "stem": "Which distribution channel — which option is LEAST appropriate?",
+      "options": [
+        "Online store",
+        "Direct delivery",
+        "Retail shop",
+        "Wholesaler"
+      ],
+      "correct": "Online store",
+      "answer_letter": "A"
+    },
+    {
+      "number": 49,
+      "stem": "Which distribution channel — which option is LEAST appropriate?",
+      "options": [
+        "Direct delivery",
+        "Wholesaler",
+        "Retail shop",
+        "Online store"
+      ],
+      "correct": "Online store",
+      "answer_letter": "D"
+    },
+    {
+      "number": 50,
+      "stem": "Which distribution channel — which option is LEAST appropriate — which option is LEAST appropriate?",
+      "options": [
+        "Online store",
+        "Direct delivery",
+        "Retail shop",
+        "Wholesaler"
+      ],
+      "correct": "Direct delivery",
+      "answer_letter": "B"
+    },
+    {
+      "number": 51,
+      "stem": "Which distribution channel — which option is LEAST appropriate — which option is LEAST appropriate?",
+      "options": [
+        "Online store",
+        "Retail shop",
+        "Direct delivery",
+        "Wholesaler"
+      ],
+      "correct": "Direct delivery",
+      "answer_letter": "C"
+    },
+    {
+      "number": 52,
+      "stem": "Which distribution channel — which option is LEAST appropriate?",
+      "options": [
+        "Wholesaler",
+        "Direct delivery",
+        "Retail shop",
+        "Online store"
+      ],
+      "correct": "Wholesaler",
+      "answer_letter": "A"
+    },
+    {
+      "number": 53,
+      "stem": "Which distribution channel — which option is LEAST appropriate — which option is LEAST appropriate?",
+      "options": [
+        "Direct delivery",
+        "Online store",
+        "Retail shop",
+        "Wholesaler"
+      ],
+      "correct": "Direct delivery",
+      "answer_letter": "A"
+    },
+    {
+      "number": 54,
+      "stem": "Which distribution channel — which option is LEAST appropriate?",
+      "options": [
+        "Retail shop",
+        "Direct delivery",
+        "Wholesaler",
+        "Online store"
+      ],
+      "correct": "Wholesaler",
+      "answer_letter": "C"
+    },
+    {
+      "number": 55,
+      "stem": "Which distribution channel — which option is LEAST appropriate?",
+      "options": [
+        "Retail shop",
+        "Online store",
+        "Wholesaler",
+        "Direct delivery"
+      ],
+      "correct": "Direct delivery",
+      "answer_letter": "D"
+    },
+    {
+      "number": 56,
+      "stem": "Which distribution channel?",
+      "options": [
+        "Retail shop",
+        "Wholesaler",
+        "Direct delivery",
+        "Online store"
+      ],
+      "correct": "Retail shop",
+      "answer_letter": "A"
+    },
+    {
+      "number": 57,
+      "stem": "Which distribution channel — which option is LEAST appropriate?",
+      "options": [
+        "Retail shop",
+        "Wholesaler",
+        "Online store",
+        "Direct delivery"
+      ],
+      "correct": "Wholesaler",
+      "answer_letter": "B"
+    },
+    {
+      "number": 58,
+      "stem": "Which distribution channel — which option is LEAST appropriate — which option is LEAST appropriate?",
+      "options": [
+        "Wholesaler",
+        "Online store",
+        "Retail shop",
+        "Direct delivery"
+      ],
+      "correct": "Retail shop",
+      "answer_letter": "C"
+    },
+    {
+      "number": 59,
+      "stem": "Which distribution channel?",
+      "options": [
+        "Online store",
+        "Direct delivery",
+        "Wholesaler",
+        "Retail shop"
+      ],
+      "correct": "Direct delivery",
+      "answer_letter": "B"
+    },
+    {
+      "number": 60,
+      "stem": "Which distribution channel — which option is LEAST appropriate?",
+      "options": [
+        "Direct delivery",
+        "Retail shop",
+        "Online store",
+        "Wholesaler"
+      ],
+      "correct": "Online store",
+      "answer_letter": "C"
+    },
+    {
+      "number": 61,
+      "stem": "Which distribution channel — which option is LEAST appropriate?",
+      "options": [
+        "Direct delivery",
+        "Retail shop",
+        "Wholesaler",
+        "Online store"
+      ],
+      "correct": "Retail shop",
+      "answer_letter": "B"
+    },
+    {
+      "number": 62,
+      "stem": "Which distribution channel — which option is LEAST appropriate — which option is LEAST appropriate?",
+      "options": [
+        "Direct delivery",
+        "Wholesaler",
+        "Retail shop",
+        "Online store"
+      ],
+      "correct": "Direct delivery",
+      "answer_letter": "A"
+    },
+    {
+      "number": 63,
+      "stem": "Which distribution channel — which option is LEAST appropriate?",
+      "options": [
+        "Online store",
+        "Direct delivery",
+        "Retail shop",
+        "Wholesaler"
+      ],
+      "correct": "Wholesaler",
+      "answer_letter": "D"
+    },
+    {
+      "number": 64,
+      "stem": "Which distribution channel — which option is LEAST appropriate — which option is LEAST appropriate?",
+      "options": [
+        "Wholesaler",
+        "Direct delivery",
+        "Retail shop",
+        "Online store"
+      ],
+      "correct": "Online store",
+      "answer_letter": "D"
+    },
+    {
+      "number": 65,
+      "stem": "Which distribution channel — which option is LEAST appropriate?",
+      "options": [
+        "Wholesaler",
+        "Retail shop",
+        "Direct delivery",
+        "Online store"
+      ],
+      "correct": "Retail shop",
+      "answer_letter": "B"
+    },
+    {
+      "number": 66,
+      "stem": "Which distribution channel — which option is LEAST appropriate?",
+      "options": [
+        "Retail shop",
+        "Direct delivery",
+        "Wholesaler",
+        "Online store"
+      ],
+      "correct": "Direct delivery",
+      "answer_letter": "B"
+    },
+    {
+      "number": 67,
+      "stem": "Which distribution channel — which option is LEAST appropriate?",
+      "options": [
+        "Online store",
+        "Retail shop",
+        "Direct delivery",
+        "Wholesaler"
+      ],
+      "correct": "Direct delivery",
+      "answer_letter": "C"
+    },
+    {
+      "number": 68,
+      "stem": "Which distribution channel — which option is LEAST appropriate?",
+      "options": [
+        "Online store",
+        "Wholesaler",
+        "Retail shop",
+        "Direct delivery"
+      ],
+      "correct": "Online store",
+      "answer_letter": "A"
+    },
+    {
+      "number": 69,
+      "stem": "Which distribution channel — which option is LEAST appropriate?",
+      "options": [
+        "Wholesaler",
+        "Direct delivery",
+        "Retail shop",
+        "Online store"
+      ],
+      "correct": "Online store",
+      "answer_letter": "D"
+    },
+    {
+      "number": 70,
+      "stem": "Which distribution channel — which option is LEAST appropriate — which option is LEAST appropriate?",
+      "options": [
+        "Direct delivery",
+        "Online store",
+        "Wholesaler",
+        "Retail shop"
+      ],
+      "correct": "Retail shop",
+      "answer_letter": "D"
+    },
+    {
+      "number": 71,
+      "stem": "Which distribution channel — which option is LEAST appropriate — which option is LEAST appropriate?",
+      "options": [
+        "Online store",
+        "Wholesaler",
+        "Retail shop",
+        "Direct delivery"
+      ],
+      "correct": "Wholesaler",
+      "answer_letter": "B"
+    },
+    {
+      "number": 72,
+      "stem": "Which distribution channel — which option is LEAST appropriate?",
+      "options": [
+        "Retail shop",
+        "Wholesaler",
+        "Direct delivery",
+        "Online store"
+      ],
+      "correct": "Direct delivery",
+      "answer_letter": "C"
+    },
+    {
+      "number": 73,
+      "stem": "Which distribution channel — which option is LEAST appropriate?",
+      "options": [
+        "Retail shop",
+        "Online store",
+        "Direct delivery",
+        "Wholesaler"
+      ],
+      "correct": "Retail shop",
+      "answer_letter": "A"
+    },
+    {
+      "number": 74,
+      "stem": "Which distribution channel — which option is LEAST appropriate?",
+      "options": [
+        "Online store",
+        "Direct delivery",
+        "Wholesaler",
+        "Retail shop"
+      ],
+      "correct": "Direct delivery",
+      "answer_letter": "B"
+    },
+    {
+      "number": 75,
+      "stem": "Which distribution channel — which option is LEAST appropriate — which option is LEAST appropriate?",
+      "options": [
+        "Online store",
+        "Direct delivery",
+        "Wholesaler",
+        "Retail shop"
+      ],
+      "correct": "Online store",
+      "answer_letter": "A"
+    },
+    {
+      "number": 76,
+      "stem": "Which distribution channel — which option is LEAST appropriate?",
+      "options": [
+        "Wholesaler",
+        "Online store",
+        "Retail shop",
+        "Direct delivery"
+      ],
+      "correct": "Wholesaler",
+      "answer_letter": "A"
+    },
+    {
+      "number": 77,
+      "stem": "Which distribution channel — which option is LEAST appropriate — which option is LEAST appropriate?",
+      "options": [
+        "Direct delivery",
+        "Online store",
+        "Wholesaler",
+        "Retail shop"
+      ],
+      "correct": "Wholesaler",
+      "answer_letter": "C"
+    },
+    {
+      "number": 78,
+      "stem": "Which distribution channel — which option is LEAST appropriate — which option is LEAST appropriate?",
+      "options": [
+        "Wholesaler",
+        "Online store",
+        "Retail shop",
+        "Direct delivery"
+      ],
+      "correct": "Direct delivery",
+      "answer_letter": "D"
+    },
+    {
+      "number": 79,
+      "stem": "Which distribution channel — which option is LEAST appropriate?",
+      "options": [
+        "Wholesaler",
+        "Online store",
+        "Retail shop",
+        "Direct delivery"
+      ],
+      "correct": "Direct delivery",
+      "answer_letter": "D"
+    },
+    {
+      "number": 80,
+      "stem": "Which distribution channel — which option is LEAST appropriate?",
+      "options": [
+        "Online store",
+        "Retail shop",
+        "Wholesaler",
+        "Direct delivery"
+      ],
+      "correct": "Direct delivery",
+      "answer_letter": "D"
+    }
+  ],
+  "section_b": [
+    {
+      "number": 1,
+      "stem": "Explain distribution. (2 marks)",
+      "marks": 2,
+      "model_answer": "Moving goods from producer to consumer."
+    },
+    {
+      "number": 2,
+      "stem": "Explain key concepts in 5.4 Distribution of Goods and Services. (3 marks)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 3,
+      "stem": "List three facts learners should know about 5.4 Distribution of Goods and Services. (3 marks)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 4,
+      "stem": "Describe one practical activity for 5.4 Distribution of Goods and Services. (2 marks)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 5,
+      "stem": "State two assessment strategies for 5.4 Distribution of Goods and Services. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 6,
+      "stem": "Give two real-life applications of 5.4 Distribution of Goods and Services. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 7,
+      "stem": "Outline two safety practices related to 5.4 Distribution of Goods and Services. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 8,
+      "stem": "Explain distribution. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "Moving goods from producer to consumer."
+    },
+    {
+      "number": 9,
+      "stem": "Explain key concepts in 5.4 Distribution of Goods and Services. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 10,
+      "stem": "List three facts learners should know about 5.4 Distribution of Goods and Services. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 11,
+      "stem": "Describe one practical activity for 5.4 Distribution of Goods and Services. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 12,
+      "stem": "State two assessment strategies for 5.4 Distribution of Goods and Services. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 13,
+      "stem": "Give two real-life applications of 5.4 Distribution of Goods and Services. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 14,
+      "stem": "Outline two safety practices related to 5.4 Distribution of Goods and Services. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 15,
+      "stem": "Explain distribution. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "Moving goods from producer to consumer."
+    },
+    {
+      "number": 16,
+      "stem": "Explain key concepts in 5.4 Distribution of Goods and Services. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 17,
+      "stem": "List three facts learners should know about 5.4 Distribution of Goods and Services. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 18,
+      "stem": "Describe one practical activity for 5.4 Distribution of Goods and Services. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 19,
+      "stem": "State two assessment strategies for 5.4 Distribution of Goods and Services. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 20,
+      "stem": "Give two real-life applications of 5.4 Distribution of Goods and Services. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 21,
+      "stem": "Outline two safety practices related to 5.4 Distribution of Goods and Services. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 22,
+      "stem": "Explain distribution. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "Moving goods from producer to consumer."
+    },
+    {
+      "number": 23,
+      "stem": "Explain key concepts in 5.4 Distribution of Goods and Services. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 24,
+      "stem": "List three facts learners should know about 5.4 Distribution of Goods and Services. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 25,
+      "stem": "Describe one practical activity for 5.4 Distribution of Goods and Services. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 26,
+      "stem": "State two assessment strategies for 5.4 Distribution of Goods and Services. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 27,
+      "stem": "Give two real-life applications of 5.4 Distribution of Goods and Services. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 28,
+      "stem": "Outline two safety practices related to 5.4 Distribution of Goods and Services. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 29,
+      "stem": "Explain distribution. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "Moving goods from producer to consumer."
+    },
+    {
+      "number": 30,
+      "stem": "Explain key concepts in 5.4 Distribution of Goods and Services. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 31,
+      "stem": "List three facts learners should know about 5.4 Distribution of Goods and Services. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 32,
+      "stem": "Describe one practical activity for 5.4 Distribution of Goods and Services. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 33,
+      "stem": "State two assessment strategies for 5.4 Distribution of Goods and Services. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 34,
+      "stem": "Give two real-life applications of 5.4 Distribution of Goods and Services. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 35,
+      "stem": "Outline two safety practices related to 5.4 Distribution of Goods and Services. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 36,
+      "stem": "Explain distribution. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "Moving goods from producer to consumer."
+    },
+    {
+      "number": 37,
+      "stem": "Explain key concepts in 5.4 Distribution of Goods and Services. (3 marks — item 6)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 38,
+      "stem": "List three facts learners should know about 5.4 Distribution of Goods and Services. (3 marks — item 6)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 39,
+      "stem": "Describe one practical activity for 5.4 Distribution of Goods and Services. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 40,
+      "stem": "State two assessment strategies for 5.4 Distribution of Goods and Services. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 41,
+      "stem": "Give two real-life applications of 5.4 Distribution of Goods and Services. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 42,
+      "stem": "Outline two safety practices related to 5.4 Distribution of Goods and Services. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 43,
+      "stem": "Explain distribution. (2 marks — item 7)",
+      "marks": 2,
+      "model_answer": "Moving goods from producer to consumer."
+    },
+    {
+      "number": 44,
+      "stem": "Explain key concepts in 5.4 Distribution of Goods and Services. (3 marks — item 7)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 45,
+      "stem": "List three facts learners should know about 5.4 Distribution of Goods and Services. (3 marks — item 7)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    }
+  ]
+}

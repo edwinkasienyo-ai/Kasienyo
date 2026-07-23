@@ -1,0 +1,1242 @@
+{
+  "grade": "Grade 7",
+  "strand": "1.0 Foundations of Pre-Technical Studies",
+  "sub_strand": "1.3 Computer Concepts",
+  "learning_area": "Pre-Technical Studies",
+  "section_a_count": 80,
+  "section_b_count": 45,
+  "section_a": [
+    {
+      "number": 1,
+      "stem": "Which computer hardware component is mainly an Output device?",
+      "options": [
+        "Chisel",
+        "Router only",
+        "Hammer",
+        "Monitor"
+      ],
+      "correct": "Monitor",
+      "answer_letter": "D"
+    },
+    {
+      "number": 2,
+      "stem": "The Monitor is used to:",
+      "options": [
+        "Output device",
+        "Measure angles",
+        "Cut timber",
+        "Mix paint"
+      ],
+      "correct": "Output device",
+      "answer_letter": "A"
+    },
+    {
+      "number": 3,
+      "stem": "Which computer hardware component is mainly an Input device?",
+      "options": [
+        "Hammer",
+        "Chisel",
+        "Keyboard",
+        "Router only"
+      ],
+      "correct": "Keyboard",
+      "answer_letter": "C"
+    },
+    {
+      "number": 4,
+      "stem": "The Keyboard is used to:",
+      "options": [
+        "Measure angles",
+        "Input device",
+        "Cut timber",
+        "Mix paint"
+      ],
+      "correct": "Input device",
+      "answer_letter": "B"
+    },
+    {
+      "number": 5,
+      "stem": "Which computer hardware component is mainly an Processing device?",
+      "options": [
+        "CPU",
+        "Hammer",
+        "Chisel",
+        "Router only"
+      ],
+      "correct": "CPU",
+      "answer_letter": "A"
+    },
+    {
+      "number": 6,
+      "stem": "The CPU is used to:",
+      "options": [
+        "Measure angles",
+        "Cut timber",
+        "Processing unit",
+        "Mix paint"
+      ],
+      "correct": "Processing unit",
+      "answer_letter": "C"
+    },
+    {
+      "number": 7,
+      "stem": "Which computer hardware component is mainly an Pointing device?",
+      "options": [
+        "Hammer",
+        "Mouse",
+        "Chisel",
+        "Router only"
+      ],
+      "correct": "Mouse",
+      "answer_letter": "B"
+    },
+    {
+      "number": 8,
+      "stem": "The Mouse is used to:",
+      "options": [
+        "Pointing input device",
+        "Cut timber",
+        "Mix paint",
+        "Measure angles"
+      ],
+      "correct": "Pointing input device",
+      "answer_letter": "A"
+    },
+    {
+      "number": 9,
+      "stem": "Which computer hardware component is mainly an Output device?",
+      "options": [
+        "Printer",
+        "Chisel",
+        "Router only",
+        "Hammer"
+      ],
+      "correct": "Printer",
+      "answer_letter": "A"
+    },
+    {
+      "number": 10,
+      "stem": "The Printer is used to:",
+      "options": [
+        "Measure angles",
+        "Output device",
+        "Cut timber",
+        "Mix paint"
+      ],
+      "correct": "Output device",
+      "answer_letter": "B"
+    },
+    {
+      "number": 11,
+      "stem": "Which computer hardware component is mainly an Input device?",
+      "options": [
+        "Hammer",
+        "Scanner",
+        "Router only",
+        "Chisel"
+      ],
+      "correct": "Scanner",
+      "answer_letter": "B"
+    },
+    {
+      "number": 12,
+      "stem": "The Scanner is used to:",
+      "options": [
+        "Measure angles",
+        "Cut timber",
+        "Input device",
+        "Mix paint"
+      ],
+      "correct": "Input device",
+      "answer_letter": "C"
+    },
+    {
+      "number": 13,
+      "stem": "Which computer hardware component is mainly an Output device?",
+      "options": [
+        "Chisel",
+        "Router only",
+        "Hammer",
+        "Speakers"
+      ],
+      "correct": "Speakers",
+      "answer_letter": "D"
+    },
+    {
+      "number": 14,
+      "stem": "The Speakers is used to:",
+      "options": [
+        "Output device",
+        "Measure angles",
+        "Cut timber",
+        "Mix paint"
+      ],
+      "correct": "Output device",
+      "answer_letter": "A"
+    },
+    {
+      "number": 15,
+      "stem": "Which computer hardware component is mainly an Input device?",
+      "options": [
+        "Hammer",
+        "Chisel",
+        "Microphone",
+        "Router only"
+      ],
+      "correct": "Microphone",
+      "answer_letter": "C"
+    },
+    {
+      "number": 16,
+      "stem": "The Microphone is used to:",
+      "options": [
+        "Measure angles",
+        "Input device",
+        "Cut timber",
+        "Mix paint"
+      ],
+      "correct": "Input device",
+      "answer_letter": "B"
+    },
+    {
+      "number": 17,
+      "stem": "Which software is used to controls hardware resources?",
+      "options": [
+        "Operating system",
+        "Screwdriver",
+        "Mouse pad",
+        "Hard disk"
+      ],
+      "correct": "Operating system",
+      "answer_letter": "A"
+    },
+    {
+      "number": 18,
+      "stem": "Which software is used to creates text documents?",
+      "options": [
+        "Mouse pad",
+        "Hard disk",
+        "Word processor",
+        "Screwdriver"
+      ],
+      "correct": "Word processor",
+      "answer_letter": "C"
+    },
+    {
+      "number": 19,
+      "stem": "Which software is used to organizes data in rows and columns?",
+      "options": [
+        "Screwdriver",
+        "Spreadsheet",
+        "Mouse pad",
+        "Hard disk"
+      ],
+      "correct": "Spreadsheet",
+      "answer_letter": "B"
+    },
+    {
+      "number": 20,
+      "stem": "Which software is used to accesses websites?",
+      "options": [
+        "Browser",
+        "Hard disk",
+        "Screwdriver",
+        "Mouse pad"
+      ],
+      "correct": "Browser",
+      "answer_letter": "A"
+    },
+    {
+      "number": 21,
+      "stem": "Which one stores data permanently in a computer?",
+      "options": [
+        "Hard disk drive",
+        "Cache only",
+        "RAM only",
+        "Monitor"
+      ],
+      "correct": "Hard disk drive",
+      "answer_letter": "A"
+    },
+    {
+      "number": 22,
+      "stem": "Which memory is volatile?",
+      "options": [
+        "Hard disk",
+        "RAM",
+        "ROM",
+        "Flash drive when unplugged"
+      ],
+      "correct": "RAM",
+      "answer_letter": "B"
+    },
+    {
+      "number": 23,
+      "stem": "Which computer hardware component is mainly an Output device?",
+      "options": [
+        "Router only",
+        "Hammer",
+        "Chisel",
+        "Monitor"
+      ],
+      "correct": "Monitor",
+      "answer_letter": "D"
+    },
+    {
+      "number": 24,
+      "stem": "In Pre-Technical Studies, the Monitor is used to:",
+      "options": [
+        "Mix paint",
+        "Output device",
+        "Cut timber",
+        "Measure angles"
+      ],
+      "correct": "Output device",
+      "answer_letter": "B"
+    },
+    {
+      "number": 25,
+      "stem": "Which computer hardware component is mainly an Input device?",
+      "options": [
+        "Router only",
+        "Keyboard",
+        "Chisel",
+        "Hammer"
+      ],
+      "correct": "Keyboard",
+      "answer_letter": "B"
+    },
+    {
+      "number": 26,
+      "stem": "In Pre-Technical Studies, the Keyboard is used to:",
+      "options": [
+        "Cut timber",
+        "Input device",
+        "Mix paint",
+        "Measure angles"
+      ],
+      "correct": "Input device",
+      "answer_letter": "B"
+    },
+    {
+      "number": 27,
+      "stem": "Which computer hardware component is mainly an Processing device?",
+      "options": [
+        "Router only",
+        "CPU",
+        "Hammer",
+        "Chisel"
+      ],
+      "correct": "CPU",
+      "answer_letter": "B"
+    },
+    {
+      "number": 28,
+      "stem": "In Pre-Technical Studies, the CPU is used to:",
+      "options": [
+        "Measure angles",
+        "Cut timber",
+        "Processing unit",
+        "Mix paint"
+      ],
+      "correct": "Processing unit",
+      "answer_letter": "C"
+    },
+    {
+      "number": 29,
+      "stem": "Which computer hardware component is mainly an Pointing device?",
+      "options": [
+        "Hammer",
+        "Mouse",
+        "Router only",
+        "Chisel"
+      ],
+      "correct": "Mouse",
+      "answer_letter": "B"
+    },
+    {
+      "number": 30,
+      "stem": "In Pre-Technical Studies, the Mouse is used to:",
+      "options": [
+        "Pointing input device",
+        "Mix paint",
+        "Cut timber",
+        "Measure angles"
+      ],
+      "correct": "Pointing input device",
+      "answer_letter": "A"
+    },
+    {
+      "number": 31,
+      "stem": "Which computer hardware component is mainly an Output device?",
+      "options": [
+        "Router only",
+        "Hammer",
+        "Chisel",
+        "Printer"
+      ],
+      "correct": "Printer",
+      "answer_letter": "D"
+    },
+    {
+      "number": 32,
+      "stem": "In Pre-Technical Studies, the Printer is used to:",
+      "options": [
+        "Cut timber",
+        "Output device",
+        "Measure angles",
+        "Mix paint"
+      ],
+      "correct": "Output device",
+      "answer_letter": "B"
+    },
+    {
+      "number": 33,
+      "stem": "Which computer hardware component is mainly an Input device?",
+      "options": [
+        "Hammer",
+        "Router only",
+        "Chisel",
+        "Scanner"
+      ],
+      "correct": "Scanner",
+      "answer_letter": "D"
+    },
+    {
+      "number": 34,
+      "stem": "In Pre-Technical Studies, the Scanner is used to:",
+      "options": [
+        "Mix paint",
+        "Cut timber",
+        "Input device",
+        "Measure angles"
+      ],
+      "correct": "Input device",
+      "answer_letter": "C"
+    },
+    {
+      "number": 35,
+      "stem": "Which computer hardware component is mainly an Output device?",
+      "options": [
+        "Router only",
+        "Hammer",
+        "Chisel",
+        "Speakers"
+      ],
+      "correct": "Speakers",
+      "answer_letter": "D"
+    },
+    {
+      "number": 36,
+      "stem": "In Pre-Technical Studies, the Speakers is used to:",
+      "options": [
+        "Mix paint",
+        "Output device",
+        "Cut timber",
+        "Measure angles"
+      ],
+      "correct": "Output device",
+      "answer_letter": "B"
+    },
+    {
+      "number": 37,
+      "stem": "Which computer hardware component is mainly an Input device?",
+      "options": [
+        "Router only",
+        "Microphone",
+        "Chisel",
+        "Hammer"
+      ],
+      "correct": "Microphone",
+      "answer_letter": "B"
+    },
+    {
+      "number": 38,
+      "stem": "In Pre-Technical Studies, the Microphone is used to:",
+      "options": [
+        "Cut timber",
+        "Input device",
+        "Mix paint",
+        "Measure angles"
+      ],
+      "correct": "Input device",
+      "answer_letter": "B"
+    },
+    {
+      "number": 39,
+      "stem": "Which software is used to controls hardware resources?",
+      "options": [
+        "Hard disk",
+        "Operating system",
+        "Screwdriver",
+        "Mouse pad"
+      ],
+      "correct": "Operating system",
+      "answer_letter": "B"
+    },
+    {
+      "number": 40,
+      "stem": "Which software is used to organizes data in rows and columns?",
+      "options": [
+        "Screwdriver",
+        "Spreadsheet",
+        "Hard disk",
+        "Mouse pad"
+      ],
+      "correct": "Spreadsheet",
+      "answer_letter": "B"
+    },
+    {
+      "number": 41,
+      "stem": "Which software is used to accesses websites?",
+      "options": [
+        "Browser",
+        "Screwdriver",
+        "Hard disk",
+        "Mouse pad"
+      ],
+      "correct": "Browser",
+      "answer_letter": "A"
+    },
+    {
+      "number": 42,
+      "stem": "Which stores data permanently in a computer?",
+      "options": [
+        "RAM only",
+        "Monitor",
+        "Cache only",
+        "Hard disk drive"
+      ],
+      "correct": "Hard disk drive",
+      "answer_letter": "D"
+    },
+    {
+      "number": 43,
+      "stem": "Which memory is volatile?",
+      "options": [
+        "ROM",
+        "RAM",
+        "Hard disk",
+        "Flash drive when unplugged"
+      ],
+      "correct": "RAM",
+      "answer_letter": "B"
+    },
+    {
+      "number": 44,
+      "stem": "Which computer hardware component is mainly an Output device?",
+      "options": [
+        "Hammer",
+        "Monitor",
+        "Chisel",
+        "Router only"
+      ],
+      "correct": "Monitor",
+      "answer_letter": "B"
+    },
+    {
+      "number": 45,
+      "stem": "Which computer hardware component is mainly an Output device — which option is LEAST appropriate?",
+      "options": [
+        "Monitor",
+        "Chisel",
+        "Router only",
+        "Hammer"
+      ],
+      "correct": "Chisel",
+      "answer_letter": "B"
+    },
+    {
+      "number": 46,
+      "stem": "During a practical lesson, the Monitor is used to:",
+      "options": [
+        "Mix paint",
+        "Cut timber",
+        "Measure angles",
+        "Output device"
+      ],
+      "correct": "Output device",
+      "answer_letter": "D"
+    },
+    {
+      "number": 47,
+      "stem": "During a practical lesson, the Monitor is used to:",
+      "options": [
+        "Output device",
+        "Cut timber",
+        "Mix paint",
+        "Measure angles"
+      ],
+      "correct": "Mix paint",
+      "answer_letter": "C"
+    },
+    {
+      "number": 48,
+      "stem": "Which computer hardware component is mainly an Input device?",
+      "options": [
+        "Chisel",
+        "Router only",
+        "Hammer",
+        "Keyboard"
+      ],
+      "correct": "Keyboard",
+      "answer_letter": "D"
+    },
+    {
+      "number": 49,
+      "stem": "Which computer hardware component is mainly an Input device — which option is LEAST appropriate?",
+      "options": [
+        "Keyboard",
+        "Chisel",
+        "Hammer",
+        "Router only"
+      ],
+      "correct": "Router only",
+      "answer_letter": "D"
+    },
+    {
+      "number": 50,
+      "stem": "During a practical lesson, the Keyboard is used to:",
+      "options": [
+        "Measure angles",
+        "Cut timber",
+        "Mix paint",
+        "Input device"
+      ],
+      "correct": "Input device",
+      "answer_letter": "D"
+    },
+    {
+      "number": 51,
+      "stem": "During a practical lesson, the Keyboard is used to:",
+      "options": [
+        "Cut timber",
+        "Measure angles",
+        "Input device",
+        "Mix paint"
+      ],
+      "correct": "Measure angles",
+      "answer_letter": "B"
+    },
+    {
+      "number": 52,
+      "stem": "Which computer hardware component is mainly an Processing device?",
+      "options": [
+        "Hammer",
+        "Router only",
+        "CPU",
+        "Chisel"
+      ],
+      "correct": "CPU",
+      "answer_letter": "C"
+    },
+    {
+      "number": 53,
+      "stem": "Which computer hardware component is mainly an Processing device — which option is LEAST appropriate?",
+      "options": [
+        "CPU",
+        "Router only",
+        "Chisel",
+        "Hammer"
+      ],
+      "correct": "Router only",
+      "answer_letter": "B"
+    },
+    {
+      "number": 54,
+      "stem": "During a practical lesson, the CPU is used to:",
+      "options": [
+        "Processing unit",
+        "Cut timber",
+        "Mix paint",
+        "Measure angles"
+      ],
+      "correct": "Processing unit",
+      "answer_letter": "A"
+    },
+    {
+      "number": 55,
+      "stem": "During a practical lesson, the CPU is used to:",
+      "options": [
+        "Measure angles",
+        "Cut timber",
+        "Mix paint",
+        "Processing unit"
+      ],
+      "correct": "Measure angles",
+      "answer_letter": "A"
+    },
+    {
+      "number": 56,
+      "stem": "Which computer hardware component is mainly an Pointing device?",
+      "options": [
+        "Mouse",
+        "Chisel",
+        "Hammer",
+        "Router only"
+      ],
+      "correct": "Mouse",
+      "answer_letter": "A"
+    },
+    {
+      "number": 57,
+      "stem": "Which computer hardware component is mainly an Pointing device — which option is LEAST appropriate?",
+      "options": [
+        "Mouse",
+        "Chisel",
+        "Router only",
+        "Hammer"
+      ],
+      "correct": "Hammer",
+      "answer_letter": "D"
+    },
+    {
+      "number": 58,
+      "stem": "During a practical lesson, the Mouse is used to:",
+      "options": [
+        "Cut timber",
+        "Mix paint",
+        "Measure angles",
+        "Pointing input device"
+      ],
+      "correct": "Pointing input device",
+      "answer_letter": "D"
+    },
+    {
+      "number": 59,
+      "stem": "During a practical lesson, the Mouse is used to:",
+      "options": [
+        "Mix paint",
+        "Pointing input device",
+        "Cut timber",
+        "Measure angles"
+      ],
+      "correct": "Cut timber",
+      "answer_letter": "C"
+    },
+    {
+      "number": 60,
+      "stem": "Which computer hardware component is mainly an Output device?",
+      "options": [
+        "Printer",
+        "Router only",
+        "Chisel",
+        "Hammer"
+      ],
+      "correct": "Printer",
+      "answer_letter": "A"
+    },
+    {
+      "number": 61,
+      "stem": "Which computer hardware component is mainly an Output device — which option is LEAST appropriate?",
+      "options": [
+        "Printer",
+        "Router only",
+        "Hammer",
+        "Chisel"
+      ],
+      "correct": "Router only",
+      "answer_letter": "B"
+    },
+    {
+      "number": 62,
+      "stem": "During a practical lesson, the Printer is used to:",
+      "options": [
+        "Measure angles",
+        "Mix paint",
+        "Cut timber",
+        "Output device"
+      ],
+      "correct": "Output device",
+      "answer_letter": "D"
+    },
+    {
+      "number": 63,
+      "stem": "During a practical lesson, the Printer is used to:",
+      "options": [
+        "Mix paint",
+        "Measure angles",
+        "Cut timber",
+        "Output device"
+      ],
+      "correct": "Measure angles",
+      "answer_letter": "B"
+    },
+    {
+      "number": 64,
+      "stem": "Which computer hardware component is mainly an Input device?",
+      "options": [
+        "Scanner",
+        "Router only",
+        "Chisel",
+        "Hammer"
+      ],
+      "correct": "Scanner",
+      "answer_letter": "A"
+    },
+    {
+      "number": 65,
+      "stem": "Which computer hardware component is mainly an Input device — which option is LEAST appropriate?",
+      "options": [
+        "Scanner",
+        "Chisel",
+        "Hammer",
+        "Router only"
+      ],
+      "correct": "Router only",
+      "answer_letter": "D"
+    },
+    {
+      "number": 66,
+      "stem": "During a practical lesson, the Scanner is used to:",
+      "options": [
+        "Input device",
+        "Mix paint",
+        "Cut timber",
+        "Measure angles"
+      ],
+      "correct": "Input device",
+      "answer_letter": "A"
+    },
+    {
+      "number": 67,
+      "stem": "During a practical lesson, the Scanner is used to:",
+      "options": [
+        "Measure angles",
+        "Input device",
+        "Cut timber",
+        "Mix paint"
+      ],
+      "correct": "Measure angles",
+      "answer_letter": "A"
+    },
+    {
+      "number": 68,
+      "stem": "Which computer hardware component is mainly an Output device?",
+      "options": [
+        "Hammer",
+        "Speakers",
+        "Chisel",
+        "Router only"
+      ],
+      "correct": "Speakers",
+      "answer_letter": "B"
+    },
+    {
+      "number": 69,
+      "stem": "Which computer hardware component is mainly an Output device — which option is LEAST appropriate?",
+      "options": [
+        "Speakers",
+        "Chisel",
+        "Router only",
+        "Hammer"
+      ],
+      "correct": "Chisel",
+      "answer_letter": "B"
+    },
+    {
+      "number": 70,
+      "stem": "During a practical lesson, the Speakers is used to:",
+      "options": [
+        "Mix paint",
+        "Cut timber",
+        "Measure angles",
+        "Output device"
+      ],
+      "correct": "Output device",
+      "answer_letter": "D"
+    },
+    {
+      "number": 71,
+      "stem": "During a practical lesson, the Speakers is used to:",
+      "options": [
+        "Output device",
+        "Cut timber",
+        "Mix paint",
+        "Measure angles"
+      ],
+      "correct": "Mix paint",
+      "answer_letter": "C"
+    },
+    {
+      "number": 72,
+      "stem": "Which computer hardware component is mainly an Input device?",
+      "options": [
+        "Chisel",
+        "Router only",
+        "Hammer",
+        "Microphone"
+      ],
+      "correct": "Microphone",
+      "answer_letter": "D"
+    },
+    {
+      "number": 73,
+      "stem": "Which computer hardware component is mainly an Input device — which option is LEAST appropriate?",
+      "options": [
+        "Microphone",
+        "Chisel",
+        "Hammer",
+        "Router only"
+      ],
+      "correct": "Router only",
+      "answer_letter": "D"
+    },
+    {
+      "number": 74,
+      "stem": "During a practical lesson, the Microphone is used to:",
+      "options": [
+        "Measure angles",
+        "Cut timber",
+        "Mix paint",
+        "Input device"
+      ],
+      "correct": "Input device",
+      "answer_letter": "D"
+    },
+    {
+      "number": 75,
+      "stem": "During a practical lesson, the Microphone is used to:",
+      "options": [
+        "Cut timber",
+        "Measure angles",
+        "Input device",
+        "Mix paint"
+      ],
+      "correct": "Measure angles",
+      "answer_letter": "B"
+    },
+    {
+      "number": 76,
+      "stem": "Which software is used to controls hardware resources?",
+      "options": [
+        "Screwdriver",
+        "Hard disk",
+        "Operating system",
+        "Mouse pad"
+      ],
+      "correct": "Operating system",
+      "answer_letter": "C"
+    },
+    {
+      "number": 77,
+      "stem": "Which software is used to controls hardware resources — which option is LEAST appropriate?",
+      "options": [
+        "Operating system",
+        "Hard disk",
+        "Mouse pad",
+        "Screwdriver"
+      ],
+      "correct": "Hard disk",
+      "answer_letter": "B"
+    },
+    {
+      "number": 78,
+      "stem": "Which software is used to creates text documents?",
+      "options": [
+        "Word processor",
+        "Hard disk",
+        "Screwdriver",
+        "Mouse pad"
+      ],
+      "correct": "Word processor",
+      "answer_letter": "A"
+    },
+    {
+      "number": 79,
+      "stem": "Which software is used to creates text documents — which option is LEAST appropriate?",
+      "options": [
+        "Mouse pad",
+        "Hard disk",
+        "Screwdriver",
+        "Word processor"
+      ],
+      "correct": "Mouse pad",
+      "answer_letter": "A"
+    },
+    {
+      "number": 80,
+      "stem": "Which software is used to organizes data in rows and columns?",
+      "options": [
+        "Spreadsheet",
+        "Mouse pad",
+        "Screwdriver",
+        "Hard disk"
+      ],
+      "correct": "Spreadsheet",
+      "answer_letter": "A"
+    }
+  ],
+  "section_b": [
+    {
+      "number": 1,
+      "stem": "List any two computer hardware components. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Monitor\nb. Keyboard\nc. CPU"
+    },
+    {
+      "number": 2,
+      "stem": "Name two input devices. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Keyboard\nb. Mouse\nc. Scanner"
+    },
+    {
+      "number": 3,
+      "stem": "State two differences between hardware and software. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Hardware is physical\nb. Software is programs\nc. Hardware can be touched"
+    },
+    {
+      "number": 4,
+      "stem": "Mention two uses of a computer in school. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Research\nb. Typing documents\nc. Learning programming"
+    },
+    {
+      "number": 5,
+      "stem": "Explain key concepts in 1.3 Computer Concepts. (3 marks)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 6,
+      "stem": "List three facts learners should know about 1.3 Computer Concepts. (3 marks)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 7,
+      "stem": "Describe one practical activity for 1.3 Computer Concepts. (2 marks)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 8,
+      "stem": "State two assessment strategies for 1.3 Computer Concepts. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 9,
+      "stem": "Give two real-life applications of 1.3 Computer Concepts. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 10,
+      "stem": "Outline two safety practices related to 1.3 Computer Concepts. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 11,
+      "stem": "List any two computer hardware components. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Monitor\nb. Keyboard\nc. CPU"
+    },
+    {
+      "number": 12,
+      "stem": "Name two input devices. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Keyboard\nb. Mouse\nc. Scanner"
+    },
+    {
+      "number": 13,
+      "stem": "State two differences between hardware and software. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Hardware is physical\nb. Software is programs\nc. Hardware can be touched"
+    },
+    {
+      "number": 14,
+      "stem": "Mention two uses of a computer in school. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Research\nb. Typing documents\nc. Learning programming"
+    },
+    {
+      "number": 15,
+      "stem": "Explain key concepts in 1.3 Computer Concepts. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 16,
+      "stem": "List three facts learners should know about 1.3 Computer Concepts. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 17,
+      "stem": "Describe one practical activity for 1.3 Computer Concepts. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 18,
+      "stem": "State two assessment strategies for 1.3 Computer Concepts. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 19,
+      "stem": "Give two real-life applications of 1.3 Computer Concepts. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 20,
+      "stem": "Outline two safety practices related to 1.3 Computer Concepts. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 21,
+      "stem": "List any two computer hardware components. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Monitor\nb. Keyboard\nc. CPU"
+    },
+    {
+      "number": 22,
+      "stem": "Name two input devices. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Keyboard\nb. Mouse\nc. Scanner"
+    },
+    {
+      "number": 23,
+      "stem": "State two differences between hardware and software. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Hardware is physical\nb. Software is programs\nc. Hardware can be touched"
+    },
+    {
+      "number": 24,
+      "stem": "Mention two uses of a computer in school. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Research\nb. Typing documents\nc. Learning programming"
+    },
+    {
+      "number": 25,
+      "stem": "Explain key concepts in 1.3 Computer Concepts. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 26,
+      "stem": "List three facts learners should know about 1.3 Computer Concepts. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 27,
+      "stem": "Describe one practical activity for 1.3 Computer Concepts. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 28,
+      "stem": "State two assessment strategies for 1.3 Computer Concepts. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 29,
+      "stem": "Give two real-life applications of 1.3 Computer Concepts. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 30,
+      "stem": "Outline two safety practices related to 1.3 Computer Concepts. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 31,
+      "stem": "List any two computer hardware components. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Monitor\nb. Keyboard\nc. CPU"
+    },
+    {
+      "number": 32,
+      "stem": "Name two input devices. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Keyboard\nb. Mouse\nc. Scanner"
+    },
+    {
+      "number": 33,
+      "stem": "State two differences between hardware and software. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Hardware is physical\nb. Software is programs\nc. Hardware can be touched"
+    },
+    {
+      "number": 34,
+      "stem": "Mention two uses of a computer in school. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Research\nb. Typing documents\nc. Learning programming"
+    },
+    {
+      "number": 35,
+      "stem": "Explain key concepts in 1.3 Computer Concepts. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 36,
+      "stem": "List three facts learners should know about 1.3 Computer Concepts. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 37,
+      "stem": "Describe one practical activity for 1.3 Computer Concepts. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 38,
+      "stem": "State two assessment strategies for 1.3 Computer Concepts. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 39,
+      "stem": "Give two real-life applications of 1.3 Computer Concepts. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 40,
+      "stem": "Outline two safety practices related to 1.3 Computer Concepts. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 41,
+      "stem": "List any two computer hardware components. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Monitor\nb. Keyboard\nc. CPU"
+    },
+    {
+      "number": 42,
+      "stem": "Name two input devices. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Keyboard\nb. Mouse\nc. Scanner"
+    },
+    {
+      "number": 43,
+      "stem": "State two differences between hardware and software. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Hardware is physical\nb. Software is programs\nc. Hardware can be touched"
+    },
+    {
+      "number": 44,
+      "stem": "Mention two uses of a computer in school. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Research\nb. Typing documents\nc. Learning programming"
+    },
+    {
+      "number": 45,
+      "stem": "Explain key concepts in 1.3 Computer Concepts. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    }
+  ]
+}

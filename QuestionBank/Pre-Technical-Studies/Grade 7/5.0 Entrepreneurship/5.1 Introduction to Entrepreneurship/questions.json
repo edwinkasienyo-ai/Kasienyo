@@ -1,0 +1,1242 @@
+{
+  "grade": "Grade 7",
+  "strand": "5.0 Entrepreneurship",
+  "sub_strand": "5.1 Introduction to Entrepreneurship",
+  "learning_area": "Pre-Technical Studies",
+  "section_a_count": 80,
+  "section_b_count": 45,
+  "section_a": [
+    {
+      "number": 1,
+      "stem": "What is a entrepreneurship?",
+      "options": [
+        "Only a government tax",
+        "A drawing line",
+        "A type of hammer",
+        "Process of identifying opportunities and creating value"
+      ],
+      "correct": "Process of identifying opportunities and creating value",
+      "answer_letter": "D"
+    },
+    {
+      "number": 2,
+      "stem": "Which statement describes Entrepreneurship?",
+      "options": [
+        "Entrepreneur",
+        "Innovation",
+        "Need",
+        "Process of identifying opportunities and creating value"
+      ],
+      "correct": "Process of identifying opportunities and creating value",
+      "answer_letter": "D"
+    },
+    {
+      "number": 3,
+      "stem": "What is a entrepreneur?",
+      "options": [
+        "Only a government tax",
+        "A drawing line",
+        "A type of hammer",
+        "Person who starts and manages a venture"
+      ],
+      "correct": "Person who starts and manages a venture",
+      "answer_letter": "D"
+    },
+    {
+      "number": 4,
+      "stem": "Which statement describes Entrepreneur?",
+      "options": [
+        "Innovation",
+        "Entrepreneurship",
+        "Need",
+        "Person who starts and manages a venture"
+      ],
+      "correct": "Person who starts and manages a venture",
+      "answer_letter": "D"
+    },
+    {
+      "number": 5,
+      "stem": "What is a innovation?",
+      "options": [
+        "Only a government tax",
+        "A type of hammer",
+        "Introducing new or improved ideas",
+        "A drawing line"
+      ],
+      "correct": "Introducing new or improved ideas",
+      "answer_letter": "C"
+    },
+    {
+      "number": 6,
+      "stem": "Which statement describes Innovation?",
+      "options": [
+        "Entrepreneur",
+        "Need",
+        "Introducing new or improved ideas",
+        "Entrepreneurship"
+      ],
+      "correct": "Introducing new or improved ideas",
+      "answer_letter": "C"
+    },
+    {
+      "number": 7,
+      "stem": "What is a need?",
+      "options": [
+        "Only a government tax",
+        "A type of hammer",
+        "A drawing line",
+        "Essential for survival"
+      ],
+      "correct": "Essential for survival",
+      "answer_letter": "D"
+    },
+    {
+      "number": 8,
+      "stem": "Which statement describes Need?",
+      "options": [
+        "Innovation",
+        "Entrepreneurship",
+        "Essential for survival",
+        "Entrepreneur"
+      ],
+      "correct": "Essential for survival",
+      "answer_letter": "C"
+    },
+    {
+      "number": 9,
+      "stem": "What is a want?",
+      "options": [
+        "Only a government tax",
+        "A type of hammer",
+        "A drawing line",
+        "Desired but not essential"
+      ],
+      "correct": "Desired but not essential",
+      "answer_letter": "D"
+    },
+    {
+      "number": 10,
+      "stem": "Which statement describes Want?",
+      "options": [
+        "Innovation",
+        "Desired but not essential",
+        "Entrepreneurship",
+        "Entrepreneur"
+      ],
+      "correct": "Desired but not essential",
+      "answer_letter": "B"
+    },
+    {
+      "number": 11,
+      "stem": "Which one is a need?",
+      "options": [
+        "Luxury car",
+        "Designer shoes",
+        "Latest gaming console",
+        "Food"
+      ],
+      "correct": "Food",
+      "answer_letter": "D"
+    },
+    {
+      "number": 12,
+      "stem": "Which one is a want?",
+      "options": [
+        "Basic shelter",
+        "Clothing for warmth",
+        "Clean water",
+        "Expensive jewellery"
+      ],
+      "correct": "Expensive jewellery",
+      "answer_letter": "D"
+    },
+    {
+      "number": 13,
+      "stem": "In Pre-Technical Studies, what is a entrepreneurship?",
+      "options": [
+        "Process of identifying opportunities and creating value",
+        "Only a government tax",
+        "A drawing line",
+        "A type of hammer"
+      ],
+      "correct": "Process of identifying opportunities and creating value",
+      "answer_letter": "A"
+    },
+    {
+      "number": 14,
+      "stem": "Which statement describes Entrepreneurship?",
+      "options": [
+        "Need",
+        "Entrepreneur",
+        "Process of identifying opportunities and creating value",
+        "Innovation"
+      ],
+      "correct": "Process of identifying opportunities and creating value",
+      "answer_letter": "C"
+    },
+    {
+      "number": 15,
+      "stem": "In Pre-Technical Studies, what is a entrepreneur?",
+      "options": [
+        "Person who starts and manages a venture",
+        "A drawing line",
+        "A type of hammer",
+        "Only a government tax"
+      ],
+      "correct": "Person who starts and manages a venture",
+      "answer_letter": "A"
+    },
+    {
+      "number": 16,
+      "stem": "Which statement describes Entrepreneur?",
+      "options": [
+        "Entrepreneurship",
+        "Innovation",
+        "Person who starts and manages a venture",
+        "Need"
+      ],
+      "correct": "Person who starts and manages a venture",
+      "answer_letter": "C"
+    },
+    {
+      "number": 17,
+      "stem": "In Pre-Technical Studies, what is a innovation?",
+      "options": [
+        "Introducing new or improved ideas",
+        "A drawing line",
+        "A type of hammer",
+        "Only a government tax"
+      ],
+      "correct": "Introducing new or improved ideas",
+      "answer_letter": "A"
+    },
+    {
+      "number": 18,
+      "stem": "Which statement describes Innovation?",
+      "options": [
+        "Entrepreneur",
+        "Introducing new or improved ideas",
+        "Entrepreneurship",
+        "Need"
+      ],
+      "correct": "Introducing new or improved ideas",
+      "answer_letter": "B"
+    },
+    {
+      "number": 19,
+      "stem": "In Pre-Technical Studies, what is a need?",
+      "options": [
+        "Essential for survival",
+        "A drawing line",
+        "A type of hammer",
+        "Only a government tax"
+      ],
+      "correct": "Essential for survival",
+      "answer_letter": "A"
+    },
+    {
+      "number": 20,
+      "stem": "Which statement describes Need?",
+      "options": [
+        "Essential for survival",
+        "Entrepreneur",
+        "Innovation",
+        "Entrepreneurship"
+      ],
+      "correct": "Essential for survival",
+      "answer_letter": "A"
+    },
+    {
+      "number": 21,
+      "stem": "In Pre-Technical Studies, what is a want?",
+      "options": [
+        "Desired but not essential",
+        "A drawing line",
+        "A type of hammer",
+        "Only a government tax"
+      ],
+      "correct": "Desired but not essential",
+      "answer_letter": "A"
+    },
+    {
+      "number": 22,
+      "stem": "Which statement describes Want?",
+      "options": [
+        "Desired but not essential",
+        "Entrepreneur",
+        "Innovation",
+        "Entrepreneurship"
+      ],
+      "correct": "Desired but not essential",
+      "answer_letter": "A"
+    },
+    {
+      "number": 23,
+      "stem": "Which is a need?",
+      "options": [
+        "Food",
+        "Latest gaming console",
+        "Designer shoes",
+        "Luxury car"
+      ],
+      "correct": "Food",
+      "answer_letter": "A"
+    },
+    {
+      "number": 24,
+      "stem": "Which is a want?",
+      "options": [
+        "Clothing for warmth",
+        "Expensive jewellery",
+        "Basic shelter",
+        "Clean water"
+      ],
+      "correct": "Expensive jewellery",
+      "answer_letter": "B"
+    },
+    {
+      "number": 25,
+      "stem": "During a practical lesson, what is a entrepreneurship?",
+      "options": [
+        "Only a government tax",
+        "A drawing line",
+        "Process of identifying opportunities and creating value",
+        "A type of hammer"
+      ],
+      "correct": "Process of identifying opportunities and creating value",
+      "answer_letter": "C"
+    },
+    {
+      "number": 26,
+      "stem": "During a practical lesson, what is a entrepreneurship — which option is LEAST appropriate?",
+      "options": [
+        "Only a government tax",
+        "Process of identifying opportunities and creating value",
+        "A type of hammer",
+        "A drawing line"
+      ],
+      "correct": "Only a government tax",
+      "answer_letter": "A"
+    },
+    {
+      "number": 27,
+      "stem": "Which statement describes Entrepreneurship?",
+      "options": [
+        "Need",
+        "Innovation",
+        "Process of identifying opportunities and creating value",
+        "Entrepreneur"
+      ],
+      "correct": "Process of identifying opportunities and creating value",
+      "answer_letter": "C"
+    },
+    {
+      "number": 28,
+      "stem": "Which statement describes Entrepreneurship — which option is LEAST appropriate?",
+      "options": [
+        "Innovation",
+        "Entrepreneur",
+        "Process of identifying opportunities and creating value",
+        "Need"
+      ],
+      "correct": "Innovation",
+      "answer_letter": "A"
+    },
+    {
+      "number": 29,
+      "stem": "During a practical lesson, what is a entrepreneur?",
+      "options": [
+        "Only a government tax",
+        "A type of hammer",
+        "A drawing line",
+        "Person who starts and manages a venture"
+      ],
+      "correct": "Person who starts and manages a venture",
+      "answer_letter": "D"
+    },
+    {
+      "number": 30,
+      "stem": "During a practical lesson, what is a entrepreneur — which option is LEAST appropriate?",
+      "options": [
+        "A type of hammer",
+        "Only a government tax",
+        "A drawing line",
+        "Person who starts and manages a venture"
+      ],
+      "correct": "Only a government tax",
+      "answer_letter": "B"
+    },
+    {
+      "number": 31,
+      "stem": "Which statement describes Entrepreneur?",
+      "options": [
+        "Innovation",
+        "Person who starts and manages a venture",
+        "Entrepreneurship",
+        "Need"
+      ],
+      "correct": "Person who starts and manages a venture",
+      "answer_letter": "B"
+    },
+    {
+      "number": 32,
+      "stem": "Which statement describes Entrepreneur — which option is LEAST appropriate?",
+      "options": [
+        "Need",
+        "Person who starts and manages a venture",
+        "Entrepreneurship",
+        "Innovation"
+      ],
+      "correct": "Innovation",
+      "answer_letter": "D"
+    },
+    {
+      "number": 33,
+      "stem": "During a practical lesson, what is a innovation?",
+      "options": [
+        "Only a government tax",
+        "Introducing new or improved ideas",
+        "A type of hammer",
+        "A drawing line"
+      ],
+      "correct": "Introducing new or improved ideas",
+      "answer_letter": "B"
+    },
+    {
+      "number": 34,
+      "stem": "During a practical lesson, what is a innovation — which option is LEAST appropriate?",
+      "options": [
+        "A drawing line",
+        "Introducing new or improved ideas",
+        "Only a government tax",
+        "A type of hammer"
+      ],
+      "correct": "A type of hammer",
+      "answer_letter": "D"
+    },
+    {
+      "number": 35,
+      "stem": "Which statement describes Innovation?",
+      "options": [
+        "Introducing new or improved ideas",
+        "Need",
+        "Entrepreneur",
+        "Entrepreneurship"
+      ],
+      "correct": "Introducing new or improved ideas",
+      "answer_letter": "A"
+    },
+    {
+      "number": 36,
+      "stem": "Which statement describes Innovation — which option is LEAST appropriate?",
+      "options": [
+        "Entrepreneur",
+        "Introducing new or improved ideas",
+        "Entrepreneurship",
+        "Need"
+      ],
+      "correct": "Need",
+      "answer_letter": "D"
+    },
+    {
+      "number": 37,
+      "stem": "During a practical lesson, what is a need?",
+      "options": [
+        "Only a government tax",
+        "Essential for survival",
+        "A type of hammer",
+        "A drawing line"
+      ],
+      "correct": "Essential for survival",
+      "answer_letter": "B"
+    },
+    {
+      "number": 38,
+      "stem": "During a practical lesson, what is a need — which option is LEAST appropriate?",
+      "options": [
+        "A type of hammer",
+        "Essential for survival",
+        "Only a government tax",
+        "A drawing line"
+      ],
+      "correct": "Only a government tax",
+      "answer_letter": "C"
+    },
+    {
+      "number": 39,
+      "stem": "Which statement describes Need?",
+      "options": [
+        "Entrepreneurship",
+        "Entrepreneur",
+        "Essential for survival",
+        "Innovation"
+      ],
+      "correct": "Essential for survival",
+      "answer_letter": "C"
+    },
+    {
+      "number": 40,
+      "stem": "Which statement describes Need — which option is LEAST appropriate?",
+      "options": [
+        "Entrepreneur",
+        "Essential for survival",
+        "Innovation",
+        "Entrepreneurship"
+      ],
+      "correct": "Entrepreneur",
+      "answer_letter": "A"
+    },
+    {
+      "number": 41,
+      "stem": "During a practical lesson, what is a want?",
+      "options": [
+        "Only a government tax",
+        "Desired but not essential",
+        "A type of hammer",
+        "A drawing line"
+      ],
+      "correct": "Desired but not essential",
+      "answer_letter": "B"
+    },
+    {
+      "number": 42,
+      "stem": "During a practical lesson, what is a want — which option is LEAST appropriate?",
+      "options": [
+        "Only a government tax",
+        "A drawing line",
+        "A type of hammer",
+        "Desired but not essential"
+      ],
+      "correct": "Only a government tax",
+      "answer_letter": "A"
+    },
+    {
+      "number": 43,
+      "stem": "Which statement describes Want?",
+      "options": [
+        "Entrepreneur",
+        "Desired but not essential",
+        "Innovation",
+        "Entrepreneurship"
+      ],
+      "correct": "Desired but not essential",
+      "answer_letter": "B"
+    },
+    {
+      "number": 44,
+      "stem": "Which statement describes Want — which option is LEAST appropriate?",
+      "options": [
+        "Desired but not essential",
+        "Entrepreneurship",
+        "Innovation",
+        "Entrepreneur"
+      ],
+      "correct": "Entrepreneur",
+      "answer_letter": "D"
+    },
+    {
+      "number": 45,
+      "stem": "Which is a need?",
+      "options": [
+        "Luxury car",
+        "Designer shoes",
+        "Latest gaming console",
+        "Food"
+      ],
+      "correct": "Food",
+      "answer_letter": "D"
+    },
+    {
+      "number": 46,
+      "stem": "Which is a need — which option is LEAST appropriate?",
+      "options": [
+        "Latest gaming console",
+        "Food",
+        "Luxury car",
+        "Designer shoes"
+      ],
+      "correct": "Latest gaming console",
+      "answer_letter": "A"
+    },
+    {
+      "number": 47,
+      "stem": "Which is a want?",
+      "options": [
+        "Expensive jewellery",
+        "Clean water",
+        "Basic shelter",
+        "Clothing for warmth"
+      ],
+      "correct": "Expensive jewellery",
+      "answer_letter": "A"
+    },
+    {
+      "number": 48,
+      "stem": "Which is a want — which option is LEAST appropriate?",
+      "options": [
+        "Basic shelter",
+        "Clothing for warmth",
+        "Expensive jewellery",
+        "Clean water"
+      ],
+      "correct": "Clean water",
+      "answer_letter": "D"
+    },
+    {
+      "number": 49,
+      "stem": "According to CBC expectations, what is a entrepreneurship?",
+      "options": [
+        "Process of identifying opportunities and creating value",
+        "A type of hammer",
+        "Only a government tax",
+        "A drawing line"
+      ],
+      "correct": "Process of identifying opportunities and creating value",
+      "answer_letter": "A"
+    },
+    {
+      "number": 50,
+      "stem": "Which statement describes Entrepreneurship?",
+      "options": [
+        "Need",
+        "Entrepreneur",
+        "Innovation",
+        "Process of identifying opportunities and creating value"
+      ],
+      "correct": "Process of identifying opportunities and creating value",
+      "answer_letter": "D"
+    },
+    {
+      "number": 51,
+      "stem": "According to CBC expectations, what is a entrepreneur?",
+      "options": [
+        "Only a government tax",
+        "A type of hammer",
+        "Person who starts and manages a venture",
+        "A drawing line"
+      ],
+      "correct": "Person who starts and manages a venture",
+      "answer_letter": "C"
+    },
+    {
+      "number": 52,
+      "stem": "Which statement describes Entrepreneur?",
+      "options": [
+        "Innovation",
+        "Person who starts and manages a venture",
+        "Need",
+        "Entrepreneurship"
+      ],
+      "correct": "Person who starts and manages a venture",
+      "answer_letter": "B"
+    },
+    {
+      "number": 53,
+      "stem": "According to CBC expectations, what is a innovation?",
+      "options": [
+        "A type of hammer",
+        "Only a government tax",
+        "Introducing new or improved ideas",
+        "A drawing line"
+      ],
+      "correct": "Introducing new or improved ideas",
+      "answer_letter": "C"
+    },
+    {
+      "number": 54,
+      "stem": "Which statement describes Innovation?",
+      "options": [
+        "Introducing new or improved ideas",
+        "Entrepreneur",
+        "Need",
+        "Entrepreneurship"
+      ],
+      "correct": "Introducing new or improved ideas",
+      "answer_letter": "A"
+    },
+    {
+      "number": 55,
+      "stem": "According to CBC expectations, what is a need?",
+      "options": [
+        "Essential for survival",
+        "A type of hammer",
+        "Only a government tax",
+        "A drawing line"
+      ],
+      "correct": "Essential for survival",
+      "answer_letter": "A"
+    },
+    {
+      "number": 56,
+      "stem": "Which statement describes Need?",
+      "options": [
+        "Entrepreneur",
+        "Essential for survival",
+        "Innovation",
+        "Entrepreneurship"
+      ],
+      "correct": "Essential for survival",
+      "answer_letter": "B"
+    },
+    {
+      "number": 57,
+      "stem": "According to CBC expectations, what is a want?",
+      "options": [
+        "A drawing line",
+        "Only a government tax",
+        "Desired but not essential",
+        "A type of hammer"
+      ],
+      "correct": "Desired but not essential",
+      "answer_letter": "C"
+    },
+    {
+      "number": 58,
+      "stem": "Which statement describes Want?",
+      "options": [
+        "Entrepreneur",
+        "Entrepreneurship",
+        "Desired but not essential",
+        "Innovation"
+      ],
+      "correct": "Desired but not essential",
+      "answer_letter": "C"
+    },
+    {
+      "number": 59,
+      "stem": "Which is a need?",
+      "options": [
+        "Designer shoes",
+        "Luxury car",
+        "Food",
+        "Latest gaming console"
+      ],
+      "correct": "Food",
+      "answer_letter": "C"
+    },
+    {
+      "number": 60,
+      "stem": "Which is a want?",
+      "options": [
+        "Clothing for warmth",
+        "Clean water",
+        "Expensive jewellery",
+        "Basic shelter"
+      ],
+      "correct": "Expensive jewellery",
+      "answer_letter": "C"
+    },
+    {
+      "number": 61,
+      "stem": "Which statement is correct? what is a entrepreneurship?",
+      "options": [
+        "A drawing line",
+        "Only a government tax",
+        "A type of hammer",
+        "Process of identifying opportunities and creating value"
+      ],
+      "correct": "Process of identifying opportunities and creating value",
+      "answer_letter": "D"
+    },
+    {
+      "number": 62,
+      "stem": "Which statement describes Entrepreneurship?",
+      "options": [
+        "Entrepreneur",
+        "Process of identifying opportunities and creating value",
+        "Need",
+        "Innovation"
+      ],
+      "correct": "Process of identifying opportunities and creating value",
+      "answer_letter": "B"
+    },
+    {
+      "number": 63,
+      "stem": "Which statement is correct? what is a entrepreneur?",
+      "options": [
+        "A drawing line",
+        "A type of hammer",
+        "Only a government tax",
+        "Person who starts and manages a venture"
+      ],
+      "correct": "Person who starts and manages a venture",
+      "answer_letter": "D"
+    },
+    {
+      "number": 64,
+      "stem": "Which statement describes Entrepreneur?",
+      "options": [
+        "Need",
+        "Entrepreneurship",
+        "Innovation",
+        "Person who starts and manages a venture"
+      ],
+      "correct": "Person who starts and manages a venture",
+      "answer_letter": "D"
+    },
+    {
+      "number": 65,
+      "stem": "Which statement is correct? what is a innovation?",
+      "options": [
+        "Only a government tax",
+        "A type of hammer",
+        "A drawing line",
+        "Introducing new or improved ideas"
+      ],
+      "correct": "Introducing new or improved ideas",
+      "answer_letter": "D"
+    },
+    {
+      "number": 66,
+      "stem": "Which statement describes Innovation?",
+      "options": [
+        "Entrepreneurship",
+        "Need",
+        "Entrepreneur",
+        "Introducing new or improved ideas"
+      ],
+      "correct": "Introducing new or improved ideas",
+      "answer_letter": "D"
+    },
+    {
+      "number": 67,
+      "stem": "Which statement is correct? what is a need?",
+      "options": [
+        "A type of hammer",
+        "Only a government tax",
+        "A drawing line",
+        "Essential for survival"
+      ],
+      "correct": "Essential for survival",
+      "answer_letter": "D"
+    },
+    {
+      "number": 68,
+      "stem": "Which statement describes Need?",
+      "options": [
+        "Innovation",
+        "Entrepreneurship",
+        "Entrepreneur",
+        "Essential for survival"
+      ],
+      "correct": "Essential for survival",
+      "answer_letter": "D"
+    },
+    {
+      "number": 69,
+      "stem": "Which statement is correct? what is a want?",
+      "options": [
+        "Desired but not essential",
+        "A type of hammer",
+        "Only a government tax",
+        "A drawing line"
+      ],
+      "correct": "Desired but not essential",
+      "answer_letter": "A"
+    },
+    {
+      "number": 70,
+      "stem": "Which statement describes Want?",
+      "options": [
+        "Innovation",
+        "Desired but not essential",
+        "Entrepreneur",
+        "Entrepreneurship"
+      ],
+      "correct": "Desired but not essential",
+      "answer_letter": "B"
+    },
+    {
+      "number": 71,
+      "stem": "Which is a need?",
+      "options": [
+        "Luxury car",
+        "Latest gaming console",
+        "Designer shoes",
+        "Food"
+      ],
+      "correct": "Food",
+      "answer_letter": "D"
+    },
+    {
+      "number": 72,
+      "stem": "Which is a want?",
+      "options": [
+        "Clothing for warmth",
+        "Expensive jewellery",
+        "Clean water",
+        "Basic shelter"
+      ],
+      "correct": "Expensive jewellery",
+      "answer_letter": "B"
+    },
+    {
+      "number": 73,
+      "stem": "what is a entrepreneurship?",
+      "options": [
+        "A type of hammer",
+        "Process of identifying opportunities and creating value",
+        "A drawing line",
+        "Only a government tax"
+      ],
+      "correct": "Process of identifying opportunities and creating value",
+      "answer_letter": "B"
+    },
+    {
+      "number": 74,
+      "stem": "what is a entrepreneurship — which option is LEAST appropriate?",
+      "options": [
+        "A type of hammer",
+        "Process of identifying opportunities and creating value",
+        "Only a government tax",
+        "A drawing line"
+      ],
+      "correct": "A type of hammer",
+      "answer_letter": "A"
+    },
+    {
+      "number": 75,
+      "stem": "Which statement describes Entrepreneurship?",
+      "options": [
+        "Entrepreneur",
+        "Need",
+        "Innovation",
+        "Process of identifying opportunities and creating value"
+      ],
+      "correct": "Process of identifying opportunities and creating value",
+      "answer_letter": "D"
+    },
+    {
+      "number": 76,
+      "stem": "what is a entrepreneur?",
+      "options": [
+        "Person who starts and manages a venture",
+        "Only a government tax",
+        "A type of hammer",
+        "A drawing line"
+      ],
+      "correct": "Person who starts and manages a venture",
+      "answer_letter": "A"
+    },
+    {
+      "number": 77,
+      "stem": "what is a entrepreneur — which option is LEAST appropriate?",
+      "options": [
+        "Only a government tax",
+        "A drawing line",
+        "A type of hammer",
+        "Person who starts and manages a venture"
+      ],
+      "correct": "A drawing line",
+      "answer_letter": "B"
+    },
+    {
+      "number": 78,
+      "stem": "Which statement describes Entrepreneur?",
+      "options": [
+        "Entrepreneurship",
+        "Person who starts and manages a venture",
+        "Need",
+        "Innovation"
+      ],
+      "correct": "Person who starts and manages a venture",
+      "answer_letter": "B"
+    },
+    {
+      "number": 79,
+      "stem": "Which statement describes Entrepreneur — which option is LEAST appropriate?",
+      "options": [
+        "Innovation",
+        "Person who starts and manages a venture",
+        "Need",
+        "Entrepreneurship"
+      ],
+      "correct": "Entrepreneurship",
+      "answer_letter": "D"
+    },
+    {
+      "number": 80,
+      "stem": "what is a innovation?",
+      "options": [
+        "Only a government tax",
+        "A drawing line",
+        "Introducing new or improved ideas",
+        "A type of hammer"
+      ],
+      "correct": "Introducing new or improved ideas",
+      "answer_letter": "C"
+    }
+  ],
+  "section_b": [
+    {
+      "number": 1,
+      "stem": "Define entrepreneurship. (2 marks)",
+      "marks": 2,
+      "model_answer": "Identifying opportunities and organizing resources to create goods or services."
+    },
+    {
+      "number": 2,
+      "stem": "Give two characteristics of an entrepreneur. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Risk taker\nb. Creative\nc. Persistent"
+    },
+    {
+      "number": 3,
+      "stem": "Differentiate between a need and a want. (2 marks)",
+      "marks": 2,
+      "model_answer": "Need is essential; want is optional desire."
+    },
+    {
+      "number": 4,
+      "stem": "Explain key concepts in 5.1 Introduction to Entrepreneurship. (3 marks)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 5,
+      "stem": "List three facts learners should know about 5.1 Introduction to Entrepreneurship. (3 marks)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 6,
+      "stem": "Describe one practical activity for 5.1 Introduction to Entrepreneurship. (2 marks)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 7,
+      "stem": "State two assessment strategies for 5.1 Introduction to Entrepreneurship. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 8,
+      "stem": "Give two real-life applications of 5.1 Introduction to Entrepreneurship. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 9,
+      "stem": "Outline two safety practices related to 5.1 Introduction to Entrepreneurship. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 10,
+      "stem": "Define entrepreneurship. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "Identifying opportunities and organizing resources to create goods or services."
+    },
+    {
+      "number": 11,
+      "stem": "Give two characteristics of an entrepreneur. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Risk taker\nb. Creative\nc. Persistent"
+    },
+    {
+      "number": 12,
+      "stem": "Differentiate between a need and a want. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "Need is essential; want is optional desire."
+    },
+    {
+      "number": 13,
+      "stem": "Explain key concepts in 5.1 Introduction to Entrepreneurship. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 14,
+      "stem": "List three facts learners should know about 5.1 Introduction to Entrepreneurship. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 15,
+      "stem": "Describe one practical activity for 5.1 Introduction to Entrepreneurship. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 16,
+      "stem": "State two assessment strategies for 5.1 Introduction to Entrepreneurship. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 17,
+      "stem": "Give two real-life applications of 5.1 Introduction to Entrepreneurship. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 18,
+      "stem": "Outline two safety practices related to 5.1 Introduction to Entrepreneurship. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 19,
+      "stem": "Define entrepreneurship. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "Identifying opportunities and organizing resources to create goods or services."
+    },
+    {
+      "number": 20,
+      "stem": "Give two characteristics of an entrepreneur. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Risk taker\nb. Creative\nc. Persistent"
+    },
+    {
+      "number": 21,
+      "stem": "Differentiate between a need and a want. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "Need is essential; want is optional desire."
+    },
+    {
+      "number": 22,
+      "stem": "Explain key concepts in 5.1 Introduction to Entrepreneurship. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 23,
+      "stem": "List three facts learners should know about 5.1 Introduction to Entrepreneurship. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 24,
+      "stem": "Describe one practical activity for 5.1 Introduction to Entrepreneurship. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 25,
+      "stem": "State two assessment strategies for 5.1 Introduction to Entrepreneurship. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 26,
+      "stem": "Give two real-life applications of 5.1 Introduction to Entrepreneurship. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 27,
+      "stem": "Outline two safety practices related to 5.1 Introduction to Entrepreneurship. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 28,
+      "stem": "Define entrepreneurship. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "Identifying opportunities and organizing resources to create goods or services."
+    },
+    {
+      "number": 29,
+      "stem": "Give two characteristics of an entrepreneur. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Risk taker\nb. Creative\nc. Persistent"
+    },
+    {
+      "number": 30,
+      "stem": "Differentiate between a need and a want. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "Need is essential; want is optional desire."
+    },
+    {
+      "number": 31,
+      "stem": "Explain key concepts in 5.1 Introduction to Entrepreneurship. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 32,
+      "stem": "List three facts learners should know about 5.1 Introduction to Entrepreneurship. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 33,
+      "stem": "Describe one practical activity for 5.1 Introduction to Entrepreneurship. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 34,
+      "stem": "State two assessment strategies for 5.1 Introduction to Entrepreneurship. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 35,
+      "stem": "Give two real-life applications of 5.1 Introduction to Entrepreneurship. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 36,
+      "stem": "Outline two safety practices related to 5.1 Introduction to Entrepreneurship. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 37,
+      "stem": "Define entrepreneurship. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "Identifying opportunities and organizing resources to create goods or services."
+    },
+    {
+      "number": 38,
+      "stem": "Give two characteristics of an entrepreneur. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Risk taker\nb. Creative\nc. Persistent"
+    },
+    {
+      "number": 39,
+      "stem": "Differentiate between a need and a want. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "Need is essential; want is optional desire."
+    },
+    {
+      "number": 40,
+      "stem": "Explain key concepts in 5.1 Introduction to Entrepreneurship. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 41,
+      "stem": "List three facts learners should know about 5.1 Introduction to Entrepreneurship. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 42,
+      "stem": "Describe one practical activity for 5.1 Introduction to Entrepreneurship. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 43,
+      "stem": "State two assessment strategies for 5.1 Introduction to Entrepreneurship. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 44,
+      "stem": "Give two real-life applications of 5.1 Introduction to Entrepreneurship. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 45,
+      "stem": "Outline two safety practices related to 5.1 Introduction to Entrepreneurship. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    }
+  ]
+}

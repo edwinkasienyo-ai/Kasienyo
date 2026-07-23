@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="100" viewBox="0 0 420 100">
+  <rect width="420" height="100" fill="#fff" stroke="#111" stroke-width="1"/>
+  <g transform="translate(55,50)"><rect x="-40" y="-28" width="80" height="56" fill="#fef3c7" stroke="#111"/><text y="38" text-anchor="middle" font-size="11" font-weight="700">A</text><text y="4" text-anchor="middle" font-size="9">Wrench</text></g>
+  <g transform="translate(155,50)"><rect x="-40" y="-28" width="80" height="56" fill="#dcfce7" stroke="#111"/><text y="38" text-anchor="middle" font-size="11" font-weight="700">B</text><text y="4" text-anchor="middle" font-size="9">Screwdriver</text></g>
+  <g transform="translate(255,50)"><rect x="-40" y="-28" width="80" height="56" fill="#fee2e2" stroke="#111"/><text y="38" text-anchor="middle" font-size="11" font-weight="700">C</text><text y="4" text-anchor="middle" font-size="9">Pliers</text></g>
+  <g transform="translate(355,50)"><rect x="-40" y="-28" width="80" height="56" fill="#e0e7ff" stroke="#111"/><text y="38" text-anchor="middle" font-size="11" font-weight="700">D</text><text y="4" text-anchor="middle" font-size="9">Hammer</text></g>
+</svg>

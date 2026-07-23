@@ -1,0 +1,256 @@
+/* AI Auto Timetable — bright, high-contrast panels */
+.ex-ai-tt-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ex-ai-tt-hero {
+  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 45%, #0369a1 100%);
+  color: #fff;
+  border-radius: 14px;
+  padding: 1.1rem 1.25rem;
+  box-shadow: 0 8px 24px rgba(2, 132, 199, 0.35);
+}
+
+.ex-ai-tt-hero h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.ex-ai-tt-hero p {
+  margin: 0;
+  opacity: 0.95;
+  font-size: 0.9rem;
+}
+
+.ex-ai-tt-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 1100px) {
+  .ex-ai-tt-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ex-ai-tt-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.ex-ai-tt-step {
+  background: #fff;
+  border: 1px solid rgba(14, 165, 233, 0.25);
+  border-radius: 10px;
+  padding: 0.65rem 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #0c4a6e;
+}
+
+.ex-ai-tt-step span {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #64748b;
+  margin-top: 0.2rem;
+}
+
+.ex-ai-tt-preview-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+}
+
+.ex-ai-tt-preview-table th,
+.ex-ai-tt-preview-table td {
+  border: 1px solid #cbd5e1;
+  padding: 6px 8px;
+  text-align: left;
+}
+
+.ex-ai-tt-preview-table th {
+  background: #e0f2fe;
+}
+
+.ex-ai-tt-card {
+  border-radius: 12px;
+  padding: 1rem 1.1rem;
+  border: 2px solid transparent;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+}
+
+.ex-ai-tt-card--batches {
+  background: linear-gradient(180deg, #fff7ed 0%, #ffedd5 100%);
+  border-color: #fb923c;
+}
+
+.ex-ai-tt-card--invigilators {
+  background: linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%);
+  border-color: #10b981;
+}
+
+.ex-ai-tt-card--supervisors {
+  background: linear-gradient(180deg, #f5f3ff 0%, #ede9fe 100%);
+  border-color: #8b5cf6;
+}
+
+.ex-ai-tt-card--preview {
+  background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%);
+  border-color: #0ea5e9;
+}
+
+.ex-ai-tt-card h4 {
+  margin: 0 0 0.65rem;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.ex-ai-tt-card--batches h4 { color: #c2410c; }
+.ex-ai-tt-card--invigilators h4 { color: #047857; }
+.ex-ai-tt-card--supervisors h4 { color: #6d28d9; }
+.ex-ai-tt-card--preview h4 { color: #0369a1; }
+
+.ex-ai-tt-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  max-height: 220px;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.ex-ai-tt-check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.55rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #1e293b;
+  cursor: pointer;
+}
+
+.ex-ai-tt-check:hover {
+  background: #fff;
+  border-color: #0ea5e9;
+}
+
+.ex-ai-tt-check input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: #0284c7;
+}
+
+.ex-ai-tt-check--all {
+  background: #0284c7;
+  color: #fff;
+  border-color: #0369a1;
+}
+
+.ex-ai-tt-check--all:hover {
+  background: #0369a1;
+}
+
+.ex-ai-tt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+}
+
+.ex-ai-tt-generate-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.65rem 1.2rem;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.92rem;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(217, 119, 6, 0.4);
+}
+
+.ex-ai-tt-generate-btn:hover:not(:disabled) {
+  filter: brightness(1.05);
+}
+
+.ex-ai-tt-generate-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ex-ai-tt-note {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #475569;
+  font-weight: 600;
+}
+
+.ex-ai-tt-badge {
+  display: inline-block;
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.ex-ai-tt-badge--class {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.ex-ai-tt-result-row {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(14, 165, 233, 0.2);
+  font-size: 0.86rem;
+}
+
+/* Lesson Allocation & Timetable hub — vivid shells */
+.la-allocation-shell--vivid {
+  background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%) !important;
+  border: 2px solid #10b981 !important;
+}
+
+.tt-ai-shell--vivid {
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  border: 2px solid #3b82f6;
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.tt-ai-shell--vivid h3 {
+  color: #1d4ed8;
+}
+
+.la-allocation-matrix-wrap {
+  border: 2px solid #0ea5e9;
+  border-radius: 10px;
+  overflow: auto;
+}
+
+.la-allocation-matrix th {
+  background: #0284c7 !important;
+  color: #fff !important;
+}
+
+.la-allocation-matrix .la-matrix-teacher {
+  background: #f0f9ff !important;
+  color: #0c4a6e !important;
+  font-weight: 700;
+}

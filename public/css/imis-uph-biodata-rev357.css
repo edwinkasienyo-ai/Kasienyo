@@ -1,0 +1,148 @@
+/* Users Profile — biodata list single-line rows (rev357) */
+.imis-uph-subnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.5rem;
+}
+.imis-uph-subnav--inline {
+  align-items: stretch;
+  flex-wrap: nowrap;
+  gap: 0;
+  margin-bottom: 0.65rem;
+  border: 1px solid rgba(202, 138, 4, 0.35);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+}
+.imis-uph-subnav--tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.imis-uph-subnav-btn {
+  font-size: 0.72rem;
+  padding: 0.45rem 0.55rem;
+  border: none;
+  border-radius: 0;
+  background: #fff;
+  color: #1e3a5f;
+  cursor: pointer;
+}
+.imis-uph-subnav-btn + .imis-uph-subnav-btn {
+  border-left: 1px solid rgba(202, 138, 4, 0.35);
+}
+.imis-uph-subnav-btn--tab {
+  width: 100%;
+  text-align: center;
+}
+.imis-uph-subnav-btn.is-active {
+  background: linear-gradient(180deg, #fef9c3, #fde68a);
+  font-weight: 700;
+}
+.imis-uph-subnav-btn.is-loading {
+  opacity: 0.65;
+  pointer-events: none;
+  cursor: wait;
+}
+.imis-uph-shell--tabbed .imis-uph-panel {
+  margin-top: 0.35rem;
+}
+.imis-uph-shell--tabbed .imis-uph-panel-title {
+  margin-top: 0;
+}
+.imis-uph-panel-title {
+  margin: 0.25rem 0 0.45rem;
+  font-size: 0.95rem;
+}
+.imis-uph-biodata-wrap {
+  margin-top: 0.35rem;
+}
+.imis-uph-biodata-search {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0.35rem 0 0.5rem;
+  max-width: none;
+}
+.imis-uph-biodata-search label {
+  flex: 0 0 auto;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: none;
+  color: #0f3860;
+  margin: 0;
+}
+.imis-uph-biodata-search input {
+  flex: 0 1 220px;
+  width: 220px;
+  max-width: 42vw;
+  min-height: 28px;
+  padding: 0.28rem 0.45rem;
+  border: 1px solid rgba(201, 162, 39, 0.35);
+  border-radius: 6px;
+  font-size: 0.78rem;
+}
+.imis-uph-biodata-search .ax-btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.imis-uph-biodata-line {
+  display: grid;
+  align-items: center;
+  gap: 0.35rem 0.45rem;
+  padding: 4px 6px;
+  border: 1px solid rgba(201, 162, 39, 0.35);
+  border-radius: 5px;
+  background: linear-gradient(90deg, rgba(255, 248, 220, 0.65), #fff);
+  font-size: 10px;
+  margin-bottom: 3px;
+  color: #1e293b;
+}
+.imis-uph-biodata-head {
+  font-weight: 700;
+  color: #0f3860;
+  text-transform: uppercase;
+  font-size: 8px;
+  border-bottom: 1px solid rgba(201, 162, 39, 0.45);
+  margin-bottom: 4px;
+  background: linear-gradient(90deg, #fef9c3, #fde68a);
+  border-radius: 5px 5px 0 0;
+}
+.imis-uph-biodata-line > span:not(.imis-uph-biodata-actions) {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.imis-uph-bio-primary-col {
+  color: #0f3860;
+  font-weight: 700;
+}
+.imis-uph-bio-status-col {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: nowrap;
+  font-weight: 800;
+  text-align: center;
+}
+.imis-uph-biodata-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.1rem;
+  flex: 0 0 auto;
+  min-width: 240px;
+  overflow-x: auto;
+}
+.imis-uph-biodata-actions .imis-uph-bio-actions {
+  flex-wrap: nowrap;
+}
+.imis-uph-bio-yes {
+  color: #166534;
+  font-weight: 700;
+}
+.imis-uph-bio-no {
+  color: #b45309;
+  font-weight: 600;
+}

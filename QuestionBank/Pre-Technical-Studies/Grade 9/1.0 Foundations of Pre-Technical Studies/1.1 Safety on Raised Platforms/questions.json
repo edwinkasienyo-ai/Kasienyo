@@ -1,0 +1,1242 @@
+{
+  "grade": "Grade 9",
+  "strand": "1.0 Foundations of Pre-Technical Studies",
+  "sub_strand": "1.1 Safety on Raised Platforms",
+  "learning_area": "Pre-Technical Studies",
+  "section_a_count": 80,
+  "section_b_count": 45,
+  "section_a": [
+    {
+      "number": 1,
+      "stem": "On raised platforms learners should:",
+      "options": [
+        "Use guard rails and non-slip surfaces",
+        "Jump off",
+        "Run",
+        "Overload beyond limit"
+      ],
+      "correct": "Use guard rails and non-slip surfaces",
+      "answer_letter": "A"
+    },
+    {
+      "number": 2,
+      "stem": "A safety harness is used when:",
+      "options": [
+        "Drawing only",
+        "Working at height",
+        "Cooking only",
+        "Sleeping"
+      ],
+      "correct": "Working at height",
+      "answer_letter": "B"
+    },
+    {
+      "number": 3,
+      "stem": "In Pre-Technical Studies, on raised platforms learners should:",
+      "options": [
+        "Overload beyond limit",
+        "Use guard rails and non-slip surfaces",
+        "Jump off",
+        "Run"
+      ],
+      "correct": "Use guard rails and non-slip surfaces",
+      "answer_letter": "B"
+    },
+    {
+      "number": 4,
+      "stem": "In Pre-Technical Studies, a safety harness is used when:",
+      "options": [
+        "Sleeping",
+        "Working at height",
+        "Cooking only",
+        "Drawing only"
+      ],
+      "correct": "Working at height",
+      "answer_letter": "B"
+    },
+    {
+      "number": 5,
+      "stem": "During a practical lesson, on raised platforms learners should:",
+      "options": [
+        "Use guard rails and non-slip surfaces",
+        "Overload beyond limit",
+        "Run",
+        "Jump off"
+      ],
+      "correct": "Use guard rails and non-slip surfaces",
+      "answer_letter": "A"
+    },
+    {
+      "number": 6,
+      "stem": "During a practical lesson, on raised platforms learners should:",
+      "options": [
+        "Run",
+        "Use guard rails and non-slip surfaces",
+        "Jump off",
+        "Overload beyond limit"
+      ],
+      "correct": "Overload beyond limit",
+      "answer_letter": "D"
+    },
+    {
+      "number": 7,
+      "stem": "During a practical lesson, a safety harness is used when:",
+      "options": [
+        "Sleeping",
+        "Working at height",
+        "Cooking only",
+        "Drawing only"
+      ],
+      "correct": "Working at height",
+      "answer_letter": "B"
+    },
+    {
+      "number": 8,
+      "stem": "During a practical lesson, a safety harness is used when:",
+      "options": [
+        "Cooking only",
+        "Working at height",
+        "Sleeping",
+        "Drawing only"
+      ],
+      "correct": "Sleeping",
+      "answer_letter": "C"
+    },
+    {
+      "number": 9,
+      "stem": "According to CBC expectations, on raised platforms learners should:",
+      "options": [
+        "Jump off",
+        "Use guard rails and non-slip surfaces",
+        "Overload beyond limit",
+        "Run"
+      ],
+      "correct": "Use guard rails and non-slip surfaces",
+      "answer_letter": "B"
+    },
+    {
+      "number": 10,
+      "stem": "According to CBC expectations, a safety harness is used when:",
+      "options": [
+        "Cooking only",
+        "Drawing only",
+        "Sleeping",
+        "Working at height"
+      ],
+      "correct": "Working at height",
+      "answer_letter": "D"
+    },
+    {
+      "number": 11,
+      "stem": "Which statement is correct? on raised platforms learners should:",
+      "options": [
+        "Run",
+        "Overload beyond limit",
+        "Use guard rails and non-slip surfaces",
+        "Jump off"
+      ],
+      "correct": "Use guard rails and non-slip surfaces",
+      "answer_letter": "C"
+    },
+    {
+      "number": 12,
+      "stem": "Which statement is correct? a safety harness is used when:",
+      "options": [
+        "Drawing only",
+        "Working at height",
+        "Cooking only",
+        "Sleeping"
+      ],
+      "correct": "Working at height",
+      "answer_letter": "B"
+    },
+    {
+      "number": 13,
+      "stem": "on raised platforms learners should:",
+      "options": [
+        "Jump off",
+        "Run",
+        "Overload beyond limit",
+        "Use guard rails and non-slip surfaces"
+      ],
+      "correct": "Use guard rails and non-slip surfaces",
+      "answer_letter": "D"
+    },
+    {
+      "number": 14,
+      "stem": "on raised platforms learners should:",
+      "options": [
+        "Overload beyond limit",
+        "Run",
+        "Use guard rails and non-slip surfaces",
+        "Jump off"
+      ],
+      "correct": "Jump off",
+      "answer_letter": "D"
+    },
+    {
+      "number": 15,
+      "stem": "a safety harness is used when:",
+      "options": [
+        "Working at height",
+        "Sleeping",
+        "Cooking only",
+        "Drawing only"
+      ],
+      "correct": "Working at height",
+      "answer_letter": "A"
+    },
+    {
+      "number": 16,
+      "stem": "a safety harness is used when:",
+      "options": [
+        "Cooking only",
+        "Working at height",
+        "Sleeping",
+        "Drawing only"
+      ],
+      "correct": "Cooking only",
+      "answer_letter": "A"
+    },
+    {
+      "number": 17,
+      "stem": "In Pre-Technical Studies, on raised platforms learners should:",
+      "options": [
+        "Use guard rails and non-slip surfaces",
+        "Run",
+        "Overload beyond limit",
+        "Jump off"
+      ],
+      "correct": "Use guard rails and non-slip surfaces",
+      "answer_letter": "A"
+    },
+    {
+      "number": 18,
+      "stem": "In Pre-Technical Studies, a safety harness is used when:",
+      "options": [
+        "Working at height",
+        "Drawing only",
+        "Cooking only",
+        "Sleeping"
+      ],
+      "correct": "Working at height",
+      "answer_letter": "A"
+    },
+    {
+      "number": 19,
+      "stem": "During a practical lesson, on raised platforms learners should:",
+      "options": [
+        "Jump off",
+        "Use guard rails and non-slip surfaces",
+        "Run",
+        "Overload beyond limit"
+      ],
+      "correct": "Use guard rails and non-slip surfaces",
+      "answer_letter": "B"
+    },
+    {
+      "number": 20,
+      "stem": "During a practical lesson, a safety harness is used when:",
+      "options": [
+        "Cooking only",
+        "Working at height",
+        "Drawing only",
+        "Sleeping"
+      ],
+      "correct": "Working at height",
+      "answer_letter": "B"
+    },
+    {
+      "number": 21,
+      "stem": "According to CBC expectations, on raised platforms learners should:",
+      "options": [
+        "Run",
+        "Jump off",
+        "Use guard rails and non-slip surfaces",
+        "Overload beyond limit"
+      ],
+      "correct": "Use guard rails and non-slip surfaces",
+      "answer_letter": "C"
+    },
+    {
+      "number": 22,
+      "stem": "According to CBC expectations, on raised platforms learners should:",
+      "options": [
+        "Use guard rails and non-slip surfaces",
+        "Overload beyond limit",
+        "Run",
+        "Jump off"
+      ],
+      "correct": "Jump off",
+      "answer_letter": "D"
+    },
+    {
+      "number": 23,
+      "stem": "According to CBC expectations, a safety harness is used when:",
+      "options": [
+        "Sleeping",
+        "Working at height",
+        "Drawing only",
+        "Cooking only"
+      ],
+      "correct": "Working at height",
+      "answer_letter": "B"
+    },
+    {
+      "number": 24,
+      "stem": "According to CBC expectations, a safety harness is used when:",
+      "options": [
+        "Drawing only",
+        "Sleeping",
+        "Working at height",
+        "Cooking only"
+      ],
+      "correct": "Sleeping",
+      "answer_letter": "B"
+    },
+    {
+      "number": 25,
+      "stem": "Which statement is correct? on raised platforms learners should:",
+      "options": [
+        "Run",
+        "Jump off",
+        "Overload beyond limit",
+        "Use guard rails and non-slip surfaces"
+      ],
+      "correct": "Use guard rails and non-slip surfaces",
+      "answer_letter": "D"
+    },
+    {
+      "number": 26,
+      "stem": "Which statement is correct? a safety harness is used when:",
+      "options": [
+        "Drawing only",
+        "Sleeping",
+        "Cooking only",
+        "Working at height"
+      ],
+      "correct": "Working at height",
+      "answer_letter": "D"
+    },
+    {
+      "number": 27,
+      "stem": "on raised platforms learners should:",
+      "options": [
+        "Use guard rails and non-slip surfaces",
+        "Jump off",
+        "Run",
+        "Overload beyond limit"
+      ],
+      "correct": "Use guard rails and non-slip surfaces",
+      "answer_letter": "A"
+    },
+    {
+      "number": 28,
+      "stem": "a safety harness is used when:",
+      "options": [
+        "Cooking only",
+        "Drawing only",
+        "Working at height",
+        "Sleeping"
+      ],
+      "correct": "Working at height",
+      "answer_letter": "C"
+    },
+    {
+      "number": 29,
+      "stem": "In Pre-Technical Studies, on raised platforms learners should:",
+      "options": [
+        "Jump off",
+        "Use guard rails and non-slip surfaces",
+        "Overload beyond limit",
+        "Run"
+      ],
+      "correct": "Use guard rails and non-slip surfaces",
+      "answer_letter": "B"
+    },
+    {
+      "number": 30,
+      "stem": "In Pre-Technical Studies, on raised platforms learners should:",
+      "options": [
+        "Overload beyond limit",
+        "Use guard rails and non-slip surfaces",
+        "Run",
+        "Jump off"
+      ],
+      "correct": "Jump off",
+      "answer_letter": "D"
+    },
+    {
+      "number": 31,
+      "stem": "In Pre-Technical Studies, a safety harness is used when:",
+      "options": [
+        "Cooking only",
+        "Working at height",
+        "Drawing only",
+        "Sleeping"
+      ],
+      "correct": "Working at height",
+      "answer_letter": "B"
+    },
+    {
+      "number": 32,
+      "stem": "In Pre-Technical Studies, a safety harness is used when:",
+      "options": [
+        "Drawing only",
+        "Working at height",
+        "Cooking only",
+        "Sleeping"
+      ],
+      "correct": "Cooking only",
+      "answer_letter": "C"
+    },
+    {
+      "number": 33,
+      "stem": "During a practical lesson, on raised platforms learners should:",
+      "options": [
+        "Jump off",
+        "Run",
+        "Use guard rails and non-slip surfaces",
+        "Overload beyond limit"
+      ],
+      "correct": "Use guard rails and non-slip surfaces",
+      "answer_letter": "C"
+    },
+    {
+      "number": 34,
+      "stem": "According to CBC expectations, a safety harness is used when:",
+      "options": [
+        "Cooking only",
+        "Sleeping",
+        "Working at height",
+        "Drawing only"
+      ],
+      "correct": "Working at height",
+      "answer_letter": "C"
+    },
+    {
+      "number": 35,
+      "stem": "Which statement is correct? on raised platforms learners should:",
+      "options": [
+        "Use guard rails and non-slip surfaces",
+        "Run",
+        "Overload beyond limit",
+        "Jump off"
+      ],
+      "correct": "Use guard rails and non-slip surfaces",
+      "answer_letter": "A"
+    },
+    {
+      "number": 36,
+      "stem": "Which statement is correct? on raised platforms learners should:",
+      "options": [
+        "Run",
+        "Jump off",
+        "Use guard rails and non-slip surfaces",
+        "Overload beyond limit"
+      ],
+      "correct": "Overload beyond limit",
+      "answer_letter": "D"
+    },
+    {
+      "number": 37,
+      "stem": "Which statement is correct? a safety harness is used when:",
+      "options": [
+        "Working at height",
+        "Cooking only",
+        "Sleeping",
+        "Drawing only"
+      ],
+      "correct": "Working at height",
+      "answer_letter": "A"
+    },
+    {
+      "number": 38,
+      "stem": "Which statement is correct? a safety harness is used when:",
+      "options": [
+        "Sleeping",
+        "Working at height",
+        "Cooking only",
+        "Drawing only"
+      ],
+      "correct": "Sleeping",
+      "answer_letter": "A"
+    },
+    {
+      "number": 39,
+      "stem": "on raised platforms learners should:",
+      "options": [
+        "Overload beyond limit",
+        "Use guard rails and non-slip surfaces",
+        "Jump off",
+        "Run"
+      ],
+      "correct": "Use guard rails and non-slip surfaces",
+      "answer_letter": "B"
+    },
+    {
+      "number": 40,
+      "stem": "a safety harness is used when:",
+      "options": [
+        "Sleeping",
+        "Cooking only",
+        "Drawing only",
+        "Working at height"
+      ],
+      "correct": "Working at height",
+      "answer_letter": "D"
+    },
+    {
+      "number": 41,
+      "stem": "In Pre-Technical Studies, on raised platforms learners should:",
+      "options": [
+        "Run",
+        "Use guard rails and non-slip surfaces",
+        "Overload beyond limit",
+        "Jump off"
+      ],
+      "correct": "Use guard rails and non-slip surfaces",
+      "answer_letter": "B"
+    },
+    {
+      "number": 42,
+      "stem": "In Pre-Technical Studies, a safety harness is used when:",
+      "options": [
+        "Drawing only",
+        "Cooking only",
+        "Working at height",
+        "Sleeping"
+      ],
+      "correct": "Working at height",
+      "answer_letter": "C"
+    },
+    {
+      "number": 43,
+      "stem": "During a practical lesson, on raised platforms learners should:",
+      "options": [
+        "Run",
+        "Overload beyond limit",
+        "Jump off",
+        "Use guard rails and non-slip surfaces"
+      ],
+      "correct": "Use guard rails and non-slip surfaces",
+      "answer_letter": "D"
+    },
+    {
+      "number": 44,
+      "stem": "During a practical lesson, on raised platforms learners should:",
+      "options": [
+        "Use guard rails and non-slip surfaces",
+        "Run",
+        "Overload beyond limit",
+        "Jump off"
+      ],
+      "correct": "Jump off",
+      "answer_letter": "D"
+    },
+    {
+      "number": 45,
+      "stem": "During a practical lesson, a safety harness is used when:",
+      "options": [
+        "Cooking only",
+        "Sleeping",
+        "Working at height",
+        "Drawing only"
+      ],
+      "correct": "Working at height",
+      "answer_letter": "C"
+    },
+    {
+      "number": 46,
+      "stem": "During a practical lesson, a safety harness is used when:",
+      "options": [
+        "Sleeping",
+        "Cooking only",
+        "Working at height",
+        "Drawing only"
+      ],
+      "correct": "Cooking only",
+      "answer_letter": "B"
+    },
+    {
+      "number": 47,
+      "stem": "According to CBC expectations, a safety harness is used when:",
+      "options": [
+        "Working at height",
+        "Cooking only",
+        "Drawing only",
+        "Sleeping"
+      ],
+      "correct": "Working at height",
+      "answer_letter": "A"
+    },
+    {
+      "number": 48,
+      "stem": "Which statement is correct? on raised platforms learners should:",
+      "options": [
+        "Use guard rails and non-slip surfaces",
+        "Run",
+        "Jump off",
+        "Overload beyond limit"
+      ],
+      "correct": "Use guard rails and non-slip surfaces",
+      "answer_letter": "A"
+    },
+    {
+      "number": 49,
+      "stem": "on raised platforms learners should:",
+      "options": [
+        "Run",
+        "Use guard rails and non-slip surfaces",
+        "Overload beyond limit",
+        "Jump off"
+      ],
+      "correct": "Jump off",
+      "answer_letter": "D"
+    },
+    {
+      "number": 50,
+      "stem": "a safety harness is used when:",
+      "options": [
+        "Sleeping",
+        "Drawing only",
+        "Working at height",
+        "Cooking only"
+      ],
+      "correct": "Working at height",
+      "answer_letter": "C"
+    },
+    {
+      "number": 51,
+      "stem": "a safety harness is used when:",
+      "options": [
+        "Drawing only",
+        "Working at height",
+        "Sleeping",
+        "Cooking only"
+      ],
+      "correct": "Sleeping",
+      "answer_letter": "C"
+    },
+    {
+      "number": 52,
+      "stem": "In Pre-Technical Studies, on raised platforms learners should:",
+      "options": [
+        "Jump off",
+        "Overload beyond limit",
+        "Run",
+        "Use guard rails and non-slip surfaces"
+      ],
+      "correct": "Use guard rails and non-slip surfaces",
+      "answer_letter": "D"
+    },
+    {
+      "number": 53,
+      "stem": "In Pre-Technical Studies, a safety harness is used when:",
+      "options": [
+        "Cooking only",
+        "Sleeping",
+        "Drawing only",
+        "Working at height"
+      ],
+      "correct": "Working at height",
+      "answer_letter": "D"
+    },
+    {
+      "number": 54,
+      "stem": "During a practical lesson, on raised platforms learners should:",
+      "options": [
+        "Run",
+        "Jump off",
+        "Use guard rails and non-slip surfaces",
+        "Overload beyond limit"
+      ],
+      "correct": "Use guard rails and non-slip surfaces",
+      "answer_letter": "C"
+    },
+    {
+      "number": 55,
+      "stem": "During a practical lesson, a safety harness is used when:",
+      "options": [
+        "Working at height",
+        "Cooking only",
+        "Drawing only",
+        "Sleeping"
+      ],
+      "correct": "Working at height",
+      "answer_letter": "A"
+    },
+    {
+      "number": 56,
+      "stem": "According to CBC expectations, on raised platforms learners should:",
+      "options": [
+        "Jump off",
+        "Overload beyond limit",
+        "Use guard rails and non-slip surfaces",
+        "Run"
+      ],
+      "correct": "Use guard rails and non-slip surfaces",
+      "answer_letter": "C"
+    },
+    {
+      "number": 57,
+      "stem": "According to CBC expectations, on raised platforms learners should:",
+      "options": [
+        "Overload beyond limit",
+        "Run",
+        "Use guard rails and non-slip surfaces",
+        "Jump off"
+      ],
+      "correct": "Jump off",
+      "answer_letter": "D"
+    },
+    {
+      "number": 58,
+      "stem": "According to CBC expectations, a safety harness is used when:",
+      "options": [
+        "Working at height",
+        "Drawing only",
+        "Cooking only",
+        "Sleeping"
+      ],
+      "correct": "Working at height",
+      "answer_letter": "A"
+    },
+    {
+      "number": 59,
+      "stem": "According to CBC expectations, a safety harness is used when:",
+      "options": [
+        "Cooking only",
+        "Working at height",
+        "Drawing only",
+        "Sleeping"
+      ],
+      "correct": "Cooking only",
+      "answer_letter": "A"
+    },
+    {
+      "number": 60,
+      "stem": "Which statement is correct? a safety harness is used when:",
+      "options": [
+        "Drawing only",
+        "Cooking only",
+        "Working at height",
+        "Sleeping"
+      ],
+      "correct": "Working at height",
+      "answer_letter": "C"
+    },
+    {
+      "number": 61,
+      "stem": "on raised platforms learners should:",
+      "options": [
+        "Jump off",
+        "Overload beyond limit",
+        "Use guard rails and non-slip surfaces",
+        "Run"
+      ],
+      "correct": "Use guard rails and non-slip surfaces",
+      "answer_letter": "C"
+    },
+    {
+      "number": 62,
+      "stem": "In Pre-Technical Studies, on raised platforms learners should:",
+      "options": [
+        "Run",
+        "Overload beyond limit",
+        "Use guard rails and non-slip surfaces",
+        "Jump off"
+      ],
+      "correct": "Use guard rails and non-slip surfaces",
+      "answer_letter": "C"
+    },
+    {
+      "number": 63,
+      "stem": "In Pre-Technical Studies, on raised platforms learners should:",
+      "options": [
+        "Use guard rails and non-slip surfaces",
+        "Jump off",
+        "Run",
+        "Overload beyond limit"
+      ],
+      "correct": "Overload beyond limit",
+      "answer_letter": "D"
+    },
+    {
+      "number": 64,
+      "stem": "In Pre-Technical Studies, a safety harness is used when:",
+      "options": [
+        "Sleeping",
+        "Cooking only",
+        "Working at height",
+        "Drawing only"
+      ],
+      "correct": "Working at height",
+      "answer_letter": "C"
+    },
+    {
+      "number": 65,
+      "stem": "In Pre-Technical Studies, a safety harness is used when:",
+      "options": [
+        "Cooking only",
+        "Sleeping",
+        "Working at height",
+        "Drawing only"
+      ],
+      "correct": "Sleeping",
+      "answer_letter": "B"
+    },
+    {
+      "number": 66,
+      "stem": "During a practical lesson, on raised platforms learners should:",
+      "options": [
+        "Overload beyond limit",
+        "Jump off",
+        "Use guard rails and non-slip surfaces",
+        "Run"
+      ],
+      "correct": "Use guard rails and non-slip surfaces",
+      "answer_letter": "C"
+    },
+    {
+      "number": 67,
+      "stem": "During a practical lesson, a safety harness is used when:",
+      "options": [
+        "Sleeping",
+        "Drawing only",
+        "Cooking only",
+        "Working at height"
+      ],
+      "correct": "Working at height",
+      "answer_letter": "D"
+    },
+    {
+      "number": 68,
+      "stem": "Which statement is correct? on raised platforms learners should:",
+      "options": [
+        "Jump off",
+        "Overload beyond limit",
+        "Run",
+        "Use guard rails and non-slip surfaces"
+      ],
+      "correct": "Use guard rails and non-slip surfaces",
+      "answer_letter": "D"
+    },
+    {
+      "number": 69,
+      "stem": "Which statement is correct? on raised platforms learners should:",
+      "options": [
+        "Overload beyond limit",
+        "Use guard rails and non-slip surfaces",
+        "Run",
+        "Jump off"
+      ],
+      "correct": "Jump off",
+      "answer_letter": "D"
+    },
+    {
+      "number": 70,
+      "stem": "Which statement is correct? a safety harness is used when:",
+      "options": [
+        "Cooking only",
+        "Working at height",
+        "Sleeping",
+        "Drawing only"
+      ],
+      "correct": "Working at height",
+      "answer_letter": "B"
+    },
+    {
+      "number": 71,
+      "stem": "a safety harness is used when:",
+      "options": [
+        "Drawing only",
+        "Cooking only",
+        "Working at height",
+        "Sleeping"
+      ],
+      "correct": "Working at height",
+      "answer_letter": "C"
+    },
+    {
+      "number": 72,
+      "stem": "In Pre-Technical Studies, on raised platforms learners should:",
+      "options": [
+        "Jump off",
+        "Run",
+        "Use guard rails and non-slip surfaces",
+        "Overload beyond limit"
+      ],
+      "correct": "Use guard rails and non-slip surfaces",
+      "answer_letter": "C"
+    },
+    {
+      "number": 73,
+      "stem": "In Pre-Technical Studies, a safety harness is used when:",
+      "options": [
+        "Cooking only",
+        "Drawing only",
+        "Working at height",
+        "Sleeping"
+      ],
+      "correct": "Working at height",
+      "answer_letter": "C"
+    },
+    {
+      "number": 74,
+      "stem": "During a practical lesson, on raised platforms learners should:",
+      "options": [
+        "Use guard rails and non-slip surfaces",
+        "Run",
+        "Jump off",
+        "Overload beyond limit"
+      ],
+      "correct": "Use guard rails and non-slip surfaces",
+      "answer_letter": "A"
+    },
+    {
+      "number": 75,
+      "stem": "During a practical lesson, on raised platforms learners should:",
+      "options": [
+        "Run",
+        "Overload beyond limit",
+        "Use guard rails and non-slip surfaces",
+        "Jump off"
+      ],
+      "correct": "Jump off",
+      "answer_letter": "D"
+    },
+    {
+      "number": 76,
+      "stem": "During a practical lesson, a safety harness is used when:",
+      "options": [
+        "Drawing only",
+        "Working at height",
+        "Sleeping",
+        "Cooking only"
+      ],
+      "correct": "Working at height",
+      "answer_letter": "B"
+    },
+    {
+      "number": 77,
+      "stem": "During a practical lesson, a safety harness is used when:",
+      "options": [
+        "Sleeping",
+        "Working at height",
+        "Drawing only",
+        "Cooking only"
+      ],
+      "correct": "Sleeping",
+      "answer_letter": "A"
+    },
+    {
+      "number": 78,
+      "stem": "In Pre-Technical Studies, on raised platforms learners should:",
+      "options": [
+        "Run",
+        "Jump off",
+        "Overload beyond limit",
+        "Use guard rails and non-slip surfaces"
+      ],
+      "correct": "Use guard rails and non-slip surfaces",
+      "answer_letter": "D"
+    },
+    {
+      "number": 79,
+      "stem": "In Pre-Technical Studies, in Pre-Technical Studies, on raised platforms learners should:",
+      "options": [
+        "Run",
+        "Jump off",
+        "Use guard rails and non-slip surfaces",
+        "Overload beyond limit"
+      ],
+      "correct": "Use guard rails and non-slip surfaces",
+      "answer_letter": "C"
+    },
+    {
+      "number": 80,
+      "stem": "In Pre-Technical Studies, in Pre-Technical Studies, a safety harness is used when:",
+      "options": [
+        "Drawing only",
+        "Cooking only",
+        "Working at height",
+        "Sleeping"
+      ],
+      "correct": "Working at height",
+      "answer_letter": "C"
+    }
+  ],
+  "section_b": [
+    {
+      "number": 1,
+      "stem": "List two safety measures on raised platforms. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Guard rails\nb. Harness\nc. Supervision"
+    },
+    {
+      "number": 2,
+      "stem": "Explain key concepts in 1.1 Safety on Raised Platforms. (3 marks)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 3,
+      "stem": "List three facts learners should know about 1.1 Safety on Raised Platforms. (3 marks)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 4,
+      "stem": "Describe one practical activity for 1.1 Safety on Raised Platforms. (2 marks)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 5,
+      "stem": "State two assessment strategies for 1.1 Safety on Raised Platforms. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 6,
+      "stem": "Give two real-life applications of 1.1 Safety on Raised Platforms. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 7,
+      "stem": "Outline two safety practices related to 1.1 Safety on Raised Platforms. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 8,
+      "stem": "List two safety measures on raised platforms. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Guard rails\nb. Harness\nc. Supervision"
+    },
+    {
+      "number": 9,
+      "stem": "Explain key concepts in 1.1 Safety on Raised Platforms. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 10,
+      "stem": "List three facts learners should know about 1.1 Safety on Raised Platforms. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 11,
+      "stem": "Describe one practical activity for 1.1 Safety on Raised Platforms. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 12,
+      "stem": "State two assessment strategies for 1.1 Safety on Raised Platforms. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 13,
+      "stem": "Give two real-life applications of 1.1 Safety on Raised Platforms. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 14,
+      "stem": "Outline two safety practices related to 1.1 Safety on Raised Platforms. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 15,
+      "stem": "List two safety measures on raised platforms. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Guard rails\nb. Harness\nc. Supervision"
+    },
+    {
+      "number": 16,
+      "stem": "Explain key concepts in 1.1 Safety on Raised Platforms. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 17,
+      "stem": "List three facts learners should know about 1.1 Safety on Raised Platforms. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 18,
+      "stem": "Describe one practical activity for 1.1 Safety on Raised Platforms. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 19,
+      "stem": "State two assessment strategies for 1.1 Safety on Raised Platforms. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 20,
+      "stem": "Give two real-life applications of 1.1 Safety on Raised Platforms. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 21,
+      "stem": "Outline two safety practices related to 1.1 Safety on Raised Platforms. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 22,
+      "stem": "List two safety measures on raised platforms. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Guard rails\nb. Harness\nc. Supervision"
+    },
+    {
+      "number": 23,
+      "stem": "Explain key concepts in 1.1 Safety on Raised Platforms. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 24,
+      "stem": "List three facts learners should know about 1.1 Safety on Raised Platforms. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 25,
+      "stem": "Describe one practical activity for 1.1 Safety on Raised Platforms. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 26,
+      "stem": "State two assessment strategies for 1.1 Safety on Raised Platforms. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 27,
+      "stem": "Give two real-life applications of 1.1 Safety on Raised Platforms. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 28,
+      "stem": "Outline two safety practices related to 1.1 Safety on Raised Platforms. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 29,
+      "stem": "List two safety measures on raised platforms. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Guard rails\nb. Harness\nc. Supervision"
+    },
+    {
+      "number": 30,
+      "stem": "Explain key concepts in 1.1 Safety on Raised Platforms. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 31,
+      "stem": "List three facts learners should know about 1.1 Safety on Raised Platforms. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 32,
+      "stem": "Describe one practical activity for 1.1 Safety on Raised Platforms. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 33,
+      "stem": "State two assessment strategies for 1.1 Safety on Raised Platforms. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 34,
+      "stem": "Give two real-life applications of 1.1 Safety on Raised Platforms. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 35,
+      "stem": "Outline two safety practices related to 1.1 Safety on Raised Platforms. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 36,
+      "stem": "List two safety measures on raised platforms. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Guard rails\nb. Harness\nc. Supervision"
+    },
+    {
+      "number": 37,
+      "stem": "Explain key concepts in 1.1 Safety on Raised Platforms. (3 marks — item 6)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 38,
+      "stem": "List three facts learners should know about 1.1 Safety on Raised Platforms. (3 marks — item 6)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 39,
+      "stem": "Describe one practical activity for 1.1 Safety on Raised Platforms. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 40,
+      "stem": "State two assessment strategies for 1.1 Safety on Raised Platforms. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 41,
+      "stem": "Give two real-life applications of 1.1 Safety on Raised Platforms. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 42,
+      "stem": "Outline two safety practices related to 1.1 Safety on Raised Platforms. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 43,
+      "stem": "List two safety measures on raised platforms. (2 marks — item 7)",
+      "marks": 2,
+      "model_answer": "a. Guard rails\nb. Harness\nc. Supervision"
+    },
+    {
+      "number": 44,
+      "stem": "Explain key concepts in 1.1 Safety on Raised Platforms. (3 marks — item 7)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 45,
+      "stem": "List three facts learners should know about 1.1 Safety on Raised Platforms. (3 marks — item 7)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    }
+  ]
+}

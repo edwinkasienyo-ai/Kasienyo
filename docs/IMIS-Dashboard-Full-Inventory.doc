@@ -1,0 +1,777 @@
+<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word">
+<head>
+<meta charset="utf-8">
+<title>IMIS Dashboard Full Inventory</title>
+<style>
+body { font-family: Calibri, Arial, sans-serif; font-size: 11pt; line-height: 1.35; color: #111; margin: 24px 40px; }
+h1 { font-size: 22pt; color: #0d3b8c; border-bottom: 2px solid #f5a623; padding-bottom: 6px; }
+h2 { font-size: 16pt; color: #0a1628; margin-top: 28px; page-break-before: always; }
+h2.first { page-break-before: avoid; margin-top: 12px; }
+h3 { font-size: 13pt; color: #1a237e; margin-top: 18px; }
+h4 { font-size: 11pt; color: #333; margin-top: 14px; font-weight: bold; }
+p { margin: 6px 0; }
+table { border-collapse: collapse; width: 100%; margin: 10px 0 16px 0; font-size: 10pt; }
+th { background: #0d3b8c; color: #fff; text-align: left; padding: 6px 8px; }
+td { border: 1px solid #ccc; padding: 5px 8px; vertical-align: top; }
+tr:nth-child(even) td { background: #f8fafc; }
+.meta { color: #555; font-size: 10pt; }
+.toc a { color: #0d3b8c; text-decoration: none; }
+.note { background: #fff8e1; border-left: 4px solid #f5a623; padding: 8px 12px; margin: 12px 0; }
+ul { margin: 4px 0 8px 18px; }
+li { margin: 2px 0; }
+.footer { margin-top: 40px; font-size: 9pt; color: #666; border-top: 1px solid #ddd; padding-top: 8px; }
+</style>
+</head>
+<body>
+
+<h1>IMIS Enterprise Platform — Full Dashboard Inventory</h1>
+<p class="meta"><strong>Document:</strong> IMIS-Dashboard-Full-Inventory.doc<br>
+<strong>Revision:</strong> Rev 394 — June 2026<br>
+<strong>Purpose:</strong> Complete reference of what each dashboard currently contains (KPIs, filters, charts, panels, data sources). Use this document to plan fresh edits per dashboard.<br>
+<strong>Source code:</strong> public/js/imis-dashboard-intelligence.js (BUILDERS), public/js/imis-dashboard-layout-engine.js</p>
+
+<div class="note">
+<strong>How to use this document:</strong> Review each dashboard section below. Note what to keep, remove, rename, or add. Reply with edits per dashboard (e.g. "Institution — remove X, add Y, reorder Z"). All dashboards share a common footer: Announcement Composer (where enabled).
+</div>
+
+<h3 class="first">Table of Contents</h3>
+<ol class="toc">
+<li><a href="#enterprise">1. Enterprise Dashboard</a></li>
+<li><a href="#moe">2. Ministry of Education (MoE) Dashboard</a></li>
+<li><a href="#county">3. County Dashboard</a></li>
+<li><a href="#tsc">4. TSC Dashboard</a></li>
+<li><a href="#institution">5. Institution (HOI) Dashboard</a></li>
+<li><a href="#principal">6. Principal Dashboard</a></li>
+<li><a href="#finance">7. Finance Dashboard</a></li>
+<li><a href="#hr">8. HR Dashboard</a></li>
+<li><a href="#teacher">9. Teacher Dashboard</a></li>
+<li><a href="#parent">10. Parent Dashboard</a></li>
+<li><a href="#bom">11. Board of Management (BoM) Dashboard</a></li>
+<li><a href="#learner">12. Learner Dashboard</a></li>
+<li><a href="#support">13. Support Staff Dashboard</a></li>
+<li><a href="#service">14. Service Provider Dashboard</a></li>
+<li><a href="#compliance">15. Compliance Dashboard</a></li>
+<li><a href="#risk">16. Risk Dashboard</a></li>
+<li><a href="#shared">17. Shared Components (All Dashboards)</a></li>
+</ol>
+
+<!-- ==================== 1 ENTERPRISE ==================== -->
+<h2 id="enterprise">1. Enterprise Intelligence Command Center</h2>
+<table>
+<tr><th>Property</th><th>Value</th></tr>
+<tr><td>Scope key</td><td><code>enterprise</code></td></tr>
+<tr><td>Primary users</td><td>Super System Developer, National Administrators, Enterprise Executives, Policy Makers</td></tr>
+<tr><td>Theme</td><td>Dark Navy #0a1628 + Gold #f5a623</td></tr>
+<tr><td>Data scope</td><td>National aggregate across all institutions; institution picker for drill-down</td></tr>
+</table>
+
+<h4>Toolbar &amp; Controls</h4>
+<ul>
+<li>Refresh dashboard button</li>
+<li>Institution picker (filter by institution / county)</li>
+</ul>
+
+<h4>Zone A — National Enrollment Intelligence</h4>
+<table>
+<tr><th>Widget</th><th>Chart type</th><th>Chart ID</th></tr>
+<tr><td>Enrollment by Institution</td><td>Bar</td><td>enterprise-enroll-by-inst</td></tr>
+<tr><td>Enrollment by Grade</td><td>Bar</td><td>enterprise-enroll-by-grade</td></tr>
+<tr><td>Enrollment by Gender</td><td>Doughnut</td><td>enterprise-enroll-gender-donut</td></tr>
+<tr><td>Enrollment Trends</td><td>Line</td><td>enterprise-enroll-trend</td></tr>
+<tr><td>Admission Trends</td><td>Line</td><td>enterprise-admission-trend</td></tr>
+<tr><td>Transfer Trends</td><td>Line</td><td>enterprise-transfer-trend</td></tr>
+<tr><td>New Institutions This Year</td><td>Bar</td><td>enterprise-new-inst-year</td></tr>
+<tr><td>Growth Rate</td><td>Gauge</td><td>enterprise-growth-gauge</td></tr>
+</table>
+
+<h4>Zone B — National Academic Intelligence</h4>
+<table>
+<tr><th>Widget</th><th>Chart type</th><th>Chart ID</th></tr>
+<tr><td>National Mean Scores</td><td>Gauge</td><td>enterprise-mean-score</td></tr>
+<tr><td>National Performance Trends</td><td>Line</td><td>enterprise-perf-trend</td></tr>
+<tr><td>Institution Rankings</td><td>Bar</td><td>enterprise-inst-rankings</td></tr>
+<tr><td>Subject Rankings</td><td>Bar</td><td>enterprise-subject-rankings</td></tr>
+<tr><td>Grade Rankings</td><td>Heatmap</td><td>enterprise-grade-rankings</td></tr>
+<tr><td>Performance Distribution</td><td>Bar</td><td>enterprise-perf-dist</td></tr>
+</table>
+
+<h4>Zone C — National Attendance Intelligence</h4>
+<table>
+<tr><th>Widget</th><th>Chart type</th><th>Chart ID</th></tr>
+<tr><td>Learner Attendance Today</td><td>Gauge</td><td>enterprise-learner-att-today</td></tr>
+<tr><td>Teacher Attendance Today</td><td>Gauge</td><td>enterprise-teacher-att-today</td></tr>
+<tr><td>Staff Attendance Today</td><td>Gauge</td><td>enterprise-staff-att-today</td></tr>
+<tr><td>Attendance Trends</td><td>Line</td><td>enterprise-att-trend</td></tr>
+<tr><td>National Attendance Heatmap</td><td>Heatmap</td><td>enterprise-att-heatmap</td></tr>
+</table>
+
+<h4>Zone D — National Finance Intelligence</h4>
+<table>
+<tr><th>Widget</th><th>Chart type</th><th>Chart ID</th></tr>
+<tr><td>Fee Collection Trends</td><td>Line</td><td>enterprise-fee-collection-trend</td></tr>
+<tr><td>Revenue Trends</td><td>Line</td><td>enterprise-revenue-trend</td></tr>
+<tr><td>Expenditure Trends</td><td>Bar</td><td>enterprise-expenditure-trend</td></tr>
+<tr><td>Budget Utilization</td><td>Doughnut</td><td>enterprise-budget-utilization</td></tr>
+</table>
+
+<h4>Zone E — National HR Intelligence</h4>
+<table>
+<tr><th>Widget</th><th>Chart type</th><th>Chart ID</th></tr>
+<tr><td>Teacher Population</td><td>Doughnut</td><td>enterprise-teacher-population</td></tr>
+<tr><td>Qualification Analysis</td><td>Bar</td><td>enterprise-qualification-analysis</td></tr>
+<tr><td>Teacher Distribution by County</td><td>Bar</td><td>enterprise-teacher-dist-county</td></tr>
+<tr><td>Staffing Gaps</td><td>Heatmap</td><td>enterprise-staffing-gaps</td></tr>
+</table>
+
+<h4>Zone F — National Compliance Intelligence</h4>
+<table>
+<tr><th>Widget</th><th>Chart type</th><th>Chart ID</th></tr>
+<tr><td>CBC Compliance %</td><td>Gauge</td><td>enterprise-cbc-compliance</td></tr>
+<tr><td>Attendance Compliance %</td><td>Gauge</td><td>enterprise-att-compliance</td></tr>
+<tr><td>Lesson Compliance %</td><td>Gauge</td><td>enterprise-lesson-compliance</td></tr>
+<tr><td>Examination Compliance %</td><td>Gauge</td><td>enterprise-exam-compliance</td></tr>
+</table>
+
+<h4>Zone G — Predictive Intelligence</h4>
+<table>
+<tr><th>Widget</th><th>Chart type</th><th>Chart ID</th></tr>
+<tr><td>Enrollment Forecast</td><td>Line</td><td>enterprise-enroll-forecast</td></tr>
+<tr><td>Revenue Forecast</td><td>Line</td><td>enterprise-revenue-forecast</td></tr>
+<tr><td>Dropout Forecast</td><td>Heatmap</td><td>enterprise-dropout-forecast</td></tr>
+<tr><td>Staffing Forecast</td><td>Bar</td><td>enterprise-staffing-forecast</td></tr>
+</table>
+
+<h4>Zone H — Kenya County Map Analytics</h4>
+<ul><li>Kenya County Map (heatmap) — enterprise-kenya-county-map</li></ul>
+
+<h4>Zone I — Live National Monitoring</h4>
+<table>
+<tr><th>Widget</th><th>Chart type</th><th>Chart ID</th></tr>
+<tr><td>Live Institution Activity</td><td>Line</td><td>enterprise-live-inst-activity</td></tr>
+<tr><td>Live Lesson Attendance</td><td>Gauge</td><td>enterprise-live-lesson-att</td></tr>
+<tr><td>Live Attendance Feed</td><td>Line</td><td>enterprise-live-att-feed</td></tr>
+<tr><td>Live Alerts</td><td>Bar</td><td>enterprise-live-alerts</td></tr>
+<tr><td>Live Notifications</td><td>Line</td><td>enterprise-live-notifications</td></tr>
+</table>
+
+<h4>Additional Enterprise Panels (below zones)</h4>
+<ul>
+<li><strong>Metric Hero Band</strong> — Teacher attendance %, Support staff attendance %, Learner attendance %</li>
+<li><strong>Strength per Learning Area</strong> — horizontal chip strip (all learning areas)</li>
+<li><strong>Live Mean Score, Live Attendance, Mean by Stream, Mean per Grade</strong> — chart row</li>
+<li><strong>Learners by Grade — Live Summary</strong> — horizontal grade chips (M/F, present/absent per grade)</li>
+<li><strong>Live Lesson Attendance Board</strong> — today's lessons table with clock-in/out status</li>
+<li><strong>Lesson Analytics Row</strong> — Lesson heatmap, Teacher compliance ranking, Learning area compliance</li>
+<li><strong>Performance Trend Matrix + Attendance Trend by Grade</strong></li>
+<li><strong>Attendance Coverage Rows</strong> — class attendance, lesson coverage, coverage trend + heatmap</li>
+<li><strong>Lesson Coverage by Teacher + Compliance Score</strong> (teachers &amp; support staff)</li>
+<li><strong>Misconduct &amp; Discipline Track</strong> — full-width panel</li>
+<li><strong>Tender widgets</strong> — Active Tenders, Tender Pipeline, Applications, Past Tenders</li>
+<li><strong>Governance Hub</strong> — Enrollment, Governance, Financial Overview, Risk Heatmap</li>
+<li><strong>County Heatmap + Enrollment Trend</strong></li>
+<li><strong>Population by Level, Institutions by County, Capitation, Service Providers</strong></li>
+<li><strong>Learning Area Catalog</strong> (micro catalog)</li>
+</ul>
+
+<p><strong>Data sources:</strong> /api/dashboard/summary (scope=enterprise), /api/dashboard/intelligence, /api/exam-engine/overview, /api/lesson-clock/today, learners DB, academic_marks, attendance_records, finance_fee_payments</p>
+
+<!-- ==================== 2 MOE ==================== -->
+<h2 id="moe">2. Ministry of Education Command Center</h2>
+<table>
+<tr><th>Property</th><th>Value</th></tr>
+<tr><td>Scope key</td><td><code>moe</code></td></tr>
+<tr><td>Primary users</td><td>MOD (Ministry of Education officials)</td></tr>
+<tr><td>Theme</td><td>Forest Green #1a5c2e</td></tr>
+<tr><td>Data scope</td><td>National; optional county filter via institution picker</td></tr>
+</table>
+
+<h4>KPI Strip (14 cards)</h4>
+<table>
+<tr><th>KPI</th><th>Data point</th></tr>
+<tr><td>Total Learners</td><td>National register count</td></tr>
+<tr><td>Active Learners</td><td>Active status learners</td></tr>
+<tr><td>Male / Female Learners</td><td>Gender breakdown</td></tr>
+<tr><td>Present / Absent Today</td><td>Daily attendance</td></tr>
+<tr><td>Dropouts</td><td>Dropout count</td></tr>
+<tr><td>Completions</td><td>Completion count</td></tr>
+<tr><td>Institutions</td><td>Active institution count</td></tr>
+<tr><td>Counties</td><td>Distinct counties</td></tr>
+<tr><td>Capitation (YTD)</td><td>Year-to-date capitation</td></tr>
+<tr><td>Welfare Cases</td><td>Open welfare/misconduct cases</td></tr>
+<tr><td>Support Staff</td><td>Non-teaching staff count</td></tr>
+<tr><td>BoM Members</td><td>BoM user count</td></tr>
+</table>
+
+<h4>Gauge Row</h4>
+<ul>
+<li>National Attendance (gauge)</li>
+<li>Completion Rate (gauge)</li>
+<li>Capitation Utilization (gauge)</li>
+</ul>
+
+<h4>Chart Sections (in layout order)</h4>
+<table>
+<tr><th>Section</th><th>Widgets</th></tr>
+<tr><td>Learners &amp; Enrollment</td><td>Learners per Grade, Learners per Gender, Enrollment Trend, Admission Trend</td></tr>
+<tr><td>Trends</td><td>Completion Trend, Transition Trend, Infrastructure Growth, Learners Welfare</td></tr>
+<tr><td>Infrastructure &amp; Performance</td><td>Infrastructure Status, Population Distribution, Performance Trend, Capitation by County</td></tr>
+<tr><td>Capitation &amp; Discipline</td><td>Capitation by Institution, Discipline by Grade, Capitation by Term, Capitation by Year</td></tr>
+<tr><td>Live feeds</td><td>Live Admission, Live Enrollment, Live Capitation, Live Attendance</td></tr>
+<tr><td>County &amp; Gender</td><td>Enrollment by County, Enrollment Trend, Gender Parity (donut), Gender Parity Trend</td></tr>
+<tr><td>CBC &amp; Exams</td><td>CBC Compliance, CBC Coverage by Grade, Exam Completion, National Mean Trend</td></tr>
+<tr><td>Quality</td><td>Subject Performance, National Attendance, Education Quality Indicators, Infrastructure Status</td></tr>
+<tr><td>Heatmaps &amp; Strategy</td><td>National Attendance Heatmap, Resource Allocation, School Performance Rankings, Strategic Goal Tracking, Policy Implementation</td></tr>
+<tr><td>County overview</td><td>National Education Heatmap, Dropout Trend, Bursary Analysis</td></tr>
+</table>
+
+<p><strong>Data sources:</strong> National aggregate queries, institutions DB, learners DB, finance_fee_payments (capitation), misconduct_records</p>
+
+<!-- ==================== 3 COUNTY ==================== -->
+<h2 id="county">3. County Education Command Center</h2>
+<table>
+<tr><th>Property</th><th>Value</th></tr>
+<tr><td>Scope key</td><td><code>county</code></td></tr>
+<tr><td>Primary users</td><td>MOD (county-scoped view)</td></tr>
+<tr><td>Data scope</td><td>Single county filter</td></tr>
+</table>
+
+<h4>KPI Strip (4 cards)</h4>
+<ul>
+<li>Institutions</li>
+<li>Learners</li>
+<li>Dropout Rate %</li>
+<li>Capitation (YTD)</li>
+</ul>
+
+<h4>Charts</h4>
+<ul>
+<li>County Enrollment (line)</li>
+<li>Infrastructure (stacked)</li>
+<li>Capitation by Institution (bar)</li>
+<li>County Catalog (micro catalog panel)</li>
+</ul>
+
+<!-- ==================== 4 TSC ==================== -->
+<h2 id="tsc">4. TSC Teacher Intelligence Command Center</h2>
+<table>
+<tr><th>Property</th><th>Value</th></tr>
+<tr><td>Scope key</td><td><code>tsc</code></td></tr>
+<tr><td>Primary users</td><td>TSC officials</td></tr>
+<tr><td>Theme</td><td>Deep Purple #4a1a7c</td></tr>
+</table>
+
+<h4>KPI Strip (12 cards)</h4>
+<table>
+<tr><th>KPI</th></tr>
+<tr><td>TSC Teachers, Present Today, On Leave, Absent (Apology), Absent (No Apology)</td></tr>
+<tr><td>Deserters, Suspended, Retired</td></tr>
+<tr><td>Lesson Plans Submitted, Plans Approved, Lesson Coverage %, CPD Activities</td></tr>
+</table>
+
+<h4>Gauge Row</h4>
+<ul><li>Teachers Present, Lesson Coverage, CPD Participation</li></ul>
+
+<h4>Chart Sections</h4>
+<table>
+<tr><th>Section</th><th>Widgets</th></tr>
+<tr><td>Teacher profile</td><td>Teachers by Learning Area, Qualification, Gender, County</td></tr>
+<tr><td>Attendance</td><td>Daily, Weekly, Monthly attendance; Attendance Status donut; Attendance Coverage block; Attendance Heatmap</td></tr>
+<tr><td>Lessons</td><td>Lessons Planned vs Taught, Coverage Trend, Lesson Plan Status, CPD Participation</td></tr>
+<tr><td>Workload &amp; Leave</td><td>Workload Distribution, Leave Trend, Absenteeism Trend, Retirements Trend</td></tr>
+<tr><td>Population</td><td>Teacher Population, Qualification Breakdown, Gender Distribution, County Distribution</td></tr>
+<tr><td>HR lifecycle</td><td>Appraisal Status, Promotion Pipeline, Transfer Flow, Discipline Cases, Risk Indicators</td></tr>
+<tr><td>Catalogs</td><td>Learning Area Catalog, County Catalog</td></tr>
+</table>
+
+<p><strong>Data sources:</strong> teacher_profiles, attendance_records, lesson_plans, teacher_class_assignments</p>
+
+<!-- ==================== 5 INSTITUTION ==================== -->
+<h2 id="institution">5. Institution Executive Command Center (HOI)</h2>
+<table>
+<tr><th>Property</th><th>Value</th></tr>
+<tr><td>Scope key</td><td><code>institution</code></td></tr>
+<tr><td>Primary users</td><td>Head of Institution, Admin, ICT Manager</td></tr>
+<tr><td>Theme</td><td>Royal Blue #0d3b8c</td></tr>
+<tr><td>Data scope</td><td>Single institution (tenant-scoped)</td></tr>
+</table>
+
+<h4>Toolbar</h4>
+<ul><li>Refresh dashboard button</li></ul>
+
+<h4>Executive KPI Strip (9 cards — horizontal single line)</h4>
+<table>
+<tr><th>KPI</th><th>Description</th></tr>
+<tr><td>Total Learners</td><td>All learners registered on system</td></tr>
+<tr><td>Active Learners</td><td>Frequent attendance in last 30 days</td></tr>
+<tr><td>Staff Total</td><td>Teachers + support; shows M/F sub-label</td></tr>
+<tr><td>Learners (M) / Learners (F)</td><td>Gender counts</td></tr>
+<tr><td>Attendance Today</td><td>Present % today</td></tr>
+<tr><td>Mean Score</td><td>Overall institution mean from exams</td></tr>
+<tr><td>Lesson Coverage</td><td>Approved vs submitted lesson plans %</td></tr>
+<tr><td>Open Misconduct</td><td>Open discipline cases</td></tr>
+</table>
+
+<h4>Filter Bar</h4>
+<ul>
+<li>Academic Year, Grade, Stream, Term, Exam (single exam filter)</li>
+<li>Matrix period: Date, Month, Year + Update matrix button</li>
+<li>Apply filters button</li>
+</ul>
+
+<h4>Pass Rate per Grade</h4>
+<ul><li>Horizontal gauge row — one gauge per grade (PG through G9); shows % or "No data"</li></ul>
+
+<h4>Assessment Performance Row</h4>
+<table>
+<tr><th>Widget</th><th>Chart type</th></tr>
+<tr><td>Overall Mean</td><td>Gauge</td></tr>
+<tr><td>Mean per Learning Area</td><td>Doughnut</td></tr>
+<tr><td>Mean by Stream</td><td>Bar</td></tr>
+<tr><td>Mean by Grade</td><td>Bar</td></tr>
+</table>
+
+<h4>Trends &amp; Matrix</h4>
+<ul>
+<li>Mean Score Trend per Term (line)</li>
+<li>Assessment Matrix — grade × stream × learning area (matrix table)</li>
+</ul>
+
+<h4>Communications</h4>
+<ul>
+<li>Announcements panel (active announcements from communication_announcements)</li>
+<li>Alerts &amp; Risks panel (absenteeism, conduct, fees, admissions, etc.)</li>
+</ul>
+
+<h4>Lesson &amp; Attendance</h4>
+<ul>
+<li><strong>Live Lesson Attendance Board</strong> — scheduled/completed/missed/late summary + today's lessons table</li>
+<li><strong>Lesson Coverage by Teacher</strong> — teacher name, learning area, coverage %</li>
+<li><strong>Lesson Coverage</strong> — doughnut (covered vs gap)</li>
+<li><strong>Learners by Grade — Live Summary</strong> — horizontal chips per grade (total, M/F, present/absent, attendance %)</li>
+<li><strong>Attendance Heatmap (Live)</strong> — grade × day-of-week grid</li>
+</ul>
+
+<h4>Staff &amp; Discipline</h4>
+<ul>
+<li><strong>Strength per Learning Area</strong> — teacher count chips per subject</li>
+<li><strong>Misconduct &amp; Discipline Track</strong> — full-width misconduct panel (links to misconduct module)</li>
+</ul>
+
+<h4>Finance &amp; Attendance Trends</h4>
+<ul>
+<li>Attendance Trend (line)</li>
+<li>Fee Collection (line)</li>
+</ul>
+
+<p><strong>Data sources:</strong> /api/dashboard/summary, /api/dashboard/intelligence, academic_marks, exam_marks_records, learners, attendance_records, lesson_plans, lesson_clock_events, teacher_profiles, misconduct_records, communication_announcements, finance_fee_payments</p>
+
+<!-- ==================== 6 PRINCIPAL ==================== -->
+<h2 id="principal">6. Principal Command Center</h2>
+<table>
+<tr><th>Property</th><th>Value</th></tr>
+<tr><td>Scope key</td><td><code>principal</code></td></tr>
+<tr><td>Primary users</td><td>Head of Institution (principal view)</td></tr>
+</table>
+
+<h4>KPI Strip (9 cards)</h4>
+<ul>
+<li>Enrollment, Attendance (30d), Open Discipline, Fees Collected, Capitation</li>
+<li>Teachers, Infrastructure %, Compliance Gap, Risk Items</li>
+</ul>
+
+<h4>Charts &amp; Panels</h4>
+<ul>
+<li>Academic Performance (line)</li>
+<li>Attendance Trend (line)</li>
+<li>Discipline by Grade (bar)</li>
+<li>Finance Overview (bar)</li>
+<li>Infrastructure Status (stacked)</li>
+<li>Teacher Coverage (bar)</li>
+<li>Risk Heatmap (heatmap)</li>
+<li>Attendance Heatmap (live)</li>
+<li>Misconduct &amp; Discipline Track</li>
+<li>Enterprise Workflow Panel (governance workflow)</li>
+</ul>
+
+<!-- ==================== 7 FINANCE ==================== -->
+<h2 id="finance">7. Finance Intelligence Command Center</h2>
+<table>
+<tr><th>Property</th><th>Value</th></tr>
+<tr><td>Scope key</td><td><code>finance</code></td></tr>
+<tr><td>Primary users</td><td>Finance officers, Bursar, HoI</td></tr>
+<tr><td>Theme</td><td>Dark Green #0d4a2e + accent #2ecc71</td></tr>
+</table>
+
+<h4>KPI Strip (8 cards)</h4>
+<ul>
+<li>Fees Collected Today, Capitation Received, Fees Paid (Term), Available Balance</li>
+<li>Fee Pending, Grants &amp; Other, Expenses (YTD), Collection Rate %</li>
+</ul>
+
+<h4>Gauge Row</h4>
+<ul><li>Collection Rate, Capitation Utilization, Budget Utilization</li></ul>
+
+<h4>Inline Rail</h4>
+<ul><li>Finance Activity feed, Alerts feed</li></ul>
+
+<h4>All Finance Charts (in order)</h4>
+<table>
+<tr><th>Widget</th><th>Type</th></tr>
+<tr><td>Capitation Breakdown</td><td>Doughnut</td></tr>
+<tr><td>Fees Collection Trend</td><td>Line</td></tr>
+<tr><td>Fees by Term</td><td>Bar</td></tr>
+<tr><td>Expense Breakdown</td><td>Bar</td></tr>
+<tr><td>Capitation by County</td><td>Bar</td></tr>
+<tr><td>Capitation by Institution</td><td>Bar</td></tr>
+<tr><td>Receipts vs Invoices</td><td>Stacked</td></tr>
+<tr><td>Ledger Activity</td><td>Line</td></tr>
+<tr><td>Fee Collection Trend (duplicate track)</td><td>Line</td></tr>
+<tr><td>Revenue Trend</td><td>Line</td></tr>
+<tr><td>Expenditure Trend</td><td>Bar</td></tr>
+<tr><td>Budget Utilization</td><td>Doughnut</td></tr>
+<tr><td>Outstanding Balances</td><td>Bar</td></tr>
+<tr><td>Debtors Analysis</td><td>Bar</td></tr>
+<tr><td>Creditors Analysis</td><td>Bar</td></tr>
+<tr><td>Collection Efficiency</td><td>Gauge</td></tr>
+<tr><td>Cash Flow</td><td>Line</td></tr>
+<tr><td>Income Trend</td><td>Line</td></tr>
+<tr><td>Financial Forecast</td><td>Line</td></tr>
+<tr><td>Payment Methods</td><td>Doughnut</td></tr>
+<tr><td>Financial Risks</td><td>Heatmap</td></tr>
+<tr><td>Term Analysis</td><td>Bar</td></tr>
+<tr><td>Pending Invoices</td><td>Table</td></tr>
+<tr><td>Pending Payments</td><td>Table</td></tr>
+<tr><td>Financial Approvals Queue</td><td>Bar</td></tr>
+</table>
+
+<p><strong>Data sources:</strong> finance_fee_payments, finance_session_sync, finance_fee_structures, outstanding balances</p>
+
+<!-- ==================== 8 HR ==================== -->
+<h2 id="hr">8. HR Intelligence Command Center</h2>
+<table>
+<tr><th>Property</th><th>Value</th></tr>
+<tr><td>Scope key</td><td><code>hr</code></td></tr>
+<tr><td>Primary users</td><td>HR officers, HoI</td></tr>
+<tr><td>Theme</td><td>Indigo #1a237e</td></tr>
+</table>
+
+<h4>KPI Strip (9 cards)</h4>
+<ul>
+<li>Teachers, Support Staff, Teachers Present, On Leave, Absent, Deserters, Retired</li>
+<li>Lesson Plans submitted, Lesson Coverage %</li>
+</ul>
+
+<h4>Gauge Row</h4>
+<ul><li>Staff Attendance, Lesson Coverage, CPD Participation</li></ul>
+
+<h4>All HR Charts &amp; Panels</h4>
+<table>
+<tr><th>Widget</th><th>Type</th></tr>
+<tr><td>Staff Attendance Trend</td><td>Line</td></tr>
+<tr><td>Qualification Mix</td><td>Doughnut</td></tr>
+<tr><td>Gender Distribution</td><td>Doughnut</td></tr>
+<tr><td>Workload Distribution</td><td>Bar</td></tr>
+<tr><td>Attendance Coverage block</td><td>Panel</td></tr>
+<tr><td>Lessons Planned vs Taught</td><td>Stacked</td></tr>
+<tr><td>CPD Participation</td><td>Bar</td></tr>
+<tr><td>Staff Population</td><td>Bar</td></tr>
+<tr><td>Staff Attendance Daily / Trend</td><td>Line</td></tr>
+<tr><td>Age Distribution</td><td>Bar</td></tr>
+<tr><td>Leave Types / Leave Trend / Leave Balance</td><td>Doughnut / Line / Bar</td></tr>
+<tr><td>Recruitment Pipeline</td><td>Bar</td></tr>
+<tr><td>Appraisal Status / Promotion Trend</td><td>Doughnut / Line</td></tr>
+<tr><td>CPD Progress / Workforce Planning / Turnover Rate</td><td>Line / Bar / Line</td></tr>
+<tr><td>Learning Area Catalog / County Catalog</td><td>Bar</td></tr>
+<tr><td>Contract Tracking</td><td>Table</td></tr>
+<tr><td>Retirement Forecast</td><td>Line</td></tr>
+</table>
+
+<!-- ==================== 9 TEACHER ==================== -->
+<h2 id="teacher">9. Teacher Operational Command Center</h2>
+<table>
+<tr><th>Property</th><th>Value</th></tr>
+<tr><td>Scope key</td><td><code>teacher</code></td></tr>
+<tr><td>Primary users</td><td>Class teachers, subject teachers</td></tr>
+<tr><td>Theme</td><td>Emerald #0a5c3a</td></tr>
+<tr><td>Data scope</td><td>Teacher's own classes, learners, timetable, assessments</td></tr>
+</table>
+
+<h4>Filter Bar</h4>
+<ul><li>Grade, Stream, Term filters + Apply</li></ul>
+
+<h4>KPI Strip (9 cards — horizontal)</h4>
+<ul>
+<li>My Classes, My Learners, Mean Score, Lesson Coverage %</li>
+<li>Pending Marking, Assignment Completion %, Submission Rate %</li>
+<li>Missing Marks, At-Risk Learners</li>
+</ul>
+
+<h4>Today's Timetable Panel</h4>
+<ul><li>Table: Time, Day, Grade, Stream, Learning Area (from /api/staff/teacher-timetable)</li></ul>
+
+<h4>Gauge Row</h4>
+<ul><li>Mean Score, Assignment Completion, Submission Rate</li></ul>
+
+<h4>Charts &amp; Panels</h4>
+<table>
+<tr><th>Widget</th><th>Type</th></tr>
+<tr><td>Live Lesson Attendance Board</td><td>Panel + table</td></tr>
+<tr><td>Mean Score Trend per Term</td><td>Line</td></tr>
+<tr><td>Learning Area Performance</td><td>Bar (wide)</td></tr>
+<tr><td>Grade Performance</td><td>Bar (tall)</td></tr>
+<tr><td>Assessment Completion</td><td>Line</td></tr>
+<tr><td>Attendance Trend</td><td>Line</td></tr>
+<tr><td>Lesson Compliance</td><td>Gauge</td></tr>
+<tr><td>Misconduct &amp; Discipline Track</td><td>Full-width panel</td></tr>
+<tr><td>Announcements + Alerts</td><td>Side-by-side panels</td></tr>
+<tr><td>Mean by Stream</td><td>Bar</td></tr>
+<tr><td>Mean per Grade</td><td>Bar</td></tr>
+</table>
+
+<!-- ==================== 10 PARENT ==================== -->
+<h2 id="parent">10. Parent &amp; Guardian Command Center</h2>
+<table>
+<tr><th>Property</th><th>Value</th></tr>
+<tr><td>Scope key</td><td><code>parent</code></td></tr>
+<tr><td>Primary users</td><td>Parents / guardians linked to learners</td></tr>
+<tr><td>Theme</td><td>Deep Orange #d45200</td></tr>
+<tr><td>Data scope</td><td>Selected linked learner only</td></tr>
+</table>
+
+<h4>Learner Selector</h4>
+<ul><li>Dropdown when multiple linked learners; otherwise shows single learner name, grade, stream</li></ul>
+
+<h4>KPI Strip (8 cards)</h4>
+<ul>
+<li>Attendance Rate %, Mean Score, Assignments (total/completed/pending/overdue)</li>
+<li>Discipline Cases, Capitation (Term)</li>
+</ul>
+
+<h4>Charts</h4>
+<ul>
+<li>Mean Score by Term (line)</li>
+<li>Learning Area Performance (doughnut)</li>
+<li>Term Comparison (bar)</li>
+<li>Attendance Trend (line)</li>
+<li>Year Comparison (bar)</li>
+<li>Assignments status (doughnut)</li>
+</ul>
+
+<!-- ==================== 11 BOM ==================== -->
+<h2 id="bom">11. Board of Management Command Center</h2>
+<table>
+<tr><th>Property</th><th>Value</th></tr>
+<tr><td>Scope key</td><td><code>bom</code></td></tr>
+<tr><td>Primary users</td><td>BoM members</td></tr>
+<tr><td>Theme</td><td>Maroon #6b0000 + Gold</td></tr>
+</table>
+
+<h4>KPI Strip (10 cards)</h4>
+<ul>
+<li>Enrollment, Attendance Today, Teachers Present, Fees Collected, Capitation</li>
+<li>Infrastructure Score, BoM Meetings, Compliance %, Discipline Risk, Financial Risk</li>
+</ul>
+
+<h4>Charts</h4>
+<table>
+<tr><th>Widget</th></tr>
+<tr><td>Enrollment Trend, Learner Attendance, Performance, Teacher Attendance</td></tr>
+<tr><td>Teacher Workload, Infrastructure, Financial Overview, Governance, Risk Heatmap</td></tr>
+<tr><td>Institutional Performance, Strategic Plans, Infrastructure Projects, Budget Summary</td></tr>
+<tr><td>Financial Oversight, Compliance Reports, Risk Matrix, School Growth Trends</td></tr>
+<tr><td>Development Projects (table), Governance Workflow (bar)</td></tr>
+</table>
+
+<!-- ==================== 12 LEARNER ==================== -->
+<h2 id="learner">12. Learner Command Center</h2>
+<table>
+<tr><th>Property</th><th>Value</th></tr>
+<tr><td>Scope key</td><td><code>learner</code></td></tr>
+<tr><td>Primary users</td><td>Learners (student portal login)</td></tr>
+<tr><td>Theme</td><td>Ocean Blue #005b8e</td></tr>
+<tr><td>Data scope</td><td>Own learner profile only</td></tr>
+</table>
+
+<h4>KPI Strip (6 cards)</h4>
+<ul><li>Mean Score, Assignments (total/completed/pending/overdue), Discipline Cases</li></ul>
+
+<h4>Charts</h4>
+<ul>
+<li>Mean by Term (line)</li>
+<li>Learning Areas (doughnut)</li>
+<li>Term Performance (bar)</li>
+<li>Assignments status (doughnut)</li>
+</ul>
+
+<p><strong>Note:</strong> Extended learner widgets (timetable, achievements, resources, announcements) exist in code but are not in the streamlined learner layout — available for future expansion.</p>
+
+<!-- ==================== 13 SUPPORT STAFF ==================== -->
+<h2 id="support">13. Support Staff HR Command Center</h2>
+<table>
+<tr><th>Property</th><th>Value</th></tr>
+<tr><td>Scope key</td><td><code>support-staff</code></td></tr>
+<tr><td>Primary users</td><td>Non-teaching staff (drivers, cooks, security, etc.)</td></tr>
+<tr><td>Theme</td><td>Steel #37474f</td></tr>
+</table>
+
+<h4>KPI Strip (6 cards)</h4>
+<ul>
+<li>Attendance %, Tasks Completed Today, Tasks Pending</li>
+<li>Maintenance Open, Inventory Pending, Performance Score</li>
+</ul>
+
+<h4>Panels &amp; Charts</h4>
+<table>
+<tr><th>Widget</th><th>Type</th></tr>
+<tr><td>Today's Schedule</td><td>Table panel</td></tr>
+<tr><td>Assigned Duties</td><td>Task list</td></tr>
+<tr><td>Performance Trend</td><td>Line</td></tr>
+<tr><td>Attendance Trend</td><td>Line</td></tr>
+<tr><td>Performance Score</td><td>Gauge</td></tr>
+<tr><td>Attendance Summary</td><td>Doughnut</td></tr>
+<tr><td>Maintenance Tasks</td><td>Task board</td></tr>
+<tr><td>Facility Requests</td><td>Request queue</td></tr>
+<tr><td>Inventory Requests</td><td>Request queue</td></tr>
+<tr><td>Leave Balance &amp; Status</td><td>Doughnut</td></tr>
+<tr><td>Payslip Summary</td><td>Bar</td></tr>
+<tr><td>Leave Trend</td><td>Line</td></tr>
+</table>
+
+<!-- ==================== 14 SERVICE PROVIDER ==================== -->
+<h2 id="service">14. Service Provider Command Center</h2>
+<table>
+<tr><th>Property</th><th>Value</th></tr>
+<tr><td>Scope key</td><td><code>service-provider</code></td></tr>
+<tr><td>Primary users</td><td>External service providers, contractors, suppliers</td></tr>
+<tr><td>Theme</td><td>Dark Teal #1b3a4b</td></tr>
+</table>
+
+<h4>KPI Strip (8 cards)</h4>
+<ul>
+<li>Active Contracts, Expiring Soon, Service Requests, POs Pending</li>
+<li>Deliveries Pending, Invoices Outstanding, Avg Rating, Compliance Score %</li>
+</ul>
+
+<h4>Charts &amp; Panels (in order)</h4>
+<table>
+<tr><th>Widget</th><th>Type</th></tr>
+<tr><td>Active Contracts</td><td>Bar</td></tr>
+<tr><td>Contract Timeline</td><td>Bar</td></tr>
+<tr><td>Service Requests</td><td>Bar</td></tr>
+<tr><td>Request Trend</td><td>Line</td></tr>
+<tr><td>Service Requests Board</td><td>Request queue (full width)</td></tr>
+<tr><td>Purchase Orders</td><td>Bar</td></tr>
+<tr><td>PO Status</td><td>Doughnut</td></tr>
+<tr><td>Invoices</td><td>Table</td></tr>
+<tr><td>Payment Status</td><td>Bar</td></tr>
+<tr><td>Deliveries</td><td>Bar</td></tr>
+<tr><td>Delivery Trend</td><td>Line</td></tr>
+<tr><td>Contract Performance</td><td>Line</td></tr>
+<tr><td>Payment Trend</td><td>Line</td></tr>
+<tr><td>Service Ratings Panel</td><td>Ratings board</td></tr>
+<tr><td>Compliance Status Board</td><td>Compliance board</td></tr>
+<tr><td>Tender Pipeline</td><td>Bar</td></tr>
+<tr><td>Application Status</td><td>Doughnut</td></tr>
+<tr><td>Active Tenders</td><td>Line</td></tr>
+<tr><td>Past Tenders</td><td>Bar</td></tr>
+</table>
+
+<p><strong>Data sources:</strong> service_provider_tenders, service_provider_tender_applications, service_provider_profiles, procurement records</p>
+
+<!-- ==================== 15 COMPLIANCE ==================== -->
+<h2 id="compliance">15. Compliance Intelligence Command Center</h2>
+<table>
+<tr><th>Property</th><th>Value</th></tr>
+<tr><td>Scope key</td><td><code>compliance</code></td></tr>
+<tr><td>Primary users</td><td>Compliance officers</td></tr>
+</table>
+
+<h4>KPI Strip (3 cards)</h4>
+<ul><li>Compliance Score %, Open Violations, Learners count</li></ul>
+
+<h4>Charts</h4>
+<ul>
+<li>Compliance Trend (line)</li>
+<li>Violations by Category (bar)</li>
+<li>Remediation Status (doughnut)</li>
+</ul>
+
+<p><strong>Data sources:</strong> misconduct_records, governance compliance store (_governance/compliance/violations.json)</p>
+
+<!-- ==================== 16 RISK ==================== -->
+<h2 id="risk">16. Risk Intelligence Command Center</h2>
+<table>
+<tr><th>Property</th><th>Value</th></tr>
+<tr><td>Scope key</td><td><code>risk</code></td></tr>
+<tr><td>Primary users</td><td>Risk management officers</td></tr>
+</table>
+
+<h4>KPI Strip (3 cards)</h4>
+<ul><li>High/Critical Risks, Risk Posture, Discipline Exposure</li></ul>
+
+<h4>Charts</h4>
+<ul>
+<li>Risk Heatmap (heatmap)</li>
+<li>Risk Trend (line)</li>
+<li>Mitigation Progress (bar)</li>
+</ul>
+
+<p><strong>Data sources:</strong> governance risk register (_governance/risk/register.json), misconduct_records</p>
+
+<!-- ==================== 17 SHARED ==================== -->
+<h2 id="shared">17. Shared Components (All Dashboards)</h2>
+
+<h4>Global features available on most dashboards</h4>
+<ul>
+<li><strong>AI Insights</strong> — inline rail chip with auto-generated insights from /api/dashboard/intelligence</li>
+<li><strong>Recent Activity</strong> — activity feed chip</li>
+<li><strong>Alerts</strong> — system alerts (absenteeism, fees, conduct, admissions)</li>
+<li><strong>Announcement Composer</strong> — footer on dashboards (institution, moe, etc.)</li>
+<li><strong>Chart drill-down / export</strong> — export roles: SSD, HoI, Admin, ICT Manager</li>
+<li><strong>Demo data fill</strong> — enterprise scope may show demo data when live data is sparse</li>
+</ul>
+
+<h4>Standard filter dimensions (where enabled)</h4>
+<table>
+<tr><th>Filter</th><th>Dashboards</th></tr>
+<tr><td>Academic Year</td><td>Institution</td></tr>
+<tr><td>Grade / Stream / Term / Exam</td><td>Institution, Teacher, Parent, Learner</td></tr>
+<tr><td>Date / Month / Year matrix</td><td>Institution</td></tr>
+<tr><td>Institution picker</td><td>Enterprise, MoE, TSC</td></tr>
+<tr><td>County filter</td><td>County, MoE</td></tr>
+<tr><td>Learner selector</td><td>Parent</td></tr>
+</table>
+
+<h4>API endpoints feeding dashboards</h4>
+<table>
+<tr><th>Endpoint</th><th>Purpose</th></tr>
+<tr><td>GET /api/dashboard/summary</td><td>Core stats, learners by grade, marks, pass rates, alerts, announcements</td></tr>
+<tr><td>GET /api/dashboard/intelligence</td><td>Scope-specific KPIs, AI insights, mean by LA/stream/grade</td></tr>
+<tr><td>GET /api/exam-engine/overview</td><td>Exam KPIs, learning area trends, mean percentage</td></tr>
+<tr><td>GET /api/lesson-clock/today</td><td>Live lesson attendance board</td></tr>
+<tr><td>GET /api/staff/teacher-timetable</td><td>Teacher today's timetable</td></tr>
+<tr><td>GET /api/dashboard/export</td><td>JSON export of dashboard data</td></tr>
+</table>
+
+<h3>Dashboard Access by Role (summary)</h3>
+<table>
+<tr><th>Role</th><th>Default dashboard scope</th></tr>
+<tr><td>Super System Developer</td><td>Enterprise (can access all)</td></tr>
+<tr><td>MOD</td><td>MoE or County</td></tr>
+<tr><td>TSC</td><td>TSC only</td></tr>
+<tr><td>Head of Institution / Admin</td><td>Institution (+ Principal, Finance, HR, Compliance, Risk)</td></tr>
+<tr><td>Teacher</td><td>Teacher</td></tr>
+<tr><td>Parent</td><td>Parent</td></tr>
+<tr><td>Learner</td><td>Learner</td></tr>
+<tr><td>BoM</td><td>BoM or Institution</td></tr>
+<tr><td>Non-Teaching Staff</td><td>Support Staff</td></tr>
+<tr><td>Service Provider</td><td>Service Provider</td></tr>
+</table>
+
+<div class="footer">
+<p><strong>IMIS Enterprise Platform</strong> — Edwin Onyango-Mwendegu Enterprise Limited<br>
+Generated from live codebase inventory (Rev 394). Open this file in Microsoft Word to review, annotate, and return edit instructions per dashboard.</p>
+</div>
+
+</body>
+</html>

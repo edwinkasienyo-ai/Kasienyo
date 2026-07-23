@@ -1,0 +1,17 @@
+global:
+  scrape_interval: 30s
+
+scrape_configs:
+  - job_name: imis_app
+    metrics_path: /api/metrics
+    static_configs:
+      - targets: ["imis_nginx:80"]
+        labels:
+          env: production
+          service: imis
+
+  - job_name: node
+    static_configs:
+      - targets: ["node-exporter:9100"]
+        labels:
+          env: production

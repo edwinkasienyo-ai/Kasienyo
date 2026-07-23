@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
-Allow: /llms.txt
-Allow: /opensearch.xml
 
-Sitemap: https://imis.mwendeguenterprise.co.ke/sitemap.xml
+Sitemap: https://www.theimis.com/sitemap.xml
+Sitemap: https://theimis.com/sitemap.xml

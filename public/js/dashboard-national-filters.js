@@ -1,0 +1,196 @@
+/**
+ * Shared institution / academic year / term filters for MoE & TSC national dashboards.
+ */
+const IMIS_NATIONAL_FILTERS = (() => {
+  const PREFIX = {
+    moe: 'imis_moe',
+    tsc: 'imis_tsc'
+  };
+
+  const ACADEMIC_YEAR_START = 2017;
+  const ACADEMIC_YEAR_END = 2069;
+  const TERM_OPTIONS = ['Term One', 'Term Two', 'Term Three'];
+
+  const getDefaultAcademicYear = () => {
+    const ctx = window.portalContext || {};
+    const fromCtx = String(ctx.academic_year || ctx.academicYear || '').trim();
+    if (fromCtx.includes('/')) return fromCtx;
+    const y = new Date().getFullYear();
+    return `${y}/${y + 1}`;
+  };
+
+  const getDefaultTerm = () => {
+    const ctx = window.portalContext || {};
+    return String(ctx.term_name || ctx.term || 'Term One').trim() || 'Term One';
+  };
+
+  const buildAcademicYearOptions = (selected = '') => {
+    const years = [];
+    for (let start = ACADEMIC_YEAR_START; start <= ACADEMIC_YEAR_END; start += 1) {
+      years.push(`${start}/${start + 1}`);
+    }
+    return years.map((y) => {
+      const sel = y === selected ? ' selected' : '';
+      return `<option value="${y}"${sel}>${y}</option>`;
+    }).join('');
+  };
+
+  const buildTermOptions = (selected = '') => {
+    return TERM_OPTIONS.map((t) => {
+      const sel = t === selected ? ' selected' : '';
+      return `<option value="${t}"${sel}>${t}</option>`;
+    }).join('');
+  };
+
+  const getFilters = (moduleKey) => {
+    const p = PREFIX[moduleKey] || PREFIX.moe;
+    const instId = Number(sessionStorage.getItem(`${p}_institution_id`) || 0);
+    return {
+      institution_id: instId > 0 ? instId : '',
+      institution_name: sessionStorage.getItem(`${p}_institution_name`) || '',
+      academic_year: sessionStorage.getItem(`${p}_academic_year`) || getDefaultAcademicYear(),
+      term_name: sessionStorage.getItem(`${p}_term_name`) || getDefaultTerm()
+    };
+  };
+
+  const setFilters = (moduleKey, partial = {}) => {
+    const p = PREFIX[moduleKey] || PREFIX.moe;
+    if (partial.institution_id !== undefined) {
+      const id = Number(partial.institution_id || 0);
+      if (id > 0) {
+        sessionStorage.setItem(`${p}_institution_id`, String(id));
+        if (partial.institution_name) {
+          sessionStorage.setItem(`${p}_institution_name`, partial.institution_name);
+        }
+      } else {
+        sessionStorage.removeItem(`${p}_institution_id`);
+        sessionStorage.removeItem(`${p}_institution_name`);
+      }
+    }
+    if (partial.academic_year) sessionStorage.setItem(`${p}_academic_year`, partial.academic_year);
+    if (partial.term_name) sessionStorage.setItem(`${p}_term_name`, partial.term_name);
+  };
+
+  const apiParams = (moduleKey) => {
+    const f = getFilters(moduleKey);
+    const params = {
+      academic_year: f.academic_year,
+      term_name: f.term_name
+    };
+    if (f.institution_id) params.institution_id = f.institution_id;
+    return params;
+  };
+
+  const renderPickerBar = (moduleKey, ids) => {
+    const f = getFilters(moduleKey);
+    const accent = moduleKey === 'tsc' ? '#ffa500' : '#4ecdc4';
+    return `
+      <div class="imis-ent-picker imis-national-picker" data-module="${moduleKey}">
+        <label for="${ids.instSelect}"><i class="fa fa-building"></i> Institution</label>
+        <select id="${ids.instSelect}" aria-label="Select institution">
+          <option value="">— All institutions (national view) —</option>
+        </select>
+        <input type="search" id="${ids.instFilter}" placeholder="Filter institutions…" aria-label="Filter institutions" />
+        <label for="${ids.yearSelect}"><i class="fa fa-calendar"></i> Academic Year</label>
+        <select id="${ids.yearSelect}" aria-label="Select academic year">
+          ${buildAcademicYearOptions(f.academic_year)}
+        </select>
+        <label for="${ids.termSelect}"><i class="fa fa-book"></i> Term</label>
+        <select id="${ids.termSelect}" aria-label="Select term">
+          ${buildTermOptions(f.term_name)}
+        </select>
+        <span id="${ids.instCount}" class="imis-pill" style="background:rgba(255,255,255,0.08);color:${accent};">—</span>
+      </div>
+      <div id="${ids.noData}" class="imis-national-no-data" style="display:none;"></div>
+    `;
+  };
+
+  const populateInstitutionSelect = async (moduleKey, selectId, filterInputId, countId) => {
+    const select = document.getElementById(selectId);
+    const countEl = document.getElementById(countId);
+    if (!select) return [];
+    const query = document.getElementById(filterInputId)?.value?.trim() || '';
+    select.innerHTML = '<option value="">Loading institutions…</option>';
+    const result = await IMIS_DATA.getInstitutionList(query);
+    const items = result?.items || [];
+    const selectedId = getFilters(moduleKey).institution_id;
+    select.innerHTML = '<option value="">— All institutions (national view) —</option>' +
+      items.map((i) => {
+        const label = `${i.name || 'Unnamed'}${i.code ? ' (' + i.code + ')' : ''}${i.county ? ' · ' + i.county : ''}`;
+        const sel = Number(selectedId) === Number(i.id) ? ' selected' : '';
+        return `<option value="${i.id}" data-name="${(i.name || '').replace(/"/g, '&quot;')}"${sel}>${label}</option>`;
+      }).join('');
+    if (countEl) {
+      countEl.textContent = items.length
+        ? `${items.length} institution${items.length === 1 ? '' : 's'}`
+        : '0 institutions';
+    }
+    return items;
+  };
+
+  const bindPickerEvents = (moduleKey, ids, onChange) => {
+    const reload = () => { if (typeof onChange === 'function') void onChange(); };
+    let filterTimer = null;
+
+    document.getElementById(ids.instSelect)?.addEventListener('change', (e) => {
+      const id = Number(e.target.value) || 0;
+      const opt = e.target.selectedOptions[0];
+      setFilters(moduleKey, {
+        institution_id: id,
+        institution_name: id ? (opt?.dataset?.name || opt?.textContent || '') : ''
+      });
+      reload();
+    });
+
+    document.getElementById(ids.instFilter)?.addEventListener('input', (e) => {
+      clearTimeout(filterTimer);
+      filterTimer = setTimeout(() => {
+        void populateInstitutionSelect(moduleKey, ids.instSelect, ids.instFilter, ids.instCount);
+      }, 300);
+    });
+
+    document.getElementById(ids.yearSelect)?.addEventListener('change', (e) => {
+      setFilters(moduleKey, { academic_year: e.target.value });
+      reload();
+    });
+
+    document.getElementById(ids.termSelect)?.addEventListener('change', (e) => {
+      setFilters(moduleKey, { term_name: e.target.value });
+      reload();
+    });
+  };
+
+  const showNoData = (elementId, message) => {
+    const el = document.getElementById(elementId);
+    if (!el) return;
+    if (!message) {
+      el.style.display = 'none';
+      el.innerHTML = '';
+      return;
+    }
+    el.style.display = 'block';
+    el.innerHTML = `<i class="fa fa-info-circle"></i> ${message}`;
+  };
+
+  const syncHeaderLabels = (moduleKey, ids) => {
+    const f = getFilters(moduleKey);
+    const yearEl = document.getElementById(ids.headerYear);
+    const termEl = document.getElementById(ids.headerTerm);
+    if (yearEl) yearEl.textContent = f.academic_year || '—';
+    if (termEl) termEl.textContent = f.term_name || '—';
+  };
+
+  return {
+    TERM_OPTIONS,
+    getFilters,
+    setFilters,
+    apiParams,
+    renderPickerBar,
+    populateInstitutionSelect,
+    bindPickerEvents,
+    showNoData,
+    syncHeaderLabels,
+    getDefaultAcademicYear,
+    getDefaultTerm
+  };
+})();

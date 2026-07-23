@@ -1,0 +1,273 @@
+/* IMIS Timetable Hub — goldfish bright theme rev454 */
+
+.timetable-hub-panel--gold,
+.timetable-hub-panel.timetable-hub-panel--gold {
+  background: linear-gradient(180deg, rgba(255, 237, 180, 0.55) 0%, rgba(255, 248, 220, 0.4) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  border-radius: 12px;
+  padding: 12px 14px 16px;
+}
+
+.timetable-hub-panel--gold h3,
+.timetable-hub-panel--gold h4 {
+  color: #b8860b;
+  font-weight: 800;
+  margin: 0 0 8px;
+}
+
+.tt-toolbar-inline {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  margin-bottom: 8px;
+}
+
+.tt-toolbar-inline .reg-field {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.tt-toolbar-inline .reg-field label,
+.tt-toolbar-inline .reg-field select,
+.tt-toolbar-inline .reg-field input {
+  color: #8b6914;
+  font-weight: 700;
+  font-size: 0.78rem;
+}
+
+.la-allocation-shell--gold {
+  background: linear-gradient(180deg, rgba(255, 237, 180, 0.45) 0%, rgba(255, 248, 220, 0.35) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.la-allocation-matrix th {
+  background: linear-gradient(180deg, #fde68a, #fbbf24) !important;
+  color: #5c4a1f !important;
+  font-weight: 800;
+}
+
+.la-allocation-matrix .la-matrix-teacher {
+  background: rgba(255, 248, 220, 0.85) !important;
+  color: #8b6914 !important;
+  font-weight: 700;
+}
+
+.la-matrix-teacher .la-teacher-label {
+  display: inline-block;
+  margin-right: 6px;
+}
+
+.la-teacher-save {
+  margin-left: 4px;
+  vertical-align: middle;
+}
+
+.la-day-tab,
+.la-type-tab {
+  background: #fffbeb;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  color: #8b6914;
+  font-weight: 700;
+}
+
+.la-day-tab.is-active,
+.la-type-tab.is-active {
+  background: linear-gradient(180deg, #fde68a, #fbbf24);
+  color: #5c4a1f;
+}
+
+.la-day-tab--locked {
+  opacity: 0.45;
+}
+
+.la-matrix-cell select,
+.la-matrix-cell input {
+  font-size: 0.72rem;
+  max-width: 100%;
+}
+
+.la-matrix-cell .la-cell-stream-wrap {
+  margin-top: 2px;
+}
+
+.tt-class-teacher-strip {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  overflow-x: auto;
+  margin-top: 10px;
+  padding: 8px 10px;
+  background: rgba(255, 248, 220, 0.65);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  border-radius: 8px;
+}
+
+.tt-class-teacher-chip {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #8b6914;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fff8dc, #fde68a);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+}
+
+.tt-clash-row--open {
+  background: rgba(254, 226, 226, 0.35);
+}
+
+.tt-clash-row--resolved {
+  background: rgba(220, 252, 231, 0.45);
+}
+
+.tt-ai-panel {
+  padding: 12px;
+}
+
+.tt-ai-panel .imis-toolbar-row {
+  margin-top: 10px;
+}
+
+.tt-class-title {
+  color: #b8860b;
+  font-weight: 800;
+}
+
+.tt-class-teacher-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  margin-top: 10px;
+  padding: 8px 10px;
+  background: rgba(255, 248, 220, 0.65);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  border-radius: 8px;
+}
+
+.tt-class-teacher-row__label {
+  flex: 0 0 auto;
+  font-weight: 800;
+  color: #8b6914;
+  font-size: 0.78rem;
+}
+
+.tt-personal-toolbar {
+  margin-top: 10px;
+}
+
+.reg-inline-row--single-line {
+  flex-wrap: nowrap !important;
+  overflow-x: auto;
+}
+
+.tt-class-toolbar,
+.la-allocation-actions {
+  display: flex;
+  flex-wrap: nowrap !important;
+  align-items: flex-end;
+  gap: 8px;
+  overflow-x: auto;
+}
+
+.tt-class-actions,
+.la-allocation-actions {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.la-save-btn {
+  min-width: auto;
+  padding: 2px 10px !important;
+  font-size: 0.68rem !important;
+}
+
+.tt-ssd-demo-panel {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px dashed rgba(212, 175, 55, 0.55);
+  border-radius: 10px;
+  background: rgba(255, 251, 235, 0.55);
+}
+
+.tt-official-sheet {
+  margin-top: 10px;
+  overflow-x: auto;
+}
+
+.tt-official-title {
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 900;
+  text-decoration: underline;
+  text-transform: uppercase;
+  margin: 0 0 8px;
+  color: #0f172a;
+}
+
+.tt-official-grid {
+  width: 100%;
+  min-width: 920px;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.tt-official-grid th,
+.tt-official-grid td {
+  border: 2px solid #111;
+  padding: 4px 3px;
+  text-align: center;
+  vertical-align: middle;
+  font-size: 0.68rem;
+}
+
+.tt-official-grid thead th {
+  background: #dbeafe;
+  font-weight: 800;
+}
+
+.tt-official-day {
+  width: 42px;
+  font-weight: 800;
+  background: #f8fafc;
+}
+
+.tt-official-break-col {
+  width: 28px;
+  padding: 0;
+  background: #f1f5f9;
+}
+
+.tt-official-break-label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-weight: 900;
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  padding: 6px 0;
+}
+
+.tt-official-break-head {
+  font-size: 0.58rem;
+  background: #e2e8f0;
+}
+
+.tt-official-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  gap: 16px;
+}

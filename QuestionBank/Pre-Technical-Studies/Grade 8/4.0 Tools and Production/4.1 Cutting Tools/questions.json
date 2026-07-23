@@ -1,0 +1,1242 @@
+{
+  "grade": "Grade 8",
+  "strand": "4.0 Tools and Production",
+  "sub_strand": "4.1 Cutting Tools",
+  "learning_area": "Pre-Technical Studies",
+  "section_a_count": 80,
+  "section_b_count": 45,
+  "section_a": [
+    {
+      "number": 1,
+      "stem": "Which cutting tool is the Hacksaw?",
+      "options": [
+        "Chisel",
+        "Tenon saw",
+        "Hacksaw",
+        "Plane"
+      ],
+      "correct": "Hacksaw",
+      "answer_letter": "C"
+    },
+    {
+      "number": 2,
+      "stem": "For cutting or shaping workpieces, select:",
+      "options": [
+        "Protractor",
+        "Compass only",
+        "Hacksaw",
+        "Ruler only"
+      ],
+      "correct": "Hacksaw",
+      "answer_letter": "C"
+    },
+    {
+      "number": 3,
+      "stem": "Which cutting tool is the Tenon saw?",
+      "options": [
+        "Hacksaw",
+        "Plane",
+        "Tenon saw",
+        "Chisel"
+      ],
+      "correct": "Tenon saw",
+      "answer_letter": "C"
+    },
+    {
+      "number": 4,
+      "stem": "For cutting or shaping workpieces, select:",
+      "options": [
+        "Protractor",
+        "Tenon saw",
+        "Ruler only",
+        "Compass only"
+      ],
+      "correct": "Tenon saw",
+      "answer_letter": "B"
+    },
+    {
+      "number": 5,
+      "stem": "Which cutting tool is the Chisel?",
+      "options": [
+        "Hacksaw",
+        "Chisel",
+        "Plane",
+        "Tenon saw"
+      ],
+      "correct": "Chisel",
+      "answer_letter": "B"
+    },
+    {
+      "number": 6,
+      "stem": "For cutting or shaping workpieces, select:",
+      "options": [
+        "Protractor",
+        "Compass only",
+        "Chisel",
+        "Ruler only"
+      ],
+      "correct": "Chisel",
+      "answer_letter": "C"
+    },
+    {
+      "number": 7,
+      "stem": "Which cutting tool is the Plane?",
+      "options": [
+        "Tenon saw",
+        "Hacksaw",
+        "Chisel",
+        "Plane"
+      ],
+      "correct": "Plane",
+      "answer_letter": "D"
+    },
+    {
+      "number": 8,
+      "stem": "For cutting or shaping workpieces, select:",
+      "options": [
+        "Protractor",
+        "Ruler only",
+        "Plane",
+        "Compass only"
+      ],
+      "correct": "Plane",
+      "answer_letter": "C"
+    },
+    {
+      "number": 9,
+      "stem": "Which cutting tool is the File?",
+      "options": [
+        "Chisel",
+        "Tenon saw",
+        "Hacksaw",
+        "File"
+      ],
+      "correct": "File",
+      "answer_letter": "D"
+    },
+    {
+      "number": 10,
+      "stem": "For cutting or shaping workpieces, select:",
+      "options": [
+        "Protractor",
+        "File",
+        "Compass only",
+        "Ruler only"
+      ],
+      "correct": "File",
+      "answer_letter": "B"
+    },
+    {
+      "number": 11,
+      "stem": "Which cutting tool is the Snips?",
+      "options": [
+        "Tenon saw",
+        "Chisel",
+        "Hacksaw",
+        "Snips"
+      ],
+      "correct": "Snips",
+      "answer_letter": "D"
+    },
+    {
+      "number": 12,
+      "stem": "For cutting or shaping workpieces, select:",
+      "options": [
+        "Protractor",
+        "Snips",
+        "Compass only",
+        "Ruler only"
+      ],
+      "correct": "Snips",
+      "answer_letter": "B"
+    },
+    {
+      "number": 13,
+      "stem": "Which cutting tool is the Hacksaw?",
+      "options": [
+        "Plane",
+        "Chisel",
+        "Tenon saw",
+        "Hacksaw"
+      ],
+      "correct": "Hacksaw",
+      "answer_letter": "D"
+    },
+    {
+      "number": 14,
+      "stem": "In Pre-Technical Studies, for cutting or shaping workpieces, select:",
+      "options": [
+        "Hacksaw",
+        "Protractor",
+        "Ruler only",
+        "Compass only"
+      ],
+      "correct": "Hacksaw",
+      "answer_letter": "A"
+    },
+    {
+      "number": 15,
+      "stem": "Which cutting tool is the Tenon saw?",
+      "options": [
+        "Plane",
+        "Tenon saw",
+        "Chisel",
+        "Hacksaw"
+      ],
+      "correct": "Tenon saw",
+      "answer_letter": "B"
+    },
+    {
+      "number": 16,
+      "stem": "In Pre-Technical Studies, for cutting or shaping workpieces, select:",
+      "options": [
+        "Tenon saw",
+        "Protractor",
+        "Ruler only",
+        "Compass only"
+      ],
+      "correct": "Tenon saw",
+      "answer_letter": "A"
+    },
+    {
+      "number": 17,
+      "stem": "Which cutting tool is the Chisel?",
+      "options": [
+        "Tenon saw",
+        "Plane",
+        "Chisel",
+        "Hacksaw"
+      ],
+      "correct": "Chisel",
+      "answer_letter": "C"
+    },
+    {
+      "number": 18,
+      "stem": "In Pre-Technical Studies, for cutting or shaping workpieces, select:",
+      "options": [
+        "Chisel",
+        "Protractor",
+        "Ruler only",
+        "Compass only"
+      ],
+      "correct": "Chisel",
+      "answer_letter": "A"
+    },
+    {
+      "number": 19,
+      "stem": "Which cutting tool is the Plane?",
+      "options": [
+        "Tenon saw",
+        "Chisel",
+        "Plane",
+        "Hacksaw"
+      ],
+      "correct": "Plane",
+      "answer_letter": "C"
+    },
+    {
+      "number": 20,
+      "stem": "In Pre-Technical Studies, for cutting or shaping workpieces, select:",
+      "options": [
+        "Plane",
+        "Compass only",
+        "Protractor",
+        "Ruler only"
+      ],
+      "correct": "Plane",
+      "answer_letter": "A"
+    },
+    {
+      "number": 21,
+      "stem": "Which cutting tool is the File?",
+      "options": [
+        "File",
+        "Hacksaw",
+        "Tenon saw",
+        "Chisel"
+      ],
+      "correct": "File",
+      "answer_letter": "A"
+    },
+    {
+      "number": 22,
+      "stem": "In Pre-Technical Studies, for cutting or shaping workpieces, select:",
+      "options": [
+        "File",
+        "Protractor",
+        "Ruler only",
+        "Compass only"
+      ],
+      "correct": "File",
+      "answer_letter": "A"
+    },
+    {
+      "number": 23,
+      "stem": "Which cutting tool is the Snips?",
+      "options": [
+        "Hacksaw",
+        "Snips",
+        "Chisel",
+        "Tenon saw"
+      ],
+      "correct": "Snips",
+      "answer_letter": "B"
+    },
+    {
+      "number": 24,
+      "stem": "In Pre-Technical Studies, for cutting or shaping workpieces, select:",
+      "options": [
+        "Snips",
+        "Protractor",
+        "Ruler only",
+        "Compass only"
+      ],
+      "correct": "Snips",
+      "answer_letter": "A"
+    },
+    {
+      "number": 25,
+      "stem": "Which cutting tool is the Hacksaw?",
+      "options": [
+        "Tenon saw",
+        "Plane",
+        "Hacksaw",
+        "Chisel"
+      ],
+      "correct": "Hacksaw",
+      "answer_letter": "C"
+    },
+    {
+      "number": 26,
+      "stem": "Which cutting tool is the Hacksaw — which option is LEAST appropriate?",
+      "options": [
+        "Tenon saw",
+        "Plane",
+        "Chisel",
+        "Hacksaw"
+      ],
+      "correct": "Tenon saw",
+      "answer_letter": "A"
+    },
+    {
+      "number": 27,
+      "stem": "During a practical lesson, for cutting or shaping workpieces, select:",
+      "options": [
+        "Ruler only",
+        "Hacksaw",
+        "Compass only",
+        "Protractor"
+      ],
+      "correct": "Hacksaw",
+      "answer_letter": "B"
+    },
+    {
+      "number": 28,
+      "stem": "During a practical lesson, for cutting or shaping workpieces, select:",
+      "options": [
+        "Compass only",
+        "Ruler only",
+        "Hacksaw",
+        "Protractor"
+      ],
+      "correct": "Protractor",
+      "answer_letter": "D"
+    },
+    {
+      "number": 29,
+      "stem": "Which cutting tool is the Tenon saw?",
+      "options": [
+        "Hacksaw",
+        "Tenon saw",
+        "Chisel",
+        "Plane"
+      ],
+      "correct": "Tenon saw",
+      "answer_letter": "B"
+    },
+    {
+      "number": 30,
+      "stem": "Which cutting tool is the Tenon saw — which option is LEAST appropriate?",
+      "options": [
+        "Plane",
+        "Tenon saw",
+        "Chisel",
+        "Hacksaw"
+      ],
+      "correct": "Chisel",
+      "answer_letter": "C"
+    },
+    {
+      "number": 31,
+      "stem": "During a practical lesson, for cutting or shaping workpieces, select:",
+      "options": [
+        "Tenon saw",
+        "Compass only",
+        "Ruler only",
+        "Protractor"
+      ],
+      "correct": "Tenon saw",
+      "answer_letter": "A"
+    },
+    {
+      "number": 32,
+      "stem": "During a practical lesson, for cutting or shaping workpieces, select:",
+      "options": [
+        "Compass only",
+        "Tenon saw",
+        "Protractor",
+        "Ruler only"
+      ],
+      "correct": "Protractor",
+      "answer_letter": "C"
+    },
+    {
+      "number": 33,
+      "stem": "Which cutting tool is the Chisel?",
+      "options": [
+        "Hacksaw",
+        "Tenon saw",
+        "Plane",
+        "Chisel"
+      ],
+      "correct": "Chisel",
+      "answer_letter": "D"
+    },
+    {
+      "number": 34,
+      "stem": "Which cutting tool is the Chisel — which option is LEAST appropriate?",
+      "options": [
+        "Hacksaw",
+        "Plane",
+        "Tenon saw",
+        "Chisel"
+      ],
+      "correct": "Tenon saw",
+      "answer_letter": "C"
+    },
+    {
+      "number": 35,
+      "stem": "During a practical lesson, for cutting or shaping workpieces, select:",
+      "options": [
+        "Protractor",
+        "Chisel",
+        "Compass only",
+        "Ruler only"
+      ],
+      "correct": "Chisel",
+      "answer_letter": "B"
+    },
+    {
+      "number": 36,
+      "stem": "During a practical lesson, for cutting or shaping workpieces, select:",
+      "options": [
+        "Chisel",
+        "Compass only",
+        "Ruler only",
+        "Protractor"
+      ],
+      "correct": "Ruler only",
+      "answer_letter": "C"
+    },
+    {
+      "number": 37,
+      "stem": "Which cutting tool is the Plane?",
+      "options": [
+        "Chisel",
+        "Hacksaw",
+        "Plane",
+        "Tenon saw"
+      ],
+      "correct": "Plane",
+      "answer_letter": "C"
+    },
+    {
+      "number": 38,
+      "stem": "Which cutting tool is the Plane — which option is LEAST appropriate?",
+      "options": [
+        "Chisel",
+        "Plane",
+        "Tenon saw",
+        "Hacksaw"
+      ],
+      "correct": "Chisel",
+      "answer_letter": "A"
+    },
+    {
+      "number": 39,
+      "stem": "During a practical lesson, for cutting or shaping workpieces, select:",
+      "options": [
+        "Compass only",
+        "Ruler only",
+        "Plane",
+        "Protractor"
+      ],
+      "correct": "Plane",
+      "answer_letter": "C"
+    },
+    {
+      "number": 40,
+      "stem": "During a practical lesson, for cutting or shaping workpieces, select:",
+      "options": [
+        "Compass only",
+        "Protractor",
+        "Plane",
+        "Ruler only"
+      ],
+      "correct": "Protractor",
+      "answer_letter": "B"
+    },
+    {
+      "number": 41,
+      "stem": "Which cutting tool is the File?",
+      "options": [
+        "Chisel",
+        "File",
+        "Tenon saw",
+        "Hacksaw"
+      ],
+      "correct": "File",
+      "answer_letter": "B"
+    },
+    {
+      "number": 42,
+      "stem": "Which cutting tool is the File — which option is LEAST appropriate?",
+      "options": [
+        "Hacksaw",
+        "Chisel",
+        "Tenon saw",
+        "File"
+      ],
+      "correct": "Tenon saw",
+      "answer_letter": "C"
+    },
+    {
+      "number": 43,
+      "stem": "During a practical lesson, for cutting or shaping workpieces, select:",
+      "options": [
+        "Compass only",
+        "Ruler only",
+        "File",
+        "Protractor"
+      ],
+      "correct": "File",
+      "answer_letter": "C"
+    },
+    {
+      "number": 44,
+      "stem": "During a practical lesson, for cutting or shaping workpieces, select:",
+      "options": [
+        "Ruler only",
+        "File",
+        "Compass only",
+        "Protractor"
+      ],
+      "correct": "Protractor",
+      "answer_letter": "D"
+    },
+    {
+      "number": 45,
+      "stem": "Which cutting tool is the Snips?",
+      "options": [
+        "Chisel",
+        "Tenon saw",
+        "Hacksaw",
+        "Snips"
+      ],
+      "correct": "Snips",
+      "answer_letter": "D"
+    },
+    {
+      "number": 46,
+      "stem": "Which cutting tool is the Snips — which option is LEAST appropriate?",
+      "options": [
+        "Chisel",
+        "Snips",
+        "Tenon saw",
+        "Hacksaw"
+      ],
+      "correct": "Tenon saw",
+      "answer_letter": "C"
+    },
+    {
+      "number": 47,
+      "stem": "During a practical lesson, for cutting or shaping workpieces, select:",
+      "options": [
+        "Protractor",
+        "Ruler only",
+        "Snips",
+        "Compass only"
+      ],
+      "correct": "Snips",
+      "answer_letter": "C"
+    },
+    {
+      "number": 48,
+      "stem": "During a practical lesson, for cutting or shaping workpieces, select:",
+      "options": [
+        "Snips",
+        "Compass only",
+        "Ruler only",
+        "Protractor"
+      ],
+      "correct": "Compass only",
+      "answer_letter": "B"
+    },
+    {
+      "number": 49,
+      "stem": "Which cutting tool is the Hacksaw?",
+      "options": [
+        "Plane",
+        "Hacksaw",
+        "Chisel",
+        "Tenon saw"
+      ],
+      "correct": "Hacksaw",
+      "answer_letter": "B"
+    },
+    {
+      "number": 50,
+      "stem": "According to CBC expectations, for cutting or shaping workpieces, select:",
+      "options": [
+        "Hacksaw",
+        "Ruler only",
+        "Compass only",
+        "Protractor"
+      ],
+      "correct": "Hacksaw",
+      "answer_letter": "A"
+    },
+    {
+      "number": 51,
+      "stem": "Which cutting tool is the Tenon saw?",
+      "options": [
+        "Plane",
+        "Chisel",
+        "Tenon saw",
+        "Hacksaw"
+      ],
+      "correct": "Tenon saw",
+      "answer_letter": "C"
+    },
+    {
+      "number": 52,
+      "stem": "According to CBC expectations, for cutting or shaping workpieces, select:",
+      "options": [
+        "Protractor",
+        "Compass only",
+        "Tenon saw",
+        "Ruler only"
+      ],
+      "correct": "Tenon saw",
+      "answer_letter": "C"
+    },
+    {
+      "number": 53,
+      "stem": "Which cutting tool is the Chisel?",
+      "options": [
+        "Chisel",
+        "Hacksaw",
+        "Plane",
+        "Tenon saw"
+      ],
+      "correct": "Chisel",
+      "answer_letter": "A"
+    },
+    {
+      "number": 54,
+      "stem": "According to CBC expectations, for cutting or shaping workpieces, select:",
+      "options": [
+        "Ruler only",
+        "Compass only",
+        "Chisel",
+        "Protractor"
+      ],
+      "correct": "Chisel",
+      "answer_letter": "C"
+    },
+    {
+      "number": 55,
+      "stem": "Which cutting tool is the Plane?",
+      "options": [
+        "Plane",
+        "Hacksaw",
+        "Tenon saw",
+        "Chisel"
+      ],
+      "correct": "Plane",
+      "answer_letter": "A"
+    },
+    {
+      "number": 56,
+      "stem": "According to CBC expectations, for cutting or shaping workpieces, select:",
+      "options": [
+        "Plane",
+        "Ruler only",
+        "Compass only",
+        "Protractor"
+      ],
+      "correct": "Plane",
+      "answer_letter": "A"
+    },
+    {
+      "number": 57,
+      "stem": "Which cutting tool is the File?",
+      "options": [
+        "Tenon saw",
+        "Hacksaw",
+        "File",
+        "Chisel"
+      ],
+      "correct": "File",
+      "answer_letter": "C"
+    },
+    {
+      "number": 58,
+      "stem": "According to CBC expectations, for cutting or shaping workpieces, select:",
+      "options": [
+        "Compass only",
+        "Ruler only",
+        "File",
+        "Protractor"
+      ],
+      "correct": "File",
+      "answer_letter": "C"
+    },
+    {
+      "number": 59,
+      "stem": "Which cutting tool is the Snips?",
+      "options": [
+        "Chisel",
+        "Tenon saw",
+        "Snips",
+        "Hacksaw"
+      ],
+      "correct": "Snips",
+      "answer_letter": "C"
+    },
+    {
+      "number": 60,
+      "stem": "According to CBC expectations, for cutting or shaping workpieces, select:",
+      "options": [
+        "Ruler only",
+        "Compass only",
+        "Snips",
+        "Protractor"
+      ],
+      "correct": "Snips",
+      "answer_letter": "C"
+    },
+    {
+      "number": 61,
+      "stem": "Which cutting tool is the Hacksaw?",
+      "options": [
+        "Plane",
+        "Tenon saw",
+        "Chisel",
+        "Hacksaw"
+      ],
+      "correct": "Hacksaw",
+      "answer_letter": "D"
+    },
+    {
+      "number": 62,
+      "stem": "Which statement is correct? for cutting or shaping workpieces, select:",
+      "options": [
+        "Compass only",
+        "Protractor",
+        "Hacksaw",
+        "Ruler only"
+      ],
+      "correct": "Hacksaw",
+      "answer_letter": "C"
+    },
+    {
+      "number": 63,
+      "stem": "Which cutting tool is the Tenon saw?",
+      "options": [
+        "Hacksaw",
+        "Plane",
+        "Chisel",
+        "Tenon saw"
+      ],
+      "correct": "Tenon saw",
+      "answer_letter": "D"
+    },
+    {
+      "number": 64,
+      "stem": "Which statement is correct? for cutting or shaping workpieces, select:",
+      "options": [
+        "Compass only",
+        "Tenon saw",
+        "Protractor",
+        "Ruler only"
+      ],
+      "correct": "Tenon saw",
+      "answer_letter": "B"
+    },
+    {
+      "number": 65,
+      "stem": "Which cutting tool is the Chisel?",
+      "options": [
+        "Hacksaw",
+        "Chisel",
+        "Tenon saw",
+        "Plane"
+      ],
+      "correct": "Chisel",
+      "answer_letter": "B"
+    },
+    {
+      "number": 66,
+      "stem": "Which statement is correct? for cutting or shaping workpieces, select:",
+      "options": [
+        "Protractor",
+        "Chisel",
+        "Compass only",
+        "Ruler only"
+      ],
+      "correct": "Chisel",
+      "answer_letter": "B"
+    },
+    {
+      "number": 67,
+      "stem": "Which cutting tool is the Plane?",
+      "options": [
+        "Hacksaw",
+        "Plane",
+        "Chisel",
+        "Tenon saw"
+      ],
+      "correct": "Plane",
+      "answer_letter": "B"
+    },
+    {
+      "number": 68,
+      "stem": "Which statement is correct? for cutting or shaping workpieces, select:",
+      "options": [
+        "Ruler only",
+        "Protractor",
+        "Plane",
+        "Compass only"
+      ],
+      "correct": "Plane",
+      "answer_letter": "C"
+    },
+    {
+      "number": 69,
+      "stem": "Which cutting tool is the File?",
+      "options": [
+        "Chisel",
+        "File",
+        "Hacksaw",
+        "Tenon saw"
+      ],
+      "correct": "File",
+      "answer_letter": "B"
+    },
+    {
+      "number": 70,
+      "stem": "Which statement is correct? for cutting or shaping workpieces, select:",
+      "options": [
+        "File",
+        "Compass only",
+        "Protractor",
+        "Ruler only"
+      ],
+      "correct": "File",
+      "answer_letter": "A"
+    },
+    {
+      "number": 71,
+      "stem": "Which cutting tool is the Snips?",
+      "options": [
+        "Hacksaw",
+        "Chisel",
+        "Tenon saw",
+        "Snips"
+      ],
+      "correct": "Snips",
+      "answer_letter": "D"
+    },
+    {
+      "number": 72,
+      "stem": "Which statement is correct? for cutting or shaping workpieces, select:",
+      "options": [
+        "Protractor",
+        "Snips",
+        "Ruler only",
+        "Compass only"
+      ],
+      "correct": "Snips",
+      "answer_letter": "B"
+    },
+    {
+      "number": 73,
+      "stem": "Which cutting tool is the Hacksaw?",
+      "options": [
+        "Hacksaw",
+        "Chisel",
+        "Tenon saw",
+        "Plane"
+      ],
+      "correct": "Hacksaw",
+      "answer_letter": "A"
+    },
+    {
+      "number": 74,
+      "stem": "Which cutting tool is the Hacksaw — which option is LEAST appropriate?",
+      "options": [
+        "Tenon saw",
+        "Chisel",
+        "Plane",
+        "Hacksaw"
+      ],
+      "correct": "Tenon saw",
+      "answer_letter": "A"
+    },
+    {
+      "number": 75,
+      "stem": "for cutting or shaping workpieces, select:",
+      "options": [
+        "Protractor",
+        "Compass only",
+        "Hacksaw",
+        "Ruler only"
+      ],
+      "correct": "Hacksaw",
+      "answer_letter": "C"
+    },
+    {
+      "number": 76,
+      "stem": "for cutting or shaping workpieces, select:",
+      "options": [
+        "Compass only",
+        "Protractor",
+        "Hacksaw",
+        "Ruler only"
+      ],
+      "correct": "Ruler only",
+      "answer_letter": "D"
+    },
+    {
+      "number": 77,
+      "stem": "Which cutting tool is the Tenon saw?",
+      "options": [
+        "Tenon saw",
+        "Chisel",
+        "Plane",
+        "Hacksaw"
+      ],
+      "correct": "Tenon saw",
+      "answer_letter": "A"
+    },
+    {
+      "number": 78,
+      "stem": "for cutting or shaping workpieces, select:",
+      "options": [
+        "Compass only",
+        "Ruler only",
+        "Protractor",
+        "Tenon saw"
+      ],
+      "correct": "Tenon saw",
+      "answer_letter": "D"
+    },
+    {
+      "number": 79,
+      "stem": "for cutting or shaping workpieces, select:",
+      "options": [
+        "Ruler only",
+        "Tenon saw",
+        "Compass only",
+        "Protractor"
+      ],
+      "correct": "Compass only",
+      "answer_letter": "C"
+    },
+    {
+      "number": 80,
+      "stem": "Which cutting tool is the Chisel?",
+      "options": [
+        "Plane",
+        "Hacksaw",
+        "Tenon saw",
+        "Chisel"
+      ],
+      "correct": "Chisel",
+      "answer_letter": "D"
+    }
+  ],
+  "section_b": [
+    {
+      "number": 1,
+      "stem": "List two cutting tools. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Hacksaw\nb. Chisel"
+    },
+    {
+      "number": 2,
+      "stem": "Explain key concepts in 4.1 Cutting Tools. (3 marks)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 3,
+      "stem": "List three facts learners should know about 4.1 Cutting Tools. (3 marks)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 4,
+      "stem": "Describe one practical activity for 4.1 Cutting Tools. (2 marks)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 5,
+      "stem": "State two assessment strategies for 4.1 Cutting Tools. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 6,
+      "stem": "Give two real-life applications of 4.1 Cutting Tools. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 7,
+      "stem": "Outline two safety practices related to 4.1 Cutting Tools. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 8,
+      "stem": "List two cutting tools. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Hacksaw\nb. Chisel"
+    },
+    {
+      "number": 9,
+      "stem": "Explain key concepts in 4.1 Cutting Tools. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 10,
+      "stem": "List three facts learners should know about 4.1 Cutting Tools. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 11,
+      "stem": "Describe one practical activity for 4.1 Cutting Tools. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 12,
+      "stem": "State two assessment strategies for 4.1 Cutting Tools. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 13,
+      "stem": "Give two real-life applications of 4.1 Cutting Tools. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 14,
+      "stem": "Outline two safety practices related to 4.1 Cutting Tools. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 15,
+      "stem": "List two cutting tools. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Hacksaw\nb. Chisel"
+    },
+    {
+      "number": 16,
+      "stem": "Explain key concepts in 4.1 Cutting Tools. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 17,
+      "stem": "List three facts learners should know about 4.1 Cutting Tools. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 18,
+      "stem": "Describe one practical activity for 4.1 Cutting Tools. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 19,
+      "stem": "State two assessment strategies for 4.1 Cutting Tools. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 20,
+      "stem": "Give two real-life applications of 4.1 Cutting Tools. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 21,
+      "stem": "Outline two safety practices related to 4.1 Cutting Tools. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 22,
+      "stem": "List two cutting tools. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Hacksaw\nb. Chisel"
+    },
+    {
+      "number": 23,
+      "stem": "Explain key concepts in 4.1 Cutting Tools. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 24,
+      "stem": "List three facts learners should know about 4.1 Cutting Tools. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 25,
+      "stem": "Describe one practical activity for 4.1 Cutting Tools. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 26,
+      "stem": "State two assessment strategies for 4.1 Cutting Tools. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 27,
+      "stem": "Give two real-life applications of 4.1 Cutting Tools. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 28,
+      "stem": "Outline two safety practices related to 4.1 Cutting Tools. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 29,
+      "stem": "List two cutting tools. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Hacksaw\nb. Chisel"
+    },
+    {
+      "number": 30,
+      "stem": "Explain key concepts in 4.1 Cutting Tools. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 31,
+      "stem": "List three facts learners should know about 4.1 Cutting Tools. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 32,
+      "stem": "Describe one practical activity for 4.1 Cutting Tools. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 33,
+      "stem": "State two assessment strategies for 4.1 Cutting Tools. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 34,
+      "stem": "Give two real-life applications of 4.1 Cutting Tools. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 35,
+      "stem": "Outline two safety practices related to 4.1 Cutting Tools. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 36,
+      "stem": "List two cutting tools. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Hacksaw\nb. Chisel"
+    },
+    {
+      "number": 37,
+      "stem": "Explain key concepts in 4.1 Cutting Tools. (3 marks — item 6)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 38,
+      "stem": "List three facts learners should know about 4.1 Cutting Tools. (3 marks — item 6)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 39,
+      "stem": "Describe one practical activity for 4.1 Cutting Tools. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 40,
+      "stem": "State two assessment strategies for 4.1 Cutting Tools. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 41,
+      "stem": "Give two real-life applications of 4.1 Cutting Tools. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 42,
+      "stem": "Outline two safety practices related to 4.1 Cutting Tools. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 43,
+      "stem": "List two cutting tools. (2 marks — item 7)",
+      "marks": 2,
+      "model_answer": "a. Hacksaw\nb. Chisel"
+    },
+    {
+      "number": 44,
+      "stem": "Explain key concepts in 4.1 Cutting Tools. (3 marks — item 7)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 45,
+      "stem": "List three facts learners should know about 4.1 Cutting Tools. (3 marks — item 7)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+================================================================================
+  THE-IMIS — FINAL DEPLOY (ALL CORRECTIONS) — June 2026
+  Joel Omino Comprehensive School
+================================================================================
+
+WHAT THIS DEPLOY FIXES (all sets combined)
+------------------------------------------
+  SET 1  Marks entry — GRM/COMP/TOT, LUG/INS/JUM, X/Y status, grade/stream filter
+  SET 2  Kenyan time (EAT), Governance sidebar, marquee, sticky entry dates
+  SET 3  Batch isolation — Head Start / Mid Term / End Term never mix
+  SET 4  Merit columns only for examined learning areas (no Music/P.E. if not sat)
+  SET 5  Assessment & merit — NO false 100% on English/Kiswahili (TOT/JUM fix)
+  SET 6  Grade 9 End Term PDF parser — correct column order (English first, not Math)
+
+  TOT/JUM rule (End Term + all future batches):
+    • TOT = GRM + COMP (sum, capped at 100)
+    • JUM = LUG + INS (sum, capped at 100)
+    • Example: GRM 44 + COMP 44 → TOT 88 (Johannes OTIENO End Term)
+
+
+================================================================================
+STEP 0 — ONE-TIME: stop typing password on every file (Windows PowerShell)
+================================================================================
+
+Run once on your PC (enter VPS password one last time when asked):
+
+ssh-keygen -t ed25519 -f "$env:USERPROFILE\.ssh\id_ed25519_imis" -N '""'
+Get-Content "$env:USERPROFILE\.ssh\id_ed25519_imis.pub" | ssh root@46.202.135.220 "mkdir -p ~/.ssh && chmod 700 ~/.ssh && cat >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys"
+
+After this, deploy uploads ask for password ONCE at the start (or not at all).
+
+
+================================================================================
+STEP 1 — Windows PowerShell (upload all files)
+================================================================================
+
+cd "C:\Users\PSC-0013\Desktop\BASIC EDUCATION"
+.\HOTFIX-DEPLOY-ALL-TO-VPS.ps1
+
+Wait until you see:  Upload complete.
+
+If SCP fails on one file, wait 10 seconds and run the script again — safe to repeat.
+
+
+================================================================================
+STEP 2 — VPS (after SSH — do NOT run ssh again if already logged in)
+================================================================================
+
+ssh root@46.202.135.220
+
+cd /var/www/imis
+export TZ=Africa/Nairobi
+export $(grep -E '^DB_(USER|PASS|NAME)=' .env | xargs)
+node scripts/reconcile-joel-omino-merit.js endterm --fix
+pm2 restart imis --update-env && pm2 save
+pm2 status imis
+timedatectl set-timezone Africa/Nairobi
+
+Confirm imis shows: online
+
+
+================================================================================
+STEP 3 — Browser
+================================================================================
+
+Open IMIS dashboard → press Ctrl+Shift+R (hard refresh)
+
+
+================================================================================
+VERIFICATION CHECKLIST
+================================================================================
+
+ASSESSMENT REPORT — NO FALSE 100%
+  [ ] Open batch 26-27-01-ET-ALL-001 (End Term)
+  [ ] AGLINE ADHIAMBO: English ≈ 74 (GRM 45 + COMP 57), NOT 100
+  [ ] Kiswahili ≈ 85 (LUG 65 + INS 52), NOT 100
+  [ ] Johannes Otieno: English TOT 88 (44+44), not 100
+
+MARKS ENTRY
+  [ ] Grade 8 + Orange → only those learners
+  [ ] English → GRM · COMP · TOT; Not Done → X in fields (not blank)
+
+MERIT LIST
+  [ ] End Term vs Head Start show different marks (batch isolated)
+  [ ] Grade 3: no Music/P.E. if not examined
+
+TIMEZONE
+  [ ] Report print time shows EAT (e.g. 1:45 pm not 10:45 am)
+
+
+================================================================================
+FIRM POLICIES NOW ENFORCED
+================================================================================
+
+  • Batch isolation: marks/reports use ONLY the selected batch_id
+  • Unexamined LAs: hidden from merit (numeric marks required)
+  • TOT/JUM: sum GRM+COMP / LUG+INS — never average, never stale Literature/Jumla override
+  • Grade 9 ET: parser column order matches paper (GRAM COMP TOT before MAT…)
+  • Same rules for merit PDF, assessment report, moderation, marks entry
+
+
+================================================================================

@@ -1,0 +1,21 @@
+#!/usr/bin/env node
+const fs = require("fs");
+const path = require("path");
+const root = path.join(__dirname, "..");
+const read = (rel) => fs.readFileSync(path.join(root, rel), "utf8");
+let failed = 0;
+const ok = (m) => console.log(`  OK  ${m}`);
+const bad = (m) => { console.error(` FAIL ${m}`); failed += 1; };
+console.log("v227 marks entry fix static checks\n");
+const html = read("public/dashboard.html");
+if (!html.includes('href="/css/imis-lesson-reminder.css') || !html.includes('href="/css/imis-security-rev527.css')) bad("stylesheet links missing");
+else ok("stylesheet links in document head");
+if (!read("public/js/imis-exam-workflow-pipeline.js").includes("Print Marks Script")) bad("rename missing");
+else ok("print marks script label");
+if (!read("public/js/imis-exam-workflow-pipeline.js").includes('state.meGradeFilter = "All"')) bad("grade All default missing");
+else ok("grade All default");
+if (!read("public/js/imis-exam-workflow-pipeline.js").includes("!markRecordAlreadyEntered(rec)) return true")) bad("composite part save fix missing");
+else ok("composite part sequential save (PP1 then PP2/GRM/READ/KUS)");
+if (!read("public/dashboard.html").includes("231-composite-part-save-v1")) bad("cache bust");
+else ok("cache bust v231");
+process.exit(failed ? 1 : 0);

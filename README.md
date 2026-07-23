@@ -80,6 +80,20 @@ mysql -u root -p < sql/seed.sql
 ### 4) Run server
 
 ```bash
+npm start
+```
+
+If you see **PORT 5002 IS ALREADY IN USE**, a stale Node process is still listening. Free the port and start in one step:
+
+```bash
+npm run restart
+```
+
+(`start:clean` is an alias. On Windows you can also run `powershell -ExecutionPolicy Bypass -File scripts/restart-server.ps1`.)
+
+For live reload during development:
+
+```bash
 npm run dev
 ```
 

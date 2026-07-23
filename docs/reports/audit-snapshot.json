@@ -1,0 +1,766 @@
+{
+  "audited_at": "2026-06-02T06:47:39.791Z",
+  "build_stamp": "rev200-photo-dashboard",
+  "node_env": "development",
+  "production_ready": false,
+  "architecture": {
+    "frontend": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\frontend\\public",
+    "backend": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\src",
+    "api_registry": "api/registry.js",
+    "module_count": 18,
+    "stack": "Node.js 20 + Express + MySQL + Redis (optional)"
+  },
+  "checks": {
+    "database": {
+      "ok": true,
+      "latency_ms": 5,
+      "table_count": 74
+    },
+    "redis": {
+      "configured": false,
+      "available": false,
+      "backend": "memory",
+      "ok": true
+    },
+    "filesystem": [
+      {
+        "key": "public_root",
+        "path": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\frontend\\public",
+        "ok": true,
+        "required": true
+      },
+      {
+        "key": "uploads_root",
+        "path": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\storage\\uploads",
+        "ok": true,
+        "required": true
+      },
+      {
+        "key": "storage_root",
+        "path": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\storage",
+        "ok": true,
+        "required": true
+      },
+      {
+        "key": "logs_root",
+        "path": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\logs",
+        "ok": true,
+        "required": false
+      },
+      {
+        "key": "schema",
+        "path": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\database\\schema.sql",
+        "ok": true,
+        "required": false
+      }
+    ],
+    "module_health": {
+      "scanned_at": "2026-06-02T06:47:39.784Z",
+      "elapsed_ms": 52,
+      "summary": {
+        "total": 21,
+        "working": 18,
+        "partial": 3,
+        "error": 0,
+        "disabled": 0
+      },
+      "modules": [
+        {
+          "key": "exam-generation",
+          "label": "Exam Generation",
+          "group": "Examinations",
+          "status": "working",
+          "enabled": true,
+          "ui": {
+            "ok": true,
+            "path": "public/modules/examinations/exam-generation/module.js",
+            "note": null
+          },
+          "api": {
+            "ok": true,
+            "note": null
+          },
+          "template_link": "document-templates"
+        },
+        {
+          "key": "exam-database",
+          "label": "Exam Database",
+          "group": "Examinations",
+          "status": "working",
+          "enabled": true,
+          "ui": {
+            "ok": true,
+            "path": "public/dashboard.js",
+            "note": null
+          },
+          "api": {
+            "ok": true,
+            "note": null
+          },
+          "template_link": "document-templates"
+        },
+        {
+          "key": "exam-entry",
+          "label": "Exam Entry",
+          "group": "Examinations",
+          "status": "working",
+          "enabled": true,
+          "ui": {
+            "ok": true,
+            "path": "public/modules/examinations/exam-generation/exam-entry/module.js",
+            "note": null
+          },
+          "api": {
+            "ok": true,
+            "note": null
+          },
+          "template_link": "document-templates"
+        },
+        {
+          "key": "exam-scripts",
+          "label": "Exam Scripts",
+          "group": "Examinations",
+          "status": "working",
+          "enabled": true,
+          "ui": {
+            "ok": true,
+            "path": "public/modules/examinations/exam-generation/exam-scripts/module.js",
+            "note": null
+          },
+          "api": {
+            "ok": true,
+            "note": null
+          },
+          "template_link": "document-templates"
+        },
+        {
+          "key": "assessment-reports",
+          "label": "Assessment Reports",
+          "group": "Examinations",
+          "status": "working",
+          "enabled": true,
+          "ui": {
+            "ok": true,
+            "path": "public/modules/examinations/exam-generation/assessment-reports/module.js",
+            "note": null
+          },
+          "api": {
+            "ok": true,
+            "note": null
+          },
+          "template_link": "document-templates"
+        },
+        {
+          "key": "progress-reports",
+          "label": "Progress Reports",
+          "group": "Examinations",
+          "status": "working",
+          "enabled": true,
+          "ui": {
+            "ok": true,
+            "path": "public/modules/examinations/exam-generation/gradebook/module.js",
+            "note": null
+          },
+          "api": {
+            "ok": true,
+            "note": null
+          },
+          "template_link": "document-templates"
+        },
+        {
+          "key": "gradebook",
+          "label": "Gradebook",
+          "group": "Examinations",
+          "status": "working",
+          "enabled": true,
+          "ui": {
+            "ok": true,
+            "path": "public/modules/examinations/exam-generation/gradebook/module.js",
+            "note": null
+          },
+          "api": {
+            "ok": true,
+            "note": null
+          },
+          "template_link": null
+        },
+        {
+          "key": "assessment-tracking",
+          "label": "Assessment Tracking",
+          "group": "Examinations",
+          "status": "working",
+          "enabled": true,
+          "ui": {
+            "ok": true,
+            "path": "public/modules/examinations/exam-generation/assessment-tracking/module.js",
+            "note": null
+          },
+          "api": {
+            "ok": true,
+            "note": null
+          },
+          "template_link": null
+        },
+        {
+          "key": "exam-analytics",
+          "label": "Exam Analytics",
+          "group": "Examinations",
+          "status": "working",
+          "enabled": true,
+          "ui": {
+            "ok": true,
+            "path": "public/modules/examinations/exam-generation/analytics/module.js",
+            "note": null
+          },
+          "api": {
+            "ok": true,
+            "note": null
+          },
+          "template_link": "document-templates"
+        },
+        {
+          "key": "exam-archives",
+          "label": "Exam Archives",
+          "group": "Examinations",
+          "status": "working",
+          "enabled": true,
+          "ui": {
+            "ok": true,
+            "path": "public/modules/examinations/archives.js",
+            "note": null
+          },
+          "api": {
+            "ok": true,
+            "note": null
+          },
+          "template_link": "document-templates"
+        },
+        {
+          "key": "admission",
+          "label": "Admission",
+          "group": "Core",
+          "status": "working",
+          "enabled": true,
+          "ui": {
+            "ok": true,
+            "path": "public/admission-portal.js",
+            "note": null
+          },
+          "api": {
+            "ok": true,
+            "note": null
+          },
+          "template_link": null
+        },
+        {
+          "key": "attendance",
+          "label": "Attendance",
+          "group": "Core",
+          "status": "working",
+          "enabled": true,
+          "ui": {
+            "ok": true,
+            "path": null,
+            "note": null
+          },
+          "api": {
+            "ok": true,
+            "note": null
+          },
+          "template_link": null
+        },
+        {
+          "key": "finance-fee-payments",
+          "label": "Fee Payments",
+          "group": "Finance",
+          "status": "partial",
+          "enabled": true,
+          "ui": {
+            "ok": true,
+            "path": null,
+            "note": null
+          },
+          "api": {
+            "ok": false,
+            "note": "Table 'iims_school_system.fee_payments' doesn't exist"
+          },
+          "template_link": null
+        },
+        {
+          "key": "system-config",
+          "label": "Live Configuration",
+          "group": "Governance",
+          "status": "working",
+          "enabled": true,
+          "ui": {
+            "ok": true,
+            "path": "public/modules/template-management/hub.js",
+            "note": null
+          },
+          "api": {
+            "ok": true,
+            "note": null
+          },
+          "template_link": null
+        },
+        {
+          "key": "document-templates",
+          "label": "Template Management",
+          "group": "Governance",
+          "status": "working",
+          "enabled": true,
+          "ui": {
+            "ok": true,
+            "path": "public/modules/template-management/hub.js",
+            "note": null
+          },
+          "api": {
+            "ok": true,
+            "note": null
+          },
+          "template_link": "document-templates"
+        },
+        {
+          "key": "security-audit",
+          "label": "Security & Audit",
+          "group": "Governance",
+          "status": "working",
+          "enabled": true,
+          "ui": {
+            "ok": true,
+            "path": null,
+            "note": null
+          },
+          "api": {
+            "ok": true,
+            "note": null
+          },
+          "template_link": null
+        },
+        {
+          "key": "system-incident-response",
+          "label": "Incident Response",
+          "group": "Governance",
+          "status": "working",
+          "enabled": true,
+          "ui": {
+            "ok": true,
+            "path": null,
+            "note": null
+          },
+          "api": {
+            "ok": true,
+            "note": null
+          },
+          "template_link": null
+        },
+        {
+          "key": "system-backup",
+          "label": "System Backup",
+          "group": "Governance",
+          "status": "working",
+          "enabled": true,
+          "ui": {
+            "ok": true,
+            "path": null,
+            "note": null
+          },
+          "api": {
+            "ok": true,
+            "note": null
+          },
+          "template_link": null
+        },
+        {
+          "key": "cbc-curriculum-editor",
+          "label": "CBC Curriculum",
+          "group": "Academic",
+          "status": "partial",
+          "enabled": true,
+          "ui": {
+            "ok": true,
+            "path": null,
+            "note": null
+          },
+          "api": {
+            "ok": false,
+            "note": "Table 'iims_school_system.cbc_curriculum' doesn't exist"
+          },
+          "template_link": null
+        },
+        {
+          "key": "management-teacher-resources",
+          "label": "Teacher Resources",
+          "group": "Staff",
+          "status": "working",
+          "enabled": true,
+          "ui": {
+            "ok": true,
+            "path": "public/modules/teacher-professional/workspace.js",
+            "note": null
+          },
+          "api": {
+            "ok": true,
+            "note": null
+          },
+          "template_link": null
+        },
+        {
+          "key": "communication-messages",
+          "label": "Messages",
+          "group": "Communication",
+          "status": "partial",
+          "enabled": true,
+          "ui": {
+            "ok": true,
+            "path": null,
+            "note": null
+          },
+          "api": {
+            "ok": false,
+            "note": "Table 'iims_school_system.chat_messages' doesn't exist"
+          },
+          "template_link": null
+        }
+      ]
+    },
+    "modules_summary": {
+      "total": 21,
+      "working": 18,
+      "partial": 3,
+      "error": 0,
+      "disabled": 0
+    }
+  },
+  "performance": {
+    "dashboard_summary_cache_ttl_sec": 120,
+    "dashboard_auto_refresh_ms": 60000,
+    "threat_scan_interval_ms": 300000,
+    "dev_mode_blocked_on_vps": "Use npm start only; never npm run dev in production."
+  },
+  "security": {
+    "csrf_enabled": true,
+    "csp_enabled": true,
+    "jwt_configured": true,
+    "tenant_isolation": true
+  },
+  "recommendations": [
+    "Set NODE_ENV=production on VPS; use npm start not npm run dev.",
+    "Configure REDIS_URL for shared cache, sessions, and rate limits at scale.",
+    "Raise DASHBOARD_SUMMARY_CACHE_TTL_SEC to 120+ to reduce dashboard CPU load."
+  ],
+  "platform_audit": true,
+  "phases": {
+    "part_01_system_audit": {
+      "status": "ready",
+      "note": "Automated via module-health + enterprise audit API."
+    },
+    "part_02_file_separation": {
+      "status": "ready",
+      "note": "config/paths.js, services/, api/, storage/ — runtime still src/app.js."
+    },
+    "part_03_modular_architecture": {
+      "status": "partial",
+      "note": "modules/registry.js + per-module README scaffolds; incremental route extraction."
+    },
+    "part_04_multi_tenant": {
+      "status": "partial",
+      "note": "tenantScope middleware + institution_id on core tables + upload prefixes."
+    },
+    "part_05_database": {
+      "status": "ready",
+      "note": "MySQL utf8mb4, indexes in server.js migrations, connection pool via mysql2."
+    },
+    "part_06_storage": {
+      "status": "ready",
+      "note": "Disk storage; metadata in DB only; chunk upload scaffold added."
+    },
+    "part_07_performance": {
+      "status": "ready",
+      "note": "Dashboard cache TTL, polling throttled, production-only on VPS."
+    },
+    "part_08_redis_queues": {
+      "status": "partial",
+      "note": "Redis optional; BullMQ/SMS worker; not Laravel."
+    },
+    "part_09_security": {
+      "status": "ready",
+      "note": "Helmet, rate limits, RBAC, OTP/MFA, audit logs."
+    },
+    "part_10_sms_email": {
+      "status": "ready",
+      "note": "Africa's Talking + SMTP/SendGrid; validate credentials on VPS."
+    },
+    "part_11_templates_live": {
+      "status": "partial",
+      "note": "documentTemplateService + templateLiveCache refresh API."
+    },
+    "part_12_live_cms": {
+      "status": "partial",
+      "note": "systemConfigService dynamic config; full CMS UI incremental."
+    },
+    "part_13_mobile": {
+      "status": "ready",
+      "note": "enterprise-shell.css responsive; test all modules on phone."
+    },
+    "part_14_failover": {
+      "status": "ready",
+      "note": "backupService scheduler + deploy/enterprise-full-backup.sh."
+    },
+    "part_15_cloud_cdn": {
+      "status": "partial",
+      "note": "S3 driver placeholder; NGINX gzip/HTTP2 sample config."
+    },
+    "part_16_pwa": {
+      "status": "ready",
+      "note": "sw.js + site.webmanifest + offline.html."
+    },
+    "part_17_deployment_validation": {
+      "status": "partial",
+      "note": "Run npm run enterprise:preflight before deploy."
+    }
+  },
+  "readiness": {
+    "security": true,
+    "scalability": true,
+    "api_stability": true,
+    "responsiveness": true,
+    "storage_architecture": true,
+    "performance": true,
+    "failover": true,
+    "deployment": false,
+    "multi_tenant": true,
+    "cloud": true,
+    "audit": true
+  },
+  "integrations": {
+    "sms": {
+      "ready": true,
+      "provider": "africas_talking_sandbox",
+      "sandbox": true,
+      "username_present": true,
+      "api_key_present": true,
+      "sender_id_present": true,
+      "queue_depth": 0,
+      "dead_letter_depth": 0,
+      "queue_backend": "memory",
+      "recent_failures_1h": 0,
+      "warnings": [
+        "SMS: Africa's Talking SANDBOX mode — only registered sandbox numbers receive messages."
+      ]
+    },
+    "otp": {
+      "otp": {
+        "failed_verifications_24h": 0,
+        "sent_24h": 0,
+        "verified_24h": 0,
+        "pending_active": 0
+      },
+      "sms": {
+        "sent_24h": 1,
+        "failed_24h": 0,
+        "queue_depth": 0,
+        "provider": "africas_talking_sandbox",
+        "ready": true
+      },
+      "limits": {
+        "max_verify_attempts": 5,
+        "resend_cooldown_seconds": 30,
+        "send_max_per_phone": 5,
+        "send_max_per_ip": 20
+      }
+    },
+    "backup": {
+      "enabled": true,
+      "backup_dir": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\backups",
+      "retain_days": 14,
+      "interval_hours": 6,
+      "scheduler_active": false,
+      "running": false,
+      "last_backup": {
+        "started_at": "2026-06-02T06:25:32.454Z",
+        "completed_at": "2026-06-02T06:25:32.503Z",
+        "results": [
+          {
+            "type": "uploads",
+            "file": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\backups\\imis-uploads-2026-06-02T06-25-32-468Z.json",
+            "bytes": 120,
+            "fileCount": 1
+          }
+        ],
+        "errors": [
+          "database: spawn mysqldump ENOENT"
+        ],
+        "ok": false
+      },
+      "recent_history": [
+        {
+          "started_at": "2026-06-02T06:25:32.454Z",
+          "completed_at": "2026-06-02T06:25:32.503Z",
+          "results": [
+            {
+              "type": "uploads",
+              "file": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\backups\\imis-uploads-2026-06-02T06-25-32-468Z.json",
+              "bytes": 120,
+              "fileCount": 1
+            }
+          ],
+          "errors": [
+            "database: spawn mysqldump ENOENT"
+          ],
+          "ok": false
+        },
+        {
+          "started_at": "2026-06-02T05:42:33.754Z",
+          "completed_at": "2026-06-02T05:42:33.779Z",
+          "results": [
+            {
+              "type": "uploads",
+              "file": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\backups\\imis-uploads-2026-06-02T05-42-33-762Z.json",
+              "bytes": 120,
+              "fileCount": 1
+            }
+          ],
+          "errors": [
+            "database: spawn mysqldump ENOENT"
+          ],
+          "ok": false
+        },
+        {
+          "started_at": "2026-06-02T05:34:04.264Z",
+          "completed_at": "2026-06-02T05:34:04.516Z",
+          "results": [
+            {
+              "type": "uploads",
+              "file": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\backups\\imis-uploads-2026-06-02T05-34-04-393Z.json",
+              "bytes": 120,
+              "fileCount": 1
+            }
+          ],
+          "errors": [
+            "database: spawn mysqldump ENOENT"
+          ],
+          "ok": false
+        },
+        {
+          "started_at": "2026-06-01T18:29:47.062Z",
+          "completed_at": "2026-06-01T18:29:47.138Z",
+          "results": [
+            {
+              "type": "uploads",
+              "file": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\backups\\imis-uploads-2026-06-01T18-29-47-075Z.json",
+              "bytes": 28081,
+              "fileCount": 188
+            }
+          ],
+          "errors": [
+            "database: spawn mysqldump ENOENT"
+          ],
+          "ok": false
+        },
+        {
+          "started_at": "2026-06-01T13:11:21.098Z",
+          "completed_at": "2026-06-01T13:11:21.346Z",
+          "results": [
+            {
+              "type": "uploads",
+              "file": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\backups\\imis-uploads-2026-06-01T13-11-21-121Z.json",
+              "bytes": 28081,
+              "fileCount": 188
+            }
+          ],
+          "errors": [
+            "database: spawn mysqldump ENOENT"
+          ],
+          "ok": false
+        },
+        {
+          "started_at": "2026-06-01T11:33:13.012Z",
+          "completed_at": "2026-06-01T11:33:13.100Z",
+          "results": [
+            {
+              "type": "uploads",
+              "file": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\backups\\imis-uploads-2026-06-01T11-33-13-020Z.json",
+              "bytes": 28081,
+              "fileCount": 188
+            }
+          ],
+          "errors": [
+            "database: spawn mysqldump ENOENT"
+          ],
+          "ok": false
+        },
+        {
+          "started_at": "2026-06-01T09:53:12.955Z",
+          "completed_at": "2026-06-01T09:53:13.006Z",
+          "results": [
+            {
+              "type": "uploads",
+              "file": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\backups\\imis-uploads-2026-06-01T09-53-12-962Z.json",
+              "bytes": 28081,
+              "fileCount": 188
+            }
+          ],
+          "errors": [
+            "database: spawn mysqldump ENOENT"
+          ],
+          "ok": false
+        },
+        {
+          "started_at": "2026-06-01T09:11:25.439Z",
+          "completed_at": "2026-06-01T09:11:25.484Z",
+          "results": [
+            {
+              "type": "uploads",
+              "file": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\backups\\imis-uploads-2026-06-01T09-11-25-447Z.json",
+              "bytes": 28081,
+              "fileCount": 188
+            }
+          ],
+          "errors": [
+            "database: spawn mysqldump ENOENT"
+          ],
+          "ok": false
+        },
+        {
+          "started_at": "2026-06-01T09:03:15.817Z",
+          "completed_at": "2026-06-01T09:03:15.870Z",
+          "results": [
+            {
+              "type": "uploads",
+              "file": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\backups\\imis-uploads-2026-06-01T09-03-15-830Z.json",
+              "bytes": 28081,
+              "fileCount": 188
+            }
+          ],
+          "errors": [
+            "database: spawn mysqldump ENOENT"
+          ],
+          "ok": false
+        },
+        {
+          "started_at": "2026-06-01T07:39:41.167Z",
+          "completed_at": "2026-06-01T07:39:41.397Z",
+          "results": [
+            {
+              "type": "uploads",
+              "file": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\backups\\imis-uploads-2026-06-01T07-39-41-226Z.json",
+              "bytes": 28081,
+              "fileCount": 188
+            }
+          ],
+          "errors": [
+            "database: spawn mysqldump ENOENT"
+          ],
+          "ok": false
+        }
+      ]
+    }
+  },
+  "safety": {
+    "incremental_migration": true,
+    "modules_deleted": false,
+    "routes_preserved": true,
+    "rollback": "deploy/enterprise-full-backup.sh + scripts/enterprise-rollback.ps1"
+  }
+}

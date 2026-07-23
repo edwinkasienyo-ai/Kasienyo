@@ -1,0 +1,409 @@
+{
+  "generatedAt": "2026-06-22T01:35:04.307Z",
+  "overallReadinessScore": 74,
+  "verdict": "NOT READY FOR PRODUCTION",
+  "summary": {
+    "ok": 14,
+    "warn": 1,
+    "fail": 4,
+    "total": 19
+  },
+  "moduleInventory": [
+    "learner-attendance-management",
+    "staff-workforce-management",
+    "assignments-hub",
+    "vacancies-hub",
+    "hr-staff-hub",
+    "leave-recovery-hub",
+    "library-management",
+    "laboratory-management",
+    "ict-management",
+    "hostel-management",
+    "transport-management",
+    "procurement-hub",
+    "stores-inventory-management",
+    "parent-management",
+    "reporting-centre",
+    "event-management",
+    "content-management",
+    "system-config",
+    "gov-circulars",
+    "gov-curriculum-content",
+    "sys-config-main",
+    "sys-config-diagnostics",
+    "admission-stream-registration",
+    "admission-learners-registration",
+    "admission-register",
+    "admission-online-processing",
+    "admission-application-process",
+    "admission-parent-guardian",
+    "admission-learners-progression",
+    "admission-form",
+    "admission-letter",
+    "admission-inactive-learners",
+    "admission-biometric",
+    "admission-learners-transition",
+    "admission-alumni-management",
+    "admission-learner-exit",
+    "sec-security-audit-institution",
+    "sec-login-logs-institution",
+    "sec-users-enterprise",
+    "sec-soc",
+    "sec-compliance",
+    "sec-forensics",
+    "comm-sms-centre",
+    "comm-email-centre",
+    "comm-circulars",
+    "comm-messaging",
+    "welfare-counselling-sessions",
+    "welfare-referrals",
+    "welfare-follow-up",
+    "welfare-welfare-cases"
+  ],
+  "routeCount": 239,
+  "checks": [
+    {
+      "category": "Inventory",
+      "name": "Route files",
+      "status": "OK",
+      "note": "51 route files"
+    },
+    {
+      "category": "Inventory",
+      "name": "Registered modules",
+      "status": "OK",
+      "note": "50 sidebar modules"
+    },
+    {
+      "category": "Inventory",
+      "name": "SQL migrations",
+      "status": "OK",
+      "note": "21 migration files"
+    },
+    {
+      "category": "Routes",
+      "name": "/api/dashboard/summary",
+      "status": "OK",
+      "note": ""
+    },
+    {
+      "category": "Routes",
+      "name": "/api/dashboard/institution-command-center",
+      "status": "MISSING",
+      "note": ""
+    },
+    {
+      "category": "Routes",
+      "name": "/api/ict/duty-devotion",
+      "status": "MISSING",
+      "note": ""
+    },
+    {
+      "category": "Routes",
+      "name": "/api/admission/learners",
+      "status": "MISSING",
+      "note": ""
+    },
+    {
+      "category": "Routes",
+      "name": "/api/exam-engine/overview",
+      "status": "MISSING",
+      "note": ""
+    },
+    {
+      "category": "Dashboard",
+      "name": "Institution Command Center JS",
+      "status": "OK",
+      "note": ""
+    },
+    {
+      "category": "Dashboard",
+      "name": "Institution Command Center CSS",
+      "status": "OK",
+      "note": ""
+    },
+    {
+      "category": "Dashboard",
+      "name": "Command center wired in dashboard.js",
+      "status": "OK",
+      "note": ""
+    },
+    {
+      "category": "Dashboard",
+      "name": "Mobile viewport meta",
+      "status": "OK",
+      "note": ""
+    },
+    {
+      "category": "Dashboard",
+      "name": "Mobile responsive CSS loaded",
+      "status": "OK",
+      "note": ""
+    },
+    {
+      "category": "Dashboard",
+      "name": "Demo data disabled",
+      "status": "OK",
+      "note": ""
+    },
+    {
+      "category": "Security",
+      "name": "Auth on dashboard summary",
+      "status": "OK",
+      "note": ""
+    },
+    {
+      "category": "Security",
+      "name": "Auth on institution command center",
+      "status": "OK",
+      "note": ""
+    },
+    {
+      "category": "Hosting",
+      "name": "Environment templates",
+      "status": "OK",
+      "note": ".env.example, .env.docker.example, .env.production.example"
+    },
+    {
+      "category": "Hosting",
+      "name": "Dockerfile",
+      "status": "OK",
+      "note": ""
+    },
+    {
+      "category": "Data Integrity",
+      "name": "Command center demo-free",
+      "status": "WARN",
+      "note": "public\\js\\imis-institution-command-center.js"
+    }
+  ],
+  "moduleReadinessMatrix": [
+    {
+      "module": "learner-attendance-management",
+      "completionPct": 60,
+      "note": "Automated heuristic — manual CRUD test required"
+    },
+    {
+      "module": "staff-workforce-management",
+      "completionPct": 60,
+      "note": "Automated heuristic — manual CRUD test required"
+    },
+    {
+      "module": "assignments-hub",
+      "completionPct": 60,
+      "note": "Automated heuristic — manual CRUD test required"
+    },
+    {
+      "module": "vacancies-hub",
+      "completionPct": 60,
+      "note": "Automated heuristic — manual CRUD test required"
+    },
+    {
+      "module": "hr-staff-hub",
+      "completionPct": 60,
+      "note": "Automated heuristic — manual CRUD test required"
+    },
+    {
+      "module": "leave-recovery-hub",
+      "completionPct": 60,
+      "note": "Automated heuristic — manual CRUD test required"
+    },
+    {
+      "module": "library-management",
+      "completionPct": 60,
+      "note": "Automated heuristic — manual CRUD test required"
+    },
+    {
+      "module": "laboratory-management",
+      "completionPct": 60,
+      "note": "Automated heuristic — manual CRUD test required"
+    },
+    {
+      "module": "ict-management",
+      "completionPct": 60,
+      "note": "Automated heuristic — manual CRUD test required"
+    },
+    {
+      "module": "hostel-management",
+      "completionPct": 60,
+      "note": "Automated heuristic — manual CRUD test required"
+    },
+    {
+      "module": "transport-management",
+      "completionPct": 60,
+      "note": "Automated heuristic — manual CRUD test required"
+    },
+    {
+      "module": "procurement-hub",
+      "completionPct": 60,
+      "note": "Automated heuristic — manual CRUD test required"
+    },
+    {
+      "module": "stores-inventory-management",
+      "completionPct": 60,
+      "note": "Automated heuristic — manual CRUD test required"
+    },
+    {
+      "module": "parent-management",
+      "completionPct": 60,
+      "note": "Automated heuristic — manual CRUD test required"
+    },
+    {
+      "module": "reporting-centre",
+      "completionPct": 60,
+      "note": "Automated heuristic — manual CRUD test required"
+    },
+    {
+      "module": "event-management",
+      "completionPct": 60,
+      "note": "Automated heuristic — manual CRUD test required"
+    },
+    {
+      "module": "content-management",
+      "completionPct": 60,
+      "note": "Automated heuristic — manual CRUD test required"
+    },
+    {
+      "module": "system-config",
+      "completionPct": 60,
+      "note": "Automated heuristic — manual CRUD test required"
+    },
+    {
+      "module": "gov-circulars",
+      "completionPct": 60,
+      "note": "Automated heuristic — manual CRUD test required"
+    },
+    {
+      "module": "gov-curriculum-content",
+      "completionPct": 60,
+      "note": "Automated heuristic — manual CRUD test required"
+    },
+    {
+      "module": "sys-config-main",
+      "completionPct": 60,
+      "note": "Automated heuristic — manual CRUD test required"
+    },
+    {
+      "module": "sys-config-diagnostics",
+      "completionPct": 60,
+      "note": "Automated heuristic — manual CRUD test required"
+    },
+    {
+      "module": "admission-stream-registration",
+      "completionPct": 60,
+      "note": "Automated heuristic — manual CRUD test required"
+    },
+    {
+      "module": "admission-learners-registration",
+      "completionPct": 60,
+      "note": "Automated heuristic — manual CRUD test required"
+    },
+    {
+      "module": "admission-register",
+      "completionPct": 60,
+      "note": "Automated heuristic — manual CRUD test required"
+    },
+    {
+      "module": "admission-online-processing",
+      "completionPct": 60,
+      "note": "Automated heuristic — manual CRUD test required"
+    },
+    {
+      "module": "admission-application-process",
+      "completionPct": 60,
+      "note": "Automated heuristic — manual CRUD test required"
+    },
+    {
+      "module": "admission-parent-guardian",
+      "completionPct": 60,
+      "note": "Automated heuristic — manual CRUD test required"
+    },
+    {
+      "module": "admission-learners-progression",
+      "completionPct": 60,
+      "note": "Automated heuristic — manual CRUD test required"
+    },
+    {
+      "module": "admission-form",
+      "completionPct": 60,
+      "note": "Automated heuristic — manual CRUD test required"
+    },
+    {
+      "module": "admission-letter",
+      "completionPct": 60,
+      "note": "Automated heuristic — manual CRUD test required"
+    },
+    {
+      "module": "admission-inactive-learners",
+      "completionPct": 60,
+      "note": "Automated heuristic — manual CRUD test required"
+    },
+    {
+      "module": "admission-biometric",
+      "completionPct": 60,
+      "note": "Automated heuristic — manual CRUD test required"
+    },
+    {
+      "module": "admission-learners-transition",
+      "completionPct": 60,
+      "note": "Automated heuristic — manual CRUD test required"
+    },
+    {
+      "module": "admission-alumni-management",
+      "completionPct": 60,
+      "note": "Automated heuristic — manual CRUD test required"
+    },
+    {
+      "module": "admission-learner-exit",
+      "completionPct": 60,
+      "note": "Automated heuristic — manual CRUD test required"
+    },
+    {
+      "module": "sec-security-audit-institution",
+      "completionPct": 60,
+      "note": "Automated heuristic — manual CRUD test required"
+    },
+    {
+      "module": "sec-login-logs-institution",
+      "completionPct": 60,
+      "note": "Automated heuristic — manual CRUD test required"
+    },
+    {
+      "module": "sec-users-enterprise",
+      "completionPct": 60,
+      "note": "Automated heuristic — manual CRUD test required"
+    },
+    {
+      "module": "sec-soc",
+      "completionPct": 60,
+      "note": "Automated heuristic — manual CRUD test required"
+    }
+  ],
+  "recommendedFixes": [
+    {
+      "priority": "Critical",
+      "item": "Routes: /api/dashboard/institution-command-center",
+      "note": ""
+    },
+    {
+      "priority": "Critical",
+      "item": "Routes: /api/ict/duty-devotion",
+      "note": ""
+    },
+    {
+      "priority": "Critical",
+      "item": "Routes: /api/admission/learners",
+      "note": ""
+    },
+    {
+      "priority": "Critical",
+      "item": "Routes: /api/exam-engine/overview",
+      "note": ""
+    },
+    {
+      "priority": "Medium",
+      "item": "Data Integrity: Command center demo-free",
+      "note": "public\\js\\imis-institution-command-center.js"
+    }
+  ]
+}

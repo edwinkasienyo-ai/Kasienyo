@@ -1,0 +1,1242 @@
+{
+  "grade": "Grade 7",
+  "strand": "5.0 Entrepreneurship",
+  "sub_strand": "5.2 Production Unit",
+  "learning_area": "Pre-Technical Studies",
+  "section_a_count": 80,
+  "section_b_count": 45,
+  "section_a": [
+    {
+      "number": 1,
+      "stem": "Which factor of production is described?",
+      "options": [
+        "Labour",
+        "Entrepreneurship",
+        "Land",
+        "Capital"
+      ],
+      "correct": "Land",
+      "answer_letter": "C"
+    },
+    {
+      "number": 2,
+      "stem": "Which factor of production is described?",
+      "options": [
+        "Land",
+        "Labour",
+        "Capital",
+        "Entrepreneurship"
+      ],
+      "correct": "Labour",
+      "answer_letter": "B"
+    },
+    {
+      "number": 3,
+      "stem": "Which factor of production is described?",
+      "options": [
+        "Land",
+        "Capital",
+        "Entrepreneurship",
+        "Labour"
+      ],
+      "correct": "Capital",
+      "answer_letter": "B"
+    },
+    {
+      "number": 4,
+      "stem": "A production unit converts inputs into:",
+      "options": [
+        "Only losses",
+        "Nothing",
+        "Only drawings",
+        "Outputs"
+      ],
+      "correct": "Outputs",
+      "answer_letter": "D"
+    },
+    {
+      "number": 5,
+      "stem": "Division of labour means:",
+      "options": [
+        "One person does everything slowly",
+        "No planning",
+        "Tasks split among workers to increase efficiency",
+        "Avoiding tools"
+      ],
+      "correct": "Tasks split among workers to increase efficiency",
+      "answer_letter": "C"
+    },
+    {
+      "number": 6,
+      "stem": "Which factor of production is described?",
+      "options": [
+        "Entrepreneurship",
+        "Labour",
+        "Land",
+        "Capital"
+      ],
+      "correct": "Land",
+      "answer_letter": "C"
+    },
+    {
+      "number": 7,
+      "stem": "Which factor of production is described?",
+      "options": [
+        "Labour",
+        "Capital",
+        "Land",
+        "Entrepreneurship"
+      ],
+      "correct": "Entrepreneurship",
+      "answer_letter": "D"
+    },
+    {
+      "number": 8,
+      "stem": "In Pre-Technical Studies, a production unit converts inputs into:",
+      "options": [
+        "Nothing",
+        "Outputs",
+        "Only drawings",
+        "Only losses"
+      ],
+      "correct": "Outputs",
+      "answer_letter": "B"
+    },
+    {
+      "number": 9,
+      "stem": "In Pre-Technical Studies, division of labour means:",
+      "options": [
+        "No planning",
+        "One person does everything slowly",
+        "Tasks split among workers to increase efficiency",
+        "Avoiding tools"
+      ],
+      "correct": "Tasks split among workers to increase efficiency",
+      "answer_letter": "C"
+    },
+    {
+      "number": 10,
+      "stem": "Which factor of production is described — which option is LEAST appropriate?",
+      "options": [
+        "Entrepreneurship",
+        "Capital",
+        "Land",
+        "Labour"
+      ],
+      "correct": "Capital",
+      "answer_letter": "B"
+    },
+    {
+      "number": 11,
+      "stem": "Which factor of production is described?",
+      "options": [
+        "Labour",
+        "Capital",
+        "Entrepreneurship",
+        "Land"
+      ],
+      "correct": "Labour",
+      "answer_letter": "A"
+    },
+    {
+      "number": 12,
+      "stem": "Which factor of production is described — which option is LEAST appropriate?",
+      "options": [
+        "Labour",
+        "Land",
+        "Entrepreneurship",
+        "Capital"
+      ],
+      "correct": "Land",
+      "answer_letter": "B"
+    },
+    {
+      "number": 13,
+      "stem": "Which factor of production is described — which option is LEAST appropriate?",
+      "options": [
+        "Labour",
+        "Entrepreneurship",
+        "Land",
+        "Capital"
+      ],
+      "correct": "Labour",
+      "answer_letter": "A"
+    },
+    {
+      "number": 14,
+      "stem": "Which factor of production is described?",
+      "options": [
+        "Capital",
+        "Land",
+        "Entrepreneurship",
+        "Labour"
+      ],
+      "correct": "Entrepreneurship",
+      "answer_letter": "C"
+    },
+    {
+      "number": 15,
+      "stem": "Which factor of production is described — which option is LEAST appropriate?",
+      "options": [
+        "Entrepreneurship",
+        "Labour",
+        "Capital",
+        "Land"
+      ],
+      "correct": "Labour",
+      "answer_letter": "B"
+    },
+    {
+      "number": 16,
+      "stem": "During a practical lesson, a production unit converts inputs into:",
+      "options": [
+        "Only drawings",
+        "Outputs",
+        "Nothing",
+        "Only losses"
+      ],
+      "correct": "Outputs",
+      "answer_letter": "B"
+    },
+    {
+      "number": 17,
+      "stem": "During a practical lesson, a production unit converts inputs into:",
+      "options": [
+        "Outputs",
+        "Only losses",
+        "Only drawings",
+        "Nothing"
+      ],
+      "correct": "Only drawings",
+      "answer_letter": "C"
+    },
+    {
+      "number": 18,
+      "stem": "During a practical lesson, division of labour means:",
+      "options": [
+        "Tasks split among workers to increase efficiency",
+        "No planning",
+        "Avoiding tools",
+        "One person does everything slowly"
+      ],
+      "correct": "Tasks split among workers to increase efficiency",
+      "answer_letter": "A"
+    },
+    {
+      "number": 19,
+      "stem": "During a practical lesson, division of labour means:",
+      "options": [
+        "Tasks split among workers to increase efficiency",
+        "One person does everything slowly",
+        "Avoiding tools",
+        "No planning"
+      ],
+      "correct": "One person does everything slowly",
+      "answer_letter": "B"
+    },
+    {
+      "number": 20,
+      "stem": "Which factor of production is described?",
+      "options": [
+        "Entrepreneurship",
+        "Capital",
+        "Labour",
+        "Land"
+      ],
+      "correct": "Land",
+      "answer_letter": "D"
+    },
+    {
+      "number": 21,
+      "stem": "Which factor of production is described?",
+      "options": [
+        "Land",
+        "Labour",
+        "Entrepreneurship",
+        "Capital"
+      ],
+      "correct": "Capital",
+      "answer_letter": "D"
+    },
+    {
+      "number": 22,
+      "stem": "According to CBC expectations, a production unit converts inputs into:",
+      "options": [
+        "Nothing",
+        "Only losses",
+        "Only drawings",
+        "Outputs"
+      ],
+      "correct": "Outputs",
+      "answer_letter": "D"
+    },
+    {
+      "number": 23,
+      "stem": "According to CBC expectations, division of labour means:",
+      "options": [
+        "Avoiding tools",
+        "Tasks split among workers to increase efficiency",
+        "One person does everything slowly",
+        "No planning"
+      ],
+      "correct": "Tasks split among workers to increase efficiency",
+      "answer_letter": "B"
+    },
+    {
+      "number": 24,
+      "stem": "Which factor of production is described?",
+      "options": [
+        "Land",
+        "Capital",
+        "Labour",
+        "Entrepreneurship"
+      ],
+      "correct": "Entrepreneurship",
+      "answer_letter": "D"
+    },
+    {
+      "number": 25,
+      "stem": "Which statement is correct? a production unit converts inputs into:",
+      "options": [
+        "Nothing",
+        "Only losses",
+        "Only drawings",
+        "Outputs"
+      ],
+      "correct": "Outputs",
+      "answer_letter": "D"
+    },
+    {
+      "number": 26,
+      "stem": "Which statement is correct? division of labour means:",
+      "options": [
+        "One person does everything slowly",
+        "Avoiding tools",
+        "No planning",
+        "Tasks split among workers to increase efficiency"
+      ],
+      "correct": "Tasks split among workers to increase efficiency",
+      "answer_letter": "D"
+    },
+    {
+      "number": 27,
+      "stem": "Which factor of production is described — which option is LEAST appropriate?",
+      "options": [
+        "Capital",
+        "Labour",
+        "Land",
+        "Entrepreneurship"
+      ],
+      "correct": "Capital",
+      "answer_letter": "A"
+    },
+    {
+      "number": 28,
+      "stem": "Which factor of production is described — which option is LEAST appropriate?",
+      "options": [
+        "Capital",
+        "Entrepreneurship",
+        "Labour",
+        "Land"
+      ],
+      "correct": "Entrepreneurship",
+      "answer_letter": "B"
+    },
+    {
+      "number": 29,
+      "stem": "Which factor of production is described — which option is LEAST appropriate?",
+      "options": [
+        "Labour",
+        "Capital",
+        "Land",
+        "Entrepreneurship"
+      ],
+      "correct": "Land",
+      "answer_letter": "C"
+    },
+    {
+      "number": 30,
+      "stem": "Which factor of production is described?",
+      "options": [
+        "Entrepreneurship",
+        "Land",
+        "Labour",
+        "Capital"
+      ],
+      "correct": "Entrepreneurship",
+      "answer_letter": "A"
+    },
+    {
+      "number": 31,
+      "stem": "Which factor of production is described — which option is LEAST appropriate?",
+      "options": [
+        "Capital",
+        "Land",
+        "Labour",
+        "Entrepreneurship"
+      ],
+      "correct": "Labour",
+      "answer_letter": "C"
+    },
+    {
+      "number": 32,
+      "stem": "a production unit converts inputs into:",
+      "options": [
+        "Only losses",
+        "Outputs",
+        "Nothing",
+        "Only drawings"
+      ],
+      "correct": "Outputs",
+      "answer_letter": "B"
+    },
+    {
+      "number": 33,
+      "stem": "a production unit converts inputs into:",
+      "options": [
+        "Only losses",
+        "Nothing",
+        "Only drawings",
+        "Outputs"
+      ],
+      "correct": "Nothing",
+      "answer_letter": "B"
+    },
+    {
+      "number": 34,
+      "stem": "division of labour means:",
+      "options": [
+        "No planning",
+        "Avoiding tools",
+        "Tasks split among workers to increase efficiency",
+        "One person does everything slowly"
+      ],
+      "correct": "Tasks split among workers to increase efficiency",
+      "answer_letter": "C"
+    },
+    {
+      "number": 35,
+      "stem": "division of labour means:",
+      "options": [
+        "One person does everything slowly",
+        "Avoiding tools",
+        "No planning",
+        "Tasks split among workers to increase efficiency"
+      ],
+      "correct": "No planning",
+      "answer_letter": "C"
+    },
+    {
+      "number": 36,
+      "stem": "Which factor of production is described?",
+      "options": [
+        "Capital",
+        "Labour",
+        "Entrepreneurship",
+        "Land"
+      ],
+      "correct": "Capital",
+      "answer_letter": "A"
+    },
+    {
+      "number": 37,
+      "stem": "In Pre-Technical Studies, a production unit converts inputs into:",
+      "options": [
+        "Only losses",
+        "Outputs",
+        "Nothing",
+        "Only drawings"
+      ],
+      "correct": "Outputs",
+      "answer_letter": "B"
+    },
+    {
+      "number": 38,
+      "stem": "In Pre-Technical Studies, division of labour means:",
+      "options": [
+        "Avoiding tools",
+        "Tasks split among workers to increase efficiency",
+        "One person does everything slowly",
+        "No planning"
+      ],
+      "correct": "Tasks split among workers to increase efficiency",
+      "answer_letter": "B"
+    },
+    {
+      "number": 39,
+      "stem": "Which factor of production is described?",
+      "options": [
+        "Entrepreneurship",
+        "Capital",
+        "Land",
+        "Labour"
+      ],
+      "correct": "Land",
+      "answer_letter": "C"
+    },
+    {
+      "number": 40,
+      "stem": "During a practical lesson, a production unit converts inputs into:",
+      "options": [
+        "Only drawings",
+        "Only losses",
+        "Nothing",
+        "Outputs"
+      ],
+      "correct": "Outputs",
+      "answer_letter": "D"
+    },
+    {
+      "number": 41,
+      "stem": "During a practical lesson, division of labour means:",
+      "options": [
+        "Tasks split among workers to increase efficiency",
+        "One person does everything slowly",
+        "No planning",
+        "Avoiding tools"
+      ],
+      "correct": "Tasks split among workers to increase efficiency",
+      "answer_letter": "A"
+    },
+    {
+      "number": 42,
+      "stem": "Which factor of production is described?",
+      "options": [
+        "Capital",
+        "Entrepreneurship",
+        "Labour",
+        "Land"
+      ],
+      "correct": "Land",
+      "answer_letter": "D"
+    },
+    {
+      "number": 43,
+      "stem": "Which factor of production is described — which option is LEAST appropriate?",
+      "options": [
+        "Land",
+        "Entrepreneurship",
+        "Labour",
+        "Capital"
+      ],
+      "correct": "Capital",
+      "answer_letter": "D"
+    },
+    {
+      "number": 44,
+      "stem": "According to CBC expectations, a production unit converts inputs into:",
+      "options": [
+        "Outputs",
+        "Nothing",
+        "Only losses",
+        "Only drawings"
+      ],
+      "correct": "Outputs",
+      "answer_letter": "A"
+    },
+    {
+      "number": 45,
+      "stem": "According to CBC expectations, a production unit converts inputs into:",
+      "options": [
+        "Only losses",
+        "Outputs",
+        "Only drawings",
+        "Nothing"
+      ],
+      "correct": "Nothing",
+      "answer_letter": "D"
+    },
+    {
+      "number": 46,
+      "stem": "According to CBC expectations, division of labour means:",
+      "options": [
+        "One person does everything slowly",
+        "Avoiding tools",
+        "Tasks split among workers to increase efficiency",
+        "No planning"
+      ],
+      "correct": "Tasks split among workers to increase efficiency",
+      "answer_letter": "C"
+    },
+    {
+      "number": 47,
+      "stem": "Which statement is correct? a production unit converts inputs into:",
+      "options": [
+        "Nothing",
+        "Only drawings",
+        "Only losses",
+        "Outputs"
+      ],
+      "correct": "Outputs",
+      "answer_letter": "D"
+    },
+    {
+      "number": 48,
+      "stem": "Which statement is correct? division of labour means:",
+      "options": [
+        "No planning",
+        "One person does everything slowly",
+        "Avoiding tools",
+        "Tasks split among workers to increase efficiency"
+      ],
+      "correct": "Tasks split among workers to increase efficiency",
+      "answer_letter": "D"
+    },
+    {
+      "number": 49,
+      "stem": "a production unit converts inputs into:",
+      "options": [
+        "Only losses",
+        "Nothing",
+        "Outputs",
+        "Only drawings"
+      ],
+      "correct": "Outputs",
+      "answer_letter": "C"
+    },
+    {
+      "number": 50,
+      "stem": "division of labour means:",
+      "options": [
+        "Tasks split among workers to increase efficiency",
+        "No planning",
+        "Avoiding tools",
+        "One person does everything slowly"
+      ],
+      "correct": "Tasks split among workers to increase efficiency",
+      "answer_letter": "A"
+    },
+    {
+      "number": 51,
+      "stem": "Which factor of production is described?",
+      "options": [
+        "Labour",
+        "Land",
+        "Capital",
+        "Entrepreneurship"
+      ],
+      "correct": "Entrepreneurship",
+      "answer_letter": "D"
+    },
+    {
+      "number": 52,
+      "stem": "Which factor of production is described — which option is LEAST appropriate?",
+      "options": [
+        "Labour",
+        "Capital",
+        "Entrepreneurship",
+        "Land"
+      ],
+      "correct": "Labour",
+      "answer_letter": "A"
+    },
+    {
+      "number": 53,
+      "stem": "In Pre-Technical Studies, a production unit converts inputs into:",
+      "options": [
+        "Only losses",
+        "Nothing",
+        "Outputs",
+        "Only drawings"
+      ],
+      "correct": "Outputs",
+      "answer_letter": "C"
+    },
+    {
+      "number": 54,
+      "stem": "In Pre-Technical Studies, a production unit converts inputs into:",
+      "options": [
+        "Nothing",
+        "Only drawings",
+        "Outputs",
+        "Only losses"
+      ],
+      "correct": "Nothing",
+      "answer_letter": "A"
+    },
+    {
+      "number": 55,
+      "stem": "In Pre-Technical Studies, division of labour means:",
+      "options": [
+        "One person does everything slowly",
+        "Tasks split among workers to increase efficiency",
+        "Avoiding tools",
+        "No planning"
+      ],
+      "correct": "Tasks split among workers to increase efficiency",
+      "answer_letter": "B"
+    },
+    {
+      "number": 56,
+      "stem": "In Pre-Technical Studies, division of labour means:",
+      "options": [
+        "Tasks split among workers to increase efficiency",
+        "One person does everything slowly",
+        "No planning",
+        "Avoiding tools"
+      ],
+      "correct": "No planning",
+      "answer_letter": "C"
+    },
+    {
+      "number": 57,
+      "stem": "During a practical lesson, a production unit converts inputs into:",
+      "options": [
+        "Only losses",
+        "Outputs",
+        "Only drawings",
+        "Nothing"
+      ],
+      "correct": "Outputs",
+      "answer_letter": "B"
+    },
+    {
+      "number": 58,
+      "stem": "During a practical lesson, division of labour means:",
+      "options": [
+        "No planning",
+        "Avoiding tools",
+        "One person does everything slowly",
+        "Tasks split among workers to increase efficiency"
+      ],
+      "correct": "Tasks split among workers to increase efficiency",
+      "answer_letter": "D"
+    },
+    {
+      "number": 59,
+      "stem": "According to CBC expectations, a production unit converts inputs into:",
+      "options": [
+        "Only drawings",
+        "Outputs",
+        "Only losses",
+        "Nothing"
+      ],
+      "correct": "Outputs",
+      "answer_letter": "B"
+    },
+    {
+      "number": 60,
+      "stem": "According to CBC expectations, division of labour means:",
+      "options": [
+        "Tasks split among workers to increase efficiency",
+        "One person does everything slowly",
+        "Avoiding tools",
+        "No planning"
+      ],
+      "correct": "Tasks split among workers to increase efficiency",
+      "answer_letter": "A"
+    },
+    {
+      "number": 61,
+      "stem": "Which statement is correct? a production unit converts inputs into:",
+      "options": [
+        "Only drawings",
+        "Nothing",
+        "Outputs",
+        "Only losses"
+      ],
+      "correct": "Outputs",
+      "answer_letter": "C"
+    },
+    {
+      "number": 62,
+      "stem": "Which statement is correct? a production unit converts inputs into:",
+      "options": [
+        "Only drawings",
+        "Outputs",
+        "Only losses",
+        "Nothing"
+      ],
+      "correct": "Only drawings",
+      "answer_letter": "A"
+    },
+    {
+      "number": 63,
+      "stem": "Which statement is correct? division of labour means:",
+      "options": [
+        "Avoiding tools",
+        "No planning",
+        "Tasks split among workers to increase efficiency",
+        "One person does everything slowly"
+      ],
+      "correct": "Tasks split among workers to increase efficiency",
+      "answer_letter": "C"
+    },
+    {
+      "number": 64,
+      "stem": "Which statement is correct? division of labour means:",
+      "options": [
+        "Avoiding tools",
+        "One person does everything slowly",
+        "Tasks split among workers to increase efficiency",
+        "No planning"
+      ],
+      "correct": "One person does everything slowly",
+      "answer_letter": "B"
+    },
+    {
+      "number": 65,
+      "stem": "a production unit converts inputs into:",
+      "options": [
+        "Only losses",
+        "Only drawings",
+        "Outputs",
+        "Nothing"
+      ],
+      "correct": "Outputs",
+      "answer_letter": "C"
+    },
+    {
+      "number": 66,
+      "stem": "division of labour means:",
+      "options": [
+        "Tasks split among workers to increase efficiency",
+        "One person does everything slowly",
+        "No planning",
+        "Avoiding tools"
+      ],
+      "correct": "Tasks split among workers to increase efficiency",
+      "answer_letter": "A"
+    },
+    {
+      "number": 67,
+      "stem": "During a practical lesson, a production unit converts inputs into:",
+      "options": [
+        "Only drawings",
+        "Nothing",
+        "Outputs",
+        "Only losses"
+      ],
+      "correct": "Outputs",
+      "answer_letter": "C"
+    },
+    {
+      "number": 68,
+      "stem": "During a practical lesson, a production unit converts inputs into:",
+      "options": [
+        "Outputs",
+        "Only drawings",
+        "Nothing",
+        "Only losses"
+      ],
+      "correct": "Nothing",
+      "answer_letter": "C"
+    },
+    {
+      "number": 69,
+      "stem": "According to CBC expectations, a production unit converts inputs into:",
+      "options": [
+        "Only losses",
+        "Nothing",
+        "Outputs",
+        "Only drawings"
+      ],
+      "correct": "Outputs",
+      "answer_letter": "C"
+    },
+    {
+      "number": 70,
+      "stem": "Which factor of production is described?",
+      "options": [
+        "Labour",
+        "Entrepreneurship",
+        "Capital",
+        "Land"
+      ],
+      "correct": "Capital",
+      "answer_letter": "C"
+    },
+    {
+      "number": 71,
+      "stem": "Which factor of production is described?",
+      "options": [
+        "Entrepreneurship",
+        "Labour",
+        "Capital",
+        "Land"
+      ],
+      "correct": "Entrepreneurship",
+      "answer_letter": "A"
+    },
+    {
+      "number": 72,
+      "stem": "In Pre-Technical Studies, a production unit converts inputs into:",
+      "options": [
+        "Outputs",
+        "Only drawings",
+        "Nothing",
+        "Only losses"
+      ],
+      "correct": "Outputs",
+      "answer_letter": "A"
+    },
+    {
+      "number": 73,
+      "stem": "Which factor of production is described?",
+      "options": [
+        "Capital",
+        "Labour",
+        "Land",
+        "Entrepreneurship"
+      ],
+      "correct": "Capital",
+      "answer_letter": "A"
+    },
+    {
+      "number": 74,
+      "stem": "In Pre-Technical Studies, in Pre-Technical Studies, a production unit converts inputs into:",
+      "options": [
+        "Outputs",
+        "Nothing",
+        "Only losses",
+        "Only drawings"
+      ],
+      "correct": "Outputs",
+      "answer_letter": "A"
+    },
+    {
+      "number": 75,
+      "stem": "In Pre-Technical Studies, in Pre-Technical Studies, division of labour means:",
+      "options": [
+        "Tasks split among workers to increase efficiency",
+        "No planning",
+        "Avoiding tools",
+        "One person does everything slowly"
+      ],
+      "correct": "Tasks split among workers to increase efficiency",
+      "answer_letter": "A"
+    },
+    {
+      "number": 76,
+      "stem": "Which factor of production is described — which option is LEAST appropriate?",
+      "options": [
+        "Land",
+        "Capital",
+        "Labour",
+        "Entrepreneurship"
+      ],
+      "correct": "Capital",
+      "answer_letter": "B"
+    },
+    {
+      "number": 77,
+      "stem": "Which factor of production is described?",
+      "options": [
+        "Land",
+        "Entrepreneurship",
+        "Capital",
+        "Labour"
+      ],
+      "correct": "Labour",
+      "answer_letter": "D"
+    },
+    {
+      "number": 78,
+      "stem": "Which factor of production is described — which option is LEAST appropriate?",
+      "options": [
+        "Capital",
+        "Entrepreneurship",
+        "Land",
+        "Labour"
+      ],
+      "correct": "Land",
+      "answer_letter": "C"
+    },
+    {
+      "number": 79,
+      "stem": "Which factor of production is described?",
+      "options": [
+        "Capital",
+        "Land",
+        "Labour",
+        "Entrepreneurship"
+      ],
+      "correct": "Capital",
+      "answer_letter": "A"
+    },
+    {
+      "number": 80,
+      "stem": "Which factor of production is described — which option is LEAST appropriate?",
+      "options": [
+        "Land",
+        "Capital",
+        "Entrepreneurship",
+        "Labour"
+      ],
+      "correct": "Labour",
+      "answer_letter": "D"
+    }
+  ],
+  "section_b": [
+    {
+      "number": 1,
+      "stem": "Name the four factors of production. (4 marks)",
+      "marks": 4,
+      "model_answer": "a. Land\nb. Labour\nc. Capital\nd. Entrepreneurship"
+    },
+    {
+      "number": 2,
+      "stem": "State two benefits of division of labour. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Faster production\nb. Special skills\nc. Higher quality"
+    },
+    {
+      "number": 3,
+      "stem": "Explain key concepts in 5.2 Production Unit. (3 marks)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 4,
+      "stem": "List three facts learners should know about 5.2 Production Unit. (3 marks)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 5,
+      "stem": "Describe one practical activity for 5.2 Production Unit. (2 marks)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 6,
+      "stem": "State two assessment strategies for 5.2 Production Unit. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 7,
+      "stem": "Give two real-life applications of 5.2 Production Unit. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 8,
+      "stem": "Outline two safety practices related to 5.2 Production Unit. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 9,
+      "stem": "Name the four factors of production. (4 marks — item 2)",
+      "marks": 4,
+      "model_answer": "a. Land\nb. Labour\nc. Capital\nd. Entrepreneurship"
+    },
+    {
+      "number": 10,
+      "stem": "State two benefits of division of labour. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Faster production\nb. Special skills\nc. Higher quality"
+    },
+    {
+      "number": 11,
+      "stem": "Explain key concepts in 5.2 Production Unit. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 12,
+      "stem": "List three facts learners should know about 5.2 Production Unit. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 13,
+      "stem": "Describe one practical activity for 5.2 Production Unit. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 14,
+      "stem": "State two assessment strategies for 5.2 Production Unit. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 15,
+      "stem": "Give two real-life applications of 5.2 Production Unit. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 16,
+      "stem": "Outline two safety practices related to 5.2 Production Unit. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 17,
+      "stem": "Name the four factors of production. (4 marks — item 3)",
+      "marks": 4,
+      "model_answer": "a. Land\nb. Labour\nc. Capital\nd. Entrepreneurship"
+    },
+    {
+      "number": 18,
+      "stem": "State two benefits of division of labour. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Faster production\nb. Special skills\nc. Higher quality"
+    },
+    {
+      "number": 19,
+      "stem": "Explain key concepts in 5.2 Production Unit. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 20,
+      "stem": "List three facts learners should know about 5.2 Production Unit. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 21,
+      "stem": "Describe one practical activity for 5.2 Production Unit. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 22,
+      "stem": "State two assessment strategies for 5.2 Production Unit. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 23,
+      "stem": "Give two real-life applications of 5.2 Production Unit. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 24,
+      "stem": "Outline two safety practices related to 5.2 Production Unit. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 25,
+      "stem": "Name the four factors of production. (4 marks — item 4)",
+      "marks": 4,
+      "model_answer": "a. Land\nb. Labour\nc. Capital\nd. Entrepreneurship"
+    },
+    {
+      "number": 26,
+      "stem": "State two benefits of division of labour. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Faster production\nb. Special skills\nc. Higher quality"
+    },
+    {
+      "number": 27,
+      "stem": "Explain key concepts in 5.2 Production Unit. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 28,
+      "stem": "List three facts learners should know about 5.2 Production Unit. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 29,
+      "stem": "Describe one practical activity for 5.2 Production Unit. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 30,
+      "stem": "State two assessment strategies for 5.2 Production Unit. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 31,
+      "stem": "Give two real-life applications of 5.2 Production Unit. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 32,
+      "stem": "Outline two safety practices related to 5.2 Production Unit. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 33,
+      "stem": "Name the four factors of production. (4 marks — item 5)",
+      "marks": 4,
+      "model_answer": "a. Land\nb. Labour\nc. Capital\nd. Entrepreneurship"
+    },
+    {
+      "number": 34,
+      "stem": "State two benefits of division of labour. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Faster production\nb. Special skills\nc. Higher quality"
+    },
+    {
+      "number": 35,
+      "stem": "Explain key concepts in 5.2 Production Unit. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 36,
+      "stem": "List three facts learners should know about 5.2 Production Unit. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 37,
+      "stem": "Describe one practical activity for 5.2 Production Unit. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 38,
+      "stem": "State two assessment strategies for 5.2 Production Unit. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 39,
+      "stem": "Give two real-life applications of 5.2 Production Unit. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 40,
+      "stem": "Outline two safety practices related to 5.2 Production Unit. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 41,
+      "stem": "Name the four factors of production. (4 marks — item 6)",
+      "marks": 4,
+      "model_answer": "a. Land\nb. Labour\nc. Capital\nd. Entrepreneurship"
+    },
+    {
+      "number": 42,
+      "stem": "State two benefits of division of labour. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Faster production\nb. Special skills\nc. Higher quality"
+    },
+    {
+      "number": 43,
+      "stem": "Explain key concepts in 5.2 Production Unit. (3 marks — item 6)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 44,
+      "stem": "List three facts learners should know about 5.2 Production Unit. (3 marks — item 6)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 45,
+      "stem": "Describe one practical activity for 5.2 Production Unit. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    }
+  ]
+}

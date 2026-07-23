@@ -1,0 +1,1242 @@
+{
+  "grade": "Grade 9",
+  "strand": "2.0 Communication in Pre-Technical Studies",
+  "sub_strand": "2.2 Visual Programming",
+  "learning_area": "Pre-Technical Studies",
+  "section_a_count": 80,
+  "section_b_count": 45,
+  "section_a": [
+    {
+      "number": 1,
+      "stem": "In visual programming, a Sequence block is used for:",
+      "options": [
+        "Variable",
+        "Sequence",
+        "Loop",
+        "Decision"
+      ],
+      "correct": "Sequence",
+      "answer_letter": "B"
+    },
+    {
+      "number": 2,
+      "stem": "In visual programming, a Loop block is used for:",
+      "options": [
+        "Sequence",
+        "Decision",
+        "Variable",
+        "Repeating actions"
+      ],
+      "correct": "Repeating actions",
+      "answer_letter": "D"
+    },
+    {
+      "number": 3,
+      "stem": "In visual programming, a Decision block is used for:",
+      "options": [
+        "Sequence",
+        "Variable",
+        "Conditional choices",
+        "Loop"
+      ],
+      "correct": "Conditional choices",
+      "answer_letter": "C"
+    },
+    {
+      "number": 4,
+      "stem": "In visual programming, a Variable block is used for:",
+      "options": [
+        "Loop",
+        "Variable",
+        "Sequence",
+        "Decision"
+      ],
+      "correct": "Variable",
+      "answer_letter": "B"
+    },
+    {
+      "number": 5,
+      "stem": "In Pre-Technical Studies, in visual programming, a Sequence block is used for:",
+      "options": [
+        "Sequence",
+        "Loop",
+        "Decision",
+        "Variable"
+      ],
+      "correct": "Sequence",
+      "answer_letter": "A"
+    },
+    {
+      "number": 6,
+      "stem": "In Pre-Technical Studies, in visual programming, a Loop block is used for:",
+      "options": [
+        "Sequence",
+        "Repeating actions",
+        "Variable",
+        "Decision"
+      ],
+      "correct": "Repeating actions",
+      "answer_letter": "B"
+    },
+    {
+      "number": 7,
+      "stem": "In Pre-Technical Studies, in visual programming, a Decision block is used for:",
+      "options": [
+        "Conditional choices",
+        "Sequence",
+        "Loop",
+        "Variable"
+      ],
+      "correct": "Conditional choices",
+      "answer_letter": "A"
+    },
+    {
+      "number": 8,
+      "stem": "In Pre-Technical Studies, in visual programming, a Variable block is used for:",
+      "options": [
+        "Decision",
+        "Loop",
+        "Sequence",
+        "Variable"
+      ],
+      "correct": "Variable",
+      "answer_letter": "D"
+    },
+    {
+      "number": 9,
+      "stem": "During a practical lesson, in visual programming, a Sequence block is used for:",
+      "options": [
+        "Loop",
+        "Decision",
+        "Variable",
+        "Sequence"
+      ],
+      "correct": "Sequence",
+      "answer_letter": "D"
+    },
+    {
+      "number": 10,
+      "stem": "During a practical lesson, in visual programming, a Sequence block is used for:",
+      "options": [
+        "Loop",
+        "Variable",
+        "Sequence",
+        "Decision"
+      ],
+      "correct": "Loop",
+      "answer_letter": "A"
+    },
+    {
+      "number": 11,
+      "stem": "During a practical lesson, in visual programming, a Loop block is used for:",
+      "options": [
+        "Repeating actions",
+        "Sequence",
+        "Decision",
+        "Variable"
+      ],
+      "correct": "Repeating actions",
+      "answer_letter": "A"
+    },
+    {
+      "number": 12,
+      "stem": "During a practical lesson, in visual programming, a Loop block is used for:",
+      "options": [
+        "Sequence",
+        "Decision",
+        "Repeating actions",
+        "Variable"
+      ],
+      "correct": "Decision",
+      "answer_letter": "B"
+    },
+    {
+      "number": 13,
+      "stem": "During a practical lesson, in visual programming, a Decision block is used for:",
+      "options": [
+        "Variable",
+        "Conditional choices",
+        "Sequence",
+        "Loop"
+      ],
+      "correct": "Conditional choices",
+      "answer_letter": "B"
+    },
+    {
+      "number": 14,
+      "stem": "During a practical lesson, in visual programming, a Decision block is used for:",
+      "options": [
+        "Sequence",
+        "Loop",
+        "Variable",
+        "Conditional choices"
+      ],
+      "correct": "Variable",
+      "answer_letter": "C"
+    },
+    {
+      "number": 15,
+      "stem": "During a practical lesson, in visual programming, a Variable block is used for:",
+      "options": [
+        "Variable",
+        "Loop",
+        "Decision",
+        "Sequence"
+      ],
+      "correct": "Variable",
+      "answer_letter": "A"
+    },
+    {
+      "number": 16,
+      "stem": "During a practical lesson, in visual programming, a Variable block is used for:",
+      "options": [
+        "Loop",
+        "Sequence",
+        "Variable",
+        "Decision"
+      ],
+      "correct": "Sequence",
+      "answer_letter": "B"
+    },
+    {
+      "number": 17,
+      "stem": "According to CBC expectations, in visual programming, a Sequence block is used for:",
+      "options": [
+        "Variable",
+        "Decision",
+        "Sequence",
+        "Loop"
+      ],
+      "correct": "Sequence",
+      "answer_letter": "C"
+    },
+    {
+      "number": 18,
+      "stem": "According to CBC expectations, in visual programming, a Loop block is used for:",
+      "options": [
+        "Variable",
+        "Decision",
+        "Repeating actions",
+        "Sequence"
+      ],
+      "correct": "Repeating actions",
+      "answer_letter": "C"
+    },
+    {
+      "number": 19,
+      "stem": "According to CBC expectations, in visual programming, a Decision block is used for:",
+      "options": [
+        "Loop",
+        "Variable",
+        "Conditional choices",
+        "Sequence"
+      ],
+      "correct": "Conditional choices",
+      "answer_letter": "C"
+    },
+    {
+      "number": 20,
+      "stem": "According to CBC expectations, in visual programming, a Variable block is used for:",
+      "options": [
+        "Decision",
+        "Variable",
+        "Loop",
+        "Sequence"
+      ],
+      "correct": "Variable",
+      "answer_letter": "B"
+    },
+    {
+      "number": 21,
+      "stem": "Which statement is correct? in visual programming, a Sequence block is used for:",
+      "options": [
+        "Loop",
+        "Sequence",
+        "Variable",
+        "Decision"
+      ],
+      "correct": "Sequence",
+      "answer_letter": "B"
+    },
+    {
+      "number": 22,
+      "stem": "Which statement is correct? in visual programming, a Loop block is used for:",
+      "options": [
+        "Decision",
+        "Variable",
+        "Sequence",
+        "Repeating actions"
+      ],
+      "correct": "Repeating actions",
+      "answer_letter": "D"
+    },
+    {
+      "number": 23,
+      "stem": "Which statement is correct? in visual programming, a Decision block is used for:",
+      "options": [
+        "Loop",
+        "Conditional choices",
+        "Sequence",
+        "Variable"
+      ],
+      "correct": "Conditional choices",
+      "answer_letter": "B"
+    },
+    {
+      "number": 24,
+      "stem": "Which statement is correct? in visual programming, a Variable block is used for:",
+      "options": [
+        "Sequence",
+        "Loop",
+        "Decision",
+        "Variable"
+      ],
+      "correct": "Variable",
+      "answer_letter": "D"
+    },
+    {
+      "number": 25,
+      "stem": "in visual programming, a Sequence block is used for:",
+      "options": [
+        "Sequence",
+        "Loop",
+        "Decision",
+        "Variable"
+      ],
+      "correct": "Sequence",
+      "answer_letter": "A"
+    },
+    {
+      "number": 26,
+      "stem": "in visual programming, a Sequence block is used for:",
+      "options": [
+        "Loop",
+        "Sequence",
+        "Decision",
+        "Variable"
+      ],
+      "correct": "Loop",
+      "answer_letter": "A"
+    },
+    {
+      "number": 27,
+      "stem": "in visual programming, a Loop block is used for:",
+      "options": [
+        "Sequence",
+        "Variable",
+        "Repeating actions",
+        "Decision"
+      ],
+      "correct": "Repeating actions",
+      "answer_letter": "C"
+    },
+    {
+      "number": 28,
+      "stem": "in visual programming, a Loop block is used for:",
+      "options": [
+        "Repeating actions",
+        "Sequence",
+        "Variable",
+        "Decision"
+      ],
+      "correct": "Sequence",
+      "answer_letter": "B"
+    },
+    {
+      "number": 29,
+      "stem": "in visual programming, a Decision block is used for:",
+      "options": [
+        "Variable",
+        "Loop",
+        "Conditional choices",
+        "Sequence"
+      ],
+      "correct": "Conditional choices",
+      "answer_letter": "C"
+    },
+    {
+      "number": 30,
+      "stem": "in visual programming, a Decision block is used for:",
+      "options": [
+        "Sequence",
+        "Loop",
+        "Variable",
+        "Conditional choices"
+      ],
+      "correct": "Loop",
+      "answer_letter": "B"
+    },
+    {
+      "number": 31,
+      "stem": "in visual programming, a Variable block is used for:",
+      "options": [
+        "Sequence",
+        "Loop",
+        "Decision",
+        "Variable"
+      ],
+      "correct": "Variable",
+      "answer_letter": "D"
+    },
+    {
+      "number": 32,
+      "stem": "in visual programming, a Variable block is used for:",
+      "options": [
+        "Decision",
+        "Variable",
+        "Sequence",
+        "Loop"
+      ],
+      "correct": "Sequence",
+      "answer_letter": "C"
+    },
+    {
+      "number": 33,
+      "stem": "In Pre-Technical Studies, in visual programming, a Sequence block is used for:",
+      "options": [
+        "Decision",
+        "Loop",
+        "Variable",
+        "Sequence"
+      ],
+      "correct": "Sequence",
+      "answer_letter": "D"
+    },
+    {
+      "number": 34,
+      "stem": "In Pre-Technical Studies, in visual programming, a Loop block is used for:",
+      "options": [
+        "Variable",
+        "Sequence",
+        "Decision",
+        "Repeating actions"
+      ],
+      "correct": "Repeating actions",
+      "answer_letter": "D"
+    },
+    {
+      "number": 35,
+      "stem": "In Pre-Technical Studies, in visual programming, a Decision block is used for:",
+      "options": [
+        "Conditional choices",
+        "Loop",
+        "Sequence",
+        "Variable"
+      ],
+      "correct": "Conditional choices",
+      "answer_letter": "A"
+    },
+    {
+      "number": 36,
+      "stem": "In Pre-Technical Studies, in visual programming, a Variable block is used for:",
+      "options": [
+        "Decision",
+        "Variable",
+        "Loop",
+        "Sequence"
+      ],
+      "correct": "Variable",
+      "answer_letter": "B"
+    },
+    {
+      "number": 37,
+      "stem": "During a practical lesson, in visual programming, a Sequence block is used for:",
+      "options": [
+        "Decision",
+        "Variable",
+        "Sequence",
+        "Loop"
+      ],
+      "correct": "Sequence",
+      "answer_letter": "C"
+    },
+    {
+      "number": 38,
+      "stem": "During a practical lesson, in visual programming, a Decision block is used for:",
+      "options": [
+        "Conditional choices",
+        "Loop",
+        "Variable",
+        "Sequence"
+      ],
+      "correct": "Conditional choices",
+      "answer_letter": "A"
+    },
+    {
+      "number": 39,
+      "stem": "According to CBC expectations, in visual programming, a Sequence block is used for:",
+      "options": [
+        "Variable",
+        "Sequence",
+        "Loop",
+        "Decision"
+      ],
+      "correct": "Sequence",
+      "answer_letter": "B"
+    },
+    {
+      "number": 40,
+      "stem": "According to CBC expectations, in visual programming, a Sequence block is used for:",
+      "options": [
+        "Sequence",
+        "Variable",
+        "Loop",
+        "Decision"
+      ],
+      "correct": "Loop",
+      "answer_letter": "C"
+    },
+    {
+      "number": 41,
+      "stem": "According to CBC expectations, in visual programming, a Loop block is used for:",
+      "options": [
+        "Decision",
+        "Variable",
+        "Repeating actions",
+        "Sequence"
+      ],
+      "correct": "Repeating actions",
+      "answer_letter": "C"
+    },
+    {
+      "number": 42,
+      "stem": "According to CBC expectations, in visual programming, a Loop block is used for:",
+      "options": [
+        "Repeating actions",
+        "Variable",
+        "Decision",
+        "Sequence"
+      ],
+      "correct": "Decision",
+      "answer_letter": "C"
+    },
+    {
+      "number": 43,
+      "stem": "According to CBC expectations, in visual programming, a Decision block is used for:",
+      "options": [
+        "Loop",
+        "Sequence",
+        "Variable",
+        "Conditional choices"
+      ],
+      "correct": "Conditional choices",
+      "answer_letter": "D"
+    },
+    {
+      "number": 44,
+      "stem": "According to CBC expectations, in visual programming, a Decision block is used for:",
+      "options": [
+        "Variable",
+        "Loop",
+        "Sequence",
+        "Conditional choices"
+      ],
+      "correct": "Loop",
+      "answer_letter": "B"
+    },
+    {
+      "number": 45,
+      "stem": "According to CBC expectations, in visual programming, a Variable block is used for:",
+      "options": [
+        "Loop",
+        "Sequence",
+        "Variable",
+        "Decision"
+      ],
+      "correct": "Variable",
+      "answer_letter": "C"
+    },
+    {
+      "number": 46,
+      "stem": "According to CBC expectations, in visual programming, a Variable block is used for:",
+      "options": [
+        "Variable",
+        "Decision",
+        "Loop",
+        "Sequence"
+      ],
+      "correct": "Decision",
+      "answer_letter": "B"
+    },
+    {
+      "number": 47,
+      "stem": "Which statement is correct? in visual programming, a Sequence block is used for:",
+      "options": [
+        "Sequence",
+        "Decision",
+        "Loop",
+        "Variable"
+      ],
+      "correct": "Sequence",
+      "answer_letter": "A"
+    },
+    {
+      "number": 48,
+      "stem": "Which statement is correct? in visual programming, a Loop block is used for:",
+      "options": [
+        "Variable",
+        "Decision",
+        "Repeating actions",
+        "Sequence"
+      ],
+      "correct": "Repeating actions",
+      "answer_letter": "C"
+    },
+    {
+      "number": 49,
+      "stem": "Which statement is correct? in visual programming, a Variable block is used for:",
+      "options": [
+        "Variable",
+        "Decision",
+        "Loop",
+        "Sequence"
+      ],
+      "correct": "Variable",
+      "answer_letter": "A"
+    },
+    {
+      "number": 50,
+      "stem": "in visual programming, a Sequence block is used for:",
+      "options": [
+        "Variable",
+        "Decision",
+        "Loop",
+        "Sequence"
+      ],
+      "correct": "Sequence",
+      "answer_letter": "D"
+    },
+    {
+      "number": 51,
+      "stem": "in visual programming, a Loop block is used for:",
+      "options": [
+        "Variable",
+        "Sequence",
+        "Decision",
+        "Repeating actions"
+      ],
+      "correct": "Repeating actions",
+      "answer_letter": "D"
+    },
+    {
+      "number": 52,
+      "stem": "in visual programming, a Variable block is used for:",
+      "options": [
+        "Sequence",
+        "Decision",
+        "Loop",
+        "Variable"
+      ],
+      "correct": "Variable",
+      "answer_letter": "D"
+    },
+    {
+      "number": 53,
+      "stem": "In Pre-Technical Studies, in visual programming, a Sequence block is used for:",
+      "options": [
+        "Sequence",
+        "Decision",
+        "Variable",
+        "Loop"
+      ],
+      "correct": "Sequence",
+      "answer_letter": "A"
+    },
+    {
+      "number": 54,
+      "stem": "In Pre-Technical Studies, in visual programming, a Sequence block is used for:",
+      "options": [
+        "Variable",
+        "Decision",
+        "Sequence",
+        "Loop"
+      ],
+      "correct": "Variable",
+      "answer_letter": "A"
+    },
+    {
+      "number": 55,
+      "stem": "In Pre-Technical Studies, in visual programming, a Loop block is used for:",
+      "options": [
+        "Repeating actions",
+        "Decision",
+        "Sequence",
+        "Variable"
+      ],
+      "correct": "Repeating actions",
+      "answer_letter": "A"
+    },
+    {
+      "number": 56,
+      "stem": "In Pre-Technical Studies, in visual programming, a Loop block is used for:",
+      "options": [
+        "Decision",
+        "Sequence",
+        "Repeating actions",
+        "Variable"
+      ],
+      "correct": "Sequence",
+      "answer_letter": "B"
+    },
+    {
+      "number": 57,
+      "stem": "In Pre-Technical Studies, in visual programming, a Decision block is used for:",
+      "options": [
+        "Sequence",
+        "Variable",
+        "Loop",
+        "Conditional choices"
+      ],
+      "correct": "Loop",
+      "answer_letter": "C"
+    },
+    {
+      "number": 58,
+      "stem": "In Pre-Technical Studies, in visual programming, a Variable block is used for:",
+      "options": [
+        "Sequence",
+        "Loop",
+        "Variable",
+        "Decision"
+      ],
+      "correct": "Variable",
+      "answer_letter": "C"
+    },
+    {
+      "number": 59,
+      "stem": "In Pre-Technical Studies, in visual programming, a Variable block is used for:",
+      "options": [
+        "Decision",
+        "Sequence",
+        "Variable",
+        "Loop"
+      ],
+      "correct": "Sequence",
+      "answer_letter": "B"
+    },
+    {
+      "number": 60,
+      "stem": "During a practical lesson, in visual programming, a Sequence block is used for:",
+      "options": [
+        "Loop",
+        "Sequence",
+        "Variable",
+        "Decision"
+      ],
+      "correct": "Sequence",
+      "answer_letter": "B"
+    },
+    {
+      "number": 61,
+      "stem": "During a practical lesson, in visual programming, a Loop block is used for:",
+      "options": [
+        "Decision",
+        "Variable",
+        "Sequence",
+        "Repeating actions"
+      ],
+      "correct": "Repeating actions",
+      "answer_letter": "D"
+    },
+    {
+      "number": 62,
+      "stem": "During a practical lesson, in visual programming, a Decision block is used for:",
+      "options": [
+        "Sequence",
+        "Conditional choices",
+        "Variable",
+        "Loop"
+      ],
+      "correct": "Conditional choices",
+      "answer_letter": "B"
+    },
+    {
+      "number": 63,
+      "stem": "According to CBC expectations, in visual programming, a Sequence block is used for:",
+      "options": [
+        "Decision",
+        "Sequence",
+        "Loop",
+        "Variable"
+      ],
+      "correct": "Sequence",
+      "answer_letter": "B"
+    },
+    {
+      "number": 64,
+      "stem": "According to CBC expectations, in visual programming, a Loop block is used for:",
+      "options": [
+        "Variable",
+        "Repeating actions",
+        "Sequence",
+        "Decision"
+      ],
+      "correct": "Repeating actions",
+      "answer_letter": "B"
+    },
+    {
+      "number": 65,
+      "stem": "According to CBC expectations, in visual programming, a Decision block is used for:",
+      "options": [
+        "Loop",
+        "Sequence",
+        "Conditional choices",
+        "Variable"
+      ],
+      "correct": "Conditional choices",
+      "answer_letter": "C"
+    },
+    {
+      "number": 66,
+      "stem": "According to CBC expectations, in visual programming, a Variable block is used for:",
+      "options": [
+        "Loop",
+        "Sequence",
+        "Decision",
+        "Variable"
+      ],
+      "correct": "Variable",
+      "answer_letter": "D"
+    },
+    {
+      "number": 67,
+      "stem": "Which statement is correct? in visual programming, a Sequence block is used for:",
+      "options": [
+        "Loop",
+        "Variable",
+        "Decision",
+        "Sequence"
+      ],
+      "correct": "Sequence",
+      "answer_letter": "D"
+    },
+    {
+      "number": 68,
+      "stem": "Which statement is correct? in visual programming, a Loop block is used for:",
+      "options": [
+        "Decision",
+        "Repeating actions",
+        "Sequence",
+        "Variable"
+      ],
+      "correct": "Repeating actions",
+      "answer_letter": "B"
+    },
+    {
+      "number": 69,
+      "stem": "Which statement is correct? in visual programming, a Loop block is used for:",
+      "options": [
+        "Repeating actions",
+        "Decision",
+        "Sequence",
+        "Variable"
+      ],
+      "correct": "Decision",
+      "answer_letter": "B"
+    },
+    {
+      "number": 70,
+      "stem": "Which statement is correct? in visual programming, a Decision block is used for:",
+      "options": [
+        "Sequence",
+        "Conditional choices",
+        "Variable",
+        "Loop"
+      ],
+      "correct": "Conditional choices",
+      "answer_letter": "B"
+    },
+    {
+      "number": 71,
+      "stem": "Which statement is correct? in visual programming, a Decision block is used for:",
+      "options": [
+        "Loop",
+        "Variable",
+        "Sequence",
+        "Conditional choices"
+      ],
+      "correct": "Variable",
+      "answer_letter": "B"
+    },
+    {
+      "number": 72,
+      "stem": "Which statement is correct? in visual programming, a Variable block is used for:",
+      "options": [
+        "Loop",
+        "Variable",
+        "Sequence",
+        "Decision"
+      ],
+      "correct": "Sequence",
+      "answer_letter": "C"
+    },
+    {
+      "number": 73,
+      "stem": "in visual programming, a Sequence block is used for:",
+      "options": [
+        "Sequence",
+        "Variable",
+        "Decision",
+        "Loop"
+      ],
+      "correct": "Sequence",
+      "answer_letter": "A"
+    },
+    {
+      "number": 74,
+      "stem": "in visual programming, a Loop block is used for:",
+      "options": [
+        "Repeating actions",
+        "Decision",
+        "Variable",
+        "Sequence"
+      ],
+      "correct": "Repeating actions",
+      "answer_letter": "A"
+    },
+    {
+      "number": 75,
+      "stem": "in visual programming, a Decision block is used for:",
+      "options": [
+        "Conditional choices",
+        "Variable",
+        "Loop",
+        "Sequence"
+      ],
+      "correct": "Conditional choices",
+      "answer_letter": "A"
+    },
+    {
+      "number": 76,
+      "stem": "in visual programming, a Variable block is used for:",
+      "options": [
+        "Variable",
+        "Loop",
+        "Decision",
+        "Sequence"
+      ],
+      "correct": "Variable",
+      "answer_letter": "A"
+    },
+    {
+      "number": 77,
+      "stem": "In Pre-Technical Studies, in visual programming, a Sequence block is used for:",
+      "options": [
+        "Loop",
+        "Variable",
+        "Sequence",
+        "Decision"
+      ],
+      "correct": "Sequence",
+      "answer_letter": "C"
+    },
+    {
+      "number": 78,
+      "stem": "In Pre-Technical Studies, in visual programming, a Loop block is used for:",
+      "options": [
+        "Decision",
+        "Sequence",
+        "Variable",
+        "Repeating actions"
+      ],
+      "correct": "Repeating actions",
+      "answer_letter": "D"
+    },
+    {
+      "number": 79,
+      "stem": "In Pre-Technical Studies, in visual programming, a Decision block is used for:",
+      "options": [
+        "Sequence",
+        "Loop",
+        "Conditional choices",
+        "Variable"
+      ],
+      "correct": "Conditional choices",
+      "answer_letter": "C"
+    },
+    {
+      "number": 80,
+      "stem": "In Pre-Technical Studies, in visual programming, a Sequence block is used for:",
+      "options": [
+        "Loop",
+        "Decision",
+        "Sequence",
+        "Variable"
+      ],
+      "correct": "Sequence",
+      "answer_letter": "C"
+    }
+  ],
+  "section_b": [
+    {
+      "number": 1,
+      "stem": "Name two programming constructs. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Sequence\nb. Loop\nc. Decision"
+    },
+    {
+      "number": 2,
+      "stem": "Explain key concepts in 2.2 Visual Programming. (3 marks)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 3,
+      "stem": "List three facts learners should know about 2.2 Visual Programming. (3 marks)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 4,
+      "stem": "Describe one practical activity for 2.2 Visual Programming. (2 marks)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 5,
+      "stem": "State two assessment strategies for 2.2 Visual Programming. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 6,
+      "stem": "Give two real-life applications of 2.2 Visual Programming. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 7,
+      "stem": "Outline two safety practices related to 2.2 Visual Programming. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 8,
+      "stem": "Name two programming constructs. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Sequence\nb. Loop\nc. Decision"
+    },
+    {
+      "number": 9,
+      "stem": "Explain key concepts in 2.2 Visual Programming. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 10,
+      "stem": "List three facts learners should know about 2.2 Visual Programming. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 11,
+      "stem": "Describe one practical activity for 2.2 Visual Programming. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 12,
+      "stem": "State two assessment strategies for 2.2 Visual Programming. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 13,
+      "stem": "Give two real-life applications of 2.2 Visual Programming. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 14,
+      "stem": "Outline two safety practices related to 2.2 Visual Programming. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 15,
+      "stem": "Name two programming constructs. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Sequence\nb. Loop\nc. Decision"
+    },
+    {
+      "number": 16,
+      "stem": "Explain key concepts in 2.2 Visual Programming. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 17,
+      "stem": "List three facts learners should know about 2.2 Visual Programming. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 18,
+      "stem": "Describe one practical activity for 2.2 Visual Programming. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 19,
+      "stem": "State two assessment strategies for 2.2 Visual Programming. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 20,
+      "stem": "Give two real-life applications of 2.2 Visual Programming. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 21,
+      "stem": "Outline two safety practices related to 2.2 Visual Programming. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 22,
+      "stem": "Name two programming constructs. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Sequence\nb. Loop\nc. Decision"
+    },
+    {
+      "number": 23,
+      "stem": "Explain key concepts in 2.2 Visual Programming. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 24,
+      "stem": "List three facts learners should know about 2.2 Visual Programming. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 25,
+      "stem": "Describe one practical activity for 2.2 Visual Programming. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 26,
+      "stem": "State two assessment strategies for 2.2 Visual Programming. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 27,
+      "stem": "Give two real-life applications of 2.2 Visual Programming. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 28,
+      "stem": "Outline two safety practices related to 2.2 Visual Programming. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 29,
+      "stem": "Name two programming constructs. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Sequence\nb. Loop\nc. Decision"
+    },
+    {
+      "number": 30,
+      "stem": "Explain key concepts in 2.2 Visual Programming. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 31,
+      "stem": "List three facts learners should know about 2.2 Visual Programming. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 32,
+      "stem": "Describe one practical activity for 2.2 Visual Programming. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 33,
+      "stem": "State two assessment strategies for 2.2 Visual Programming. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 34,
+      "stem": "Give two real-life applications of 2.2 Visual Programming. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 35,
+      "stem": "Outline two safety practices related to 2.2 Visual Programming. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 36,
+      "stem": "Name two programming constructs. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Sequence\nb. Loop\nc. Decision"
+    },
+    {
+      "number": 37,
+      "stem": "Explain key concepts in 2.2 Visual Programming. (3 marks — item 6)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 38,
+      "stem": "List three facts learners should know about 2.2 Visual Programming. (3 marks — item 6)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 39,
+      "stem": "Describe one practical activity for 2.2 Visual Programming. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 40,
+      "stem": "State two assessment strategies for 2.2 Visual Programming. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 41,
+      "stem": "Give two real-life applications of 2.2 Visual Programming. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 42,
+      "stem": "Outline two safety practices related to 2.2 Visual Programming. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 43,
+      "stem": "Name two programming constructs. (2 marks — item 7)",
+      "marks": 2,
+      "model_answer": "a. Sequence\nb. Loop\nc. Decision"
+    },
+    {
+      "number": 44,
+      "stem": "Explain key concepts in 2.2 Visual Programming. (3 marks — item 7)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 45,
+      "stem": "List three facts learners should know about 2.2 Visual Programming. (3 marks — item 7)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    }
+  ]
+}

@@ -2,18 +2,84 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "IIMS: Install dependencies and run dev server",
+      "label": "IIMS: Dev server (nodemon)",
       "type": "shell",
-      "command": "npm run go",
+      "command": "npm run dev",
       "group": {
         "kind": "build",
         "isDefault": true
       },
+      "isBackground": true,
       "presentation": {
         "reveal": "always",
-        "panel": "new"
+        "panel": "dedicated",
+        "focus": false,
+        "clear": false
       },
-      "problemMatcher": []
+      "problemMatcher": {
+        "owner": "iims",
+        "pattern": {
+          "regexp": ".",
+          "file": 1,
+          "location": 2,
+          "message": 3
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".",
+          "endsPattern": "IIMS SERVER STARTED|listening on|Failed to start server"
+        }
+      }
+    },
+    {
+      "label": "IIMS: Install dependencies and run dev server",
+      "type": "shell",
+      "command": "npm run go",
+      "group": "build",
+      "isBackground": true,
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      },
+      "problemMatcher": {
+        "owner": "iims",
+        "pattern": {
+          "regexp": ".",
+          "file": 1,
+          "location": 2,
+          "message": 3
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".",
+          "endsPattern": "IIMS SERVER STARTED|listening on|Failed to start server"
+        }
+      }
+    },
+    {
+      "label": "IIMS: Restart dev server",
+      "type": "shell",
+      "command": "powershell -ExecutionPolicy Bypass -File scripts/restart-server.ps1 -Dev",
+      "group": "build",
+      "isBackground": true,
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      },
+      "problemMatcher": {
+        "owner": "iims",
+        "pattern": {
+          "regexp": ".",
+          "file": 1,
+          "location": 2,
+          "message": 3
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".",
+          "endsPattern": "IIMS SERVER STARTED|listening on|Failed to start server|\\[restart\\]"
+        }
+      }
     }
   ]
 }

@@ -1,0 +1,18 @@
+{
+  "lock_system": false,
+  "read_only_mode": false,
+  "freeze_database": false,
+  "disable_apis": false,
+  "disable_exports": false,
+  "disable_imports": false,
+  "recovery_mode": false,
+  "locked_institution_ids": [],
+  "locked_modules": [],
+  "updated_at": "2026-06-14T18:59:51.724Z",
+  "updated_by": {
+    "id": 1,
+    "role": "SUPER_SYSTEM_DEVELOPER",
+    "username": "29645654"
+  },
+  "note": ""
+}

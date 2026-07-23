@@ -1,0 +1,1242 @@
+{
+  "grade": "Grade 7",
+  "strand": "2.0 Communication in Pre-Technical studies",
+  "sub_strand": "2.3 ICT tools in Communication",
+  "learning_area": "Pre-Technical Studies",
+  "section_a_count": 80,
+  "section_b_count": 45,
+  "section_a": [
+    {
+      "number": 1,
+      "stem": "Which ICT tool is used to send messages electronically?",
+      "options": [
+        "Chisel",
+        "Email",
+        "Anvil",
+        "Hand saw"
+      ],
+      "correct": "Email",
+      "answer_letter": "B"
+    },
+    {
+      "number": 2,
+      "stem": "For Send messages electronically, a learner should use:",
+      "options": [
+        "Email",
+        "Hammer only",
+        "Measuring tape only",
+        "File only"
+      ],
+      "correct": "Email",
+      "answer_letter": "A"
+    },
+    {
+      "number": 3,
+      "stem": "Which ICT tool is used to show slides to an audience?",
+      "options": [
+        "Chisel",
+        "Anvil",
+        "Presentation software",
+        "Hand saw"
+      ],
+      "correct": "Presentation software",
+      "answer_letter": "C"
+    },
+    {
+      "number": 4,
+      "stem": "For Show slides to an audience, a learner should use:",
+      "options": [
+        "Presentation software",
+        "Measuring tape only",
+        "Hammer only",
+        "File only"
+      ],
+      "correct": "Presentation software",
+      "answer_letter": "A"
+    },
+    {
+      "number": 5,
+      "stem": "Which ICT tool is used to type and format documents?",
+      "options": [
+        "Word processor",
+        "Chisel",
+        "Anvil",
+        "Hand saw"
+      ],
+      "correct": "Word processor",
+      "answer_letter": "A"
+    },
+    {
+      "number": 6,
+      "stem": "For Type and format documents, a learner should use:",
+      "options": [
+        "Word processor",
+        "File only",
+        "Hammer only",
+        "Measuring tape only"
+      ],
+      "correct": "Word processor",
+      "answer_letter": "A"
+    },
+    {
+      "number": 7,
+      "stem": "Which ICT tool is used to calculate and chart values?",
+      "options": [
+        "Chisel",
+        "Spreadsheet",
+        "Anvil",
+        "Hand saw"
+      ],
+      "correct": "Spreadsheet",
+      "answer_letter": "B"
+    },
+    {
+      "number": 8,
+      "stem": "For Calculate and chart values, a learner should use:",
+      "options": [
+        "File only",
+        "Hammer only",
+        "Spreadsheet",
+        "Measuring tape only"
+      ],
+      "correct": "Spreadsheet",
+      "answer_letter": "C"
+    },
+    {
+      "number": 9,
+      "stem": "Which ICT tool is used to meet people online?",
+      "options": [
+        "Chisel",
+        "Anvil",
+        "Video conferencing",
+        "Hand saw"
+      ],
+      "correct": "Video conferencing",
+      "answer_letter": "C"
+    },
+    {
+      "number": 10,
+      "stem": "For Meet people online, a learner should use:",
+      "options": [
+        "Video conferencing",
+        "Hammer only",
+        "File only",
+        "Measuring tape only"
+      ],
+      "correct": "Video conferencing",
+      "answer_letter": "A"
+    },
+    {
+      "number": 11,
+      "stem": "Which ICT tool is used to send messages electronically?",
+      "options": [
+        "Hand saw",
+        "Chisel",
+        "Anvil",
+        "Email"
+      ],
+      "correct": "Email",
+      "answer_letter": "D"
+    },
+    {
+      "number": 12,
+      "stem": "In Pre-Technical Studies, for Send messages electronically, a learner should use:",
+      "options": [
+        "Measuring tape only",
+        "File only",
+        "Hammer only",
+        "Email"
+      ],
+      "correct": "Email",
+      "answer_letter": "D"
+    },
+    {
+      "number": 13,
+      "stem": "Which ICT tool is used to show slides to an audience?",
+      "options": [
+        "Chisel",
+        "Hand saw",
+        "Anvil",
+        "Presentation software"
+      ],
+      "correct": "Presentation software",
+      "answer_letter": "D"
+    },
+    {
+      "number": 14,
+      "stem": "In Pre-Technical Studies, for Show slides to an audience, a learner should use:",
+      "options": [
+        "File only",
+        "Measuring tape only",
+        "Hammer only",
+        "Presentation software"
+      ],
+      "correct": "Presentation software",
+      "answer_letter": "D"
+    },
+    {
+      "number": 15,
+      "stem": "Which ICT tool is used to type and format documents?",
+      "options": [
+        "Word processor",
+        "Chisel",
+        "Hand saw",
+        "Anvil"
+      ],
+      "correct": "Word processor",
+      "answer_letter": "A"
+    },
+    {
+      "number": 16,
+      "stem": "In Pre-Technical Studies, for Type and format documents, a learner should use:",
+      "options": [
+        "File only",
+        "Word processor",
+        "Hammer only",
+        "Measuring tape only"
+      ],
+      "correct": "Word processor",
+      "answer_letter": "B"
+    },
+    {
+      "number": 17,
+      "stem": "Which ICT tool is used to calculate and chart values?",
+      "options": [
+        "Hand saw",
+        "Anvil",
+        "Chisel",
+        "Spreadsheet"
+      ],
+      "correct": "Spreadsheet",
+      "answer_letter": "D"
+    },
+    {
+      "number": 18,
+      "stem": "In Pre-Technical Studies, for Calculate and chart values, a learner should use:",
+      "options": [
+        "File only",
+        "Spreadsheet",
+        "Measuring tape only",
+        "Hammer only"
+      ],
+      "correct": "Spreadsheet",
+      "answer_letter": "B"
+    },
+    {
+      "number": 19,
+      "stem": "Which ICT tool is used to meet people online?",
+      "options": [
+        "Anvil",
+        "Hand saw",
+        "Chisel",
+        "Video conferencing"
+      ],
+      "correct": "Video conferencing",
+      "answer_letter": "D"
+    },
+    {
+      "number": 20,
+      "stem": "In Pre-Technical Studies, for Meet people online, a learner should use:",
+      "options": [
+        "Measuring tape only",
+        "Video conferencing",
+        "File only",
+        "Hammer only"
+      ],
+      "correct": "Video conferencing",
+      "answer_letter": "B"
+    },
+    {
+      "number": 21,
+      "stem": "Which ICT tool is used to send messages electronically?",
+      "options": [
+        "Hand saw",
+        "Chisel",
+        "Email",
+        "Anvil"
+      ],
+      "correct": "Email",
+      "answer_letter": "C"
+    },
+    {
+      "number": 22,
+      "stem": "Which ICT tool is used to send messages electronically — which option is LEAST appropriate?",
+      "options": [
+        "Chisel",
+        "Email",
+        "Anvil",
+        "Hand saw"
+      ],
+      "correct": "Chisel",
+      "answer_letter": "A"
+    },
+    {
+      "number": 23,
+      "stem": "During a practical lesson, for Send messages electronically, a learner should use:",
+      "options": [
+        "Measuring tape only",
+        "Email",
+        "Hammer only",
+        "File only"
+      ],
+      "correct": "Email",
+      "answer_letter": "B"
+    },
+    {
+      "number": 24,
+      "stem": "During a practical lesson, for Send messages electronically, a learner should use:",
+      "options": [
+        "Measuring tape only",
+        "File only",
+        "Hammer only",
+        "Email"
+      ],
+      "correct": "Measuring tape only",
+      "answer_letter": "A"
+    },
+    {
+      "number": 25,
+      "stem": "Which ICT tool is used to show slides to an audience?",
+      "options": [
+        "Chisel",
+        "Presentation software",
+        "Anvil",
+        "Hand saw"
+      ],
+      "correct": "Presentation software",
+      "answer_letter": "B"
+    },
+    {
+      "number": 26,
+      "stem": "Which ICT tool is used to show slides to an audience — which option is LEAST appropriate?",
+      "options": [
+        "Presentation software",
+        "Hand saw",
+        "Anvil",
+        "Chisel"
+      ],
+      "correct": "Chisel",
+      "answer_letter": "D"
+    },
+    {
+      "number": 27,
+      "stem": "During a practical lesson, for Show slides to an audience, a learner should use:",
+      "options": [
+        "Measuring tape only",
+        "Hammer only",
+        "File only",
+        "Presentation software"
+      ],
+      "correct": "Presentation software",
+      "answer_letter": "D"
+    },
+    {
+      "number": 28,
+      "stem": "During a practical lesson, for Show slides to an audience, a learner should use:",
+      "options": [
+        "File only",
+        "Presentation software",
+        "Measuring tape only",
+        "Hammer only"
+      ],
+      "correct": "File only",
+      "answer_letter": "A"
+    },
+    {
+      "number": 29,
+      "stem": "Which ICT tool is used to type and format documents?",
+      "options": [
+        "Word processor",
+        "Hand saw",
+        "Chisel",
+        "Anvil"
+      ],
+      "correct": "Word processor",
+      "answer_letter": "A"
+    },
+    {
+      "number": 30,
+      "stem": "Which ICT tool is used to type and format documents — which option is LEAST appropriate?",
+      "options": [
+        "Chisel",
+        "Anvil",
+        "Word processor",
+        "Hand saw"
+      ],
+      "correct": "Hand saw",
+      "answer_letter": "D"
+    },
+    {
+      "number": 31,
+      "stem": "During a practical lesson, for Type and format documents, a learner should use:",
+      "options": [
+        "Measuring tape only",
+        "File only",
+        "Word processor",
+        "Hammer only"
+      ],
+      "correct": "Word processor",
+      "answer_letter": "C"
+    },
+    {
+      "number": 32,
+      "stem": "During a practical lesson, for Type and format documents, a learner should use:",
+      "options": [
+        "Measuring tape only",
+        "Word processor",
+        "Hammer only",
+        "File only"
+      ],
+      "correct": "Measuring tape only",
+      "answer_letter": "A"
+    },
+    {
+      "number": 33,
+      "stem": "Which ICT tool is used to calculate and chart values?",
+      "options": [
+        "Anvil",
+        "Chisel",
+        "Spreadsheet",
+        "Hand saw"
+      ],
+      "correct": "Spreadsheet",
+      "answer_letter": "C"
+    },
+    {
+      "number": 34,
+      "stem": "Which ICT tool is used to calculate and chart values — which option is LEAST appropriate?",
+      "options": [
+        "Chisel",
+        "Hand saw",
+        "Spreadsheet",
+        "Anvil"
+      ],
+      "correct": "Chisel",
+      "answer_letter": "A"
+    },
+    {
+      "number": 35,
+      "stem": "During a practical lesson, for Calculate and chart values, a learner should use:",
+      "options": [
+        "Measuring tape only",
+        "Hammer only",
+        "File only",
+        "Spreadsheet"
+      ],
+      "correct": "Spreadsheet",
+      "answer_letter": "D"
+    },
+    {
+      "number": 36,
+      "stem": "During a practical lesson, for Calculate and chart values, a learner should use:",
+      "options": [
+        "Hammer only",
+        "Measuring tape only",
+        "File only",
+        "Spreadsheet"
+      ],
+      "correct": "Measuring tape only",
+      "answer_letter": "B"
+    },
+    {
+      "number": 37,
+      "stem": "Which ICT tool is used to meet people online?",
+      "options": [
+        "Chisel",
+        "Video conferencing",
+        "Hand saw",
+        "Anvil"
+      ],
+      "correct": "Video conferencing",
+      "answer_letter": "B"
+    },
+    {
+      "number": 38,
+      "stem": "Which ICT tool is used to meet people online — which option is LEAST appropriate?",
+      "options": [
+        "Anvil",
+        "Video conferencing",
+        "Hand saw",
+        "Chisel"
+      ],
+      "correct": "Chisel",
+      "answer_letter": "D"
+    },
+    {
+      "number": 39,
+      "stem": "During a practical lesson, for Meet people online, a learner should use:",
+      "options": [
+        "Measuring tape only",
+        "Video conferencing",
+        "Hammer only",
+        "File only"
+      ],
+      "correct": "Video conferencing",
+      "answer_letter": "B"
+    },
+    {
+      "number": 40,
+      "stem": "During a practical lesson, for Meet people online, a learner should use:",
+      "options": [
+        "File only",
+        "Video conferencing",
+        "Measuring tape only",
+        "Hammer only"
+      ],
+      "correct": "Hammer only",
+      "answer_letter": "D"
+    },
+    {
+      "number": 41,
+      "stem": "According to CBC expectations, for Send messages electronically, a learner should use:",
+      "options": [
+        "Hammer only",
+        "File only",
+        "Measuring tape only",
+        "Email"
+      ],
+      "correct": "Email",
+      "answer_letter": "D"
+    },
+    {
+      "number": 42,
+      "stem": "Which ICT tool is used to show slides to an audience?",
+      "options": [
+        "Hand saw",
+        "Anvil",
+        "Chisel",
+        "Presentation software"
+      ],
+      "correct": "Presentation software",
+      "answer_letter": "D"
+    },
+    {
+      "number": 43,
+      "stem": "According to CBC expectations, for Show slides to an audience, a learner should use:",
+      "options": [
+        "Measuring tape only",
+        "Hammer only",
+        "File only",
+        "Presentation software"
+      ],
+      "correct": "Presentation software",
+      "answer_letter": "D"
+    },
+    {
+      "number": 44,
+      "stem": "Which ICT tool is used to type and format documents?",
+      "options": [
+        "Hand saw",
+        "Anvil",
+        "Chisel",
+        "Word processor"
+      ],
+      "correct": "Word processor",
+      "answer_letter": "D"
+    },
+    {
+      "number": 45,
+      "stem": "According to CBC expectations, for Type and format documents, a learner should use:",
+      "options": [
+        "Hammer only",
+        "Measuring tape only",
+        "File only",
+        "Word processor"
+      ],
+      "correct": "Word processor",
+      "answer_letter": "D"
+    },
+    {
+      "number": 46,
+      "stem": "Which ICT tool is used to calculate and chart values?",
+      "options": [
+        "Hand saw",
+        "Chisel",
+        "Spreadsheet",
+        "Anvil"
+      ],
+      "correct": "Spreadsheet",
+      "answer_letter": "C"
+    },
+    {
+      "number": 47,
+      "stem": "According to CBC expectations, for Calculate and chart values, a learner should use:",
+      "options": [
+        "Hammer only",
+        "File only",
+        "Spreadsheet",
+        "Measuring tape only"
+      ],
+      "correct": "Spreadsheet",
+      "answer_letter": "C"
+    },
+    {
+      "number": 48,
+      "stem": "Which ICT tool is used to meet people online?",
+      "options": [
+        "Hand saw",
+        "Chisel",
+        "Anvil",
+        "Video conferencing"
+      ],
+      "correct": "Video conferencing",
+      "answer_letter": "D"
+    },
+    {
+      "number": 49,
+      "stem": "According to CBC expectations, for Meet people online, a learner should use:",
+      "options": [
+        "File only",
+        "Measuring tape only",
+        "Video conferencing",
+        "Hammer only"
+      ],
+      "correct": "Video conferencing",
+      "answer_letter": "C"
+    },
+    {
+      "number": 50,
+      "stem": "Which ICT tool is used to send messages electronically?",
+      "options": [
+        "Chisel",
+        "Hand saw",
+        "Email",
+        "Anvil"
+      ],
+      "correct": "Email",
+      "answer_letter": "C"
+    },
+    {
+      "number": 51,
+      "stem": "Which statement is correct? for Send messages electronically, a learner should use:",
+      "options": [
+        "Hammer only",
+        "Measuring tape only",
+        "File only",
+        "Email"
+      ],
+      "correct": "Email",
+      "answer_letter": "D"
+    },
+    {
+      "number": 52,
+      "stem": "Which ICT tool is used to show slides to an audience?",
+      "options": [
+        "Presentation software",
+        "Chisel",
+        "Hand saw",
+        "Anvil"
+      ],
+      "correct": "Presentation software",
+      "answer_letter": "A"
+    },
+    {
+      "number": 53,
+      "stem": "Which statement is correct? for Show slides to an audience, a learner should use:",
+      "options": [
+        "File only",
+        "Hammer only",
+        "Presentation software",
+        "Measuring tape only"
+      ],
+      "correct": "Presentation software",
+      "answer_letter": "C"
+    },
+    {
+      "number": 54,
+      "stem": "Which ICT tool is used to type and format documents?",
+      "options": [
+        "Chisel",
+        "Word processor",
+        "Hand saw",
+        "Anvil"
+      ],
+      "correct": "Word processor",
+      "answer_letter": "B"
+    },
+    {
+      "number": 55,
+      "stem": "Which statement is correct? for Type and format documents, a learner should use:",
+      "options": [
+        "Word processor",
+        "File only",
+        "Hammer only",
+        "Measuring tape only"
+      ],
+      "correct": "Word processor",
+      "answer_letter": "A"
+    },
+    {
+      "number": 56,
+      "stem": "Which ICT tool is used to calculate and chart values?",
+      "options": [
+        "Chisel",
+        "Hand saw",
+        "Spreadsheet",
+        "Anvil"
+      ],
+      "correct": "Spreadsheet",
+      "answer_letter": "C"
+    },
+    {
+      "number": 57,
+      "stem": "Which statement is correct? for Calculate and chart values, a learner should use:",
+      "options": [
+        "File only",
+        "Spreadsheet",
+        "Hammer only",
+        "Measuring tape only"
+      ],
+      "correct": "Spreadsheet",
+      "answer_letter": "B"
+    },
+    {
+      "number": 58,
+      "stem": "Which ICT tool is used to meet people online?",
+      "options": [
+        "Video conferencing",
+        "Hand saw",
+        "Anvil",
+        "Chisel"
+      ],
+      "correct": "Video conferencing",
+      "answer_letter": "A"
+    },
+    {
+      "number": 59,
+      "stem": "Which statement is correct? for Meet people online, a learner should use:",
+      "options": [
+        "Video conferencing",
+        "Hammer only",
+        "Measuring tape only",
+        "File only"
+      ],
+      "correct": "Video conferencing",
+      "answer_letter": "A"
+    },
+    {
+      "number": 60,
+      "stem": "Which ICT tool is used to send messages electronically?",
+      "options": [
+        "Anvil",
+        "Hand saw",
+        "Email",
+        "Chisel"
+      ],
+      "correct": "Email",
+      "answer_letter": "C"
+    },
+    {
+      "number": 61,
+      "stem": "for Send messages electronically, a learner should use:",
+      "options": [
+        "Hammer only",
+        "File only",
+        "Email",
+        "Measuring tape only"
+      ],
+      "correct": "Email",
+      "answer_letter": "C"
+    },
+    {
+      "number": 62,
+      "stem": "for Send messages electronically, a learner should use:",
+      "options": [
+        "Hammer only",
+        "File only",
+        "Measuring tape only",
+        "Email"
+      ],
+      "correct": "Measuring tape only",
+      "answer_letter": "C"
+    },
+    {
+      "number": 63,
+      "stem": "Which ICT tool is used to show slides to an audience?",
+      "options": [
+        "Hand saw",
+        "Chisel",
+        "Anvil",
+        "Presentation software"
+      ],
+      "correct": "Presentation software",
+      "answer_letter": "D"
+    },
+    {
+      "number": 64,
+      "stem": "Which ICT tool is used to show slides to an audience — which option is LEAST appropriate?",
+      "options": [
+        "Presentation software",
+        "Chisel",
+        "Anvil",
+        "Hand saw"
+      ],
+      "correct": "Hand saw",
+      "answer_letter": "D"
+    },
+    {
+      "number": 65,
+      "stem": "for Show slides to an audience, a learner should use:",
+      "options": [
+        "Presentation software",
+        "File only",
+        "Measuring tape only",
+        "Hammer only"
+      ],
+      "correct": "Presentation software",
+      "answer_letter": "A"
+    },
+    {
+      "number": 66,
+      "stem": "for Show slides to an audience, a learner should use:",
+      "options": [
+        "File only",
+        "Presentation software",
+        "Hammer only",
+        "Measuring tape only"
+      ],
+      "correct": "Hammer only",
+      "answer_letter": "C"
+    },
+    {
+      "number": 67,
+      "stem": "Which ICT tool is used to type and format documents?",
+      "options": [
+        "Anvil",
+        "Word processor",
+        "Hand saw",
+        "Chisel"
+      ],
+      "correct": "Word processor",
+      "answer_letter": "B"
+    },
+    {
+      "number": 68,
+      "stem": "Which ICT tool is used to type and format documents — which option is LEAST appropriate?",
+      "options": [
+        "Chisel",
+        "Word processor",
+        "Anvil",
+        "Hand saw"
+      ],
+      "correct": "Hand saw",
+      "answer_letter": "D"
+    },
+    {
+      "number": 69,
+      "stem": "for Type and format documents, a learner should use:",
+      "options": [
+        "Hammer only",
+        "File only",
+        "Word processor",
+        "Measuring tape only"
+      ],
+      "correct": "Word processor",
+      "answer_letter": "C"
+    },
+    {
+      "number": 70,
+      "stem": "for Type and format documents, a learner should use:",
+      "options": [
+        "Hammer only",
+        "Measuring tape only",
+        "Word processor",
+        "File only"
+      ],
+      "correct": "Hammer only",
+      "answer_letter": "A"
+    },
+    {
+      "number": 71,
+      "stem": "Which ICT tool is used to calculate and chart values?",
+      "options": [
+        "Chisel",
+        "Hand saw",
+        "Anvil",
+        "Spreadsheet"
+      ],
+      "correct": "Spreadsheet",
+      "answer_letter": "D"
+    },
+    {
+      "number": 72,
+      "stem": "Which ICT tool is used to calculate and chart values — which option is LEAST appropriate?",
+      "options": [
+        "Spreadsheet",
+        "Hand saw",
+        "Chisel",
+        "Anvil"
+      ],
+      "correct": "Chisel",
+      "answer_letter": "C"
+    },
+    {
+      "number": 73,
+      "stem": "for Calculate and chart values, a learner should use:",
+      "options": [
+        "Hammer only",
+        "Measuring tape only",
+        "Spreadsheet",
+        "File only"
+      ],
+      "correct": "Spreadsheet",
+      "answer_letter": "C"
+    },
+    {
+      "number": 74,
+      "stem": "for Calculate and chart values, a learner should use:",
+      "options": [
+        "File only",
+        "Hammer only",
+        "Measuring tape only",
+        "Spreadsheet"
+      ],
+      "correct": "File only",
+      "answer_letter": "A"
+    },
+    {
+      "number": 75,
+      "stem": "Which ICT tool is used to meet people online?",
+      "options": [
+        "Hand saw",
+        "Anvil",
+        "Video conferencing",
+        "Chisel"
+      ],
+      "correct": "Video conferencing",
+      "answer_letter": "C"
+    },
+    {
+      "number": 76,
+      "stem": "Which ICT tool is used to meet people online — which option is LEAST appropriate?",
+      "options": [
+        "Chisel",
+        "Anvil",
+        "Video conferencing",
+        "Hand saw"
+      ],
+      "correct": "Hand saw",
+      "answer_letter": "D"
+    },
+    {
+      "number": 77,
+      "stem": "for Meet people online, a learner should use:",
+      "options": [
+        "Video conferencing",
+        "Measuring tape only",
+        "File only",
+        "Hammer only"
+      ],
+      "correct": "Video conferencing",
+      "answer_letter": "A"
+    },
+    {
+      "number": 78,
+      "stem": "for Meet people online, a learner should use:",
+      "options": [
+        "File only",
+        "Video conferencing",
+        "Measuring tape only",
+        "Hammer only"
+      ],
+      "correct": "Hammer only",
+      "answer_letter": "D"
+    },
+    {
+      "number": 79,
+      "stem": "Which ICT tool is used to send messages electronically?",
+      "options": [
+        "Email",
+        "Hand saw",
+        "Chisel",
+        "Anvil"
+      ],
+      "correct": "Email",
+      "answer_letter": "A"
+    },
+    {
+      "number": 80,
+      "stem": "In Pre-Technical Studies, for Send messages electronically, a learner should use:",
+      "options": [
+        "Measuring tape only",
+        "Email",
+        "File only",
+        "Hammer only"
+      ],
+      "correct": "Email",
+      "answer_letter": "B"
+    }
+  ],
+  "section_b": [
+    {
+      "number": 1,
+      "stem": "Name two ICT tools used for communication. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Email\nb. Video conferencing\nc. Instant messaging"
+    },
+    {
+      "number": 2,
+      "stem": "State two rules for responsible online communication. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Polite language\nb. Protect passwords\nc. Avoid sharing private data"
+    },
+    {
+      "number": 3,
+      "stem": "Explain key concepts in 2.3 ICT tools in Communication. (3 marks)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 4,
+      "stem": "List three facts learners should know about 2.3 ICT tools in Communication. (3 marks)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 5,
+      "stem": "Describe one practical activity for 2.3 ICT tools in Communication. (2 marks)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 6,
+      "stem": "State two assessment strategies for 2.3 ICT tools in Communication. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 7,
+      "stem": "Give two real-life applications of 2.3 ICT tools in Communication. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 8,
+      "stem": "Outline two safety practices related to 2.3 ICT tools in Communication. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 9,
+      "stem": "Name two ICT tools used for communication. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Email\nb. Video conferencing\nc. Instant messaging"
+    },
+    {
+      "number": 10,
+      "stem": "State two rules for responsible online communication. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Polite language\nb. Protect passwords\nc. Avoid sharing private data"
+    },
+    {
+      "number": 11,
+      "stem": "Explain key concepts in 2.3 ICT tools in Communication. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 12,
+      "stem": "List three facts learners should know about 2.3 ICT tools in Communication. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 13,
+      "stem": "Describe one practical activity for 2.3 ICT tools in Communication. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 14,
+      "stem": "State two assessment strategies for 2.3 ICT tools in Communication. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 15,
+      "stem": "Give two real-life applications of 2.3 ICT tools in Communication. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 16,
+      "stem": "Outline two safety practices related to 2.3 ICT tools in Communication. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 17,
+      "stem": "Name two ICT tools used for communication. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Email\nb. Video conferencing\nc. Instant messaging"
+    },
+    {
+      "number": 18,
+      "stem": "State two rules for responsible online communication. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Polite language\nb. Protect passwords\nc. Avoid sharing private data"
+    },
+    {
+      "number": 19,
+      "stem": "Explain key concepts in 2.3 ICT tools in Communication. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 20,
+      "stem": "List three facts learners should know about 2.3 ICT tools in Communication. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 21,
+      "stem": "Describe one practical activity for 2.3 ICT tools in Communication. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 22,
+      "stem": "State two assessment strategies for 2.3 ICT tools in Communication. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 23,
+      "stem": "Give two real-life applications of 2.3 ICT tools in Communication. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 24,
+      "stem": "Outline two safety practices related to 2.3 ICT tools in Communication. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 25,
+      "stem": "Name two ICT tools used for communication. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Email\nb. Video conferencing\nc. Instant messaging"
+    },
+    {
+      "number": 26,
+      "stem": "State two rules for responsible online communication. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Polite language\nb. Protect passwords\nc. Avoid sharing private data"
+    },
+    {
+      "number": 27,
+      "stem": "Explain key concepts in 2.3 ICT tools in Communication. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 28,
+      "stem": "List three facts learners should know about 2.3 ICT tools in Communication. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 29,
+      "stem": "Describe one practical activity for 2.3 ICT tools in Communication. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 30,
+      "stem": "State two assessment strategies for 2.3 ICT tools in Communication. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 31,
+      "stem": "Give two real-life applications of 2.3 ICT tools in Communication. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 32,
+      "stem": "Outline two safety practices related to 2.3 ICT tools in Communication. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 33,
+      "stem": "Name two ICT tools used for communication. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Email\nb. Video conferencing\nc. Instant messaging"
+    },
+    {
+      "number": 34,
+      "stem": "State two rules for responsible online communication. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Polite language\nb. Protect passwords\nc. Avoid sharing private data"
+    },
+    {
+      "number": 35,
+      "stem": "Explain key concepts in 2.3 ICT tools in Communication. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 36,
+      "stem": "List three facts learners should know about 2.3 ICT tools in Communication. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 37,
+      "stem": "Describe one practical activity for 2.3 ICT tools in Communication. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 38,
+      "stem": "State two assessment strategies for 2.3 ICT tools in Communication. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 39,
+      "stem": "Give two real-life applications of 2.3 ICT tools in Communication. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 40,
+      "stem": "Outline two safety practices related to 2.3 ICT tools in Communication. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 41,
+      "stem": "Name two ICT tools used for communication. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Email\nb. Video conferencing\nc. Instant messaging"
+    },
+    {
+      "number": 42,
+      "stem": "State two rules for responsible online communication. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Polite language\nb. Protect passwords\nc. Avoid sharing private data"
+    },
+    {
+      "number": 43,
+      "stem": "Explain key concepts in 2.3 ICT tools in Communication. (3 marks — item 6)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 44,
+      "stem": "List three facts learners should know about 2.3 ICT tools in Communication. (3 marks — item 6)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 45,
+      "stem": "Describe one practical activity for 2.3 ICT tools in Communication. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    }
+  ]
+}

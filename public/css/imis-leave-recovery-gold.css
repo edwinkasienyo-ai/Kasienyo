@@ -1,0 +1,196 @@
+/* IMIS Leave & Lesson Recovery hub — compact gold theme v318 */
+
+.imis-lvr-shell {
+  background: linear-gradient(160deg, #fffdf8 0%, #f8f0dc 50%, #fff9ee 100%);
+  border: 1px solid rgba(201, 162, 39, 0.38);
+  border-radius: 12px;
+  padding: 12px 14px 16px;
+}
+
+.imis-lvr-group-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #7a6528;
+  margin: 12px 0 6px;
+}
+
+.imis-lvr-tab-bar {
+  display: none;
+}
+
+.imis-lvr-form-grid--5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.imis-lvr-recovery-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.imis-lvr-recovery-row {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  align-items: flex-end;
+  overflow-x: auto;
+  padding: 8px;
+  border: 1px solid rgba(201, 162, 39, 0.35);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.imis-lvr-recovery-row label {
+  flex: 0 0 auto;
+  min-width: 110px;
+  font-size: 0.72rem;
+}
+
+.imis-lvr-recovery-toolbar {
+  margin-top: 10px;
+}
+
+.imis-lvr-approval-panel {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid rgba(201, 162, 39, 0.4);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.imis-lvr-approval-actions {
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+@media (max-width: 1200px) {
+  .imis-lvr-form-grid--5 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.imis-lvr-tab {
+  background: linear-gradient(145deg, #fff, #f5ecd4);
+  border: 1px solid rgba(201, 162, 39, 0.4);
+  border-radius: 16px;
+  padding: 5px 12px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #5c4a1f;
+  cursor: pointer;
+}
+
+.imis-lvr-tab.is-active {
+  background: linear-gradient(145deg, #e8c547, #c9a227);
+  color: #1a1a1a;
+  border-color: #a8841a;
+}
+
+.imis-lvr-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+  gap: 8px;
+  margin: 10px 0 14px;
+}
+
+.imis-lvr-kpi {
+  background: linear-gradient(145deg, #fffdf7, #f8f0dc);
+  border: 1px solid rgba(201, 162, 39, 0.35);
+  border-radius: 8px;
+  padding: 8px 10px;
+  text-align: center;
+}
+
+.imis-lvr-kpi__value {
+  display: block;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #1a5276;
+  line-height: 1.2;
+}
+
+.imis-lvr-kpi__label {
+  display: block;
+  font-size: 0.68rem;
+  color: #5c4a1f;
+  margin-top: 3px;
+}
+
+.imis-lvr-kpi--warn .imis-lvr-kpi__value { color: #c0392b; }
+.imis-lvr-kpi--ok .imis-lvr-kpi__value { color: #1e8449; }
+.imis-lvr-kpi--gold .imis-lvr-kpi__value { color: #c9a227; }
+
+.imis-lvr-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 8px 12px;
+  margin: 10px 0;
+}
+
+.imis-lvr-form-grid label {
+  font-size: 0.78rem;
+  color: #5c4a1f;
+}
+
+.imis-lvr-panel {
+  margin-top: 10px;
+}
+
+.imis-lvr-table-wrap {
+  overflow-x: auto;
+  margin-top: 10px;
+}
+
+.imis-lvr-approval-panel {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid rgba(201, 162, 39, 0.35);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.imis-lvr-approval-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 8px 0;
+}
+
+.imis-lvr-approval-actions label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+}
+
+#ltoLessonsWrap.is-disabled {
+  opacity: 0.55;
+}
+
+.imis-lvr-recovery-head,
+.imis-lvr-recovery-row {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+  align-items: center;
+  overflow-x: auto;
+  margin-bottom: 6px;
+}
+
+.imis-lvr-recovery-head span,
+.imis-lvr-recovery-cell {
+  flex: 0 0 120px;
+  min-width: 90px;
+  font-size: 0.72rem;
+}
+
+.imis-lvr-recovery-head {
+  font-weight: 800;
+  color: #7a6528;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(201, 162, 39, 0.35);
+}

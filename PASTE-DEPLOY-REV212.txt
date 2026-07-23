@@ -1,0 +1,29 @@
+# THE-IMIS deploy — rev212-user-fixes (dashboard.js?v=222)
+
+## On VPS (/var/www/imis or your app root)
+
+1. Copy entire `public/` folder (overwrite).
+2. Copy `src/app.js`, `src/server.js`, `src/services/demoDataService.js`, `src/utils/tableColumns.js`, `src/db/schemaGuards.js`.
+3. Restart Node/Docker app container.
+4. Hard refresh browser: Ctrl+Shift+R — confirm footer **rev212-user-fixes**.
+
+## MySQL (if demo seed failed before)
+
+Restart app once — `audit_logs` and `examination_serial` backfill run on boot.
+
+## Nginx (www.theimis.com timeout)
+
+```bash
+sudo nginx -t && sudo systemctl reload nginx
+docker ps
+curl -I http://127.0.0.1:3000/api/health
+```
+
+## Verify after deploy
+
+- Security → Demo Data → Seed (no `is_active` error on learners).
+- Registration → Enterprise Institutions & Users Registry (SSD).
+- Examination Timetable — gold/cream labels readable.
+- Professional Documents → Process creates lesson plan in database.
+- Dashboard — Total learners / Present / Absent strip visible.
+- User registration — 6th ICT Manager rejected.

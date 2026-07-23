@@ -1,0 +1,95 @@
+{
+  "generated_at": "2026-07-17T08:20:56.295Z",
+  "institution_id": 3,
+  "batch_id": 81,
+  "concurrency": 500,
+  "chunk": 120,
+  "learners_seeded": 120,
+  "elapsed_ms": 380,
+  "total_saved": 0,
+  "failures": 0,
+  "throughput_per_sec": 0,
+  "latency_ms": {
+    "p50": 366,
+    "p95": 376,
+    "p99": 376,
+    "max": 376
+  },
+  "sample_errors": [
+    {
+      "saved": 0,
+      "ms": 349,
+      "ok": true,
+      "errors": [
+        {
+          "learner_id": 13323,
+          "learning_area": "Mathematics",
+          "error": "Marks already entered — please use Edit.",
+          "status": 409,
+          "use_edit": true,
+          "blocked_double_entry": true
+        }
+      ]
+    },
+    {
+      "saved": 0,
+      "ms": 344,
+      "ok": true,
+      "errors": [
+        {
+          "learner_id": 13324,
+          "learning_area": "Mathematics",
+          "error": "Marks already entered — please use Edit.",
+          "status": 409,
+          "use_edit": true,
+          "blocked_double_entry": true
+        }
+      ]
+    },
+    {
+      "saved": 0,
+      "ms": 353,
+      "ok": true,
+      "errors": [
+        {
+          "learner_id": 13325,
+          "learning_area": "Mathematics",
+          "error": "Marks already entered — please use Edit.",
+          "status": 409,
+          "use_edit": true,
+          "blocked_double_entry": true
+        }
+      ]
+    },
+    {
+      "saved": 0,
+      "ms": 354,
+      "ok": true,
+      "errors": [
+        {
+          "learner_id": 13326,
+          "learning_area": "Mathematics",
+          "error": "Marks already entered — please use Edit.",
+          "status": 409,
+          "use_edit": true,
+          "blocked_double_entry": true
+        }
+      ]
+    },
+    {
+      "saved": 0,
+      "ms": 352,
+      "ok": true,
+      "errors": [
+        {
+          "learner_id": 13327,
+          "learning_area": "Mathematics",
+          "error": "Marks already entered — please use Edit.",
+          "status": 409,
+          "use_edit": true,
+          "blocked_double_entry": true
+        }
+      ]
+    }
+  ]
+}

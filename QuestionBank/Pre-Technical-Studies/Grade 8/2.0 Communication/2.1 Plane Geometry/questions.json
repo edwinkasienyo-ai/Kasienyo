@@ -1,0 +1,1242 @@
+{
+  "grade": "Grade 8",
+  "strand": "2.0 Communication",
+  "sub_strand": "2.1 Plane Geometry",
+  "learning_area": "Pre-Technical Studies",
+  "section_a_count": 80,
+  "section_b_count": 45,
+  "section_a": [
+    {
+      "number": 1,
+      "stem": "Which plane geometry figure has properties studied in triangle?",
+      "options": [
+        "Triangle",
+        "Square",
+        "Rectangle",
+        "Circle"
+      ],
+      "correct": "Triangle",
+      "answer_letter": "A"
+    },
+    {
+      "number": 2,
+      "stem": "Which plane geometry figure has properties studied in square?",
+      "options": [
+        "Circle",
+        "Square",
+        "Rectangle",
+        "Triangle"
+      ],
+      "correct": "Square",
+      "answer_letter": "B"
+    },
+    {
+      "number": 3,
+      "stem": "Which plane geometry figure has properties studied in rectangle?",
+      "options": [
+        "Rectangle",
+        "Triangle",
+        "Square",
+        "Circle"
+      ],
+      "correct": "Rectangle",
+      "answer_letter": "A"
+    },
+    {
+      "number": 4,
+      "stem": "Which plane geometry figure has properties studied in circle?",
+      "options": [
+        "Square",
+        "Rectangle",
+        "Circle",
+        "Triangle"
+      ],
+      "correct": "Circle",
+      "answer_letter": "C"
+    },
+    {
+      "number": 5,
+      "stem": "Which plane geometry figure has properties studied in hexagon?",
+      "options": [
+        "Hexagon",
+        "Triangle",
+        "Square",
+        "Rectangle"
+      ],
+      "correct": "Hexagon",
+      "answer_letter": "A"
+    },
+    {
+      "number": 6,
+      "stem": "Sum of interior angles of a triangle is:",
+      "options": [
+        "360°",
+        "45°",
+        "180°",
+        "90°"
+      ],
+      "correct": "180°",
+      "answer_letter": "C"
+    },
+    {
+      "number": 7,
+      "stem": "A quadrilateral has how many sides?",
+      "options": [
+        "4",
+        "6",
+        "3",
+        "5"
+      ],
+      "correct": "4",
+      "answer_letter": "A"
+    },
+    {
+      "number": 8,
+      "stem": "Which plane geometry figure has properties studied in triangle?",
+      "options": [
+        "Rectangle",
+        "Square",
+        "Triangle",
+        "Circle"
+      ],
+      "correct": "Triangle",
+      "answer_letter": "C"
+    },
+    {
+      "number": 9,
+      "stem": "Which plane geometry figure has properties studied in square?",
+      "options": [
+        "Circle",
+        "Rectangle",
+        "Square",
+        "Triangle"
+      ],
+      "correct": "Square",
+      "answer_letter": "C"
+    },
+    {
+      "number": 10,
+      "stem": "Which plane geometry figure has properties studied in rectangle?",
+      "options": [
+        "Circle",
+        "Square",
+        "Rectangle",
+        "Triangle"
+      ],
+      "correct": "Rectangle",
+      "answer_letter": "C"
+    },
+    {
+      "number": 11,
+      "stem": "Which plane geometry figure has properties studied in hexagon?",
+      "options": [
+        "Rectangle",
+        "Hexagon",
+        "Square",
+        "Triangle"
+      ],
+      "correct": "Hexagon",
+      "answer_letter": "B"
+    },
+    {
+      "number": 12,
+      "stem": "In Pre-Technical Studies, sum of interior angles of a triangle is:",
+      "options": [
+        "180°",
+        "360°",
+        "45°",
+        "90°"
+      ],
+      "correct": "180°",
+      "answer_letter": "A"
+    },
+    {
+      "number": 13,
+      "stem": "In Pre-Technical Studies, a quadrilateral has how many sides?",
+      "options": [
+        "6",
+        "5",
+        "4",
+        "3"
+      ],
+      "correct": "4",
+      "answer_letter": "C"
+    },
+    {
+      "number": 14,
+      "stem": "Which plane geometry figure has properties studied in triangle — which option is LEAST appropriate?",
+      "options": [
+        "Square",
+        "Circle",
+        "Rectangle",
+        "Triangle"
+      ],
+      "correct": "Circle",
+      "answer_letter": "B"
+    },
+    {
+      "number": 15,
+      "stem": "Which plane geometry figure has properties studied in square?",
+      "options": [
+        "Triangle",
+        "Circle",
+        "Square",
+        "Rectangle"
+      ],
+      "correct": "Square",
+      "answer_letter": "C"
+    },
+    {
+      "number": 16,
+      "stem": "Which plane geometry figure has properties studied in square — which option is LEAST appropriate?",
+      "options": [
+        "Rectangle",
+        "Circle",
+        "Triangle",
+        "Square"
+      ],
+      "correct": "Triangle",
+      "answer_letter": "C"
+    },
+    {
+      "number": 17,
+      "stem": "Which plane geometry figure has properties studied in rectangle?",
+      "options": [
+        "Rectangle",
+        "Triangle",
+        "Circle",
+        "Square"
+      ],
+      "correct": "Rectangle",
+      "answer_letter": "A"
+    },
+    {
+      "number": 18,
+      "stem": "Which plane geometry figure has properties studied in rectangle — which option is LEAST appropriate?",
+      "options": [
+        "Circle",
+        "Triangle",
+        "Rectangle",
+        "Square"
+      ],
+      "correct": "Square",
+      "answer_letter": "D"
+    },
+    {
+      "number": 19,
+      "stem": "Which plane geometry figure has properties studied in circle?",
+      "options": [
+        "Square",
+        "Rectangle",
+        "Triangle",
+        "Circle"
+      ],
+      "correct": "Circle",
+      "answer_letter": "D"
+    },
+    {
+      "number": 20,
+      "stem": "Which plane geometry figure has properties studied in circle — which option is LEAST appropriate?",
+      "options": [
+        "Circle",
+        "Rectangle",
+        "Triangle",
+        "Square"
+      ],
+      "correct": "Triangle",
+      "answer_letter": "C"
+    },
+    {
+      "number": 21,
+      "stem": "Which plane geometry figure has properties studied in hexagon?",
+      "options": [
+        "Square",
+        "Triangle",
+        "Hexagon",
+        "Rectangle"
+      ],
+      "correct": "Hexagon",
+      "answer_letter": "C"
+    },
+    {
+      "number": 22,
+      "stem": "Which plane geometry figure has properties studied in hexagon — which option is LEAST appropriate?",
+      "options": [
+        "Hexagon",
+        "Triangle",
+        "Square",
+        "Rectangle"
+      ],
+      "correct": "Square",
+      "answer_letter": "C"
+    },
+    {
+      "number": 23,
+      "stem": "During a practical lesson, sum of interior angles of a triangle is:",
+      "options": [
+        "45°",
+        "90°",
+        "180°",
+        "360°"
+      ],
+      "correct": "180°",
+      "answer_letter": "C"
+    },
+    {
+      "number": 24,
+      "stem": "During a practical lesson, sum of interior angles of a triangle is:",
+      "options": [
+        "90°",
+        "45°",
+        "360°",
+        "180°"
+      ],
+      "correct": "45°",
+      "answer_letter": "B"
+    },
+    {
+      "number": 25,
+      "stem": "During a practical lesson, a quadrilateral has how many sides?",
+      "options": [
+        "5",
+        "6",
+        "4",
+        "3"
+      ],
+      "correct": "4",
+      "answer_letter": "C"
+    },
+    {
+      "number": 26,
+      "stem": "During a practical lesson, a quadrilateral has how many sides — which option is LEAST appropriate?",
+      "options": [
+        "4",
+        "3",
+        "5",
+        "6"
+      ],
+      "correct": "3",
+      "answer_letter": "B"
+    },
+    {
+      "number": 27,
+      "stem": "Which plane geometry figure has properties studied in triangle?",
+      "options": [
+        "Circle",
+        "Triangle",
+        "Square",
+        "Rectangle"
+      ],
+      "correct": "Triangle",
+      "answer_letter": "B"
+    },
+    {
+      "number": 28,
+      "stem": "Which plane geometry figure has properties studied in square?",
+      "options": [
+        "Triangle",
+        "Rectangle",
+        "Circle",
+        "Square"
+      ],
+      "correct": "Square",
+      "answer_letter": "D"
+    },
+    {
+      "number": 29,
+      "stem": "Which plane geometry figure has properties studied in rectangle?",
+      "options": [
+        "Triangle",
+        "Circle",
+        "Rectangle",
+        "Square"
+      ],
+      "correct": "Rectangle",
+      "answer_letter": "C"
+    },
+    {
+      "number": 30,
+      "stem": "Which plane geometry figure has properties studied in circle?",
+      "options": [
+        "Square",
+        "Circle",
+        "Triangle",
+        "Rectangle"
+      ],
+      "correct": "Circle",
+      "answer_letter": "B"
+    },
+    {
+      "number": 31,
+      "stem": "Which plane geometry figure has properties studied in hexagon?",
+      "options": [
+        "Rectangle",
+        "Hexagon",
+        "Triangle",
+        "Square"
+      ],
+      "correct": "Hexagon",
+      "answer_letter": "B"
+    },
+    {
+      "number": 32,
+      "stem": "According to CBC expectations, sum of interior angles of a triangle is:",
+      "options": [
+        "180°",
+        "45°",
+        "90°",
+        "360°"
+      ],
+      "correct": "180°",
+      "answer_letter": "A"
+    },
+    {
+      "number": 33,
+      "stem": "According to CBC expectations, a quadrilateral has how many sides?",
+      "options": [
+        "5",
+        "4",
+        "3",
+        "6"
+      ],
+      "correct": "4",
+      "answer_letter": "B"
+    },
+    {
+      "number": 34,
+      "stem": "Which plane geometry figure has properties studied in triangle?",
+      "options": [
+        "Square",
+        "Circle",
+        "Rectangle",
+        "Triangle"
+      ],
+      "correct": "Triangle",
+      "answer_letter": "D"
+    },
+    {
+      "number": 35,
+      "stem": "Which plane geometry figure has properties studied in square?",
+      "options": [
+        "Rectangle",
+        "Triangle",
+        "Circle",
+        "Square"
+      ],
+      "correct": "Square",
+      "answer_letter": "D"
+    },
+    {
+      "number": 36,
+      "stem": "Which plane geometry figure has properties studied in rectangle?",
+      "options": [
+        "Circle",
+        "Triangle",
+        "Square",
+        "Rectangle"
+      ],
+      "correct": "Rectangle",
+      "answer_letter": "D"
+    },
+    {
+      "number": 37,
+      "stem": "Which plane geometry figure has properties studied in circle?",
+      "options": [
+        "Circle",
+        "Square",
+        "Triangle",
+        "Rectangle"
+      ],
+      "correct": "Circle",
+      "answer_letter": "A"
+    },
+    {
+      "number": 38,
+      "stem": "Which statement is correct? sum of interior angles of a triangle is:",
+      "options": [
+        "90°",
+        "45°",
+        "360°",
+        "180°"
+      ],
+      "correct": "180°",
+      "answer_letter": "D"
+    },
+    {
+      "number": 39,
+      "stem": "Which statement is correct? a quadrilateral has how many sides?",
+      "options": [
+        "6",
+        "4",
+        "3",
+        "5"
+      ],
+      "correct": "4",
+      "answer_letter": "B"
+    },
+    {
+      "number": 40,
+      "stem": "Which plane geometry figure has properties studied in triangle?",
+      "options": [
+        "Square",
+        "Rectangle",
+        "Triangle",
+        "Circle"
+      ],
+      "correct": "Triangle",
+      "answer_letter": "C"
+    },
+    {
+      "number": 41,
+      "stem": "Which plane geometry figure has properties studied in triangle — which option is LEAST appropriate?",
+      "options": [
+        "Circle",
+        "Square",
+        "Rectangle",
+        "Triangle"
+      ],
+      "correct": "Square",
+      "answer_letter": "B"
+    },
+    {
+      "number": 42,
+      "stem": "Which plane geometry figure has properties studied in square?",
+      "options": [
+        "Square",
+        "Circle",
+        "Rectangle",
+        "Triangle"
+      ],
+      "correct": "Square",
+      "answer_letter": "A"
+    },
+    {
+      "number": 43,
+      "stem": "Which plane geometry figure has properties studied in square — which option is LEAST appropriate?",
+      "options": [
+        "Circle",
+        "Rectangle",
+        "Triangle",
+        "Square"
+      ],
+      "correct": "Rectangle",
+      "answer_letter": "B"
+    },
+    {
+      "number": 44,
+      "stem": "Which plane geometry figure has properties studied in rectangle?",
+      "options": [
+        "Circle",
+        "Square",
+        "Triangle",
+        "Rectangle"
+      ],
+      "correct": "Rectangle",
+      "answer_letter": "D"
+    },
+    {
+      "number": 45,
+      "stem": "Which plane geometry figure has properties studied in rectangle — which option is LEAST appropriate?",
+      "options": [
+        "Square",
+        "Rectangle",
+        "Triangle",
+        "Circle"
+      ],
+      "correct": "Circle",
+      "answer_letter": "D"
+    },
+    {
+      "number": 46,
+      "stem": "Which plane geometry figure has properties studied in circle — which option is LEAST appropriate?",
+      "options": [
+        "Triangle",
+        "Square",
+        "Circle",
+        "Rectangle"
+      ],
+      "correct": "Triangle",
+      "answer_letter": "A"
+    },
+    {
+      "number": 47,
+      "stem": "Which plane geometry figure has properties studied in hexagon — which option is LEAST appropriate?",
+      "options": [
+        "Rectangle",
+        "Triangle",
+        "Hexagon",
+        "Square"
+      ],
+      "correct": "Triangle",
+      "answer_letter": "B"
+    },
+    {
+      "number": 48,
+      "stem": "sum of interior angles of a triangle is:",
+      "options": [
+        "180°",
+        "360°",
+        "45°",
+        "90°"
+      ],
+      "correct": "180°",
+      "answer_letter": "A"
+    },
+    {
+      "number": 49,
+      "stem": "sum of interior angles of a triangle is:",
+      "options": [
+        "45°",
+        "90°",
+        "360°",
+        "180°"
+      ],
+      "correct": "360°",
+      "answer_letter": "C"
+    },
+    {
+      "number": 50,
+      "stem": "a quadrilateral has how many sides?",
+      "options": [
+        "3",
+        "6",
+        "5",
+        "4"
+      ],
+      "correct": "4",
+      "answer_letter": "D"
+    },
+    {
+      "number": 51,
+      "stem": "a quadrilateral has how many sides — which option is LEAST appropriate?",
+      "options": [
+        "6",
+        "3",
+        "4",
+        "5"
+      ],
+      "correct": "3",
+      "answer_letter": "B"
+    },
+    {
+      "number": 52,
+      "stem": "Which plane geometry figure has properties studied in triangle?",
+      "options": [
+        "Circle",
+        "Rectangle",
+        "Triangle",
+        "Square"
+      ],
+      "correct": "Triangle",
+      "answer_letter": "C"
+    },
+    {
+      "number": 53,
+      "stem": "Which plane geometry figure has properties studied in rectangle?",
+      "options": [
+        "Square",
+        "Circle",
+        "Rectangle",
+        "Triangle"
+      ],
+      "correct": "Rectangle",
+      "answer_letter": "C"
+    },
+    {
+      "number": 54,
+      "stem": "Which plane geometry figure has properties studied in circle?",
+      "options": [
+        "Rectangle",
+        "Circle",
+        "Square",
+        "Triangle"
+      ],
+      "correct": "Circle",
+      "answer_letter": "B"
+    },
+    {
+      "number": 55,
+      "stem": "Which plane geometry figure has properties studied in hexagon?",
+      "options": [
+        "Hexagon",
+        "Square",
+        "Rectangle",
+        "Triangle"
+      ],
+      "correct": "Hexagon",
+      "answer_letter": "A"
+    },
+    {
+      "number": 56,
+      "stem": "In Pre-Technical Studies, sum of interior angles of a triangle is:",
+      "options": [
+        "45°",
+        "360°",
+        "180°",
+        "90°"
+      ],
+      "correct": "180°",
+      "answer_letter": "C"
+    },
+    {
+      "number": 57,
+      "stem": "In Pre-Technical Studies, a quadrilateral has how many sides?",
+      "options": [
+        "3",
+        "6",
+        "4",
+        "5"
+      ],
+      "correct": "4",
+      "answer_letter": "C"
+    },
+    {
+      "number": 58,
+      "stem": "Which plane geometry figure has properties studied in triangle?",
+      "options": [
+        "Rectangle",
+        "Square",
+        "Circle",
+        "Triangle"
+      ],
+      "correct": "Triangle",
+      "answer_letter": "D"
+    },
+    {
+      "number": 59,
+      "stem": "Which plane geometry figure has properties studied in square?",
+      "options": [
+        "Square",
+        "Rectangle",
+        "Triangle",
+        "Circle"
+      ],
+      "correct": "Square",
+      "answer_letter": "A"
+    },
+    {
+      "number": 60,
+      "stem": "Which plane geometry figure has properties studied in hexagon?",
+      "options": [
+        "Hexagon",
+        "Rectangle",
+        "Square",
+        "Triangle"
+      ],
+      "correct": "Hexagon",
+      "answer_letter": "A"
+    },
+    {
+      "number": 61,
+      "stem": "During a practical lesson, sum of interior angles of a triangle is:",
+      "options": [
+        "360°",
+        "90°",
+        "180°",
+        "45°"
+      ],
+      "correct": "180°",
+      "answer_letter": "C"
+    },
+    {
+      "number": 62,
+      "stem": "During a practical lesson, a quadrilateral has how many sides?",
+      "options": [
+        "6",
+        "4",
+        "5",
+        "3"
+      ],
+      "correct": "4",
+      "answer_letter": "B"
+    },
+    {
+      "number": 63,
+      "stem": "Which plane geometry figure has properties studied in triangle?",
+      "options": [
+        "Triangle",
+        "Circle",
+        "Rectangle",
+        "Square"
+      ],
+      "correct": "Triangle",
+      "answer_letter": "A"
+    },
+    {
+      "number": 64,
+      "stem": "Which plane geometry figure has properties studied in triangle — which option is LEAST appropriate?",
+      "options": [
+        "Rectangle",
+        "Circle",
+        "Square",
+        "Triangle"
+      ],
+      "correct": "Square",
+      "answer_letter": "C"
+    },
+    {
+      "number": 65,
+      "stem": "Which plane geometry figure has properties studied in square?",
+      "options": [
+        "Triangle",
+        "Circle",
+        "Rectangle",
+        "Square"
+      ],
+      "correct": "Square",
+      "answer_letter": "D"
+    },
+    {
+      "number": 66,
+      "stem": "Which plane geometry figure has properties studied in square — which option is LEAST appropriate?",
+      "options": [
+        "Circle",
+        "Triangle",
+        "Rectangle",
+        "Square"
+      ],
+      "correct": "Triangle",
+      "answer_letter": "B"
+    },
+    {
+      "number": 67,
+      "stem": "Which plane geometry figure has properties studied in rectangle?",
+      "options": [
+        "Circle",
+        "Triangle",
+        "Rectangle",
+        "Square"
+      ],
+      "correct": "Rectangle",
+      "answer_letter": "C"
+    },
+    {
+      "number": 68,
+      "stem": "Which plane geometry figure has properties studied in rectangle — which option is LEAST appropriate?",
+      "options": [
+        "Rectangle",
+        "Circle",
+        "Triangle",
+        "Square"
+      ],
+      "correct": "Square",
+      "answer_letter": "D"
+    },
+    {
+      "number": 69,
+      "stem": "Which plane geometry figure has properties studied in circle?",
+      "options": [
+        "Triangle",
+        "Circle",
+        "Rectangle",
+        "Square"
+      ],
+      "correct": "Circle",
+      "answer_letter": "B"
+    },
+    {
+      "number": 70,
+      "stem": "Which plane geometry figure has properties studied in circle — which option is LEAST appropriate?",
+      "options": [
+        "Triangle",
+        "Circle",
+        "Rectangle",
+        "Square"
+      ],
+      "correct": "Triangle",
+      "answer_letter": "A"
+    },
+    {
+      "number": 71,
+      "stem": "Which plane geometry figure has properties studied in hexagon?",
+      "options": [
+        "Square",
+        "Hexagon",
+        "Rectangle",
+        "Triangle"
+      ],
+      "correct": "Hexagon",
+      "answer_letter": "B"
+    },
+    {
+      "number": 72,
+      "stem": "Which plane geometry figure has properties studied in hexagon — which option is LEAST appropriate?",
+      "options": [
+        "Hexagon",
+        "Square",
+        "Rectangle",
+        "Triangle"
+      ],
+      "correct": "Square",
+      "answer_letter": "B"
+    },
+    {
+      "number": 73,
+      "stem": "According to CBC expectations, sum of interior angles of a triangle is:",
+      "options": [
+        "90°",
+        "45°",
+        "360°",
+        "180°"
+      ],
+      "correct": "180°",
+      "answer_letter": "D"
+    },
+    {
+      "number": 74,
+      "stem": "According to CBC expectations, sum of interior angles of a triangle is:",
+      "options": [
+        "90°",
+        "360°",
+        "45°",
+        "180°"
+      ],
+      "correct": "360°",
+      "answer_letter": "B"
+    },
+    {
+      "number": 75,
+      "stem": "According to CBC expectations, a quadrilateral has how many sides?",
+      "options": [
+        "4",
+        "3",
+        "5",
+        "6"
+      ],
+      "correct": "4",
+      "answer_letter": "A"
+    },
+    {
+      "number": 76,
+      "stem": "According to CBC expectations, a quadrilateral has how many sides — which option is LEAST appropriate?",
+      "options": [
+        "5",
+        "4",
+        "6",
+        "3"
+      ],
+      "correct": "6",
+      "answer_letter": "C"
+    },
+    {
+      "number": 77,
+      "stem": "Which plane geometry figure has properties studied in square?",
+      "options": [
+        "Circle",
+        "Triangle",
+        "Rectangle",
+        "Square"
+      ],
+      "correct": "Square",
+      "answer_letter": "D"
+    },
+    {
+      "number": 78,
+      "stem": "Which plane geometry figure has properties studied in square?",
+      "options": [
+        "Triangle",
+        "Rectangle",
+        "Square",
+        "Circle"
+      ],
+      "correct": "Square",
+      "answer_letter": "C"
+    },
+    {
+      "number": 79,
+      "stem": "Which plane geometry figure has properties studied in hexagon?",
+      "options": [
+        "Square",
+        "Rectangle",
+        "Triangle",
+        "Hexagon"
+      ],
+      "correct": "Hexagon",
+      "answer_letter": "D"
+    },
+    {
+      "number": 80,
+      "stem": "In Pre-Technical Studies, sum of interior angles of a triangle is:",
+      "options": [
+        "90°",
+        "180°",
+        "45°",
+        "360°"
+      ],
+      "correct": "180°",
+      "answer_letter": "B"
+    }
+  ],
+  "section_b": [
+    {
+      "number": 1,
+      "stem": "State the sum of angles in a triangle. (1 mark)",
+      "marks": 1,
+      "model_answer": "180 degrees"
+    },
+    {
+      "number": 2,
+      "stem": "Explain key concepts in 2.1 Plane Geometry. (3 marks)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 3,
+      "stem": "List three facts learners should know about 2.1 Plane Geometry. (3 marks)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 4,
+      "stem": "Describe one practical activity for 2.1 Plane Geometry. (2 marks)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 5,
+      "stem": "State two assessment strategies for 2.1 Plane Geometry. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 6,
+      "stem": "Give two real-life applications of 2.1 Plane Geometry. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 7,
+      "stem": "Outline two safety practices related to 2.1 Plane Geometry. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 8,
+      "stem": "State the sum of angles in a triangle. (1 mark)",
+      "marks": 1,
+      "model_answer": "180 degrees"
+    },
+    {
+      "number": 9,
+      "stem": "Explain key concepts in 2.1 Plane Geometry. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 10,
+      "stem": "List three facts learners should know about 2.1 Plane Geometry. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 11,
+      "stem": "Describe one practical activity for 2.1 Plane Geometry. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 12,
+      "stem": "State two assessment strategies for 2.1 Plane Geometry. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 13,
+      "stem": "Give two real-life applications of 2.1 Plane Geometry. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 14,
+      "stem": "Outline two safety practices related to 2.1 Plane Geometry. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 15,
+      "stem": "State the sum of angles in a triangle. (1 mark)",
+      "marks": 1,
+      "model_answer": "180 degrees"
+    },
+    {
+      "number": 16,
+      "stem": "Explain key concepts in 2.1 Plane Geometry. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 17,
+      "stem": "List three facts learners should know about 2.1 Plane Geometry. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 18,
+      "stem": "Describe one practical activity for 2.1 Plane Geometry. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 19,
+      "stem": "State two assessment strategies for 2.1 Plane Geometry. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 20,
+      "stem": "Give two real-life applications of 2.1 Plane Geometry. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 21,
+      "stem": "Outline two safety practices related to 2.1 Plane Geometry. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 22,
+      "stem": "State the sum of angles in a triangle. (1 mark)",
+      "marks": 1,
+      "model_answer": "180 degrees"
+    },
+    {
+      "number": 23,
+      "stem": "Explain key concepts in 2.1 Plane Geometry. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 24,
+      "stem": "List three facts learners should know about 2.1 Plane Geometry. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 25,
+      "stem": "Describe one practical activity for 2.1 Plane Geometry. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 26,
+      "stem": "State two assessment strategies for 2.1 Plane Geometry. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 27,
+      "stem": "Give two real-life applications of 2.1 Plane Geometry. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 28,
+      "stem": "Outline two safety practices related to 2.1 Plane Geometry. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 29,
+      "stem": "State the sum of angles in a triangle. (1 mark)",
+      "marks": 1,
+      "model_answer": "180 degrees"
+    },
+    {
+      "number": 30,
+      "stem": "Explain key concepts in 2.1 Plane Geometry. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 31,
+      "stem": "List three facts learners should know about 2.1 Plane Geometry. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 32,
+      "stem": "Describe one practical activity for 2.1 Plane Geometry. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 33,
+      "stem": "State two assessment strategies for 2.1 Plane Geometry. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 34,
+      "stem": "Give two real-life applications of 2.1 Plane Geometry. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 35,
+      "stem": "Outline two safety practices related to 2.1 Plane Geometry. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 36,
+      "stem": "State the sum of angles in a triangle. (1 mark)",
+      "marks": 1,
+      "model_answer": "180 degrees"
+    },
+    {
+      "number": 37,
+      "stem": "Explain key concepts in 2.1 Plane Geometry. (3 marks — item 6)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 38,
+      "stem": "List three facts learners should know about 2.1 Plane Geometry. (3 marks — item 6)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 39,
+      "stem": "Describe one practical activity for 2.1 Plane Geometry. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 40,
+      "stem": "State two assessment strategies for 2.1 Plane Geometry. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 41,
+      "stem": "Give two real-life applications of 2.1 Plane Geometry. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 42,
+      "stem": "Outline two safety practices related to 2.1 Plane Geometry. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 43,
+      "stem": "State the sum of angles in a triangle. (1 mark)",
+      "marks": 1,
+      "model_answer": "180 degrees"
+    },
+    {
+      "number": 44,
+      "stem": "Explain key concepts in 2.1 Plane Geometry. (3 marks — item 7)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 45,
+      "stem": "List three facts learners should know about 2.1 Plane Geometry. (3 marks — item 7)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    }
+  ]
+}

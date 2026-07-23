@@ -1,0 +1,321 @@
+/**
+ * IMIS login — mobile only (≤768px). Desktop uses theimis-login.css unchanged.
+ * Scoped to html.imis-mobile-stack + body.login-page.
+ */
+@media (max-width: 768px) {
+  html.imis-mobile-stack,
+  html.imis-mobile-stack body.login-page {
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    height: auto !important;
+    min-height: 100dvh;
+    width: 100% !important;
+  }
+
+  html.imis-mobile-stack body.login-page {
+    background: #0d1b2e !important;
+  }
+
+  html.imis-mobile-stack body.login-page #imis-fit-shell {
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+    transform: none !important;
+    position: relative !important;
+    inset: auto !important;
+  }
+
+  /* Override theimis-login.css position:fixed + 50/50 row */
+  html.imis-mobile-stack body.login-page .main-container,
+  html.imis-mobile-stack:not(.imis-mobile-fit) body.login-page .main-container {
+    display: flex !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 100dvh;
+    max-height: none !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 0;
+  }
+
+  html.imis-mobile-stack body.login-page .left-panel,
+  html.imis-mobile-stack body.login-page .right-panel,
+  html.imis-mobile-stack:not(.imis-mobile-fit) body.login-page .left-panel,
+  html.imis-mobile-stack:not(.imis-mobile-fit) body.login-page .right-panel {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: none !important;
+    position: relative !important;
+    overflow: visible !important;
+    contain: none !important;
+    isolation: auto !important;
+    max-height: none !important;
+    border: none !important;
+    background: #0d1b2e !important;
+  }
+
+  html.imis-mobile-stack body.login-page .left-panel {
+    display: none !important;
+    padding: 0 !important;
+    order: 0;
+    border-right: none !important;
+  }
+
+  html.imis-mobile-stack body.login-page .right-panel {
+    padding: 20px 18px 24px !important;
+    order: 1;
+    flex: 1 1 100% !important;
+    min-height: 100dvh;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+  }
+
+  html.imis-mobile-stack body.login-page .left-inner {
+    overflow: visible !important;
+    max-height: none !important;
+    height: auto !important;
+    padding: 0 !important;
+  }
+
+  html.imis-mobile-stack body.login-page .right-inner,
+  html.imis-mobile-stack body.login-page .right-fit {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    justify-content: flex-start !important;
+  }
+
+  html.imis-mobile-stack body.login-page .main-container > .imis-login-footer {
+    order: 3;
+    width: 100% !important;
+    text-align: center;
+    padding: 12px 16px;
+    font-size: 10px;
+    color: #888;
+    background: #080f1c;
+    white-space: normal;
+  }
+
+  html.imis-mobile-stack body.login-page .imis-login-footer * {
+    display: inline;
+  }
+
+  html.imis-mobile-stack body.login-page .imis-login-footer a {
+    color: #ffa500;
+  }
+
+  html.imis-mobile-stack body.login-page [hidden],
+  html.imis-mobile-stack body.login-page .auth-panel[hidden],
+  html.imis-mobile-stack body.login-page #loginFormSection[hidden],
+  html.imis-mobile-stack body.login-page #portalRedirectSection[hidden],
+  html.imis-mobile-stack body.login-page #portalEmbedSection[hidden] {
+    display: none !important;
+  }
+
+  html.imis-mobile-stack body.login-page .login-scene {
+    flex: none !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    margin: 8px 0;
+  }
+
+  html.imis-mobile-stack body.login-page .login-scene__img,
+  html.imis-mobile-stack body.login-page .hero-image {
+    display: block !important;
+    width: 100% !important;
+    height: 200px !important;
+    max-height: 200px !important;
+    min-height: 120px !important;
+    object-fit: cover !important;
+    object-position: center 20% !important;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #0a2540 0%, #1e3a5f 100%);
+  }
+
+  html.imis-mobile-stack body.login-page .persona-tiles {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    margin-top: 10px;
+    grid-template-columns: unset !important;
+  }
+
+  html.imis-mobile-stack body.login-page .persona-tile {
+    flex: 1 1 calc(50% - 3px) !important;
+    max-width: calc(50% - 3px) !important;
+    min-height: auto !important;
+    background: rgba(0, 26, 51, 0.88) !important;
+    border: 1px solid rgba(251, 191, 36, 0.35) !important;
+  }
+
+  html.imis-mobile-stack body.login-page .persona-tile__label {
+    color: #fef3c7 !important;
+    font-size: 11px !important;
+  }
+
+  html.imis-mobile-stack body.login-page .persona-tile__hint {
+    display: none !important;
+  }
+
+  html.imis-mobile-stack body.login-page .right-portal-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-auto-rows: auto !important;
+    gap: 6px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-bottom: 16px;
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+
+  html.imis-mobile-stack body.login-page .right-portal-grid .portal-tab--tile {
+    min-height: 52px !important;
+    max-height: none !important;
+    height: auto !important;
+    padding: 12px 10px !important;
+    font-size: 13px !important;
+    width: 100% !important;
+    background: rgba(0, 22, 44, 0.92) !important;
+    border: 1px solid rgba(212, 175, 55, 0.5) !important;
+  }
+
+  html.imis-mobile-stack body.login-page .right-portal-grid .portal-tab__glyph {
+    color: #e8d48a !important;
+    font-size: 14px !important;
+  }
+
+  html.imis-mobile-stack body.login-page .right-portal-grid .portal-tab__label {
+    font-size: 12px !important;
+    white-space: normal !important;
+    line-height: 1.2 !important;
+    color: #f3ead4 !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85) !important;
+  }
+
+  html.imis-mobile-stack body.login-page .otp-btn:not(.is-active) {
+    background: rgba(15, 30, 50, 0.95) !important;
+    color: #e2e8f0 !important;
+    border: 1px solid rgba(148, 163, 184, 0.45) !important;
+  }
+
+  html.imis-mobile-stack body.login-page .otp-btn.is-active {
+    background: #fbbf24 !important;
+    color: #1e293b !important;
+    border-color: #d97706 !important;
+  }
+
+  html.imis-mobile-stack body.login-page .portal-meta-row,
+  html.imis-mobile-stack body.login-page .credential-row,
+  html.imis-mobile-stack body.login-page .auth-inline-row,
+  html.imis-mobile-stack body.login-page .auth-inline-row--4 {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+    width: 100% !important;
+  }
+
+  html.imis-mobile-stack body.login-page .portal-meta-row__cell,
+  html.imis-mobile-stack body.login-page .field-with-icon,
+  html.imis-mobile-stack body.login-page .login-form-card,
+  html.imis-mobile-stack body.login-page .login-box {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  html.imis-mobile-stack body.login-page .auth-inline-actions {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+
+  html.imis-mobile-stack body.login-page .auth-inline-actions .otp-btn,
+  html.imis-mobile-stack body.login-page .auth-inline-action {
+    width: 100% !important;
+    min-height: 44px !important;
+  }
+
+  html.imis-mobile-stack body.login-page #otpMethodButtons,
+  html.imis-mobile-stack body.login-page #forgotPasswordMethodButtons {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 5px !important;
+  }
+
+  html.imis-mobile-stack body.login-page .otp-btn--console,
+  html.imis-mobile-stack body.login-page #otpConsoleDevBtn {
+    display: none !important;
+  }
+
+  html.imis-mobile-stack body.login-page .otp-action-row {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+  }
+
+  html.imis-mobile-stack body.login-page .otp-action-row .otp-input-wrap {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+  }
+
+  html.imis-mobile-stack body.login-page .otp-action-row .otp-input-wrap input#otp {
+    width: 100% !important;
+  }
+
+  html.imis-mobile-stack body.login-page .otp-generate-btn,
+  html.imis-mobile-stack body.login-page .otp-resend-btn {
+    min-height: 44px !important;
+    width: 100% !important;
+  }
+
+  html.imis-mobile-stack body.login-page .bottom-links--recovery {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+  }
+
+  html.imis-mobile-stack body.login-page .bottom-links--recovery .link-btn {
+    width: 100% !important;
+    min-height: 48px !important;
+    display: block !important;
+    text-align: center !important;
+  }
+
+  html.imis-mobile-stack body.login-page input,
+  html.imis-mobile-stack body.login-page select,
+  html.imis-mobile-stack body.login-page textarea {
+    width: 100% !important;
+    box-sizing: border-box !important;
+    font-size: 16px !important;
+    min-height: 48px !important;
+    padding: 12px 14px !important;
+    background: #0a1628 !important;
+    color: #fff !important;
+    border: 1px solid #2a3a5a !important;
+  }
+
+  html.imis-mobile-stack body.login-page .login-submit-btn {
+    width: 100% !important;
+    min-height: 52px !important;
+  }
+
+  html.imis-mobile-stack body.login-page .right-panel::before {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 2px;
+    background: #ffa500;
+    margin: 0 auto 16px;
+    border-radius: 2px;
+  }
+}

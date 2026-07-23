@@ -1,0 +1,107 @@
+/* Learners Registration — gold theme + mobile layout parity with desktop */
+
+.admission-learners-registration-gold {
+  background: linear-gradient(180deg, rgba(212, 175, 55, 0.14) 0%, rgba(15, 56, 96, 0.06) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  border-radius: 12px;
+  padding: 14px 16px 18px;
+  color: #1a2744;
+}
+
+.admission-learners-registration-gold .learners-bio-data-title {
+  margin: 0 0 14px;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #b8860b;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+  border-bottom: 2px solid rgba(212, 175, 55, 0.55);
+  padding-bottom: 8px;
+}
+
+.admission-learners-registration-gold label,
+.admission-learners-registration-gold .reg-field label {
+  color: #8b6914 !important;
+  font-weight: 700 !important;
+}
+
+.admission-learners-registration-gold input,
+.admission-learners-registration-gold select,
+.admission-learners-registration-gold textarea {
+  border-color: rgba(184, 134, 11, 0.45) !important;
+  background: rgba(255, 252, 245, 0.96) !important;
+  color: #1a2744 !important;
+}
+
+.admission-learners-registration-gold .small-note,
+.admission-learners-registration-gold .admission-bulk-learners-title {
+  color: #6b5a1e !important;
+}
+
+.admission-learners-registration-gold .admission-bulk-learners-panel {
+  border-top-color: rgba(212, 175, 55, 0.35) !important;
+}
+
+/* Hide biometric wizard on learners registration (dedicated submodule exists) */
+#admissionLearnersRegistrationPanel .imis-biometric-section,
+#admissionLearnersRegistrationPanel [data-imis-biometric-section] {
+  display: none !important;
+}
+
+/* Institution registration — prominent Register button (matches Register SSD) */
+.registration-compact-actions--primary {
+  margin: 12px 0 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.reg-register-institution-btn {
+  min-height: 42px !important;
+  min-width: 220px !important;
+  padding: 10px 20px !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.03em;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 2px 8px rgba(11, 57, 120, 0.25);
+}
+
+/* Mobile: same multi-column rows as desktop — horizontal scroll if needed */
+@media (max-width: 900px) {
+  .registration-compact-card,
+  .admission-learners-registration-gold {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .registration-compact-card .reg-inline-row,
+  .admission-learners-registration-gold .reg-inline-row {
+    flex-wrap: nowrap;
+    min-width: min(100%, 980px);
+  }
+
+  .registration-compact-card .reg-inline-row--6 .reg-field {
+    flex: 1 1 140px;
+    min-width: 120px;
+  }
+
+  .registration-compact-card .reg-inline-row--5 .reg-field {
+    flex: 1 1 150px;
+    min-width: 130px;
+  }
+
+  .registration-compact-card .reg-inline-row--4 .reg-field {
+    flex: 1 1 170px;
+    min-width: 140px;
+  }
+
+  .reg-register-institution-btn {
+    width: 100%;
+    max-width: 100%;
+    justify-content: center;
+  }
+}

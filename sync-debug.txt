@@ -1,0 +1,8 @@
+﻿ssh : [IIMS][DB] Connection pool ready on db:3306 ΓÇö limit 230
+At C:\Users\PSC-0013\AppData\Local\Temp\ps-script-4b56784c-92ce-4d6a-abd7-87ff9d657c9b.ps1:78 char:1
++ ssh -i "C:\Users\PSC-0013\.ssh\id_ed25519_imis" -o BatchMode=yes root ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([IIMS][DB] Conn...6 ΓÇö limit 230:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Exported to /tmp/wanyama-test.json

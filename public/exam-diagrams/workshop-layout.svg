@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="220" viewBox="0 0 420 220">
+  <rect width="420" height="220" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2"/>
+  <text x="210" y="24" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#5b21b6">Workshop Layout</text>
+  <rect x="40" y="50" width="340" height="130" fill="#ede9fe" stroke="#6d28d9" stroke-dasharray="6 4"/>
+  <rect x="60" y="70" width="80" height="50" fill="#c4b5fd" stroke="#6d28d9"/>
+  <text x="100" y="100" text-anchor="middle" font-size="10" fill="#4c1d95">Tools area</text>
+  <rect x="170" y="70" width="90" height="50" fill="#ddd6fe" stroke="#6d28d9"/>
+  <text x="215" y="100" text-anchor="middle" font-size="10" fill="#4c1d95">Work tables</text>
+  <rect x="290" y="70" width="70" height="50" fill="#a78bfa" stroke="#6d28d9"/>
+  <text x="325" y="100" text-anchor="middle" font-size="10" fill="#4c1d95">Exit</text>
+  <path d="M 210 170 L 230 150 L 190 150 Z" fill="#f59e0b" stroke="#b45309"/>
+  <text x="210" y="188" text-anchor="middle" font-size="10" fill="#78350f">Fire extinguisher</text>
+</svg>

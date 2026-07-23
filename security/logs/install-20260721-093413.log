@@ -1,0 +1,17 @@
+[2026-07-21 09:34:13] === THE-IMIS Security Toolkit Install ===
+[2026-07-21 09:34:13] INSTALL OWASP ZAP...
+[2026-07-21 09:34:17] WARN OWASP ZAP - install manually
+[2026-07-21 09:34:17] OK Nmap at C:\Program Files (x86)\Nmap\nmap.exe
+[2026-07-21 09:34:18] INSTALL Nikto...
+[2026-07-21 09:34:21] WARN Nikto - install manually
+[2026-07-21 09:34:21] OK ffuf at C:\Users\PSC-0013\AppData\Local\Microsoft\WinGet\Packages\ffuf.ffuf_Microsoft.Winget.Source_8wekyb3d8bbwe\ffuf.exe
+[2026-07-21 09:34:21] OK Node.js at C:\Program Files\nodejs\node.exe
+[2026-07-21 09:34:21] OK Newman at C:\Users\PSC-0013\AppData\Roaming\npm\newman.ps1
+[2026-07-21 09:34:21] OK Git at C:\Program Files\Git\cmd\git.exe
+[2026-07-21 09:34:21] Python available - install sqlmap via pip or GitHub
+[2026-07-21 09:34:21] Python available - install dirsearch via pip or GitHub
+[2026-07-21 09:34:21] INFO Browser chrome not in PATH (optional for ZAP)
+[2026-07-21 09:34:21] INFO Browser firefox not in PATH (optional for ZAP)
+[2026-07-21 09:34:21] Install log: C:\Users\PSC-0013\Desktop\BASIC EDUCATION\security\logs\install-20260721-093413.log
+[2026-07-21 09:34:21] Summary: C:\Users\PSC-0013\Desktop\BASIC EDUCATION\security\logs\install-summary.json
+[2026-07-21 09:34:21] === Done. Next: run-tier1-passive-scan.ps1 ===

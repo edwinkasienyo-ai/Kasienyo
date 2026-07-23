@@ -1,0 +1,136 @@
+/* rev292 — Recycle/Restore table, registry compact layout, registration gold headings */
+
+/* Institution Registration — gold visible heading */
+.reg-institution-heading h3,
+.registration-compact-card.reg-institution-heading h3,
+#registrationInstitutionSection .section-card-header.submodule-section-gold h3 {
+  color: #b8941f !important;
+  background: linear-gradient(135deg, #f5e6a8 0%, #d4af37 45%, #b8941f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 1px 1px rgba(255, 255, 255, 0.35));
+}
+
+/* Enterprise / institution registry — gold headings */
+.registry-hub-head.submodule-section-gold h3 {
+  color: #b8941f !important;
+  background: linear-gradient(135deg, #f5e6a8 0%, #d4af37 50%, #b8941f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 1px 1px rgba(255, 255, 255, 0.4));
+  margin: 0;
+}
+
+.registry-hub-head.submodule-section-gold label,
+#registryScopeTable .dashboard-table th {
+  color: #b8941f !important;
+  font-weight: 700;
+}
+
+/* Registry compact horizontal table */
+.registry-scope-table,
+#registryScopeTable {
+  overflow-x: auto;
+}
+
+.registry-compact-table {
+  font-size: 11px;
+  width: max-content;
+  min-width: 100%;
+}
+
+.registry-compact-table th,
+.registry-compact-table td {
+  white-space: nowrap;
+  padding: 4px 8px !important;
+  vertical-align: middle;
+}
+
+.registry-row-actions--compact {
+  flex-wrap: nowrap !important;
+  gap: 2px !important;
+}
+
+.registry-row-actions--compact .search-action-icon {
+  min-width: 22px;
+  min-height: 20px;
+  padding: 2px 5px;
+  font-size: 10px;
+}
+
+/* Recycle / Restore — horizontal toolbar + table */
+.archive-restore-hub__toolbar.imis-toolbar-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.recycle-demo-note {
+  margin: 0;
+  white-space: nowrap;
+  color: #64748b;
+}
+
+.archive-restore-table-wrap {
+  overflow-x: auto;
+}
+
+.recycle-deleted-table {
+  font-size: 11px;
+  width: max-content;
+  min-width: 100%;
+}
+
+.recycle-deleted-table th,
+.recycle-deleted-table td {
+  white-space: nowrap;
+  padding: 4px 8px !important;
+  vertical-align: middle;
+}
+
+.recycle-row-actions {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 3px;
+}
+
+.recycle-row-actions .recycle-action-btn {
+  min-width: auto;
+  min-height: 20px;
+  padding: 2px 7px;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.recycle-detail-backdrop {
+  z-index: 12500;
+}
+
+.registry-fixed-institution {
+  padding: 8px 12px;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  border-radius: 8px;
+  background: linear-gradient(135deg, rgba(245, 230, 168, 0.25), rgba(248, 250, 252, 0.92));
+  color: #0a2540;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.dashboard-page .sidebar-submodule-list .sidebar-submodule-btn.imis-registry-submodule-gold {
+  color: #d4af37;
+  border-left-color: #d4af37;
+}
+
+.dashboard-page .sidebar-submodule-list .sidebar-submodule-btn.imis-registry-submodule-gold:hover,
+.dashboard-page .sidebar-submodule-list .sidebar-submodule-btn.imis-registry-submodule-gold.active {
+  color: #f5e6a8;
+  background: linear-gradient(135deg, rgba(184, 148, 31, 0.35), rgba(212, 175, 55, 0.22));
+  border-left-color: #f5e6a8;
+}

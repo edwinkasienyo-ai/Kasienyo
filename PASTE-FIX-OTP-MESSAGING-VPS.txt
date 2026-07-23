@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# OTP email/SMS — VPS has no SMTP_* or AT_* in .env (health shows smtp_configured: false)
+# Run on VPS: cd /var/www/imis && bash PASTE-FIX-OTP-MESSAGING-VPS.txt
+#
+# BEST: From Windows (fixed script):
+#   .\scripts\hotfix-messaging-env-to-vps.ps1
+#
+# MANUAL: edit .env then restart app (use same values as your working localhost .env)
+
+set -euo pipefail
+cd /var/www/imis
+
+echo "=== Current messaging health ==="
+curl -sS http://127.0.0.1:8080/api/health/messaging 2>/dev/null | python3 -m json.tool 2>/dev/null || curl -sS http://127.0.0.1:8080/api/health/messaging
+echo ""
+
+if [[ -f messaging.partial.env ]]; then
+  echo "=== Merging messaging.partial.env from PC upload ==="
+  chmod +x scripts/merge-messaging-env-on-vps.sh
+  bash scripts/merge-messaging-env-on-vps.sh
+  exit 0
+fi
+
+echo "=== No messaging.partial.env — set these in nano /var/www/imis/.env ==="
+echo "  SMTP_HOST=smtp.hostinger.com"
+echo "  SMTP_PORT=465"
+echo "  SMTP_SECURE=true"
+echo "  SMTP_USER=support@theimis.com"
+echo "  SMTP_PASS=<Hostinger mailbox password>"
+echo "  SMTP_FROM=THE-IMIS <support@theimis.com>"
+echo "  EMAIL_FROM_ADDRESS=support@theimis.com"
+echo "  EMAIL_PROVIDER=smtp"
+echo "  OTP_CHANNEL=sms_email"
+echo "  AT_API_KEY=<from africastalking.com>"
+echo "  AT_USERNAME=<your AT app username — NOT sandbox for live>"
+echo "  AT_FROM=IMIS"
+echo "  AFRICASTALKING_SANDBOX=false"
+echo ""
+echo "Then: docker compose -f docker-compose.prod.yml restart app"
+echo "Wait 30s, re-run: curl -sS http://127.0.0.1:8080/api/health/messaging | python3 -m json.tool"

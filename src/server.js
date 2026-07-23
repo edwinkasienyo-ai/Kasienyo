@@ -1,16 +1,124 @@
-require("dotenv").config();
+require("dotenv").config({ path: require("path").join(process.cwd(), ".env") });
+const { execSync } = require("child_process");
 const app = require("./app");
+const { startBackupScheduler } = require("./services/backupService");
 const {
   readPublicIndexFingerprint,
   readPublicDashboardFingerprint
 } = require("./readIndexFingerprint");
 
-const IIMS_BUILD_STAMP = process.env.IIMS_BUILD_STAMP || "ui-deploy-rev57-theimis-zoho";
+const IIMS_BUILD_STAMP = process.env.IIMS_BUILD_STAMP || "rev202-dash-amend";
+const { seedPretechKjseaBankForAllInstitutions } = require("./services/pretechKjseaBankSeedService");
 const { query } = require("./config/db");
 const { hashPassword } = require("./utils/password");
 const { ROLES, MODULE_KEYS } = require("./config/constants");
+const { seedJssCoreCurriculumForInstitution } = require("./services/jssCurriculumSeedService");
+
+function startLearnerAutoPromotionScheduler() {
+  const runAutoPromoteForAllInstitutions = async () => {
+    const now = new Date();
+    const isJanFirst = now.getMonth() === 0 && now.getDate() === 1;
+    if (!isJanFirst && !truthyEnv(process.env.IIMS_FORCE_LEARNER_AUTO_PROMOTE, false)) return;
+    try {
+      const institutions = await query("SELECT id FROM institutions WHERE is_active = 1 LIMIT 5000");
+      for (const row of institutions) {
+        const institutionId = Number(row.id || 0);
+        if (!institutionId) continue;
+        const learners = await query(
+          `SELECT id, grade, form_name, stream, status
+           FROM learners
+           WHERE institution_id = ?
+             AND COALESCE(status, '') NOT IN ('alumni','transferred','deceased','deserter','withdrawn','rejected')`,
+          [institutionId]
+        );
+        let promoted = 0;
+        let graduated = 0;
+        for (const learner of learners) {
+          const currentGrade = String(learner.grade || learner.form_name || "").trim();
+          const gradeNumMatch = currentGrade.match(/^grade\s*(\d+)$/i);
+          if (gradeNumMatch && Number(gradeNumMatch[1]) >= 9) {
+            await query(
+              `UPDATE learners SET status = 'alumni', reason_for_leaving = COALESCE(reason_for_leaving, 'Graduated') WHERE id = ? AND institution_id = ?`,
+              [learner.id, institutionId]
+            );
+            graduated += 1;
+            continue;
+          }
+          const nextGrade = (() => {
+            const m = currentGrade.match(/^grade\s*(\d+)$/i);
+            if (m) {
+              const n = Number(m[1]);
+              if (Number.isFinite(n) && n >= 1 && n < 12) return `Grade ${n + 1}`;
+            }
+            return "";
+          })();
+          if (!nextGrade) continue;
+          await query(`UPDATE learners SET grade = ? WHERE id = ? AND institution_id = ?`, [
+            nextGrade,
+            learner.id,
+            institutionId
+          ]);
+          promoted += 1;
+        }
+        if (promoted || graduated) {
+          // eslint-disable-next-line no-console
+          console.log(
+            `[IIMS] Learner auto-promotion institution ${institutionId}: promoted=${promoted}, graduated=${graduated}`
+          );
+        }
+      }
+    } catch (error) {
+      // eslint-disable-next-line no-console
+      console.warn("[IIMS] Learner auto-promotion scheduler failed:", error?.message || error);
+    }
+  };
+  setTimeout(() => {
+    runAutoPromoteForAllInstitutions().catch(() => {});
+  }, 15000).unref();
+  setInterval(
+    () => {
+      runAutoPromoteForAllInstitutions().catch(() => {});
+    },
+    6 * 60 * 60 * 1000
+  ).unref();
+}
 
 const PORT = Number(process.env.PORT || 5002);
+const HOST = String(process.env.HOST || process.env.LISTEN_HOST || "0.0.0.0").trim() || "0.0.0.0";
+
+function getPortHolderPids(port) {
+  const pids = [];
+  if (process.platform === "win32") {
+    try {
+      const out = execSync(`netstat -ano | findstr :${port}`, {
+        encoding: "utf8",
+        stdio: ["pipe", "pipe", "ignore"]
+      });
+      const portRe = new RegExp(`:${port}\\s`);
+      for (const line of out.split(/\r?\n/)) {
+        if (!line.includes("LISTENING") || !portRe.test(line)) continue;
+        const parts = line.trim().split(/\s+/);
+        const pid = parts[parts.length - 1];
+        if (pid && /^\d+$/.test(pid) && pid !== "0" && !pids.includes(pid)) pids.push(pid);
+      }
+    } catch {
+      // ignore
+    }
+  } else {
+    try {
+      const out = execSync(`lsof -nP -iTCP:${port} -sTCP:LISTEN -t`, {
+        encoding: "utf8",
+        stdio: ["pipe", "pipe", "ignore"]
+      });
+      for (const pid of out.split(/\r?\n/)) {
+        if (pid.trim() && !pids.includes(pid.trim())) pids.push(pid.trim());
+      }
+    } catch {
+      // ignore
+    }
+  }
+  return pids;
+}
 
 function truthyEnv(value, defaultFallback = false) {
   const v = String(value ?? "").trim().toLowerCase();
@@ -91,7 +199,7 @@ async function ensureDefaultInstitutionAndAdmin() {
         username,
         passwordHash,
         expiresAt,
-        ROLES.ADMIN,
+        ROLES.HEAD_OF_INSTITUTION,
         "admin@school.local",
         "+254700000000"
       ]
@@ -110,6 +218,62 @@ async function ensureDefaultInstitutionAndAdmin() {
   return institutionId;
 }
 
+/** Ensure legacy/mislabelled HOI 2 accounts use canonical role key for API authorization. */
+async function purgeLegacyAdministratorAccounts() {
+  try {
+    const migrated = await query(
+      `UPDATE users
+       SET role = ?
+       WHERE is_active = 1
+         AND UPPER(TRIM(role)) = 'ADMIN'`,
+      [ROLES.HEAD_OF_INSTITUTION]
+    );
+    const deactivated = await query(
+      `UPDATE users
+       SET is_active = 0, is_suspended = 1
+       WHERE is_active = 1
+         AND (
+           LOWER(TRIM(COALESCE(full_name, ''))) IN ('administrator', 'system administrator', 'legacy administrator')
+           OR LOWER(TRIM(COALESCE(username, ''))) IN ('administrator', 'admin', 'legacy_admin')
+         )`
+    );
+    const removed = Number(migrated?.affectedRows || 0) + Number(deactivated?.affectedRows || 0);
+    if (removed > 0) {
+      // eslint-disable-next-line no-console
+      console.log(`[IIMS] Legacy Administrator account cleanup: ${removed} user row(s) updated.`);
+    }
+  } catch (err) {
+    // eslint-disable-next-line no-console
+    console.warn("[IIMS] Legacy Administrator cleanup skipped:", err.message);
+  }
+}
+
+async function normalizePrincipalHoi2UserRoles() {
+  try {
+    const result = await query(
+      `UPDATE users
+       SET role = ?
+       WHERE is_active = 1
+         AND role <> ?
+         AND (
+           UPPER(REPLACE(REPLACE(REPLACE(role, ' ', ''), '/', ''), '-', '')) LIKE '%HOI%2%'
+           OR UPPER(REPLACE(REPLACE(role, ' ', '_'), '/', '_')) IN (
+             'PRINCIPAL_HOI_2', 'PRINCIPAL__HOI_2', 'HOI2', 'HOI_2', 'HEAD_OF_INSTITUTION_2'
+           )
+           OR UPPER(role) IN ('PRINCIPAL / HOI 2', 'PRINCIPAL/HOI 2', 'PRINCIPAL_HOI_2', 'HOI2', 'HOI_2')
+         )`,
+      [ROLES.HEAD_OF_INSTITUTION_2, ROLES.HEAD_OF_INSTITUTION_2]
+    );
+    if (Number(result?.affectedRows || 0) > 0) {
+      // eslint-disable-next-line no-console
+      console.log(`[IIMS] Normalized ${result.affectedRows} user role(s) to HEAD_OF_INSTITUTION_2.`);
+    }
+  } catch (err) {
+    // eslint-disable-next-line no-console
+    console.warn("[IIMS] Principal/HOI 2 role normalization skipped:", err.message);
+  }
+}
+
 /**
  * One-time style migration for upgraded databases: when IMIS_SEED_EXISTING_ADMIN_MODULE_RIGHTS=1,
  * grant institution administrators the same broad module list they had before strict zero-default rights.
@@ -123,8 +287,14 @@ async function seedLegacyAdministratorModuleRightsIfRequested() {
     `SELECT id, institution_id, role
      FROM users
      WHERE is_active = 1
-       AND role IN (?, ?, ?)`,
-    [ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION, ROLES.SYSTEM_ADMINISTRATOR]
+       AND role IN (?, ?, ?, ?, ?)`,
+    [
+      ROLES.HEAD_OF_INSTITUTION,
+      ROLES.HEAD_OF_INSTITUTION_2,
+      ROLES.DEPUTY_HEAD_OF_INSTITUTION,
+      ROLES.ICT_MANAGER,
+      ROLES.SYSTEM_ADMINISTRATOR
+    ]
   );
   let inserted = 0;
   for (const row of rows || []) {
@@ -205,8 +375,16 @@ async function seedInstitutionExaminationStackIfRequested() {
      FROM users
      WHERE is_active = 1
        AND institution_id IS NOT NULL AND institution_id <> 0
-       AND role IN (?, ?, ?)`,
-    [ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION, ROLES.SYSTEM_ADMINISTRATOR]
+       AND role IN (?, ?, ?, ?, ?, ?, ?)`,
+    [
+      ROLES.HEAD_OF_INSTITUTION,
+      ROLES.HEAD_OF_INSTITUTION_2,
+      ROLES.DEPUTY_HEAD_OF_INSTITUTION,
+      ROLES.ICT_MANAGER,
+      ROLES.SYSTEM_ADMINISTRATOR,
+      ROLES.DIRECTOR_OF_STUDIES,
+      ROLES.EXAMINATION_OFFICER
+    ]
   );
   await insertMissingExamStackOverrides(rows, bundleKeys, "IMIS_SEED_INSTITUTION_EXAM_ACCESS");
 }
@@ -238,11 +416,11 @@ async function ensureSystemDeveloperAccount(defaultInstitutionId) {
   const systemDeveloperEmail = process.env.SYSTEM_DEVELOPER_EMAIL || "mwendeguenterpriseltd@gmail.com";
   const systemDeveloperPhone = process.env.SYSTEM_DEVELOPER_PHONE || "+254725757767";
   const systemDeveloperInstitutionName =
-    process.env.SYSTEM_DEVELOPER_INSTITUTION_NAME || "MWENDEGU ENTERPRISE LIMITED";
+    process.env.SYSTEM_DEVELOPER_INSTITUTION_NAME || "THE IMIS ENTERPRISE LIMITED";
   const systemDeveloperInstitutionCode =
     process.env.SYSTEM_DEVELOPER_INSTITUTION_CODE || "0001";
   const maxSystemDevelopers = Number(process.env.SYSTEM_DEVELOPER_MAX_ACCOUNTS || 5000);
-  const maxSuperSystemDevelopers = Number(process.env.SUPER_SYSTEM_DEVELOPER_MAX_ACCOUNTS || 3);
+  const maxSuperSystemDevelopers = Number(process.env.SUPER_SYSTEM_DEVELOPER_MAX_ACCOUNTS || 5);
   let systemDeveloperInstitutionId = defaultInstitutionId;
   const institutionRows = await query(
     `SELECT id
@@ -290,14 +468,8 @@ async function ensureSystemDeveloperAccount(defaultInstitutionId) {
   const superSystemDevelopers = [
     {
       username: process.env.SUPER_SYSTEM_DEVELOPER_USERNAME || "29645654",
-      password: process.env.SUPER_SYSTEM_DEVELOPER_PASSWORD || "Achieng@30!",
+      password: process.env.SUPER_SYSTEM_DEVELOPER_PASSWORD || "Sheeza@2015",
       full_name: process.env.SUPER_SYSTEM_DEVELOPER_FULL_NAME || "Edwin Onyango",
-      role: ROLES.SUPER_SYSTEM_DEVELOPER
-    },
-    {
-      username: process.env.SECOND_SUPER_SYSTEM_DEVELOPER_USERNAME || "952252",
-      password: process.env.SECOND_SUPER_SYSTEM_DEVELOPER_PASSWORD || "Sheeza@2015",
-      full_name: process.env.SECOND_SUPER_SYSTEM_DEVELOPER_FULL_NAME || "Edwin Onyango",
       role: ROLES.SUPER_SYSTEM_DEVELOPER
     }
   ].slice(0, maxSuperSystemDevelopers);
@@ -364,6 +536,9 @@ async function ensureSystemDeveloperAccount(defaultInstitutionId) {
            password_last_changed_at = NOW(),
            password_expires_at = NULL,
            must_change_password = 0,
+           failed_login_attempts = 0,
+           locked_until = NULL,
+           last_failed_login_at = NULL,
            email = ?,
            phone = ?
        WHERE username = ?`,
@@ -380,6 +555,16 @@ async function ensureSystemDeveloperAccount(defaultInstitutionId) {
     // eslint-disable-next-line no-console
     console.log(`${seed.role} account refreshed: ${seed.username}`);
   }
+
+  await query(
+    `UPDATE users
+     SET failed_login_attempts = 0,
+         locked_until = NULL,
+         last_failed_login_at = NULL
+     WHERE role = ?
+       AND (failed_login_attempts > 0 OR locked_until IS NOT NULL)`,
+    [ROLES.SUPER_SYSTEM_DEVELOPER]
+  );
 }
 
 async function ensureUserPasswordPolicyColumns() {
@@ -449,6 +634,39 @@ async function ensureUserPasswordPolicyColumns() {
     await query("ALTER TABLE users ADD COLUMN last_failed_login_at DATETIME NULL");
   }
 
+  const assignedGradeRows = await query(
+    `SELECT COUNT(*) total
+     FROM INFORMATION_SCHEMA.COLUMNS
+     WHERE TABLE_SCHEMA = DATABASE()
+       AND TABLE_NAME = 'users'
+       AND COLUMN_NAME = 'assigned_grade'`
+  );
+  if (!Number(assignedGradeRows[0]?.total || 0)) {
+    await query("ALTER TABLE users ADD COLUMN assigned_grade VARCHAR(64) NULL");
+  }
+
+  const assignedStreamRows = await query(
+    `SELECT COUNT(*) total
+     FROM INFORMATION_SCHEMA.COLUMNS
+     WHERE TABLE_SCHEMA = DATABASE()
+       AND TABLE_NAME = 'users'
+       AND COLUMN_NAME = 'assigned_stream'`
+  );
+  if (!Number(assignedStreamRows[0]?.total || 0)) {
+    await query("ALTER TABLE users ADD COLUMN assigned_stream VARCHAR(64) NULL");
+  }
+
+  const institutionUserSerialRows = await query(
+    `SELECT COUNT(*) total
+     FROM INFORMATION_SCHEMA.COLUMNS
+     WHERE TABLE_SCHEMA = DATABASE()
+       AND TABLE_NAME = 'users'
+       AND COLUMN_NAME = 'institution_user_serial'`
+  );
+  if (!Number(institutionUserSerialRows[0]?.total || 0)) {
+    await query("ALTER TABLE users ADD COLUMN institution_user_serial INT NULL");
+  }
+
   const institutionPostalAddressRows = await query(
     `SELECT COUNT(*) total
      FROM INFORMATION_SCHEMA.COLUMNS
@@ -458,6 +676,28 @@ async function ensureUserPasswordPolicyColumns() {
   );
   if (!Number(institutionPostalAddressRows[0]?.total || 0)) {
     await query("ALTER TABLE institutions ADD COLUMN postal_address VARCHAR(255) NULL");
+  }
+
+  const institutionPostalCodeRows = await query(
+    `SELECT COUNT(*) total
+     FROM INFORMATION_SCHEMA.COLUMNS
+     WHERE TABLE_SCHEMA = DATABASE()
+       AND TABLE_NAME = 'institutions'
+       AND COLUMN_NAME = 'postal_code'`
+  );
+  if (!Number(institutionPostalCodeRows[0]?.total || 0)) {
+    await query("ALTER TABLE institutions ADD COLUMN postal_code VARCHAR(20) NULL");
+  }
+
+  const institutionTownRows = await query(
+    `SELECT COUNT(*) total
+     FROM INFORMATION_SCHEMA.COLUMNS
+     WHERE TABLE_SCHEMA = DATABASE()
+       AND TABLE_NAME = 'institutions'
+       AND COLUMN_NAME = 'town'`
+  );
+  if (!Number(institutionTownRows[0]?.total || 0)) {
+    await query("ALTER TABLE institutions ADD COLUMN town VARCHAR(120) NULL");
   }
 
   const institutionCategoryRows = await query(
@@ -515,6 +755,21 @@ async function ensureUserPasswordPolicyColumns() {
   if (!Number(institutionLetterheadRows[0]?.total || 0)) {
     await query("ALTER TABLE institutions ADD COLUMN letterhead_file_path VARCHAR(255) NULL");
   }
+
+  const institutionWatermarkRows = await query(
+    `SELECT COUNT(*) total
+     FROM INFORMATION_SCHEMA.COLUMNS
+     WHERE TABLE_SCHEMA = DATABASE()
+       AND TABLE_NAME = 'institutions'
+       AND COLUMN_NAME = 'watermark_file_path'`
+  );
+  if (!Number(institutionWatermarkRows[0]?.total || 0)) {
+    await query("ALTER TABLE institutions ADD COLUMN watermark_file_path VARCHAR(255) NULL");
+  }
+  await query(
+    `UPDATE institutions SET watermark_file_path = NULL
+     WHERE watermark_file_path IS NOT NULL AND TRIM(watermark_file_path) <> ''`
+  ).catch(() => {});
 
   const admissionLetterTemplateTextRows = await query(
     `SELECT COUNT(*) total
@@ -593,6 +848,37 @@ async function ensureUserPasswordPolicyColumns() {
     await query("ALTER TABLE users ADD COLUMN status_reason TEXT NULL");
   }
 
+  const userMarksEntrySuspendedRows = await query(
+    `SELECT COUNT(*) total
+     FROM INFORMATION_SCHEMA.COLUMNS
+     WHERE TABLE_SCHEMA = DATABASE()
+       AND TABLE_NAME = 'users'
+       AND COLUMN_NAME = 'marks_entry_suspended'`
+  );
+  if (!Number(userMarksEntrySuspendedRows[0]?.total || 0)) {
+    await query("ALTER TABLE users ADD COLUMN marks_entry_suspended TINYINT(1) NOT NULL DEFAULT 0");
+  }
+  const userMarksEntrySuspendedAtRows = await query(
+    `SELECT COUNT(*) total
+     FROM INFORMATION_SCHEMA.COLUMNS
+     WHERE TABLE_SCHEMA = DATABASE()
+       AND TABLE_NAME = 'users'
+       AND COLUMN_NAME = 'marks_entry_suspended_at'`
+  );
+  if (!Number(userMarksEntrySuspendedAtRows[0]?.total || 0)) {
+    await query("ALTER TABLE users ADD COLUMN marks_entry_suspended_at DATETIME NULL");
+  }
+  const userMarksEntrySuspendedByRows = await query(
+    `SELECT COUNT(*) total
+     FROM INFORMATION_SCHEMA.COLUMNS
+     WHERE TABLE_SCHEMA = DATABASE()
+       AND TABLE_NAME = 'users'
+       AND COLUMN_NAME = 'marks_entry_suspended_by_user_id'`
+  );
+  if (!Number(userMarksEntrySuspendedByRows[0]?.total || 0)) {
+    await query("ALTER TABLE users ADD COLUMN marks_entry_suspended_by_user_id BIGINT NULL");
+  }
+
   const institutionSuspendedReasonRows = await query(
     `SELECT COUNT(*) total
      FROM INFORMATION_SCHEMA.COLUMNS
@@ -637,8 +923,43 @@ async function ensureUserPasswordPolicyColumns() {
        AND TABLE_NAME = 'users'
        AND COLUMN_NAME = 'suspended_reason'`
   );
-  if (!Number(userSuspendedReasonRows[0]?.total || 0)) {
+  let usersHasSuspendedReason = Number(userSuspendedReasonRows[0]?.total || 0) > 0;
+  if (!usersHasSuspendedReason) {
     await query("ALTER TABLE users ADD COLUMN suspended_reason TEXT NULL");
+    usersHasSuspendedReason = true;
+  }
+
+  const userSuspensionReasonRows = await query(
+    `SELECT COUNT(*) total
+     FROM INFORMATION_SCHEMA.COLUMNS
+     WHERE TABLE_SCHEMA = DATABASE()
+       AND TABLE_NAME = 'users'
+       AND COLUMN_NAME = 'suspension_reason'`
+  );
+  if (!Number(userSuspensionReasonRows[0]?.total || 0)) {
+    await query("ALTER TABLE users ADD COLUMN suspension_reason VARCHAR(255) NULL");
+    if (usersHasSuspendedReason) {
+      await query(
+        `UPDATE users
+         SET suspension_reason = NULLIF(TRIM(CAST(suspended_reason AS CHAR)), '')
+         WHERE suspension_reason IS NULL
+           AND suspended_reason IS NOT NULL
+           AND TRIM(CAST(suspended_reason AS CHAR)) <> ''`
+      ).catch(() => {});
+    }
+    // eslint-disable-next-line no-console
+    console.warn("[IIMS] Added users.suspension_reason (aligned with suspended_reason).");
+  }
+
+  const institutionSuspensionReasonRows = await query(
+    `SELECT COUNT(*) total
+     FROM INFORMATION_SCHEMA.COLUMNS
+     WHERE TABLE_SCHEMA = DATABASE()
+       AND TABLE_NAME = 'institutions'
+       AND COLUMN_NAME = 'suspension_reason'`
+  );
+  if (!Number(institutionSuspensionReasonRows[0]?.total || 0)) {
+    await query("ALTER TABLE institutions ADD COLUMN suspension_reason VARCHAR(255) NULL");
   }
 
   const moduleAccessRows = await query(
@@ -1074,7 +1395,9 @@ async function ensureUserPasswordPolicyColumns() {
     ["postal_code", "VARCHAR(20) NULL"],
     ["town", "VARCHAR(120) NULL"],
     ["has_medical_condition", "VARCHAR(10) NULL"],
-    ["medical_condition_notes", "TEXT NULL"]
+    ["medical_condition_notes", "TEXT NULL"],
+    ["learner_system_id", "VARCHAR(32) NULL"],
+    ["biometric_status", "VARCHAR(20) NULL DEFAULT 'none'"]
   ];
   for (const [colName, ddl] of learnerColMigrations) {
     // eslint-disable-next-line no-await-in-loop
@@ -1112,25 +1435,39 @@ async function ensureUserPasswordPolicyColumns() {
   }
 
   const learnerSerialDuplicateRows = await query(
-    `SELECT learner_serial_number
+    `SELECT institution_id, learner_serial_number
      FROM learners
      WHERE learner_serial_number IS NOT NULL
-     GROUP BY learner_serial_number
+     GROUP BY institution_id, learner_serial_number
      HAVING COUNT(*) > 1`
   );
   if (learnerSerialDuplicateRows.length) {
-    const allLearnersById = await query(
-      `SELECT id
-       FROM learners
-       ORDER BY id ASC`
+    const duplicateLearners = await query(
+      `SELECT l.id, l.institution_id, l.learner_serial_number
+       FROM learners l
+       INNER JOIN (
+         SELECT institution_id, learner_serial_number
+         FROM learners
+         WHERE learner_serial_number IS NOT NULL
+         GROUP BY institution_id, learner_serial_number
+         HAVING COUNT(*) > 1
+       ) d ON d.institution_id = l.institution_id
+         AND d.learner_serial_number = l.learner_serial_number
+       ORDER BY l.institution_id ASC, l.learner_serial_number ASC, l.id ASC`
     );
-    for (const row of allLearnersById) {
+    const keepIds = new Set();
+    for (const row of duplicateLearners) {
+      const key = `${row.institution_id}|${row.learner_serial_number}`;
+      if (!keepIds.has(key)) {
+        keepIds.add(key);
+        continue;
+      }
       // eslint-disable-next-line no-await-in-loop
       await query(
         `UPDATE learners
          SET learner_serial_number = ?
-         WHERE id = ?`,
-        [Number(row.id), Number(row.id)]
+         WHERE id = ? AND institution_id = ?`,
+        [Number(row.id), Number(row.id), Number(row.institution_id)]
       );
     }
   }
@@ -1142,8 +1479,20 @@ async function ensureUserPasswordPolicyColumns() {
        AND TABLE_NAME = 'learners'
        AND INDEX_NAME = 'unique_learner_serial_number'`
   );
-  if (!Number(learnerSerialIndexRows[0]?.total || 0)) {
-    await query("ALTER TABLE learners ADD UNIQUE KEY unique_learner_serial_number (learner_serial_number)");
+  const institutionSerialIndexRows = await query(
+    `SELECT COUNT(*) total
+     FROM INFORMATION_SCHEMA.STATISTICS
+     WHERE TABLE_SCHEMA = DATABASE()
+       AND TABLE_NAME = 'learners'
+       AND INDEX_NAME = 'unique_institution_learner_serial'`
+  );
+  if (Number(learnerSerialIndexRows[0]?.total || 0) > 0) {
+    await query("ALTER TABLE learners DROP INDEX unique_learner_serial_number");
+  }
+  if (!Number(institutionSerialIndexRows[0]?.total || 0)) {
+    await query(
+      "ALTER TABLE learners ADD UNIQUE KEY unique_institution_learner_serial (institution_id, learner_serial_number)"
+    );
   }
 
   const teacherEmploymentStatusRows = await query(
@@ -1222,6 +1571,20 @@ async function ensureUserPasswordPolicyColumns() {
     }
   }
 
+  for (const tableName of ["teacher_profiles", "non_teaching_staff_profiles"]) {
+    // eslint-disable-next-line no-await-in-loop
+    const userIdCol = await query(
+      `SELECT COUNT(*) total FROM INFORMATION_SCHEMA.COLUMNS
+       WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND COLUMN_NAME = 'user_id'`,
+      [tableName]
+    );
+    // eslint-disable-next-line no-await-in-loop
+    if (!Number(userIdCol[0]?.total || 0)) {
+      await query(`ALTER TABLE ${tableName} ADD COLUMN user_id BIGINT NULL`);
+      await query(`ALTER TABLE ${tableName} ADD INDEX idx_${tableName}_user (institution_id, user_id)`);
+    }
+  }
+
   await query(`
 CREATE TABLE IF NOT EXISTS service_provider_profiles (
   id BIGINT PRIMARY KEY AUTO_INCREMENT,
@@ -1230,6 +1593,10 @@ CREATE TABLE IF NOT EXISTS service_provider_profiles (
   company_name VARCHAR(255) NULL,
   id_number VARCHAR(120) NULL,
   service_rendered VARCHAR(255) NULL,
+  kra_pin VARCHAR(60) NULL,
+  bank_name VARCHAR(120) NULL,
+  bank_account VARCHAR(120) NULL,
+  provider_category VARCHAR(80) NULL,
   postal_address VARCHAR(255) NULL,
   town VARCHAR(120) NULL,
   postal_code VARCHAR(20) NULL,
@@ -1246,6 +1613,118 @@ CREATE TABLE IF NOT EXISTS service_provider_profiles (
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   INDEX idx_service_providers_institution (institution_id, full_name),
   CONSTRAINT fk_service_providers_institution FOREIGN KEY (institution_id) REFERENCES institutions(id)
+)`);
+
+  const spProfileCols = [
+    ["kra_pin", "VARCHAR(60) NULL"],
+    ["bank_name", "VARCHAR(120) NULL"],
+    ["bank_account", "VARCHAR(120) NULL"],
+    ["provider_category", "VARCHAR(80) NULL"]
+  ];
+  for (const [colName, ddl] of spProfileCols) {
+    const chk = await query(
+      `SELECT COUNT(*) total FROM INFORMATION_SCHEMA.COLUMNS
+       WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'service_provider_profiles' AND COLUMN_NAME = ?`,
+      [colName]
+    );
+    if (!Number(chk[0]?.total || 0)) {
+      await query(`ALTER TABLE service_provider_profiles ADD COLUMN ${colName} ${ddl}`);
+    }
+  }
+
+  await query(`
+CREATE TABLE IF NOT EXISTS teacher_class_assignments (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  institution_id BIGINT NOT NULL,
+  teacher_user_id BIGINT NOT NULL,
+  teacher_key VARCHAR(120) NULL,
+  teacher_name VARCHAR(255) NULL,
+  grade VARCHAR(60) NOT NULL,
+  stream VARCHAR(120) NULL,
+  learning_area VARCHAR(255) NULL,
+  lesson_type VARCHAR(30) NOT NULL DEFAULT 'Normal',
+  day_of_week VARCHAR(20) NULL,
+  slot_label VARCHAR(60) NULL,
+  start_time TIME NULL,
+  end_time TIME NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_tca_teacher (teacher_user_id, grade),
+  INDEX idx_tca_institution (institution_id),
+  INDEX idx_tca_type (institution_id, lesson_type),
+  CONSTRAINT fk_tca_institution FOREIGN KEY (institution_id) REFERENCES institutions(id)
+)`);
+
+  const tcaCols = [
+    ["teacher_key", "VARCHAR(120) NULL"],
+    ["teacher_name", "VARCHAR(255) NULL"],
+    ["lesson_type", "VARCHAR(30) NOT NULL DEFAULT 'Normal'"],
+    ["day_of_week", "VARCHAR(20) NULL"],
+    ["slot_label", "VARCHAR(60) NULL"],
+    ["start_time", "TIME NULL"],
+    ["end_time", "TIME NULL"]
+  ];
+  for (const [colName, ddl] of tcaCols) {
+    const chk = await query(
+      `SELECT COUNT(*) AS total FROM information_schema.COLUMNS
+       WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'teacher_class_assignments' AND COLUMN_NAME = ?`,
+      [colName]
+    );
+    if (!Number(chk[0]?.total || 0)) {
+      await query(`ALTER TABLE teacher_class_assignments ADD COLUMN ${colName} ${ddl}`);
+    }
+  }
+
+  await query(`
+CREATE TABLE IF NOT EXISTS institution_timetable_settings (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  institution_id BIGINT NOT NULL,
+  lesson_type VARCHAR(30) NOT NULL DEFAULT 'Normal',
+  day_start TIME NOT NULL DEFAULT '08:00:00',
+  day_end TIME NOT NULL DEFAULT '16:00:00',
+  slots_json JSON NULL,
+  breaks_json JSON NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_inst_timetable_type (institution_id, lesson_type),
+  INDEX idx_inst_timetable (institution_id),
+  CONSTRAINT fk_inst_timetable_settings FOREIGN KEY (institution_id) REFERENCES institutions(id)
+)`);
+
+  await query(`
+CREATE TABLE IF NOT EXISTS service_provider_tenders (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  institution_id BIGINT NOT NULL,
+  title VARCHAR(255) NOT NULL,
+  description TEXT NULL,
+  category VARCHAR(120) NULL,
+  budget DECIMAL(14,2) NULL,
+  closing_date DATE NULL,
+  status VARCHAR(40) NOT NULL DEFAULT 'draft',
+  published_at TIMESTAMP NULL,
+  created_by_user_id VARCHAR(100) NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_spt_institution_status (institution_id, status, closing_date),
+  CONSTRAINT fk_spt_institution FOREIGN KEY (institution_id) REFERENCES institutions(id)
+)`);
+
+  await query(`
+CREATE TABLE IF NOT EXISTS service_provider_tender_applications (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  tender_id BIGINT NOT NULL,
+  provider_id BIGINT NOT NULL,
+  company_name VARCHAR(255) NULL,
+  bid_amount DECIMAL(14,2) NULL,
+  documents_json JSON NULL,
+  status VARCHAR(40) NOT NULL DEFAULT 'draft',
+  submitted_at TIMESTAMP NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_spta_provider (provider_id, status),
+  INDEX idx_spta_tender (tender_id, status),
+  CONSTRAINT fk_spta_tender FOREIGN KEY (tender_id) REFERENCES service_provider_tenders(id),
+  CONSTRAINT fk_spta_provider FOREIGN KEY (provider_id) REFERENCES service_provider_profiles(id)
 )`);
 
   await query(`
@@ -1266,6 +1745,62 @@ CREATE TABLE IF NOT EXISTS bom_profiles (
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   INDEX idx_bom_institution (institution_id, full_name),
   CONSTRAINT fk_bom_profiles_institution FOREIGN KEY (institution_id) REFERENCES institutions(id)
+)`);
+
+  const bomProfileCols = [
+    ["position", "VARCHAR(120) NULL"]
+  ];
+  for (const [colName, ddl] of bomProfileCols) {
+    const chk = await query(
+      `SELECT COUNT(*) total FROM INFORMATION_SCHEMA.COLUMNS
+       WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'bom_profiles' AND COLUMN_NAME = ?`,
+      [colName]
+    );
+    if (!Number(chk[0]?.total || 0)) {
+      await query(`ALTER TABLE bom_profiles ADD COLUMN ${colName} ${ddl}`);
+    }
+  }
+
+  await query(`
+CREATE TABLE IF NOT EXISTS pa_profiles (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  institution_id BIGINT NOT NULL,
+  full_name VARCHAR(255) NOT NULL,
+  id_number VARCHAR(120) NULL,
+  position VARCHAR(120) NULL,
+  postal_address VARCHAR(255) NULL,
+  town VARCHAR(120) NULL,
+  postal_code VARCHAR(20) NULL,
+  phone_number VARCHAR(60) NULL,
+  email_address VARCHAR(255) NULL,
+  passport_photo_path VARCHAR(255) NULL,
+  employment_status VARCHAR(60) NOT NULL DEFAULT 'Active',
+  created_by_user_id VARCHAR(100) NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_pa_institution (institution_id, full_name),
+  CONSTRAINT fk_pa_profiles_institution FOREIGN KEY (institution_id) REFERENCES institutions(id)
+)`);
+
+  await query(`
+CREATE TABLE IF NOT EXISTS sponsor_profiles (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  institution_id BIGINT NOT NULL,
+  full_name VARCHAR(255) NOT NULL,
+  id_number VARCHAR(120) NULL,
+  organisation_name VARCHAR(255) NULL,
+  postal_address VARCHAR(255) NULL,
+  town VARCHAR(120) NULL,
+  postal_code VARCHAR(20) NULL,
+  phone_number VARCHAR(60) NULL,
+  email_address VARCHAR(255) NULL,
+  passport_photo_path VARCHAR(255) NULL,
+  employment_status VARCHAR(60) NOT NULL DEFAULT 'Active',
+  created_by_user_id VARCHAR(100) NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_sponsor_institution (institution_id, full_name),
+  CONSTRAINT fk_sponsor_profiles_institution FOREIGN KEY (institution_id) REFERENCES institutions(id)
 )`);
 
   await query(`
@@ -1310,6 +1845,70 @@ CREATE TABLE IF NOT EXISTS teacher_timetable (
 )`);
 
   await query(`
+CREATE TABLE IF NOT EXISTS staff_lesson_allocations (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  institution_id BIGINT NOT NULL,
+  lesson_type VARCHAR(60) NOT NULL DEFAULT 'Normal',
+  teacher_key VARCHAR(120) NOT NULL,
+  teacher_name VARCHAR(255) NULL,
+  teacher_profile_id BIGINT NULL,
+  grade VARCHAR(60) NULL,
+  stream VARCHAR(60) NULL,
+  learning_area VARCHAR(120) NULL,
+  day_of_week VARCHAR(20) NULL,
+  slot_label VARCHAR(60) NULL,
+  start_time VARCHAR(10) NULL,
+  end_time VARCHAR(10) NULL,
+  created_by_user_id VARCHAR(100) NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_staff_alloc_inst (institution_id, lesson_type, day_of_week),
+  INDEX idx_staff_alloc_teacher (institution_id, teacher_key),
+  CONSTRAINT fk_staff_alloc_institution FOREIGN KEY (institution_id) REFERENCES institutions(id)
+)`);
+
+  await query(`
+CREATE TABLE IF NOT EXISTS staff_timetable_settings (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  institution_id BIGINT NOT NULL,
+  lesson_type VARCHAR(60) NOT NULL DEFAULT 'Normal',
+  day_start VARCHAR(10) NULL,
+  day_end VARCHAR(10) NULL,
+  slots_json JSON NULL,
+  updated_by_user_id VARCHAR(100) NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_staff_tt_settings (institution_id, lesson_type),
+  CONSTRAINT fk_staff_tt_settings_institution FOREIGN KEY (institution_id) REFERENCES institutions(id)
+)`);
+
+  await query(`
+CREATE TABLE IF NOT EXISTS lesson_clock_events (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  institution_id BIGINT NOT NULL,
+  teacher_profile_id BIGINT NULL,
+  teacher_timetable_id BIGINT NULL,
+  grade VARCHAR(60) NULL,
+  stream VARCHAR(60) NULL,
+  learning_area VARCHAR(120) NULL,
+  day_of_week VARCHAR(20) NULL,
+  lesson_date DATE NOT NULL,
+  scheduled_start TIME NULL,
+  scheduled_end TIME NULL,
+  event_type ENUM('clock_in','clock_out') NOT NULL,
+  event_at DATETIME NOT NULL,
+  latitude DECIMAL(10,7) NULL,
+  longitude DECIMAL(10,7) NULL,
+  device_info VARCHAR(255) NULL,
+  recorded_by_user_id BIGINT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_lesson_clock_inst_date (institution_id, lesson_date),
+  INDEX idx_lesson_clock_teacher (teacher_profile_id, event_at),
+  INDEX idx_lesson_clock_timetable (teacher_timetable_id, lesson_date, event_type),
+  CONSTRAINT fk_lesson_clock_institution FOREIGN KEY (institution_id) REFERENCES institutions(id)
+)`);
+
+  await query(`
 CREATE TABLE IF NOT EXISTS learner_discipline_records (
   id BIGINT PRIMARY KEY AUTO_INCREMENT,
   institution_id BIGINT NOT NULL,
@@ -1327,6 +1926,24 @@ CREATE TABLE IF NOT EXISTS learner_discipline_records (
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   INDEX idx_discipline_institution (institution_id, grade, stream),
   CONSTRAINT fk_discipline_institution FOREIGN KEY (institution_id) REFERENCES institutions(id)
+)`);
+
+  await query(`
+CREATE TABLE IF NOT EXISTS learner_assignments (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  institution_id BIGINT NOT NULL,
+  learner_id BIGINT NOT NULL,
+  title VARCHAR(255) NOT NULL,
+  learning_area VARCHAR(150) NULL,
+  assigned_by_user_id BIGINT NULL,
+  status VARCHAR(40) NOT NULL DEFAULT 'assigned',
+  due_date DATE NULL,
+  completed_at DATETIME NULL,
+  notes TEXT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_learner_assignments_learner (learner_id, status, due_date),
+  CONSTRAINT fk_learner_assignments_institution FOREIGN KEY (institution_id) REFERENCES institutions(id)
 )`);
 
   // Idempotent column additions for rev44 HR leave workflow
@@ -1595,6 +2212,63 @@ CREATE TABLE IF NOT EXISTS exam_question_bank (
   }
 }
 
+function mapInstitutionLevelFromLegacyFields(row = {}) {
+  const raw = String(row.institution_type || row.category || "").trim().toUpperCase();
+  if (!raw) return "";
+  if (raw === "P" || raw === "CS" || raw === "PJ" || raw === "JS" || raw === "SS") return raw === "PJ" ? "CS" : raw;
+  if (raw.includes("PRIMARY") && raw.includes("JUNIOR")) return "CS";
+  if (raw.includes("COMPREHENSIVE")) return "CS";
+  if (raw.includes("JUNIOR") && raw.includes("SECONDARY")) return "JS";
+  if (raw.includes("SENIOR") && raw.includes("SECONDARY")) return "SS";
+  if (raw.includes("PRIMARY") || raw.includes("PRE")) return "P";
+  if (raw.includes("JUNIOR")) return "JS";
+  if (raw.includes("SENIOR")) return "SS";
+  return raw.length <= 3 ? raw : "";
+}
+
+async function ensureInstitutionLevelColumn() {
+  const columnRows = await query(
+    `SELECT COUNT(*) AS total
+     FROM INFORMATION_SCHEMA.COLUMNS
+     WHERE TABLE_SCHEMA = DATABASE()
+       AND TABLE_NAME = 'institutions'
+       AND COLUMN_NAME = 'institution_level'`
+  );
+  if (!Number(columnRows[0]?.total || 0)) {
+    await query(
+      "ALTER TABLE institutions ADD COLUMN institution_level VARCHAR(32) NULL DEFAULT NULL"
+    );
+    // eslint-disable-next-line no-console
+    console.warn("[IIMS] Added institutions.institution_level for portal scoping.");
+  }
+
+  const typeColumnRows = await query(
+    `SELECT COUNT(*) AS total
+     FROM INFORMATION_SCHEMA.COLUMNS
+     WHERE TABLE_SCHEMA = DATABASE()
+       AND TABLE_NAME = 'institutions'
+       AND COLUMN_NAME = 'institution_type'`
+  );
+  const hasInstitutionType = Number(typeColumnRows[0]?.total || 0) > 0;
+  const selectCols = hasInstitutionType
+    ? "id, institution_type, category, institution_level"
+    : "id, category, institution_level";
+  const rows = await query(
+    `SELECT ${selectCols}
+     FROM institutions
+     WHERE institution_level IS NULL OR TRIM(institution_level) = ''`
+  );
+  for (const row of rows) {
+    const mapped = mapInstitutionLevelFromLegacyFields(row);
+    if (!mapped) continue;
+    // eslint-disable-next-line no-await-in-loop
+    await query("UPDATE institutions SET institution_level = ? WHERE id = ? LIMIT 1", [
+      mapped,
+      row.id
+    ]);
+  }
+}
+
 async function ensureRev46FinalizeTables() {
   // rev46 (item 27): missing tables for AI logs, admission notifications,
   // admission comments, admission applicant accounts, parent directory cache,
@@ -1668,7 +2342,8 @@ CREATE TABLE IF NOT EXISTS admission_documents (
   await query(`
 CREATE TABLE IF NOT EXISTS admission_applicants (
   id BIGINT PRIMARY KEY AUTO_INCREMENT,
-  email VARCHAR(255) NOT NULL UNIQUE,
+  institution_id BIGINT NULL,
+  email VARCHAR(255) NOT NULL,
   password_hash VARCHAR(255) NOT NULL,
   full_name VARCHAR(255) NULL,
   phone VARCHAR(60) NULL,
@@ -1681,7 +2356,9 @@ CREATE TABLE IF NOT EXISTS admission_applicants (
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   INDEX idx_applicant_email_token (email, email_verification_token),
-  INDEX idx_applicant_reset (password_reset_token)
+  INDEX idx_applicant_reset (password_reset_token),
+  INDEX idx_admission_applicants_inst (institution_id),
+  UNIQUE KEY uq_admission_applicant_inst_email (institution_id, email)
 )`);
 
   // rev46 (approval gate): every action requires an approved module access grant
@@ -1821,18 +2498,555 @@ CREATE TABLE IF NOT EXISTS institution_templates (
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   INDEX idx_inst_templates (institution_id, template_kind, is_active)
 )`);
+
+  await query(`
+CREATE TABLE IF NOT EXISTS sms_log (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  recipient VARCHAR(40) NOT NULL,
+  message TEXT NOT NULL,
+  status VARCHAR(40) NOT NULL DEFAULT 'QUEUED',
+  provider VARCHAR(60) NULL,
+  provider_response JSON NULL,
+  error_message TEXT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  sent_at DATETIME NULL,
+  INDEX idx_sms_log_recipient (recipient, created_at),
+  INDEX idx_sms_log_status (status, created_at)
+)`);
+
+  await query(`
+CREATE TABLE IF NOT EXISTS system_config (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  config_key VARCHAR(120) NOT NULL,
+  config_value TEXT NULL,
+  category VARCHAR(60) NOT NULL DEFAULT 'general',
+  updated_by BIGINT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_system_config_key (config_key),
+  INDEX idx_system_config_category (category)
+)`);
+
+  await query(`
+CREATE TABLE IF NOT EXISTS document_templates (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  name VARCHAR(255) NOT NULL,
+  module_key VARCHAR(120) NOT NULL,
+  template_type VARCHAR(120) NOT NULL,
+  version INT NOT NULL DEFAULT 1,
+  file_path VARCHAR(500) NOT NULL,
+  mime_type VARCHAR(120) NOT NULL,
+  placeholders_json JSON NULL,
+  is_active TINYINT(1) NOT NULL DEFAULT 0,
+  uploaded_by BIGINT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  archived_at TIMESTAMP NULL,
+  INDEX idx_doc_templates_lookup (module_key, template_type, is_active),
+  INDEX idx_doc_templates_active (is_active, archived_at)
+)`);
+
+  await query(`
+CREATE TABLE IF NOT EXISTS document_template_versions (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  template_id BIGINT NOT NULL,
+  version INT NOT NULL,
+  file_path VARCHAR(500) NOT NULL,
+  mime_type VARCHAR(120) NULL,
+  placeholders_json JSON NULL,
+  snapshot_note VARCHAR(255) NULL,
+  created_by BIGINT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_doc_template_versions (template_id, created_at),
+  CONSTRAINT fk_doc_template_versions_template FOREIGN KEY (template_id) REFERENCES document_templates(id)
+)`);
+
+  await query(`
+CREATE TABLE IF NOT EXISTS template_audit_log (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  template_id BIGINT NULL,
+  institution_id BIGINT NULL,
+  action VARCHAR(80) NOT NULL,
+  actor_user_id BIGINT NULL,
+  details_json JSON NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_template_audit (template_id, created_at),
+  INDEX idx_template_audit_action (action, created_at),
+  INDEX idx_template_audit_inst (institution_id, created_at)
+)`);
+}
+
+async function ensureRev120EnterpriseTables() {
+  await query(`
+CREATE TABLE IF NOT EXISTS otp_verifications (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  phone VARCHAR(32) NOT NULL,
+  hashed_otp VARCHAR(255) NOT NULL,
+  expiry DATETIME NOT NULL,
+  verified TINYINT(1) NOT NULL DEFAULT 0,
+  attempt_count INT NOT NULL DEFAULT 0,
+  request_count INT NOT NULL DEFAULT 1,
+  ip_address VARCHAR(64) NULL,
+  purpose VARCHAR(32) NOT NULL DEFAULT 'login',
+  context_json JSON NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  used_at DATETIME NULL,
+  INDEX idx_otp_phone_purpose (phone, purpose, verified, expiry),
+  INDEX idx_otp_created (created_at),
+  INDEX idx_otp_ip (ip_address, created_at)
+)`).catch(() => {});
+
+  const indexStatements = [
+    "ALTER TABLE document_templates ADD INDEX idx_doc_tpl_module_active (module_key, template_type, is_active, archived_at)",
+    "ALTER TABLE sms_log ADD INDEX idx_sms_log_created (created_at, status)"
+  ];
+  for (const sql of indexStatements) {
+    // eslint-disable-next-line no-await-in-loop
+    await query(sql).catch(() => {});
+  }
+}
+
+async function ensurePerformanceIndexes() {
+  const indexStatements = [
+    "ALTER TABLE activity_logs ADD INDEX idx_activity_inst_created (institution_id, created_at)",
+    "ALTER TABLE activity_logs ADD INDEX idx_activity_inst_action_id (institution_id, action, id)",
+    "ALTER TABLE activity_logs ADD INDEX idx_activity_created_id (created_at, id)",
+    "ALTER TABLE learners ADD INDEX idx_learners_inst (institution_id)",
+    "ALTER TABLE learners ADD INDEX idx_learners_inst_grade_stream (institution_id, grade, stream)",
+    "ALTER TABLE learners ADD INDEX idx_learners_admission (institution_id, admission_number)",
+    "ALTER TABLE learners ADD INDEX idx_learners_upi (upi_number)",
+    "ALTER TABLE teacher_profiles ADD INDEX idx_teacher_inst (institution_id)",
+    "ALTER TABLE teacher_profiles ADD INDEX idx_teacher_inst_status (institution_id, status)",
+    "ALTER TABLE teacher_profiles ADD INDEX idx_teacher_tsc (tsc_number)",
+    "ALTER TABLE attendance_records ADD INDEX idx_attendance_inst_date (institution_id, attendance_date)",
+    "ALTER TABLE attendance_records ADD INDEX idx_attendance_learner_date (learner_id, attendance_date)",
+    "ALTER TABLE attendance_records ADD INDEX idx_att_class_date (institution_id, grade, stream, attendance_date)",
+    "ALTER TABLE exam_marks_records ADD INDEX idx_exam_marks_inst_batch (institution_id, batch_id)",
+    "ALTER TABLE exam_marks_records ADD INDEX idx_exam_marks_learner_batch (learner_id, batch_id)",
+    "ALTER TABLE exam_marks_records ADD INDEX idx_exam_marks_la_batch (institution_id, batch_id, learning_area)",
+    "ALTER TABLE exam_marks_records ADD INDEX idx_exam_marks_grade_batch (institution_id, batch_id, grade)",
+    "ALTER TABLE exam_marks_records ADD INDEX idx_exam_marks_entered_by (entered_by, batch_id)",
+    "ALTER TABLE exam_entry_authorizations ADD INDEX idx_exam_ea_inst_batch (institution_id, batch_id)",
+    "ALTER TABLE exam_entry_authorizations ADD INDEX idx_exam_ea_user_batch (user_id, batch_id)",
+    "ALTER TABLE exam_entry_authorizations ADD INDEX idx_exam_ea_window (institution_id, entry_start, entry_end)",
+    "ALTER TABLE exam_candidate_registrations ADD INDEX idx_exam_nom_batch_inst (batch_id, institution_id)",
+    "ALTER TABLE exam_candidate_registrations ADD INDEX idx_exam_nom_learner_batch (learner_id, batch_id)",
+    "ALTER TABLE exam_candidate_registrations ADD INDEX idx_exam_nom_grade (batch_id, grade, stream)",
+    "ALTER TABLE exam_batch_numbers ADD INDEX idx_exam_batch_inst (institution_id)",
+    "ALTER TABLE exam_batch_numbers ADD INDEX idx_exam_batch_inst_status (institution_id, status)",
+    "ALTER TABLE exam_moderation_batches ADD INDEX idx_exam_mod_inst_batch (institution_id, batch_id)",
+    "ALTER TABLE users ADD INDEX idx_users_inst_role (institution_id, role)",
+    "ALTER TABLE users ADD INDEX idx_users_username (username)",
+    "ALTER TABLE finance_fee_payments ADD INDEX idx_fee_payments_inst_date (institution_id, payment_date)",
+    "ALTER TABLE finance_fee_payments ADD INDEX idx_fee_payments_learner (learner_id, institution_id)",
+    "ALTER TABLE communication_messages ADD INDEX idx_comm_inst_status (institution_id, status)",
+    "ALTER TABLE online_admission_requests ADD INDEX idx_admission_inst_status (institution_id, status)",
+    "ALTER TABLE otp_verifications ADD INDEX idx_otp_user_expiry (user_id, expiry)",
+    "ALTER TABLE exam_candidate_registrations ADD INDEX idx_exam_reg_inst_batch_status (institution_id, batch_id, status)"
+  ];
+  for (const sql of indexStatements) {
+    // eslint-disable-next-line no-await-in-loop
+    await query(sql).catch(() => {});
+  }
+}
+
+async function ensureRev132Indexes() {
+  await query(`
+CREATE TABLE IF NOT EXISTS curriculum_content (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  institution_id BIGINT NULL,
+  grade VARCHAR(40) NOT NULL,
+  subject VARCHAR(120) NOT NULL,
+  strand VARCHAR(200) NULL,
+  sub_strand VARCHAR(200) NULL,
+  term VARCHAR(40) NULL,
+  file_path VARCHAR(500) NULL,
+  file_name VARCHAR(255) NULL,
+  version INT NOT NULL DEFAULT 1,
+  status ENUM('draft','published') NOT NULL DEFAULT 'draft',
+  created_by BIGINT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_curriculum_content_scope (institution_id, grade, subject, status),
+  INDEX idx_curriculum_content_status (status, updated_at)
+)`).catch(() => {});
+
+  const indexStatements = [
+    "ALTER TABLE online_admission_requests ADD INDEX idx_admission_pending (status, institution_id)",
+    "ALTER TABLE learners ADD INDEX idx_learners_inst_status (institution_id, status)",
+    "ALTER TABLE finance_fee_payments ADD INDEX idx_fee_payments_inst_date (institution_id, payment_date)",
+    "ALTER TABLE attendance_records ADD INDEX idx_attendance_inst_date (institution_id, attendance_date)"
+  ];
+  for (const sql of indexStatements) {
+    // eslint-disable-next-line no-await-in-loop
+    await query(sql).catch(() => {});
+  }
+}
+
+const DEFAULT_MISCONDUCT_OFFENCES = [
+  { code: "physical-fights", name: "Physical fights", severity: "major", sort: 1 },
+  { code: "bullying", name: "Bullying of other learners", severity: "major", sort: 2 },
+  { code: "stealing", name: "Stealing", severity: "major", sort: 3 },
+  { code: "truancy", name: "Playing truancy", severity: "moderate", sort: 4 },
+  { code: "exam-cheating", name: "Cheating in examinations", severity: "major", sort: 5 },
+  { code: "abuse-authority", name: "Abusing teachers or other persons in authority", severity: "critical", sort: 6 },
+  { code: "defiance", name: "Defiance of lawful instructions", severity: "moderate", sort: 7 },
+  { code: "drugs-substance", name: "Drug trafficking or substance abuse", severity: "critical", sort: 8 },
+  { code: "bom-indiscipline", name: "Conduct categorized as indiscipline by the Board of Management", severity: "major", sort: 9 },
+  { code: "unlawful-demo", name: "Unlawful demonstration", severity: "major", sort: 10 },
+  { code: "boycott-classes", name: "Boycott of classes", severity: "moderate", sort: 11 },
+  { code: "boycott-meals", name: "Boycott of meals", severity: "moderate", sort: 12 },
+  { code: "property-destruction", name: "Destruction of school property", severity: "major", sort: 13 },
+  { code: "invasion", name: "Invasion of other institutions, shopping centres or homesteads", severity: "critical", sort: 14 },
+  { code: "verbal-abuse", name: "Verbal abuse", severity: "moderate", sort: 15 },
+  { code: "prohibited-items", name: "Possession of prohibited items", severity: "moderate", sort: 16 }
+];
+
+async function seedDefaultMisconductOffences() {
+  for (const item of DEFAULT_MISCONDUCT_OFFENCES) {
+    // eslint-disable-next-line no-await-in-loop
+    const existing = await query(
+      `SELECT id FROM misconduct_offences WHERE institution_id IS NULL AND offence_code = ? LIMIT 1`,
+      [item.code]
+    );
+    if (existing.length) continue;
+    // eslint-disable-next-line no-await-in-loop
+    await query(
+      `INSERT INTO misconduct_offences (institution_id, offence_code, offence_name, severity, sort_order)
+       VALUES (NULL, ?, ?, ?, ?)`,
+      [item.code, item.name, item.severity, item.sort]
+    );
+  }
+}
+
+const { ensureAuditLogsTable, ensureExamWorkflowTables, ensureExamEnterpriseDepthTables } = require("./db/schemaGuards");
+
+async function ensureExaminationSerialColumn() {
+  const columnRows = await query(
+    `SELECT COUNT(*) AS total
+     FROM INFORMATION_SCHEMA.COLUMNS
+     WHERE TABLE_SCHEMA = DATABASE()
+       AND TABLE_NAME = 'academic_exams'
+       AND COLUMN_NAME = 'examination_serial'`
+  );
+  if (!Number(columnRows[0]?.total || 0)) {
+    await query(
+      "ALTER TABLE academic_exams ADD COLUMN examination_serial VARCHAR(80) NULL AFTER year"
+    ).catch(() => {});
+    // eslint-disable-next-line no-console
+    console.warn("[IIMS] Added academic_exams.examination_serial column.");
+  }
+}
+
+async function backfillExaminationSerials() {
+  const { buildExaminationSerial } = require("./utils/examinationSerial");
+  const rows = await query(
+    `SELECT e.id, e.institution_id, e.title, e.term, e.year, i.institution_code
+     FROM academic_exams e
+     INNER JOIN institutions i ON i.id = e.institution_id
+     WHERE e.examination_serial IS NULL OR TRIM(e.examination_serial) = ''
+     ORDER BY e.id ASC
+     LIMIT 5000`
+  ).catch(() => []);
+  if (!rows.length) return 0;
+  let updated = 0;
+  for (const row of rows) {
+    const title = String(row.title || "").trim();
+    const examSession = title.includes(" - ") ? title.split(" - ")[0].trim() : title || "EXM";
+    const serial = buildExaminationSerial({
+      institutionCode: row.institution_code,
+      year: row.year,
+      examSession,
+      term: row.term
+    });
+    // eslint-disable-next-line no-await-in-loop
+    const result = await query(
+      "UPDATE academic_exams SET examination_serial = ? WHERE id = ? AND (examination_serial IS NULL OR TRIM(examination_serial) = '')",
+      [serial, row.id]
+    ).catch(() => ({ affectedRows: 0 }));
+    if (result.affectedRows) updated += 1;
+  }
+  if (updated) {
+    // eslint-disable-next-line no-console
+    console.log(`[IIMS] Backfilled examination_serial on ${updated} exam(s).`);
+  }
+  return updated;
+}
+
+async function ensureDemoDataRegistryTable() {
+  await query(`
+CREATE TABLE IF NOT EXISTS demo_data_registry (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  institution_id BIGINT NULL,
+  entity_type VARCHAR(60) NOT NULL,
+  entity_id BIGINT NOT NULL,
+  label VARCHAR(160) NULL,
+  metadata_json JSON NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_demo_entity (entity_type, entity_id),
+  INDEX idx_demo_institution (institution_id)
+)`).catch(() => {});
+}
+
+async function ensureMisconductTrackTables() {
+  await query(`
+CREATE TABLE IF NOT EXISTS misconduct_offences (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  institution_id BIGINT NULL,
+  offence_code VARCHAR(80) NOT NULL,
+  offence_name VARCHAR(255) NOT NULL,
+  severity VARCHAR(40) NOT NULL DEFAULT 'moderate',
+  is_active TINYINT(1) NOT NULL DEFAULT 1,
+  sort_order INT NOT NULL DEFAULT 0,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_misconduct_offence_inst (institution_id, is_active),
+  UNIQUE KEY uq_misconduct_offence_code (institution_id, offence_code)
+)`).catch(() => {});
+
+  await query(`
+CREATE TABLE IF NOT EXISTS misconduct_incidents (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  institution_id BIGINT NOT NULL,
+  learner_id BIGINT NULL,
+  learner_name VARCHAR(255) NULL,
+  grade VARCHAR(60) NULL,
+  stream VARCHAR(60) NULL,
+  offence_id BIGINT NULL,
+  offence_name VARCHAR(255) NOT NULL,
+  incident_date DATE NOT NULL,
+  incident_time TIME NULL,
+  location VARCHAR(255) NULL,
+  report_method VARCHAR(160) NULL,
+  reported_to VARCHAR(255) NULL,
+  investigated TINYINT(1) NOT NULL DEFAULT 0,
+  investigation_outcome TEXT NULL,
+  action_taken TEXT NULL,
+  action_taken_by VARCHAR(255) NULL,
+  severity VARCHAR(40) NOT NULL DEFAULT 'moderate',
+  status VARCHAR(40) NOT NULL DEFAULT 'open',
+  recorded_by_user_id VARCHAR(100) NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_misconduct_incident_inst_grade (institution_id, grade, stream),
+  INDEX idx_misconduct_incident_learner (institution_id, learner_id),
+  INDEX idx_misconduct_incident_date (institution_id, incident_date),
+  CONSTRAINT fk_misconduct_incident_institution FOREIGN KEY (institution_id) REFERENCES institutions(id)
+)`).catch(() => {});
+
+  await seedDefaultMisconductOffences();
+}
+
+async function ensureRev121Indexes() {
+  const indexStatements = [
+    "ALTER TABLE document_templates ADD INDEX idx_doc_tpl_preview (id, version, updated_at)",
+    "ALTER TABLE otp_verifications ADD INDEX idx_otp_expiry_verified (expiry, verified)",
+    "ALTER TABLE activity_logs ADD INDEX idx_activity_created (created_at)",
+    "ALTER TABLE sms_log ADD INDEX idx_sms_log_status_created (status, created_at)"
+  ];
+  for (const sql of indexStatements) {
+    // eslint-disable-next-line no-await-in-loop
+    await query(sql).catch(() => {});
+  }
+}
+
+async function ensureRev119ProductionIndexes() {
+  const indexStatements = [
+    "ALTER TABLE activity_logs ADD INDEX idx_activity_action_created (action, created_at)",
+    "ALTER TABLE activity_logs ADD INDEX idx_activity_user_inst (institution_id, actor_user_id, created_at)",
+    "ALTER TABLE activity_logs ADD INDEX idx_activity_inst_id (institution_id, id)",
+    "ALTER TABLE users ADD INDEX idx_users_inst_active (institution_id, is_active, role)"
+  ];
+  for (const sql of indexStatements) {
+    // eslint-disable-next-line no-await-in-loop
+    await query(sql).catch(() => {});
+  }
+
+  await query(`
+CREATE TABLE IF NOT EXISTS security_incidents (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  institution_id BIGINT NOT NULL,
+  incident_code VARCHAR(60) NOT NULL,
+  incident_type VARCHAR(120) NOT NULL DEFAULT 'GENERAL',
+  severity VARCHAR(30) NOT NULL DEFAULT 'MEDIUM',
+  status VARCHAR(30) NOT NULL DEFAULT 'OPEN',
+  title VARCHAR(255) NOT NULL,
+  description TEXT NOT NULL,
+  source_channel VARCHAR(80) NULL,
+  details_json JSON NULL,
+  detected_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  acknowledged_at DATETIME NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_security_incidents_status (status, severity, detected_at)
+)`).catch(() => {});
+}
+
+function applySmsEnvAliases() {
+  if (!String(process.env.AT_API_KEY || "").trim() && String(process.env.AFRICASTALKING_API_KEY || "").trim()) {
+    process.env.AT_API_KEY = String(process.env.AFRICASTALKING_API_KEY).trim();
+  }
+  if (!String(process.env.AT_USERNAME || "").trim() && String(process.env.AFRICASTALKING_USERNAME || "").trim()) {
+    process.env.AT_USERNAME = String(process.env.AFRICASTALKING_USERNAME).trim();
+  }
+  if (truthyEnv(process.env.AFRICASTALKING_SANDBOX, false)) {
+    process.env.AT_USERNAME = "sandbox";
+  }
+}
+
+function ensureSmsProviderConfig() {
+  const { applySmsEnvNormalization } = require("./services/smsEnvConfig");
+  applySmsEnvAliases();
+  applySmsEnvNormalization();
+  const { validateStartupCredentials, refreshSmsStartupState } = require("./services/smsService");
+  refreshSmsStartupState();
+  const status = validateStartupCredentials();
+  for (const err of status.errors || []) {
+    // eslint-disable-next-line no-console
+    console.error(`[IIMS] SMS startup error: ${err}`);
+  }
+  for (const warning of status.warnings || []) {
+    if (!(status.errors || []).includes(warning)) {
+      // eslint-disable-next-line no-console
+      console.warn(`[IIMS] ${warning}`);
+    }
+  }
+  if (status.ready) {
+    // eslint-disable-next-line no-console
+    console.log(
+      `[IIMS] SMS provider ready (${status.sandbox ? "sandbox" : "live"}): Africa's Talking via ${status.provider}`
+    );
+  } else if (!status.initialized) {
+    // eslint-disable-next-line no-console
+    console.error("[IIMS] SMS service NOT initialized — fix AT_USERNAME, AT_API_KEY, AT_SENDER_ID in .env");
+  }
+  return status;
+}
+
+function ensureEmailProviderConfig() {
+  const { smtpReady, sendgridReady, emailChannelReady, resolveEmailFromConfig } = require("./services/otpService");
+  if (emailChannelReady()) {
+    const fromCfg = resolveEmailFromConfig();
+    const via = smtpReady() ? "SMTP" : "SendGrid";
+    // eslint-disable-next-line no-console
+    console.log(`[IIMS] Email provider ready (${via}); From=${fromCfg.address}`);
+    return { ready: true, via };
+  }
+  // eslint-disable-next-line no-console
+  console.warn(
+    "[IIMS] Email OTP disabled: set SMTP_HOST + SMTP_USER + SMTP_PASS (support@theimis.com on Hostinger) or SENDGRID_* in .env"
+  );
+  return { ready: false };
 }
 
 async function start() {
   ensureJwtSecretConfig();
+  ensureSmsProviderConfig();
+  ensureEmailProviderConfig();
+  const redisService = require("./services/redisService");
+  const smsService = require("./services/smsService");
+  await redisService.initRedis();
   await query("SELECT 1");
   await ensureUserPasswordPolicyColumns();
+  await ensureInstitutionLevelColumn();
   const defaultInstitutionId = await ensureDefaultInstitutionAndAdmin();
   await ensureSystemDeveloperAccount(defaultInstitutionId);
+  const institutions = await query("SELECT id FROM institutions ORDER BY id ASC");
+  for (const row of institutions) {
+    // eslint-disable-next-line no-await-in-loop
+    const seedResult = await seedJssCoreCurriculumForInstitution(row.id);
+    if (!seedResult.skipped && seedResult.insertedMappings) {
+      // eslint-disable-next-line no-console
+      console.log(
+        `[IIMS] JSS curriculum seed: institution ${row.id} — ${seedResult.insertedMappings} mappings, ${seedResult.insertedCurriculumEntries} entries.`
+      );
+    }
+  }
+  seedPretechKjseaBankForAllInstitutions()
+    .then((count) => {
+      if (count > 0) {
+        // eslint-disable-next-line no-console
+        console.log(`[IIMS] KJSEA Pre-Technical question bank: ${count} new item(s) seeded across institutions.`);
+      }
+    })
+    .catch((err) => {
+      // eslint-disable-next-line no-console
+      console.warn("[IIMS] KJSEA Pre-Technical bank seed skipped:", err.message);
+    });
+  await purgeLegacyAdministratorAccounts();
+  await normalizePrincipalHoi2UserRoles();
   await seedLegacyAdministratorModuleRightsIfRequested();
   await seedInstitutionExaminationStackIfRequested();
   await seedTeacherExaminationStackIfRequested();
+  try {
+    const { ensureModuleAccessOverrideUniqueIndex } = require("./services/moduleAccessBulkService");
+    await ensureModuleAccessOverrideUniqueIndex();
+  } catch (err) {
+    // eslint-disable-next-line no-console
+    console.warn("[IIMS] module access index migration skipped:", err.message);
+  }
+  if (typeof app.runStartupMaintenance === "function") {
+    await app.runStartupMaintenance();
+  }
   await ensureRev46FinalizeTables();
+  await ensureRev119ProductionIndexes();
+  await ensureRev120EnterpriseTables();
+  await ensureRev121Indexes();
+  await ensureRev132Indexes();
+  try {
+    const { applyTenantIsolationSchema } = require("../scripts/apply-tenant-isolation-schema");
+    await applyTenantIsolationSchema(query);
+  } catch (err) {
+    // eslint-disable-next-line no-console
+    console.warn("[IIMS] tenant isolation schema migration skipped:", err.message);
+  }
+  await ensurePerformanceIndexes();
+  await ensureAuditLogsTable();
+  await ensureExamWorkflowTables();
+  await ensureExamEnterpriseDepthTables();
+  await ensureExaminationSerialColumn();
+  await backfillExaminationSerials();
+  await ensureDemoDataRegistryTable();
+  await ensureMisconductTrackTables();
+
+  const { ensureLeaveRecoveryTables } = require("./services/leaveRecoveryService");
+  await ensureLeaveRecoveryTables().catch((err) => {
+    // eslint-disable-next-line no-console
+    console.warn("[IIMS] leave recovery schema migration skipped:", err.message);
+  });
+
+  const { ensureLatcTables } = require("./services/lessonAttendanceComplianceService");
+  await ensureLatcTables(query).catch((err) => {
+    // eslint-disable-next-line no-console
+    console.warn("[IIMS] lesson attendance compliance schema migration skipped:", err.message);
+  });
+
+  const { seedDefaultsIfEmpty: seedSystemConfigDefaults } = require("./services/systemConfigService");
+  const { seedAllTemplateSamples, refreshExamLayoutTemplateFiles } = require("./services/documentTemplateService");
+  await seedSystemConfigDefaults().catch((err) => {
+    // eslint-disable-next-line no-console
+    console.warn("[IIMS] system_config seed skipped:", err.message);
+  });
+  const sampleSeed = await seedAllTemplateSamples().catch((err) => {
+    // eslint-disable-next-line no-console
+    console.warn("[IIMS] template catalog seed skipped:", err.message);
+    return { seeded: 0 };
+  });
+  try {
+    const { writeStaticTemplates } = require("./services/examPaperDesignService");
+    writeStaticTemplates();
+    const refreshed = await refreshExamLayoutTemplateFiles().catch(() => 0);
+    if (refreshed) {
+      // eslint-disable-next-line no-console
+      console.log(`[IIMS] Refreshed ${refreshed} exam layout template file(s).`);
+    }
+  } catch (err) {
+    // eslint-disable-next-line no-console
+    console.warn("[IIMS] exam design static templates skipped:", err.message);
+  }
+  if (sampleSeed?.seeded) {
+    // eslint-disable-next-line no-console
+    console.log(`[IIMS] Seeded ${sampleSeed.seeded} template sample(s) (exam: ${sampleSeed.exam_layouts || 0}, catalog: ${sampleSeed.catalog || 0}).`);
+  }
 
   let boundPort = PORT;
   let server = null;
@@ -1840,11 +3054,12 @@ async function start() {
     const candidatePort = PORT + attempt;
     // eslint-disable-next-line no-await-in-loop
     const listenResult = await new Promise((resolve) => {
-      const instance = app.listen(candidatePort);
+      const instance = app.listen(candidatePort, HOST);
       instance.once("listening", () => resolve({ ok: true, server: instance, port: candidatePort }));
       instance.once("error", (error) => {
-        if (error && error.code === "EADDRINUSE") {
-          return resolve({ ok: false, retry: true, port: candidatePort });
+        const retryable = error && ["EADDRINUSE", "EACCES", "EADDRNOTAVAIL"].includes(error.code);
+        if (retryable) {
+          return resolve({ ok: false, retry: true, port: candidatePort, error });
         }
         return resolve({ ok: false, retry: false, error });
       });
@@ -1857,30 +3072,40 @@ async function start() {
     }
     if (listenResult.retry) {
       if (!IIMS_ALLOW_PORT_FALLBACK) {
+        const holderPids = getPortHolderPids(listenResult.port);
+        const pidLine = holderPids.length
+          ? `  Holding PID(s): ${holderPids.join(", ")}  →  taskkill /F /PID ${holderPids[0]}`
+          : `  Find PID: netstat -ano | findstr :${listenResult.port}`;
+        const isAccessDenied = listenResult.error?.code === "EACCES";
+        const blockedLine = isAccessDenied
+          ? `
+  Windows blocked binding to :${listenResult.port} (EACCES — often Hyper-V / WSL reserved ports).
+  In .env set:  PORT=5080
+                IIMS_PORT_FALLBACK=1
+  Then run: npm start
+  Check reserved ranges (Admin PowerShell): netsh interface ipv4 show excludedportrange protocol=tcp
+`
+          : "";
         const msg = `
 ================================================================================
-  IIMS: STOP — PORT ${listenResult.port} IS ALREADY IN USE
+  IIMS: STOP — CANNOT LISTEN ON PORT ${listenResult.port}${isAccessDenied ? " (PERMISSION DENIED)" : " (IN USE)"}
 ================================================================================
-  A second Node process would hide this problem:
+${blockedLine}
+${pidLine}
 
-    • Terminal A might bind :5002 (older files in memory — old dashboard/login).
-    • Terminal B grabs :5003 (new Git pull looks "ignored" if the browser/bookmark stays on :5002).
+  Quick fix (kills listener on :${listenResult.port}, then starts once):
 
-  THERE IS NO separate "backend" folder missing on disk: this repo is ONE app.
-  Server code lives in ./src and static UI in ./public (same folder you opened in VS Code).
+    npm run restart
 
-  WINDOWS PowerShell — free the port then start ONCE:
+  Or enable next free port in .env:  IIMS_PORT_FALLBACK=1
+
+  Manual — free the port then start ONCE:
 
     Get-Process node -ErrorAction SilentlyContinue | Stop-Process -Force
-    cd "$env:USERPROFILE\\Desktop\\BASIC EDUCATION"
     npm start
 
-  Open ONLY the exact URL printed below in the NEXT successful run (often http://localhost:5002/).
-
-  OPTIONAL (not recommended for daily work — allows old multi-port hopping):
-
-    $env:IIMS_PORT_FALLBACK = "1"
-    npm start
+  Open ONLY http://localhost:${listenResult.port}/ after a successful start.
+  Check: http://localhost:${listenResult.port}/api/build-info
 
 ================================================================================
 `;
@@ -1888,8 +3113,12 @@ async function start() {
         console.error(msg);
         process.exit(1);
       }
+      const reason =
+        listenResult.error?.code === "EACCES"
+          ? "blocked by Windows (EACCES)"
+          : "in use";
       // eslint-disable-next-line no-console
-      console.warn(`[IIMS] Port ${listenResult.port} is in use. Trying next port (IIMS_PORT_FALLBACK enabled)...`);
+      console.warn(`[IIMS] Port ${listenResult.port} ${reason}. Trying next port (IIMS_PORT_FALLBACK enabled)...`);
       continue;
     }
     throw listenResult.error;
@@ -1904,6 +3133,27 @@ async function start() {
   const cwd = process.cwd();
   const idxFp = readPublicIndexFingerprint();
   const dashFp = readPublicDashboardFingerprint();
+  const lanUrls = (() => {
+    try {
+      const nets = require("os").networkInterfaces();
+      const urls = [];
+      Object.values(nets).forEach((ifaces) => {
+        (ifaces || []).forEach((iface) => {
+          if (iface && iface.family === "IPv4" && !iface.internal) {
+            urls.push(`http://${iface.address}:${boundPort}`);
+          }
+        });
+      });
+      return urls;
+    } catch (_e) {
+      return [];
+    }
+  })();
+  const lanLine = lanUrls.length
+    ? `
+  On phone/tablet (same Wi-Fi): ${lanUrls.join("  |  ")}
+      (Use this LAN address on the phone — NOT "localhost". Allow Node.js through Windows Firewall if blocked.)`
+    : "";
   const portShiftNote =
     boundPort !== PORT
       ? `
@@ -1916,7 +3166,7 @@ async function start() {
 ================================================================================
   IIMS SERVER STARTED
   Folder (cwd): ${cwd}
-  URL:          http://localhost:${boundPort}
+  URL:          http://localhost:${boundPort}${lanLine}
   Release:      ${IIMS_BUILD_STAMP}
   Index UX:     STEP1_IDX_REV=${idxFp.step1_index_rev ?? "?"}, styles.css?v=${idxFp.styles_css_query_v ?? "?"}
   Dashboard UX: ${dashFp.dash_bundle_id ?? "?"} • dashboard.js?v=${dashFp.dashboard_js_query_v ?? "?"} • styles?v=${dashFp.dashboard_styles_css_query_v ?? "?"}
@@ -1926,6 +3176,147 @@ async function start() {
 ${portShiftNote}================================================================================`;
   // eslint-disable-next-line no-console
   console.log(banner);
+  startBackupScheduler();
+  const { startSelfHealingScheduler } = require("./services/selfHealingService");
+  startSelfHealingScheduler();
+  try {
+    const { ensureSoftDeleteColumns } = require("./services/softDeleteService");
+    ensureSoftDeleteColumns().catch((err) => {
+      // eslint-disable-next-line no-console
+      console.warn("[soft-delete] column ensure skipped:", err?.message || err);
+    });
+  } catch (softDeleteErr) {
+    // eslint-disable-next-line no-console
+    console.warn("[soft-delete] service unavailable:", softDeleteErr.message);
+  }
+  try {
+    const { startSecurityScanScheduler } = require("./services/securityScanService");
+    const forensicService = require("./services/securityForensicService");
+    forensicService.ensureForensicTable().catch(() => {});
+    startSecurityScanScheduler(app);
+  } catch (scanErr) {
+    // eslint-disable-next-line no-console
+    console.warn("[security-scan] scheduler not started:", scanErr.message);
+  }
+  const { startEnterpriseCleanupScheduler } = require("./services/enterpriseCleanupService");
+  startEnterpriseCleanupScheduler();
+  startLearnerAutoPromotionScheduler();
+  try {
+    const { startLessonReminderScheduler } = require("./services/lessonReminderService");
+    startLessonReminderScheduler(query);
+  } catch (lessonReminderSchedulerErr) {
+    // eslint-disable-next-line no-console
+    console.warn("[lesson-reminder] scheduler not started:", lessonReminderSchedulerErr.message);
+  }
+  try {
+    const { startMarksEntryDeadlineReminderScheduler } = require("./services/examWorkflowPipelineService");
+    startMarksEntryDeadlineReminderScheduler(query);
+  } catch (marksDeadlineSchedulerErr) {
+    // eslint-disable-next-line no-console
+    console.warn("[marks-entry-deadline] scheduler not started:", marksDeadlineSchedulerErr.message);
+  }
+  smsService.startRedisSmsWorker();
+  try {
+    const { startCommsWorker } = require("./services/comms/commsWorker");
+    startCommsWorker(query, Number(process.env.COMMS_WORKER_INTERVAL_MS || 3000));
+  } catch (commsWorkerErr) {
+    // eslint-disable-next-line no-console
+    console.warn("[comms_worker] not started:", commsWorkerErr.message);
+  }
+  try {
+    const { startCsgWorker } = require("./services/csg/csgWorker");
+    startCsgWorker(query, Number(process.env.CSG_WORKER_INTERVAL_MS || 2500));
+  } catch (csgWorkerErr) {
+    // eslint-disable-next-line no-console
+    console.warn("[csg_worker] not started:", csgWorkerErr.message);
+  }
+  try {
+    const { startCsgDeviceSync } = require("./services/csg/csgDeviceSyncService");
+    startCsgDeviceSync(query, Number(process.env.CSG_DEVICE_SYNC_MS || 30000));
+  } catch (csgSyncErr) {
+    // eslint-disable-next-line no-console
+    console.warn("[csg_device_sync] not started:", csgSyncErr.message);
+  }
+  const { startThreatMonitorScheduler } = require("./services/threatMonitorService");
+  startThreatMonitorScheduler();
+  setupGracefulShutdown(server, redisService, smsService);
+  keepProcessAlive();
+}
+
+function keepProcessAlive() {
+  process.on("uncaughtException", (err) => {
+    // eslint-disable-next-line no-console
+    console.error("[IIMS] uncaughtException (server kept running):", err?.stack || err);
+  });
+  process.on("unhandledRejection", (reason) => {
+    // eslint-disable-next-line no-console
+    console.error("[IIMS] unhandledRejection (server kept running):", reason);
+  });
+  if (process.stdin && typeof process.stdin.resume === "function") {
+    process.stdin.resume();
+  }
+}
+
+function setupGracefulShutdown(httpServer, redisService, smsService) {
+  let shuttingDown = false;
+  const shutdown = async (signal) => {
+    if (shuttingDown) return;
+    shuttingDown = true;
+    // eslint-disable-next-line no-console
+    console.log(`[IIMS] ${signal} received — shutting down gracefully…`);
+    try {
+      const { stopBackupScheduler } = require("./services/backupService");
+      stopBackupScheduler();
+    } catch (_) {
+      /* ignore */
+    }
+    if (typeof smsService?.stopRedisSmsWorker === "function") {
+      smsService.stopRedisSmsWorker();
+    }
+    try {
+      const { stopCommsWorker } = require("./services/comms/commsWorker");
+      stopCommsWorker();
+    } catch (_) {
+      /* ignore */
+    }
+    try {
+      const { stopCsgWorker } = require("./services/csg/csgWorker");
+      stopCsgWorker();
+    } catch (_) {
+      /* ignore */
+    }
+    try {
+      const { stopCsgDeviceSync } = require("./services/csg/csgDeviceSyncService");
+      stopCsgDeviceSync();
+    } catch (_) {
+      /* ignore */
+    }
+    const forceExitTimer = setTimeout(() => {
+      // eslint-disable-next-line no-console
+      console.error("[IIMS] Forced shutdown after timeout — active handles may still be open.");
+      process.exit(1);
+    }, 30000);
+    forceExitTimer.unref();
+    httpServer.close(async () => {
+      try {
+        await redisService.close();
+      } catch (_) {
+        /* ignore */
+      }
+      try {
+        const { pool } = require("./config/db");
+        if (pool && typeof pool.end === "function") await pool.end();
+      } catch (_) {
+        /* ignore */
+      }
+      clearTimeout(forceExitTimer);
+      // eslint-disable-next-line no-console
+      console.log("[IIMS] Server closed.");
+      process.exit(0);
+    });
+  };
+  process.on("SIGTERM", () => shutdown("SIGTERM"));
+  process.on("SIGINT", () => shutdown("SIGINT"));
 }
 
 start().catch((error) => {

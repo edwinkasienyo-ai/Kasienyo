@@ -1,0 +1,135 @@
+/* IMIS SEO Discoverability rev305 — enterprise compact layout */
+
+.imis-seo-hub .imis-seo-section {
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px dashed rgba(15, 56, 96, 0.16);
+}
+
+.imis-seo-section__title {
+  margin: 0 0 0.45rem;
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f3860;
+}
+
+.imis-seo-kpi-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.imis-seo-kpi {
+  flex: 1 1 120px;
+  min-width: 100px;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid rgba(15, 56, 96, 0.14);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.imis-seo-kpi__label {
+  font-size: 11px;
+  color: #64748b;
+  margin-bottom: 0.15rem;
+}
+
+.imis-seo-kpi__value {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0f3860;
+}
+
+.imis-seo-bar {
+  height: 8px;
+  background: rgba(15, 56, 96, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 0.25rem;
+}
+
+.imis-seo-bar__fill {
+  height: 100%;
+  background: linear-gradient(90deg, #20b875, #c9a227);
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.imis-seo-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.35rem;
+}
+
+.imis-seo-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid rgba(15, 56, 96, 0.2);
+  border-radius: 6px;
+  background: #fff;
+  color: #0f3860;
+  cursor: pointer;
+}
+
+.imis-seo-btn:hover {
+  background: rgba(201, 162, 39, 0.12);
+  border-color: rgba(201, 162, 39, 0.55);
+}
+
+.imis-seo-btn--primary {
+  background: #0f3860;
+  color: #fff;
+  border-color: #0f3860;
+}
+
+.imis-seo-detail {
+  font-size: 12px;
+  color: #475569;
+  margin: 0.25rem 0;
+}
+
+.imis-seo-check {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 12px;
+  margin: 0.15rem 0;
+}
+
+.imis-seo-check--ok { color: #15803d; }
+.imis-seo-check--warn { color: #b45309; }
+.imis-seo-check--fail { color: #b91c1c; }
+
+.imis-seo-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 0.65rem;
+}
+
+.imis-seo-panel {
+  border: 1px solid rgba(15, 56, 96, 0.12);
+  border-radius: 8px;
+  padding: 0.55rem 0.65rem;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.imis-seo-list {
+  max-height: 200px;
+  overflow-y: auto;
+  font-size: 11px;
+  font-family: ui-monospace, monospace;
+}
+
+.imis-seo-placeholder {
+  padding: 0.65rem;
+  border: 1px dashed rgba(15, 56, 96, 0.2);
+  border-radius: 8px;
+  font-size: 12px;
+  color: #64748b;
+}

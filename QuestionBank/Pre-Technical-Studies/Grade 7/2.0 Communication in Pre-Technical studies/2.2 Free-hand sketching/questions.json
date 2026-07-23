@@ -1,0 +1,1242 @@
+{
+  "grade": "Grade 7",
+  "strand": "2.0 Communication in Pre-Technical studies",
+  "sub_strand": "2.2 Free-hand sketching",
+  "learning_area": "Pre-Technical Studies",
+  "section_a_count": 80,
+  "section_b_count": 45,
+  "section_a": [
+    {
+      "number": 1,
+      "stem": "Which free-hand sketch type shows isometric view characteristics?",
+      "options": [
+        "Pictorial",
+        "Perspective",
+        "Isometric",
+        "Oblique"
+      ],
+      "correct": "Isometric",
+      "answer_letter": "C"
+    },
+    {
+      "number": 2,
+      "stem": "Which free-hand sketch type shows oblique view characteristics?",
+      "options": [
+        "Perspective",
+        "Oblique",
+        "Isometric",
+        "Pictorial"
+      ],
+      "correct": "Oblique",
+      "answer_letter": "B"
+    },
+    {
+      "number": 3,
+      "stem": "Which free-hand sketch type shows perspective view characteristics?",
+      "options": [
+        "Perspective",
+        "Pictorial",
+        "Oblique",
+        "Isometric"
+      ],
+      "correct": "Perspective",
+      "answer_letter": "A"
+    },
+    {
+      "number": 4,
+      "stem": "Which free-hand sketch type shows pictorial view characteristics?",
+      "options": [
+        "Oblique",
+        "Isometric",
+        "Pictorial",
+        "Perspective"
+      ],
+      "correct": "Pictorial",
+      "answer_letter": "C"
+    },
+    {
+      "number": 5,
+      "stem": "Free-hand sketching is important because it:",
+      "options": [
+        "Is only for decoration",
+        "Allows quick visual ideas before formal drawing",
+        "Replaces all measurements forever",
+        "Eliminates the need for safety"
+      ],
+      "correct": "Allows quick visual ideas before formal drawing",
+      "answer_letter": "B"
+    },
+    {
+      "number": 6,
+      "stem": "When sketching a box, which view shows length and width on a flat face?",
+      "options": [
+        "Front view",
+        "Top view only in all cases",
+        "Hidden view only",
+        "No view needed"
+      ],
+      "correct": "Front view",
+      "answer_letter": "A"
+    },
+    {
+      "number": 7,
+      "stem": "Which free-hand sketch type shows isometric view characteristics?",
+      "options": [
+        "Perspective",
+        "Oblique",
+        "Isometric",
+        "Pictorial"
+      ],
+      "correct": "Isometric",
+      "answer_letter": "C"
+    },
+    {
+      "number": 8,
+      "stem": "Which free-hand sketch type shows oblique view characteristics?",
+      "options": [
+        "Isometric",
+        "Pictorial",
+        "Oblique",
+        "Perspective"
+      ],
+      "correct": "Oblique",
+      "answer_letter": "C"
+    },
+    {
+      "number": 9,
+      "stem": "Which free-hand sketch type shows perspective view characteristics?",
+      "options": [
+        "Isometric",
+        "Pictorial",
+        "Perspective",
+        "Oblique"
+      ],
+      "correct": "Perspective",
+      "answer_letter": "C"
+    },
+    {
+      "number": 10,
+      "stem": "Which free-hand sketch type shows pictorial view characteristics?",
+      "options": [
+        "Isometric",
+        "Pictorial",
+        "Oblique",
+        "Perspective"
+      ],
+      "correct": "Pictorial",
+      "answer_letter": "B"
+    },
+    {
+      "number": 11,
+      "stem": "In Pre-Technical Studies, free-hand sketching is important because it:",
+      "options": [
+        "Eliminates the need for safety",
+        "Allows quick visual ideas before formal drawing",
+        "Is only for decoration",
+        "Replaces all measurements forever"
+      ],
+      "correct": "Allows quick visual ideas before formal drawing",
+      "answer_letter": "B"
+    },
+    {
+      "number": 12,
+      "stem": "In Pre-Technical Studies, when sketching a box, which view shows length and width on a flat face?",
+      "options": [
+        "Top view only in all cases",
+        "Hidden view only",
+        "Front view",
+        "No view needed"
+      ],
+      "correct": "Front view",
+      "answer_letter": "C"
+    },
+    {
+      "number": 13,
+      "stem": "Which free-hand sketch type shows isometric view characteristics?",
+      "options": [
+        "Pictorial",
+        "Isometric",
+        "Perspective",
+        "Oblique"
+      ],
+      "correct": "Isometric",
+      "answer_letter": "B"
+    },
+    {
+      "number": 14,
+      "stem": "Which free-hand sketch type shows isometric view characteristics — which option is LEAST appropriate?",
+      "options": [
+        "Isometric",
+        "Pictorial",
+        "Oblique",
+        "Perspective"
+      ],
+      "correct": "Oblique",
+      "answer_letter": "C"
+    },
+    {
+      "number": 15,
+      "stem": "Which free-hand sketch type shows oblique view characteristics?",
+      "options": [
+        "Perspective",
+        "Oblique",
+        "Pictorial",
+        "Isometric"
+      ],
+      "correct": "Oblique",
+      "answer_letter": "B"
+    },
+    {
+      "number": 16,
+      "stem": "Which free-hand sketch type shows oblique view characteristics — which option is LEAST appropriate?",
+      "options": [
+        "Perspective",
+        "Pictorial",
+        "Isometric",
+        "Oblique"
+      ],
+      "correct": "Perspective",
+      "answer_letter": "A"
+    },
+    {
+      "number": 17,
+      "stem": "Which free-hand sketch type shows perspective view characteristics?",
+      "options": [
+        "Oblique",
+        "Perspective",
+        "Pictorial",
+        "Isometric"
+      ],
+      "correct": "Perspective",
+      "answer_letter": "B"
+    },
+    {
+      "number": 18,
+      "stem": "Which free-hand sketch type shows perspective view characteristics — which option is LEAST appropriate?",
+      "options": [
+        "Oblique",
+        "Pictorial",
+        "Perspective",
+        "Isometric"
+      ],
+      "correct": "Isometric",
+      "answer_letter": "D"
+    },
+    {
+      "number": 19,
+      "stem": "Which free-hand sketch type shows pictorial view characteristics?",
+      "options": [
+        "Perspective",
+        "Isometric",
+        "Oblique",
+        "Pictorial"
+      ],
+      "correct": "Pictorial",
+      "answer_letter": "D"
+    },
+    {
+      "number": 20,
+      "stem": "Which free-hand sketch type shows pictorial view characteristics — which option is LEAST appropriate?",
+      "options": [
+        "Oblique",
+        "Perspective",
+        "Pictorial",
+        "Isometric"
+      ],
+      "correct": "Oblique",
+      "answer_letter": "A"
+    },
+    {
+      "number": 21,
+      "stem": "During a practical lesson, free-hand sketching is important because it:",
+      "options": [
+        "Allows quick visual ideas before formal drawing",
+        "Replaces all measurements forever",
+        "Eliminates the need for safety",
+        "Is only for decoration"
+      ],
+      "correct": "Allows quick visual ideas before formal drawing",
+      "answer_letter": "A"
+    },
+    {
+      "number": 22,
+      "stem": "During a practical lesson, free-hand sketching is important because it:",
+      "options": [
+        "Replaces all measurements forever",
+        "Is only for decoration",
+        "Allows quick visual ideas before formal drawing",
+        "Eliminates the need for safety"
+      ],
+      "correct": "Is only for decoration",
+      "answer_letter": "B"
+    },
+    {
+      "number": 23,
+      "stem": "During a practical lesson, when sketching a box, which view shows length and width on a flat face?",
+      "options": [
+        "Hidden view only",
+        "Front view",
+        "Top view only in all cases",
+        "No view needed"
+      ],
+      "correct": "Front view",
+      "answer_letter": "B"
+    },
+    {
+      "number": 24,
+      "stem": "During a practical lesson, when sketching a box, which view shows length and width on a flat face — which option is LEAST appropriate?",
+      "options": [
+        "Top view only in all cases",
+        "No view needed",
+        "Hidden view only",
+        "Front view"
+      ],
+      "correct": "Top view only in all cases",
+      "answer_letter": "A"
+    },
+    {
+      "number": 25,
+      "stem": "Which free-hand sketch type shows isometric view characteristics?",
+      "options": [
+        "Oblique",
+        "Perspective",
+        "Pictorial",
+        "Isometric"
+      ],
+      "correct": "Isometric",
+      "answer_letter": "D"
+    },
+    {
+      "number": 26,
+      "stem": "Which free-hand sketch type shows perspective view characteristics?",
+      "options": [
+        "Oblique",
+        "Perspective",
+        "Isometric",
+        "Pictorial"
+      ],
+      "correct": "Perspective",
+      "answer_letter": "B"
+    },
+    {
+      "number": 27,
+      "stem": "Which free-hand sketch type shows pictorial view characteristics?",
+      "options": [
+        "Perspective",
+        "Pictorial",
+        "Isometric",
+        "Oblique"
+      ],
+      "correct": "Pictorial",
+      "answer_letter": "B"
+    },
+    {
+      "number": 28,
+      "stem": "According to CBC expectations, free-hand sketching is important because it:",
+      "options": [
+        "Allows quick visual ideas before formal drawing",
+        "Is only for decoration",
+        "Eliminates the need for safety",
+        "Replaces all measurements forever"
+      ],
+      "correct": "Allows quick visual ideas before formal drawing",
+      "answer_letter": "A"
+    },
+    {
+      "number": 29,
+      "stem": "According to CBC expectations, when sketching a box, which view shows length and width on a flat face?",
+      "options": [
+        "No view needed",
+        "Front view",
+        "Top view only in all cases",
+        "Hidden view only"
+      ],
+      "correct": "Front view",
+      "answer_letter": "B"
+    },
+    {
+      "number": 30,
+      "stem": "Which free-hand sketch type shows oblique view characteristics?",
+      "options": [
+        "Oblique",
+        "Perspective",
+        "Pictorial",
+        "Isometric"
+      ],
+      "correct": "Oblique",
+      "answer_letter": "A"
+    },
+    {
+      "number": 31,
+      "stem": "Which free-hand sketch type shows perspective view characteristics?",
+      "options": [
+        "Pictorial",
+        "Oblique",
+        "Perspective",
+        "Isometric"
+      ],
+      "correct": "Perspective",
+      "answer_letter": "C"
+    },
+    {
+      "number": 32,
+      "stem": "Which free-hand sketch type shows pictorial view characteristics?",
+      "options": [
+        "Isometric",
+        "Perspective",
+        "Pictorial",
+        "Oblique"
+      ],
+      "correct": "Pictorial",
+      "answer_letter": "C"
+    },
+    {
+      "number": 33,
+      "stem": "Which statement is correct? free-hand sketching is important because it:",
+      "options": [
+        "Allows quick visual ideas before formal drawing",
+        "Eliminates the need for safety",
+        "Is only for decoration",
+        "Replaces all measurements forever"
+      ],
+      "correct": "Allows quick visual ideas before formal drawing",
+      "answer_letter": "A"
+    },
+    {
+      "number": 34,
+      "stem": "Which statement is correct? when sketching a box, which view shows length and width on a flat face?",
+      "options": [
+        "No view needed",
+        "Hidden view only",
+        "Front view",
+        "Top view only in all cases"
+      ],
+      "correct": "Front view",
+      "answer_letter": "C"
+    },
+    {
+      "number": 35,
+      "stem": "Which free-hand sketch type shows isometric view characteristics?",
+      "options": [
+        "Pictorial",
+        "Isometric",
+        "Oblique",
+        "Perspective"
+      ],
+      "correct": "Isometric",
+      "answer_letter": "B"
+    },
+    {
+      "number": 36,
+      "stem": "Which free-hand sketch type shows isometric view characteristics — which option is LEAST appropriate?",
+      "options": [
+        "Isometric",
+        "Pictorial",
+        "Perspective",
+        "Oblique"
+      ],
+      "correct": "Perspective",
+      "answer_letter": "C"
+    },
+    {
+      "number": 37,
+      "stem": "Which free-hand sketch type shows oblique view characteristics?",
+      "options": [
+        "Oblique",
+        "Pictorial",
+        "Perspective",
+        "Isometric"
+      ],
+      "correct": "Oblique",
+      "answer_letter": "A"
+    },
+    {
+      "number": 38,
+      "stem": "Which free-hand sketch type shows oblique view characteristics — which option is LEAST appropriate?",
+      "options": [
+        "Pictorial",
+        "Perspective",
+        "Isometric",
+        "Oblique"
+      ],
+      "correct": "Pictorial",
+      "answer_letter": "A"
+    },
+    {
+      "number": 39,
+      "stem": "Which free-hand sketch type shows perspective view characteristics?",
+      "options": [
+        "Oblique",
+        "Pictorial",
+        "Isometric",
+        "Perspective"
+      ],
+      "correct": "Perspective",
+      "answer_letter": "D"
+    },
+    {
+      "number": 40,
+      "stem": "Which free-hand sketch type shows perspective view characteristics — which option is LEAST appropriate?",
+      "options": [
+        "Pictorial",
+        "Oblique",
+        "Perspective",
+        "Isometric"
+      ],
+      "correct": "Isometric",
+      "answer_letter": "D"
+    },
+    {
+      "number": 41,
+      "stem": "Which free-hand sketch type shows pictorial view characteristics?",
+      "options": [
+        "Oblique",
+        "Pictorial",
+        "Isometric",
+        "Perspective"
+      ],
+      "correct": "Pictorial",
+      "answer_letter": "B"
+    },
+    {
+      "number": 42,
+      "stem": "Which free-hand sketch type shows pictorial view characteristics — which option is LEAST appropriate?",
+      "options": [
+        "Isometric",
+        "Oblique",
+        "Pictorial",
+        "Perspective"
+      ],
+      "correct": "Isometric",
+      "answer_letter": "A"
+    },
+    {
+      "number": 43,
+      "stem": "free-hand sketching is important because it:",
+      "options": [
+        "Replaces all measurements forever",
+        "Eliminates the need for safety",
+        "Is only for decoration",
+        "Allows quick visual ideas before formal drawing"
+      ],
+      "correct": "Allows quick visual ideas before formal drawing",
+      "answer_letter": "D"
+    },
+    {
+      "number": 44,
+      "stem": "free-hand sketching is important because it:",
+      "options": [
+        "Eliminates the need for safety",
+        "Replaces all measurements forever",
+        "Allows quick visual ideas before formal drawing",
+        "Is only for decoration"
+      ],
+      "correct": "Replaces all measurements forever",
+      "answer_letter": "B"
+    },
+    {
+      "number": 45,
+      "stem": "when sketching a box, which view shows length and width on a flat face?",
+      "options": [
+        "No view needed",
+        "Top view only in all cases",
+        "Front view",
+        "Hidden view only"
+      ],
+      "correct": "Front view",
+      "answer_letter": "C"
+    },
+    {
+      "number": 46,
+      "stem": "when sketching a box, which view shows length and width on a flat face — which option is LEAST appropriate?",
+      "options": [
+        "Top view only in all cases",
+        "Hidden view only",
+        "No view needed",
+        "Front view"
+      ],
+      "correct": "Top view only in all cases",
+      "answer_letter": "A"
+    },
+    {
+      "number": 47,
+      "stem": "Which free-hand sketch type shows isometric view characteristics?",
+      "options": [
+        "Isometric",
+        "Pictorial",
+        "Perspective",
+        "Oblique"
+      ],
+      "correct": "Isometric",
+      "answer_letter": "A"
+    },
+    {
+      "number": 48,
+      "stem": "Which free-hand sketch type shows pictorial view characteristics?",
+      "options": [
+        "Oblique",
+        "Perspective",
+        "Pictorial",
+        "Isometric"
+      ],
+      "correct": "Pictorial",
+      "answer_letter": "C"
+    },
+    {
+      "number": 49,
+      "stem": "In Pre-Technical Studies, free-hand sketching is important because it:",
+      "options": [
+        "Allows quick visual ideas before formal drawing",
+        "Replaces all measurements forever",
+        "Is only for decoration",
+        "Eliminates the need for safety"
+      ],
+      "correct": "Allows quick visual ideas before formal drawing",
+      "answer_letter": "A"
+    },
+    {
+      "number": 50,
+      "stem": "In Pre-Technical Studies, when sketching a box, which view shows length and width on a flat face?",
+      "options": [
+        "Front view",
+        "Hidden view only",
+        "Top view only in all cases",
+        "No view needed"
+      ],
+      "correct": "Front view",
+      "answer_letter": "A"
+    },
+    {
+      "number": 51,
+      "stem": "Which free-hand sketch type shows isometric view characteristics?",
+      "options": [
+        "Perspective",
+        "Pictorial",
+        "Isometric",
+        "Oblique"
+      ],
+      "correct": "Isometric",
+      "answer_letter": "C"
+    },
+    {
+      "number": 52,
+      "stem": "Which free-hand sketch type shows oblique view characteristics?",
+      "options": [
+        "Isometric",
+        "Perspective",
+        "Pictorial",
+        "Oblique"
+      ],
+      "correct": "Oblique",
+      "answer_letter": "D"
+    },
+    {
+      "number": 53,
+      "stem": "Which free-hand sketch type shows perspective view characteristics?",
+      "options": [
+        "Pictorial",
+        "Isometric",
+        "Perspective",
+        "Oblique"
+      ],
+      "correct": "Perspective",
+      "answer_letter": "C"
+    },
+    {
+      "number": 54,
+      "stem": "Which free-hand sketch type shows pictorial view characteristics?",
+      "options": [
+        "Isometric",
+        "Oblique",
+        "Perspective",
+        "Pictorial"
+      ],
+      "correct": "Pictorial",
+      "answer_letter": "D"
+    },
+    {
+      "number": 55,
+      "stem": "During a practical lesson, free-hand sketching is important because it:",
+      "options": [
+        "Is only for decoration",
+        "Allows quick visual ideas before formal drawing",
+        "Eliminates the need for safety",
+        "Replaces all measurements forever"
+      ],
+      "correct": "Allows quick visual ideas before formal drawing",
+      "answer_letter": "B"
+    },
+    {
+      "number": 56,
+      "stem": "During a practical lesson, when sketching a box, which view shows length and width on a flat face?",
+      "options": [
+        "Top view only in all cases",
+        "No view needed",
+        "Hidden view only",
+        "Front view"
+      ],
+      "correct": "Front view",
+      "answer_letter": "D"
+    },
+    {
+      "number": 57,
+      "stem": "Which free-hand sketch type shows isometric view characteristics — which option is LEAST appropriate?",
+      "options": [
+        "Isometric",
+        "Perspective",
+        "Oblique",
+        "Pictorial"
+      ],
+      "correct": "Oblique",
+      "answer_letter": "C"
+    },
+    {
+      "number": 58,
+      "stem": "Which free-hand sketch type shows oblique view characteristics — which option is LEAST appropriate?",
+      "options": [
+        "Perspective",
+        "Isometric",
+        "Pictorial",
+        "Oblique"
+      ],
+      "correct": "Perspective",
+      "answer_letter": "A"
+    },
+    {
+      "number": 59,
+      "stem": "Which free-hand sketch type shows pictorial view characteristics?",
+      "options": [
+        "Isometric",
+        "Perspective",
+        "Oblique",
+        "Pictorial"
+      ],
+      "correct": "Pictorial",
+      "answer_letter": "D"
+    },
+    {
+      "number": 60,
+      "stem": "Which free-hand sketch type shows pictorial view characteristics — which option is LEAST appropriate?",
+      "options": [
+        "Oblique",
+        "Isometric",
+        "Pictorial",
+        "Perspective"
+      ],
+      "correct": "Oblique",
+      "answer_letter": "A"
+    },
+    {
+      "number": 61,
+      "stem": "According to CBC expectations, free-hand sketching is important because it:",
+      "options": [
+        "Is only for decoration",
+        "Allows quick visual ideas before formal drawing",
+        "Eliminates the need for safety",
+        "Replaces all measurements forever"
+      ],
+      "correct": "Allows quick visual ideas before formal drawing",
+      "answer_letter": "B"
+    },
+    {
+      "number": 62,
+      "stem": "According to CBC expectations, free-hand sketching is important because it:",
+      "options": [
+        "Eliminates the need for safety",
+        "Replaces all measurements forever",
+        "Allows quick visual ideas before formal drawing",
+        "Is only for decoration"
+      ],
+      "correct": "Replaces all measurements forever",
+      "answer_letter": "B"
+    },
+    {
+      "number": 63,
+      "stem": "According to CBC expectations, when sketching a box, which view shows length and width on a flat face?",
+      "options": [
+        "Top view only in all cases",
+        "Front view",
+        "Hidden view only",
+        "No view needed"
+      ],
+      "correct": "Front view",
+      "answer_letter": "B"
+    },
+    {
+      "number": 64,
+      "stem": "According to CBC expectations, when sketching a box, which view shows length and width on a flat face — which option is LEAST appropriate?",
+      "options": [
+        "Hidden view only",
+        "No view needed",
+        "Top view only in all cases",
+        "Front view"
+      ],
+      "correct": "Hidden view only",
+      "answer_letter": "A"
+    },
+    {
+      "number": 65,
+      "stem": "Which free-hand sketch type shows isometric view characteristics?",
+      "options": [
+        "Pictorial",
+        "Perspective",
+        "Oblique",
+        "Isometric"
+      ],
+      "correct": "Isometric",
+      "answer_letter": "D"
+    },
+    {
+      "number": 66,
+      "stem": "Which free-hand sketch type shows oblique view characteristics?",
+      "options": [
+        "Isometric",
+        "Oblique",
+        "Perspective",
+        "Pictorial"
+      ],
+      "correct": "Oblique",
+      "answer_letter": "B"
+    },
+    {
+      "number": 67,
+      "stem": "Which free-hand sketch type shows pictorial view characteristics?",
+      "options": [
+        "Oblique",
+        "Perspective",
+        "Isometric",
+        "Pictorial"
+      ],
+      "correct": "Pictorial",
+      "answer_letter": "D"
+    },
+    {
+      "number": 68,
+      "stem": "Which statement is correct? when sketching a box, which view shows length and width on a flat face?",
+      "options": [
+        "Hidden view only",
+        "No view needed",
+        "Top view only in all cases",
+        "Front view"
+      ],
+      "correct": "Front view",
+      "answer_letter": "D"
+    },
+    {
+      "number": 69,
+      "stem": "Which free-hand sketch type shows isometric view characteristics?",
+      "options": [
+        "Isometric",
+        "Perspective",
+        "Pictorial",
+        "Oblique"
+      ],
+      "correct": "Isometric",
+      "answer_letter": "A"
+    },
+    {
+      "number": 70,
+      "stem": "Which free-hand sketch type shows oblique view characteristics?",
+      "options": [
+        "Oblique",
+        "Perspective",
+        "Isometric",
+        "Pictorial"
+      ],
+      "correct": "Oblique",
+      "answer_letter": "A"
+    },
+    {
+      "number": 71,
+      "stem": "Which free-hand sketch type shows pictorial view characteristics?",
+      "options": [
+        "Perspective",
+        "Isometric",
+        "Pictorial",
+        "Oblique"
+      ],
+      "correct": "Pictorial",
+      "answer_letter": "C"
+    },
+    {
+      "number": 72,
+      "stem": "Which free-hand sketch type shows isometric view characteristics?",
+      "options": [
+        "Oblique",
+        "Isometric",
+        "Perspective",
+        "Pictorial"
+      ],
+      "correct": "Isometric",
+      "answer_letter": "B"
+    },
+    {
+      "number": 73,
+      "stem": "Which free-hand sketch type shows oblique view characteristics?",
+      "options": [
+        "Pictorial",
+        "Isometric",
+        "Perspective",
+        "Oblique"
+      ],
+      "correct": "Oblique",
+      "answer_letter": "D"
+    },
+    {
+      "number": 74,
+      "stem": "In Pre-Technical Studies, free-hand sketching is important because it:",
+      "options": [
+        "Is only for decoration",
+        "Allows quick visual ideas before formal drawing",
+        "Eliminates the need for safety",
+        "Replaces all measurements forever"
+      ],
+      "correct": "Allows quick visual ideas before formal drawing",
+      "answer_letter": "B"
+    },
+    {
+      "number": 75,
+      "stem": "In Pre-Technical Studies, when sketching a box, which view shows length and width on a flat face?",
+      "options": [
+        "Top view only in all cases",
+        "Front view",
+        "No view needed",
+        "Hidden view only"
+      ],
+      "correct": "Front view",
+      "answer_letter": "B"
+    },
+    {
+      "number": 76,
+      "stem": "Which free-hand sketch type shows pictorial view characteristics?",
+      "options": [
+        "Perspective",
+        "Oblique",
+        "Pictorial",
+        "Isometric"
+      ],
+      "correct": "Pictorial",
+      "answer_letter": "C"
+    },
+    {
+      "number": 77,
+      "stem": "In Pre-Technical Studies, in Pre-Technical Studies, free-hand sketching is important because it:",
+      "options": [
+        "Replaces all measurements forever",
+        "Is only for decoration",
+        "Allows quick visual ideas before formal drawing",
+        "Eliminates the need for safety"
+      ],
+      "correct": "Allows quick visual ideas before formal drawing",
+      "answer_letter": "C"
+    },
+    {
+      "number": 78,
+      "stem": "In Pre-Technical Studies, in Pre-Technical Studies, when sketching a box, which view shows length and width on a flat face?",
+      "options": [
+        "Front view",
+        "No view needed",
+        "Hidden view only",
+        "Top view only in all cases"
+      ],
+      "correct": "Front view",
+      "answer_letter": "A"
+    },
+    {
+      "number": 79,
+      "stem": "Which free-hand sketch type shows isometric view characteristics?",
+      "options": [
+        "Oblique",
+        "Perspective",
+        "Isometric",
+        "Pictorial"
+      ],
+      "correct": "Isometric",
+      "answer_letter": "C"
+    },
+    {
+      "number": 80,
+      "stem": "Which free-hand sketch type shows isometric view characteristics — which option is LEAST appropriate?",
+      "options": [
+        "Perspective",
+        "Oblique",
+        "Isometric",
+        "Pictorial"
+      ],
+      "correct": "Oblique",
+      "answer_letter": "B"
+    }
+  ],
+  "section_b": [
+    {
+      "number": 1,
+      "stem": "State two advantages of free-hand sketching. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Fast\nb. Cheap materials\nc. Easy to correct"
+    },
+    {
+      "number": 2,
+      "stem": "List two types of pictorial sketches. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Isometric\nb. Oblique\nc. Perspective"
+    },
+    {
+      "number": 3,
+      "stem": "Explain one rule for neat free-hand sketches. (2 marks)",
+      "marks": 2,
+      "model_answer": "Use light construction lines before darkening final lines."
+    },
+    {
+      "number": 4,
+      "stem": "Explain key concepts in 2.2 Free-hand sketching. (3 marks)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 5,
+      "stem": "List three facts learners should know about 2.2 Free-hand sketching. (3 marks)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 6,
+      "stem": "Describe one practical activity for 2.2 Free-hand sketching. (2 marks)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 7,
+      "stem": "State two assessment strategies for 2.2 Free-hand sketching. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 8,
+      "stem": "Give two real-life applications of 2.2 Free-hand sketching. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 9,
+      "stem": "Outline two safety practices related to 2.2 Free-hand sketching. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 10,
+      "stem": "State two advantages of free-hand sketching. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Fast\nb. Cheap materials\nc. Easy to correct"
+    },
+    {
+      "number": 11,
+      "stem": "List two types of pictorial sketches. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Isometric\nb. Oblique\nc. Perspective"
+    },
+    {
+      "number": 12,
+      "stem": "Explain one rule for neat free-hand sketches. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "Use light construction lines before darkening final lines."
+    },
+    {
+      "number": 13,
+      "stem": "Explain key concepts in 2.2 Free-hand sketching. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 14,
+      "stem": "List three facts learners should know about 2.2 Free-hand sketching. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 15,
+      "stem": "Describe one practical activity for 2.2 Free-hand sketching. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 16,
+      "stem": "State two assessment strategies for 2.2 Free-hand sketching. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 17,
+      "stem": "Give two real-life applications of 2.2 Free-hand sketching. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 18,
+      "stem": "Outline two safety practices related to 2.2 Free-hand sketching. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 19,
+      "stem": "State two advantages of free-hand sketching. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Fast\nb. Cheap materials\nc. Easy to correct"
+    },
+    {
+      "number": 20,
+      "stem": "List two types of pictorial sketches. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Isometric\nb. Oblique\nc. Perspective"
+    },
+    {
+      "number": 21,
+      "stem": "Explain one rule for neat free-hand sketches. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "Use light construction lines before darkening final lines."
+    },
+    {
+      "number": 22,
+      "stem": "Explain key concepts in 2.2 Free-hand sketching. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 23,
+      "stem": "List three facts learners should know about 2.2 Free-hand sketching. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 24,
+      "stem": "Describe one practical activity for 2.2 Free-hand sketching. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 25,
+      "stem": "State two assessment strategies for 2.2 Free-hand sketching. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 26,
+      "stem": "Give two real-life applications of 2.2 Free-hand sketching. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 27,
+      "stem": "Outline two safety practices related to 2.2 Free-hand sketching. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 28,
+      "stem": "State two advantages of free-hand sketching. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Fast\nb. Cheap materials\nc. Easy to correct"
+    },
+    {
+      "number": 29,
+      "stem": "List two types of pictorial sketches. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Isometric\nb. Oblique\nc. Perspective"
+    },
+    {
+      "number": 30,
+      "stem": "Explain one rule for neat free-hand sketches. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "Use light construction lines before darkening final lines."
+    },
+    {
+      "number": 31,
+      "stem": "Explain key concepts in 2.2 Free-hand sketching. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 32,
+      "stem": "List three facts learners should know about 2.2 Free-hand sketching. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 33,
+      "stem": "Describe one practical activity for 2.2 Free-hand sketching. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 34,
+      "stem": "State two assessment strategies for 2.2 Free-hand sketching. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 35,
+      "stem": "Give two real-life applications of 2.2 Free-hand sketching. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 36,
+      "stem": "Outline two safety practices related to 2.2 Free-hand sketching. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 37,
+      "stem": "State two advantages of free-hand sketching. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Fast\nb. Cheap materials\nc. Easy to correct"
+    },
+    {
+      "number": 38,
+      "stem": "List two types of pictorial sketches. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Isometric\nb. Oblique\nc. Perspective"
+    },
+    {
+      "number": 39,
+      "stem": "Explain one rule for neat free-hand sketches. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "Use light construction lines before darkening final lines."
+    },
+    {
+      "number": 40,
+      "stem": "Explain key concepts in 2.2 Free-hand sketching. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 41,
+      "stem": "List three facts learners should know about 2.2 Free-hand sketching. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 42,
+      "stem": "Describe one practical activity for 2.2 Free-hand sketching. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 43,
+      "stem": "State two assessment strategies for 2.2 Free-hand sketching. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 44,
+      "stem": "Give two real-life applications of 2.2 Free-hand sketching. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 45,
+      "stem": "Outline two safety practices related to 2.2 Free-hand sketching. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    }
+  ]
+}

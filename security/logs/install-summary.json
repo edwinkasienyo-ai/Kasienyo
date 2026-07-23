@@ -1,0 +1,35 @@
+﻿[
+    {
+        "tool":  "OWASP ZAP",
+        "status":  "manual_required"
+    },
+    {
+        "status":  "installed",
+        "path":  "C:\\Program Files (x86)\\Nmap\\nmap.exe",
+        "tool":  "Nmap"
+    },
+    {
+        "tool":  "Nikto",
+        "status":  "manual_required"
+    },
+    {
+        "status":  "installed",
+        "path":  "C:\\Users\\PSC-0013\\AppData\\Local\\Microsoft\\WinGet\\Packages\\ffuf.ffuf_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffuf.exe",
+        "tool":  "ffuf"
+    },
+    {
+        "status":  "installed",
+        "path":  "C:\\Program Files\\nodejs\\node.exe",
+        "tool":  "Node.js"
+    },
+    {
+        "status":  "installed",
+        "path":  "C:\\Users\\PSC-0013\\AppData\\Roaming\\npm\\newman.ps1",
+        "tool":  "Newman"
+    },
+    {
+        "status":  "installed",
+        "path":  "C:\\Program Files\\Git\\cmd\\git.exe",
+        "tool":  "Git"
+    }
+]

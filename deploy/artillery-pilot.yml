@@ -1,0 +1,29 @@
+config:
+  target: "https://www.theimis.com"
+  phases:
+    - duration: 60
+      arrivalRate: 5
+      name: "Warm-up"
+    - duration: 120
+      arrivalRate: 20
+      name: "Pilot load (20 concurrent schools × ~10 req/min)"
+    - duration: 60
+      arrivalRate: 40
+      name: "Stress probe"
+  defaults:
+    headers:
+      Authorization: "Bearer {{ $processEnvironment.IMIS_LOAD_TEST_TOKEN }}"
+scenarios:
+  - name: "Health + dashboard summary"
+    flow:
+      - get:
+          url: "/api/health"
+      - get:
+          url: "/api/dashboard/summary?institution_id=3"
+  - name: "Exam workflow reads"
+    weight: 3
+    flow:
+      - get:
+          url: "/api/exam-workflow/batches?institution_id=3"
+      - get:
+          url: "/api/exam-workflow/marks-entry-status?institution_id=3&batch_code=26-27-02-MT-ALL-001"

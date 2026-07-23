@@ -1,0 +1,186 @@
+/* IMIS Phase Next — enterprise polish rev289 (hub layout + header runtime row) */
+
+/* ── Header: clock + weather below search, same horizontal line ── */
+.imis-header__search-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 0 1 auto;
+  min-width: 0;
+  align-self: center;
+}
+
+.imis-header__runtime {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: baseline;
+  gap: 0.35rem 0.65rem;
+  min-width: 0;
+  font-size: 10px;
+  line-height: 1.25;
+  padding: 0 2px;
+}
+
+.imis-header__runtime .imis-header__clock {
+  font-size: 10px;
+  color: #e2e8f0;
+}
+
+#dashboardRuntimeWeather,
+.imis-header__runtime .imis-header__weather {
+  font-size: 10px;
+  font-weight: 600;
+  color: #fde68a;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75), 0 0 6px rgba(251, 191, 36, 0.35);
+  white-space: nowrap;
+}
+
+/* ── Hub parent views: horizontal submodule rows (fix vertical pill stacking) ── */
+.form-area {
+  display: block;
+  position: relative;
+}
+
+.form-area > .submodule-tab-bar,
+.submodule-hub-workspace > .submodule-tab-bar,
+.imis-hub-parent-view > .submodule-tab-bar,
+.imis-platform-hub > .submodule-tab-bar {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 0.5rem !important;
+  width: 100% !important;
+  max-height: none !important;
+  overflow: visible !important;
+  margin: 0 0 0.5rem !important;
+  padding: 4px 0 !important;
+  position: static !important;
+  clear: both;
+}
+
+.submodule-tab-bar .submodule-tab-chip {
+  flex: 0 0 auto !important;
+  flex-direction: row !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  max-width: none !important;
+  height: auto !important;
+  min-height: 26px !important;
+  padding: 4px 8px !important;
+}
+
+.submodule-tab-bar .submodule-tab-chip.ax-btn--icon-only {
+  flex-direction: row !important;
+  min-width: 0 !important;
+  min-height: 26px !important;
+  height: auto !important;
+  font-size: 10px !important;
+  gap: 3px !important;
+  padding: 4px 8px !important;
+}
+
+.submodule-tab-bar .submodule-tab-chip.ax-btn--icon-only::before,
+.submodule-tab-bar .submodule-tab-chip.ax-btn--icon-only::after {
+  display: none !important;
+  content: none !important;
+}
+
+.submodule-tab-bar .submodule-tab-label {
+  display: inline !important;
+  max-width: none !important;
+  overflow: visible !important;
+  font-size: 10px !important;
+}
+
+/* Module quick actions + archive / recycle toolbars — single horizontal row */
+.imis-module-quick-actions,
+.archive-restore-hub__actions,
+.archive-deleted-controls,
+.imis-platform-hub .imis-module-quick-actions,
+.sec-users-scope-toggle,
+.sec-users-refresh-bar,
+.toolbar--horizontal {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  gap: 0.5rem !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  width: 100% !important;
+  position: static !important;
+  clear: both;
+}
+
+.imis-module-quick-actions__btn,
+.archive-restore-hub__actions .ax-btn,
+.archive-deleted-controls .ax-btn {
+  flex: 0 0 auto !important;
+  flex-direction: row !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  white-space: nowrap !important;
+}
+
+.imis-module-quick-actions .ax-btn--icon-only,
+.archive-restore-hub__actions .ax-btn--icon-only,
+.archive-deleted-controls .ax-btn--icon-only,
+.imis-module-quick-actions__btn.ax-btn--icon-only {
+  flex-direction: row !important;
+  min-width: 0 !important;
+  min-height: 28px !important;
+  height: auto !important;
+  font-size: 0.75rem !important;
+  gap: 0.35rem !important;
+  padding: 4px 10px !important;
+}
+
+.imis-module-quick-actions .ax-btn--icon-only::after,
+.archive-restore-hub__actions .ax-btn--icon-only::after,
+.archive-deleted-controls .ax-btn--icon-only::after,
+.imis-module-quick-actions__btn.ax-btn--icon-only::after {
+  display: none !important;
+  content: none !important;
+}
+
+.imis-module-kpi-strip {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: stretch;
+  width: 100%;
+  margin: 0.5rem 0;
+}
+
+.imis-module-kpi {
+  flex: 1 1 120px;
+  min-width: 0;
+}
+
+.imis-platform-hub {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.65rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.imis-hub-parent-view {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.75rem;
+  width: 100%;
+  clear: both;
+}
+
+.imis-security-submodule-prompt {
+  margin-top: 0.25rem;
+  clear: both;
+  position: static !important;
+}

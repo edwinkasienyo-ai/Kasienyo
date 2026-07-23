@@ -1,0 +1,224 @@
+/* Parent Management hub — rev453 */
+.imis-parent-panel {
+  background: linear-gradient(180deg, rgba(255, 237, 180, 0.35) 0%, rgba(255, 248, 220, 0.25) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.imis-parent-panel h3,
+.imis-parent-panel h4 {
+  color: #b8860b;
+  margin: 0 0 8px;
+}
+
+.imis-parent-filter-row,
+.imis-parent-compose-row,
+.imis-parent-meeting-fields,
+.imis-parent-engage-compose {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: flex-end;
+  margin: 10px 0;
+}
+
+.imis-parent-filter-row--compact {
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.imis-parent-grade-select {
+  flex: 0 0 auto;
+  min-width: 140px;
+}
+
+.imis-parent-grade-select select {
+  min-width: 130px;
+  min-height: 30px;
+}
+
+.imis-parent-grade-grid {
+  display: none;
+}
+
+.imis-parent-grade-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  width: min(100%, 520px);
+}
+
+.imis-parent-grade-pair__spacer {
+  visibility: hidden;
+}
+
+.imis-parent-grade-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  border-radius: 8px;
+  background: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.imis-parent-stream-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.imis-parent-stream-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.68rem;
+  text-transform: lowercase;
+  padding: 3px 7px;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  border-radius: 6px;
+  background: #fff;
+}
+
+.la-matrix-teacher .la-teacher-label {
+  display: inline-block;
+  margin-right: 6px;
+}
+
+.la-teacher-save {
+  margin-left: 4px;
+  vertical-align: middle;
+}
+
+.imis-parent-stream-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border: 1px dashed rgba(212, 175, 55, 0.45);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.imis-parent-stream-group__label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #8b6914;
+  margin-right: 4px;
+}
+
+.imis-parent-stream-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  padding: 2px 6px;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 6px;
+  background: #fff;
+}
+
+.imis-parent-message-field {
+  display: block;
+  width: 100%;
+  margin: 8px 0;
+}
+
+.imis-parent-stream-select select {
+  min-width: 130px;
+  min-height: 30px;
+}
+
+.imis-parent-pick-wrap {
+  margin: 10px 0 14px;
+  padding: 10px 12px;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.72);
+  max-height: 280px;
+  overflow: auto;
+}
+
+.imis-parent-pick-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.imis-parent-pick-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #8b6914;
+}
+
+.imis-parent-pick-all {
+  font-size: 0.72rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.imis-parent-pick-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: center;
+}
+
+.imis-parent-pick-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.68rem;
+  line-height: 1.2;
+  padding: 3px 6px;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.85);
+  flex: 0 0 calc(14% - 8px);
+  min-width: 118px;
+  max-width: 180px;
+  border-bottom: none;
+}
+
+.imis-parent-pick-item input {
+  margin-top: 2px;
+  flex: 0 0 auto;
+}
+
+.imis-parent-pick-item__text {
+  text-transform: lowercase;
+  color: #334155;
+}
+
+.imis-parent-pick-empty {
+  margin: 0;
+}
+
+.imis-parent-message-field textarea {
+  width: 100%;
+  min-height: 88px;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  border-radius: 8px;
+  padding: 8px;
+}
+
+.imis-parent-history-wrap {
+  overflow-x: auto;
+  margin-top: 8px;
+}
+
+.imis-parent-history-table th,
+.imis-parent-history-table td {
+  font-size: 0.78rem;
+  white-space: nowrap;
+}

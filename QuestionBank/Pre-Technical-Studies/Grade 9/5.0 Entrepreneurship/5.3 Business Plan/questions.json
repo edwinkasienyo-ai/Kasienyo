@@ -1,0 +1,1242 @@
+{
+  "grade": "Grade 9",
+  "strand": "5.0 Entrepreneurship",
+  "sub_strand": "5.3 Business Plan",
+  "learning_area": "Pre-Technical Studies",
+  "section_a_count": 80,
+  "section_b_count": 45,
+  "section_a": [
+    {
+      "number": 1,
+      "stem": "Business plan section: Executive summary",
+      "options": [
+        "Financial plan",
+        "Operations plan",
+        "Market analysis",
+        "Executive summary"
+      ],
+      "correct": "Executive summary",
+      "answer_letter": "D"
+    },
+    {
+      "number": 2,
+      "stem": "Business plan section: Market analysis",
+      "options": [
+        "Market analysis",
+        "Executive summary",
+        "Operations plan",
+        "Financial plan"
+      ],
+      "correct": "Market analysis",
+      "answer_letter": "A"
+    },
+    {
+      "number": 3,
+      "stem": "Business plan section: Operations plan",
+      "options": [
+        "Financial plan",
+        "Operations plan",
+        "Market analysis",
+        "Executive summary"
+      ],
+      "correct": "Operations plan",
+      "answer_letter": "B"
+    },
+    {
+      "number": 4,
+      "stem": "Business plan section: Financial plan",
+      "options": [
+        "Financial plan",
+        "Executive summary",
+        "Market analysis",
+        "Operations plan"
+      ],
+      "correct": "Financial plan",
+      "answer_letter": "A"
+    },
+    {
+      "number": 5,
+      "stem": "In Pre-Technical Studies, business plan section: Executive summary",
+      "options": [
+        "Financial plan",
+        "Executive summary",
+        "Market analysis",
+        "Operations plan"
+      ],
+      "correct": "Executive summary",
+      "answer_letter": "B"
+    },
+    {
+      "number": 6,
+      "stem": "In Pre-Technical Studies, business plan section: Market analysis",
+      "options": [
+        "Executive summary",
+        "Operations plan",
+        "Financial plan",
+        "Market analysis"
+      ],
+      "correct": "Market analysis",
+      "answer_letter": "D"
+    },
+    {
+      "number": 7,
+      "stem": "In Pre-Technical Studies, business plan section: Operations plan",
+      "options": [
+        "Market analysis",
+        "Financial plan",
+        "Executive summary",
+        "Operations plan"
+      ],
+      "correct": "Operations plan",
+      "answer_letter": "D"
+    },
+    {
+      "number": 8,
+      "stem": "In Pre-Technical Studies, business plan section: Financial plan",
+      "options": [
+        "Executive summary",
+        "Operations plan",
+        "Market analysis",
+        "Financial plan"
+      ],
+      "correct": "Financial plan",
+      "answer_letter": "D"
+    },
+    {
+      "number": 9,
+      "stem": "During a practical lesson, business plan section: Executive summary",
+      "options": [
+        "Financial plan",
+        "Operations plan",
+        "Executive summary",
+        "Market analysis"
+      ],
+      "correct": "Executive summary",
+      "answer_letter": "C"
+    },
+    {
+      "number": 10,
+      "stem": "During a practical lesson, business plan section: Executive summary",
+      "options": [
+        "Operations plan",
+        "Market analysis",
+        "Executive summary",
+        "Financial plan"
+      ],
+      "correct": "Operations plan",
+      "answer_letter": "A"
+    },
+    {
+      "number": 11,
+      "stem": "During a practical lesson, business plan section: Market analysis",
+      "options": [
+        "Operations plan",
+        "Executive summary",
+        "Financial plan",
+        "Market analysis"
+      ],
+      "correct": "Market analysis",
+      "answer_letter": "D"
+    },
+    {
+      "number": 12,
+      "stem": "During a practical lesson, business plan section: Market analysis",
+      "options": [
+        "Financial plan",
+        "Executive summary",
+        "Market analysis",
+        "Operations plan"
+      ],
+      "correct": "Financial plan",
+      "answer_letter": "A"
+    },
+    {
+      "number": 13,
+      "stem": "During a practical lesson, business plan section: Operations plan",
+      "options": [
+        "Financial plan",
+        "Market analysis",
+        "Executive summary",
+        "Operations plan"
+      ],
+      "correct": "Operations plan",
+      "answer_letter": "D"
+    },
+    {
+      "number": 14,
+      "stem": "During a practical lesson, business plan section: Operations plan",
+      "options": [
+        "Operations plan",
+        "Financial plan",
+        "Market analysis",
+        "Executive summary"
+      ],
+      "correct": "Executive summary",
+      "answer_letter": "D"
+    },
+    {
+      "number": 15,
+      "stem": "During a practical lesson, business plan section: Financial plan",
+      "options": [
+        "Market analysis",
+        "Operations plan",
+        "Executive summary",
+        "Financial plan"
+      ],
+      "correct": "Financial plan",
+      "answer_letter": "D"
+    },
+    {
+      "number": 16,
+      "stem": "During a practical lesson, business plan section: Financial plan",
+      "options": [
+        "Market analysis",
+        "Financial plan",
+        "Executive summary",
+        "Operations plan"
+      ],
+      "correct": "Market analysis",
+      "answer_letter": "A"
+    },
+    {
+      "number": 17,
+      "stem": "According to CBC expectations, business plan section: Executive summary",
+      "options": [
+        "Market analysis",
+        "Operations plan",
+        "Financial plan",
+        "Executive summary"
+      ],
+      "correct": "Executive summary",
+      "answer_letter": "D"
+    },
+    {
+      "number": 18,
+      "stem": "According to CBC expectations, business plan section: Market analysis",
+      "options": [
+        "Financial plan",
+        "Market analysis",
+        "Executive summary",
+        "Operations plan"
+      ],
+      "correct": "Market analysis",
+      "answer_letter": "B"
+    },
+    {
+      "number": 19,
+      "stem": "According to CBC expectations, business plan section: Operations plan",
+      "options": [
+        "Executive summary",
+        "Market analysis",
+        "Financial plan",
+        "Operations plan"
+      ],
+      "correct": "Operations plan",
+      "answer_letter": "D"
+    },
+    {
+      "number": 20,
+      "stem": "According to CBC expectations, business plan section: Financial plan",
+      "options": [
+        "Executive summary",
+        "Operations plan",
+        "Financial plan",
+        "Market analysis"
+      ],
+      "correct": "Financial plan",
+      "answer_letter": "C"
+    },
+    {
+      "number": 21,
+      "stem": "Which statement is correct? business plan section: Executive summary",
+      "options": [
+        "Executive summary",
+        "Market analysis",
+        "Operations plan",
+        "Financial plan"
+      ],
+      "correct": "Executive summary",
+      "answer_letter": "A"
+    },
+    {
+      "number": 22,
+      "stem": "Which statement is correct? business plan section: Market analysis",
+      "options": [
+        "Market analysis",
+        "Executive summary",
+        "Operations plan",
+        "Financial plan"
+      ],
+      "correct": "Market analysis",
+      "answer_letter": "A"
+    },
+    {
+      "number": 23,
+      "stem": "Which statement is correct? business plan section: Operations plan",
+      "options": [
+        "Executive summary",
+        "Operations plan",
+        "Financial plan",
+        "Market analysis"
+      ],
+      "correct": "Operations plan",
+      "answer_letter": "B"
+    },
+    {
+      "number": 24,
+      "stem": "Which statement is correct? business plan section: Financial plan",
+      "options": [
+        "Financial plan",
+        "Executive summary",
+        "Market analysis",
+        "Operations plan"
+      ],
+      "correct": "Financial plan",
+      "answer_letter": "A"
+    },
+    {
+      "number": 25,
+      "stem": "business plan section: Executive summary",
+      "options": [
+        "Operations plan",
+        "Financial plan",
+        "Executive summary",
+        "Market analysis"
+      ],
+      "correct": "Executive summary",
+      "answer_letter": "C"
+    },
+    {
+      "number": 26,
+      "stem": "business plan section: Executive summary",
+      "options": [
+        "Executive summary",
+        "Operations plan",
+        "Financial plan",
+        "Market analysis"
+      ],
+      "correct": "Operations plan",
+      "answer_letter": "B"
+    },
+    {
+      "number": 27,
+      "stem": "business plan section: Market analysis",
+      "options": [
+        "Financial plan",
+        "Market analysis",
+        "Operations plan",
+        "Executive summary"
+      ],
+      "correct": "Market analysis",
+      "answer_letter": "B"
+    },
+    {
+      "number": 28,
+      "stem": "business plan section: Market analysis",
+      "options": [
+        "Market analysis",
+        "Operations plan",
+        "Executive summary",
+        "Financial plan"
+      ],
+      "correct": "Executive summary",
+      "answer_letter": "C"
+    },
+    {
+      "number": 29,
+      "stem": "business plan section: Operations plan",
+      "options": [
+        "Executive summary",
+        "Market analysis",
+        "Financial plan",
+        "Operations plan"
+      ],
+      "correct": "Operations plan",
+      "answer_letter": "D"
+    },
+    {
+      "number": 30,
+      "stem": "business plan section: Operations plan",
+      "options": [
+        "Operations plan",
+        "Executive summary",
+        "Financial plan",
+        "Market analysis"
+      ],
+      "correct": "Market analysis",
+      "answer_letter": "D"
+    },
+    {
+      "number": 31,
+      "stem": "business plan section: Financial plan",
+      "options": [
+        "Financial plan",
+        "Executive summary",
+        "Market analysis",
+        "Operations plan"
+      ],
+      "correct": "Financial plan",
+      "answer_letter": "A"
+    },
+    {
+      "number": 32,
+      "stem": "business plan section: Financial plan",
+      "options": [
+        "Executive summary",
+        "Operations plan",
+        "Financial plan",
+        "Market analysis"
+      ],
+      "correct": "Operations plan",
+      "answer_letter": "B"
+    },
+    {
+      "number": 33,
+      "stem": "In Pre-Technical Studies, business plan section: Executive summary",
+      "options": [
+        "Operations plan",
+        "Market analysis",
+        "Executive summary",
+        "Financial plan"
+      ],
+      "correct": "Executive summary",
+      "answer_letter": "C"
+    },
+    {
+      "number": 34,
+      "stem": "In Pre-Technical Studies, business plan section: Market analysis",
+      "options": [
+        "Financial plan",
+        "Operations plan",
+        "Market analysis",
+        "Executive summary"
+      ],
+      "correct": "Market analysis",
+      "answer_letter": "C"
+    },
+    {
+      "number": 35,
+      "stem": "In Pre-Technical Studies, business plan section: Operations plan",
+      "options": [
+        "Financial plan",
+        "Market analysis",
+        "Operations plan",
+        "Executive summary"
+      ],
+      "correct": "Operations plan",
+      "answer_letter": "C"
+    },
+    {
+      "number": 36,
+      "stem": "In Pre-Technical Studies, business plan section: Financial plan",
+      "options": [
+        "Market analysis",
+        "Operations plan",
+        "Financial plan",
+        "Executive summary"
+      ],
+      "correct": "Financial plan",
+      "answer_letter": "C"
+    },
+    {
+      "number": 37,
+      "stem": "During a practical lesson, business plan section: Executive summary",
+      "options": [
+        "Financial plan",
+        "Market analysis",
+        "Executive summary",
+        "Operations plan"
+      ],
+      "correct": "Executive summary",
+      "answer_letter": "C"
+    },
+    {
+      "number": 38,
+      "stem": "During a practical lesson, business plan section: Market analysis",
+      "options": [
+        "Executive summary",
+        "Market analysis",
+        "Financial plan",
+        "Operations plan"
+      ],
+      "correct": "Market analysis",
+      "answer_letter": "B"
+    },
+    {
+      "number": 39,
+      "stem": "During a practical lesson, business plan section: Operations plan",
+      "options": [
+        "Market analysis",
+        "Financial plan",
+        "Executive summary",
+        "Operations plan"
+      ],
+      "correct": "Operations plan",
+      "answer_letter": "D"
+    },
+    {
+      "number": 40,
+      "stem": "According to CBC expectations, business plan section: Executive summary",
+      "options": [
+        "Operations plan",
+        "Financial plan",
+        "Executive summary",
+        "Market analysis"
+      ],
+      "correct": "Executive summary",
+      "answer_letter": "C"
+    },
+    {
+      "number": 41,
+      "stem": "According to CBC expectations, business plan section: Executive summary",
+      "options": [
+        "Executive summary",
+        "Operations plan",
+        "Financial plan",
+        "Market analysis"
+      ],
+      "correct": "Financial plan",
+      "answer_letter": "C"
+    },
+    {
+      "number": 42,
+      "stem": "According to CBC expectations, business plan section: Market analysis",
+      "options": [
+        "Executive summary",
+        "Operations plan",
+        "Financial plan",
+        "Market analysis"
+      ],
+      "correct": "Market analysis",
+      "answer_letter": "D"
+    },
+    {
+      "number": 43,
+      "stem": "According to CBC expectations, business plan section: Market analysis",
+      "options": [
+        "Executive summary",
+        "Market analysis",
+        "Financial plan",
+        "Operations plan"
+      ],
+      "correct": "Executive summary",
+      "answer_letter": "A"
+    },
+    {
+      "number": 44,
+      "stem": "According to CBC expectations, business plan section: Operations plan",
+      "options": [
+        "Market analysis",
+        "Executive summary",
+        "Operations plan",
+        "Financial plan"
+      ],
+      "correct": "Operations plan",
+      "answer_letter": "C"
+    },
+    {
+      "number": 45,
+      "stem": "According to CBC expectations, business plan section: Operations plan",
+      "options": [
+        "Market analysis",
+        "Financial plan",
+        "Operations plan",
+        "Executive summary"
+      ],
+      "correct": "Executive summary",
+      "answer_letter": "D"
+    },
+    {
+      "number": 46,
+      "stem": "According to CBC expectations, business plan section: Financial plan",
+      "options": [
+        "Operations plan",
+        "Executive summary",
+        "Market analysis",
+        "Financial plan"
+      ],
+      "correct": "Financial plan",
+      "answer_letter": "D"
+    },
+    {
+      "number": 47,
+      "stem": "According to CBC expectations, business plan section: Financial plan",
+      "options": [
+        "Operations plan",
+        "Financial plan",
+        "Market analysis",
+        "Executive summary"
+      ],
+      "correct": "Market analysis",
+      "answer_letter": "C"
+    },
+    {
+      "number": 48,
+      "stem": "Which statement is correct? business plan section: Executive summary",
+      "options": [
+        "Market analysis",
+        "Financial plan",
+        "Operations plan",
+        "Executive summary"
+      ],
+      "correct": "Executive summary",
+      "answer_letter": "D"
+    },
+    {
+      "number": 49,
+      "stem": "Which statement is correct? business plan section: Market analysis",
+      "options": [
+        "Operations plan",
+        "Executive summary",
+        "Financial plan",
+        "Market analysis"
+      ],
+      "correct": "Market analysis",
+      "answer_letter": "D"
+    },
+    {
+      "number": 50,
+      "stem": "Which statement is correct? business plan section: Operations plan",
+      "options": [
+        "Financial plan",
+        "Executive summary",
+        "Market analysis",
+        "Operations plan"
+      ],
+      "correct": "Operations plan",
+      "answer_letter": "D"
+    },
+    {
+      "number": 51,
+      "stem": "Which statement is correct? business plan section: Financial plan",
+      "options": [
+        "Financial plan",
+        "Market analysis",
+        "Executive summary",
+        "Operations plan"
+      ],
+      "correct": "Financial plan",
+      "answer_letter": "A"
+    },
+    {
+      "number": 52,
+      "stem": "business plan section: Executive summary",
+      "options": [
+        "Executive summary",
+        "Market analysis",
+        "Financial plan",
+        "Operations plan"
+      ],
+      "correct": "Executive summary",
+      "answer_letter": "A"
+    },
+    {
+      "number": 53,
+      "stem": "business plan section: Market analysis",
+      "options": [
+        "Operations plan",
+        "Financial plan",
+        "Market analysis",
+        "Executive summary"
+      ],
+      "correct": "Market analysis",
+      "answer_letter": "C"
+    },
+    {
+      "number": 54,
+      "stem": "business plan section: Operations plan",
+      "options": [
+        "Operations plan",
+        "Executive summary",
+        "Market analysis",
+        "Financial plan"
+      ],
+      "correct": "Operations plan",
+      "answer_letter": "A"
+    },
+    {
+      "number": 55,
+      "stem": "business plan section: Financial plan",
+      "options": [
+        "Financial plan",
+        "Market analysis",
+        "Operations plan",
+        "Executive summary"
+      ],
+      "correct": "Financial plan",
+      "answer_letter": "A"
+    },
+    {
+      "number": 56,
+      "stem": "In Pre-Technical Studies, business plan section: Executive summary",
+      "options": [
+        "Operations plan",
+        "Executive summary",
+        "Market analysis",
+        "Financial plan"
+      ],
+      "correct": "Executive summary",
+      "answer_letter": "B"
+    },
+    {
+      "number": 57,
+      "stem": "In Pre-Technical Studies, business plan section: Market analysis",
+      "options": [
+        "Executive summary",
+        "Operations plan",
+        "Market analysis",
+        "Financial plan"
+      ],
+      "correct": "Executive summary",
+      "answer_letter": "A"
+    },
+    {
+      "number": 58,
+      "stem": "In Pre-Technical Studies, business plan section: Operations plan",
+      "options": [
+        "Executive summary",
+        "Financial plan",
+        "Market analysis",
+        "Operations plan"
+      ],
+      "correct": "Operations plan",
+      "answer_letter": "D"
+    },
+    {
+      "number": 59,
+      "stem": "In Pre-Technical Studies, business plan section: Operations plan",
+      "options": [
+        "Operations plan",
+        "Executive summary",
+        "Financial plan",
+        "Market analysis"
+      ],
+      "correct": "Market analysis",
+      "answer_letter": "D"
+    },
+    {
+      "number": 60,
+      "stem": "In Pre-Technical Studies, business plan section: Financial plan",
+      "options": [
+        "Operations plan",
+        "Financial plan",
+        "Executive summary",
+        "Market analysis"
+      ],
+      "correct": "Financial plan",
+      "answer_letter": "B"
+    },
+    {
+      "number": 61,
+      "stem": "In Pre-Technical Studies, business plan section: Financial plan",
+      "options": [
+        "Market analysis",
+        "Financial plan",
+        "Operations plan",
+        "Executive summary"
+      ],
+      "correct": "Market analysis",
+      "answer_letter": "A"
+    },
+    {
+      "number": 62,
+      "stem": "During a practical lesson, business plan section: Executive summary",
+      "options": [
+        "Operations plan",
+        "Market analysis",
+        "Financial plan",
+        "Executive summary"
+      ],
+      "correct": "Executive summary",
+      "answer_letter": "D"
+    },
+    {
+      "number": 63,
+      "stem": "During a practical lesson, business plan section: Market analysis",
+      "options": [
+        "Market analysis",
+        "Operations plan",
+        "Executive summary",
+        "Financial plan"
+      ],
+      "correct": "Market analysis",
+      "answer_letter": "A"
+    },
+    {
+      "number": 64,
+      "stem": "During a practical lesson, business plan section: Operations plan",
+      "options": [
+        "Financial plan",
+        "Market analysis",
+        "Operations plan",
+        "Executive summary"
+      ],
+      "correct": "Operations plan",
+      "answer_letter": "C"
+    },
+    {
+      "number": 65,
+      "stem": "According to CBC expectations, business plan section: Executive summary",
+      "options": [
+        "Market analysis",
+        "Executive summary",
+        "Financial plan",
+        "Operations plan"
+      ],
+      "correct": "Executive summary",
+      "answer_letter": "B"
+    },
+    {
+      "number": 66,
+      "stem": "According to CBC expectations, business plan section: Market analysis",
+      "options": [
+        "Financial plan",
+        "Operations plan",
+        "Executive summary",
+        "Market analysis"
+      ],
+      "correct": "Market analysis",
+      "answer_letter": "D"
+    },
+    {
+      "number": 67,
+      "stem": "According to CBC expectations, business plan section: Operations plan",
+      "options": [
+        "Financial plan",
+        "Executive summary",
+        "Market analysis",
+        "Operations plan"
+      ],
+      "correct": "Operations plan",
+      "answer_letter": "D"
+    },
+    {
+      "number": 68,
+      "stem": "According to CBC expectations, business plan section: Financial plan",
+      "options": [
+        "Executive summary",
+        "Market analysis",
+        "Operations plan",
+        "Financial plan"
+      ],
+      "correct": "Financial plan",
+      "answer_letter": "D"
+    },
+    {
+      "number": 69,
+      "stem": "Which statement is correct? business plan section: Executive summary",
+      "options": [
+        "Financial plan",
+        "Executive summary",
+        "Operations plan",
+        "Market analysis"
+      ],
+      "correct": "Executive summary",
+      "answer_letter": "B"
+    },
+    {
+      "number": 70,
+      "stem": "Which statement is correct? business plan section: Executive summary",
+      "options": [
+        "Executive summary",
+        "Operations plan",
+        "Market analysis",
+        "Financial plan"
+      ],
+      "correct": "Operations plan",
+      "answer_letter": "B"
+    },
+    {
+      "number": 71,
+      "stem": "Which statement is correct? business plan section: Market analysis",
+      "options": [
+        "Financial plan",
+        "Executive summary",
+        "Operations plan",
+        "Market analysis"
+      ],
+      "correct": "Market analysis",
+      "answer_letter": "D"
+    },
+    {
+      "number": 72,
+      "stem": "Which statement is correct? business plan section: Market analysis",
+      "options": [
+        "Market analysis",
+        "Executive summary",
+        "Financial plan",
+        "Operations plan"
+      ],
+      "correct": "Financial plan",
+      "answer_letter": "C"
+    },
+    {
+      "number": 73,
+      "stem": "Which statement is correct? business plan section: Operations plan",
+      "options": [
+        "Market analysis",
+        "Executive summary",
+        "Financial plan",
+        "Operations plan"
+      ],
+      "correct": "Operations plan",
+      "answer_letter": "D"
+    },
+    {
+      "number": 74,
+      "stem": "Which statement is correct? business plan section: Operations plan",
+      "options": [
+        "Operations plan",
+        "Market analysis",
+        "Financial plan",
+        "Executive summary"
+      ],
+      "correct": "Executive summary",
+      "answer_letter": "D"
+    },
+    {
+      "number": 75,
+      "stem": "Which statement is correct? business plan section: Financial plan",
+      "options": [
+        "Market analysis",
+        "Executive summary",
+        "Operations plan",
+        "Financial plan"
+      ],
+      "correct": "Financial plan",
+      "answer_letter": "D"
+    },
+    {
+      "number": 76,
+      "stem": "Which statement is correct? business plan section: Financial plan",
+      "options": [
+        "Executive summary",
+        "Market analysis",
+        "Financial plan",
+        "Operations plan"
+      ],
+      "correct": "Market analysis",
+      "answer_letter": "B"
+    },
+    {
+      "number": 77,
+      "stem": "business plan section: Executive summary",
+      "options": [
+        "Financial plan",
+        "Operations plan",
+        "Market analysis",
+        "Executive summary"
+      ],
+      "correct": "Executive summary",
+      "answer_letter": "D"
+    },
+    {
+      "number": 78,
+      "stem": "business plan section: Market analysis",
+      "options": [
+        "Executive summary",
+        "Market analysis",
+        "Financial plan",
+        "Operations plan"
+      ],
+      "correct": "Market analysis",
+      "answer_letter": "B"
+    },
+    {
+      "number": 79,
+      "stem": "business plan section: Operations plan",
+      "options": [
+        "Market analysis",
+        "Financial plan",
+        "Executive summary",
+        "Operations plan"
+      ],
+      "correct": "Operations plan",
+      "answer_letter": "D"
+    },
+    {
+      "number": 80,
+      "stem": "business plan section: Financial plan",
+      "options": [
+        "Executive summary",
+        "Financial plan",
+        "Operations plan",
+        "Market analysis"
+      ],
+      "correct": "Financial plan",
+      "answer_letter": "B"
+    }
+  ],
+  "section_b": [
+    {
+      "number": 1,
+      "stem": "List three components of a business plan. (3 marks)",
+      "marks": 3,
+      "model_answer": "a. Executive summary\nb. Marketing\nc. Financial plan"
+    },
+    {
+      "number": 2,
+      "stem": "Explain key concepts in 5.3 Business Plan. (3 marks)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 3,
+      "stem": "List three facts learners should know about 5.3 Business Plan. (3 marks)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 4,
+      "stem": "Describe one practical activity for 5.3 Business Plan. (2 marks)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 5,
+      "stem": "State two assessment strategies for 5.3 Business Plan. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 6,
+      "stem": "Give two real-life applications of 5.3 Business Plan. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 7,
+      "stem": "Outline two safety practices related to 5.3 Business Plan. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 8,
+      "stem": "List three components of a business plan. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "a. Executive summary\nb. Marketing\nc. Financial plan"
+    },
+    {
+      "number": 9,
+      "stem": "Explain key concepts in 5.3 Business Plan. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 10,
+      "stem": "List three facts learners should know about 5.3 Business Plan. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 11,
+      "stem": "Describe one practical activity for 5.3 Business Plan. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 12,
+      "stem": "State two assessment strategies for 5.3 Business Plan. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 13,
+      "stem": "Give two real-life applications of 5.3 Business Plan. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 14,
+      "stem": "Outline two safety practices related to 5.3 Business Plan. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 15,
+      "stem": "List three components of a business plan. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "a. Executive summary\nb. Marketing\nc. Financial plan"
+    },
+    {
+      "number": 16,
+      "stem": "Explain key concepts in 5.3 Business Plan. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 17,
+      "stem": "List three facts learners should know about 5.3 Business Plan. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 18,
+      "stem": "Describe one practical activity for 5.3 Business Plan. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 19,
+      "stem": "State two assessment strategies for 5.3 Business Plan. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 20,
+      "stem": "Give two real-life applications of 5.3 Business Plan. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 21,
+      "stem": "Outline two safety practices related to 5.3 Business Plan. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 22,
+      "stem": "List three components of a business plan. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "a. Executive summary\nb. Marketing\nc. Financial plan"
+    },
+    {
+      "number": 23,
+      "stem": "Explain key concepts in 5.3 Business Plan. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 24,
+      "stem": "List three facts learners should know about 5.3 Business Plan. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 25,
+      "stem": "Describe one practical activity for 5.3 Business Plan. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 26,
+      "stem": "State two assessment strategies for 5.3 Business Plan. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 27,
+      "stem": "Give two real-life applications of 5.3 Business Plan. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 28,
+      "stem": "Outline two safety practices related to 5.3 Business Plan. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 29,
+      "stem": "List three components of a business plan. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "a. Executive summary\nb. Marketing\nc. Financial plan"
+    },
+    {
+      "number": 30,
+      "stem": "Explain key concepts in 5.3 Business Plan. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 31,
+      "stem": "List three facts learners should know about 5.3 Business Plan. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 32,
+      "stem": "Describe one practical activity for 5.3 Business Plan. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 33,
+      "stem": "State two assessment strategies for 5.3 Business Plan. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 34,
+      "stem": "Give two real-life applications of 5.3 Business Plan. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 35,
+      "stem": "Outline two safety practices related to 5.3 Business Plan. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 36,
+      "stem": "List three components of a business plan. (3 marks — item 6)",
+      "marks": 3,
+      "model_answer": "a. Executive summary\nb. Marketing\nc. Financial plan"
+    },
+    {
+      "number": 37,
+      "stem": "Explain key concepts in 5.3 Business Plan. (3 marks — item 6)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 38,
+      "stem": "List three facts learners should know about 5.3 Business Plan. (3 marks — item 6)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 39,
+      "stem": "Describe one practical activity for 5.3 Business Plan. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 40,
+      "stem": "State two assessment strategies for 5.3 Business Plan. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 41,
+      "stem": "Give two real-life applications of 5.3 Business Plan. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 42,
+      "stem": "Outline two safety practices related to 5.3 Business Plan. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 43,
+      "stem": "List three components of a business plan. (3 marks — item 7)",
+      "marks": 3,
+      "model_answer": "a. Executive summary\nb. Marketing\nc. Financial plan"
+    },
+    {
+      "number": 44,
+      "stem": "Explain key concepts in 5.3 Business Plan. (3 marks — item 7)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 45,
+      "stem": "List three facts learners should know about 5.3 Business Plan. (3 marks — item 7)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    }
+  ]
+}

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script>/*IMIS*/var global=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined"?window:self;try{global.global=global}catch(_){if(typeof window!=="undefined")window.global=window}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vacancies Portal - IMIS</title>
+    <link rel="stylesheet" href="/portals-shared.css?v=329" />
+    <link rel="stylesheet" href="/css/imis-rev321.css?v=324" />
+    <script src="/imis-browser-polyfill.js?v=3"></script>
+    <script src="/imis-frontend-guard.js?v=1"></script>
+  </head>
+  <body class="portal-page">
+    <main class="portal-shell">
+      <header class="portal-header">
+        <h1>Vacancies Portal</h1>
+        <p class="portal-lead">Teaching vacancies, support staff vacancies, and learner admissions in one place.</p>
+        <a class="portal-back-login" href="/" data-portal-home>← Back to Main Index</a>
+      </header>
+
+      <div id="vpGlobalStatus" class="portal-status portal-status--pinned" hidden></div>
+      <div id="vpVacancyAlert" class="admission-portal-vacancy-alert hidden" role="alert" aria-live="polite"></div>
+
+      <details id="vpSsdDemoPanel" class="portal-card vp-ssd-demo-panel hidden">
+        <summary class="vp-ssd-demo-summary">SSD Demo Preview</summary>
+        <p class="portal-password-hint">Preview post-submit confirmation and application status tracking (Super System Developer / Super System Administrator only).</p>
+        <div class="vp-ssd-demo-actions">
+          <button type="button" class="portal-btn secondary" data-vp-demo-purpose="teaching">Preview Teaching submit + track</button>
+          <button type="button" class="portal-btn secondary" data-vp-demo-purpose="support">Preview Support submit + track</button>
+          <button type="button" class="portal-btn secondary" data-vp-demo-purpose="learner_admission">Preview Learner admission submit + track</button>
+        </div>
+        <dl class="vp-ssd-demo-refs small-note">
+          <dt>Teaching</dt><dd>DEMO-VAC-TCH-2026 · demo.teacher@example.com</dd>
+          <dt>Support</dt><dd>DEMO-VAC-SUP-2026 · demo.support@example.com</dd>
+          <dt>Admission</dt><dd>900001 · demo.parent@example.com</dd>
+        </dl>
+      </details>
+
+      <div class="portal-card" id="vpPurposeCard">
+        <h3>Portal Purpose</h3>
+        <div class="vp-purpose-row">
+          <div class="portal-field">
+            <label for="vpPurpose">Select purpose</label>
+            <select id="vpPurpose">
+              <option value="">Choose purpose…</option>
+              <option value="teaching">Vacancy in Teaching</option>
+              <option value="support">Support Staff Vacancy</option>
+              <option value="learner_admission">Learners Admission</option>
+            </select>
+          </div>
+        </div>
+        <p id="vpPurposeHint" class="portal-password-hint warn hidden"></p>
+      </div>
+
+      <div class="portal-card hidden" id="vpSignupCard">
+        <h3>Applicant Sign Up</h3>
+        <div class="portal-grid">
+          <div class="portal-field"><label for="vpFullName">Full Name</label><input id="vpFullName" /></div>
+          <div class="portal-field"><label for="vpMobile">Mobile</label><input id="vpMobile" /></div>
+          <div class="portal-field"><label for="vpEmail">Email</label><input id="vpEmail" type="email" /></div>
+          <div class="portal-field"><label for="vpPassword">Password</label><input id="vpPassword" type="password" autocomplete="new-password" minlength="6" /></div>
+          <p id="vpPasswordHint" class="portal-password-hint warn"></p>
+          <div class="portal-field portal-field--full"><label for="vpConfirm">Confirm Password</label><input id="vpConfirm" type="password" autocomplete="new-password" minlength="6" /></div>
+          <button id="vpSignupBtn" class="portal-btn" type="button">Sign Up</button>
+        </div>
+      </div>
+
+      <div class="portal-card hidden" id="vpLoginCard">
+        <h3>Applicant Log In</h3>
+        <div class="portal-grid">
+          <div class="portal-field"><label for="vpLoginEmail">Email</label><input id="vpLoginEmail" type="email" autocomplete="username" /></div>
+          <div class="portal-field"><label for="vpLoginPassword">Password</label><input id="vpLoginPassword" type="password" autocomplete="current-password" /></div>
+          <button id="vpLoginBtn" class="portal-btn" type="button">Log In</button>
+        </div>
+      </div>
+
+      <div class="portal-card hidden" id="vpForgotCard">
+        <h3>Forgot Password</h3>
+        <div class="portal-grid">
+          <div class="portal-field portal-field--full"><label for="vpForgotEmail">Registered Email</label><input id="vpForgotEmail" type="email" /></div>
+          <div class="portal-field"><label for="vpForgotNewPassword">New Password</label><input id="vpForgotNewPassword" type="password" autocomplete="new-password" minlength="6" /></div>
+          <div class="portal-field"><label for="vpForgotConfirm">Confirm New Password</label><input id="vpForgotConfirm" type="password" autocomplete="new-password" minlength="6" /></div>
+          <button id="vpForgotRequestBtn" class="portal-btn secondary" type="button">Send Reset OTP</button>
+          <div class="portal-field portal-field--full"><label for="vpForgotOtp">OTP Code</label><input id="vpForgotOtp" inputmode="numeric" autocomplete="one-time-code" /></div>
+          <button id="vpForgotResetBtn" class="portal-btn" type="button">Reset Password</button>
+        </div>
+      </div>
+
+      <div class="portal-card hidden" id="vpRequestCard">
+        <h3>Application Submission</h3>
+        <fieldset id="vpSubmissionFieldset" class="vp-submission-fieldset" disabled>
+          <div class="portal-grid">
+            <div class="portal-field portal-field--full">
+              <label for="vpInstitution">Institution</label>
+              <select id="vpInstitution"><option value="">Loading…</option></select>
+            </div>
+            <div id="vpAdvertisedList" class="portal-field portal-field--full vp-advertised-list hidden" role="status" aria-live="polite"></div>
+            <div class="portal-field"><label for="vpIdNo">ID Number</label><input id="vpIdNo" /></div>
+            <div class="portal-field hidden" id="vpTscFlagWrap">
+              <label for="vpTscFlag">Registered Teacher?</label>
+              <select id="vpTscFlag"><option value="no">No</option><option value="yes">Yes</option></select>
+            </div>
+            <div class="portal-field hidden" id="vpTscNoWrap"><label id="vpTscLabel" for="vpTscNo">TSC Number</label><input id="vpTscNo" disabled /></div>
+            <div class="portal-field hidden" id="vpLevelWrap">
+              <label for="vpLevel">Deployment Category</label>
+              <select id="vpLevel">
+                <option value="">Select deployment category</option>
+                <option>ECD</option><option>Primary</option><option>Junior Secondary</option><option>Senior Secondary</option><option>International School</option>
+              </select>
+            </div>
+            <div class="portal-field hidden" id="vpJobTypeWrap">
+              <label id="vpJobTypeLabel" for="vpJobType">Position Applying For</label>
+              <select id="vpSupportPositionPick" class="hidden"><option value="">Select position</option></select>
+              <input id="vpJobType" placeholder="Enter position" />
+            </div>
+            <div class="portal-field hidden" id="vpMajorWrap">
+              <label id="vpMajorLabel" for="vpMajorArea">Major Learning Area</label>
+              <select id="vpMajorArea"><option value="">Loading areas…</option></select>
+            </div>
+            <div class="portal-field hidden" id="vpOtherWrap">
+              <label id="vpOtherLabel" for="vpOtherArea">Other Learning Area</label>
+              <select id="vpOtherArea"><option value="">Select</option></select>
+            </div>
+            <div class="portal-field portal-field--full">
+              <label for="vpDesc">Description</label>
+              <textarea id="vpDesc" rows="2"></textarea>
+            </div>
+            <div class="portal-field portal-field--full vp-doc-upload-section">
+              <label>Documents to upload</label>
+              <div class="vp-doc-row vp-doc-row--7" id="vpDocRow1"></div>
+              <div class="vp-doc-row vp-doc-row--3" id="vpDocRow2"></div>
+            </div>
+            <button id="vpSubmitBtn" class="portal-btn" type="button">Submit Request</button>
+          </div>
+        </fieldset>
+        <p id="vpLoginRequiredNote" class="portal-password-hint warn hidden">Sign up and log in to access Application Submission.</p>
+        <div id="vpSubmitConfirm" class="portal-status success hidden"></div>
+      </div>
+
+      <div class="portal-card hidden" id="vpTrackCard">
+        <h3>Application Status</h3>
+        <div class="portal-grid">
+          <div class="portal-field"><label for="vpTrackId">Tracking Number or Request ID</label><input id="vpTrackId" placeholder="IMIS-VAC-2026-00001 or numeric ID" /></div>
+          <div class="portal-field"><label for="vpTrackEmail">Email</label><input id="vpTrackEmail" type="email" /></div>
+          <button id="vpTrackBtn" class="portal-btn" type="button">Check Status</button>
+        </div>
+        <pre id="vpTrackResult" class="portal-status"></pre>
+      </div>
+
+      <div class="portal-card hidden" id="vpAdmissionCard">
+        <h3>Learner Admission Application</h3>
+        <div class="portal-grid">
+          <div class="portal-field"><label for="applicantEmail">Email address (required for tracking)</label><input id="applicantEmail" type="email" placeholder="parent@domain.com" /></div>
+          <div class="portal-field"><label for="applicantPhone">Mobile SMS</label><input id="applicantPhone" placeholder="+2547..." /></div>
+          <div class="portal-field portal-field--full">
+            <label for="institutionPick">Institution</label>
+            <select id="institutionPick"><option value="">Loading institutions…</option></select>
+          </div>
+          <div class="portal-field"><label for="learnerName">Learner full name</label><input id="learnerName" /></div>
+          <div class="portal-field">
+            <label for="learnerType">Type of Application</label>
+            <select id="learnerType">
+              <option value="NEW">New</option>
+              <option value="TRANSFER">Transfer</option>
+            </select>
+          </div>
+          <div id="newGradeSection" class="portal-field">
+            <label for="gradeOrForm">Grade</label>
+            <select id="gradeOrForm">
+              <option value="">Select grade</option>
+              <option>Play Group</option><option>PP1</option><option>PP2</option>
+              <option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option>
+              <option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option>
+              <option>Grade 9</option><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option>
+              <option>Form 3</option><option>Form 4</option>
+            </select>
+          </div>
+          <div id="newLearnerExtras" class="portal-grid portal-grid-span2 hidden">
+            <div class="portal-field"><label for="parentNameNew">Parent / guardian full name</label><input id="parentNameNew" /></div>
+            <div class="portal-field"><label for="parentResidence">Residence</label><input id="parentResidence" /></div>
+            <div class="portal-field"><label for="parentEmergency">Parent/Guardian Contact</label><input id="parentEmergency" /></div>
+            <div class="portal-field"><label for="parentEmailInline">Email address</label><input id="parentEmailInline" type="email" placeholder="parent@domain.com" /></div>
+          </div>
+          <div id="transferExtras" class="portal-grid portal-grid-span2 hidden">
+            <div class="portal-field"><label for="priorSchoolName">Transfer from (school name)</label><input id="priorSchoolName" /></div>
+            <div class="portal-field"><label for="priorCounty">Transferred county</label><input id="priorCounty" /></div>
+            <div class="portal-field"><label for="assessmentNumber">Assessment number</label><input id="assessmentNumber" /></div>
+            <div class="portal-field"><label for="upiNumber">UPI number</label><input id="upiNumber" /></div>
+            <div class="portal-field"><label for="priorAdmissionNumber">Admission number (previous)</label><input id="priorAdmissionNumber" /></div>
+            <div class="portal-field"><label for="transferReason">Transfer reason</label><input id="transferReason" /></div>
+          </div>
+          <button id="submitAdmissionBtn" class="portal-btn" type="button">Submit admission request</button>
+          <div id="admissionPostSubmitBar" class="portal-btn-row portal-action-bar hidden">
+            <button id="admissionNewAppBtn" class="portal-btn" type="button">Submit another application</button>
+            <button id="admissionUnlimitedBtn" class="portal-btn secondary" type="button">New application (unlimited)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="portal-card hidden" id="vpAdmissionTrackCard">
+        <h3>Track Learner Admission</h3>
+        <div class="portal-grid">
+          <div class="portal-field"><label for="trackRequestId">Reference ID</label><input id="trackRequestId" inputmode="numeric" placeholder="e.g. 12" /></div>
+          <div class="portal-field"><label for="trackApplicantEmail">Email used on application</label><input id="trackApplicantEmail" type="email" /></div>
+          <button id="lookupStatusBtn" class="portal-btn secondary" type="button">Check status</button>
+        </div>
+        <pre id="trackResult" class="portal-status"></pre>
+        <div id="admissionTrackActionBar" class="portal-btn-row portal-action-bar hidden">
+          <button id="admissionTrackNewBtn" class="portal-btn" type="button">Submit another application</button>
+          <button id="admissionTrackUnlimitedBtn" class="portal-btn secondary" type="button">New application (unlimited)</button>
+        </div>
+      </div>
+    </main>
+    <script src="/portals-shared.js?v=329"></script>
+    <script src="/vacancies-portal.js?v=329"></script>
+  </body>
+</html>

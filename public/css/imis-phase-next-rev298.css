@@ -1,0 +1,69 @@
+/* IMIS phase-next rev298 — registry tenant scope, LSI preview, assignment dashboard widgets */
+
+.admission-register-lsin {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82rem;
+  letter-spacing: 0.03em;
+  color: #1a5276;
+  white-space: nowrap;
+}
+
+.admission-register-actions .ax-btn--xs {
+  min-width: 28px;
+  padding: 2px 6px;
+}
+
+.imis-bio-pending-panel .imis-bio-pending-toolbar {
+  margin: 0 0 12px;
+  align-items: flex-end;
+}
+
+.imis-bio-pending-grade-field[hidden] {
+  display: none !important;
+}
+
+.imis-bio-pending-table-wrap {
+  margin-top: 8px;
+}
+
+.imis-bio-pending-actions {
+  white-space: nowrap;
+}
+
+.imis-bio-pending-actions .ax-btn--xs {
+  min-width: 28px;
+  padding: 2px 6px;
+}
+
+.admission-register-table-wrap {
+  overflow-x: auto;
+}
+
+.admission-register-table th:nth-child(3),
+.admission-register-table td:nth-child(3) {
+  min-width: 72px;
+}
+
+.imis-dash-assignments-widget {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid rgba(26, 82, 118, 0.12);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.imis-dash-assignments-widget h4 {
+  margin: 0 0 10px;
+  font-size: 0.95rem;
+  color: #1a5276;
+}
+
+.field-learner_system_id-preview {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: #1a5276;
+}
+
+.imis-lsi-preview-hint {
+  margin: 4px 0 0;
+  color: #5d6d7e;
+}

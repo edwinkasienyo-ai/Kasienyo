@@ -1,0 +1,18 @@
+# ICT Manager login + portal role labels — deploy on VPS (Hostinger terminal)
+cd /var/www/imis
+
+# Copy updated files from your PC first (or git pull), then:
+docker cp public/main.js imis_app:/app/public/main.js
+docker cp public/index.html imis_app:/app/public/index.html
+docker cp src/app.js imis_app:/app/app.js
+
+docker compose -f docker-compose.prod.yml restart app
+docker compose -f docker-compose.prod.yml up -d nginx
+
+# Hard refresh login page: Ctrl+F5 on https://www.theimis.com
+
+# ICT Manager test login (Staff / BoM / PA Portal):
+#   Portal role: ICT Manager
+#   Institution code: 042/CS/001
+#   Username: Kasienyo   (NOT sienyo / SSD usernames)
+#   Password: (password set at registration)

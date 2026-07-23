@@ -1,0 +1,590 @@
+/* rev422 header — row1 filters+search ribbon, row2 welcome+nav */
+
+body.dashboard-page .imis-header__row--toolbar {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+  min-height: 36px;
+  overflow-x: auto;
+}
+
+body.dashboard-page .imis-header__row--nav {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 6px !important;
+  min-height: 32px;
+  padding: 2px 0 4px;
+  overflow-x: auto;
+}
+
+body.dashboard-page .imis-header__row--toolbar .imis-header__search-stack {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: min(520px, 58vw);
+}
+
+body.dashboard-page .imis-header__row--toolbar .imis-header__toolbar-inline {
+  flex-wrap: nowrap;
+  width: 100%;
+}
+
+.imis-header__build--row-end {
+  flex: 0 0 auto !important;
+  margin-left: auto !important;
+  font-size: 9px !important;
+  max-width: min(240px, 28vw);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 2px 6px !important;
+}
+
+.imis-header__welcome-slot {
+  display: inline-flex !important;
+  align-items: center !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  max-width: 55% !important;
+  overflow: hidden;
+}
+
+.imis-header__welcome-slot--stacked {
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  max-width: min(520px, 58%) !important;
+  gap: 1px;
+  overflow: visible;
+}
+
+#dashboardWelcomeMeta.imis-header__welcome-meta--visible,
+.imis-header__welcome-meta--visible {
+  display: inline-flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.45rem;
+  max-width: 100%;
+  font-size: 10px;
+  line-height: 1.35;
+  color: var(--imis-header-welcome-meta, #d4af37);
+}
+
+.imis-header__welcome-inst {
+  font-weight: 700;
+  color: var(--imis-header-welcome-inst, #f5d76e);
+}
+
+.imis-header__welcome-code {
+  font-weight: 600;
+  opacity: 0.92;
+}
+
+.imis-header__welcome-role {
+  font-weight: 600;
+}
+
+.imis-header__welcome-sep {
+  opacity: 0.75;
+  font-weight: 700;
+  padding: 0 1px;
+}
+
+#dashboardWelcomeLine.imis-header__welcome--single-line,
+#dashboardWelcomeLine.imis-header__welcome--gold,
+#dashboardWelcomeLine.imis-header__welcome {
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  color: #fbbf24 !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+body.dashboard-page .imis-header__row--nav .imis-header__right--unified {
+  flex: 0 0 auto !important;
+  margin-left: auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  flex-wrap: nowrap !important;
+}
+
+/* Nav pills — horizontal text labels like reference photo */
+body.dashboard-page .imis-header__right--labeled .imis-header__icon-btn[data-header-label] {
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  width: auto !important;
+  min-width: 0 !important;
+  min-height: 24px !important;
+  max-height: 26px !important;
+  height: 26px !important;
+  padding: 0 10px !important;
+  margin: 0 !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(56, 189, 248, 0.45) !important;
+  background: rgba(30, 58, 120, 0.72) !important;
+  overflow: visible !important;
+}
+
+body.dashboard-page .imis-header__right--labeled .imis-header__icon-btn[data-header-label] i {
+  font-size: 10px !important;
+  line-height: 1 !important;
+  color: #f8fafc !important;
+  background: transparent !important;
+}
+
+body.dashboard-page .imis-header__right--labeled .imis-header__icon-btn[data-header-label]::after {
+  content: attr(data-header-label) !important;
+  display: inline !important;
+  position: static !important;
+  transform: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  color: #f8fafc !important;
+  background: transparent !important;
+  white-space: nowrap !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+body.dashboard-page .imis-header__right--labeled .imis-header__icon-btn--profile {
+  border: 2px solid #f8fafc !important;
+  background: rgba(30, 58, 120, 0.55) !important;
+  padding: 0 10px !important;
+}
+
+body.dashboard-page #logoutButton.imis-header__pill-btn--logout {
+  background: #7c3aed !important;
+  border-color: #a78bfa !important;
+  color: #fff !important;
+  min-height: 26px !important;
+  height: 26px !important;
+  padding: 0 12px !important;
+  border-radius: 999px !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+}
+
+/* Profile button fully visible */
+.imis-header__right--labeled .imis-header__icon-btn--profile {
+  min-width: auto !important;
+  min-height: 24px !important;
+  max-height: 26px !important;
+  height: 26px !important;
+  padding: 0 8px !important;
+  overflow: visible !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+}
+
+.imis-header__profile-avatar {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.imis-header__right--labeled .imis-header__icon-btn[data-header-label]::after {
+  display: inline !important;
+  white-space: nowrap;
+}
+
+/* Notification badge */
+#imisHeaderNotifications.imis-header__icon-btn--has-badge::after {
+  content: attr(data-badge-count);
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  min-width: 14px;
+  height: 14px;
+  padding: 0 3px;
+  border-radius: 8px;
+  background: #dc2626;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 14px;
+  text-align: center;
+}
+
+#imisHeaderNotifications {
+  position: relative;
+}
+
+/* Recycle bin — horizontal tabs, no blocking headers */
+.archive-restore-hub--table-only .archive-restore-hub__head {
+  display: none !important;
+}
+
+.form-area > .submodule-tab-bar {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: stretch !important;
+  align-content: flex-start !important;
+  gap: 6px 8px !important;
+  max-height: none !important;
+  overflow: visible !important;
+  margin-bottom: 8px !important;
+  padding: 4px 0 !important;
+}
+
+.form-area > .submodule-tab-bar .submodule-tab-chip {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 28px !important;
+  padding: 6px 10px !important;
+  white-space: nowrap !important;
+  line-height: 1.2 !important;
+}
+
+.form-area > .submodule-tab-bar .submodule-tab-chip.ax-btn--icon-only::before,
+.form-area > .submodule-tab-bar .submodule-tab-chip.ax-btn--icon-only::after {
+  content: none !important;
+  display: none !important;
+}
+
+.form-area > .submodule-tab-bar .submodule-tab-label {
+  display: inline !important;
+  max-width: none !important;
+  overflow: visible !important;
+  white-space: nowrap !important;
+}
+
+.main-content .table-area:empty,
+.recycle-active .table-area {
+  display: none !important;
+}
+
+/* Security tables */
+.sec-users-table tbody tr:nth-child(odd) td,
+.sec-cred-table tbody tr:nth-child(odd) td,
+.sec-audit-table tbody tr:nth-child(odd) td {
+  background: rgba(15, 38, 64, 0.92) !important;
+  color: #f5e6b8 !important;
+}
+
+.sec-users-table tbody tr:nth-child(even) td,
+.sec-cred-table tbody tr:nth-child(even) td,
+.sec-audit-table tbody tr:nth-child(even) td {
+  background: rgba(30, 64, 120, 0.88) !important;
+  color: #f5e6b8 !important;
+}
+
+.sec-users-table th,
+.sec-cred-table th,
+.sec-audit-table th {
+  color: #f5c842 !important;
+  background: rgba(15, 38, 64, 0.95) !important;
+}
+
+.sec-users-table--with-actions .sec-users-actions-head,
+.sec-users-table--with-actions .sec-users-actions {
+  width: 9.5rem;
+  min-width: 9.5rem;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.sec-users-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 1.2;
+}
+
+.sec-users-action-btn--deactivate {
+  color: #fff;
+  background: #dc2626;
+  border-color: #b91c1c;
+}
+
+.sec-users-action-btn--deactivate:hover {
+  background: #b91c1c;
+}
+
+.sec-users-action-btn--reactivate {
+  color: #fff;
+  background: #059669;
+  border-color: #047857;
+}
+
+.sec-users-action-btn--reactivate:hover {
+  background: #047857;
+}
+
+.sec-users-marks-badge {
+  display: inline-block;
+  padding: 0.2rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.sec-users-marks-badge--on {
+  color: #065f46;
+  background: rgba(16, 185, 129, 0.2);
+}
+
+.sec-users-marks-badge--off {
+  color: #991b1b;
+  background: rgba(239, 68, 68, 0.18);
+}
+
+.archive-restore-table-wrap .dashboard-table tbody tr:nth-child(odd) td {
+  background: rgba(15, 38, 64, 0.92) !important;
+  color: #f5e6b8 !important;
+}
+
+.archive-restore-table-wrap .dashboard-table tbody tr:nth-child(even) td {
+  background: rgba(30, 64, 120, 0.88) !important;
+  color: #f5e6b8 !important;
+}
+
+.recycle-row-actions {
+  display: inline-flex;
+  gap: 4px;
+}
+
+/* Install IMIS confirm — centered modal */
+.imis-install-confirm-modal {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 200000 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: rgba(15, 23, 42, 0.62) !important;
+  padding: 1rem !important;
+}
+.imis-install-confirm-modal__card {
+  width: min(420px, 92vw);
+  background: #fff;
+  border: 1px solid #c9d8ea;
+  border-radius: 12px;
+  box-shadow: 0 16px 40px rgba(15, 56, 96, 0.28);
+  padding: 1.1rem 1.2rem;
+}
+.imis-install-confirm-modal__card h3 {
+  margin: 0 0 0.5rem;
+  color: #0f3860;
+}
+.imis-install-confirm-modal__card p {
+  margin: 0 0 1rem;
+  color: #334155;
+  font-size: 0.92rem;
+}
+.imis-install-confirm-modal__actions {
+  display: flex;
+  gap: 0.65rem;
+  justify-content: center;
+}
+.imis-install-confirm-modal__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: none;
+  border-radius: 8px;
+  padding: 0.45rem 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.imis-install-confirm-modal__btn--yes {
+  background: #16a34a;
+  color: #fff;
+}
+.imis-install-confirm-modal__btn--no {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+/* Registry row actions — small horizontal icons */
+.search-inline-actions,
+.dashboard-table .search-inline-actions {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 2px !important;
+  white-space: nowrap !important;
+}
+.search-action-icon {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 22px !important;
+  min-width: 22px !important;
+  height: 22px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 4px !important;
+  font-size: 11px !important;
+  line-height: 1 !important;
+}
+
+/* Module rights — inline compact filters */
+.module-rights-filters-inline {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: flex-end !important;
+  gap: 8px !important;
+  margin: 4px 0 6px !important;
+}
+.module-rights-inline-field {
+  display: inline-flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+  min-width: 0 !important;
+  flex: 0 1 auto !important;
+  margin: 0 !important;
+}
+.module-rights-inline-field span {
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  color: #1e4f7f !important;
+  line-height: 1.1 !important;
+}
+.module-rights-inline-field select {
+  min-height: 26px !important;
+  max-height: 26px !important;
+  height: 26px !important;
+  padding: 2px 6px !important;
+  font-size: 10px !important;
+  min-width: 110px !important;
+  max-width: 180px !important;
+}
+.module-rights-inline-field input[type="search"] {
+  min-height: 26px !important;
+  max-height: 26px !important;
+  height: 26px !important;
+  padding: 2px 8px !important;
+  font-size: 10px !important;
+  min-width: 140px !important;
+  max-width: 220px !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 4px !important;
+}
+.module-rights-filters-inline .module-rights-inline-field--user select {
+  min-width: 140px !important;
+  max-width: 220px !important;
+}
+.module-rights-filters-inline .module-rights-inline-field--search input {
+  min-width: 160px !important;
+  max-width: 240px !important;
+}
+.module-rights-filters-inline .module-rights-inline-field:last-child select {
+  min-width: 140px !important;
+  max-width: 220px !important;
+}
+.module-rights-compact {
+  margin-bottom: 4px !important;
+}
+.module-rights-compact--gold {
+  background: linear-gradient(180deg, rgba(255, 237, 180, 0.45) 0%, rgba(255, 248, 220, 0.35) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.module-rights-compact--gold h3 {
+  color: #8b6914;
+  margin: 0;
+  font-size: 1rem;
+}
+.module-rights-matrix-wrap {
+  background: linear-gradient(180deg, rgba(255, 248, 220, 0.35), rgba(255, 255, 255, 0.9));
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  border-radius: 10px;
+  padding: 8px;
+}
+.module-rights-row--parent .module-rights-label,
+.module-rights-row--parent .module-rights-parent-label,
+.module-rights-row--group td {
+  color: #15803d !important;
+  font-size: 0.92rem !important;
+  font-weight: 800 !important;
+}
+.module-rights-row--sub .module-rights-label,
+.module-rights-row--sub .module-rights-sub-label,
+.module-rights-row--subgroup td {
+  color: #1d4ed8 !important;
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+}
+.module-rights-row--subsub .module-rights-label,
+.module-rights-row--subsub .module-rights-subsub-label {
+  color: #7c3aed !important;
+  font-size: 0.72rem !important;
+  font-weight: 600 !important;
+}
+.module-rights-row--sub-leaf .module-rights-sub-leaf-label {
+  color: #2563eb !important;
+}
+.module-rights-compact p.small-note {
+  margin: 0 !important;
+  font-size: 10px !important;
+}
+
+.module-rights-inline-field--module-search {
+  flex: 1 1 280px;
+  min-width: 220px;
+  max-width: 420px;
+}
+
+.module-rights-inline-field--module-search input {
+  width: 100%;
+  min-width: 200px;
+}
+
+.module-rights-matrix-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px 12px;
+  margin: 10px 0;
+}
+
+.imis-staff-save-banner--success { color: #0a7a32; font-weight: 600; }
+.imis-staff-save-banner--error { color: #b00020; font-weight: 600; }
+
+.registration-staff-link-panel { margin-top: 0.75rem; padding: 0.75rem; border: 1px solid rgba(212,175,55,0.35); border-radius: 8px; }
+.registration-staff-link-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 0.5rem; }
+.registration-staff-link-item { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid #ccc; border-radius: 6px; cursor: pointer; background: #fff; }
+.registration-staff-link-item__name { font-weight: 600; }
+.registration-staff-link-item__meta { font-size: 11px; opacity: 0.8; }
+
+.imis-bio-wizard-panel { margin-top: 0.5rem; padding: 0.5rem; border: 1px dashed rgba(212,175,55,0.5); border-radius: 8px; }
+.imis-bio-wizard-panel__poses { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 0.35rem; }
+.imis-bio-pose { padding: 4px 8px; border-radius: 999px; border: 1px solid #888; font-size: 11px; }
+.imis-bio-pose.is-active { border-color: #d4af37; background: rgba(212,175,55,0.15); font-weight: 700; }
+.imis-bio-pose.is-done { background: rgba(10,122,50,0.12); border-color: #0a7a32; }
+.imis-bio-camera-pose-guide { display: flex; align-items: center; gap: 8px; margin: 0.35rem 0; padding: 0.35rem 0.5rem; background: rgba(0,0,0,0.04); border-radius: 6px; }
+.imis-bio-camera-pose-guide--left_30 .imis-bio-camera-pose-guide__arrow::before { content: "← Turn left"; }
+.imis-bio-camera-pose-guide--left_60 .imis-bio-camera-pose-guide__arrow::before { content: "←← Turn further left"; }
+.imis-bio-camera-pose-guide--right_30 .imis-bio-camera-pose-guide__arrow::before { content: "Turn right →"; }
+.imis-bio-camera-pose-guide--right_60 .imis-bio-camera-pose-guide__arrow::before { content: "Turn further right →→"; }
+.imis-bio-camera-pose-guide--look_up .imis-bio-camera-pose-guide__arrow::before { content: "↑ Look up"; }
+.imis-bio-camera-pose-guide--look_down .imis-bio-camera-pose-guide__arrow::before { content: "↓ Look down"; }
+.imis-bio-camera-pose-guide--front .imis-bio-camera-pose-guide__arrow::before { content: "● Face camera"; }
+.imis-bio-camera-video { max-width: 100%; min-height: 240px; background: #111; border-radius: 8px; }

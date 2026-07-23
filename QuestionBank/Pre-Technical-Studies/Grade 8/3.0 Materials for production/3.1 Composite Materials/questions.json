@@ -1,0 +1,1242 @@
+{
+  "grade": "Grade 8",
+  "strand": "3.0 Materials for production",
+  "sub_strand": "3.1 Composite Materials",
+  "learning_area": "Pre-Technical Studies",
+  "section_a_count": 80,
+  "section_b_count": 45,
+  "section_a": [
+    {
+      "number": 1,
+      "stem": "Which is a composite material?",
+      "options": [
+        "Pure copper sheet",
+        "Single glass pane",
+        "Raw sand only",
+        "Fibreglass"
+      ],
+      "correct": "Fibreglass",
+      "answer_letter": "D"
+    },
+    {
+      "number": 2,
+      "stem": "Which is a composite material?",
+      "options": [
+        "Pure copper sheet",
+        "Raw sand only",
+        "Plywood",
+        "Single glass pane"
+      ],
+      "correct": "Plywood",
+      "answer_letter": "C"
+    },
+    {
+      "number": 3,
+      "stem": "Which is a composite material?",
+      "options": [
+        "Single glass pane",
+        "Carbon fibre reinforced plastic",
+        "Pure copper sheet",
+        "Raw sand only"
+      ],
+      "correct": "Carbon fibre reinforced plastic",
+      "answer_letter": "B"
+    },
+    {
+      "number": 4,
+      "stem": "Which is a composite material?",
+      "options": [
+        "Raw sand only",
+        "Concrete with steel",
+        "Pure copper sheet",
+        "Single glass pane"
+      ],
+      "correct": "Concrete with steel",
+      "answer_letter": "B"
+    },
+    {
+      "number": 5,
+      "stem": "Which is a composite material?",
+      "options": [
+        "Pure copper sheet",
+        "Fibreglass",
+        "Raw sand only",
+        "Single glass pane"
+      ],
+      "correct": "Fibreglass",
+      "answer_letter": "B"
+    },
+    {
+      "number": 6,
+      "stem": "Which is a composite material?",
+      "options": [
+        "Plywood",
+        "Pure copper sheet",
+        "Single glass pane",
+        "Raw sand only"
+      ],
+      "correct": "Plywood",
+      "answer_letter": "A"
+    },
+    {
+      "number": 7,
+      "stem": "Which is a composite material?",
+      "options": [
+        "Raw sand only",
+        "Single glass pane",
+        "Pure copper sheet",
+        "Carbon fibre reinforced plastic"
+      ],
+      "correct": "Carbon fibre reinforced plastic",
+      "answer_letter": "D"
+    },
+    {
+      "number": 8,
+      "stem": "Which is a composite material?",
+      "options": [
+        "Concrete with steel",
+        "Pure copper sheet",
+        "Single glass pane",
+        "Raw sand only"
+      ],
+      "correct": "Concrete with steel",
+      "answer_letter": "A"
+    },
+    {
+      "number": 9,
+      "stem": "Which is a composite material?",
+      "options": [
+        "Raw sand only",
+        "Pure copper sheet",
+        "Fibreglass",
+        "Single glass pane"
+      ],
+      "correct": "Fibreglass",
+      "answer_letter": "C"
+    },
+    {
+      "number": 10,
+      "stem": "Which is a composite material — which option is LEAST appropriate?",
+      "options": [
+        "Raw sand only",
+        "Pure copper sheet",
+        "Single glass pane",
+        "Fibreglass"
+      ],
+      "correct": "Single glass pane",
+      "answer_letter": "C"
+    },
+    {
+      "number": 11,
+      "stem": "Which is a composite material?",
+      "options": [
+        "Single glass pane",
+        "Raw sand only",
+        "Plywood",
+        "Pure copper sheet"
+      ],
+      "correct": "Plywood",
+      "answer_letter": "C"
+    },
+    {
+      "number": 12,
+      "stem": "Which is a composite material — which option is LEAST appropriate?",
+      "options": [
+        "Plywood",
+        "Pure copper sheet",
+        "Single glass pane",
+        "Raw sand only"
+      ],
+      "correct": "Raw sand only",
+      "answer_letter": "D"
+    },
+    {
+      "number": 13,
+      "stem": "Which is a composite material?",
+      "options": [
+        "Pure copper sheet",
+        "Single glass pane",
+        "Raw sand only",
+        "Carbon fibre reinforced plastic"
+      ],
+      "correct": "Carbon fibre reinforced plastic",
+      "answer_letter": "D"
+    },
+    {
+      "number": 14,
+      "stem": "Which is a composite material — which option is LEAST appropriate?",
+      "options": [
+        "Pure copper sheet",
+        "Raw sand only",
+        "Carbon fibre reinforced plastic",
+        "Single glass pane"
+      ],
+      "correct": "Pure copper sheet",
+      "answer_letter": "A"
+    },
+    {
+      "number": 15,
+      "stem": "Which is a composite material?",
+      "options": [
+        "Single glass pane",
+        "Pure copper sheet",
+        "Concrete with steel",
+        "Raw sand only"
+      ],
+      "correct": "Concrete with steel",
+      "answer_letter": "C"
+    },
+    {
+      "number": 16,
+      "stem": "Which is a composite material — which option is LEAST appropriate?",
+      "options": [
+        "Raw sand only",
+        "Pure copper sheet",
+        "Concrete with steel",
+        "Single glass pane"
+      ],
+      "correct": "Pure copper sheet",
+      "answer_letter": "B"
+    },
+    {
+      "number": 17,
+      "stem": "Which is a composite material?",
+      "options": [
+        "Raw sand only",
+        "Single glass pane",
+        "Fibreglass",
+        "Pure copper sheet"
+      ],
+      "correct": "Fibreglass",
+      "answer_letter": "C"
+    },
+    {
+      "number": 18,
+      "stem": "Which is a composite material?",
+      "options": [
+        "Raw sand only",
+        "Carbon fibre reinforced plastic",
+        "Single glass pane",
+        "Pure copper sheet"
+      ],
+      "correct": "Carbon fibre reinforced plastic",
+      "answer_letter": "B"
+    },
+    {
+      "number": 19,
+      "stem": "Which is a composite material?",
+      "options": [
+        "Concrete with steel",
+        "Single glass pane",
+        "Raw sand only",
+        "Pure copper sheet"
+      ],
+      "correct": "Concrete with steel",
+      "answer_letter": "A"
+    },
+    {
+      "number": 20,
+      "stem": "Which is a composite material?",
+      "options": [
+        "Single glass pane",
+        "Raw sand only",
+        "Pure copper sheet",
+        "Fibreglass"
+      ],
+      "correct": "Fibreglass",
+      "answer_letter": "D"
+    },
+    {
+      "number": 21,
+      "stem": "Which is a composite material?",
+      "options": [
+        "Single glass pane",
+        "Plywood",
+        "Pure copper sheet",
+        "Raw sand only"
+      ],
+      "correct": "Plywood",
+      "answer_letter": "B"
+    },
+    {
+      "number": 22,
+      "stem": "Which is a composite material?",
+      "options": [
+        "Single glass pane",
+        "Raw sand only",
+        "Fibreglass",
+        "Pure copper sheet"
+      ],
+      "correct": "Fibreglass",
+      "answer_letter": "C"
+    },
+    {
+      "number": 23,
+      "stem": "Which is a composite material — which option is LEAST appropriate?",
+      "options": [
+        "Pure copper sheet",
+        "Single glass pane",
+        "Raw sand only",
+        "Fibreglass"
+      ],
+      "correct": "Pure copper sheet",
+      "answer_letter": "A"
+    },
+    {
+      "number": 24,
+      "stem": "Which is a composite material — which option is LEAST appropriate?",
+      "options": [
+        "Pure copper sheet",
+        "Raw sand only",
+        "Plywood",
+        "Single glass pane"
+      ],
+      "correct": "Single glass pane",
+      "answer_letter": "D"
+    },
+    {
+      "number": 25,
+      "stem": "Which is a composite material?",
+      "options": [
+        "Raw sand only",
+        "Single glass pane",
+        "Carbon fibre reinforced plastic",
+        "Pure copper sheet"
+      ],
+      "correct": "Carbon fibre reinforced plastic",
+      "answer_letter": "C"
+    },
+    {
+      "number": 26,
+      "stem": "Which is a composite material — which option is LEAST appropriate?",
+      "options": [
+        "Pure copper sheet",
+        "Carbon fibre reinforced plastic",
+        "Single glass pane",
+        "Raw sand only"
+      ],
+      "correct": "Pure copper sheet",
+      "answer_letter": "A"
+    },
+    {
+      "number": 27,
+      "stem": "Which is a composite material?",
+      "options": [
+        "Pure copper sheet",
+        "Raw sand only",
+        "Single glass pane",
+        "Concrete with steel"
+      ],
+      "correct": "Concrete with steel",
+      "answer_letter": "D"
+    },
+    {
+      "number": 28,
+      "stem": "Which is a composite material — which option is LEAST appropriate?",
+      "options": [
+        "Concrete with steel",
+        "Raw sand only",
+        "Single glass pane",
+        "Pure copper sheet"
+      ],
+      "correct": "Single glass pane",
+      "answer_letter": "C"
+    },
+    {
+      "number": 29,
+      "stem": "Which is a composite material?",
+      "options": [
+        "Raw sand only",
+        "Pure copper sheet",
+        "Single glass pane",
+        "Fibreglass"
+      ],
+      "correct": "Fibreglass",
+      "answer_letter": "D"
+    },
+    {
+      "number": 30,
+      "stem": "Which is a composite material?",
+      "options": [
+        "Plywood",
+        "Single glass pane",
+        "Pure copper sheet",
+        "Raw sand only"
+      ],
+      "correct": "Plywood",
+      "answer_letter": "A"
+    },
+    {
+      "number": 31,
+      "stem": "Which is a composite material?",
+      "options": [
+        "Fibreglass",
+        "Pure copper sheet",
+        "Single glass pane",
+        "Raw sand only"
+      ],
+      "correct": "Fibreglass",
+      "answer_letter": "A"
+    },
+    {
+      "number": 32,
+      "stem": "Which is a composite material?",
+      "options": [
+        "Plywood",
+        "Single glass pane",
+        "Raw sand only",
+        "Pure copper sheet"
+      ],
+      "correct": "Plywood",
+      "answer_letter": "A"
+    },
+    {
+      "number": 33,
+      "stem": "Which is a composite material?",
+      "options": [
+        "Single glass pane",
+        "Pure copper sheet",
+        "Carbon fibre reinforced plastic",
+        "Raw sand only"
+      ],
+      "correct": "Carbon fibre reinforced plastic",
+      "answer_letter": "C"
+    },
+    {
+      "number": 34,
+      "stem": "Which is a composite material?",
+      "options": [
+        "Raw sand only",
+        "Single glass pane",
+        "Concrete with steel",
+        "Pure copper sheet"
+      ],
+      "correct": "Concrete with steel",
+      "answer_letter": "C"
+    },
+    {
+      "number": 35,
+      "stem": "Which is a composite material?",
+      "options": [
+        "Fibreglass",
+        "Raw sand only",
+        "Pure copper sheet",
+        "Single glass pane"
+      ],
+      "correct": "Fibreglass",
+      "answer_letter": "A"
+    },
+    {
+      "number": 36,
+      "stem": "Which is a composite material — which option is LEAST appropriate?",
+      "options": [
+        "Single glass pane",
+        "Raw sand only",
+        "Pure copper sheet",
+        "Fibreglass"
+      ],
+      "correct": "Single glass pane",
+      "answer_letter": "A"
+    },
+    {
+      "number": 37,
+      "stem": "Which is a composite material?",
+      "options": [
+        "Raw sand only",
+        "Plywood",
+        "Single glass pane",
+        "Pure copper sheet"
+      ],
+      "correct": "Plywood",
+      "answer_letter": "B"
+    },
+    {
+      "number": 38,
+      "stem": "Which is a composite material — which option is LEAST appropriate?",
+      "options": [
+        "Plywood",
+        "Pure copper sheet",
+        "Raw sand only",
+        "Single glass pane"
+      ],
+      "correct": "Single glass pane",
+      "answer_letter": "D"
+    },
+    {
+      "number": 39,
+      "stem": "Which is a composite material?",
+      "options": [
+        "Raw sand only",
+        "Pure copper sheet",
+        "Single glass pane",
+        "Carbon fibre reinforced plastic"
+      ],
+      "correct": "Carbon fibre reinforced plastic",
+      "answer_letter": "D"
+    },
+    {
+      "number": 40,
+      "stem": "Which is a composite material — which option is LEAST appropriate?",
+      "options": [
+        "Pure copper sheet",
+        "Carbon fibre reinforced plastic",
+        "Raw sand only",
+        "Single glass pane"
+      ],
+      "correct": "Raw sand only",
+      "answer_letter": "C"
+    },
+    {
+      "number": 41,
+      "stem": "Which is a composite material?",
+      "options": [
+        "Single glass pane",
+        "Pure copper sheet",
+        "Raw sand only",
+        "Concrete with steel"
+      ],
+      "correct": "Concrete with steel",
+      "answer_letter": "D"
+    },
+    {
+      "number": 42,
+      "stem": "Which is a composite material — which option is LEAST appropriate?",
+      "options": [
+        "Concrete with steel",
+        "Pure copper sheet",
+        "Single glass pane",
+        "Raw sand only"
+      ],
+      "correct": "Pure copper sheet",
+      "answer_letter": "B"
+    },
+    {
+      "number": 43,
+      "stem": "Which is a composite material?",
+      "options": [
+        "Carbon fibre reinforced plastic",
+        "Raw sand only",
+        "Single glass pane",
+        "Pure copper sheet"
+      ],
+      "correct": "Carbon fibre reinforced plastic",
+      "answer_letter": "A"
+    },
+    {
+      "number": 44,
+      "stem": "Which is a composite material?",
+      "options": [
+        "Pure copper sheet",
+        "Single glass pane",
+        "Raw sand only",
+        "Plywood"
+      ],
+      "correct": "Plywood",
+      "answer_letter": "D"
+    },
+    {
+      "number": 45,
+      "stem": "Which is a composite material?",
+      "options": [
+        "Pure copper sheet",
+        "Raw sand only",
+        "Single glass pane",
+        "Carbon fibre reinforced plastic"
+      ],
+      "correct": "Carbon fibre reinforced plastic",
+      "answer_letter": "D"
+    },
+    {
+      "number": 46,
+      "stem": "Which is a composite material — which option is LEAST appropriate?",
+      "options": [
+        "Raw sand only",
+        "Single glass pane",
+        "Pure copper sheet",
+        "Fibreglass"
+      ],
+      "correct": "Pure copper sheet",
+      "answer_letter": "C"
+    },
+    {
+      "number": 47,
+      "stem": "Which is a composite material — which option is LEAST appropriate?",
+      "options": [
+        "Pure copper sheet",
+        "Single glass pane",
+        "Carbon fibre reinforced plastic",
+        "Raw sand only"
+      ],
+      "correct": "Pure copper sheet",
+      "answer_letter": "A"
+    },
+    {
+      "number": 48,
+      "stem": "Which is a composite material?",
+      "options": [
+        "Raw sand only",
+        "Single glass pane",
+        "Pure copper sheet",
+        "Concrete with steel"
+      ],
+      "correct": "Concrete with steel",
+      "answer_letter": "D"
+    },
+    {
+      "number": 49,
+      "stem": "Which is a composite material — which option is LEAST appropriate?",
+      "options": [
+        "Pure copper sheet",
+        "Single glass pane",
+        "Concrete with steel",
+        "Raw sand only"
+      ],
+      "correct": "Single glass pane",
+      "answer_letter": "B"
+    },
+    {
+      "number": 50,
+      "stem": "Which is a composite material?",
+      "options": [
+        "Fibreglass",
+        "Raw sand only",
+        "Single glass pane",
+        "Pure copper sheet"
+      ],
+      "correct": "Fibreglass",
+      "answer_letter": "A"
+    },
+    {
+      "number": 51,
+      "stem": "Which is a composite material?",
+      "options": [
+        "Pure copper sheet",
+        "Fibreglass",
+        "Single glass pane",
+        "Raw sand only"
+      ],
+      "correct": "Fibreglass",
+      "answer_letter": "B"
+    },
+    {
+      "number": 52,
+      "stem": "Which is a composite material?",
+      "options": [
+        "Pure copper sheet",
+        "Plywood",
+        "Raw sand only",
+        "Single glass pane"
+      ],
+      "correct": "Plywood",
+      "answer_letter": "B"
+    },
+    {
+      "number": 53,
+      "stem": "Which is a composite material?",
+      "options": [
+        "Pure copper sheet",
+        "Raw sand only",
+        "Carbon fibre reinforced plastic",
+        "Single glass pane"
+      ],
+      "correct": "Carbon fibre reinforced plastic",
+      "answer_letter": "C"
+    },
+    {
+      "number": 54,
+      "stem": "Which is a composite material?",
+      "options": [
+        "Single glass pane",
+        "Fibreglass",
+        "Pure copper sheet",
+        "Raw sand only"
+      ],
+      "correct": "Fibreglass",
+      "answer_letter": "B"
+    },
+    {
+      "number": 55,
+      "stem": "Which is a composite material — which option is LEAST appropriate?",
+      "options": [
+        "Fibreglass",
+        "Single glass pane",
+        "Pure copper sheet",
+        "Raw sand only"
+      ],
+      "correct": "Single glass pane",
+      "answer_letter": "B"
+    },
+    {
+      "number": 56,
+      "stem": "Which is a composite material — which option is LEAST appropriate?",
+      "options": [
+        "Single glass pane",
+        "Raw sand only",
+        "Pure copper sheet",
+        "Plywood"
+      ],
+      "correct": "Raw sand only",
+      "answer_letter": "B"
+    },
+    {
+      "number": 57,
+      "stem": "Which is a composite material — which option is LEAST appropriate?",
+      "options": [
+        "Single glass pane",
+        "Carbon fibre reinforced plastic",
+        "Pure copper sheet",
+        "Raw sand only"
+      ],
+      "correct": "Pure copper sheet",
+      "answer_letter": "C"
+    },
+    {
+      "number": 58,
+      "stem": "Which is a composite material — which option is LEAST appropriate?",
+      "options": [
+        "Pure copper sheet",
+        "Single glass pane",
+        "Raw sand only",
+        "Concrete with steel"
+      ],
+      "correct": "Pure copper sheet",
+      "answer_letter": "A"
+    },
+    {
+      "number": 59,
+      "stem": "Which is a composite material?",
+      "options": [
+        "Raw sand only",
+        "Single glass pane",
+        "Pure copper sheet",
+        "Fibreglass"
+      ],
+      "correct": "Fibreglass",
+      "answer_letter": "D"
+    },
+    {
+      "number": 60,
+      "stem": "Which is a composite material?",
+      "options": [
+        "Raw sand only",
+        "Single glass pane",
+        "Pure copper sheet",
+        "Plywood"
+      ],
+      "correct": "Plywood",
+      "answer_letter": "D"
+    },
+    {
+      "number": 61,
+      "stem": "Which is a composite material?",
+      "options": [
+        "Single glass pane",
+        "Raw sand only",
+        "Pure copper sheet",
+        "Carbon fibre reinforced plastic"
+      ],
+      "correct": "Carbon fibre reinforced plastic",
+      "answer_letter": "D"
+    },
+    {
+      "number": 62,
+      "stem": "Which is a composite material?",
+      "options": [
+        "Fibreglass",
+        "Pure copper sheet",
+        "Raw sand only",
+        "Single glass pane"
+      ],
+      "correct": "Fibreglass",
+      "answer_letter": "A"
+    },
+    {
+      "number": 63,
+      "stem": "Which is a composite material?",
+      "options": [
+        "Raw sand only",
+        "Pure copper sheet",
+        "Plywood",
+        "Single glass pane"
+      ],
+      "correct": "Plywood",
+      "answer_letter": "C"
+    },
+    {
+      "number": 64,
+      "stem": "Which is a composite material?",
+      "options": [
+        "Pure copper sheet",
+        "Single glass pane",
+        "Concrete with steel",
+        "Raw sand only"
+      ],
+      "correct": "Concrete with steel",
+      "answer_letter": "C"
+    },
+    {
+      "number": 65,
+      "stem": "Which is a composite material — which option is LEAST appropriate?",
+      "options": [
+        "Fibreglass",
+        "Raw sand only",
+        "Pure copper sheet",
+        "Single glass pane"
+      ],
+      "correct": "Pure copper sheet",
+      "answer_letter": "C"
+    },
+    {
+      "number": 66,
+      "stem": "Which is a composite material?",
+      "options": [
+        "Plywood",
+        "Raw sand only",
+        "Single glass pane",
+        "Pure copper sheet"
+      ],
+      "correct": "Plywood",
+      "answer_letter": "A"
+    },
+    {
+      "number": 67,
+      "stem": "Which is a composite material — which option is LEAST appropriate?",
+      "options": [
+        "Raw sand only",
+        "Single glass pane",
+        "Pure copper sheet",
+        "Plywood"
+      ],
+      "correct": "Single glass pane",
+      "answer_letter": "B"
+    },
+    {
+      "number": 68,
+      "stem": "Which is a composite material — which option is LEAST appropriate?",
+      "options": [
+        "Carbon fibre reinforced plastic",
+        "Pure copper sheet",
+        "Raw sand only",
+        "Single glass pane"
+      ],
+      "correct": "Pure copper sheet",
+      "answer_letter": "B"
+    },
+    {
+      "number": 69,
+      "stem": "Which is a composite material — which option is LEAST appropriate?",
+      "options": [
+        "Single glass pane",
+        "Raw sand only",
+        "Pure copper sheet",
+        "Concrete with steel"
+      ],
+      "correct": "Single glass pane",
+      "answer_letter": "A"
+    },
+    {
+      "number": 70,
+      "stem": "Which is a composite material?",
+      "options": [
+        "Fibreglass",
+        "Single glass pane",
+        "Pure copper sheet",
+        "Raw sand only"
+      ],
+      "correct": "Fibreglass",
+      "answer_letter": "A"
+    },
+    {
+      "number": 71,
+      "stem": "Which is a composite material?",
+      "options": [
+        "Raw sand only",
+        "Pure copper sheet",
+        "Single glass pane",
+        "Plywood"
+      ],
+      "correct": "Plywood",
+      "answer_letter": "D"
+    },
+    {
+      "number": 72,
+      "stem": "Which is a composite material?",
+      "options": [
+        "Pure copper sheet",
+        "Single glass pane",
+        "Carbon fibre reinforced plastic",
+        "Raw sand only"
+      ],
+      "correct": "Carbon fibre reinforced plastic",
+      "answer_letter": "C"
+    },
+    {
+      "number": 73,
+      "stem": "Which is a composite material?",
+      "options": [
+        "Single glass pane",
+        "Concrete with steel",
+        "Raw sand only",
+        "Pure copper sheet"
+      ],
+      "correct": "Concrete with steel",
+      "answer_letter": "B"
+    },
+    {
+      "number": 74,
+      "stem": "Which is a composite material — which option is LEAST appropriate?",
+      "options": [
+        "Raw sand only",
+        "Single glass pane",
+        "Fibreglass",
+        "Pure copper sheet"
+      ],
+      "correct": "Single glass pane",
+      "answer_letter": "B"
+    },
+    {
+      "number": 75,
+      "stem": "Which is a composite material?",
+      "options": [
+        "Single glass pane",
+        "Raw sand only",
+        "Pure copper sheet",
+        "Plywood"
+      ],
+      "correct": "Plywood",
+      "answer_letter": "D"
+    },
+    {
+      "number": 76,
+      "stem": "Which is a composite material — which option is LEAST appropriate?",
+      "options": [
+        "Raw sand only",
+        "Pure copper sheet",
+        "Single glass pane",
+        "Plywood"
+      ],
+      "correct": "Single glass pane",
+      "answer_letter": "C"
+    },
+    {
+      "number": 77,
+      "stem": "Which is a composite material?",
+      "options": [
+        "Carbon fibre reinforced plastic",
+        "Single glass pane",
+        "Pure copper sheet",
+        "Raw sand only"
+      ],
+      "correct": "Carbon fibre reinforced plastic",
+      "answer_letter": "A"
+    },
+    {
+      "number": 78,
+      "stem": "Which is a composite material — which option is LEAST appropriate?",
+      "options": [
+        "Single glass pane",
+        "Raw sand only",
+        "Carbon fibre reinforced plastic",
+        "Pure copper sheet"
+      ],
+      "correct": "Raw sand only",
+      "answer_letter": "B"
+    },
+    {
+      "number": 79,
+      "stem": "Which is a composite material?",
+      "options": [
+        "Concrete with steel",
+        "Raw sand only",
+        "Pure copper sheet",
+        "Single glass pane"
+      ],
+      "correct": "Concrete with steel",
+      "answer_letter": "A"
+    },
+    {
+      "number": 80,
+      "stem": "Which is a composite material?",
+      "options": [
+        "Raw sand only",
+        "Pure copper sheet",
+        "Carbon fibre reinforced plastic",
+        "Single glass pane"
+      ],
+      "correct": "Carbon fibre reinforced plastic",
+      "answer_letter": "C"
+    }
+  ],
+  "section_b": [
+    {
+      "number": 1,
+      "stem": "Define composite material. (2 marks)",
+      "marks": 2,
+      "model_answer": "Two or more materials combined to improve properties."
+    },
+    {
+      "number": 2,
+      "stem": "Explain key concepts in 3.1 Composite Materials. (3 marks)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 3,
+      "stem": "List three facts learners should know about 3.1 Composite Materials. (3 marks)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 4,
+      "stem": "Describe one practical activity for 3.1 Composite Materials. (2 marks)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 5,
+      "stem": "State two assessment strategies for 3.1 Composite Materials. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 6,
+      "stem": "Give two real-life applications of 3.1 Composite Materials. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 7,
+      "stem": "Outline two safety practices related to 3.1 Composite Materials. (2 marks)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 8,
+      "stem": "Define composite material. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "Two or more materials combined to improve properties."
+    },
+    {
+      "number": 9,
+      "stem": "Explain key concepts in 3.1 Composite Materials. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 10,
+      "stem": "List three facts learners should know about 3.1 Composite Materials. (3 marks — item 2)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 11,
+      "stem": "Describe one practical activity for 3.1 Composite Materials. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 12,
+      "stem": "State two assessment strategies for 3.1 Composite Materials. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 13,
+      "stem": "Give two real-life applications of 3.1 Composite Materials. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 14,
+      "stem": "Outline two safety practices related to 3.1 Composite Materials. (2 marks — item 2)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 15,
+      "stem": "Define composite material. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "Two or more materials combined to improve properties."
+    },
+    {
+      "number": 16,
+      "stem": "Explain key concepts in 3.1 Composite Materials. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 17,
+      "stem": "List three facts learners should know about 3.1 Composite Materials. (3 marks — item 3)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 18,
+      "stem": "Describe one practical activity for 3.1 Composite Materials. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 19,
+      "stem": "State two assessment strategies for 3.1 Composite Materials. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 20,
+      "stem": "Give two real-life applications of 3.1 Composite Materials. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 21,
+      "stem": "Outline two safety practices related to 3.1 Composite Materials. (2 marks — item 3)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 22,
+      "stem": "Define composite material. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "Two or more materials combined to improve properties."
+    },
+    {
+      "number": 23,
+      "stem": "Explain key concepts in 3.1 Composite Materials. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 24,
+      "stem": "List three facts learners should know about 3.1 Composite Materials. (3 marks — item 4)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 25,
+      "stem": "Describe one practical activity for 3.1 Composite Materials. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 26,
+      "stem": "State two assessment strategies for 3.1 Composite Materials. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 27,
+      "stem": "Give two real-life applications of 3.1 Composite Materials. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 28,
+      "stem": "Outline two safety practices related to 3.1 Composite Materials. (2 marks — item 4)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 29,
+      "stem": "Define composite material. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "Two or more materials combined to improve properties."
+    },
+    {
+      "number": 30,
+      "stem": "Explain key concepts in 3.1 Composite Materials. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 31,
+      "stem": "List three facts learners should know about 3.1 Composite Materials. (3 marks — item 5)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 32,
+      "stem": "Describe one practical activity for 3.1 Composite Materials. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 33,
+      "stem": "State two assessment strategies for 3.1 Composite Materials. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 34,
+      "stem": "Give two real-life applications of 3.1 Composite Materials. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 35,
+      "stem": "Outline two safety practices related to 3.1 Composite Materials. (2 marks — item 5)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 36,
+      "stem": "Define composite material. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "Two or more materials combined to improve properties."
+    },
+    {
+      "number": 37,
+      "stem": "Explain key concepts in 3.1 Composite Materials. (3 marks — item 6)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 38,
+      "stem": "List three facts learners should know about 3.1 Composite Materials. (3 marks — item 6)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    },
+    {
+      "number": 39,
+      "stem": "Describe one practical activity for 3.1 Composite Materials. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "Guided demonstration, practice task, reflection."
+    },
+    {
+      "number": 40,
+      "stem": "State two assessment strategies for 3.1 Composite Materials. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Observation checklist\nb. Written quiz"
+    },
+    {
+      "number": 41,
+      "stem": "Give two real-life applications of 3.1 Composite Materials. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. School project\nb. Community task"
+    },
+    {
+      "number": 42,
+      "stem": "Outline two safety practices related to 3.1 Composite Materials. (2 marks — item 6)",
+      "marks": 2,
+      "model_answer": "a. Follow instructions\nb. Use tools and ICT responsibly"
+    },
+    {
+      "number": 43,
+      "stem": "Define composite material. (2 marks — item 7)",
+      "marks": 2,
+      "model_answer": "Two or more materials combined to improve properties."
+    },
+    {
+      "number": 44,
+      "stem": "Explain key concepts in 3.1 Composite Materials. (3 marks — item 7)",
+      "marks": 3,
+      "model_answer": "Learner gives accurate syllabus-aligned points with examples."
+    },
+    {
+      "number": 45,
+      "stem": "List three facts learners should know about 3.1 Composite Materials. (3 marks — item 7)",
+      "marks": 3,
+      "model_answer": "a. Fact one\nb. Fact two\nc. Fact three"
+    }
+  ]
+}

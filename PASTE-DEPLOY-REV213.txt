@@ -1,0 +1,47 @@
+# THE-IMIS full suite deploy — rev213-full-suite
+
+## 1. Copy files to VPS (e.g. /var/www/imis)
+
+```bash
+cd /var/www/imis
+# From your PC: scp/rsync entire public/ and src/
+```
+
+Required paths:
+- public/dashboard.js, public/dashboard.html, public/js/imis-extensions.js
+- public/enterprise-shell.css, public/modules/teacher-professional/workspace.js
+- src/app.js, src/services/teacherResourcePdfBuilder.js
+- src/services/demoDataService.js, src/utils/tableColumns.js, src/db/schemaGuards.js
+- deploy/nginx-themis-production.conf
+
+## 2. Restart application
+
+```bash
+pm2 restart imis
+# or: docker compose restart app
+```
+
+## 3. Nginx (fix timeout / spinning site)
+
+```bash
+sudo cp deploy/nginx-themis-production.conf /etc/nginx/sites-available/theimis
+sudo nginx -t && sudo systemctl reload nginx
+curl -sS -o /dev/null -w "%{http_code}" http://127.0.0.1:5002/api/health
+curl -sS -o /dev/null -w "%{http_code}" https://www.theimis.com/api/health
+```
+
+If health is not 200, check `pm2 logs imis` and MySQL.
+
+## 4. Browser
+
+Hard refresh: Ctrl+Shift+R. Footer must show **rev213-full-suite**.
+
+## 5. Verify
+
+- Exam Generation → section ranges → Generate → marking scheme → Process → serials
+- Exam Entry → serial / QR / manual cascade
+- Exam Script → sample grade sheet
+- Timetables → Class / AI / Teacher use session+grade+LA grid
+- Professional Documents → Process → PDF per TSC type
+- SSD lists show orange **demo** badge after Demo Data seed
+- Dashboard KPI strip + larger donuts
