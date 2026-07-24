@@ -50,7 +50,8 @@
     "tenant:seed-global-template": "node scripts/seed-global-template-for-test.js",
     "load:marks": "node scripts/run-directive-500-load-test.js",
     "load:http": "node scripts/run-directive-500-login-marks-http-test.js",
-    "load:fresh-login": "node scripts/run-directive-500-fresh-login-test.js"
+    "load:fresh-login": "node scripts/run-directive-500-fresh-login-test.js",
+    "test:ocr-marks": "node scripts/test-ocr-marks-upload.js"
   },
   "keywords": [
     "education",

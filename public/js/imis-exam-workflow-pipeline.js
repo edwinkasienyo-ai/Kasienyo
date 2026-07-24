@@ -8810,7 +8810,8 @@
           idempotency_key: newMarksIdempotencyKey(),
           skip_moderation_sync: true
         }),
-        maxAttempts: 1
+        maxAttempts: 2,
+        timeoutMs: 90000
       });
     } catch (err) {
       if (isNetworkFetchError(err)) {
@@ -9879,7 +9880,7 @@
     return resolvePreferredMarksEntryBatch(pool) || pool[0];
   }
 
-  /** Prefer newest end-term (ET) batch; newest generated batch always supersedes older ones. */
+  /** Prefer newest end-term (ET) batch; Term 2 supersedes Term 1; Joel uses ET-SEL-001. */
   function resolvePreferredMarksEntryBatch(pool) {
     if (!pool?.length) return null;
     const byNewest = (a, b) => {
@@ -9888,11 +9889,14 @@
       if (ta !== tb) return tb - ta;
       return Number(b.id || 0) - Number(a.id || 0);
     };
-    const etAll = pool.filter((b) => /-ET-ALL-/i.test(String(b.batch_number || "")));
-    if (etAll.length) return etAll.slice().sort(byNewest)[0];
-    const etAny = pool.filter((b) => /-ET-/i.test(String(b.batch_number || "")));
-    if (etAny.length) return etAny.slice().sort(byNewest)[0];
-    return pool.slice().sort(byNewest)[0];
+    if (isJoelOminoInstitution()) {
+      const sel = pool.find((b) => /26-27-02-ET-SEL-001/i.test(String(b.batch_number || "")));
+      if (sel) return sel;
+      const term2 = pool.filter((b) => /-02-ET-/i.test(String(b.batch_number || "")));
+      if (term2.length) return term2.slice().sort(byNewest)[0];
+    }
+    const termRank = (b) => Number((String(b.batch_number || "").match(/-(\d{2})-ET-/) || [])[1] || 0);
+    return pool.slice().sort((a, b) => termRank(b) - termRank(a) || byNewest(a, b))[0];
   }
 
   function marksEntryBatches() {
@@ -10217,6 +10221,7 @@
 
   const JOEL_OMINO_CANONICAL_BATCHES = Object.freeze([
     "26-27-01-ET-ALL-001",
+    "26-27-02-ET-SEL-001",
     "26-27-02-HS-9-001",
     "26-27-02-MT-ALL-001"
   ]);
@@ -10243,10 +10248,14 @@
   /** Batches open for Marks Entry, Moderation, and Provisional Merit List. */
   function entryActiveBatchesOnly() {
     let active = filterJoelOminoBatches((state.batches || []).filter((b) => String(b.status || "active") === "active"), false);
-    if (isJoelOminoInstitution() && active.length > 1) {
-      const primary = resolvePreferredMarksEntryBatch(active)
-        || active.slice().sort((a, b) => Number(b.id || 0) - Number(a.id || 0))[0];
-      return primary ? [primary] : active;
+    if (isJoelOminoInstitution()) {
+      const term2 = active.filter((b) => /-02-(ET|MT|HS|MID)-/i.test(String(b.batch_number || "")));
+      if (term2.length) active = term2;
+      if (active.length > 1) {
+        const primary = resolvePreferredMarksEntryBatch(active)
+          || active.slice().sort((a, b) => Number(b.id || 0) - Number(a.id || 0))[0];
+        return primary ? [primary] : active;
+      }
     }
     return active;
   }
@@ -18295,10 +18304,11 @@
     state.batches = state.batches.map((b, i) => normalizeBatchRecord(b, i));
     state.batches.forEach((b) => hydrateBatchEntryWindowFromBatch(b));
     if (state.selectedBatch?.id) {
-      state.selectedBatch = state.batches.find((b) => Number(b.id) === Number(state.selectedBatch.id)) || state.batches[0] || null;
+      const refreshed = state.batches.find((b) => Number(b.id) === Number(state.selectedBatch.id));
+      state.selectedBatch = refreshed || resolvePreferredMarksEntryBatch(entryActiveBatchesOnly()) || state.batches[0] || null;
       hydrateBatchEntryWindowFromBatch(state.selectedBatch);
-    } else if (state.batches[0]) {
-      state.selectedBatch = state.batches[0];
+    } else {
+      state.selectedBatch = resolvePreferredMarksEntryBatch(entryActiveBatchesOnly()) || state.batches[0] || null;
       hydrateBatchEntryWindowFromBatch(state.selectedBatch);
     }
     persistBatchesCache();
@@ -20129,6 +20139,11 @@
     const printBtn = opts.printAttrs || "data-wf-mod-print";
     const pdfBtn = opts.pdfAttrs || "data-wf-mod-download";
     const processBtn = opts.processBtn || "";
+    const modGrade = String(state.modGradeFilter || state.meGradeFilter || "").trim();
+    const zonalBtns = (isJoelOminoInstitution() && /^grade\s*9$/i.test(modGrade))
+      ? `<button type="button" class="ex-btn-sm ex-wf-mod-gold-btn" data-wf-zonal-print><i class="fa fa-print"></i> Print Zonal Script</button>
+         <button type="button" class="ex-btn-sm ex-wf-mod-gold-btn" data-wf-zonal-download><i class="fa fa-file-pdf"></i> Download Zonal Script</button>`
+      : "";
     return `<div class="ex-wf-mod-merit-filter-row ex-wf-toolbar">
       ${batchField}
       ${searchField}
@@ -20136,6 +20151,7 @@
       ${streamField}
       <button type="button" class="ex-btn-sm ex-wf-mod-gold-btn" ${printBtn}><i class="fa fa-print"></i> Print</button>
       <button type="button" class="ex-btn-sm ex-wf-mod-gold-btn" ${pdfBtn}><i class="fa fa-file-pdf"></i> Download PDF</button>
+      ${zonalBtns}
       ${processBtn}
     </div>`;
   }
@@ -21791,6 +21807,7 @@
         ${meLabeledBtn("fa-file-pdf", "Download marks scripts PDF", `data-wf-me-pdf`)}
         ${meLabeledBtn("fa-download", "Download marks CSV", `data-wf-me-download`)}` : "";
     return `${adminPrint}
+        ${canEdit ? meLabeledBtn("fa-cloud-arrow-up", "Upload mark sheet", `data-wf-ocr-upload`, true) : ""}
         ${meLabeledBtn("fa-sync", "Refresh learners", `data-wf-entry-load`)}`;
   }
 
@@ -24291,6 +24308,7 @@
         <label class="ex-wf-field">Stream <select data-rs-script-stream>${streamOpts}</select></label>
         <button type="button" class="ex-btn-sm" data-rs-script-load-learners><i class="fa fa-users"></i> Load learners</button>
         <button type="button" class="ex-btn-sm ex-btn-accent" data-rs-script-process><i class="fa fa-play"></i> Process</button>
+        <button type="button" class="ex-btn-sm" data-rs-script-bulk-print><i class="fa fa-print"></i> Bulk Print Reports</button>
       `)}
       ${pendingNote}
       <div class="ex-wf-section"><h4><i class="fa fa-user-check"></i> Select learner (one at a time)</h4>${learnerGrid}</div>
@@ -25623,6 +25641,47 @@
         e.preventDefault();
         e.stopPropagation();
         void runModerationExport(printBtn ? "print" : "download", host);
+      }, true);
+    }
+    if (!global.__wfZonalExportBound) {
+      global.__wfZonalExportBound = true;
+      document.addEventListener("click", (e) => {
+        const zonalPrint = e.target.closest?.("[data-wf-zonal-print]");
+        const zonalDl = e.target.closest?.("[data-wf-zonal-download]");
+        if (!zonalPrint && !zonalDl) return;
+        if (!isJoelOminoInstitution()) return;
+        const host = e.target.closest?.(".imis-exam-phase-module");
+        if (!host || (host.dataset?.wfLastTab || "exam-entry") !== "moderation") return;
+        e.preventDefault();
+        e.stopPropagation();
+        void (async () => {
+          const MR = global.IMIS_MERIT_REPORT;
+          if (!MR?.buildZonalAssessmentScriptHtml) return notify("Zonal script export unavailable.", "error");
+          const batch = state.selectedBatch;
+          if (!batch?.id) return notify("Select the active batch first.", "warn");
+          const grade = host.querySelector("[data-wf-mod-grade]")?.value || state.modGradeFilter || "Grade 9";
+          if (!/^grade\s*9$/i.test(String(grade))) return notify("Zonal script is for Grade 9 only.", "warn");
+          try {
+            let data = await resolveProvisionalMeritExportDataAsync();
+            if (!data?.fullMeritByGrade?.length) {
+              await pushSavedMarksToModerationAndMerit(batch.id, { incremental: true, freshNominal: true }).catch(() => false);
+              await ensureMeritListData(batch.id, { fresh: true, background: true }).catch(() => null);
+              data = await resolveProvisionalMeritExportDataAsync();
+            }
+            if (!data) return notify("Load merit marks first, then retry.", "warn");
+            const scoped = MR.filterByGradeStream ? MR.filterByGradeStream(data, "Grade 9", "All") : data;
+            const html = MR.buildZonalAssessmentScriptHtml(scoped, { batch, institution: state.ctx });
+            if (zonalPrint) {
+              MR.printHtmlDocument?.(html, "Joel Omino Zonal Assessment Script — Grade 9") || window.open("", "_blank")?.document.write(html);
+              notify("Zonal assessment script sent to print.", "success");
+            } else {
+              await MR.downloadHtmlAsPdf?.(html, "joel-omino-zonal-assessment-grade9.pdf", { landscape: true })
+                || notify("PDF download started.", "success");
+            }
+          } catch (err) {
+            notify(err.message || "Zonal script export failed.", "error");
+          }
+        })();
       }, true);
     }
     if (!global.__wfMeritExportBound) {
@@ -29884,6 +29943,37 @@
           if (btn) btn.disabled = false;
         }
       });
+      root.querySelector("[data-rs-script-bulk-print]")?.addEventListener("click", async () => {
+        const learners = state.rsScriptLearners || [];
+        const batch = state.rsScriptBatch || state.selectedBatch;
+        if (!learners.length) return notify("Load learners first.", "warn");
+        if (!batch?.batch_number && !batch?.id) return notify("Select a batch first.", "warn");
+        if (!global.IMIS_EXAM_SCRIPT?.openPrint) return notify("Assessment report print unavailable.", "error");
+        const btn = root.querySelector("[data-rs-script-bulk-print]");
+        if (btn) btn.disabled = true;
+        notify(`Bulk printing ${learners.length} assessment report(s)…`, "info");
+        const bj = batch?.batch_json || {};
+        const joelSpec = (state.joelExamRecords || []).find((x) => x.batch_number === batch?.batch_number);
+        const examType = joelSpec?.exam_type || bj.exam_type || batch?.exam_session || "End Term";
+        const term = joelSpec?.term || batch?.term || "Term 1";
+        const academicYear = joelSpec?.academic_year || batch?.academic_year || "2026/2027";
+        let ok = 0;
+        try {
+          for (const learner of learners) {
+            const q = new URLSearchParams({ exam_type: examType, term, academic_year: academicYear });
+            if (batch?.batch_number) q.set("batch_number", batch.batch_number);
+            const data = await api(`${API}/exam-script/${encodeURIComponent(learner.id)}${instQ(q.toString())}`);
+            const script = { ...(data.script || {}), batch_number: batch?.batch_number, learner_id: learner.id };
+            if (global.IMIS_EXAM_SCRIPT.openPrint(script, "institution")) ok += 1;
+            await new Promise((r) => setTimeout(r, 400));
+          }
+          notify(`Opened ${ok} assessment report print job(s).`, "success");
+        } catch (e) {
+          notify(e.message || "Bulk print failed.", "error");
+        } finally {
+          if (btn) btn.disabled = false;
+        }
+      });
       root.querySelector("#ex-wf-assessment-report-out")?.addEventListener("click", (e) => {
         const printBtn = e.target.closest("[data-scr-print]");
         const dlBtn = e.target.closest("[data-scr-download]");
@@ -30194,6 +30284,18 @@
     prefetch: warmCache,
     auditRepairMeritListFromEntry,
     runFullLearnerMarksExport,
-    disposeMarksEntryBackgroundWork
+    disposeMarksEntryBackgroundWork,
+    getState: () => state,
+    instQ,
+    api,
+    refreshMarksEntry: async (host) => {
+      const root = host || document.querySelector(".imis-exam-phase-module");
+      if (!root) return 0;
+      return fastRefreshMarksEntryLearners(root, root, "exam-entry");
+    },
+    joelCompositeEntryConfig,
+    effectiveMarksEntryGradeFilter,
+    resolveMarksEntryGradeForLas
   };
+  global.IMIS_EXAM_WF = global.IMIS_EXAM_WORKFLOW;
 })(typeof window !== "undefined" ? window : globalThis);

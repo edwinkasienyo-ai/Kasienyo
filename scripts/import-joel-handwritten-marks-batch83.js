@@ -28,6 +28,10 @@ const USER_ID = Number(process.env.IMIS_SYSTEM_USER_ID || 1);
 const DATA_FILE = path.join(__dirname, "data", "joel-handwritten-marks-batch83.json");
 const DATA_FILE_WAVE2 = path.join(__dirname, "data", "joel-handwritten-marks-batch83-wave2.json");
 const DATA_FILE_WAVE3 = path.join(__dirname, "data", "joel-handwritten-marks-batch83-wave3.json");
+const DATA_FILE_WAVE4 = path.join(__dirname, "data", "joel-handwritten-marks-batch83-wave4.json");
+const DATA_FILE_WAVE5 = path.join(__dirname, "data", "joel-handwritten-marks-batch83-wave5.json");
+const DATA_FILE_WAVE6 = path.join(__dirname, "data", "joel-handwritten-marks-batch83-wave6.json");
+const DATA_FILE_WAVE7 = path.join(__dirname, "data", "joel-handwritten-marks-batch83-wave7.json");
 
 const ENGLISH_LAS = {
   pp1: "English Grammar",
@@ -47,6 +51,8 @@ const INT_SCI_LAS = {
 };
 const PRETECH_LA = "Pre-Technical Studies";
 const SST_LA = "Social Studies";
+const MATH_LA = "Mathematics";
+const CRE_LA = "Christian Religious Education Activities";
 
 /** Handwritten sheet name -> official register spelling (grade|stream|sheet). */
 const SHEET_DB_ALIASES = {
@@ -159,6 +165,61 @@ const SHEET_DB_ALIASES = {
   "Grade 9|Violet|KAYLA ANGIE": "KEILA ANGIE",
   "Grade 9|Violet|VIDAHWHITE ASWINA": "VIDAH WHITE",
   "Grade 9|Violet|EMANUEL CLOUDE": "EMMANUEL CLAUDE",
+  "Grade 9|Violet|ANGLE ATIENO": "ANGEL ATIENO",
+  "Grade 9|Violet|ANGEL ATIENO": "ANGEL ATIENO",
+  "Grade 9|Violet|ANABEL ANYANGO": "ANNABEL ANYANGO",
+  "Grade 9|Violet|BRIANAH KAGEHA": "BRIANNA KAGEHA",
+  "Grade 9|Violet|BENITO MATINA": "BENITA MARTINA",
+  "Grade 9|Violet|DENIS OTIENO": "DENNIS OTIENO",
+  "Grade 9|Violet|EVERLINE ADHIAMBO": "EVERLYNE ADHIAMBO",
+  "Grade 9|Violet|EMMANUEL SONELO": "EMMANUEL SONELA",
+  "Grade 9|Violet|EZEKIEL OKECH": "EZEKIEL OKETCH",
+  "Grade 9|Violet|FEDINAND OTAYI": "FERDINAND OTOYI",
+  "Grade 9|Violet|HILORY OJIWA": "HILLARY OJIWA",
+  "Grade 9|Violet|HAIL RAYAN": "HAIL RYAN",
+  "Grade 9|Violet|KEYLA ANGIE": "KEILA ANGIE",
+  "Grade 9|Violet|KEYSHIA MINOJ": "KEYSHIA MINAJ",
+  "Grade 9|Violet|KOCH NYOK": "KOCH NYOK",
+  "Grade 9|Violet|KACH NYOK": "KOCH NYOK",
+  "Grade 9|Violet|LACRISHION ATIENO": "LACRISHIAN ATIENO",
+  "Grade 9|Violet|LACHRISHIAN ATIENO": "LACRISHIAN ATIENO",
+  "Grade 9|Violet|MITCHEL ATIENO": "MITCHELLE ATIENO",
+  "Grade 9|Violet|MARION SHARIZ": "MARION SHANIZ",
+  "Grade 9|Violet|MAXIMRIAM ATIENO": "MAXMIRIAM ATIENO",
+  "Grade 9|Violet|NELLY DOVINE": "NELLY DAVINE",
+  "Grade 9|Violet|PRECIOUS AVILIO": "PRECIOUS AVILIA",
+  "Grade 9|Violet|PHEMIA ATIENO": "PHEMIA AKINYI",
+  "Grade 9|Violet|PAULINE BOYONI": "PAULINE BOYANI",
+  "Grade 9|Violet|RAYAN ODHIAMBO": "RYAN ODHIAMBO",
+  "Grade 9|Violet|SHANTTEL SCARLET": "SHANTEL SCARLET",
+  "Grade 9|Violet|STANDLY MULUPI": "STANDLEY MULUPI",
+  "Grade 9|Violet|TRIZER ACHIENG": "TRIZER ACHIENG",
+  "Grade 9|Violet|TAVIA TASHLEY": "TEVIA TASHLEY",
+  "Grade 9|Violet|VIDAHWHITE AZWINA": "VIDAHWHITE AQUINA",
+  "Grade 9|Violet|VIDAHWHITE AQUINA": "VIDAHWHITE AQUINA",
+  "Grade 9|Violet|EVY MARION AKINYI": "EVY MARION AKINYI",
+  "Grade 9|Violet|FABRIGRAS OMANDI": "FABRIGAS OMONDI",
+  "Grade 9|Violet|IVY MARIAN": "EVY MARION AKINYI",
+  "Grade 9|Violet|KEISHIA MINAGI": "KEYSHIA MINAJ",
+  "Grade 9|Violet|TRACYNE VALINA": "TWAYNE VALINE",
+  "Grade 9|Violet|VIOLETTE AWOIRA": "VIOLET KAMENE",
+  "Grade 9|Violet|WESLEY FRANSIS": "WESLEY FRANCIS",
+  "Grade 9|Violet|KEYLA ANJIE": "KEILA ANGIE",
+  "Grade 9|Violet|EVY MARION": "EVY MARION AKINYI",
+  "Grade 8|Orange|DERRICK ONZARE": "DERRICK ONSARE",
+  "Grade 8|Orange|DERRICK GIFT": "DERICK GBIFT",
+  "Grade 8|Orange|FIDEL ANDY": "ANDY FIDEL",
+  "Grade 8|Orange|LOUISE CHARLES": "LUOIS CHARLES",
+  "Grade 8|Orange|NADIA NERTALIA": "NADIA NATALIA",
+  "Grade 8|Orange|OLGAH MELLANY": "LGAH MELANY",
+  "Grade 8|Orange|MICHAEL OUDA": "MICHAEL OUDA",
+  "Grade 7|Blue|MESHACK JUMA": "MESHACK JUMA",
+  "Grade 7|Violet|HENDRY ODHIAMBO": "HENDRY ODHIAMBO",
+  "Grade 6|Orange|MESHAK ODHIAMBO": "MESHAK ODHIAMBO",
+  "Grade 6|Orange|CATHRINE AKINYI": "CATHERINE AKINYI",
+  "Grade 6|Orange|MICHEAL JOSEPH": "MICHAEL JOSEPH",
+  "Grade 6|Orange|GURINE AINCA": "GURINE AINCA",
+  "Grade 6|Orange|DAVID BUCKEVEYA": "DAVID BUCKEVEYA",
   "Grade 8|Orange|DERRRICK ONSAIRE": "DERRICK ONSARE",
   "Grade 9|Yellow|AGOROL MA": "AGOROT ATEM",
   "Grade 9|Yellow|AGOROT MOU": "AGOROT ATEM",
@@ -514,6 +575,22 @@ async function importSection(sec, ctx) {
       }
       await upsertMark(institutionId, batchId, learner.id, regId, SST_LA, mark, dryRun, meta);
       summary.marks_written += 1;
+    } else if (sec.subject === "mathematics") {
+      const mark = numOrNull(row.mark);
+      if (mark == null) {
+        summary.skipped_blank += 1;
+        continue;
+      }
+      await upsertMark(institutionId, batchId, learner.id, regId, MATH_LA, mark, dryRun, meta);
+      summary.marks_written += 1;
+    } else if (sec.subject === "cre") {
+      const mark = numOrNull(row.mark);
+      if (mark == null) {
+        summary.skipped_blank += 1;
+        continue;
+      }
+      await upsertMark(institutionId, batchId, learner.id, regId, CRE_LA, mark, dryRun, meta);
+      summary.marks_written += 1;
     }
   }
 
@@ -523,12 +600,18 @@ async function importSection(sec, ctx) {
 async function main() {
   const dryRun = process.argv.includes("--dry-run");
   const sectionFilter = process.argv.find((a) => a.startsWith("--section="))?.split("=").slice(1).join("=") || "";
+  const waveOnly = process.argv.find((a) => a.startsWith("--wave="))?.split("=")[1] || "";
 
   if (!fs.existsSync(DATA_FILE)) {
     throw new Error(`Data file missing: ${DATA_FILE}`);
   }
   const data = JSON.parse(fs.readFileSync(DATA_FILE, "utf8"));
   let sections = [...(data.sections || [])];
+  if (waveOnly === "6" && fs.existsSync(DATA_FILE_WAVE6)) {
+    sections = JSON.parse(fs.readFileSync(DATA_FILE_WAVE6, "utf8")).sections || [];
+  } else if (waveOnly === "7" && fs.existsSync(DATA_FILE_WAVE7)) {
+    sections = JSON.parse(fs.readFileSync(DATA_FILE_WAVE7, "utf8")).sections || [];
+  } else {
   if (fs.existsSync(DATA_FILE_WAVE2)) {
     const wave2 = JSON.parse(fs.readFileSync(DATA_FILE_WAVE2, "utf8"));
     sections = sections.concat(wave2.sections || []);
@@ -536,6 +619,23 @@ async function main() {
   if (fs.existsSync(DATA_FILE_WAVE3)) {
     const wave3 = JSON.parse(fs.readFileSync(DATA_FILE_WAVE3, "utf8"));
     sections = sections.concat(wave3.sections || []);
+  }
+  if (fs.existsSync(DATA_FILE_WAVE4)) {
+    const wave4 = JSON.parse(fs.readFileSync(DATA_FILE_WAVE4, "utf8"));
+    sections = sections.concat(wave4.sections || []);
+  }
+  if (fs.existsSync(DATA_FILE_WAVE5)) {
+    const wave5 = JSON.parse(fs.readFileSync(DATA_FILE_WAVE5, "utf8"));
+    sections = sections.concat(wave5.sections || []);
+  }
+  if (fs.existsSync(DATA_FILE_WAVE6)) {
+    const wave6 = JSON.parse(fs.readFileSync(DATA_FILE_WAVE6, "utf8"));
+    sections = sections.concat(wave6.sections || []);
+  }
+  if (fs.existsSync(DATA_FILE_WAVE7)) {
+    const wave7 = JSON.parse(fs.readFileSync(DATA_FILE_WAVE7, "utf8"));
+    sections = sections.concat(wave7.sections || []);
+  }
   }
   if (sectionFilter) {
     sections = sections.filter((s) => sectionKey(s).toLowerCase() === sectionFilter.toLowerCase());

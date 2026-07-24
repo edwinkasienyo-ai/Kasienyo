@@ -1,0 +1,99 @@
+.imis-ocr-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 12000;
+  background: rgba(15, 23, 42, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+.imis-ocr-modal {
+  background: #fff;
+  border-radius: 12px;
+  width: min(960px, 100%);
+  max-height: 92vh;
+  overflow: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+.imis-ocr-modal h3 {
+  margin: 0 0 0.35rem;
+  color: #0d5e6e;
+}
+.imis-ocr-steps {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin: 0.75rem 0 1rem;
+}
+.imis-ocr-step {
+  font-size: 0.82rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #475569;
+}
+.imis-ocr-step--active {
+  background: #0d5e6e;
+  color: #fff;
+}
+.imis-ocr-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+.imis-ocr-form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+}
+.imis-ocr-form-grid input[type="file"],
+.imis-ocr-form-grid select {
+  font: inherit;
+}
+.imis-ocr-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+.imis-ocr-preview-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+.imis-ocr-preview-table th,
+.imis-ocr-preview-table td {
+  border: 1px solid #cbd5e1;
+  padding: 0.35rem 0.45rem;
+  vertical-align: middle;
+}
+.imis-ocr-preview-table th {
+  background: #f8fafc;
+  text-align: left;
+}
+.imis-ocr-row-flag {
+  background: #fff7ed;
+}
+.imis-ocr-row-flag--low {
+  background: #fef2f2;
+}
+.imis-ocr-conf-high { color: #15803d; font-weight: 600; }
+.imis-ocr-conf-med { color: #b45309; font-weight: 600; }
+.imis-ocr-conf-low { color: #b91c1c; font-weight: 700; }
+.imis-ocr-note {
+  font-size: 0.82rem;
+  color: #64748b;
+  margin: 0.5rem 0;
+}
+.imis-ocr-progress {
+  margin: 0.75rem 0;
+  color: #0d5e6e;
+  font-weight: 600;
+}
+@media print {
+  .imis-ocr-overlay { display: none !important; }
+}

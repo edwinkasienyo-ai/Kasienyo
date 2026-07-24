@@ -60,6 +60,13 @@ const { v4: uuidv4 } = require("uuid");
 const { createRateLimiter } = require("../src/middleware/rateLimitRedis");
 const { createExamTenantGate } = require("../src/middleware/examTenantGate");
 const marksEntrySuspension = require("../src/services/marksEntrySuspensionService");
+const multer = require("multer");
+const ocrMarksSvc = require("../src/services/ocr/ocrMarksUploadService");
+
+const ocrUpload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 15 * 1024 * 1024 }
+});
 
 const marksSaveRateLimit = createRateLimiter({
   bucket: "exam-marks-save",
@@ -2098,6 +2105,61 @@ function mountExamWorkflowPipelineRoutes(app, deps = {}) {
       await ensureExamPhaseTables(query);
       const institutionId = await resolveInstitution(deps, req);
       const result = await wfSvc.deleteMalpractice(query, institutionId, Number(req.params.id));
+      res.json({ ...result, rev: REV });
+    })
+  );
+
+  app.post(
+    `${base}/ocr/upload`,
+    ...guard,
+    ocrUpload.single("file"),
+    asyncHandler(async (req, res) => {
+      if (!requireRole(req, res, "view")) return;
+      await ensureExamPhaseTables(query);
+      const institutionId = await requireInstitutionScope(deps, req, res);
+      if (!institutionId) return;
+      if (await rejectMarksEntrySuspended(req, res, query, institutionId)) return;
+      if (!req.file) return res.status(400).json({ error: "file is required (PDF, JPG, PNG, DOCX, or XLSX).", rev: REV });
+      const result = await ocrMarksSvc.buildOcrUploadPreview(query, institutionId, req.file, req.body);
+      if (result.error) return res.status(result.status || 400).json({ error: result.error, rev: REV, ...result });
+      if (auditLog) {
+        await auditLog(req.user, "EXAM_WF_OCR_UPLOAD_PREVIEW", "exam_marks_records", result.batchId, {
+          grade: result.grade,
+          stream: result.stream,
+          learning_area: result.learningArea,
+          extracted_count: result.extractedCount
+        });
+      }
+      res.json({ ...result, rev: REV });
+    })
+  );
+
+  app.post(
+    `${base}/ocr/confirm`,
+    ...guard,
+    marksSaveRateLimit,
+    asyncHandler(async (req, res) => {
+      if (!requireRole(req, res, "view")) return;
+      await ensureExamPhaseTables(query);
+      const institutionId = await requireInstitutionScope(deps, req, res);
+      if (!institutionId) return;
+      if (await rejectMarksEntrySuspended(req, res, query, institutionId)) return;
+      const result = await ocrMarksSvc.confirmOcrMarksUpload(
+        query,
+        institutionId,
+        req.body,
+        req.user?.id,
+        req.user?.role,
+        marksTrailMetaFromReq(req)
+      );
+      if (rejectServiceError(res, result)) return;
+      if (auditLog) {
+        await auditLog(req.user, "EXAM_WF_OCR_CONFIRM", "exam_marks_records", req.body?.batchId || req.body?.batch_id, {
+          saved: result.saved,
+          learners_saved: result.learners_saved,
+          source: "ocr_upload"
+        });
+      }
       res.json({ ...result, rev: REV });
     })
   );
