@@ -31,6 +31,13 @@ export MYSQL_INNODB_BUFFER_POOL="${MYSQL_INNODB_BUFFER_POOL:-3G}"
 docker compose -f docker-compose.prod.yml up -d --no-deps --force-recreate app
 sleep 6
 
+if [[ -f package.json ]]; then
+  log "Ensure npm deps (geoip-lite etc.)"
+  docker compose -f docker-compose.prod.yml run --rm --no-deps -u root app sh -c \
+    "npm ci --omit=dev --no-audit --no-fund 2>/dev/null || npm install --omit=dev --no-audit --no-fund; chown -R imis:imis /app/node_modules" \
+    || log "WARN npm install skipped — rebuild image if MODULE_NOT_FOUND"
+fi
+
 for dir in src routes jobs modules config services sql; do
   if [[ -d "$dir" ]]; then
     log "docker cp $dir"
