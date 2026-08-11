@@ -1,0 +1,401 @@
+{
+  "batch_id": 56,
+  "photo_sections": 28,
+  "matched": 981,
+  "mismatches": 23,
+  "missing_in_db": 75,
+  "missing_marks_in_db": 0,
+  "fixed": true,
+  "mismatch_details": [
+    {
+      "stream": "Orange",
+      "subject": "mathematics",
+      "name": "SHARLET AKINYI",
+      "expected": 30,
+      "actual": 48,
+      "learner_id": 9574,
+      "la": "Mathematics"
+    },
+    {
+      "stream": "Orange",
+      "subject": "mathematics",
+      "name": "SHARLET AKINYI",
+      "expected": 48,
+      "actual": 30,
+      "learner_id": 9574,
+      "la": "Mathematics"
+    },
+    {
+      "stream": "Yellow",
+      "subject": "mathematics",
+      "name": "Doreen Ochwedho",
+      "expected": 44,
+      "actual": 26,
+      "learner_id": 9963,
+      "la": "Mathematics"
+    },
+    {
+      "stream": "Yellow",
+      "subject": "mathematics",
+      "name": "Doreen Ochwedho",
+      "expected": 26,
+      "actual": 44,
+      "learner_id": 9963,
+      "la": "Mathematics"
+    },
+    {
+      "stream": "Blue",
+      "subject": "mathematics",
+      "name": "MONICA AKINYI",
+      "expected": 20,
+      "actual": 28,
+      "learner_id": 9496,
+      "la": "Mathematics"
+    },
+    {
+      "stream": "Blue",
+      "subject": "mathematics",
+      "name": "RUTHERFORD IMANI",
+      "expected": 7,
+      "actual": 17,
+      "learner_id": 9510,
+      "la": "Mathematics"
+    },
+    {
+      "stream": "Blue",
+      "subject": "mathematics",
+      "name": "WESLEY OMONDI",
+      "expected": 23,
+      "actual": 22,
+      "learner_id": 9524,
+      "la": "Mathematics"
+    },
+    {
+      "stream": "Orange",
+      "subject": "agriculture",
+      "name": "SHARLET AKINYI",
+      "expected": 90,
+      "actual": 79,
+      "learner_id": 9574,
+      "la": "Agriculture and Nutrition"
+    },
+    {
+      "stream": "Orange",
+      "subject": "agriculture",
+      "name": "SHARLET AKINYI",
+      "expected": 79,
+      "actual": 90,
+      "learner_id": 9574,
+      "la": "Agriculture and Nutrition"
+    },
+    {
+      "stream": "Orange",
+      "subject": "social_studies",
+      "name": "Evance Orano",
+      "expected": 50,
+      "actual": 63,
+      "learner_id": 9897,
+      "la": "Social Studies"
+    },
+    {
+      "stream": "Orange",
+      "subject": "social_studies",
+      "name": "Evance Orano",
+      "expected": 63,
+      "actual": 50,
+      "learner_id": 9897,
+      "la": "Social Studies"
+    },
+    {
+      "stream": "Violet",
+      "subject": "agriculture",
+      "name": "RYAN ODHIAMBO",
+      "expected": 70,
+      "actual": 78,
+      "learner_id": 9645,
+      "la": "Agriculture and Nutrition"
+    },
+    {
+      "stream": "Violet",
+      "subject": "agriculture",
+      "name": "RYAN ODHIAMBO",
+      "expected": 78,
+      "actual": 70,
+      "learner_id": 9645,
+      "la": "Agriculture and Nutrition"
+    },
+    {
+      "stream": "Yellow",
+      "subject": "cre",
+      "name": "Doreen Ochwedho",
+      "expected": 79,
+      "actual": 82,
+      "learner_id": 9963,
+      "la": "Christian Religious Education Activities"
+    },
+    {
+      "stream": "Yellow",
+      "subject": "cre",
+      "name": "Doreen Ochwedho",
+      "expected": 82,
+      "actual": 79,
+      "learner_id": 9963,
+      "la": "Christian Religious Education Activities"
+    },
+    {
+      "stream": "Yellow",
+      "subject": "english",
+      "name": "Doreen Ochwedho",
+      "expected": 54,
+      "actual": 61,
+      "learner_id": 9963,
+      "la": "English Grammar"
+    },
+    {
+      "stream": "Yellow",
+      "subject": "english",
+      "name": "Doreen Ochwedho",
+      "expected": 61,
+      "actual": 54,
+      "learner_id": 9963,
+      "la": "English Grammar"
+    },
+    {
+      "stream": "Yellow",
+      "subject": "pre_technical",
+      "name": "Brian Muhuma",
+      "expected": 28,
+      "actual": 39,
+      "learner_id": 9966,
+      "la": "Pre-Technical Studies"
+    },
+    {
+      "stream": "Yellow",
+      "subject": "pre_technical",
+      "name": "Brian Muhuma",
+      "expected": 39,
+      "actual": 28,
+      "learner_id": 9966,
+      "la": "Pre-Technical Studies"
+    },
+    {
+      "stream": "Yellow",
+      "subject": "pre_technical",
+      "name": "Doreen Ochwedho",
+      "expected": 51,
+      "actual": 60,
+      "learner_id": 9963,
+      "la": "Pre-Technical Studies"
+    },
+    {
+      "stream": "Yellow",
+      "subject": "pre_technical",
+      "name": "Doreen Ochwedho",
+      "expected": 60,
+      "actual": 51,
+      "learner_id": 9963,
+      "la": "Pre-Technical Studies"
+    },
+    {
+      "stream": "Yellow",
+      "subject": "social_studies",
+      "name": "Doreen Ochwedho",
+      "expected": 73,
+      "actual": 85,
+      "learner_id": 9963,
+      "la": "Social Studies"
+    },
+    {
+      "stream": "Yellow",
+      "subject": "social_studies",
+      "name": "Doreen Ochwedho",
+      "expected": 85,
+      "actual": 73,
+      "learner_id": 9963,
+      "la": "Social Studies"
+    }
+  ],
+  "missing_db_details": [
+    {
+      "stream": "Orange",
+      "subject": "mathematics",
+      "name": "Colince Ochieng",
+      "expected": 16
+    },
+    {
+      "stream": "Orange",
+      "subject": "mathematics",
+      "name": "Florence Achieng",
+      "expected": 12
+    },
+    {
+      "stream": "Orange",
+      "subject": "mathematics",
+      "name": "Joyce Amondi",
+      "expected": 30
+    },
+    {
+      "stream": "Orange",
+      "subject": "mathematics",
+      "name": "Lincon Sebestian",
+      "expected": 51
+    },
+    {
+      "stream": "Orange",
+      "subject": "mathematics",
+      "name": "Policup Ochieng",
+      "expected": 34
+    },
+    {
+      "stream": "Orange",
+      "subject": "mathematics",
+      "name": "Nicole Bravia",
+      "expected": 23
+    },
+    {
+      "stream": "Yellow",
+      "subject": "mathematics",
+      "name": "Arthur Allan",
+      "expected": 57
+    },
+    {
+      "stream": "Yellow",
+      "subject": "mathematics",
+      "name": "Mitchelle Khandy",
+      "expected": 57
+    },
+    {
+      "stream": "Yellow",
+      "subject": "mathematics",
+      "name": "Yodar Volear",
+      "expected": 51
+    },
+    {
+      "stream": "Yellow",
+      "subject": "mathematics",
+      "name": "April Cate",
+      "expected": 26
+    },
+    {
+      "stream": "Yellow",
+      "subject": "mathematics",
+      "name": "Mitcholle Khandy",
+      "expected": 57
+    },
+    {
+      "stream": "Yellow",
+      "subject": "mathematics",
+      "name": "Yodar Volcar",
+      "expected": 51
+    },
+    {
+      "stream": "Blue",
+      "subject": "mathematics",
+      "name": "Branam Brightone",
+      "expected": 13
+    },
+    {
+      "stream": "Blue",
+      "subject": "mathematics",
+      "name": "Clide Amony",
+      "expected": 7
+    },
+    {
+      "stream": "Blue",
+      "subject": "mathematics",
+      "name": "Erick Junior O.",
+      "expected": 13
+    },
+    {
+      "stream": "Blue",
+      "subject": "mathematics",
+      "name": "Elizabeth Atieno Awino",
+      "expected": 16
+    },
+    {
+      "stream": "Blue",
+      "subject": "mathematics",
+      "name": "Nicole Jacky A.",
+      "expected": 18
+    },
+    {
+      "stream": "Blue",
+      "subject": "mathematics",
+      "name": "Naphtali Otieno",
+      "expected": 17
+    },
+    {
+      "stream": "Blue",
+      "subject": "mathematics",
+      "name": "Wendy Achieng Atieno",
+      "expected": 16
+    },
+    {
+      "stream": "Blue",
+      "subject": "agriculture",
+      "name": "Branam Brightone",
+      "expected": 68
+    },
+    {
+      "stream": "Blue",
+      "subject": "agriculture",
+      "name": "Erick Obillo",
+      "expected": 34
+    },
+    {
+      "stream": "Blue",
+      "subject": "agriculture",
+      "name": "Naphlali Otieno",
+      "expected": 87
+    },
+    {
+      "stream": "Blue",
+      "subject": "agriculture",
+      "name": "Nicole Atieno J",
+      "expected": 81
+    },
+    {
+      "stream": "Blue",
+      "subject": "agriculture",
+      "name": "Tamira Shenan Portia",
+      "expected": 92
+    },
+    {
+      "stream": "Blue",
+      "subject": "pre_technical",
+      "name": "Branam Brightone",
+      "expected": 63
+    },
+    {
+      "stream": "Blue",
+      "subject": "pre_technical",
+      "name": "Erick Obilo",
+      "expected": 16
+    },
+    {
+      "stream": "Blue",
+      "subject": "pre_technical",
+      "name": "Leanhoney Omondi",
+      "expected": 51
+    },
+    {
+      "stream": "Blue",
+      "subject": "pre_technical",
+      "name": "Naphtali Otieno",
+      "expected": 56
+    },
+    {
+      "stream": "Blue",
+      "subject": "pre_technical",
+      "name": "Viola Akinyi",
+      "expected": 47
+    },
+    {
+      "stream": "Orange",
+      "subject": "agriculture",
+      "name": "Bramy Waren",
+      "expected": 74
+    }
+  ],
+  "missing_marks_details": []
+}

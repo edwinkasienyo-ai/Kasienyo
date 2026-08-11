@@ -159,4 +159,8 @@ async function main() {
   process.exit(0);
 }
 
-main().catch((e) => { console.error(e); process.exit(1); });
+module.exports = { ensureSelBatch, INSTITUTION_ID, SEL_BATCH };
+
+if (require.main === module) {
+  main().catch((e) => { console.error(e); process.exit(1); });
+}

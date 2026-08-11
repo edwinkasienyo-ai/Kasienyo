@@ -1,0 +1,1242 @@
+﻿IMIS BASIC EDUCATION - STRUCTURAL INVENTORY
+Generated: 2026-08-02 11:47:07
+Root: C:\Users\PSC-0013\Desktop\BASIC EDUCATION
+Local dev port - Laragon: 5080
+================================================================================
+
+## STEP 1 - TOP 100 LARGEST SOURCE FILES
+  115992.1 KB  backups\imis-db-2026-08-02T08-35-34-397Z.sql
+  115992.1 KB  backups\imis-db-2026-08-02T08-35-34-367Z.sql
+  115991.2 KB  backups\imis-db-2026-08-02T07-35-49-182Z.sql
+  115990.8 KB  backups\imis-production-pull-2026-08-02T10-15-37.sql
+  115990.8 KB  backups\imis-production-pull-2026-08-02T10-21-42.sql
+  115990.8 KB  deploy\seeds\imis-full-production.sql
+    4560.1 KB  data\kicd-cbc-curriculum-catalog.json
+    1550.3 KB  scripts\data\joel-omino-parsed\end-term-2026-term1.json
+    1546.4 KB  public\dashboard.js
+    1541.2 KB  public\js\imis-exam-workflow-pipeline.js
+    1539.1 KB  scripts\public\dashboard.js
+    1512.9 KB  public\js\imis-exam-academic-workspaces.generated.js
+    1410.9 KB  scripts\public\js\imis-exam-workflow-pipeline.js
+    1296.3 KB  public\vendor\face-api\dist\face-api.min.js
+    1237.4 KB  dashboard-export\public\dashboard.js
+     884.8 KB  public\js\vendor\html2pdf.bundle.min.js
+     865.4 KB  src\app.js
+     858.6 KB  scripts\src\app.js
+     529.3 KB  reports\joel-composite-corrections-applied-latest.json
+     382.5 KB  src\services\examWorkflowPipelineService.js
+     303.9 KB  scripts\data\joel-omino-parsed\headstart-g9-term2-2026-docx.json
+       299 KB  logs\reconcile-audit-26-27-02-MT-ALL-001.json
+     278.8 KB  public\js\imis-merit-list-report.js
+     264.2 KB  scripts\data\learner-name-audit-g1-8-report.json
+     261.5 KB  package-lock.json
+     260.7 KB  public\vendor\jsQR.js
+       253 KB  scripts\data\g9-comprehensive-marks-list.json
+     226.7 KB  scripts\data\g9-zonal-pdf-authority.json
+     226.7 KB  public\data\g9-zonal-pdf-authority.json
+     225.2 KB  scripts\data\joel-omino-parsed\headstart-g9-term2-2026.json
+     218.6 KB  reports\g123-photo-import-report.json
+     200.3 KB  public\vendor\chart.umd.js
+       198 KB  public\js\imis-dashboard-intelligence.js
+     194.4 KB  backups\wanyama-export-v2.json
+     156.6 KB  scripts\data\joel-handwritten-marks-batch83-wave11.json
+     154.9 KB  routes\dashboard-api.js
+     154.3 KB  scripts\routes\dashboard-api.js
+       153 KB  logs\joel-legacy-english-pp1-2026-07-22T06-42-29.json
+     147.4 KB  scripts\tmp-merit-test.html
+     147.1 KB  scripts\data\grade1-en-kis-import-report.json
+     137.3 KB  public\js\imis-exam-engine.js
+     126.1 KB  src\server.js
+     120.4 KB  public\enterprise-shell.css
+     118.8 KB  dashboard-export\public\enterprise-shell.css
+     116.2 KB  dashboard-export\public\js\imis-dashboard-intelligence.js
+     115.7 KB  public\styles.css
+     113.3 KB  scripts\data\grade1-en-kis-parsed.json
+       111 KB  dashboard-export\public\styles.css
+     110.8 KB  public\main.js
+     100.6 KB  public\vendor\fontawesome\css\all.min.css
+      94.8 KB  backups\backup-manifest.json
+      87.6 KB  scripts\data\g123-photo-marks-et2026.json
+      86.4 KB  routes\exam-workflow-pipeline.js
+      85.1 KB  src\services\institutionMeritReportService.js
+      81.7 KB  public\js\imis-admission-ext.js
+        81 KB  dashboard-export\public\dashboard-photo-layout.js
+        81 KB  public\dashboard-photo-layout.js
+        71 KB  scripts\data\g9-targeted-fix-report.json
+      68.3 KB  public\js\dashboard-institution.js
+      67.8 KB  src\services\joelOminoLearningAreaGroups.js
+      67.6 KB  scripts\data\g9-20-photos-manifest.json
+      65.4 KB  routes\professional-documents-engine.js
+      64.9 KB  src\services\presentationDemoSeedService.js
+      64.2 KB  routes\exam-engine.js
+      63.5 KB  scripts\data\joel-omino-marks-coverage-audit.json
+      63.3 KB  public\css\imis-dashboard-intel-rev270.css
+      62.5 KB  src\services\leaveRecoveryService.js
+      61.5 KB  scripts\data\joel-handwritten-marks-batch83-wave11-batch1-intsci-kis.json
+      61.3 KB  public\js\imis-exam-academic-context.js
+      60.2 KB  scripts\reports\tenant-isolation-audit.json
+      58.8 KB  public\modules\template-management\hub.js
+        56 KB  routes\staff-workforce-management.js
+      55.5 KB  public\js\imis-merit-grade-analytics.js
+      54.2 KB  routes\learner-attendance-management.js
+        54 KB  scripts\public\js\dashboard-data.js
+      53.8 KB  public\js\dashboard-data.js
+      52.4 KB  docs\IMIS-MODULE-CATALOG-rev411.json
+      52.3 KB  scripts\generate-exam-submodule-report.js
+      51.7 KB  public\js\imis-exam-dedicated-renderers.js
+      51.7 KB  routes\laboratory-management.js
+      51.2 KB  src\services\biometricPlatformService.js
+      48.3 KB  src\config\registrationData.js
+      48.1 KB  public\css\imis-amendments-rev489.css
+      47.6 KB  scripts\data\g9-master-register-authority.json
+      46.5 KB  dashboard-export\public\css\imis-dashboard-intel-rev270.css
+      45.9 KB  routes\dashboard-intelligence.js
+      45.4 KB  public\css\imis-exam-workflow-gold-rev340.css
+      45.3 KB  routes\attendance-ecosystem.js
+      45.2 KB  public\js\imis-admission-documents.js
+      44.2 KB  public\styles\theimis-login.css
+      41.9 KB  security\reports\json\npm-audit-20260721-093149.json
+      41.9 KB  security\reports\json\npm-audit-20260721-093257.json
+      41.9 KB  security\reports\json\npm-audit-20260721-092738.json
+      41.9 KB  security\reports\json\npm-audit-20260721-093111.json
+      41.8 KB  public\js\imis-comms-center.js
+      41.6 KB  public\js\imis-exam-module-specs.js
+      41.6 KB  public\js\imis-users-profile-hub.js
+      41.6 KB  scripts\data\joel-handwritten-marks-batch83-wave2.json
+      41.5 KB  public\js\imis-dashboard-demo-data.js
+      41.4 KB  sql\schema.sql
+
+## STEP 2 - TOP 50 JS FILES BY LINE COUNT
+  32540  public\dashboard.js *** OVER 2000 LINES ***
+  32408  scripts\public\dashboard.js *** OVER 2000 LINES ***
+  31262  public\js\imis-exam-workflow-pipeline.js *** OVER 2000 LINES ***
+  28626  scripts\public\js\imis-exam-workflow-pipeline.js *** OVER 2000 LINES ***
+  26033  dashboard-export\public\dashboard.js *** OVER 2000 LINES ***
+  23269  public\js\imis-exam-academic-workspaces.generated.js *** OVER 2000 LINES ***
+  22672  src\app.js *** OVER 2000 LINES ***
+  22483  scripts\src\app.js *** OVER 2000 LINES ***
+  10050  public\vendor\jsQR.js *** OVER 2000 LINES ***
+   9179  src\services\examWorkflowPipelineService.js *** OVER 2000 LINES ***
+   5565  public\js\imis-merit-list-report.js *** OVER 2000 LINES ***
+   4007  routes\dashboard-api.js *** OVER 2000 LINES ***
+   3996  scripts\routes\dashboard-api.js *** OVER 2000 LINES ***
+   3888  public\js\imis-dashboard-intelligence.js *** OVER 2000 LINES ***
+   3134  src\server.js *** OVER 2000 LINES ***
+   2740  public\main.js *** OVER 2000 LINES ***
+   2562  public\js\imis-exam-engine.js *** OVER 2000 LINES ***
+   2390  dashboard-export\public\js\imis-dashboard-intelligence.js *** OVER 2000 LINES ***
+   2244  scripts\build-wave2-marks-json.js *** OVER 2000 LINES ***
+   2113  routes\exam-workflow-pipeline.js *** OVER 2000 LINES ***
+   2048  src\services\institutionMeritReportService.js *** OVER 2000 LINES ***
+   1889  dashboard-export\public\dashboard-photo-layout.js
+   1889  public\dashboard-photo-layout.js
+   1687  src\services\joelOminoLearningAreaGroups.js
+   1643  public\js\imis-admission-ext.js
+   1529  src\services\presentationDemoSeedService.js
+   1517  src\services\leaveRecoveryService.js
+   1515  routes\exam-engine.js
+   1439  routes\professional-documents-engine.js
+   1329  public\js\imis-exam-academic-context.js
+   1256  scripts\public\js\dashboard-data.js
+   1255  routes\staff-workforce-management.js
+   1252  public\js\dashboard-data.js
+   1248  routes\learner-attendance-management.js
+   1222  public\modules\template-management\hub.js
+   1192  src\services\biometricPlatformService.js
+   1180  public\js\dashboard-institution.js
+   1153  routes\laboratory-management.js
+   1104  src\config\registrationData.js
+   1005  scripts\generate-exam-submodule-report.js
+   1000  public\js\imis-merit-grade-analytics.js
+    964  routes\attendance-ecosystem.js
+    920  routes\dashboard-intelligence.js
+    920  public\js\imis-users-profile-hub.js
+    891  routes\assignments.js
+    878  scripts\import-joel-handwritten-marks-batch83.js
+    801  public\js\imis-leave-recovery-hub.js
+    794  src\services\lessonAttendanceComplianceService.js
+    782  public\js\imis-comms-center.js
+    775  public\js\imis-dashboard-demo-data.js
+
+## STEP 3 - DIRECTORY TREE maxdepth 3
+.cursor
+.github
+.vscode
+ai-ops
+api
+backend
+backups
+cache
+config
+dashboard-export
+data
+database
+deploy
+docs
+frontend
+jobs
+logs
+modules
+public
+QuestionBank
+queues
+reports
+routes
+scripts
+security
+services
+sql
+src
+storage
+templates
+tools
+uploads
+.cursor/rules
+.github/workflows
+api/helpers
+api/middleware
+api/private
+api/public
+api/private/routes
+config/app
+config/cache
+config/database
+config/email
+config/queues
+config/security
+config/sms
+config/tenancy
+config/uploads
+dashboard-export/public
+dashboard-export/routes
+dashboard-export/public/css
+dashboard-export/public/js
+data/exam-engine
+data/exam-engine/2
+database/migrations
+deploy/enterprise
+deploy/seeds
+deploy/sms-relay
+docs/examination-module
+docs/reports
+logs/api
+logs/audit
+logs/errors
+logs/queues
+logs/security
+logs/system
+logs/uploads
+modules/analytics
+modules/attendance
+modules/audit
+modules/authentication
+modules/cms
+modules/exams
+modules/finance
+modules/institutions
+modules/notes
+modules/notifications
+modules/otp
+modules/parents
+modules/questionbanks
+modules/reports
+modules/settings
+modules/sms
+modules/staff
+modules/students
+modules/templates
+modules/uploads
+modules/analytics/controllers
+modules/analytics/policies
+modules/analytics/repositories
+modules/analytics/routes
+modules/analytics/services
+modules/analytics/tests
+modules/analytics/validations
+modules/analytics/views
+modules/attendance/controllers
+modules/attendance/policies
+modules/attendance/repositories
+modules/attendance/routes
+modules/attendance/services
+modules/attendance/tests
+modules/attendance/validations
+modules/attendance/views
+modules/audit/controllers
+modules/audit/policies
+modules/audit/repositories
+modules/audit/routes
+modules/audit/services
+modules/audit/tests
+modules/audit/validations
+modules/audit/views
+modules/authentication/controllers
+modules/authentication/policies
+modules/authentication/repositories
+modules/authentication/routes
+modules/authentication/services
+modules/authentication/tests
+modules/authentication/validations
+modules/authentication/views
+modules/cms/controllers
+modules/cms/policies
+modules/cms/repositories
+modules/cms/routes
+modules/cms/services
+modules/cms/tests
+modules/cms/validations
+modules/cms/views
+modules/exams/controllers
+modules/exams/policies
+modules/exams/repositories
+modules/exams/routes
+modules/exams/services
+modules/exams/tests
+modules/exams/validations
+modules/exams/views
+modules/finance/controllers
+modules/finance/policies
+modules/finance/repositories
+modules/finance/routes
+modules/finance/services
+modules/finance/tests
+modules/finance/validations
+modules/finance/views
+modules/institutions/controllers
+modules/institutions/policies
+modules/institutions/repositories
+modules/institutions/routes
+modules/institutions/services
+modules/institutions/tests
+modules/institutions/validations
+modules/institutions/views
+modules/notes/controllers
+modules/notes/policies
+modules/notes/repositories
+modules/notes/routes
+modules/notes/services
+modules/notes/tests
+modules/notes/validations
+modules/notes/views
+modules/notifications/controllers
+modules/notifications/policies
+modules/notifications/repositories
+modules/notifications/routes
+modules/notifications/services
+modules/notifications/tests
+modules/notifications/validations
+modules/notifications/views
+modules/otp/controllers
+modules/otp/policies
+modules/otp/repositories
+modules/otp/routes
+modules/otp/services
+modules/otp/tests
+modules/otp/validations
+modules/otp/views
+modules/parents/controllers
+modules/parents/policies
+modules/parents/repositories
+modules/parents/routes
+modules/parents/services
+modules/parents/tests
+modules/parents/validations
+modules/parents/views
+modules/questionbanks/controllers
+modules/questionbanks/policies
+modules/questionbanks/repositories
+modules/questionbanks/routes
+modules/questionbanks/services
+modules/questionbanks/tests
+modules/questionbanks/validations
+modules/questionbanks/views
+modules/reports/controllers
+modules/reports/policies
+modules/reports/repositories
+modules/reports/routes
+modules/reports/services
+modules/reports/tests
+modules/reports/validations
+modules/reports/views
+modules/settings/controllers
+modules/settings/policies
+modules/settings/repositories
+modules/settings/routes
+modules/settings/services
+modules/settings/tests
+modules/settings/validations
+modules/settings/views
+modules/sms/controllers
+modules/sms/policies
+modules/sms/repositories
+modules/sms/routes
+modules/sms/services
+modules/sms/tests
+modules/sms/validations
+modules/sms/views
+modules/staff/controllers
+modules/staff/policies
+modules/staff/repositories
+modules/staff/routes
+modules/staff/services
+modules/staff/tests
+modules/staff/validations
+modules/staff/views
+modules/students/controllers
+modules/students/policies
+modules/students/repositories
+modules/students/routes
+modules/students/services
+modules/students/tests
+modules/students/validations
+modules/students/views
+modules/templates/controllers
+modules/templates/policies
+modules/templates/repositories
+modules/templates/routes
+modules/templates/services
+modules/templates/tests
+modules/templates/validations
+modules/templates/views
+modules/uploads/controllers
+modules/uploads/policies
+modules/uploads/repositories
+modules/uploads/routes
+modules/uploads/services
+modules/uploads/tests
+modules/uploads/validations
+modules/uploads/views
+public/.well-known
+public/assets
+public/css
+public/data
+public/exam-diagrams
+public/icons
+public/images
+public/js
+public/modules
+public/seo
+public/styles
+public/uploads
+public/vendor
+public/js/exam-v2
+public/js/vendor
+public/js/workspaces
+public/modules/admission
+public/modules/attendance
+public/modules/communication
+public/modules/content-management
+public/modules/control-centre
+public/modules/examinations
+public/modules/finance
+public/modules/hr
+public/modules/misconduct
+public/modules/security
+public/modules/shared
+public/modules/teacher-professional
+public/modules/template-engine
+public/modules/template-management
+public/modules/templates
+public/uploads/institution-profile
+public/vendor/face-api
+public/vendor/fontawesome
+QuestionBank/Pre-Technical-Studies
+QuestionBank/Pre-Technical-Studies/Grade 7
+QuestionBank/Pre-Technical-Studies/Grade 8
+QuestionBank/Pre-Technical-Studies/Grade 9
+queues/email
+queues/notifications
+queues/otp
+queues/reports
+queues/sms
+queues/uploads
+scripts/data
+scripts/enterprise
+scripts/lib
+scripts/public
+scripts/reports
+scripts/routes
+scripts/src
+scripts/utils
+scripts/data/joel-omino-parsed
+scripts/data/joel-omino-pdf
+scripts/data/merit-backups
+scripts/public/icons
+scripts/public/js
+security/api-tests
+security/backups
+security/install
+security/logs
+security/nmap
+security/remediation
+security/reports
+security/screenshots
+security/scripts
+security/sqlmap
+security/test-data
+security/test-users
+security/wordlists
+security/zap
+security/reports/html
+security/reports/json
+security/reports/markdown
+security/reports/pdf
+security/reports/xml
+security/zap/contexts
+security/zap/policies
+security/zap/scripts
+services/analytics
+services/audit
+services/auth
+services/backup
+services/cache
+services/email
+services/logging
+services/notifications
+services/otp
+services/reports
+services/sms
+services/storage
+services/templates
+services/uploads
+sql/migrations
+src/auth
+src/config
+src/constants
+src/data
+src/db
+src/middleware
+src/services
+src/storage
+src/utils
+src/services/analytics
+src/services/comms
+src/services/csg
+src/services/ocr
+src/storage/drivers
+storage/archives
+storage/assignments
+storage/backups
+storage/cache
+storage/certificates
+storage/finance
+storage/generated-papers
+storage/images
+storage/institutions
+storage/logs
+storage/notes
+storage/parents
+storage/questionbanks
+storage/results
+storage/staff
+storage/students
+storage/temp
+storage/templates
+storage/uploads
+storage/generated-papers/2
+storage/uploads/admission-documents
+storage/uploads/institution-templates
+uploads/admission-documents
+uploads/institution-templates
+uploads/kicd-curriculum-pdfs
+uploads/templates
+uploads/kicd-curriculum-pdfs/junior-secondary
+uploads/kicd-curriculum-pdfs/lower-primary
+uploads/kicd-curriculum-pdfs/pre-primary
+uploads/kicd-curriculum-pdfs/senior-secondary
+uploads/kicd-curriculum-pdfs/upper-primary
+uploads/templates/admission
+uploads/templates/admission-letter
+uploads/templates/assessment-reports
+uploads/templates/exam-generation
+uploads/templates/finance-fee-payments
+uploads/templates/finance-payroll
+uploads/templates/finance-procurement
+uploads/templates/hr-institutional-letters
+uploads/templates/institutional-registers
+uploads/templates/management-bom
+uploads/templates/progress-reports
+uploads/templates/teacher-professional-lesson-notes
+uploads/templates/teacher-professional-lesson-plans
+uploads/templates/teacher-professional-mark-books
+uploads/templates/teacher-professional-record-of-work
+uploads/templates/teacher-professional-schemes
+
+## STEP 4 - ENTRY POINT AND ROUTING
+### src/server.js first 100 lines
+require("dotenv").config({ path: require("path").join(process.cwd(), ".env") });
+const { execSync } = require("child_process");
+const app = require("./app");
+const { startBackupScheduler } = require("./services/backupService");
+const {
+  readPublicIndexFingerprint,
+  readPublicDashboardFingerprint
+} = require("./readIndexFingerprint");
+
+const IIMS_BUILD_STAMP = process.env.IIMS_BUILD_STAMP || "rev202-dash-amend";
+const { seedPretechKjseaBankForAllInstitutions } = require("./services/pretechKjseaBankSeedService");
+const { query } = require("./config/db");
+const { hashPassword } = require("./utils/password");
+const { ROLES, MODULE_KEYS } = require("./config/constants");
+const { seedJssCoreCurriculumForInstitution } = require("./services/jssCurriculumSeedService");
+
+function startLearnerAutoPromotionScheduler() {
+  const runAutoPromoteForAllInstitutions = async () => {
+    const now = new Date();
+    const isJanFirst = now.getMonth() === 0 && now.getDate() === 1;
+    if (!isJanFirst && !truthyEnv(process.env.IIMS_FORCE_LEARNER_AUTO_PROMOTE, false)) return;
+    try {
+      const institutions = await query("SELECT id FROM institutions WHERE is_active = 1 LIMIT 5000");
+      for (const row of institutions) {
+        const institutionId = Number(row.id || 0);
+        if (!institutionId) continue;
+        const learners = await query(
+          `SELECT id, grade, form_name, stream, status
+           FROM learners
+           WHERE institution_id = ?
+             AND COALESCE(status, '') NOT IN ('alumni','transferred','deceased','deserter','withdrawn','rejected')`,
+          [institutionId]
+        );
+        let promoted = 0;
+        let graduated = 0;
+        for (const learner of learners) {
+          const currentGrade = String(learner.grade || learner.form_name || "").trim();
+          const gradeNumMatch = currentGrade.match(/^grade\s*(\d+)$/i);
+          if (gradeNumMatch && Number(gradeNumMatch[1]) >= 9) {
+            await query(
+              `UPDATE learners SET status = 'alumni', reason_for_leaving = COALESCE(reason_for_leaving, 'Graduated') WHERE id = ? AND institution_id = ?`,
+              [learner.id, institutionId]
+            );
+            graduated += 1;
+            continue;
+          }
+          const nextGrade = (() => {
+            const m = currentGrade.match(/^grade\s*(\d+)$/i);
+            if (m) {
+              const n = Number(m[1]);
+              if (Number.isFinite(n) && n >= 1 && n < 12) return `Grade ${n + 1}`;
+            }
+            return "";
+          })();
+          if (!nextGrade) continue;
+          await query(`UPDATE learners SET grade = ? WHERE id = ? AND institution_id = ?`, [
+            nextGrade,
+            learner.id,
+            institutionId
+          ]);
+          promoted += 1;
+        }
+        if (promoted || graduated) {
+          // eslint-disable-next-line no-console
+          console.log(
+            `[IIMS] Learner auto-promotion institution ${institutionId}: promoted=${promoted}, graduated=${graduated}`
+          );
+        }
+      }
+    } catch (error) {
+      // eslint-disable-next-line no-console
+      console.warn("[IIMS] Learner auto-promotion scheduler failed:", error?.message || error);
+    }
+  };
+  setTimeout(() => {
+    runAutoPromoteForAllInstitutions().catch(() => {});
+  }, 15000).unref();
+  setInterval(
+    () => {
+      runAutoPromoteForAllInstitutions().catch(() => {});
+    },
+    6 * 60 * 60 * 1000
+  ).unref();
+}
+
+const PORT = Number(process.env.PORT || 5002);
+const HOST = String(process.env.HOST || process.env.LISTEN_HOST || "0.0.0.0").trim() || "0.0.0.0";
+
+function getPortHolderPids(port) {
+  const pids = [];
+  if (process.platform === "win32") {
+    try {
+      const out = execSync(`netstat -ano | findstr :${port}`, {
+        encoding: "utf8",
+        stdio: ["pipe", "pipe", "ignore"]
+      });
+      const portRe = new RegExp(`:${port}\\s`);
+      for (const line of out.split(/\r?\n/)) {
+        if (!line.includes("LISTENING") || !portRe.test(line)) continue;
+        const parts = line.trim().split(/\s+/);
+
+### routes/ - 70 files
+academic-curriculum-engine.js
+access-issues.js
+admission-ext.js
+assessment-intelligence.js
+assignments.js
+attendance-ecosystem.js
+attendance-intelligence.js
+biometric.js
+central-sms-gateway.js
+comms.js
+content-management.js
+dashboard-api.js
+dashboard-intelligence.js
+deployment-center.js
+document-templates-hub.js
+enterprise-communication.js
+enterprise-health.js
+enterprise-platform.js
+exam-ai.js
+exam-analytics.js
+exam-archives.js
+exam-cbc.js
+exam-comm.js
+exam-creation-extended.js
+exam-engine.js
+exam-engine-config-store.js
+exam-engine-dedicated.js
+exam-engine-events.js
+exam-engine-mysql-store.js
+exam-marking.js
+exam-planning.js
+exam-registration.js
+exam-result-database.js
+exam-results.js
+exam-results-hub.js
+exam-workflow-pipeline.js
+governance-engine.js
+ict-duty-devotion.js
+imis-module-audit.js
+imis-module-gap.js
+institution-applications.js
+institution-command-center.js
+institution-profile.js
+joel-omino-exam.js
+laboratory-management.js
+learner-attendance-management.js
+learners-progression.js
+leave-recovery.js
+lesson-attendance-compliance.js
+lesson-clock-events.js
+lesson-coverage-engine.js
+lesson-reminders.js
+merit-verify.js
+misconduct.js
+module-suspension.js
+national-communication.js
+portal-access.js
+professional-documents-engine.js
+security-emergency.js
+security-module-v527.js
+security-users.js
+self-healing.js
+seo-discoverability.js
+sms-config.js
+staff-appraisal.js
+staff-workforce-management.js
+system-config.js
+system-demo-data.js
+user-profile-registration.js
+vacancies-hub.js
+
+### public/js/ - 1070 files total, 162 at top level
+dashboard-bom.js
+dashboard-charts.js
+dashboard-data.js
+dashboard-enterprise.js
+dashboard-finance.js
+dashboard-hr.js
+dashboard-institution.js
+dashboard-learner.js
+dashboard-loader.js
+dashboard-moe.js
+dashboard-national-filters.js
+dashboard-parent.js
+dashboard-service-provider.js
+dashboard-support-staff.js
+dashboard-teacher.js
+dashboard-tsc.js
+dashboard-v2-catalog.js
+dashboard-v2-shared.js
+imis-admission-application-hub.js
+imis-admission-application-process-hub.js
+imis-admission-documents.js
+imis-admission-ext.js
+imis-analytics-platform.js
+imis-assessment-intelligence-centre.js
+imis-assignments-hub.js
+imis-attendance-ecosystem-hub.js
+imis-attendance-ecosystem-shared.js
+imis-biometric-attendance.js
+imis-biometric-camera.js
+imis-biometric-dashboard.js
+imis-biometric-enrollment.js
+imis-biometric-verification.js
+imis-comms-center.js
+imis-dashboard-asset-rev.js
+imis-dashboard-demo-data.js
+imis-dashboard-intelligence.js
+imis-dashboard-layout-engine.js
+imis-dashboard-live.js
+imis-dashboard-themes.js
+imis-dashboard-widgets.js
+imis-desktop-parity.js
+imis-duty-devotion-panel.js
+imis-enterprise-communication.js
+imis-enterprise-dashboard.js
+imis-enterprise-modules-restore.js
+imis-enterprise-platform.js
+imis-exam-academic-context.js
+imis-exam-academic-engine-registry.js
+imis-exam-academic-workspaces.generated.js
+imis-exam-ai.js
+imis-exam-analytics.js
+imis-exam-archives.js
+imis-exam-cbc.js
+imis-exam-charts.js
+imis-exam-comm.js
+imis-exam-command-center.js
+imis-exam-creation-extended.js
+imis-exam-creation-hub.js
+imis-exam-curriculum-meta.js
+imis-exam-dashboard-achievement.js
+imis-exam-dashboard-assessment-analytics.js
+imis-exam-dashboard-cbc.js
+imis-exam-dashboard-exam-analytics.js
+imis-exam-dashboards.js
+imis-exam-dedicated-renderers.js
+imis-exam-domain-primary.js
+imis-exam-engine.js
+imis-exam-engine-boundary.js
+imis-exam-engine-registry.js
+imis-exam-enterprise-layer.js
+imis-exam-event-bus.js
+imis-exam-foundation-workspaces.js
+imis-exam-functional-forms.js
+imis-exam-layout-kit.js
+imis-exam-marking.js
+imis-exam-module-foundation.js
+imis-exam-module-renderer.js
+imis-exam-module-specs.js
+imis-exam-nav.js
+imis-exam-ocr-upload.js
+imis-exam-planning.js
+imis-exam-planning-curriculum.js
+imis-exam-planning-curriculum-database.js
+imis-exam-registration.js
+imis-exam-results.js
+imis-exam-script-report.js
+imis-exam-universal-workspace.js
+imis-exam-workflow-pipeline.js
+imis-exam-workspace-catalog.js
+imis-exam-workspace-hub.js
+imis-exam-workspace-loader.js
+imis-exam-workspace-registry.js
+imis-exam-workspace-shell.js
+imis-extensions.js
+imis-global-search.js
+imis-governance-engine.js
+imis-header-amendments-rev414.js
+imis-hostel-hub.js
+imis-http-circuit.js
+imis-hub-mount.js
+imis-ict-hub.js
+imis-install-app.js
+imis-institution-command-center.js
+imis-institution-letterhead.js
+imis-institution-profile.js
+imis-laboratory-hub.js
+imis-laboratory-shared.js
+imis-learner-attendance-hub.js
+imis-learner-attendance-shared.js
+imis-leave-recovery-hub.js
+imis-lesson-attendance-hub.js
+imis-lesson-attendance-shared.js
+imis-lesson-reminder-panel.js
+imis-library-hub.js
+imis-marks-entry-window-comms.js
+imis-marks-entry-wizard.js
+imis-merit-grade-analytics.js
+imis-merit-list-report.js
+imis-module-gap-hub.js
+imis-module-suspension.js
+imis-moe-communication-hub.js
+imis-national-communication-shared.js
+imis-national-engines.js
+imis-nav-compact.js
+imis-no-demo.js
+imis-offline-sync.js
+imis-parent-management-hub.js
+imis-phase1-shell.js
+imis-phase2-monitor.js
+imis-phase2-shell.js
+imis-phase3-inheritance.js
+imis-phase4-hubs.js
+imis-phase5-analytics.js
+imis-phase6-platform-services.js
+imis-platform-brand.js
+imis-polling-guard.js
+imis-pre-cleanup-module-restore.js
+imis-procurement-hub.js
+imis-professional-documents-hub.js
+imis-professional-documents-shared.js
+imis-registry-patch.js
+imis-security-action-ui.js
+imis-security-emergency-hub.js
+imis-security-module.js
+imis-security-operations-hub.js
+imis-self-healing-hub.js
+imis-seo-discoverability-hub.js
+imis-sidebar-rev521.js
+imis-sms-config-hub.js
+imis-staff-appraisal.js
+imis-staff-workforce-hub.js
+imis-staff-workforce-shared.js
+imis-standalone-hub-shared.js
+imis-sw-unregister.js
+imis-transport-hub.js
+imis-tsc-communication-hub.js
+imis-users-profile-hub.js
+imis-vacancies-application-hub.js
+imis-vacancies-hub.js
+imis-vacancies-processing-hub.js
+imis-vacancy-advertisement-hub.js
+mobile-connect.js
+
+### Route mounting pattern from src/app.js
+app.use(
+app.use((req, res, next) => {
+app.use(helmet({
+app.use(compression({ level: 3 }));
+app.use(cacheMiddleware);
+app.use("/api/", apiRateLimiter);
+app.use(express.json({ limit: "20mb" }));
+app.use(express.urlencoded({ extended: true }));
+app.use(cookieParser());
+app.use("/uploads", (req, _res, next) => {
+app.use("/vendor/face-api/dist", express.static(faceApiDist));
+app.use("/vendor/face-api/model", express.static(faceApiModel));
+app.use(
+app.use(csrfProtection);
+const mountExamEngineStubs = require("../routes/exam-engine");
+const { mountExamResultDatabaseRoutes } = require("../routes/exam-result-database");
+{ mount: require("../routes/exam-planning").mountExamPlanningRoutes },
+{ mount: require("../routes/exam-registration").mountExamRegistrationRoutes },
+{ mount: require("../routes/exam-marking").mountExamMarkingRoutes },
+{ mount: require("../routes/exam-creation-extended").mountExamCreationExtendedRoutes },
+{ mount: require("../routes/exam-results").mountExamResultsRoutes },
+{ mount: require("../routes/exam-cbc").mountExamCbcRoutes },
+{ mount: require("../routes/exam-analytics").mountExamAnalyticsRoutes },
+{ mount: require("../routes/exam-ai").mountExamAiRoutes },
+{ mount: require("../routes/exam-comm").mountExamCommRoutes },
+{ mount: require("../routes/exam-archives").mountExamArchivesRoutes }
+const { mountCurriculumRoutes } = require("../routes/exam-planning");
+const { mountAcademicCurriculumEngine } = require("../routes/academic-curriculum-engine");
+const { mountDashboardIntelligence } = require("../routes/dashboard-intelligence");
+const { mountAssessmentIntelligence } = require("../routes/assessment-intelligence");
+const { mountModuleSuspensionRoutes } = require("../routes/module-suspension");
+const { mountEnterpriseHealthRoutes } = require("../routes/enterprise-health");
+const { mountNationalCommunicationRoutes } = require("../routes/national-communication");
+const { mountEnterprisePlatform } = require("../routes/enterprise-platform");
+const { mountGovernanceEngine } = require("../routes/governance-engine");
+const { mountAttendanceIntelligence } = require("../routes/attendance-intelligence");
+const { mountAttendanceEcosystem } = require("../routes/attendance-ecosystem");
+const { mountBiometricRoutes } = require("../routes/biometric");
+const { mountStaffWorkforceManagement } = require("../routes/staff-workforce-management");
+const { mountLearnerAttendanceManagement } = require("../routes/learner-attendance-management");
+const { mountLessonAttendanceCompliance } = require("../routes/lesson-attendance-compliance");
+const { ensureAssignmentTables } = require("../routes/assignments");
+const { mountAssignmentsHub } = require("../routes/assignments");
+const { mountVacanciesHub } = require("../routes/vacancies-hub");
+const { mountDocumentTemplatesHub } = require("../routes/document-templates-hub");
+const { ensurePdTables } = require("../routes/professional-documents-engine");
+const { mountProfessionalDocumentsEngine } = require("../routes/professional-documents-engine");
+const { mountLessonCoverageEngine } = require("../routes/lesson-coverage-engine");
+const { mountLessonClockEvents } = require("../routes/lesson-clock-events");
+const { mountPortalAccess } = require("../routes/portal-access");
+const { mountUserProfileRegistration } = require("../routes/user-profile-registration");
+const { mountLeaveRecovery } = require("../routes/leave-recovery");
+const { mountImisModuleAudit } = require("../routes/imis-module-audit");
+const { mountImisModuleGap } = require("../routes/imis-module-gap");
+const { ensureLabTables } = require("../routes/laboratory-management");
+const { mountLaboratoryManagement } = require("../routes/laboratory-management");
+const { mountLessonReminders } = require("../routes/lesson-reminders");
+const { mountIctDutyDevotionRoutes } = require("../routes/ict-duty-devotion");
+const { mountInstitutionCommandCenterRoutes } = require("../routes/institution-command-center");
+const { mountInstitutionApplicationsRoutes } = require("../routes/institution-applications");
+
+## STEP 5 - MODULE BOUNDARIES BY FEATURE
+
+### Feature: attendance pattern attendance
+Total matching files: 130
+ 32540  public\dashboard.js
+ 32408  scripts\public\dashboard.js
+ 26033  dashboard-export\public\dashboard.js
+ 23269  public\js\imis-exam-academic-workspaces.generated.js
+ 22672  src\app.js
+ 22483  scripts\src\app.js
+  5565  public\js\imis-merit-list-report.js
+  4007  routes\dashboard-api.js
+  3996  scripts\routes\dashboard-api.js
+  3888  public\js\imis-dashboard-intelligence.js
+  3134  src\server.js
+  2740  public\main.js
+  2390  dashboard-export\public\js\imis-dashboard-intelligence.js
+  2048  src\services\institutionMeritReportService.js
+  1889  public\dashboard-photo-layout.js
+  1889  dashboard-export\public\dashboard-photo-layout.js
+  1529  src\services\presentationDemoSeedService.js
+  1256  scripts\public\js\dashboard-data.js
+  1255  routes\staff-workforce-management.js
+  1252  public\js\dashboard-data.js
+  1248  routes\learner-attendance-management.js
+  1222  public\modules\template-management\hub.js
+  1192  src\services\biometricPlatformService.js
+  1180  public\js\dashboard-institution.js
+  1153  routes\laboratory-management.js
+
+### Feature: hr pattern hr|staff|payroll
+Total matching files: 449
+ 32540  public\dashboard.js
+ 32408  scripts\public\dashboard.js
+ 31262  public\js\imis-exam-workflow-pipeline.js
+ 28626  scripts\public\js\imis-exam-workflow-pipeline.js
+ 26033  dashboard-export\public\dashboard.js
+ 22672  src\app.js
+ 22483  scripts\src\app.js
+ 10050  public\vendor\jsQR.js
+  9179  src\services\examWorkflowPipelineService.js
+  5565  public\js\imis-merit-list-report.js
+  4007  routes\dashboard-api.js
+  3996  scripts\routes\dashboard-api.js
+  3888  public\js\imis-dashboard-intelligence.js
+  3134  src\server.js
+  2740  public\main.js
+  2562  public\js\imis-exam-engine.js
+  2390  dashboard-export\public\js\imis-dashboard-intelligence.js
+  2244  scripts\build-wave2-marks-json.js
+  2113  routes\exam-workflow-pipeline.js
+  2048  src\services\institutionMeritReportService.js
+  1889  public\dashboard-photo-layout.js
+  1889  dashboard-export\public\dashboard-photo-layout.js
+  1687  src\services\joelOminoLearningAreaGroups.js
+  1643  public\js\imis-admission-ext.js
+  1529  src\services\presentationDemoSeedService.js
+
+### Feature: comm pattern communication|broadcast|sms
+Total matching files: 144
+ 32540  public\dashboard.js
+ 32408  scripts\public\dashboard.js
+ 31262  public\js\imis-exam-workflow-pipeline.js
+ 28626  scripts\public\js\imis-exam-workflow-pipeline.js
+ 26033  dashboard-export\public\dashboard.js
+ 23269  public\js\imis-exam-academic-workspaces.generated.js
+ 22672  src\app.js
+ 22483  scripts\src\app.js
+  9179  src\services\examWorkflowPipelineService.js
+  4007  routes\dashboard-api.js
+  3996  scripts\routes\dashboard-api.js
+  3888  public\js\imis-dashboard-intelligence.js
+  3134  src\server.js
+  2740  public\main.js
+  2562  public\js\imis-exam-engine.js
+  2113  routes\exam-workflow-pipeline.js
+  1889  public\dashboard-photo-layout.js
+  1889  dashboard-export\public\dashboard-photo-layout.js
+  1643  public\js\imis-admission-ext.js
+  1529  src\services\presentationDemoSeedService.js
+  1517  src\services\leaveRecoveryService.js
+  1439  routes\professional-documents-engine.js
+  1248  routes\learner-attendance-management.js
+  1222  public\modules\template-management\hub.js
+  1180  public\js\dashboard-institution.js
+
+### Feature: finance pattern finance|fee
+Total matching files: 117
+ 32540  public\dashboard.js
+ 32408  scripts\public\dashboard.js
+ 26033  dashboard-export\public\dashboard.js
+ 23269  public\js\imis-exam-academic-workspaces.generated.js
+ 22672  src\app.js
+ 22483  scripts\src\app.js
+ 10050  public\vendor\jsQR.js
+  4007  routes\dashboard-api.js
+  3996  scripts\routes\dashboard-api.js
+  3888  public\js\imis-dashboard-intelligence.js
+  3134  src\server.js
+  2740  public\main.js
+  2562  public\js\imis-exam-engine.js
+  2390  dashboard-export\public\js\imis-dashboard-intelligence.js
+  1889  dashboard-export\public\dashboard-photo-layout.js
+  1889  public\dashboard-photo-layout.js
+  1529  src\services\presentationDemoSeedService.js
+  1515  routes\exam-engine.js
+  1329  public\js\imis-exam-academic-context.js
+  1256  scripts\public\js\dashboard-data.js
+  1255  routes\staff-workforce-management.js
+  1252  public\js\dashboard-data.js
+  1248  routes\learner-attendance-management.js
+  1222  public\modules\template-management\hub.js
+  1180  public\js\dashboard-institution.js
+
+### Feature: exam pattern exam
+Total matching files: 1413
+ 32540  public\dashboard.js
+ 32408  scripts\public\dashboard.js
+ 31262  public\js\imis-exam-workflow-pipeline.js
+ 28626  scripts\public\js\imis-exam-workflow-pipeline.js
+ 26033  dashboard-export\public\dashboard.js
+ 23269  public\js\imis-exam-academic-workspaces.generated.js
+ 22672  src\app.js
+ 22483  scripts\src\app.js
+ 10050  public\vendor\jsQR.js
+  9179  src\services\examWorkflowPipelineService.js
+  5565  public\js\imis-merit-list-report.js
+  4007  routes\dashboard-api.js
+  3996  scripts\routes\dashboard-api.js
+  3888  public\js\imis-dashboard-intelligence.js
+  3134  src\server.js
+  2740  public\main.js
+  2562  public\js\imis-exam-engine.js
+  2390  dashboard-export\public\js\imis-dashboard-intelligence.js
+  2113  routes\exam-workflow-pipeline.js
+  2048  src\services\institutionMeritReportService.js
+  1889  public\dashboard-photo-layout.js
+  1889  dashboard-export\public\dashboard-photo-layout.js
+  1643  public\js\imis-admission-ext.js
+  1529  src\services\presentationDemoSeedService.js
+  1517  src\services\leaveRecoveryService.js
+
+## STEP 6 - package.json
+{
+  "name": "iims-basic-learning",
+  "version": "1.0.0",
+  "description": "Integrated Information Management System for Basic Learning Institutions",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node scripts/enterprise-init-layout.js && node scripts/preflight-mysql.js && node scripts/preflight-port.js && node src/server.js",
+    "start:enterprise": "node scripts/enterprise-init-layout.js && node scripts/preflight-mysql.js && node scripts/preflight-port.js && node backend/server.js",
+    "enterprise:init": "node scripts/enterprise-init-layout.js",
+    "enterprise:audit": "node scripts/run-enterprise-audit.js",
+    "enterprise:audit:full": "node scripts/run-enterprise-audit.js --full",
+    "enterprise:preflight": "node scripts/enterprise-preflight.js",
+    "messaging:preflight": "node scripts/messaging-preflight.js",
+    "enterprise:reports": "node scripts/generate-enterprise-reports.js",
+    "enterprise:scaffold": "node scripts/enterprise-scaffold-modules.js",
+    "restart": "node scripts/restart-server.js",
+    "start:clean": "node scripts/restart-server.js",
+    "dev": "nodemon --watch src --watch public --watch routes --ext js,css,html --ignore public/modules/examinations/templates/** --ignore backups/** --delay 800ms --signal SIGTERM --exec node src/server.js",
+    "dev:sync-assets": "node scripts/sync-dashboard-asset-versions.js",
+    "go": "npm install && npm run dev",
+    "autofix:win": "powershell -ExecutionPolicy Bypass -File scripts/windows-auto-setup.ps1",
+    "hash": "node scripts/hash.js",
+    "check": "node --check src/server.js && node --check src/app.js && node --check src/readIndexFingerprint.js && node --check config/paths.js && node --check services/storage/uploadService.js",
+    "docker:up": "docker compose up -d mysql",
+    "docker:app": "docker compose up -d",
+    "docker:logs": "docker compose logs -f --tail=100 mysql imis",
+    "generate:pretechnical-bank": "node scripts/generate-pretechnical-question-bank.js",
+    "generate:pretechnical-bank:append": "node scripts/generate-pretechnical-question-bank.js --append",
+    "test:mysql": "node scripts/test-mysql-connection.js",
+    "db:import": "node scripts/import-schema.js",
+    "exam:migrate-008": "node scripts/run-exam-academic-migration-008.js",
+    "exam:generate-pillars": "node scripts/generate-module-pillar-files.js",
+    "exam:verify-workflows": "node scripts/verify-exam-module-workflows.js",
+    "exam:acceptance": "node scripts/exam-academic-e2e-acceptance.js",
+    "joel-omino:parse": "node scripts/parse-joel-omino-pdf-results.js",
+    "joel-omino:import": "node scripts/import-joel-omino-exam-results.js",
+    "joel-omino:verify": "node scripts/verify-joel-omino-import.js",
+    "joel-omino:seed-streams": "node scripts/seed-joel-omino-streams.js",
+    "joel-omino:seed-staff": "node scripts/seed-joel-omino-staff.js",
+    "joel-omino:backfill-lsi": "node scripts/backfill-joel-omino-lsi.js",
+    "joel-omino:import-headstart-g9": "node scripts/import-joel-omino-headstart-g9.js",
+    "joel-omino:seed-midterm2-batches": "node scripts/seed-joel-omino-midterm2-batches.js",
+    "joel-omino:backfill-gender": "node scripts/backfill-joel-omino-gender.js",
+    "extract:pretechnical-pdf-images": "node scripts/extract-pretechnical-pdf-images.js",
+    "tenant:audit": "node scripts/audit-tenant-isolation.js",
+    "tenant:test": "node scripts/test-cross-tenant-access.js",
+    "tenant:verify-gate": "node scripts/verify-tenant-gate-registration.js",
+    "tenant:global-templates": "node scripts/test-global-template-protection.js",
+    "tenant:login-integrity": "node scripts/test-login-tenant-integrity.js",
+    "tenant:seed-global-template": "node scripts/seed-global-template-for-test.js",
+    "load:marks": "node scripts/run-directive-500-load-test.js",
+    "load:http": "node scripts/run-directive-500-login-marks-http-test.js",
+    "load:fresh-login": "node scripts/run-directive-500-fresh-login-test.js",
+    "test:ocr-marks": "node scripts/test-ocr-marks-upload.js"
+  },
+  "keywords": [
+    "education",
+    "multi-tenant",
+    "rbac",
+    "iims"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@fortawesome/fontawesome-free": "^6.5.2",
+    "@vladmandic/face-api": "^1.7.14",
+    "africastalking": "^0.7.9",
+    "archiver": "^7.0.1",
+    "bcrypt": "^5.1.1",
+    "bullmq": "^5.76.8",
+    "chart.js": "^4.4.1",
+    "compression": "^1.8.1",
+    "cookie-parser": "^1.4.6",
+    "cors": "^2.8.5",
+    "dayjs": "^1.11.13",
+    "dotenv": "^16.6.1",
+    "exceljs": "^4.4.0",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.1",
+    "helmet": "^8.0.0",
+    "ioredis": "^5.10.1",
+    "jsonwebtoken": "^9.0.2",
+    "jsqr": "^1.4.0",
+    "mammoth": "^1.12.0",
+    "multer": "^2.1.1",
+    "mysql2": "^3.11.3",
+    "nodemailer": "^6.10.1",
+    "openai": "^6.37.0",
+    "pdf-parse": "^1.1.1",
+    "pdfkit": "^0.15.0",
+    "pm2": "^5.4.3",
+    "qrcode": "^1.5.4",
+    "speakeasy": "^2.0.0",
+    "twilio": "^5.3.6",
+    "uuid": "^10.0.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "docx": "^9.7.1",
+    "nodemon": "^3.1.7"
+  }
+}
+
+## STEP 7 - TOP-LEVEL SIZE BREAKDOWN
+    652.78 MB  .git
+    566.67 MB  backups
+    256.37 MB  imis-full-replace.tar.gz
+    213.94 MB  node_modules
+    137.12 MB  uploads
+     127.3 MB  imis-rev505-exam-fixes.tar.gz
+    127.06 MB  imis-rev504-full-deploy.tar.gz
+    125.47 MB  imis-rev200-deploy.tar.gz
+    113.36 MB  deploy
+     16.06 MB  public
+      14.7 MB  scripts
+      4.64 MB  data
+      4.02 MB  reports
+      3.22 MB  src
+      1.91 MB  dashboard-export
+       1.9 MB  QuestionBank
+      1.12 MB  routes
+      0.55 MB  logs
+      0.33 MB  docs
+       0.3 MB  security
+      0.26 MB  package-lock.json
+      0.14 MB  sql
+      0.13 MB  EXAMINATION-SUBMODULE-ROLE-AUDIT.md
+      0.09 MB  _exam_interior_spec.txt
+      0.07 MB  IMIS-EXAM-COMPLETE-INTERIOR-SPEC.docx
+      0.05 MB  IMIS-EXAM-MODULE-CURSOR-BLUEPRINT.docx
+      0.05 MB  IMIS_EXAM_MODULE_CURSOR_INSTRUCTIONS.md
+      0.04 MB  IMIS-COMPLETE-SYSTEM-OVERVIEW-FOR-DASHBOARD-DESIGN.md
+      0.04 MB  database
+      0.03 MB  config

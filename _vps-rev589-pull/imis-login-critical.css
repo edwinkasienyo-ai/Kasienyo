@@ -1,0 +1,235 @@
+html, body { height: 100%; margin: 0; padding: 0; overflow: hidden; }
+html.imis-mobile-stack,
+html.imis-mobile-stack body.login-page {
+  width: 100%;
+  height: auto !important;
+  min-height: 100dvh;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+html.imis-mobile-stack #imis-fit-shell,
+html.imis-mobile-stack .main-container {
+  height: auto !important;
+  overflow: visible !important;
+}
+body.login-page {
+  background: #001a33 url("/assets/index-campus-bg.png?v=288") center center / cover no-repeat fixed;
+  color: #f8fafc;
+}
+html.imis-mobile-fit #imis-fit-shell {
+  position: fixed;
+  top: 0;
+  left: 0;
+  transform-origin: top left;
+  overflow: hidden;
+  background: #001a33;
+}
+html.imis-mobile-fit .main-container {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  width: 1366px !important;
+  max-width: 1366px !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+html.imis-mobile-fit .left-panel,
+html.imis-mobile-fit .right-panel {
+  flex: 0 0 50% !important;
+  width: 50% !important;
+  max-width: 50% !important;
+  min-width: 0 !important;
+}
+html.imis-mobile-fit .right-portal-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+}
+html.imis-mobile-fit .persona-tiles {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+}
+html.imis-mobile-fit .credential-row,
+html.imis-mobile-fit .portal-meta-row {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+}
+@media (min-width: 769px) {
+  #imis-fit-shell { width: 100%; height: 100%; overflow: hidden; }
+  .main-container {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    height: 100dvh;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    position: relative;
+    background: transparent;
+  }
+  .left-panel, .right-panel { position: relative; flex: 0 0 50%; width: 50%; max-width: 50%; min-width: 0; margin: 0; padding: 0; background: transparent; }
+}
+.login-scene { background: transparent; border: none; box-shadow: none; }
+body.login-page .brand-cap, body.login-page .brand-wordmark { color: #fbbf24 !important; text-shadow: 0 2px 8px rgba(0,0,0,.9); }
+body.login-page .brand-line { color: #bae6fd !important; text-shadow: 0 1px 6px rgba(0,0,0,.9); font-size: clamp(10px, 1.1vw, 13px) !important; line-height: 1.25 !important; text-transform: none !important; }
+body.login-page .brand-tagline { color: #fef3c7 !important; text-shadow: 0 1px 6px rgba(0,0,0,.9); }
+body.login-page .brand-tagline__imis { color: #fbbf24 !important; }
+body.login-page .brand-lead { color: #fde68a !important; text-shadow: 0 1px 6px rgba(0,0,0,.9); }
+body.login-page .login-box label,
+body.login-page .login-form-card label,
+body.login-page .mfa-label,
+body.login-page #portalRoleWrap label,
+body.login-page #institutionCodeWrap label,
+body.login-page #otpSection > label { color: #fbbf24 !important; font-weight: 800 !important; text-shadow: 0 1px 5px rgba(0,0,0,.95); }
+body.login-page .persona-tile__label { color: #fef3c7 !important; }
+body.login-page .persona-tile__hint { color: #fde68a !important; }
+body.login-page input, body.login-page select, body.login-page textarea { background: #f8fafc !important; color: #0f172a !important; border: 1px solid #94a3b8 !important; }
+body.login-page .otp-btn { color: #1e3a5f !important; }
+body.login-page .bottom-links--recovery .link-btn,
+body.login-page .auth-panel-back {
+  color: #fde68a !important;
+  font-size: clamp(11px, 1.35vmin, 15px) !important;
+  font-weight: 900 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.04em;
+  text-shadow: 0 2px 8px rgba(0,0,0,.95) !important;
+}
+body.login-page .bottom-links--recovery .link-btn:hover,
+body.login-page .auth-panel-back:hover { color: #fff7cc !important; }
+body.login-page .otp-btn.is-active { background: #fbbf24 !important; color: #1e293b !important; border-color: #d97706 !important; }
+html.imis-mobile-fit .right-portal-grid .portal-tab--tile { background: rgba(0, 22, 44, 0.9) !important; border: 1px solid rgba(212, 175, 55, 0.5) !important; }
+html.imis-mobile-fit .right-portal-grid .portal-tab__label { color: #f3ead4 !important; text-shadow: 0 1px 3px rgba(0,0,0,.9) !important; }
+html.imis-mobile-fit .login-submit-btn { color: #1e293b !important; background: linear-gradient(180deg, #fbbf24, #f59e0b) !important; font-weight: 800 !important; }
+body.login-page .login-submit-btn { background: linear-gradient(180deg, #fbbf24, #f59e0b) !important; color: #1e293b !important; font-weight: 800 !important; }
+html.imis-mobile-fit body.login-page .left-panel {
+  overflow: hidden !important;
+  justify-content: flex-start !important;
+}
+html.imis-mobile-fit body.login-page .left-inner {
+  padding-top: 4px !important;
+}
+html.imis-mobile-fit body.login-page .login-scene {
+  flex: 0 0 auto !important;
+  max-height: 38vh !important;
+  margin: 4px 0 6px !important;
+}
+html.imis-mobile-fit body.login-page .login-scene__img,
+html.imis-mobile-fit body.login-page .hero-image {
+  max-height: 38vh !important;
+  height: auto !important;
+  width: 100% !important;
+  object-fit: cover !important;
+  object-position: center 25% !important;
+}
+html.imis-mobile-fit body.login-page .persona-tiles {
+  margin-top: 4px !important;
+}
+html.imis-mobile-fit body.login-page .right-panel {
+  justify-content: flex-start !important;
+}
+html.imis-mobile-fit body.login-page .right-inner,
+html.imis-mobile-fit body.login-page .right-fit {
+  padding-top: 6px !important;
+  justify-content: flex-start !important;
+}
+body.login-page .left-footer, body.login-page .right-footer { color: #fbbf24 !important; }
+body.login-page .left-footer a, body.login-page .right-footer a { color: #fde68a !important; }
+.otp-btn--console,
+#otpConsoleDevBtn,
+.hide-always {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+@media (min-width: 769px) {
+  body.login-page .main-container {
+    position: relative !important;
+  }
+  body.login-page .main-container > .imis-login-footer {
+    position: absolute !important;
+    bottom: 0 !important;
+    left: 50% !important;
+    width: 50% !important;
+    max-width: 50% !important;
+    box-sizing: border-box !important;
+    padding: 2px 12px 4px !important;
+    z-index: 2 !important;
+  }
+}
+@media (max-width: 768px) {
+  html.imis-mobile-stack body.login-page .main-container {
+    display: flex !important;
+    flex-direction: column !important;
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  html.imis-mobile-stack body.login-page .left-panel {
+    display: none !important;
+  }
+  html.imis-mobile-stack body.login-page .right-panel {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 1 1 100% !important;
+    min-height: 100dvh;
+    padding: 20px 18px !important;
+  }
+  html.imis-mobile-stack body.login-page .right-portal-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
+  html.imis-mobile-stack body.login-page .persona-tiles {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+  html.imis-mobile-stack body.login-page .persona-tile {
+    flex: 1 1 calc(50% - 3px) !important;
+    max-width: calc(50% - 3px) !important;
+    background: rgba(0, 26, 51, 0.85) !important;
+    border-color: rgba(251, 191, 36, 0.35) !important;
+  }
+  html.imis-mobile-stack body.login-page .persona-tile__hint {
+    display: none !important;
+  }
+  html.imis-mobile-stack body.login-page .persona-tile__label {
+    color: #fef3c7 !important;
+  }
+  html.imis-mobile-stack body.login-page .right-portal-grid .portal-tab--tile {
+    background: rgba(0, 22, 44, 0.92) !important;
+    border-color: rgba(212, 175, 55, 0.5) !important;
+    min-height: 44px !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+  html.imis-mobile-stack body.login-page .right-portal-grid .portal-tab__label {
+    color: #f3ead4 !important;
+    white-space: normal !important;
+    line-height: 1.2 !important;
+  }
+  html.imis-mobile-stack body.login-page .portal-meta-row,
+  html.imis-mobile-stack body.login-page .credential-row {
+    grid-template-columns: 1fr !important;
+  }
+  html.imis-mobile-stack body.login-page #otpMethodButtons,
+  html.imis-mobile-stack body.login-page #forgotPasswordMethodButtons {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  html.imis-mobile-stack body.login-page .bottom-links--recovery {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+  }
+  html.imis-mobile-stack body.login-page .bottom-links--recovery .link-btn {
+    width: 100% !important;
+    display: block !important;
+    text-align: center !important;
+  }
+}

@@ -26,24 +26,11 @@ foreach ($t in $tempDirs) {
   }
 }
 
-# 2) Prune duplicate IMIS backups — keep latest tier copies + newest DB dump
+# 2) IMIS backups — NEVER delete database dumps or tier backups (protects learners, marks, users, exams)
+# Disk cleanup must not remove SQL/JSON backups under backups/ — skip this folder entirely.
 $backupDir = Join-Path $project "backups"
 if (Test-Path $backupDir) {
-  $keepDb = Get-ChildItem $backupDir -Filter "imis-db-*.sql" -File | Sort-Object LastWriteTime -Descending | Select-Object -First 1
-  $keepHourly = Get-ChildItem $backupDir -Filter "imis-tier-hourly-*.json" -File | Sort-Object LastWriteTime -Descending | Select-Object -First 1
-  $keepDaily = Get-ChildItem $backupDir -Filter "imis-tier-daily-*.json" -File | Sort-Object LastWriteTime -Descending | Select-Object -First 1
-  $keepWeekly = Get-ChildItem $backupDir -Filter "imis-tier-weekly-*.json" -File | Sort-Object LastWriteTime -Descending | Select-Object -First 1
-  $keepMonthly = Get-ChildItem $backupDir -Filter "imis-tier-monthly-*.json" -File | Sort-Object LastWriteTime -Descending | Select-Object -First 1
-  $keepUploads = Get-ChildItem $backupDir -Filter "imis-uploads-*.json" -File | Sort-Object LastWriteTime -Descending | Select-Object -First 3
-  $keepNames = @("backup-manifest.json")
-  foreach ($k in @($keepDb, $keepHourly, $keepDaily, $keepWeekly, $keepMonthly) + $keepUploads) {
-    if ($k) { $keepNames += $k.Name }
-  }
-  Get-ChildItem $backupDir -File | Where-Object { $keepNames -notcontains $_.Name } | ForEach-Object {
-    $s = $_.Length
-    Remove-Item $_.FullName -Force
-    $script:freed += $s
-  }
+  Write-Output "Skipping backups folder — protected from disk cleanup."
 }
 
 # 3) Old Cursor chat transcripts (safe cache)

@@ -1,0 +1,15 @@
+size=63686120
+events=227597
+LONG TASKS
+187.8ms | disabled-by-default-devtools.timeline | RunTask | 
+187.7ms | disabled-by-default-devtools.timeline | EvaluateScript | 
+151.3ms | v8.execute | V8.StackGuard | 
+151.3ms | v8.execute | V8.HandleInterrupts | 
+151.3ms | v8.execute | V8.InvokeApiInterruptCallbacks | 
+140.4ms | v8 | CpuProfiler::StartProfiling | 
+60.8ms | disabled-by-default-devtools.timeline | RunTask | 
+60.6ms | renderer,benchmark,rail,input.scrolling | WidgetBaseInputHandler::OnHandleInputEvent | 
+60.6ms | input,rail | WebFrameWidgetImpl::HandleInputEvent | 
+SLOW NET (>100ms)
+
+USER TIMING / big FunctionCall

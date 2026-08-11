@@ -12,16 +12,41 @@ const IMIS_NATIONAL_FILTERS = (() => {
   const TERM_OPTIONS = ['Term One', 'Term Two', 'Term Three'];
 
   const getDefaultAcademicYear = () => {
-    const ctx = window.portalContext || {};
+    const ctx = window.IMIS_EXAM_ACADEMIC_CONTEXT_MODULE?.getContext?.()
+      || window.IMIS_EXAM_ACADEMIC_CONTEXT
+      || window.portalContext || {};
     const fromCtx = String(ctx.academic_year || ctx.academicYear || '').trim();
     if (fromCtx.includes('/')) return fromCtx;
     const y = new Date().getFullYear();
     return `${y}/${y + 1}`;
   };
 
+  const normalizeTermLabel = (term) => {
+    const t = String(term || '').trim().toLowerCase();
+    if (t.includes('three') || t === 'term 3' || t === '3') return 'Term Three';
+    if (t.includes('two') || t === 'term 2' || t === '2') return 'Term Two';
+    if (t.includes('one') || t === 'term 1' || t === '1') return 'Term One';
+    return String(term || 'Term One').trim() || 'Term One';
+  };
+
   const getDefaultTerm = () => {
-    const ctx = window.portalContext || {};
-    return String(ctx.term_name || ctx.term || 'Term One').trim() || 'Term One';
+    const ctx = window.IMIS_EXAM_ACADEMIC_CONTEXT_MODULE?.getContext?.()
+      || window.IMIS_EXAM_ACADEMIC_CONTEXT
+      || window.portalContext || {};
+    return normalizeTermLabel(ctx.term || ctx.term_name || 'Term One');
+  };
+
+  const syncFromCalendarContext = () => {
+    const ctx = window.IMIS_EXAM_ACADEMIC_CONTEXT_MODULE?.getContext?.()
+      || window.IMIS_EXAM_ACADEMIC_CONTEXT || {};
+    if (!ctx.academic_year && !ctx.term) return;
+    ['moe', 'tsc'].forEach((key) => {
+      setFilters(key, {
+        academic_year: ctx.academic_year || getDefaultAcademicYear(),
+        term_name: normalizeTermLabel(ctx.term || ctx.term_name || getDefaultTerm())
+      });
+    });
+    window.IMIS_DASH_HUB?.invalidate?.();
   };
 
   const buildAcademicYearOptions = (selected = '') => {
@@ -129,7 +154,10 @@ const IMIS_NATIONAL_FILTERS = (() => {
   };
 
   const bindPickerEvents = (moduleKey, ids, onChange) => {
-    const reload = () => { if (typeof onChange === 'function') void onChange(); };
+    const reload = () => {
+      window.IMIS_DASH_HUB?.invalidate?.();
+      if (typeof onChange === 'function') void onChange();
+    };
     let filterTimer = null;
 
     document.getElementById(ids.instSelect)?.addEventListener('change', (e) => {
@@ -191,6 +219,18 @@ const IMIS_NATIONAL_FILTERS = (() => {
     showNoData,
     syncHeaderLabels,
     getDefaultAcademicYear,
-    getDefaultTerm
+    getDefaultTerm,
+    normalizeTermLabel,
+    syncFromCalendarContext
   };
 })();
+
+if (typeof window !== 'undefined') {
+  IMIS_NATIONAL_FILTERS.syncFromCalendarContext?.();
+  window.IMIS_EXAM_EVENT_BUS?.subscribe?.('EXAM_CONTEXT_CHANGED', () => {
+    IMIS_NATIONAL_FILTERS.syncFromCalendarContext?.();
+  });
+  window.addEventListener('imis-calendar-saved', () => {
+    IMIS_NATIONAL_FILTERS.syncFromCalendarContext?.();
+  });
+}

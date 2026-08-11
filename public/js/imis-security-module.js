@@ -246,20 +246,59 @@
             <div class="imis-sec527__feed" id="imisThreatFeed">${(d.threats || [])
               .map(
                 (t) =>
-                  `<div class="imis-sec527__feed-item">${badge(t.severity)} ${esc(t.message || t.type)} ${t.ip ? esc(t.ip) : ""}
-                    <button type="button" class="imis-sec527__btn" data-threat-block="${esc(t.ip || "")}">Block</button></div>`
+                  `<div class="imis-sec527__feed-item imis-sec527__feed-item--threat" data-threat-id="${esc(t.incident_id || t.id || "")}" data-threat-expandable="${t.expandable !== false ? "1" : "0"}">
+                    ${badge(t.severity)} <button type="button" class="imis-sec527__link" data-threat-open="${esc(t.incident_id || t.id || "")}">${esc(t.message || t.type)}</button>
+                    ${t.ip ? `<span class="imis-sec527__meta">IP: ${esc(t.ip)}</span>` : ""}
+                    ${t.timestamp ? `<span class="imis-sec527__meta">${esc(String(t.timestamp).slice(0, 19))}</span>` : ""}
+                    ${t.attempt_count ? `<span class="imis-sec527__meta">${esc(String(t.attempt_count))} attempts</span>` : ""}
+                    ${t.ip ? `<button type="button" class="imis-sec527__btn" data-threat-block="${esc(t.ip || "")}">Block</button>` : ""}
+                  </div>`
               )
               .join("") || "No active threats."}</div>
           </div>
         </div>
+        <div class="imis-sec527__card" id="imisThreatDetailPanel" hidden>
+          <strong>Linked Login Attempts</strong>
+          <div id="imisThreatDetailBody" class="imis-sec527__meta">Select a threat entry to inspect underlying login attempts.</div>
+        </div>
       </div>`;
     host.querySelectorAll("[data-threat-block]").forEach((btn) => {
-      btn.addEventListener("click", async () => {
+      btn.addEventListener("click", async (ev) => {
+        ev.stopPropagation();
         const ip = btn.getAttribute("data-threat-block");
         if (!ip) return;
         await api(`${API}/threats/action`, { method: "POST", body: JSON.stringify({ action: "block", ip }) });
         notify(`Blocked ${ip}`, "success");
         renderThreatEngine(host);
+      });
+    });
+    async function openThreatDetail(incidentId) {
+      const panel = host.querySelector("#imisThreatDetailPanel");
+      const body = host.querySelector("#imisThreatDetailBody");
+      if (!panel || !body || !incidentId) return;
+      panel.hidden = false;
+      body.innerHTML = "Loading linked login attempts…";
+      try {
+        const detail = await api(`${API}/threats/${encodeURIComponent(incidentId)}/attempts`);
+        const rows = Array.isArray(detail?.attempts) ? detail.attempts : [];
+        if (!rows.length) {
+          body.innerHTML = `<p class="imis-sec527__meta">No linked login attempts found for incident <code>${esc(incidentId)}</code>. Historical incidents before logging was enabled will not have detail.</p>`;
+          return;
+        }
+        body.innerHTML = `<table class="imis-sec527__table"><thead><tr><th>Username</th><th>Role</th><th>IP</th><th>Location</th><th>Reason</th><th>OTP</th><th>Time</th></tr></thead><tbody>${rows
+          .map(
+            (row) =>
+              `<tr><td>${esc(row.username || "—")}</td><td>${esc(row.attempted_role || "—")}</td><td>${esc(row.ip_address || "—")}</td><td>${esc(row.location || "—")}</td><td>${esc(row.failure_reason_label || row.failure_reason || "—")}</td><td>${esc(row.otp_method || "—")}</td><td>${esc(String(row.created_at || "").slice(0, 19))}</td></tr>`
+          )
+          .join("")}</tbody></table>`;
+      } catch (err) {
+        body.innerHTML = `<p class="imis-sec527__meta">${esc(err.message || "Could not load linked attempts.")}</p>`;
+      }
+    }
+    host.querySelectorAll("[data-threat-open]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const incidentId = btn.getAttribute("data-threat-open");
+        openThreatDetail(incidentId);
       });
     });
     startPoll(() => renderThreatEngine(host), 5000);

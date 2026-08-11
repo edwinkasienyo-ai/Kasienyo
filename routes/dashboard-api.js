@@ -1,11 +1,39 @@
 /**
  * IMIS Dashboard API routes — institution & national aggregate endpoints (Rev 281).
  */
-const REV = "rev683-exam-entry-status-v17";
+const REV = "rev632-dash-gov-security";
+const DEFAULT_DISCIPLINE_OFFENCES_FALLBACK = [
+  { code: "physical-fights", name: "Physical fights", severity: "major" },
+  { code: "bullying", name: "Bullying of other learners", severity: "major" },
+  { code: "stealing", name: "Stealing", severity: "major" },
+  { code: "truancy", name: "Playing truancy", severity: "moderate" },
+  { code: "exam-cheating", name: "Cheating in examinations", severity: "major" },
+  { code: "abuse-authority", name: "Abusing teachers or other persons in authority", severity: "critical" },
+  { code: "defiance", name: "Defiance of lawful instructions", severity: "moderate" },
+  { code: "drugs-substance", name: "Drug trafficking or substance abuse", severity: "critical" },
+  { code: "bom-indiscipline", name: "Conduct categorized as indiscipline by the Board of Management", severity: "major" },
+  { code: "unlawful-demo", name: "Unlawful demonstration", severity: "major" },
+  { code: "boycott-classes", name: "Boycott of classes", severity: "moderate" },
+  { code: "boycott-meals", name: "Boycott of meals", severity: "moderate" },
+  { code: "property-destruction", name: "Destruction of school property", severity: "major" },
+  { code: "invasion", name: "Invasion of other institutions, shopping centres or homesteads", severity: "critical" },
+  { code: "verbal-abuse", name: "Verbal abuse", severity: "moderate" },
+  { code: "prohibited-items", name: "Possession of prohibited items", severity: "moderate" }
+];
+const fs = require("fs");
+const path = require("path");
+const multer = require("multer");
 const { formatEatDatetimeLocal, parseEatMs, eatNowMs } = require("../src/utils/kenyaTime");
+const { sendSimplePdf } = require("../src/services/exportService");
+const { loadInstitutionRegisterHeaderMeta } = require("../src/bootstrap/shared");
 const { buildJoelMeritRow } = require("../src/services/joelOminoLearningAreaGroups");
 const { standardizeGradeLabel } = require("../src/utils/gradeLabels");
 const { isSpecialMarkCode, sqlMarkFilled, sqlMarkFilledNonEmpty } = require("../src/utils/examMarksSpecialCodes");
+const {
+  mergeStoredVoteHeads,
+  groupVoteHeadsByAccount,
+  flattenVoteHeadTemplate
+} = require("../src/config/capitationVoteHeads");
 
 function formatKeDateTime(value) {
   if (!value) return null;
@@ -70,12 +98,24 @@ function sortActiveExamBatches(batches = []) {
   });
 }
 
-/** Primary Exam Status / marks-entry batch: newest ET if any, else newest overall. */
+/** Primary Exam Status / marks-entry batch: Term 2 ET-SEL first, then newest ET with marks. */
 function pickPrimaryActiveBatch(batches = []) {
   const sorted = sortActiveExamBatches(batches);
   if (!sorted.length) return null;
+  const etSelT2 = sorted.find((b) => /26-27-02-ET-SEL-001/i.test(String(b.batch_number || "")));
+  if (etSelT2) return etSelT2;
+  const etT2 = sorted.filter((b) => /-02-ET-/i.test(String(b.batch_number || "")));
+  if (etT2.length) return etT2[0];
   const et = sorted.find((b) => /-ET-/i.test(String(b.batch_number || "")) || /end/i.test(String(b.exam_session || "")));
   return et || sorted[0];
+}
+
+async function resolveBatchRosterRows(query, institutionId, batchRow) {
+  let rosterRows = await loadBatchNominalRollOnly(query, institutionId, batchRow);
+  if (!rosterRows.length) {
+    rosterRows = await loadBatchDashboardRoster(query, institutionId, batchRow);
+  }
+  return rosterRows;
 }
 
 function moderationLearnerCount(modRow = {}) {
@@ -191,7 +231,7 @@ async function buildBatchMarksBreakdown(query, institutionId, batchRow) {
   const { batchIds } = scope;
   if (!batchIds.length) return [];
   const inMarks = batchIdsInClause(batchIds);
-  const rosterRows = await loadBatchNominalRollOnly(query, institutionId, batchRow);
+  const rosterRows = await resolveBatchRosterRows(query, institutionId, batchRow);
   const markRows = await safeQuery(
     query,
     `SELECT learner_id, marks, special_code FROM exam_marks_records
@@ -253,8 +293,8 @@ async function buildBatchExamSnapshot(query, institutionId, batchRow) {
   const batchId = Number(batchRow.id);
   const scope = await resolveBatchMarksScope(query, institutionId, batchRow);
   const batchNumber = String(batchRow.batch_number || "").trim();
-  const [rosterRows, modRow, verRow, meritRow] = await Promise.all([
-    loadBatchNominalRollOnly(query, institutionId, batchRow),
+  const [rosterRowsInitial, modRow, verRow, meritRow] = await Promise.all([
+    resolveBatchRosterRows(query, institutionId, batchRow),
     batchNumber
       ? safeRow(
         query,
@@ -297,10 +337,13 @@ async function buildBatchExamSnapshot(query, institutionId, batchRow) {
         [institutionId, batchId]
       )
   ]);
+  let rosterRows = rosterRowsInitial;
   const marksBreakdown = await buildBatchMarksBreakdown(query, institutionId, batchRow);
-  const withMarks = marksBreakdown.reduce((a, g) => a + g.withMarks, 0);
+  const withMarksFromBreakdown = marksBreakdown.reduce((a, g) => a + g.withMarks, 0);
   const modLearners = moderationLearnerCount(modRow);
-  const registered = rosterRows.length;
+  let registered = rosterRows.length;
+  if (!registered && withMarksFromBreakdown) registered = withMarksFromBreakdown;
+  const withMarks = withMarksFromBreakdown;
   const modComplete = String(modRow.status || "").toLowerCase() === "processed" || modLearners > 0;
   const verified = String(verRow.status || "").toLowerCase() === "verified";
   const meritGenerated = Boolean(meritRow.id);
@@ -313,7 +356,6 @@ async function buildBatchExamSnapshot(query, institutionId, batchRow) {
     : "Processed — awaiting verification";
   else if (withMarks > 0) moderationLabel = "Pending";
   return {
-    id: batchRow.id,
     batchNumber: batchRow.batch_number,
     session: batchRow.exam_session,
     term: batchRow.term,
@@ -588,7 +630,6 @@ async function buildInstitutionExamStatus(query, institutionId) {
   return {
     activeBatch: batch
       ? {
-          id: batch.id,
           batchNumber: batch.batch_number,
           session: batch.exam_session,
           term: batch.term,
@@ -601,7 +642,6 @@ async function buildInstitutionExamStatus(query, institutionId) {
     activeBatches: activeBatchDetails.length
       ? activeBatchDetails
       : activeBatches.map((b) => ({
-          id: b.id,
           batchNumber: b.batch_number,
           session: b.exam_session,
           term: b.term,
@@ -1052,17 +1092,28 @@ function resolveJoelPreviousForGrade(grade, etPrev, hsPrev) {
   };
 }
 
-async function buildCurrentExamPerformance(query, institutionId) {
+async function buildCurrentExamPerformance(query, institutionId, opts = {}) {
   const isJoel = await isJoelOminoInstitution(query, institutionId);
-  const batches = await safeQuery(
-    query,
-    `SELECT id, batch_number, grade, exam_session, term, academic_year, status, updated_at
-     FROM exam_batch_numbers WHERE institution_id = ? ORDER BY updated_at DESC LIMIT 30`,
-    [institutionId]
-  );
+  let batches;
+  if (opts.batchId) {
+    batches = await safeQuery(
+      query,
+      `SELECT id, batch_number, grade, exam_session, term, academic_year, status, updated_at
+       FROM exam_batch_numbers WHERE institution_id = ? AND id = ?`,
+      [institutionId, opts.batchId]
+    );
+  } else {
+    const batchParams = [institutionId];
+    let batchSql = `SELECT id, batch_number, grade, exam_session, term, academic_year, status, updated_at
+       FROM exam_batch_numbers WHERE institution_id = ?`;
+    if (opts.academicYear) batchSql += sqlAcademicYearMatch("academic_year", opts.academicYear, batchParams);
+    if (opts.term) batchSql += sqlTermMatch("term", opts.term, batchParams);
+    batchSql += " ORDER BY updated_at DESC LIMIT 30";
+    batches = await safeQuery(query, batchSql, batchParams);
+  }
   const activeOnly = batches.filter((b) => String(b.status || "").toLowerCase() === "active");
   const sorted = sortActiveExamBatches(activeOnly.length ? activeOnly : batches);
-  const currentBatch = pickPrimaryActiveBatch(sorted);
+  const currentBatch = opts.batchId ? sorted[0] : pickPrimaryActiveBatch(sorted);
   if (!currentBatch) return null;
 
   let learners = [];
@@ -1249,16 +1300,18 @@ async function buildCurrentExamPerformance(query, institutionId) {
   let etPrev = null;
   let hsPrev = null;
   let previousExam = null;
-  if (isJoel) {
-    etPrev = await loadMeritPerformanceForBatch(query, institutionId, JOEL_OMINO_ET_BATCH);
-    hsPrev = await loadMeritPerformanceForBatch(query, institutionId, JOEL_OMINO_HS_BATCH);
-    previousExam = await buildJoelMergedPreviousExam(query, institutionId);
-  } else {
-    previousExam = await buildLastExamPerformance(query, institutionId);
+  if (!opts.skipPrevious) {
+    if (isJoel) {
+      etPrev = await loadMeritPerformanceForBatch(query, institutionId, JOEL_OMINO_ET_BATCH);
+      hsPrev = await loadMeritPerformanceForBatch(query, institutionId, JOEL_OMINO_HS_BATCH);
+      previousExam = await buildJoelMergedPreviousExam(query, institutionId);
+    } else {
+      previousExam = await buildLastExamPerformance(query, institutionId);
+    }
   }
 
   let previousComparison = null;
-  if (previousExam || etPrev || hsPrev) {
+  if (!opts.skipPrevious && (previousExam || etPrev || hsPrev)) {
     const prevSchoolMeans = [];
     if (isJoel) {
       (etPrev?.byGrade || []).forEach((g) => {
@@ -1719,6 +1772,400 @@ function sqlAcademicYearMatch(column, academicYear, params) {
   return ` AND ${column} = ? `;
 }
 
+function academicYearStartYear(academicYear = "") {
+  const m = String(academicYear || "").match(/^(\d{4})/);
+  return m ? Number(m[1]) : null;
+}
+
+function sqlLearnerTermJoinedMatch(term, params) {
+  if (!term) return "";
+  const num = termNumberFromLabel(term);
+  params.push(term);
+  if (num) {
+    params.push(`Term ${num}`, `Term ${num}`, `%term ${num}%`, `%term${num}%`);
+    return ` AND (
+      LOWER(TRIM(l.term_joined)) = LOWER(?)
+      OR LOWER(TRIM(l.term_joined)) = LOWER(?)
+      OR LOWER(TRIM(l.term_joined)) LIKE LOWER(?)
+      OR LOWER(TRIM(l.term_joined)) LIKE LOWER(?)
+    )`;
+  }
+  return ` AND LOWER(TRIM(l.term_joined)) = LOWER(?) `;
+}
+
+/** Active learners only — excludes transferred, alumni, deceased, suspended, inactive. */
+function sqlActiveLearnersClause(alias = "l") {
+  return ` AND LOWER(COALESCE(${alias}.status,'active')) IN ('active','in session','continuing')
+           AND LOWER(COALESCE(${alias}.conduct_status,'')) NOT IN ('transferred','expelled','suspended') `;
+}
+
+/** staff_lesson_allocations column compatibility (teacher_key / teacher_profile_id). */
+function sqlStaffLessonTeacherMatch(slaAlias, tpAlias) {
+  return `(
+    ${slaAlias}.teacher_profile_id = ${tpAlias}.id
+    OR ${slaAlias}.teacher_key = CONCAT('tp:', ${tpAlias}.id)
+    OR LOWER(TRIM(COALESCE(${slaAlias}.teacher_name, ''))) LIKE CONCAT('%', LOWER(TRIM(${tpAlias}.full_name)), '%')
+    OR LOWER(TRIM(${tpAlias}.full_name)) LIKE CONCAT('%', LOWER(TRIM(COALESCE(${slaAlias}.teacher_name, ''))), '%')
+  )`;
+}
+
+function sqlStaffLessonDayMatch(slaAlias, dayParam = "?") {
+  return `LOWER(COALESCE(${slaAlias}.day_of_week, '')) = LOWER(${dayParam})`;
+}
+
+function sqlStaffLessonTeacherNameMatch(slaAlias, nameParam = "?") {
+  return `(
+    LOWER(TRIM(COALESCE(${slaAlias}.teacher_name, ''))) = LOWER(TRIM(${nameParam}))
+    OR LOWER(TRIM(COALESCE(${slaAlias}.teacher_name, ''))) LIKE CONCAT('%', LOWER(TRIM(${nameParam})), '%')
+    OR LOWER(TRIM(${nameParam})) LIKE CONCAT('%', LOWER(TRIM(COALESCE(${slaAlias}.teacher_name, ''))), '%')
+  )`;
+}
+
+function sqlStaffLessonProfileMatch(slaAlias, profileIdParam = "?", keyParam = "?") {
+  return `(
+    ${slaAlias}.teacher_profile_id = ${profileIdParam}
+    OR ${slaAlias}.teacher_key = ${keyParam}
+  )`;
+}
+
+/** Junior Secondary learning areas (9 core — no Sign Language / Computer Science on dashboard). */
+const JUNIOR_SECONDARY_LEARNING_AREAS = [
+  "English",
+  "Kiswahili",
+  "Mathematics",
+  "Integrated Science",
+  "Social Studies",
+  "Religious Education",
+  "Creative Arts and Sports",
+  "Pre-Technical Studies",
+  "Agriculture"
+];
+
+const COMPREHENSIVE_ESTABLISHMENT_LEVELS = [
+  { key: "play_group", label: "Play Group", match: /play\s*group|pre\s*primary|nursery/i },
+  { key: "pp1", label: "PP1", match: /\bpp\s*1\b|\bpp1\b|pre\s*primary\s*1/i },
+  { key: "pp2", label: "PP2", match: /\bpp\s*2\b|\bpp2\b|pre\s*primary\s*2/i },
+  { key: "lower_primary", label: "Lower Primary", match: /lower\s*primary|grade\s*[1-3]\b|class\s*[1-3]\b/i },
+  { key: "upper_primary", label: "Upper Primary", match: /upper\s*primary|grade\s*[4-6]\b|class\s*[4-6]\b/i },
+  { key: "junior_secondary", label: "Junior Secondary", match: /junior\s*secondary|grade\s*[7-9]\b|jss|j\.?s\.?s/i },
+  { key: "senior_secondary", label: "Senior Secondary", match: /senior\s*secondary|grade\s*1[0-2]\b|form\s*[1-4]\b|sss|s\.?s\.?s/i }
+];
+
+function mapTeacherToEstablishmentLevel(category = "", gradeBand = "") {
+  const raw = `${category} ${gradeBand}`.trim();
+  if (!raw) return "General";
+  for (const lvl of COMPREHENSIVE_ESTABLISHMENT_LEVELS) {
+    if (lvl.match.test(raw)) return lvl.label;
+  }
+  if (/lower\s*primary/i.test(raw)) return "Lower Primary";
+  if (/upper\s*primary|^primary$/i.test(raw)) return "Upper Primary";
+  if (/junior\s*secondary|jss|j\.?s\.?s/i.test(raw)) return "Junior Secondary";
+  if (/senior\s*secondary|sss|s\.?s\.?s|form/i.test(raw)) return "Senior Secondary";
+  if (/primary/i.test(raw)) return "Upper Primary";
+  if (/secondary/i.test(raw)) return "Junior Secondary";
+  return "General";
+}
+
+const STANDARD_LEAVE_TYPES = [
+  "Annual Leave", "Maternity Leave", "Paternity Leave", "Sick Leave",
+  "Study Leave", "Compassionate Leave", "Unpaid Leave", "Other Leave"
+];
+
+async function getInstitutionScopeMeta(query, institutionId) {
+  if (!institutionId) return { isComprehensive: false, hasSeniorSecondary: true };
+  if (await isJoelOminoInstitution(query, institutionId)) {
+    return { isComprehensive: true, hasSeniorSecondary: false };
+  }
+  const row = await safeRow(
+    query,
+    `SELECT institution_name, category, institution_level FROM institutions WHERE id = ? LIMIT 1`,
+    [institutionId]
+  );
+  const blob = `${row.category || ""} ${row.institution_level || ""} ${row.institution_name || ""}`.toLowerCase();
+  const isComprehensive = /comprehensive|primary.*junior|pp1|pp2|play\s*group/i.test(blob)
+    && !/senior\s*only|senior\s*secondary\s*only/i.test(blob);
+  const hasSeniorSecondary = !isComprehensive
+    && /senior\s*secondary|\bsss\b|form\s*[1-4]/i.test(blob);
+  return { isComprehensive, hasSeniorSecondary };
+}
+
+async function loadStrategicPlanRow(query, institutionId, documentId) {
+  await ensureInstitutionAssetTables(query);
+  if (documentId) {
+    const row = await safeRow(
+      query,
+      `SELECT id, institution_id, file_name, file_path, mime_type, uploaded_at
+       FROM imis_institution_strategic_plans
+       WHERE id = ? AND institution_id = ? LIMIT 1`,
+      [documentId, institutionId]
+    ).catch(() => null);
+    if (row?.id) return row;
+  }
+  const latest = await safeRow(
+    query,
+    `SELECT id, institution_id, file_name, file_path, mime_type, uploaded_at
+     FROM imis_institution_strategic_plans
+     WHERE institution_id = ? ORDER BY uploaded_at DESC LIMIT 1`,
+    [institutionId]
+  ).catch(() => null);
+  if (latest?.id) return latest;
+  return safeRow(
+    query,
+    `SELECT id, institution_id, file_name, file_path, mime_type, uploaded_at
+     FROM imis_institution_documents
+     WHERE institution_id = ? AND LOWER(document_type) IN ('strategic_plan','strategic plan')
+     ORDER BY uploaded_at DESC LIMIT 1`,
+    [institutionId]
+  ).catch(() => null);
+}
+
+async function ensureInstitutionAssetTables(query) {
+  await query(
+    `CREATE TABLE IF NOT EXISTS imis_institution_strategic_plans (
+      id INT AUTO_INCREMENT PRIMARY KEY,
+      institution_id INT NOT NULL,
+      file_name VARCHAR(255) NOT NULL,
+      file_path VARCHAR(512) NOT NULL,
+      mime_type VARCHAR(128) NULL,
+      uploaded_by INT NULL,
+      uploaded_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+      INDEX idx_inst_strategic (institution_id, uploaded_at)
+    )`
+  ).catch(() => null);
+}
+
+async function buildExamPerformanceFromMeritLists(query, institutionId) {
+  const batchRows = await safeQuery(
+    query,
+    `SELECT DISTINCT b.id, b.batch_number, b.grade, b.exam_session, b.term, b.academic_year, b.updated_at
+     FROM exam_merit_lists ml
+     INNER JOIN exam_batch_numbers b ON b.id = ml.batch_id AND b.institution_id = ml.institution_id
+     WHERE ml.institution_id = ?
+     ORDER BY b.updated_at DESC, b.id DESC`,
+    [institutionId]
+  );
+  if (!batchRows.length) return null;
+
+  const gradeMap = new Map();
+  const batchMeta = [];
+  const mergedTop3 = {};
+  const mergedStreamMeans = [];
+  const mergedLaByGrade = {};
+  let learnersAssessed = 0;
+
+  for (const batch of batchRows) {
+    const perf = await loadMeritPerformanceForBatch(query, institutionId, batch.batch_number);
+    if (!perf?.byGrade?.length) continue;
+    batchMeta.push({
+      grade: batch.grade || "All",
+      batch_number: batch.batch_number,
+      session: batch.exam_session || perf.session,
+      term: batch.term || perf.term,
+      academic_year: batch.academic_year || perf.academicYear,
+      learners_sat: perf.entries?.length || perf.byGrade.reduce((a, g) => a + (g.entries || g.learners || 0), 0)
+    });
+    perf.byGrade.forEach((g) => {
+      const gn = gradeNumFromLabel(g.grade);
+      const key = gn > 0 ? gn : String(g.grade || "").toLowerCase();
+      if (!gradeMap.has(key)) {
+        gradeMap.set(key, {
+          ...g,
+          grade: formatGradeDisplay(g.grade),
+          sourceBatch: batch.batch_number,
+          sourceLabel: batch.exam_session || batch.batch_number
+        });
+      }
+      const gl = formatGradeDisplay(g.grade);
+      if (perf.top3ByGrade?.[gl] || perf.top3ByGrade?.[g.grade]) {
+        mergedTop3[gl] = perf.top3ByGrade[gl] || perf.top3ByGrade[g.grade];
+      }
+      if (perf.laMeansByGrade?.[gl] || perf.laMeansByGrade?.[g.grade]) {
+        mergedLaByGrade[gl] = perf.laMeansByGrade[gl] || perf.laMeansByGrade[g.grade];
+      }
+      if (perf.streamMeansByGrade?.[gl] || perf.streamMeansByGrade?.[g.grade]) {
+        mergedStreamMeans.push(...(perf.streamMeansByGrade[gl] || perf.streamMeansByGrade[g.grade] || []));
+      }
+    });
+    learnersAssessed += perf.entries?.length || 0;
+  }
+
+  const mergedByGrade = [...gradeMap.values()].sort((a, b) => gradeNumFromLabel(b.grade) - gradeNumFromLabel(a.grade));
+  if (!mergedByGrade.length) return null;
+
+  const schoolMean = mergedByGrade.length
+    ? Math.round((mergedByGrade.reduce((a, g) => a + g.mean, 0) / mergedByGrade.length) * 10) / 10
+    : 0;
+
+  return {
+    hasData: true,
+    batchNumber: batchMeta.map((b) => `${b.grade}: ${b.batch_number}`).join(" · "),
+    session: [...new Set(batchMeta.map((b) => b.session).filter(Boolean))].join(" · "),
+    term: batchMeta[0]?.term,
+    academicYear: batchMeta[0]?.academic_year,
+    schoolMean,
+    byGrade: mergedByGrade,
+    top3ByGrade: mergedTop3,
+    streamMeans: mergedStreamMeans,
+    laMeansByGrade: mergedLaByGrade,
+    learnersAssessed,
+    gradesWithMeans: mergedByGrade.filter((g) => g.mean > 0).length,
+    batches: batchMeta,
+    source: "Merit List Report (exam_merit_lists)",
+    submodule: "merit-list-report"
+  };
+}
+
+function sqlValidTscNumberClause(alias = "tp") {
+  return ` AND ${alias}.tsc_number IS NOT NULL
+           AND TRIM(${alias}.tsc_number) <> ''
+           AND TRIM(${alias}.tsc_number) NOT IN ('0','N/A','NA') `;
+}
+
+/** TSC-employed teachers only — employer_entity from teacher registration. */
+function sqlTscTeachersClause(alias = "tp") {
+  return ` AND LOWER(COALESCE(${alias}.employer_entity,'TSC')) = 'tsc' `;
+}
+
+async function buildMoEExamPerformance(query, institutionId, filters = {}) {
+  if (!institutionId) {
+    return { hasData: false, message: "Select an institution to view exam performance." };
+  }
+
+  const meritPerf = await buildExamPerformanceFromMeritLists(query, institutionId);
+  if (meritPerf?.hasData) {
+    return {
+      ...meritPerf,
+      term: filters.term || meritPerf.term,
+      academicYear: filters.academicYear || meritPerf.academicYear,
+      filterMatched: true
+    };
+  }
+
+  const params = [institutionId];
+  let sql = `SELECT id, batch_number, grade, exam_session, term, academic_year, status, updated_at
+             FROM exam_batch_numbers WHERE institution_id = ? AND LOWER(COALESCE(status,'')) = 'active'`;
+  if (filters.academicYear) sql += sqlAcademicYearMatch("academic_year", filters.academicYear, params);
+  if (filters.term) sql += sqlTermMatch("term", filters.term, params);
+  sql += " ORDER BY updated_at DESC LIMIT 40";
+  const batches = await safeQuery(query, sql, params);
+  const active = sortActiveExamBatches(batches);
+  const byGradeBatch = new Map();
+  active.forEach((b) => {
+    const g = standardizeGradeLabel(b.grade) || b.grade || "All";
+    if (!byGradeBatch.has(g)) byGradeBatch.set(g, b);
+  });
+
+  if (!byGradeBatch.size) {
+    const fallback = await buildCurrentExamPerformance(query, institutionId, {
+      academicYear: filters.academicYear,
+      term: filters.term,
+      skipPrevious: true
+    });
+    if (!fallback || fallback.pending) {
+      return {
+        hasData: false,
+        pending: true,
+        pendingMessage: `No exam marks for ${filters.academicYear || "selected year"}, ${filters.term || "selected term"}.`,
+        source: "Exam Workflow → Marks Entry",
+        submodule: "exam-workflow-pipeline"
+      };
+    }
+    return {
+      ...fallback,
+      hasData: true,
+      source: "Exam Workflow → Marks Entry (exam_marks_records)",
+      submodule: "exam-workflow-pipeline"
+    };
+  }
+
+  const slices = [];
+  for (const batch of byGradeBatch.values()) {
+    const slice = await buildCurrentExamPerformance(query, institutionId, {
+      batchId: batch.id,
+      skipPrevious: true
+    });
+    if (slice && !slice.pending && slice.byGrade?.length) {
+      slices.push({ batch, slice });
+    }
+  }
+
+  if (!slices.length) {
+    return {
+      hasData: false,
+      pending: true,
+      pendingMessage: `No moderated marks for ${filters.academicYear || "—"}, ${filters.term || "—"}.`,
+      batches: active.map((b) => ({
+        grade: b.grade,
+        batch_number: b.batch_number,
+        session: b.exam_session,
+        term: b.term,
+        academic_year: b.academic_year
+      })),
+      source: "Exam Workflow → Marks Entry",
+      submodule: "exam-workflow-pipeline"
+    };
+  }
+
+  const mergedByGrade = [];
+  const mergedStreamMeans = [];
+  const mergedLaByGrade = {};
+  const mergedLaByStream = {};
+  const mergedLaTotals = new Map();
+  let learnersAssessed = 0;
+  const batchMeta = [];
+
+  slices.forEach(({ batch, slice }) => {
+    batchMeta.push({
+      grade: batch.grade,
+      batch_number: batch.batch_number,
+      session: batch.exam_session,
+      term: batch.term,
+      academic_year: batch.academic_year,
+      learners_sat: slice.learnersAssessed || slice.byGrade?.[0]?.learners || 0
+    });
+    mergedByGrade.push(...(slice.byGrade || []));
+    mergedStreamMeans.push(...(slice.streamMeans || []));
+    Object.assign(mergedLaByGrade, slice.laMeansByGrade || {});
+    Object.assign(mergedLaByStream, slice.laMeansByStreamGrade || {});
+    (slice.laMeans || []).forEach((l) => {
+      if (!mergedLaTotals.has(l.la)) mergedLaTotals.set(l.la, []);
+      mergedLaTotals.get(l.la).push(l.mean);
+    });
+    learnersAssessed += slice.learnersAssessed || 0;
+  });
+
+  mergedByGrade.sort((a, b) => gradeNumFromLabel(b.grade) - gradeNumFromLabel(a.grade));
+  const laMeans = [...mergedLaTotals.entries()]
+    .map(([la, arr]) => ({
+      la,
+      mean: Math.round((arr.reduce((a, b) => a + b, 0) / arr.length) * 10) / 10
+    }))
+    .sort((a, b) => a.la.localeCompare(b.la));
+  const schoolMean = mergedByGrade.length
+    ? Math.round((mergedByGrade.reduce((a, g) => a + g.mean, 0) / mergedByGrade.length) * 10) / 10
+    : 0;
+
+  return {
+    hasData: true,
+    batchNumber: batchMeta.map((b) => `${b.grade}: ${b.batch_number}`).join(" · "),
+    session: [...new Set(batchMeta.map((b) => b.session).filter(Boolean))].join(" · "),
+    term: filters.term || batchMeta[0]?.term,
+    academicYear: filters.academicYear || batchMeta[0]?.academic_year,
+    schoolMean,
+    byGrade: mergedByGrade,
+    streamMeans: mergedStreamMeans,
+    laMeans,
+    laMeansByGrade: mergedLaByGrade,
+    laMeansByStreamGrade: mergedLaByStream,
+    learnersAssessed,
+    gradesWithMeans: mergedByGrade.filter((g) => g.mean > 0).length,
+    batches: batchMeta,
+    source: "Exam Workflow → Marks Entry (exam_marks_records)",
+    submodule: "exam-workflow-pipeline",
+    filterMatched: true
+  };
+}
+
 async function resolveOptionalInstitution(deps, req) {
   const fromQuery = Number(req.query?.institution_id || 0);
   if (!fromQuery) return null;
@@ -1799,6 +2246,23 @@ function mountDashboardApiRoutes(app, deps = {}) {
   }
 
   const guard = [auth, dashboardCacheAfterAuth].filter(Boolean);
+
+  const strategicUploadRoot = path.join(process.cwd(), "uploads", "strategic-plans");
+  const strategicUpload = multer({
+    storage: multer.diskStorage({
+      destination: (req, file, cb) => {
+        const instId = Number(req.body?.institution_id || req.query?.institution_id || req.user?.institution_id || 0);
+        const dir = path.join(strategicUploadRoot, String(instId || "unknown"));
+        fs.mkdirSync(dir, { recursive: true });
+        cb(null, dir);
+      },
+      filename: (req, file, cb) => {
+        const safe = String(file.originalname || "strategic-plan").replace(/[^\w.-]+/g, "_");
+        cb(null, `${Date.now()}-${safe}`);
+      }
+    }),
+    limits: { fileSize: 25 * 1024 * 1024 }
+  });
 
   // ── Institution-scoped dashboard endpoints ──────────────────────────────
 
@@ -1994,10 +2458,13 @@ function mountDashboardApiRoutes(app, deps = {}) {
       const institutionId = await requireInstitution(deps, req, res);
       if (!institutionId) return;
 
-      const [teacherRow, supportRow, adminRow] = await Promise.all([
+      const [teacherRow, supportRow, adminRow, genderRow, leaveRow] = await Promise.all([
         safeRow(
           query,
-          `SELECT COUNT(*) AS total FROM teacher_profiles WHERE institution_id = ?`,
+          `SELECT COUNT(*) AS total,
+                  SUM(CASE WHEN LOWER(COALESCE(gender,'')) = 'male' THEN 1 ELSE 0 END) AS male,
+                  SUM(CASE WHEN LOWER(COALESCE(gender,'')) = 'female' THEN 1 ELSE 0 END) AS female
+           FROM teacher_profiles WHERE institution_id = ?`,
           [institutionId]
         ),
         safeRow(
@@ -2014,7 +2481,24 @@ function mountDashboardApiRoutes(app, deps = {}) {
                OR LOWER(COALESCE(department, '')) LIKE '%admin%'
              )`,
           [institutionId]
-        )
+        ),
+        safeRow(
+          query,
+          `SELECT
+             SUM(CASE WHEN LOWER(COALESCE(gender,'')) = 'male' THEN 1 ELSE 0 END) AS male,
+             SUM(CASE WHEN LOWER(COALESCE(gender,'')) = 'female' THEN 1 ELSE 0 END) AS female
+           FROM non_teaching_staff_profiles WHERE institution_id = ?`,
+          [institutionId]
+        ).catch(() => ({ male: 0, female: 0 })),
+        safeRow(
+          query,
+          `SELECT COUNT(*) AS on_leave
+           FROM hr_leave_requests
+           WHERE institution_id = ?
+             AND LOWER(COALESCE(status,'')) IN ('approved','active')
+             AND CURDATE() BETWEEN COALESCE(start_date, created_at) AND COALESCE(end_date, created_at)`,
+          [institutionId]
+        ).catch(() => ({ on_leave: 0 }))
       ]);
 
       const teachers = toNum(teacherRow.total);
@@ -2029,7 +2513,12 @@ function mountDashboardApiRoutes(app, deps = {}) {
         totalTeachers: teachers,
         totalSupport: support,
         totalAll: teachers + support,
-        administrative: toNum(adminRow.total)
+        administrative: toNum(adminRow.total),
+        maleTeachers: toNum(teacherRow.male),
+        femaleTeachers: toNum(teacherRow.female),
+        maleSupport: toNum(genderRow.male),
+        femaleSupport: toNum(genderRow.female),
+        onLeaveToday: toNum(leaveRow.on_leave)
       });
     })
   );
@@ -2282,6 +2771,45 @@ function mountDashboardApiRoutes(app, deps = {}) {
       const institutionId = await requireInstitution(deps, req, res);
       if (!institutionId) return;
 
+      const meritPerf = await buildExamPerformanceFromMeritLists(query, institutionId);
+      if (meritPerf?.hasData && meritPerf.byGrade?.length) {
+        const schoolMean = meritPerf.schoolMean;
+        const classes = (meritPerf.streamMeans || []).slice(0, 20).map((s) => {
+          const parts = String(s.label || "").split("·");
+          const grade = clean(parts[0]);
+          const stream = clean(parts.slice(1).join("·")) || "—";
+          return {
+            grade,
+            stream,
+            la: "Merit list",
+            mean: s.mean,
+            schoolMean,
+            entryDue: false
+          };
+        });
+        if (!classes.length) {
+          meritPerf.byGrade.forEach((g) => {
+            classes.push({
+              grade: g.grade,
+              stream: "All",
+              la: "Merit list",
+              mean: g.mean,
+              schoolMean,
+              entryDue: false
+            });
+          });
+        }
+        return res.json({
+          rev: REV,
+          institution_id: institutionId,
+          hasData: true,
+          source: "Merit List Report",
+          schoolMean,
+          items: meritPerf.byGrade.map((g) => ({ grade: g.grade, stream: "All", meanScore: g.mean })),
+          classes
+        });
+      }
+
       const examRows = await safeQuery(
         query,
         `SELECT COALESCE(NULLIF(TRIM(grade), ''), 'Unassigned') AS grade,
@@ -2362,8 +2890,24 @@ function mountDashboardApiRoutes(app, deps = {}) {
           [institutionId, today, fullName]
         )
         : [];
+      let ttFinal = ttRows;
+      if (!ttFinal.length && (fullName || tpRow?.id)) {
+        const profileParams = [institutionId, today];
+        let profileSql = `SELECT grade, stream, learning_area, start_time, end_time
+           FROM staff_lesson_allocations
+           WHERE institution_id = ? AND ${sqlStaffLessonDayMatch("staff_lesson_allocations")}`;
+        if (tpRow?.id) {
+          profileSql += ` AND ${sqlStaffLessonProfileMatch("staff_lesson_allocations", "?", "?")}`;
+          profileParams.push(tpRow.id, `tp:${tpRow.id}`);
+        } else if (fullName) {
+          profileSql += ` AND ${sqlStaffLessonTeacherNameMatch("staff_lesson_allocations")}`;
+          profileParams.push(fullName);
+        }
+        profileSql += " ORDER BY start_time";
+        ttFinal = await safeQuery(query, profileSql, profileParams).catch(() => []);
+      }
 
-      const classKeys = new Set(ttRows.map((r) => `${r.grade}|${r.stream || ""}`));
+      const classKeys = new Set(ttFinal.map((r) => `${r.grade}|${r.stream || ""}`));
 
       const authRows = fullName
         ? await safeQuery(
@@ -2397,11 +2941,11 @@ function mountDashboardApiRoutes(app, deps = {}) {
         institution_id: institutionId,
         full_name: fullName,
         tsc_number: tscNumber,
-        lessonsToday: ttRows.length,
+        lessonsToday: ttFinal.length,
         classesTaught: classKeys.size,
         marksEntryDue,
         marksEntryClose,
-        timetable: ttRows
+        timetable: ttFinal
       });
     })
   );
@@ -2453,7 +2997,7 @@ function mountDashboardApiRoutes(app, deps = {}) {
       const prodocRows = fullName
         ? await safeQuery(
           query,
-          `SELECT title, output_type, status, version, updated_at
+          `SELECT id, title, output_type, status, version, updated_at, teacher_name
            FROM imis_pd_documents
            WHERE institution_id = ? AND deleted_at IS NULL
              AND LOWER(TRIM(COALESCE(teacher_name,''))) = LOWER(TRIM(?))
@@ -2462,16 +3006,27 @@ function mountDashboardApiRoutes(app, deps = {}) {
         )
         : await safeQuery(
           query,
-          `SELECT title, output_type, status, version, updated_at
+          `SELECT id, title, output_type, status, version, updated_at, teacher_name
            FROM imis_pd_documents
            WHERE institution_id = ? AND deleted_at IS NULL
            ORDER BY updated_at DESC LIMIT 8`,
           [institutionId]
         );
 
+      const { lookupTeacherProfile } = require("../src/utils/teacherProfileLookup");
+      const tpRow = await lookupTeacherProfile(query, {
+        institutionId,
+        userId: Number(req.user?.id || 0),
+        fullName,
+        email: req.user?.email,
+        username: req.user?.username
+      }).catch(() => null);
+      const teacherId = Number(tpRow?.id || 0);
+
       res.json({
         rev: REV,
         institution_id: institutionId,
+        teacher_id: teacherId || null,
         classAttendance: classRows.map((r) => ({
           grade: r.grade,
           stream: r.stream || "",
@@ -2489,11 +3044,18 @@ function mountDashboardApiRoutes(app, deps = {}) {
           stream: r.stream
         })),
         prodocs: prodocRows.map((r) => ({
+          id: r.id,
           title: r.title,
           type: r.output_type,
-          status: r.status,
+          status: ["Approved", "Published", "Submitted", "approved"].includes(String(r.status || "")) ? "Uploaded" : (r.status || "Draft"),
           version: r.version,
-          updatedAt: r.updated_at
+          updatedAt: r.updated_at,
+          downloadUrl: teacherId
+            ? `/api/tsc/dashboard/teacher-document?teacher_id=${teacherId}&document_id=${r.id}`
+            : `/api/professional-documents/documents/${r.id}/export`,
+          printUrl: teacherId
+            ? `/api/tsc/dashboard/teacher-document?teacher_id=${teacherId}&document_id=${r.id}&print=1`
+            : `/api/professional-documents/documents/${r.id}/export?print=1`
         }))
       });
     })
@@ -2506,7 +3068,7 @@ function mountDashboardApiRoutes(app, deps = {}) {
       const institutionId = await requireInstitution(deps, req, res);
       if (!institutionId) return;
 
-      const [todayRow, monthRow, yearRow, requiredRow, outstandingRow, procurementRow] = await Promise.all([
+      const [todayRow, monthRow, yearRow, requiredRow, outstandingRow, procurementRow, capRow] = await Promise.all([
         safeRow(
           query,
           `SELECT COALESCE(SUM(amount_paid), 0) AS collected, COUNT(*) AS payments
@@ -2549,11 +3111,19 @@ function mountDashboardApiRoutes(app, deps = {}) {
            FROM imis_lab_procurement_queue
            WHERE institution_id = ? AND deleted_at IS NULL AND status IN ('Queued','Ordered','Pending')`,
           [institutionId]
-        )
+        ),
+        safeRow(
+          query,
+          `SELECT COALESCE(SUM(capitation_received), 0) AS total
+           FROM finance_session_sync
+           WHERE institution_id = ? AND YEAR(COALESCE(updated_at, created_at)) = YEAR(CURDATE())`,
+          [institutionId]
+        ).catch(() => ({ total: 0 }))
       ]);
 
       const expected = toNum(requiredRow.expected);
       const collectedYear = toNum(yearRow.collected);
+      const capitationReceived = toNum(capRow.total);
 
       res.json({
         rev: REV,
@@ -2570,7 +3140,9 @@ function mountDashboardApiRoutes(app, deps = {}) {
         feeExpected: expected,
         feeCollected: collectedYear,
         feeOutstanding: Math.max(0, expected - collectedYear),
-        defaulterCount: toNum(outstandingRow.defaulters)
+        defaulterCount: toNum(outstandingRow.defaulters),
+        capitationReceived,
+        capitationDisbursed: capitationReceived
       });
     })
   );
@@ -2784,6 +3356,16 @@ function mountDashboardApiRoutes(app, deps = {}) {
       const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
       const today = dayNames[new Date().getDay()];
       const teacherName = clean(req.query.staffName || req.query.teacher || req.user?.full_name || "");
+      const { lookupTeacherProfile } = require("../src/utils/teacherProfileLookup");
+      const tpRow = teacherName || req.user?.id
+        ? await lookupTeacherProfile(query, {
+          institutionId,
+          userId: Number(req.user?.id || 0),
+          fullName: teacherName || req.user?.full_name,
+          email: req.user?.email,
+          username: req.user?.username
+        }).catch(() => null)
+        : null;
       const teacherFilter = teacherName
         ? ` AND LOWER(TRIM(COALESCE(teacher_name,''))) = LOWER(TRIM(?))`
         : "";
@@ -2801,6 +3383,27 @@ function mountDashboardApiRoutes(app, deps = {}) {
         params
       );
 
+      let allocRows = [];
+      if (!rows.length && (teacherName || tpRow?.id)) {
+        const allocParams = [institutionId, today];
+        let allocSql = `SELECT teacher_name, grade, stream, learning_area,
+                  start_time, end_time, day_of_week
+           FROM staff_lesson_allocations
+           WHERE institution_id = ?
+             AND ${sqlStaffLessonDayMatch("staff_lesson_allocations")}`;
+        if (tpRow?.id) {
+          allocSql += ` AND ${sqlStaffLessonProfileMatch("staff_lesson_allocations", "?", "?")}`;
+          allocParams.push(tpRow.id, `tp:${tpRow.id}`);
+        } else if (teacherName) {
+          allocSql += ` AND ${sqlStaffLessonTeacherNameMatch("staff_lesson_allocations")}`;
+          allocParams.push(teacherName);
+        }
+        allocSql += " ORDER BY start_time, id";
+        allocRows = await safeQuery(query, allocSql, allocParams).catch(() => []);
+      }
+
+      const sourceRows = rows.length ? rows : allocRows;
+
       const now = new Date();
       const nowMins = now.getHours() * 60 + now.getMinutes();
       const parseMins = (t) => {
@@ -2810,7 +3413,7 @@ function mountDashboardApiRoutes(app, deps = {}) {
         return Number(parts[1]) * 60 + Number(parts[2]);
       };
 
-      const lessons = rows.map((r) => {
+      const lessons = sourceRows.map((r) => {
         const startMins = parseMins(r.start_time);
         const endMins = parseMins(r.end_time);
         const current = startMins != null && endMins != null && nowMins >= startMins && nowMins <= endMins;
@@ -2988,11 +3591,11 @@ function mountDashboardApiRoutes(app, deps = {}) {
         return res.status(400).json({ error: "learner_id is required.", rev: REV });
       }
 
-      const [learnerRow, attRow, meanRow, assignRow, discRow] = await Promise.all([
+      const [learnerRow, attRow, meanRow, assignRow, discRow, feeRow, subjectRows] = await Promise.all([
         safeRow(
           query,
-          `SELECT id, first_name, last_name, grade, stream, institution_id
-           FROM learners WHERE id = ? AND is_active = 1`,
+          `SELECT id, first_name, last_name, grade, stream, institution_id, admission_number
+           FROM learners WHERE id = ? AND LOWER(COALESCE(status,'active')) IN ('active','in session','continuing')`,
           [learnerId]
         ),
         safeRow(
@@ -3023,10 +3626,21 @@ function mountDashboardApiRoutes(app, deps = {}) {
           query,
           `SELECT COUNT(*) AS cases FROM misconduct_records WHERE learner_id = ?`,
           [learnerId]
-        )
+        ),
+        safeRow(
+          query,
+          `SELECT COALESCE(SUM(balance), 0) AS balance
+           FROM finance_fee_balances WHERE learner_id = ? AND balance > 0`,
+          [learnerId]
+        ).catch(() => ({ balance: 0 })),
+        safeRow(
+          query,
+          `SELECT COUNT(*) AS cnt FROM exam_marks_records WHERE learner_id = ? AND marks IS NOT NULL AND marks <> '' LIMIT 1`,
+          [learnerId]
+        ).catch(() => ({ cnt: 0 }))
       ]);
 
-      if (!learnerRow.id) {
+      if (!learnerRow?.id) {
         return res.status(404).json({ error: "Learner not found.", rev: REV });
       }
 
@@ -3042,25 +3656,51 @@ function mountDashboardApiRoutes(app, deps = {}) {
       ) : null;
       const resultsEmbargoed = !verifiedBatch?.batch_id;
 
+      let subjectMarks = [];
+      if (!resultsEmbargoed && toNum(subjectRows.cnt) > 0) {
+        subjectMarks = await safeQuery(
+          query,
+          `SELECT COALESCE(NULLIF(TRIM(learning_area), ''), NULLIF(TRIM(subject), ''), 'Subject') AS la,
+                  ROUND(AVG(CAST(marks AS DECIMAL(10,2))), 1) AS score
+           FROM exam_marks_records
+           WHERE learner_id = ? AND marks IS NOT NULL AND marks <> ''
+           GROUP BY la ORDER BY la LIMIT 20`,
+          [learnerId]
+        ).catch(() => []);
+      }
+
+      const learnerName = `${clean(learnerRow.first_name)} ${clean(learnerRow.last_name)}`.trim();
+      const meanScore = resultsEmbargoed ? null : (meanRow.mean_score != null ? toNum(meanRow.mean_score) : null);
+
       res.json({
         rev: REV,
         results_pending: resultsEmbargoed,
         exam_results_message: resultsEmbargoed
           ? "Exam results are pending moderation approval and will appear here once published."
           : null,
+        name: learnerName,
+        grade: learnerRow.grade,
+        stream: learnerRow.stream,
+        admissionNo: learnerRow.admission_number || null,
+        feeBalance: toNum(feeRow.balance),
         learner: {
           id: learnerRow.id,
-          name: `${clean(learnerRow.first_name)} ${clean(learnerRow.last_name)}`.trim(),
+          name: learnerName,
           grade: learnerRow.grade,
           stream: learnerRow.stream,
           institution_id: learnerRow.institution_id
         },
         attendance: {
           ratePct: toNum(attRow.rate),
+          termPct: toNum(attRow.rate),
           presentDays: toNum(attRow.present_days),
           absentDays: toNum(attRow.absent_days)
         },
-        meanScore: resultsEmbargoed ? null : (meanRow.mean_score != null ? toNum(meanRow.mean_score) : null),
+        meanScore,
+        lastExam: meanScore != null ? {
+          mean: meanScore,
+          subjects: subjectMarks.map((r) => ({ la: r.la, score: toNum(r.score) }))
+        } : null,
         assignments: {
           total: toNum(assignRow.total),
           completed: toNum(assignRow.done),
@@ -3326,8 +3966,9 @@ function mountDashboardApiRoutes(app, deps = {}) {
     asyncHandler(async (req, res) => {
       const filters = parseNationalDashboardFilters(req);
       const institutionId = (await resolveOptionalInstitution(deps, req)) || null;
-      const instFilter = institutionId ? "WHERE tp.institution_id = ?" : "";
+      const tscWhere = institutionId ? "WHERE tp.institution_id = ?" : "WHERE 1=1";
       const params = institutionId ? [institutionId] : [];
+      const tscFilter = `${tscWhere}${sqlTscTeachersClause("tp")}`;
       const planParams = [];
       let planSql = `SELECT COUNT(*) AS planned,
                             SUM(CASE WHEN status = 'approved' THEN 1 ELSE 0 END) AS approved
@@ -3345,34 +3986,38 @@ function mountDashboardApiRoutes(app, deps = {}) {
       }
 
       const [teacherRow, genderRow, absentRow, leaveRow, planRow, vacancyRow, categoryRows, learnerRow, missingTscRow, countyRows, instRows, subjectRows] = await Promise.all([
-        safeRow(query, `SELECT COUNT(*) AS total FROM teacher_profiles tp ${instFilter}`, params),
+        safeRow(query, `SELECT COUNT(*) AS total FROM teacher_profiles tp ${tscFilter}`, params),
         safeRow(
           query,
           `SELECT SUM(CASE WHEN LOWER(COALESCE(tp.gender,'')) = 'male' THEN 1 ELSE 0 END) AS male,
                   SUM(CASE WHEN LOWER(COALESCE(tp.gender,'')) = 'female' THEN 1 ELSE 0 END) AS female
-           FROM teacher_profiles tp ${instFilter}`,
+           FROM teacher_profiles tp ${tscFilter}`,
           params
         ),
         safeRow(
           query,
           `SELECT COUNT(*) AS absent
-           FROM attendance_records
-           WHERE attendance_type = 'Teacher'
-             AND DATE(COALESCE(attendance_date, recorded_at)) = CURDATE()
-             AND status IN ('Absent','ABSENT')
-             ${institutionId ? "AND institution_id = ?" : ""}`,
+           FROM attendance_records ar
+           INNER JOIN teacher_profiles tp ON tp.institution_id = ar.institution_id
+             AND LOWER(TRIM(COALESCE(tp.full_name,''))) = LOWER(TRIM(COALESCE(ar.staff_name,'')))
+           WHERE ar.attendance_type = 'Teacher'
+             AND DATE(COALESCE(ar.attendance_date, ar.recorded_at)) = CURDATE()
+             AND ar.status IN ('Absent','ABSENT')
+             ${institutionId ? "AND ar.institution_id = ?" : ""}
+             ${sqlTscTeachersClause("tp")}`,
           institutionId ? [institutionId] : []
-        ),
+        ).catch(() => ({ absent: 0 })),
         safeRow(
           query,
-          `SELECT COUNT(*) AS on_leave
-           FROM attendance_records
-           WHERE attendance_type = 'Teacher'
-             AND DATE(COALESCE(attendance_date, recorded_at)) = CURDATE()
-             AND status IN ('On Leave','ON LEAVE','Leave')
-             ${institutionId ? "AND institution_id = ?" : ""}`,
+          `SELECT COUNT(DISTINCT lr.staff_id) AS on_leave
+           FROM hr_leave_requests lr
+           INNER JOIN teacher_profiles tp ON tp.id = lr.staff_id AND tp.institution_id = lr.institution_id
+           WHERE LOWER(COALESCE(lr.status,'')) IN ('approved','active')
+             AND CURDATE() BETWEEN COALESCE(lr.start_date, lr.created_at) AND COALESCE(lr.end_date, lr.created_at)
+             ${institutionId ? "AND lr.institution_id = ?" : ""}
+             ${sqlTscTeachersClause("tp")}`,
           institutionId ? [institutionId] : []
-        ),
+        ).catch(() => ({ on_leave: 0 })),
         safeRow(query, planSql, planParams),
         safeRow(
           query,
@@ -3385,19 +4030,21 @@ function mountDashboardApiRoutes(app, deps = {}) {
           query,
           `SELECT COALESCE(NULLIF(TRIM(tp.teacher_category), ''), 'General') AS label,
                   COUNT(*) AS count
-           FROM teacher_profiles tp ${instFilter}
+           FROM teacher_profiles tp ${tscFilter}
            GROUP BY label ORDER BY count DESC LIMIT 8`,
           params
         ),
         safeRow(
           query,
-          `SELECT COUNT(*) AS total FROM learners lp ${institutionId ? "WHERE lp.institution_id = ?" : ""}`,
+          `SELECT COUNT(*) AS total FROM learners lp
+           ${institutionId ? "INNER JOIN institutions i ON i.id = lp.institution_id WHERE lp.institution_id = ? AND i.is_active = 1" : "INNER JOIN institutions i ON i.id = lp.institution_id WHERE i.is_active = 1"}
+           ${sqlActiveLearnersClause("lp")}`,
           institutionId ? [institutionId] : []
         ),
         safeRow(
           query,
           `SELECT COUNT(*) AS missing FROM teacher_profiles tp
-           ${instFilter}${instFilter ? " AND" : "WHERE"}
+           ${tscFilter} AND
            (tp.tsc_number IS NULL OR TRIM(tp.tsc_number) = '' OR TRIM(tp.tsc_number) IN ('0','N/A','NA'))`,
           params
         ),
@@ -3407,7 +4054,8 @@ function mountDashboardApiRoutes(app, deps = {}) {
                   COUNT(DISTINCT tp.id) AS count
            FROM teacher_profiles tp
            INNER JOIN institutions i ON i.id = tp.institution_id
-           ${institutionId ? "WHERE tp.institution_id = ?" : ""}
+           ${institutionId ? "WHERE tp.institution_id = ?" : "WHERE 1=1"}
+           ${sqlTscTeachersClause("tp")}
            GROUP BY label ORDER BY count DESC LIMIT 12`,
           institutionId ? [institutionId] : []
         ),
@@ -3417,7 +4065,8 @@ function mountDashboardApiRoutes(app, deps = {}) {
                   COUNT(DISTINCT tp.id) AS count
            FROM teacher_profiles tp
            INNER JOIN institutions i ON i.id = tp.institution_id
-           ${institutionId ? "WHERE tp.institution_id = ?" : ""}
+           ${institutionId ? "WHERE tp.institution_id = ?" : "WHERE 1=1"}
+           ${sqlTscTeachersClause("tp")}
            GROUP BY tp.institution_id, label ORDER BY count DESC LIMIT 12`,
           institutionId ? [institutionId] : []
         ),
@@ -3425,7 +4074,7 @@ function mountDashboardApiRoutes(app, deps = {}) {
           query,
           `SELECT COALESCE(NULLIF(TRIM(tp.major_subject), ''), NULLIF(TRIM(tp.learning_area), ''), 'Unassigned') AS label,
                   COUNT(*) AS count
-           FROM teacher_profiles tp ${instFilter}
+           FROM teacher_profiles tp ${tscFilter}
            GROUP BY label ORDER BY count DESC LIMIT 12`,
           params
         )
@@ -3488,8 +4137,11 @@ function mountDashboardApiRoutes(app, deps = {}) {
                         SUM(CASE WHEN ar.status IN ('Present','PRESENT') THEN 1 ELSE 0 END) AS present
                  FROM attendance_records ar
                  LEFT JOIN institutions i ON i.id = ar.institution_id
+                 INNER JOIN teacher_profiles tp ON tp.institution_id = ar.institution_id
+                   AND LOWER(TRIM(COALESCE(tp.full_name,''))) = LOWER(TRIM(COALESCE(ar.staff_name,'')))
                  WHERE ar.attendance_type = 'Teacher'
-                   AND DATE(COALESCE(ar.attendance_date, ar.recorded_at)) = CURDATE()`;
+                   AND DATE(COALESCE(ar.attendance_date, ar.recorded_at)) = CURDATE()
+                   ${sqlTscTeachersClause("tp")}`;
       if (institutionId) {
         sql += " AND ar.institution_id = ?";
         params.push(institutionId);
@@ -3525,11 +4177,12 @@ function mountDashboardApiRoutes(app, deps = {}) {
       const filters = parseNationalDashboardFilters(req);
       const institutionId = (await resolveOptionalInstitution(deps, req)) || null;
       const params = [];
-      let instClause = "";
+      let instClause = "WHERE 1=1";
       if (institutionId) {
         instClause = "WHERE tp.institution_id = ?";
         params.push(institutionId);
       }
+      instClause += sqlTscTeachersClause("tp");
 
       const planParams = [];
       let planSql = `SELECT COUNT(*) AS planned,
@@ -3585,6 +4238,542 @@ function mountDashboardApiRoutes(app, deps = {}) {
     })
   );
 
+  app.get(
+    "/api/tsc/dashboard/enrollment",
+    ...guard,
+    asyncHandler(async (req, res) => {
+      const filters = parseNationalDashboardFilters(req);
+      const institutionId = (await resolveOptionalInstitution(deps, req)) || null;
+      const scopeParams = institutionId ? [institutionId] : [];
+      const instClause = institutionId ? " AND i.id = ? " : "";
+
+      const gradeRows = await safeQuery(
+        query,
+        `SELECT COALESCE(NULLIF(TRIM(l.grade), ''), 'Unassigned') AS grade,
+                COALESCE(NULLIF(TRIM(l.stream), ''), '—') AS stream,
+                COUNT(*) AS total,
+                SUM(CASE WHEN LOWER(COALESCE(l.gender,'')) = 'male' THEN 1 ELSE 0 END) AS male,
+                SUM(CASE WHEN LOWER(COALESCE(l.gender,'')) = 'female' THEN 1 ELSE 0 END) AS female
+         FROM learners l
+         INNER JOIN institutions i ON i.id = l.institution_id
+         WHERE i.is_active = 1${instClause}${sqlActiveLearnersClause("l")}
+         GROUP BY grade, stream ORDER BY grade, stream`,
+        scopeParams
+      );
+
+      res.json({
+        rev: REV,
+        scope: "tsc",
+        institution_id: institutionId || null,
+        academic_year: filters.academicYear || null,
+        term: filters.term || null,
+        hasData: gradeRows.length > 0,
+        gradeStreamGrid: gradeRows.map((r) => ({
+          grade: r.grade,
+          stream: r.stream,
+          total: toNum(r.total),
+          male: toNum(r.male),
+          female: toNum(r.female)
+        }))
+      });
+    })
+  );
+
+  app.get(
+    "/api/tsc/dashboard/exam-performance",
+    ...guard,
+    asyncHandler(async (req, res) => {
+      const filters = parseNationalDashboardFilters(req);
+      const institutionId = (await resolveOptionalInstitution(deps, req)) || null;
+      if (!institutionId) {
+        return res.json({
+          rev: REV,
+          scope: "tsc",
+          hasData: false,
+          message: "Select an institution to view learner exam performance."
+        });
+      }
+      const payload = await buildMoEExamPerformance(query, institutionId, filters);
+      if (!payload.hasData && (filters.academicYear || filters.term)) {
+        const fallback = await buildMoEExamPerformance(query, institutionId, {
+          academicYear: null,
+          term: null
+        });
+        if (fallback?.hasData) {
+          return res.json({ rev: REV, scope: "tsc", institution_id: institutionId, ...fallback });
+        }
+      }
+      res.json({ rev: REV, scope: "tsc", institution_id: institutionId, ...payload });
+    })
+  );
+
+  app.get(
+    "/api/tsc/dashboard/leave",
+    ...guard,
+    asyncHandler(async (req, res) => {
+      const institutionId = (await resolveOptionalInstitution(deps, req)) || null;
+      const params = [];
+      let sql = `SELECT tp.full_name, tp.tsc_number, lr.leave_type, lr.start_date, lr.end_date, lr.status,
+                        COALESCE(NULLIF(TRIM(i.institution_name), ''), 'Institution') AS institution_name
+                 FROM hr_leave_requests lr
+                 INNER JOIN teacher_profiles tp ON tp.id = lr.staff_id AND tp.institution_id = lr.institution_id
+                 LEFT JOIN institutions i ON i.id = tp.institution_id
+                 WHERE LOWER(COALESCE(lr.status,'')) IN ('approved','active','pending','submitted')`;
+      if (!institutionId) sql += sqlTscTeachersClause("tp");
+      if (institutionId) {
+        sql += " AND lr.institution_id = ?";
+        params.push(institutionId);
+      }
+      sql += " ORDER BY lr.start_date DESC LIMIT 40";
+
+      const rows = await safeQuery(query, sql, params).catch(() => []);
+      const onLeaveToday = rows.filter((r) => {
+        const st = String(r.status || "").toLowerCase();
+        if (!["approved", "active"].includes(st)) return false;
+        const start = r.start_date ? new Date(r.start_date) : null;
+        const end = r.end_date ? new Date(r.end_date) : null;
+        const now = new Date();
+        return start && end && now >= start && now <= end;
+      });
+
+      const byType = new Map();
+      rows.forEach((r) => {
+        const t = clean(r.leave_type) || "Other Leave";
+        byType.set(t, (byType.get(t) || 0) + 1);
+      });
+      const leaveTypeBreakdown = STANDARD_LEAVE_TYPES.map((type) => ({
+        type,
+        count: byType.get(type) || 0
+      }));
+      byType.forEach((count, type) => {
+        if (!STANDARD_LEAVE_TYPES.includes(type)) {
+          leaveTypeBreakdown.push({ type, count });
+        }
+      });
+
+      res.json({
+        rev: REV,
+        scope: "tsc",
+        institution_id: institutionId || null,
+        hasData: rows.length > 0,
+        onLeaveToday: onLeaveToday.length,
+        leaveTypeBreakdown,
+        recoveryPlanModule: "HR Leave Management → Lesson Recovery Plan",
+        source: "HR Leave Management (hr_leave_requests)",
+        items: rows.map((r) => ({
+          name: r.full_name,
+          tscNumber: r.tsc_number,
+          leaveType: r.leave_type,
+          startDate: r.start_date,
+          endDate: r.end_date,
+          status: r.status,
+          institution: r.institution_name
+        }))
+      });
+    })
+  );
+
+  app.get(
+    "/api/tsc/dashboard/la-ratio",
+    ...guard,
+    asyncHandler(async (req, res) => {
+      const institutionId = (await resolveOptionalInstitution(deps, req)) || null;
+      const scopeMeta = await getInstitutionScopeMeta(query, institutionId);
+      const params = [];
+      let sql = `SELECT COALESCE(NULLIF(TRIM(tp.learning_area), ''), NULLIF(TRIM(tp.major_subject), ''), 'Unassigned') AS la,
+                        COALESCE(NULLIF(TRIM(tp.teacher_category), ''), 'General') AS level,
+                        COUNT(*) AS teachers
+                 FROM teacher_profiles tp
+                 WHERE 1=1${sqlTscTeachersClause("tp")}`;
+      if (institutionId) {
+        sql += " AND tp.institution_id = ?";
+        params.push(institutionId);
+      }
+      sql += " GROUP BY la, level ORDER BY teachers DESC LIMIT 60";
+
+      const rows = await safeQuery(query, sql, params);
+      const jssCountMap = new Map();
+      rows.forEach((r) => {
+        const laRaw = String(r.la || "").trim();
+        const level = String(r.level || "").trim();
+        if (!/junior|secondary|primary|general|pre/i.test(level) && level && !/junior/i.test(laRaw)) return;
+        JUNIOR_SECONDARY_LEARNING_AREAS.forEach((canonical) => {
+          const key = canonical.toLowerCase();
+          const raw = laRaw.toLowerCase();
+          if (raw === key || raw.startsWith(key.split(" ")[0]) || key.includes(raw) || raw.includes(key.split(" ")[0])) {
+            jssCountMap.set(canonical, (jssCountMap.get(canonical) || 0) + toNum(r.teachers));
+          }
+        });
+      });
+
+      const levelTeacherCounts = new Map();
+      rows.forEach((r) => {
+        const mapped = mapTeacherToEstablishmentLevel(r.level, "");
+        levelTeacherCounts.set(mapped, (levelTeacherCounts.get(mapped) || 0) + toNum(r.teachers));
+      });
+
+      const learnerParams = institutionId ? [institutionId] : [];
+      const learnerRow = await safeRow(
+        query,
+        `SELECT COUNT(*) AS total FROM learners l
+         INNER JOIN institutions i ON i.id = l.institution_id
+         WHERE i.is_active = 1${institutionId ? " AND l.institution_id = ?" : ""}${sqlActiveLearnersClause("l")}`,
+        learnerParams
+      );
+      const learners = toNum(learnerRow.total);
+
+      const playTeachers = levelTeacherCounts.get("Play Group") || 0;
+      const lowerPrimaryTeachers = levelTeacherCounts.get("Lower Primary") || 0;
+      const upperPrimaryTeachers = levelTeacherCounts.get("Upper Primary") || 0;
+      const juniorTeachers = levelTeacherCounts.get("Junior Secondary") || 0;
+
+      const coverageSections = [
+        {
+          level: "Play Group / Pre-Primary",
+          mode: "ALL learning areas",
+          teachers: playTeachers + (levelTeacherCounts.get("PP1") || 0) + (levelTeacherCounts.get("PP2") || 0),
+          items: [{ la: "ALL", teachers: playTeachers + (levelTeacherCounts.get("PP1") || 0) + (levelTeacherCounts.get("PP2") || 0) }]
+        },
+        {
+          level: "Lower Primary",
+          mode: "ALL learning areas",
+          teachers: lowerPrimaryTeachers,
+          items: [{ la: "ALL", teachers: lowerPrimaryTeachers }]
+        },
+        {
+          level: "Upper Primary",
+          mode: "ALL learning areas",
+          teachers: upperPrimaryTeachers,
+          items: [{ la: "ALL", teachers: upperPrimaryTeachers }]
+        },
+        {
+          level: "Junior Secondary",
+          mode: "Specialization per LA",
+          teachers: juniorTeachers,
+          items: JUNIOR_SECONDARY_LEARNING_AREAS.map((la) => ({
+            la,
+            teachers: jssCountMap.get(la) || 0
+          }))
+        }
+      ].filter((section) => scopeMeta.hasSeniorSecondary || !/senior\s*secondary/i.test(section.level));
+
+      const grid = coverageSections.flatMap((section) =>
+        section.items.map((item) => ({
+          la: item.la,
+          level: section.level,
+          teachers: item.teachers,
+          ratio: item.teachers ? Math.round((learners / item.teachers) * 10) / 10 : null,
+          mode: section.mode
+        }))
+      );
+      const teacherTotal = [...levelTeacherCounts.values()].reduce((a, b) => a + b, 0);
+
+      res.json({
+        rev: REV,
+        scope: "tsc",
+        institution_id: institutionId || null,
+        isComprehensive: scopeMeta.isComprehensive,
+        hasSeniorSecondary: scopeMeta.hasSeniorSecondary,
+        hasData: true,
+        title: "Learning Areas Coverage",
+        learners,
+        teachers: teacherTotal,
+        teacherLearnerRatio: teacherTotal ? Math.round((learners / teacherTotal) * 10) / 10 : 0,
+        coverageSections,
+        grid
+      });
+    })
+  );
+
+  app.get(
+    "/api/tsc/dashboard/teachers",
+    ...guard,
+    asyncHandler(async (req, res) => {
+      const institutionId = (await resolveOptionalInstitution(deps, req)) || null;
+      const params = [];
+      let sql = `SELECT tp.id, tp.full_name, tp.tsc_number, tp.gender, tp.category AS teacher_category,
+                        tp.major_subject, tp.learning_area, tp.employment_status,
+                        COALESCE(NULLIF(TRIM(i.institution_name), ''), 'Institution') AS institution_name
+                 FROM teacher_profiles tp
+                 LEFT JOIN institutions i ON i.id = tp.institution_id
+                 WHERE (tp.is_deleted IS NULL OR tp.is_deleted = 0)`;
+      if (institutionId) {
+        sql += ` AND tp.institution_id = ? AND (
+          ${sqlValidTscNumberClause("tp").replace(/^ AND /, "")}
+          OR EXISTS (
+            SELECT 1 FROM staff_lesson_allocations sla
+            WHERE sla.institution_id = tp.institution_id
+              AND ${sqlStaffLessonTeacherMatch("sla", "tp")}
+          )
+        )`;
+        params.push(institutionId);
+      } else {
+        sql += sqlTscTeachersClause("tp") + sqlValidTscNumberClause("tp");
+      }
+      sql += " ORDER BY tp.full_name LIMIT 500";
+
+      const rows = await safeQuery(query, sql, params);
+      res.json({
+        rev: REV,
+        scope: "tsc",
+        institution_id: institutionId || null,
+        hasData: rows.length > 0,
+        requiresTscNumber: true,
+        teachers: rows.map((r) => ({
+          id: r.id,
+          name: r.full_name,
+          tscNumber: r.tsc_number,
+          gender: r.gender,
+          category: r.teacher_category,
+          majorSubject: r.major_subject,
+          learningArea: r.learning_area,
+          status: r.employment_status,
+          institution: r.institution_name
+        }))
+      });
+    })
+  );
+
+  app.get(
+    "/api/tsc/dashboard/teacher-detail",
+    ...guard,
+    asyncHandler(async (req, res) => {
+      const teacherId = Number(req.query?.teacher_id || 0);
+      if (!teacherId) {
+        return res.status(400).json({ error: "teacher_id is required.", rev: REV });
+      }
+
+      const teacher = await safeRow(
+        query,
+        `SELECT tp.*, COALESCE(NULLIF(TRIM(i.institution_name), ''), 'Institution') AS institution_name
+         FROM teacher_profiles tp
+         LEFT JOIN institutions i ON i.id = tp.institution_id
+         WHERE tp.id = ?`,
+        [teacherId]
+      );
+      if (!teacher?.id) {
+        return res.status(404).json({ error: "Teacher not found.", rev: REV });
+      }
+
+      const instId = Number(teacher.institution_id || 0);
+      const staffKey = `tp:${teacherId}`;
+      const [timetableRows, allocationRows, attTrend, pdRows, leaveRow] = await Promise.all([
+        safeQuery(
+          query,
+          `SELECT day_of_week, period_number, start_time, end_time, learning_area, grade, stream
+           FROM timetable_slots
+           WHERE institution_id = ? AND LOWER(TRIM(COALESCE(teacher_name,''))) = LOWER(TRIM(?))
+           ORDER BY FIELD(day_of_week,'Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'), period_number
+           LIMIT 40`,
+          [instId, teacher.full_name]
+        ).catch(() => []),
+        safeQuery(
+          query,
+          `SELECT day_of_week, COALESCE(slot_label, id) AS period_number,
+                  start_time, end_time, learning_area, grade, stream
+           FROM staff_lesson_allocations
+           WHERE institution_id = ?
+             AND (
+               teacher_profile_id = ?
+               OR teacher_key = ?
+               OR ${sqlStaffLessonTeacherNameMatch("staff_lesson_allocations")}
+             )
+           ORDER BY FIELD(day_of_week,'Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'), id
+           LIMIT 40`,
+          [instId, teacherId, staffKey, teacher.full_name]
+        ).catch(() => []),
+        safeQuery(
+          query,
+          `SELECT DATE(COALESCE(attendance_date, recorded_at)) AS day,
+                  SUM(CASE WHEN status IN ('Present','PRESENT','Late') THEN 1 ELSE 0 END) AS present,
+                  COUNT(*) AS total
+           FROM attendance_records
+           WHERE institution_id = ? AND attendance_type = 'Teacher'
+             AND LOWER(TRIM(COALESCE(staff_name,''))) = LOWER(TRIM(?))
+             AND DATE(COALESCE(attendance_date, recorded_at)) >= DATE_SUB(CURDATE(), INTERVAL 14 DAY)
+           GROUP BY day ORDER BY day`,
+          [instId, teacher.full_name]
+        ).catch(() => []),
+        safeQuery(
+          query,
+          `SELECT id, output_type AS document_type, title, status, updated_at, teacher_name
+           FROM imis_pd_documents
+           WHERE institution_id = ? AND deleted_at IS NULL
+             AND (
+               CAST(teacher_id AS CHAR) = ?
+               OR LOWER(TRIM(COALESCE(teacher_name,''))) = LOWER(TRIM(?))
+             )
+           ORDER BY updated_at DESC LIMIT 12`,
+          [instId, String(teacherId), teacher.full_name]
+        ).catch(() => []),
+        safeRow(
+          query,
+          `SELECT leave_type, start_date, end_date, status
+           FROM hr_leave_requests
+           WHERE institution_id = ? AND staff_id = ?
+             AND LOWER(COALESCE(status,'')) IN ('approved','active','pending')
+           ORDER BY start_date DESC LIMIT 1`,
+          [instId, teacherId]
+        ).catch(() => null)
+      ]);
+
+      const lessonRows = timetableRows.length ? timetableRows : allocationRows;
+
+      res.json({
+        rev: REV,
+        teacher: {
+          id: teacher.id,
+          name: teacher.full_name,
+          tscNumber: teacher.tsc_number,
+          idNumber: teacher.id_number,
+          gender: teacher.gender,
+          category: teacher.teacher_category,
+          learningArea: teacher.learning_area || teacher.major_subject,
+          institution: teacher.institution_name,
+          status: teacher.employment_status
+        },
+        timetable: lessonRows.map((r) => ({
+          day: r.day_of_week,
+          period: r.period_number,
+          start: r.start_time,
+          end: r.end_time,
+          la: r.learning_area,
+          grade: r.grade,
+          stream: r.stream
+        })),
+        timetableSource: timetableRows.length ? "timetable_slots" : (allocationRows.length ? "staff_lesson_allocations" : "none"),
+        attendanceTrend: attTrend.map((r) => ({
+          day: r.day,
+          pct: toNum(r.total) ? Math.round((toNum(r.present) / toNum(r.total)) * 1000) / 10 : 0
+        })),
+        professionalDocs: pdRows.map((r) => ({
+          id: r.id,
+          type: r.document_type || r.output_type,
+          title: r.title,
+          status: ["Approved", "Published", "Submitted"].includes(String(r.status || "")) ? "Uploaded" : (r.status || "Draft"),
+          updatedAt: r.updated_at,
+          downloadUrl: `/api/tsc/dashboard/teacher-document?teacher_id=${teacherId}&document_id=${r.id}`,
+          printUrl: `/api/tsc/dashboard/teacher-document?teacher_id=${teacherId}&document_id=${r.id}&print=1`
+        })),
+        currentLeave: leaveRow || null,
+        hasData: true
+      });
+    })
+  );
+
+  app.get(
+    "/api/tsc/dashboard/teacher-document",
+    ...guard,
+    asyncHandler(async (req, res) => {
+      const teacherId = Number(req.query?.teacher_id || 0);
+      const documentId = Number(req.query?.document_id || 0);
+      const print = String(req.query?.print || "") === "1";
+      if (!teacherId || !documentId) {
+        return res.status(400).json({ error: "teacher_id and document_id required.", rev: REV });
+      }
+      const teacher = await safeRow(
+        query,
+        `SELECT id, institution_id, full_name FROM teacher_profiles WHERE id = ? LIMIT 1`,
+        [teacherId]
+      );
+      if (!teacher?.id) return res.status(404).json({ error: "Teacher not found.", rev: REV });
+      const doc = await safeRow(
+        query,
+        `SELECT id, title, content_html, output_type, teacher_name
+         FROM imis_pd_documents
+         WHERE id = ? AND institution_id = ? AND deleted_at IS NULL
+           AND (CAST(teacher_id AS CHAR) = ? OR LOWER(TRIM(COALESCE(teacher_name,''))) = LOWER(TRIM(?)))
+         LIMIT 1`,
+        [documentId, teacher.institution_id, String(teacherId), teacher.full_name]
+      );
+      if (!doc?.id) {
+        return res.status(404).json({ error: "No document uploaded for this teacher.", rev: REV });
+      }
+      const safeName = String(doc.title || "document").replace(/[^\w.-]+/g, "_");
+      res.setHeader("Content-Type", "text/html; charset=utf-8");
+      res.setHeader("Content-Disposition", print
+        ? `inline; filename="${safeName}.html"`
+        : `attachment; filename="${safeName}.html"`);
+      return res.send(doc.content_html || `<html><body><h1>${doc.title}</h1><p>No content uploaded.</p></body></html>`);
+    })
+  );
+
+  app.get(
+    "/api/tsc/dashboard/establishment",
+    ...guard,
+    asyncHandler(async (req, res) => {
+      const institutionId = (await resolveOptionalInstitution(deps, req)) || null;
+      const scopeMeta = await getInstitutionScopeMeta(query, institutionId);
+      const params = [];
+      let sql = `SELECT COALESCE(NULLIF(TRIM(tp.teacher_category), ''), NULLIF(TRIM(tp.category), ''), 'General') AS level,
+                        SUM(CASE WHEN LOWER(COALESCE(tp.gender,'')) = 'male' THEN 1 ELSE 0 END) AS male,
+                        SUM(CASE WHEN LOWER(COALESCE(tp.gender,'')) = 'female' THEN 1 ELSE 0 END) AS female,
+                        COUNT(*) AS total
+                 FROM teacher_profiles tp
+                 WHERE (tp.is_deleted IS NULL OR tp.is_deleted = 0)`;
+      if (institutionId) {
+        sql += " AND tp.institution_id = ?";
+        params.push(institutionId);
+      } else {
+        sql += sqlTscTeachersClause("tp");
+      }
+      sql += " GROUP BY level";
+
+      const rawRows = await safeQuery(query, sql, params);
+      const allowedLevels = COMPREHENSIVE_ESTABLISHMENT_LEVELS.filter((lvl) =>
+        scopeMeta.hasSeniorSecondary || lvl.key !== "senior_secondary"
+      );
+      const levelMap = new Map();
+      allowedLevels.forEach((lvl) => {
+        levelMap.set(lvl.label, { level: lvl.label, male: 0, female: 0, total: 0 });
+      });
+      rawRows.forEach((r) => {
+        const mapped = mapTeacherToEstablishmentLevel(r.level, "");
+        if (!levelMap.has(mapped) && scopeMeta.hasSeniorSecondary) {
+          levelMap.set(mapped, { level: mapped, male: 0, female: 0, total: 0 });
+        }
+        if (!levelMap.has(mapped)) return;
+        const bucket = levelMap.get(mapped);
+        bucket.male += toNum(r.male);
+        bucket.female += toNum(r.female);
+        bucket.total += toNum(r.total);
+      });
+      const rows = allowedLevels.map((lvl) => levelMap.get(lvl.label) || { level: lvl.label, male: 0, female: 0, total: 0 });
+      res.json({
+        rev: REV,
+        scope: "tsc",
+        institution_id: institutionId || null,
+        hasData: rows.length > 0,
+        rows: rows.map((r) => ({
+          level: r.level,
+          male: toNum(r.male),
+          female: toNum(r.female),
+          total: toNum(r.total)
+        }))
+      });
+    })
+  );
+
+  app.patch(
+    "/api/tsc/dashboard/teacher-gender",
+    ...guard,
+    asyncHandler(async (req, res) => {
+      const teacherId = Number(req.body?.teacher_id || 0);
+      const gender = clean(req.body?.gender || "");
+      if (!teacherId || !["male", "female"].includes(gender.toLowerCase())) {
+        return res.status(400).json({ error: "teacher_id and gender (male|female) required.", rev: REV });
+      }
+      const result = await query(
+        `UPDATE teacher_profiles SET gender = ? WHERE id = ?${sqlTscTeachersClause("tp").replace(/tp\./g, "")}`,
+        [gender.toLowerCase(), teacherId]
+      ).catch(() => null);
+      if (!result) {
+        return res.status(500).json({ error: "Update failed.", rev: REV });
+      }
+      res.json({ rev: REV, ok: true, teacher_id: teacherId, gender: gender.toLowerCase() });
+    })
+  );
+
   // ── MoE national dashboard endpoints ────────────────────────────────────
 
   app.get(
@@ -3625,7 +4814,8 @@ function mountDashboardApiRoutes(app, deps = {}) {
       let discSql = `SELECT COUNT(*) AS total FROM misconduct_incidents mi
                      ${institutionId ? "WHERE mi.institution_id = ?" : ""}`;
 
-      const [instRow, learnerRow, teacherRow, dropoutRow, attRow, capRow, examRow, discRow] = await Promise.all([
+      const [instRow, learnerRow, teacherRow, dropoutRow, attRow, capRow, examRow, discRow, enrollTermRow, enrollCurRow, enrollPrevRow, notReportingRow, disabilityRow, teacherAttRow] =
+        await Promise.all([
         safeRow(
           query,
           `SELECT COUNT(*) AS total,
@@ -3640,7 +4830,7 @@ function mountDashboardApiRoutes(app, deps = {}) {
                   SUM(CASE WHEN LOWER(COALESCE(l.gender,'')) = 'female' THEN 1 ELSE 0 END) AS girls
            FROM learners l
            INNER JOIN institutions i ON i.id = l.institution_id
-           WHERE i.is_active = 1${instJoin}${countyClause}`,
+           WHERE i.is_active = 1${instJoin}${countyClause}${sqlActiveLearnersClause("l")}`,
           baseParams
         ),
         safeRow(
@@ -3671,7 +4861,82 @@ function mountDashboardApiRoutes(app, deps = {}) {
         ),
         safeRow(query, capSql, capParams),
         safeRow(query, examSql, examParams),
-        safeRow(query, discSql, discParams)
+        safeRow(query, discSql, discParams),
+        (async () => {
+          const p = [...baseParams];
+          let sql = `SELECT COUNT(*) AS total FROM learners l
+                     INNER JOIN institutions i ON i.id = l.institution_id
+                     WHERE i.is_active = 1${instJoin}${countyClause}${sqlActiveLearnersClause("l")}`;
+          const startYear = academicYearStartYear(filters.academicYear);
+          if (startYear) {
+            sql += " AND l.year_joined = ?";
+            p.push(startYear);
+          }
+          if (filters.term) sql += sqlLearnerTermJoinedMatch(filters.term, p);
+          return safeRow(query, sql, p);
+        })(),
+        (async () => {
+          const p = [...baseParams];
+          let sql = `SELECT COUNT(*) AS total FROM learners l
+                     INNER JOIN institutions i ON i.id = l.institution_id
+                     WHERE i.is_active = 1${instJoin}${countyClause}${sqlActiveLearnersClause("l")}`;
+          const startYear = academicYearStartYear(filters.academicYear);
+          if (startYear) {
+            sql += " AND l.year_joined = ?";
+            p.push(startYear);
+          }
+          return safeRow(query, sql, p);
+        })(),
+        (async () => {
+          const p = [...baseParams];
+          let sql = `SELECT COUNT(*) AS total FROM learners l
+                     INNER JOIN institutions i ON i.id = l.institution_id
+                     WHERE i.is_active = 1${instJoin}${countyClause}${sqlActiveLearnersClause("l")}`;
+          const startYear = academicYearStartYear(filters.academicYear);
+          if (startYear) {
+            sql += " AND l.year_joined = ?";
+            p.push(startYear - 1);
+          }
+          return safeRow(query, sql, p);
+        })(),
+        institutionId
+          ? safeRow(query, `SELECT 0 AS total`, [])
+          : safeRow(
+            query,
+            `SELECT COUNT(*) AS total FROM institutions i
+             WHERE i.is_active = 1${countyClause}
+               AND NOT EXISTS (
+                 SELECT 1 FROM attendance_records ar
+                 WHERE ar.institution_id = i.id AND ar.attendance_type = 'Learner'
+                   AND DATE(COALESCE(ar.attendance_date, ar.recorded_at)) = CURDATE()
+               )`,
+            countyFilter ? [countyFilter] : []
+          ),
+        safeRow(
+          query,
+          `SELECT COUNT(*) AS total,
+                  SUM(CASE WHEN LOWER(COALESCE(l.gender,'')) = 'male' THEN 1 ELSE 0 END) AS male,
+                  SUM(CASE WHEN LOWER(COALESCE(l.gender,'')) = 'female' THEN 1 ELSE 0 END) AS female
+           FROM learners l
+           INNER JOIN institutions i ON i.id = l.institution_id
+           WHERE i.is_active = 1${instJoin}${countyClause}${sqlActiveLearnersClause("l")}
+             AND LOWER(TRIM(COALESCE(l.learner_condition,''))) = 'yes'`,
+          baseParams
+        ),
+        safeRow(
+          query,
+          `SELECT
+             SUM(CASE WHEN ar.status IN ('Present','PRESENT','Late','LATE') THEN 1 ELSE 0 END) AS present,
+             SUM(CASE WHEN LOWER(ar.status) LIKE '%permission%' OR LOWER(ar.status) LIKE '%excused%' THEN 1 ELSE 0 END) AS absent_with_permission,
+             SUM(CASE WHEN LOWER(ar.status) LIKE '%official%duty%' OR LOWER(ar.status) LIKE '%on duty%' THEN 1 ELSE 0 END) AS on_official_duty,
+             SUM(CASE WHEN ar.status IN ('Absent','ABSENT') AND LOWER(ar.status) NOT LIKE '%permission%' AND LOWER(ar.status) NOT LIKE '%excused%' AND LOWER(ar.status) NOT LIKE '%official%' THEN 1 ELSE 0 END) AS absent_without_permission,
+             COUNT(*) AS recorded
+           FROM attendance_records ar
+           INNER JOIN institutions i ON i.id = ar.institution_id
+           WHERE ar.attendance_type = 'Teacher'
+             AND DATE(COALESCE(ar.attendance_date, ar.recorded_at)) = CURDATE()${instJoin}${countyClause}`,
+          baseParams
+        ).catch(() => ({ present: 0, absent_with_permission: 0, on_official_duty: 0, absent_without_permission: 0, recorded: 0 }))
       ]);
 
       const learners = toNum(learnerRow.total);
@@ -3682,11 +4947,30 @@ function mountDashboardApiRoutes(app, deps = {}) {
       const nationalMean = toNum(examRow.mean_score);
       const examEntries = toNum(examRow.entries);
       const capitation = toNum(capRow.total);
+      const enrollmentThisTerm = toNum(enrollTermRow.total);
+      const enrollmentCurrentYear = toNum(enrollCurRow.total);
+      const enrollmentLastYearRaw = toNum(enrollPrevRow.total);
+      const enrollmentLastYear = enrollmentLastYearRaw || enrollmentCurrentYear;
+      const enrollmentTrend = enrollmentLastYearRaw
+        ? enrollmentCurrentYear - enrollmentLastYearRaw
+        : 0;
+      const attTotalRow = await safeRow(
+        query,
+        `SELECT COUNT(*) AS total FROM attendance_records ar
+         INNER JOIN institutions i ON i.id = ar.institution_id
+         WHERE ar.attendance_type = 'Learner'
+           AND DATE(COALESCE(ar.attendance_date, ar.recorded_at)) = CURDATE()${instJoin}${countyClause}`,
+        baseParams
+      ).catch(() => ({ total: 0 }));
+      const attRecorded = toNum(attTotalRow.total);
+      const attendanceRate = attRecorded ? Math.round((present / attRecorded) * 1000) / 10 : 0;
+      const registerUpdatedToday = attRecorded > 0;
 
       res.json({
         rev: REV,
         scope: "moe",
         institution_id: institutionId || null,
+        isNationalView: !institutionId,
         academic_year: filters.academicYear || null,
         term: filters.term || null,
         county: countyFilter || null,
@@ -3696,14 +4980,51 @@ function mountDashboardApiRoutes(app, deps = {}) {
         teachers: toNum(teacherRow.total),
         genderParityIndex: boys && girls ? Math.round((girls / boys) * 1000) / 1000 : null,
         dropoutRatePct: learners ? Math.round((dropout / learners) * 1000) / 10 : 0,
+        highDropoutInstitutions: dropout > 0 && institutionId ? 1 : 0,
         totalLearners: learners,
         male: boys,
         female: girls,
-        attendanceRate: learners ? Math.round((present / learners) * 1000) / 10 : 0,
+        newThisTerm: enrollmentThisTerm,
+        enrollmentThisTerm,
+        enrollmentCurrentYear,
+        enrollmentLastYear,
+        enrollmentYoY: `${enrollmentCurrentYear}/${enrollmentLastYear}`,
+        enrollmentTrend,
+        enrollmentTrendLabel:
+          enrollmentTrend > 0
+            ? `Post. ${enrollmentTrend}`
+            : enrollmentTrend < 0
+              ? `Neg. ${Math.abs(enrollmentTrend)}`
+              : "Constant",
+        attendanceRate,
+        registerUpdatedToday,
+        chronicAbsenteeism: Math.max(0, attRecorded - present),
+        institutionsNotReporting: toNum(notReportingRow.total),
+        underperformingInstitutions: nationalMean > 0 && nationalMean < 50 ? 1 : 0,
         capitationDisbursed: capitation,
         disciplineCases: toNum(discRow.total),
         nationalMean,
-        examEntries
+        examEntries,
+        learnersWithDisabilities: toNum(disabilityRow.total),
+        disabilityMale: toNum(disabilityRow.male),
+        disabilityFemale: toNum(disabilityRow.female),
+        disabilityTypes: institutionId
+          ? (await safeQuery(
+            query,
+            `SELECT COALESCE(NULLIF(TRIM(disability_type), ''), 'Unspecified') AS type, COUNT(*) AS count
+             FROM learners l
+             WHERE l.institution_id = ? AND LOWER(TRIM(COALESCE(l.learner_condition,''))) = 'yes'
+             GROUP BY type ORDER BY count DESC LIMIT 12`,
+            [institutionId]
+          ).catch(() => [])).map((r) => ({ type: r.type, count: toNum(r.count) }))
+          : [],
+        teacherAttendanceToday: {
+          present: toNum(teacherAttRow.present),
+          absentWithPermission: toNum(teacherAttRow.absent_with_permission),
+          onOfficialDuty: toNum(teacherAttRow.on_official_duty),
+          absentWithoutPermission: toNum(teacherAttRow.absent_without_permission),
+          recorded: toNum(teacherAttRow.recorded)
+        }
       });
     })
   );
@@ -3733,15 +5054,26 @@ function mountDashboardApiRoutes(app, deps = {}) {
       const gradeRows = await safeQuery(
         query,
         `SELECT COALESCE(NULLIF(TRIM(l.grade), ''), 'Unassigned') AS grade,
-                COUNT(*) AS total
+                COALESCE(NULLIF(TRIM(l.stream), ''), '—') AS stream,
+                COUNT(*) AS total,
+                SUM(CASE WHEN LOWER(COALESCE(l.gender,'')) = 'male' THEN 1 ELSE 0 END) AS male,
+                SUM(CASE WHEN LOWER(COALESCE(l.gender,'')) = 'female' THEN 1 ELSE 0 END) AS female
          FROM learners l
          INNER JOIN institutions i ON i.id = l.institution_id
-         WHERE i.is_active = 1${instClause}
-         GROUP BY grade ORDER BY grade`,
+         WHERE i.is_active = 1${instClause}${sqlActiveLearnersClause("l")}
+         GROUP BY grade, stream ORDER BY grade, stream`,
         scopeParams
       );
 
       const levels = gradeRows.map((r) => ({ level: r.grade, count: toNum(r.total) }));
+      const gradeStreamGrid = gradeRows.map((r) => ({
+        grade: r.grade,
+        stream: r.stream,
+        total: toNum(r.total),
+        male: toNum(r.male),
+        female: toNum(r.female)
+      }));
+      const grades = [...new Set(gradeRows.map((r) => r.grade))];
 
       res.json({
         rev: REV,
@@ -3755,9 +5087,764 @@ function mountDashboardApiRoutes(app, deps = {}) {
           learners: toNum(r.learners),
           institutions: toNum(r.institutions)
         })),
-        byGrade: gradeRows.map((r) => ({ grade: r.grade, total: toNum(r.total) })),
+        byGrade: gradeRows.map((r) => ({ grade: r.grade, stream: r.stream, total: toNum(r.total) })),
+        gradeStreamGrid,
+        grades,
         levels
       });
+    })
+  );
+
+  app.get(
+    "/api/moe/dashboard/attendance-grid",
+    ...guard,
+    asyncHandler(async (req, res) => {
+      const institutionId = (await resolveOptionalInstitution(deps, req)) || null;
+      const instClause = institutionId ? " AND institution_id = ? " : "";
+      const params = institutionId ? [institutionId] : [];
+      const sourceMeta = {
+        source: "Learner Attendance Management → Daily Register",
+        submodule: "learner-attendance-management",
+        submodule_path: "Daily Register (daily-register)",
+        legacy_fallback: "attendance_records"
+      };
+
+      const lamCheck = await safeRow(
+        query,
+        `SELECT COUNT(*) AS total FROM imis_lam_daily_register
+         WHERE deleted_at IS NULL AND register_date = CURDATE()${instClause}`,
+        params
+      ).catch(() => ({ total: 0 }));
+
+      if (toNum(lamCheck.total) > 0) {
+        const rows = await safeQuery(
+          query,
+          `SELECT COALESCE(NULLIF(TRIM(grade), ''), 'Unassigned') AS grade,
+                  COALESCE(NULLIF(TRIM(stream), ''), '—') AS stream,
+                  SUM(CASE WHEN status IN ('Present','Late') THEN 1 ELSE 0 END) AS present,
+                  SUM(CASE WHEN status = 'Absent' AND (LOWER(COALESCE(remarks,'')) LIKE '%permission%' OR LOWER(COALESCE(remarks,'')) LIKE '%excused%') THEN 1 ELSE 0 END) AS absent_with_permission,
+                  SUM(CASE WHEN status = 'Absent' AND LOWER(COALESCE(remarks,'')) NOT LIKE '%permission%' AND LOWER(COALESCE(remarks,'')) NOT LIKE '%excused%' THEN 1 ELSE 0 END) AS absent_without_permission,
+                  COUNT(*) AS recorded
+           FROM imis_lam_daily_register
+           WHERE deleted_at IS NULL AND register_date = CURDATE()${instClause}
+           GROUP BY grade, stream ORDER BY grade, stream`,
+          params
+        ).catch(() => []);
+        const totals = rows.reduce(
+          (acc, r) => {
+            acc.present += toNum(r.present);
+            acc.absent_with_permission += toNum(r.absent_with_permission);
+            acc.absent_without_permission += toNum(r.absent_without_permission);
+            acc.recorded += toNum(r.recorded);
+            return acc;
+          },
+          { present: 0, absent_with_permission: 0, absent_without_permission: 0, recorded: 0 }
+        );
+        return res.json({
+          rev: REV,
+          registerUpdated: true,
+          hasData: true,
+          ...sourceMeta,
+          totals,
+          rows: rows.map((r) => ({
+            grade: r.grade,
+            stream: r.stream,
+            present: toNum(r.present),
+            absent_with_permission: toNum(r.absent_with_permission),
+            absent_without_permission: toNum(r.absent_without_permission),
+            recorded: toNum(r.recorded),
+            present_pct: toNum(r.recorded)
+              ? Math.round((toNum(r.present) / toNum(r.recorded)) * 1000) / 10
+              : 0
+          }))
+        });
+      }
+
+      const enrollSkeleton = institutionId
+        ? await safeQuery(
+          query,
+          `SELECT COALESCE(NULLIF(TRIM(l.grade), ''), 'Unassigned') AS grade,
+                  COALESCE(NULLIF(TRIM(l.stream), ''), '—') AS stream,
+                  COUNT(*) AS enrolled
+           FROM learners l
+           WHERE l.institution_id = ?${sqlActiveLearnersClause("l")}
+           GROUP BY grade, stream ORDER BY grade, stream`,
+          [institutionId]
+        ).catch(() => [])
+        : [];
+
+      const todayCheck = await safeRow(
+        query,
+        `SELECT COUNT(*) AS total FROM attendance_records ar
+         WHERE ar.attendance_type = 'Learner'
+           AND DATE(COALESCE(ar.attendance_date, ar.recorded_at)) = CURDATE()${institutionId ? " AND ar.institution_id = ? " : ""}`,
+        params
+      );
+      const registerUpdated = toNum(todayCheck.total) > 0;
+      if (!registerUpdated && !enrollSkeleton.length) {
+        return res.json({
+          rev: REV,
+          registerUpdated: false,
+          hasData: false,
+          ...sourceMeta,
+          totals: { present: 0, absent_with_permission: 0, absent_without_permission: 0, recorded: 0 },
+          message: "Daily learner register has not been updated for today. Update via Learner Attendance Management → Daily Register.",
+          rows: []
+        });
+      }
+      if (!registerUpdated && enrollSkeleton.length) {
+        const skeletonRows = enrollSkeleton.map((r) => ({
+          grade: r.grade,
+          stream: r.stream,
+          present: 0,
+          absent_with_permission: 0,
+          absent_without_permission: 0,
+          recorded: 0,
+          enrolled: toNum(r.enrolled),
+          present_pct: 0
+        }));
+        return res.json({
+          rev: REV,
+          registerUpdated: false,
+          hasData: true,
+          skeleton: true,
+          ...sourceMeta,
+          totals: { present: 0, absent_with_permission: 0, absent_without_permission: 0, recorded: 0 },
+          message: "Register not updated today — showing grade/stream layout with zero counts until Daily Register is submitted.",
+          rows: skeletonRows
+        });
+      }
+      const rows = await safeQuery(
+        query,
+        `SELECT COALESCE(NULLIF(TRIM(ar.grade), ''), 'Unassigned') AS grade,
+                COALESCE(NULLIF(TRIM(ar.stream), ''), '—') AS stream,
+                SUM(CASE WHEN ar.status IN ('Present','PRESENT','Late','LATE') THEN 1 ELSE 0 END) AS present,
+                SUM(CASE WHEN LOWER(ar.status) LIKE '%permission%' OR LOWER(ar.status) LIKE '%excused%' THEN 1 ELSE 0 END) AS absent_with_permission,
+                SUM(CASE WHEN ar.status IN ('Absent','ABSENT') AND LOWER(ar.status) NOT LIKE '%permission%' THEN 1 ELSE 0 END) AS absent_without_permission,
+                COUNT(*) AS recorded
+         FROM attendance_records ar
+         WHERE ar.attendance_type = 'Learner'
+           AND DATE(COALESCE(ar.attendance_date, ar.recorded_at)) = CURDATE()${institutionId ? " AND ar.institution_id = ? " : ""}
+         GROUP BY grade, stream ORDER BY grade, stream`,
+        params
+      );
+      const totals = rows.reduce(
+        (acc, r) => {
+          acc.present += toNum(r.present);
+          acc.absent_with_permission += toNum(r.absent_with_permission);
+          acc.absent_without_permission += toNum(r.absent_without_permission);
+          acc.recorded += toNum(r.recorded);
+          return acc;
+        },
+        { present: 0, absent_with_permission: 0, absent_without_permission: 0, recorded: 0 }
+      );
+      res.json({
+        rev: REV,
+        registerUpdated: true,
+        hasData: rows.length > 0,
+        ...sourceMeta,
+        data_from: "legacy attendance_records (migrate to LAM Daily Register)",
+        totals,
+        rows: rows.map((r) => ({
+          grade: r.grade,
+          stream: r.stream,
+          present: toNum(r.present),
+          absent_with_permission: toNum(r.absent_with_permission),
+          absent_without_permission: toNum(r.absent_without_permission),
+          recorded: toNum(r.recorded),
+          present_pct: toNum(r.recorded)
+            ? Math.round((toNum(r.present) / toNum(r.recorded)) * 1000) / 10
+            : 0
+        }))
+      });
+    })
+  );
+
+  app.get(
+    "/api/moe/dashboard/discipline",
+    ...guard,
+    asyncHandler(async (req, res) => {
+      const institutionId = (await resolveOptionalInstitution(deps, req)) || null;
+      const catalogue = institutionId
+        ? await safeQuery(
+          query,
+          `SELECT offence_code, offence_name, severity, sort_order
+           FROM misconduct_offences
+           WHERE is_active = 1 AND (institution_id IS NULL OR institution_id = ?)
+           ORDER BY sort_order ASC, offence_name ASC`,
+          [institutionId]
+        ).catch(() => [])
+        : await safeQuery(
+          query,
+          `SELECT offence_code, offence_name, severity, sort_order
+           FROM misconduct_offences
+           WHERE is_active = 1 AND institution_id IS NULL
+           ORDER BY sort_order ASC, offence_name ASC`,
+          []
+        ).catch(() => []);
+
+      const countsByName = new Map();
+      let rows = [];
+      if (institutionId) {
+        rows = await safeQuery(
+          query,
+          `SELECT id, learner_name, grade, stream, offence_name, action_taken, report_method, reported_to,
+                  incident_date, severity, status, description, witnesses, parent_notified
+           FROM misconduct_incidents
+           WHERE institution_id = ?
+           ORDER BY incident_date DESC, id DESC LIMIT 200`,
+          [institutionId]
+        ).catch(() => []);
+        const countRows = await safeQuery(
+          query,
+          `SELECT offence_name, COUNT(*) AS total
+           FROM misconduct_incidents
+           WHERE institution_id = ?
+           GROUP BY offence_name`,
+          [institutionId]
+        ).catch(() => []);
+        countRows.forEach((r) => countsByName.set(String(r.offence_name || '').trim(), toNum(r.total)));
+      }
+
+      const offenceSummary = (catalogue.length ? catalogue : DEFAULT_DISCIPLINE_OFFENCES_FALLBACK).map((item) => ({
+        offence_code: item.offence_code || item.code,
+        offence_name: item.offence_name || item.name,
+        severity: item.severity,
+        count: countsByName.get(String(item.offence_name || item.name || '').trim()) || 0
+      }));
+
+      const byGradeStream = new Map();
+      rows.forEach((r) => {
+        const grade = clean(r.grade) || "Unassigned";
+        const stream = clean(r.stream) || "—";
+        const key = `${grade}|${stream}`;
+        if (!byGradeStream.has(key)) {
+          byGradeStream.set(key, { grade, stream, count: 0, cases: [] });
+        }
+        const bucket = byGradeStream.get(key);
+        bucket.count += 1;
+        bucket.cases.push({
+          id: r.id,
+          learner_name: r.learner_name,
+          offence_name: r.offence_name,
+          action_taken: r.action_taken,
+          report_method: r.report_method,
+          reported_to: r.reported_to,
+          incident_date: r.incident_date,
+          severity: r.severity,
+          status: r.status,
+          description: r.description,
+          witnesses: r.witnesses,
+          parent_notified: r.parent_notified
+        });
+      });
+
+      const gradeStreamSummary = [...byGradeStream.values()].sort((a, b) => {
+        const ga = gradeNumFromLabel(a.grade);
+        const gb = gradeNumFromLabel(b.grade);
+        if (ga !== gb) return ga - gb;
+        return String(a.stream).localeCompare(String(b.stream));
+      });
+
+      res.json({
+        rev: REV,
+        hasData: offenceSummary.length > 0,
+        rows,
+        offenceSummary,
+        gradeStreamSummary,
+        source: "Assessment & Academic → Misconduct & Indiscipline",
+        submodule: "misconduct-discipline",
+        submodule_path: "Misconduct Register",
+        message: institutionId
+          ? null
+          : "Select an institution for institution-specific offence counts (catalogue shows zero until scoped)."
+      });
+    })
+  );
+
+  app.get(
+    "/api/moe/dashboard/finance-records",
+    ...guard,
+    asyncHandler(async (req, res) => {
+      const filters = parseNationalDashboardFilters(req);
+      const institutionId = (await resolveOptionalInstitution(deps, req)) || null;
+      const templateHeads = flattenVoteHeadTemplate();
+      if (!institutionId) {
+        return res.json({
+          rev: REV,
+          hasData: false,
+          academic_year_label: filters.academicYear || null,
+          term_name: filters.term || null,
+          capitation_received: 0,
+          accounts: groupVoteHeadsByAccount(templateHeads),
+          voteHeads: templateHeads,
+          message: "Select an institution to view finance records."
+        });
+      }
+      const params = [institutionId];
+      let sql = `SELECT academic_year_label, term_name, capitation_received, fee_paid, grant_other,
+                          available_balance, outstanding_balance, liabilities, vote_heads_json
+                   FROM finance_session_sync
+                   WHERE institution_id = ?`;
+      if (filters.academicYear) sql += sqlAcademicYearMatch("academic_year_label", filters.academicYear, params);
+      if (filters.term) sql += sqlTermMatch("term_name", filters.term, params);
+      sql += " ORDER BY id DESC LIMIT 1";
+      const row = await safeRow(query, sql, params).catch(() => null);
+      let stored = [];
+      if (row?.vote_heads_json) {
+        try {
+          stored = JSON.parse(String(row.vote_heads_json));
+        } catch (_) {
+          stored = [];
+        }
+      }
+      const voteHeads = mergeStoredVoteHeads(stored);
+      const accounts = groupVoteHeadsByAccount(voteHeads);
+      res.json({
+        rev: REV,
+        hasData: Boolean(row) || voteHeads.some((vh) => Number(vh.amount) > 0),
+        institution_id: institutionId,
+        academic_year_label: row?.academic_year_label || filters.academicYear || null,
+        term_name: row?.term_name || filters.term || null,
+        capitation_received: toNum(row?.capitation_received),
+        fee_paid: toNum(row?.fee_paid),
+        grant_other: toNum(row?.grant_other),
+        accounts,
+        voteHeads,
+        source: "finance_session_sync",
+        entryModule: "Finance & Procurement → Capitation Upload"
+      });
+    })
+  );
+
+  app.get(
+    "/api/moe/dashboard/assets",
+    ...guard,
+    asyncHandler(async (req, res) => {
+      const institutionId = (await resolveOptionalInstitution(deps, req)) || null;
+      const instClause = institutionId ? " WHERE institution_id = ? " : "";
+      const params = institutionId ? [institutionId] : [];
+      const ictRows = await safeQuery(
+        query,
+        `SELECT asset_tag AS code, description AS name, location, status, created_at,
+                'ICT Asset' AS category, NULL AS qty_available, NULL AS condition_status
+         FROM imis_ict_assets ${instClause} ORDER BY description ASC, asset_tag ASC LIMIT 200`,
+        params
+      ).catch(() => []);
+      const labRows = await safeQuery(
+        query,
+        `SELECT resource_code AS code, resource_name AS name, storage_location AS location,
+                COALESCE(condition_status, status) AS status, date_received AS created_at,
+                category, quantity_available AS qty_available, condition_status
+         FROM imis_lab_resources ${instClause} ORDER BY resource_name ASC LIMIT 200`,
+        params
+      ).catch(() => []);
+      const rows = [...labRows, ...ictRows].map((r) => ({
+        code: r.code || "—",
+        name: r.name || "—",
+        category: r.category || "General",
+        location: r.location || "—",
+        status: r.status || "—",
+        qty_available: r.qty_available != null ? toNum(r.qty_available) : null,
+        condition: r.condition_status || r.status || "—",
+        registered: r.created_at ? String(r.created_at).slice(0, 10) : "—"
+      }));
+
+      const strategicPlan = institutionId
+        ? await loadStrategicPlanRow(query, institutionId, null)
+        : null;
+
+      const INSTITUTIONAL_REGISTER_TYPES = [
+        "Registration certificate of the institution",
+        "Institutions' books of accounts",
+        "Registers of the institutions' movable and immovable assets",
+        "Admissions registers",
+        "Parents register",
+        "Visitors books",
+        "Daily attendance registers for learners",
+        "Learners progress reports",
+        "Register of learners' transfers, drop-out and completion",
+        "School title deed / land allotment letter",
+        "Register of disciplinary action taken against learners",
+        "Inventory of instructional materials, stationery, equipment and assistive devices",
+        "Syllabi",
+        "Approved list of text books and other instructional material",
+        "Other records recommended by the Education Standards Quality Assurance Council"
+      ];
+
+      let registerTypes = INSTITUTIONAL_REGISTER_TYPES.map((label) => ({ label, register_type: label, count: 0, latest: null }));
+      if (institutionId) {
+        const regRows = await safeQuery(
+          query,
+          `SELECT id, register_type, title, file_name, file_path, created_at
+           FROM institutional_registers WHERE institution_id = ?
+           ORDER BY register_type ASC, id DESC`,
+          [institutionId]
+        ).catch(() => []);
+        const byType = new Map();
+        regRows.forEach((r) => {
+          const key = String(r.register_type || "").trim();
+          if (!byType.has(key)) byType.set(key, { count: 0, latest: null });
+          const bucket = byType.get(key);
+          bucket.count += 1;
+          if (!bucket.latest) bucket.latest = r;
+        });
+        registerTypes = INSTITUTIONAL_REGISTER_TYPES.map((label) => {
+          const hit = byType.get(label);
+          return {
+            label,
+            register_type: label,
+            count: hit ? hit.count : 0,
+            latest: hit?.latest || null
+          };
+        });
+      }
+
+      res.json({
+        rev: REV,
+        hasData: rows.length > 0 || Boolean(strategicPlan?.id) || registerTypes.some((r) => r.count > 0),
+        rows,
+        registerTypes,
+        strategicPlan: strategicPlan?.id
+          ? {
+            id: strategicPlan.id,
+            fileName: strategicPlan.file_name,
+            uploadedAt: strategicPlan.uploaded_at,
+            downloadUrl: `/api/moe/dashboard/strategic-plan?institution_id=${institutionId}&document_id=${strategicPlan.id}`,
+            printUrl: `/api/moe/dashboard/strategic-plan?institution_id=${institutionId}&document_id=${strategicPlan.id}&print=1`,
+            uploadModule: "Institution Asset Register & Records Hub → Strategic Plan Upload"
+          }
+          : null,
+        uploadModule: "Institution Asset Register & Records Hub → Strategic Plan Upload",
+        uploadUrl: institutionId ? `/api/moe/dashboard/strategic-plan/upload` : null,
+        source: "Institution Asset Register (Lab Resources + ICT Assets)",
+        submodule: "institution-asset-register",
+        message: rows.length || strategicPlan?.id
+          ? null
+          : "No assets registered — add records in Institution Asset Register / Lab Resources."
+      });
+    })
+  );
+
+  async function resolveExportInstitutionId(req) {
+    return (await resolveOptionalInstitution(deps, req)) || Number(req.user?.institution_id || 0) || null;
+  }
+
+  async function loadInstitutionName(queryFn, institutionId) {
+    const row = await safeRow(queryFn, "SELECT institution_name FROM institutions WHERE id = ? LIMIT 1", [institutionId]).catch(() => null);
+    return row?.institution_name || "Institution";
+  }
+
+  app.get(
+    "/api/moe/dashboard/export/bom/pdf",
+    ...guard,
+    asyncHandler(async (req, res) => {
+      const institutionId = await resolveExportInstitutionId(req);
+      if (!institutionId) return res.status(400).json({ error: "Select an institution." });
+      const [bomUsers, paUsers, bomProfiles, paProfiles] = await Promise.all([
+        safeQuery(query, `SELECT full_name, role, phone FROM users WHERE institution_id = ? AND is_active = 1 AND role LIKE '%BOM%' ORDER BY full_name`, [institutionId]).catch(() => []),
+        safeQuery(query, `SELECT full_name, role, phone FROM users WHERE institution_id = ? AND is_active = 1 AND (role LIKE '%PA%' OR role LIKE '%PARENT%ASSOC%') ORDER BY full_name`, [institutionId]).catch(() => []),
+        safeQuery(query, `SELECT full_name, position, phone_number AS phone FROM bom_profiles WHERE institution_id = ? ORDER BY full_name`, [institutionId]).catch(() => []),
+        safeQuery(query, `SELECT full_name, role, phone_number AS phone FROM pa_profiles WHERE institution_id = ? ORDER BY full_name`, [institutionId]).catch(() => [])
+      ]);
+      const bomList = [...bomProfiles, ...bomUsers].slice(0, 100);
+      const paList = [...paProfiles, ...paUsers].slice(0, 100);
+      const instName = await loadInstitutionName(query, institutionId);
+      const lines = [`${instName}`, "BOM & PA Members", ""];
+      bomList.forEach((m, i) => lines.push(`BoM ${i + 1}. ${m.full_name || m.name || "—"} · ${m.position || m.role || "—"} · ${m.phone || "—"}`));
+      lines.push("");
+      paList.forEach((m, i) => lines.push(`PA ${i + 1}. ${m.full_name || m.name || "—"} · ${m.role || m.position || "—"} · ${m.phone || "—"}`));
+      return sendSimplePdf(res, "bom-pa-members", lines);
+    })
+  );
+
+  app.get(
+    "/api/moe/dashboard/export/discipline/pdf",
+    ...guard,
+    asyncHandler(async (req, res) => {
+      const institutionId = await resolveExportInstitutionId(req);
+      if (!institutionId) return res.status(400).json({ error: "Select an institution." });
+      const catalogue = await safeQuery(
+        query,
+        `SELECT offence_name, severity FROM misconduct_offences
+         WHERE is_active = 1 AND (institution_id IS NULL OR institution_id = ?)
+         ORDER BY sort_order ASC, offence_name ASC`,
+        [institutionId]
+      ).catch(() => []);
+      const countRows = await safeQuery(
+        query,
+        `SELECT offence_name, COUNT(*) AS total FROM misconduct_incidents
+         WHERE institution_id = ? GROUP BY offence_name`,
+        [institutionId]
+      ).catch(() => []);
+      const counts = new Map(countRows.map((r) => [String(r.offence_name || "").trim(), toNum(r.total)]));
+      const instName = await loadInstitutionName(query, institutionId);
+      const lines = [`${instName}`, "Misconduct & Indiscipline Register", ""];
+      catalogue.forEach((item) => {
+        lines.push(`${item.offence_name || "—"} [${item.severity || "—"}]: ${counts.get(String(item.offence_name || "").trim()) || 0}`);
+      });
+      return sendSimplePdf(res, "misconduct-register", lines);
+    })
+  );
+
+  app.get(
+    "/api/moe/dashboard/export/daily-register/pdf",
+    ...guard,
+    asyncHandler(async (req, res) => {
+      const institutionId = await resolveExportInstitutionId(req);
+      if (!institutionId) return res.status(400).json({ error: "Select an institution." });
+      const grade = clean(req.query?.grade || "");
+      const stream = clean(req.query?.stream || "");
+      const instName = await loadInstitutionName(query, institutionId);
+      const headerMeta = await loadInstitutionRegisterHeaderMeta(institutionId, {
+        academic_year: clean(req.query?.academic_year || ""),
+        term: clean(req.query?.term_name || req.query?.term || ""),
+        document_title: "Daily Learner Attendance Register"
+      }).catch(() => null);
+      let sql = `SELECT learner_name, grade, stream, status, remarks
+                 FROM imis_lam_daily_register
+                 WHERE institution_id = ? AND deleted_at IS NULL AND register_date = CURDATE()`;
+      const params = [institutionId];
+      if (grade) { sql += " AND grade = ?"; params.push(grade); }
+      if (stream) { sql += " AND stream = ?"; params.push(stream); }
+      sql += " ORDER BY grade, stream, learner_name";
+      const rows = await safeQuery(query, sql, params).catch(() => []);
+      const lines = [
+        headerMeta?.institution_name || instName,
+        headerMeta?.document_title || "Daily Register — Today",
+        `Printed: ${new Date().toLocaleString()}`,
+        ""
+      ];
+      if (!rows.length) lines.push("No register entries for today.");
+      rows.forEach((r, i) => lines.push(`${i + 1}. ${r.learner_name || "—"} · ${r.grade || "—"} · ${r.stream || "—"} · ${r.status || "—"}`));
+      return sendSimplePdf(res, "daily-attendance-register", lines);
+    })
+  );
+
+  app.get(
+    "/api/moe/dashboard/export/inst-register/pdf",
+    ...guard,
+    asyncHandler(async (req, res) => {
+      const institutionId = await resolveExportInstitutionId(req);
+      const registerType = clean(req.query?.register_type || "");
+      if (!institutionId || !registerType) {
+        return res.status(400).json({ error: "institution_id and register_type required." });
+      }
+      const row = await safeRow(
+        query,
+        `SELECT id, register_type, title, file_name, file_path, created_at
+         FROM institutional_registers
+         WHERE institution_id = ? AND register_type = ?
+         ORDER BY id DESC LIMIT 1`,
+        [institutionId, registerType]
+      );
+      if (!row?.file_path) {
+        return res.status(404).json({ error: "No document uploaded for this register type." });
+      }
+      const absPath = path.isAbsolute(row.file_path)
+        ? row.file_path
+        : path.join(process.cwd(), String(row.file_path).replace(/^\//, ""));
+      if (!fs.existsSync(absPath)) {
+        return res.status(404).json({ error: "Register file missing on server." });
+      }
+      const safeName = String(row.file_name || "register").replace(/[^\w.-]+/g, "_");
+      const print = String(req.query?.print || "") === "1";
+      res.setHeader("Content-Type", "application/octet-stream");
+      res.setHeader("Content-Disposition", print ? `inline; filename="${safeName}"` : `attachment; filename="${safeName}"`);
+      return res.sendFile(absPath);
+    })
+  );
+
+  app.get(
+    "/api/moe/dashboard/export/leave/pdf",
+    ...guard,
+    asyncHandler(async (req, res) => {
+      const institutionId = await resolveExportInstitutionId(req);
+      if (!institutionId) return res.status(400).json({ error: "Select an institution." });
+      const rows = await safeQuery(
+        query,
+        `SELECT staff_name, leave_type, start_date, end_date, status
+         FROM hr_leave_requests WHERE institution_id = ?
+         ORDER BY start_date DESC LIMIT 100`,
+        [institutionId]
+      ).catch(() => []);
+      const instName = await loadInstitutionName(query, institutionId);
+      const lines = [`${instName}`, "Teachers on Leave", ""];
+      rows.forEach((r, i) => lines.push(`${i + 1}. ${r.staff_name || "—"} · ${r.leave_type || "Leave"} · ${r.start_date || "—"} → ${r.end_date || "—"}`));
+      if (!rows.length) lines.push("No leave records.");
+      return sendSimplePdf(res, "teachers-on-leave", lines);
+    })
+  );
+
+  app.get(
+    "/api/moe/dashboard/export/establishment/pdf",
+    ...guard,
+    asyncHandler(async (req, res) => {
+      const institutionId = await resolveExportInstitutionId(req);
+      if (!institutionId) return res.status(400).json({ error: "Select an institution." });
+      const rows = await safeQuery(
+        query,
+        `SELECT level_category AS level,
+                SUM(CASE WHEN LOWER(TRIM(COALESCE(gender,''))) IN ('male','m') THEN 1 ELSE 0 END) AS male,
+                SUM(CASE WHEN LOWER(TRIM(COALESCE(gender,''))) IN ('female','f') THEN 1 ELSE 0 END) AS female,
+                COUNT(*) AS total
+         FROM teacher_profiles WHERE institution_id = ? AND is_active = 1
+         GROUP BY level_category ORDER BY level_category`,
+        [institutionId]
+      ).catch(() => []);
+      const instName = await loadInstitutionName(query, institutionId);
+      const lines = [`${instName}`, "Teacher Establishment by Level & Gender", ""];
+      rows.forEach((r) => lines.push(`${r.level || "—"}: Male ${r.male || 0} · Female ${r.female || 0} · Total ${r.total || 0}`));
+      if (!rows.length) lines.push("No establishment data.");
+      return sendSimplePdf(res, "teacher-establishment", lines);
+    })
+  );
+
+  app.get(
+    "/api/moe/dashboard/export/la-ratio/pdf",
+    ...guard,
+    asyncHandler(async (req, res) => {
+      const institutionId = await resolveExportInstitutionId(req);
+      if (!institutionId) return res.status(400).json({ error: "Select an institution." });
+      const instName = await loadInstitutionName(query, institutionId);
+      const rows = await safeQuery(
+        query,
+        `SELECT learning_area AS la, COUNT(*) AS teachers
+         FROM teacher_lesson_allocations WHERE institution_id = ?
+         GROUP BY learning_area ORDER BY learning_area`,
+        [institutionId]
+      ).catch(() => []);
+      const lines = [`${instName}`, "Teacher Learning Area Ratio", ""];
+      rows.forEach((r) => lines.push(`${r.la || "—"}: ${r.teachers || 0} teachers`));
+      if (!rows.length) lines.push("No learning area allocation data.");
+      return sendSimplePdf(res, "la-ratio", lines);
+    })
+  );
+
+  app.get(
+    "/api/moe/dashboard/export/teachers/pdf",
+    ...guard,
+    asyncHandler(async (req, res) => {
+      const institutionId = await resolveExportInstitutionId(req);
+      if (!institutionId) return res.status(400).json({ error: "Select an institution." });
+      const rows = await safeQuery(
+        query,
+        `SELECT full_name, tsc_number, phone_number AS phone, email, level_category AS level, gender, is_active
+         FROM teacher_profiles WHERE institution_id = ? ORDER BY full_name ASC LIMIT 500`,
+        [institutionId]
+      ).catch(() => []);
+      const instName = await loadInstitutionName(query, institutionId);
+      const lines = [`${instName}`, "Teachers Register", ""];
+      rows.forEach((r, i) => {
+        lines.push(`${i + 1}. ${r.full_name || "—"} · TSC ${r.tsc_number || "—"} · ${r.level || "—"} · ${r.phone || r.email || "—"}`);
+      });
+      if (!rows.length) lines.push("No teachers registered.");
+      return sendSimplePdf(res, "teachers-register", lines);
+    })
+  );
+
+  app.get(
+    "/api/moe/dashboard/strategic-plan",
+    ...guard,
+    asyncHandler(async (req, res) => {
+      const institutionId = Number(req.query?.institution_id || 0);
+      const documentId = Number(req.query?.document_id || 0);
+      const print = String(req.query?.print || "") === "1";
+      if (!institutionId) {
+        return res.status(400).json({
+          error: "No data uploaded",
+          message: "No strategic plan uploaded — upload via Institution Asset Register & Records Hub."
+        });
+      }
+      const plan = await loadStrategicPlanRow(query, institutionId, documentId || null);
+      if (!plan?.file_path) {
+        return res.status(404).json({
+          error: "No data uploaded",
+          message: "No strategic plan uploaded — upload via Institution Asset Register & Records Hub."
+        });
+      }
+      const absPath = path.isAbsolute(plan.file_path)
+        ? plan.file_path
+        : path.join(process.cwd(), String(plan.file_path).replace(/^\//, ""));
+      if (!fs.existsSync(absPath)) {
+        return res.status(404).json({
+          error: "No data uploaded",
+          message: "Strategic plan file missing on server — re-upload via Institution Asset Register & Records Hub."
+        });
+      }
+      const safeName = String(plan.file_name || "strategic-plan").replace(/[^\w.-]+/g, "_");
+      const mime = plan.mime_type || "application/octet-stream";
+      res.setHeader("Content-Type", mime);
+      res.setHeader("Content-Disposition", print
+        ? `inline; filename="${safeName}"`
+        : `attachment; filename="${safeName}"`);
+      return res.sendFile(absPath);
+    })
+  );
+
+  app.post(
+    "/api/moe/dashboard/strategic-plan/upload",
+    ...guard,
+    strategicUpload.single("file"),
+    asyncHandler(async (req, res) => {
+      const institutionId = Number(req.body?.institution_id || req.user?.institution_id || 0);
+      if (!institutionId) {
+        return res.status(400).json({ error: "institution_id required.", rev: REV });
+      }
+      if (!req.file) {
+        return res.status(400).json({ error: "file required.", rev: REV });
+      }
+      await ensureInstitutionAssetTables(query);
+      const relPath = `/uploads/strategic-plans/${institutionId}/${req.file.filename}`;
+      const result = await query(
+        `INSERT INTO imis_institution_strategic_plans
+         (institution_id, file_name, file_path, mime_type, uploaded_by)
+         VALUES (?, ?, ?, ?, ?)`,
+        [
+          institutionId,
+          req.file.originalname || req.file.filename,
+          relPath,
+          req.file.mimetype || "application/octet-stream",
+          Number(req.user?.id || 0) || null
+        ]
+      );
+      const id = result?.insertId || result?.[0]?.insertId;
+      res.json({
+        rev: REV,
+        ok: true,
+        id,
+        fileName: req.file.originalname || req.file.filename,
+        downloadUrl: `/api/moe/dashboard/strategic-plan?institution_id=${institutionId}&document_id=${id}`,
+        message: "Strategic plan uploaded successfully."
+      });
+    })
+  );
+
+  app.get(
+    "/api/moe/dashboard/exam-performance",
+    ...guard,
+    asyncHandler(async (req, res) => {
+      const filters = parseNationalDashboardFilters(req);
+      const institutionId = (await resolveOptionalInstitution(deps, req)) || null;
+      if (!institutionId) {
+        return res.json({
+          rev: REV,
+          hasData: false,
+          message: "Select an institution to view exam performance detail.",
+          pending: true
+        });
+      }
+      const payload = await buildMoEExamPerformance(query, institutionId, filters);
+      if (!payload.hasData && (filters.academicYear || filters.term)) {
+        const fallback = await buildMoEExamPerformance(query, institutionId, {
+          academicYear: null,
+          term: null
+        });
+        if (fallback?.hasData) {
+          return res.json({ rev: REV, institution_id: institutionId, academic_year: filters.academicYear, term: filters.term, ...fallback });
+        }
+      }
+      res.json({ rev: REV, institution_id: institutionId, academic_year: filters.academicYear, term: filters.term, ...payload });
     })
   );
 
@@ -3826,7 +5913,7 @@ function mountDashboardApiRoutes(app, deps = {}) {
       const instClause = institutionId ? " AND i.id = ? " : "";
       const params = institutionId ? [institutionId] : [];
 
-      const [bomRow, instRow, paRow, facilityRow] = await Promise.all([
+      const [bomRow, instRow, paRow, facilityRow, bomUsers, paUsers, bomProfiles, paProfiles] = await Promise.all([
         safeRow(
           query,
           `SELECT COUNT(DISTINCT u.institution_id) AS bom_active, COUNT(*) AS bom_members
@@ -3842,10 +5929,10 @@ function mountDashboardApiRoutes(app, deps = {}) {
         ),
         safeRow(
           query,
-          `SELECT COUNT(DISTINCT u.institution_id) AS pa_active
+          `SELECT COUNT(DISTINCT u.institution_id) AS pa_active, COUNT(*) AS pa_members
            FROM users u
            INNER JOIN institutions i ON i.id = u.institution_id
-           WHERE u.role LIKE '%PA%' AND u.is_active = 1 AND i.is_active = 1${instClause}`,
+           WHERE (u.role LIKE '%PA%' OR u.role LIKE '%PARENT%ASSOC%') AND u.is_active = 1 AND i.is_active = 1${instClause}`,
           params
         ),
         safeRow(
@@ -3854,12 +5941,112 @@ function mountDashboardApiRoutes(app, deps = {}) {
            INNER JOIN institutions i ON i.id = ig.institution_id
            WHERE i.is_active = 1${instClause}`,
           params
-        )
+        ),
+        institutionId
+          ? safeQuery(
+            query,
+            `SELECT full_name, role, phone, email FROM users
+             WHERE institution_id = ? AND is_active = 1 AND role LIKE '%BOM%'
+             ORDER BY full_name ASC LIMIT 100`,
+            [institutionId]
+          ).catch(() => [])
+          : safeQuery(
+            query,
+            `SELECT u.full_name, u.role, i.institution_name, u.phone, u.email
+             FROM users u INNER JOIN institutions i ON i.id = u.institution_id
+             WHERE u.is_active = 1 AND u.role LIKE '%BOM%' AND i.is_active = 1${instClause}
+             ORDER BY i.institution_name, u.full_name LIMIT 200`,
+            params
+          ).catch(() => []),
+        institutionId
+          ? safeQuery(
+            query,
+            `SELECT full_name, role, phone, email FROM users
+             WHERE institution_id = ? AND is_active = 1 AND (role LIKE '%PA%' OR role LIKE '%PARENT%ASSOC%')
+             ORDER BY full_name ASC LIMIT 100`,
+            [institutionId]
+          ).catch(() => [])
+          : safeQuery(
+            query,
+            `SELECT u.full_name, u.role, i.institution_name, u.phone, u.email
+             FROM users u INNER JOIN institutions i ON i.id = u.institution_id
+             WHERE u.is_active = 1 AND (u.role LIKE '%PA%' OR u.role LIKE '%PARENT%ASSOC%') AND i.is_active = 1${instClause}
+             ORDER BY i.institution_name, u.full_name LIMIT 200`,
+            params
+          ).catch(() => []),
+        institutionId
+          ? safeQuery(
+            query,
+            `SELECT full_name, position, phone_number, email_address
+             FROM bom_profiles WHERE institution_id = ? ORDER BY full_name ASC LIMIT 100`,
+            [institutionId]
+          ).catch(() => [])
+          : safeQuery(
+            query,
+            `SELECT bp.full_name, bp.position, bp.phone_number, bp.email_address, i.institution_name
+             FROM bom_profiles bp INNER JOIN institutions i ON i.id = bp.institution_id
+             WHERE i.is_active = 1${instClause.replace(/i\.id/g, "bp.institution_id")}
+             ORDER BY i.institution_name, bp.full_name LIMIT 200`,
+            params
+          ).catch(() => []),
+        institutionId
+          ? safeQuery(
+            query,
+            `SELECT full_name, position, phone_number, email_address
+             FROM pa_profiles WHERE institution_id = ? ORDER BY full_name ASC LIMIT 100`,
+            [institutionId]
+          ).catch(() => [])
+          : safeQuery(
+            query,
+            `SELECT pp.full_name, pp.position, pp.phone_number, pp.email_address, i.institution_name
+             FROM pa_profiles pp INNER JOIN institutions i ON i.id = pp.institution_id
+             WHERE i.is_active = 1${instClause.replace(/i\.id/g, "pp.institution_id")}
+             ORDER BY i.institution_name, pp.full_name LIMIT 200`,
+            params
+          ).catch(() => [])
       ]);
 
+      const bomMemberList = [
+        ...(bomProfiles || []).map((m) => ({
+          name: m.full_name || "—",
+          role: m.position || "BoM Member",
+          position: m.position || "BoM Member",
+          phone: m.phone_number || "—",
+          email: m.email_address || "—",
+          institution: m.institution_name || null
+        })),
+        ...(bomUsers || []).map((m) => ({
+          name: m.full_name || "—",
+          role: m.role || "BoM",
+          position: m.role || "BoM",
+          phone: m.phone || "—",
+          email: m.email || "—",
+          institution: m.institution_name || null
+        }))
+      ];
+      const paMemberList = [
+        ...(paProfiles || []).map((m) => ({
+          name: m.full_name || "—",
+          role: m.position || "PA Member",
+          position: m.position || "PA Member",
+          phone: m.phone_number || "—",
+          email: m.email_address || "—",
+          institution: m.institution_name || null
+        })),
+        ...(paUsers || []).map((m) => ({
+          name: m.full_name || "—",
+          role: m.role || "PA",
+          position: m.role || "PA",
+          phone: m.phone || "—",
+          email: m.email || "—",
+          institution: m.institution_name || null
+        }))
+      ];
+      const bomTotal = bomMemberList.length || toNum(bomRow.bom_members);
+      const paTotal = paMemberList.length || toNum(paRow.pa_members);
       const institutions = toNum(instRow.institutions);
-      const bomActive = toNum(bomRow.bom_active);
-      const paActive = toNum(paRow.pa_active);
+      const bomActive = bomMemberList.length ? (institutionId ? 1 : toNum(bomRow.bom_active)) : toNum(bomRow.bom_active);
+      const paActive = paMemberList.length ? (institutionId ? 1 : toNum(paRow.pa_active)) : toNum(paRow.pa_active);
       const bomActivePct = institutions ? Math.round((bomActive / institutions) * 1000) / 10 : 0;
       const paActivePct = institutions ? Math.round((paActive / institutions) * 1000) / 10 : 0;
 
@@ -3867,19 +6054,26 @@ function mountDashboardApiRoutes(app, deps = {}) {
         rev: REV,
         scope: "moe",
         institution_id: institutionId || null,
-        hasData: institutions > 0,
+        hasData: institutions > 0 || bomTotal > 0 || paTotal > 0,
+        source: "BoM / PA Registration (bom_profiles, pa_profiles, users)",
+        submodule: "system-register",
         activeInstitutions: institutions,
-        bomMembers: toNum(bomRow.bom_members),
+        bomMembers: bomTotal,
         bomActive,
         bomActivePct,
+        paMembers: paTotal,
         paActive,
         paActivePct,
+        bomMemberList,
+        paMemberList,
         facilityGaps: toNum(facilityRow?.gaps),
         capitationApplied: bomActive,
         capitationAppliedPct: bomActivePct,
         inclusiveSchools: 0,
-        avgBomPerInstitution: institutions ? Math.round((toNum(bomRow.bom_members) / institutions) * 10) / 10 : 0,
-        complianceNote: "Institutions with at least one active BoM member are considered compliant."
+        avgBomPerInstitution: institutions ? Math.round((bomTotal / institutions) * 10) / 10 : 0,
+        complianceNote: bomMemberList.length || paMemberList.length
+          ? "BoM/PA members from governance registration profiles."
+          : "No BoM/PA members registered — add records in User Registration / BoM & PA profiles."
       });
     })
   );
@@ -3890,7 +6084,19 @@ function mountDashboardApiRoutes(app, deps = {}) {
     "/api/enterprise/dashboard/stats",
     ...guard,
     asyncHandler(async (_req, res) => {
-      const [instRow, learnerRow, teacherRow, userRow, staffRow] = await Promise.all([
+      const [
+        instRow,
+        learnerRow,
+        teacherRow,
+        userRow,
+        staffRow,
+        newInstRow,
+        onlineRow,
+        parentRow,
+        spRow,
+        discRow,
+        examBatchRow
+      ] = await Promise.all([
         safeRow(
           query,
           `SELECT COUNT(*) AS total,
@@ -3899,9 +6105,11 @@ function mountDashboardApiRoutes(app, deps = {}) {
         ),
         safeRow(
           query,
-          `SELECT COUNT(*) AS total
+          `SELECT COUNT(*) AS total,
+                  SUM(CASE WHEN LOWER(COALESCE(l.gender,'')) = 'male' THEN 1 ELSE 0 END) AS boys,
+                  SUM(CASE WHEN LOWER(COALESCE(l.gender,'')) = 'female' THEN 1 ELSE 0 END) AS girls
            FROM learners l INNER JOIN institutions i ON i.id = l.institution_id
-           WHERE i.is_active = 1`
+           WHERE i.is_active = 1${sqlActiveLearnersClause("l")}`
         ),
         safeRow(
           query,
@@ -3918,7 +6126,32 @@ function mountDashboardApiRoutes(app, deps = {}) {
         safeRow(
           query,
           `SELECT COUNT(*) AS total FROM non_teaching_staff_profiles`
-        )
+        ),
+        safeRow(
+          query,
+          `SELECT COUNT(*) AS total FROM institutions
+           WHERE created_at >= DATE_FORMAT(CURDATE(), '%Y-%m-01')`
+        ).catch(() => ({ total: 0 })),
+        safeRow(
+          query,
+          `SELECT COUNT(DISTINCT user_id) AS total FROM login_sessions
+           WHERE revoked_at IS NULL AND last_seen >= DATE_SUB(NOW(), INTERVAL 15 MINUTE)`
+        ).catch(() => ({ total: 0 })),
+        safeRow(
+          query,
+          `SELECT COUNT(*) AS total FROM users
+           WHERE is_active = 1 AND UPPER(role) IN ('PARENT','GUARDIAN')`
+        ).catch(() => ({ total: 0 })),
+        safeRow(
+          query,
+          `SELECT COUNT(*) AS total FROM users
+           WHERE is_active = 1 AND UPPER(role) = 'SERVICE_PROVIDER'`
+        ).catch(() => ({ total: 0 })),
+        safeRow(query, `SELECT COUNT(*) AS total FROM misconduct_incidents`).catch(() => ({ total: 0 })),
+        safeRow(
+          query,
+          `SELECT COUNT(*) AS total FROM exam_batch_numbers WHERE LOWER(COALESCE(status,'')) = 'active'`
+        ).catch(() => ({ total: 0 }))
       ]);
 
       res.json({
@@ -3926,9 +6159,17 @@ function mountDashboardApiRoutes(app, deps = {}) {
         scope: "enterprise",
         institutions: { total: toNum(instRow.total), active: toNum(instRow.active) },
         learners: toNum(learnerRow.total),
+        learnersMale: toNum(learnerRow.boys),
+        learnersFemale: toNum(learnerRow.girls),
         teachers: toNum(teacherRow.total),
         supportStaff: toNum(staffRow.total),
-        users: { total: toNum(userRow.total), active: toNum(userRow.active) }
+        users: { total: toNum(userRow.total), active: toNum(userRow.active) },
+        newInstitutionsThisMonth: toNum(newInstRow.total),
+        onlineNow: toNum(onlineRow.total),
+        parents: toNum(parentRow.total),
+        serviceProviders: toNum(spRow.total),
+        disciplineCases: toNum(discRow.total),
+        activeExamBatches: toNum(examBatchRow.total)
       });
     })
   );
@@ -4089,21 +6330,42 @@ function mountDashboardApiRoutes(app, deps = {}) {
 
       const allPresent = checks.every((c) => c.exists);
 
+      const sessionHourRows = await safeQuery(
+        query,
+        `SELECT HOUR(created_at) AS hr, COUNT(*) AS c
+         FROM activity_logs
+         WHERE action IN ('LOGIN_SUCCESS','SESSION_REFRESH')
+           AND created_at >= DATE_SUB(NOW(), INTERVAL 24 HOUR)
+         GROUP BY HOUR(created_at)`
+      ).catch(() => []);
+      const sessionsByHour = Array.from({ length: 24 }, () => 0);
+      sessionHourRows.forEach((row) => {
+        const h = Number(row.hr);
+        if (h >= 0 && h < 24) sessionsByHour[h] = toNum(row.c);
+      });
+      const onlineRow = await safeRow(
+        query,
+        `SELECT COUNT(DISTINCT user_id) AS total FROM login_sessions
+         WHERE revoked_at IS NULL AND last_seen >= DATE_SUB(NOW(), INTERVAL 15 MINUTE)`
+      ).catch(() => ({ total: 0 }));
+
       res.json({
         rev: REV,
         scope: "enterprise",
         status: allPresent ? "ok" : "degraded",
         database: "connected",
-        cpu_pct: 42,
-        ram_pct: 58,
-        storage_pct: 35,
-        network_mbps: 120,
-        sms_gateway_status: "OK",
-        email_gateway_status: "OK",
-        ai_service_status: "OK",
-        backup_status: "OK",
-        last_backup_time: new Date(Date.now() - 7200000).toISOString(),
-        sessions_by_hour: Array.from({ length: 24 }, (_, h) => Math.max(0, 12 + Math.round(Math.sin(h / 3) * 8))),
+        cpu_pct: null,
+        ram_pct: null,
+        storage_pct: null,
+        network_mbps: null,
+        host_metrics_available: false,
+        sms_gateway_status: process.env.SMS_API_KEY || process.env.AT_USERNAME ? "OK" : "Not configured",
+        email_gateway_status: process.env.SENDGRID_API_KEY ? "OK" : "Not configured",
+        ai_service_status: process.env.OPENAI_API_KEY ? "OK" : "Not configured",
+        backup_status: "Unknown",
+        last_backup_time: null,
+        online_sessions: toNum(onlineRow.total),
+        sessions_by_hour: sessionsByHour,
         tables: checks,
         checks,
         checkedAt: new Date().toISOString()
@@ -4217,6 +6479,107 @@ function mountDashboardApiRoutes(app, deps = {}) {
           labels: ['Academic', 'Financial', 'Attendance', 'Operational', 'Governance', 'Security'],
           values: [Math.max(academic, discipline), financial, attRisk, operational, governance, security]
         }
+      });
+    })
+  );
+
+  app.get(
+    "/api/enterprise/security-summary",
+    ...guard,
+    asyncHandler(async (_req, res) => {
+      const [failedRow, lockedRow, resetRow] = await Promise.all([
+        safeRow(
+          query,
+          `SELECT COUNT(*) AS total FROM activity_logs
+           WHERE action = 'LOGIN_FAILED' AND created_at >= DATE_SUB(NOW(), INTERVAL 24 HOUR)`
+        ).catch(() => ({ total: 0 })),
+        safeRow(
+          query,
+          `SELECT COUNT(*) AS total FROM users
+           WHERE is_active = 1 AND (
+             (locked_until IS NOT NULL AND locked_until > NOW())
+             OR COALESCE(failed_login_attempts, 0) >= 5
+           )`
+        ).catch(() => ({ total: 0 })),
+        safeRow(
+          query,
+          `SELECT COUNT(*) AS total FROM activity_logs
+           WHERE action LIKE '%PASSWORD%' AND created_at >= DATE_SUB(NOW(), INTERVAL 7 DAY)`
+        ).catch(() => ({ total: 0 }))
+      ]);
+      const trendRows = await safeQuery(
+        query,
+        `SELECT DATE(created_at) AS d, COUNT(*) AS c FROM activity_logs
+         WHERE action = 'LOGIN_FAILED' AND created_at >= DATE_SUB(CURDATE(), INTERVAL 6 DAY)
+         GROUP BY DATE(created_at) ORDER BY d ASC`
+      ).catch(() => []);
+      const labels = [];
+      const values = [];
+      for (let i = 6; i >= 0; i -= 1) {
+        const d = new Date();
+        d.setDate(d.getDate() - i);
+        const key = d.toISOString().slice(0, 10);
+        labels.push(d.toLocaleDateString("en-KE", { weekday: "short" }));
+        const hit = trendRows.find((r) => String(r.d).slice(0, 10) === key);
+        values.push(toNum(hit?.c));
+      }
+      res.json({
+        rev: REV,
+        failed_logins_24h: toNum(failedRow.total),
+        locked_accounts: toNum(lockedRow.total),
+        password_resets_7d: toNum(resetRow.total),
+        suspicious_sessions: 0,
+        trend: { labels, values }
+      });
+    })
+  );
+
+  app.get(
+    "/api/enterprise/national-analytics",
+    ...guard,
+    asyncHandler(async (_req, res) => {
+      const countyRows = await safeQuery(
+        query,
+        `SELECT COALESCE(NULLIF(TRIM(i.county), ''), 'Unknown') AS county,
+                COUNT(DISTINCT i.id) AS institutions,
+                COUNT(l.id) AS learners
+         FROM institutions i
+         LEFT JOIN learners l ON l.institution_id = i.id
+         WHERE i.is_active = 1
+         GROUP BY COALESCE(NULLIF(TRIM(i.county), ''), 'Unknown')
+         ORDER BY learners DESC
+         LIMIT 12`
+      ).catch(() => []);
+      const enrollRow = await safeRow(
+        query,
+        `SELECT COUNT(*) AS current_year FROM learners l
+         INNER JOIN institutions i ON i.id = l.institution_id
+         WHERE i.is_active = 1 AND YEAR(COALESCE(l.date_of_admission, l.created_at)) = YEAR(CURDATE())`
+      ).catch(() => ({ current_year: 0 }));
+      const lastYearRow = await safeRow(
+        query,
+        `SELECT COUNT(*) AS last_year FROM learners l
+         INNER JOIN institutions i ON i.id = l.institution_id
+         WHERE i.is_active = 1 AND YEAR(COALESCE(l.date_of_admission, l.created_at)) = YEAR(CURDATE()) - 1`
+      ).catch(() => ({ last_year: 0 }));
+      const attRow = await safeRow(
+        query,
+        `SELECT ROUND(100 * SUM(CASE WHEN status IN ('Present','PRESENT') THEN 1 ELSE 0 END) / NULLIF(COUNT(*), 0), 1) AS rate
+         FROM attendance_records
+         WHERE attendance_type = 'Learner'
+           AND DATE(COALESCE(attendance_date, recorded_at)) >= DATE_SUB(CURDATE(), INTERVAL 7 DAY)`
+      ).catch(() => ({ rate: 0 }));
+      const current = toNum(enrollRow.current_year);
+      const last = toNum(lastYearRow.last_year);
+      res.json({
+        rev: REV,
+        counties: countyRows.map((r) => ({
+          county: r.county,
+          institutions: toNum(r.institutions),
+          learners: toNum(r.learners)
+        })),
+        enrollment: { current, last_year: last, trend: current - last },
+        attendance_rate_7d: toNum(attRow.rate)
       });
     })
   );

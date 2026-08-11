@@ -66,12 +66,16 @@ function decryptField(value) {
   if (!isEncryptedValue(raw)) return raw;
   const parts = raw.slice(PREFIX.length).split(":");
   if (parts.length !== 3) return raw;
-  const [ivHex, tagHex, dataHex] = parts;
-  const key = resolveEncryptionKey();
-  const decipher = crypto.createDecipheriv(ALGO, key, Buffer.from(ivHex, "hex"));
-  decipher.setAuthTag(Buffer.from(tagHex, "hex"));
-  const decrypted = Buffer.concat([decipher.update(Buffer.from(dataHex, "hex")), decipher.final()]);
-  return decrypted.toString("utf8");
+  try {
+    const [ivHex, tagHex, dataHex] = parts;
+    const key = resolveEncryptionKey();
+    const decipher = crypto.createDecipheriv(ALGO, key, Buffer.from(ivHex, "hex"));
+    decipher.setAuthTag(Buffer.from(tagHex, "hex"));
+    const decrypted = Buffer.concat([decipher.update(Buffer.from(dataHex, "hex")), decipher.final()]);
+    return decrypted.toString("utf8");
+  } catch (_) {
+    return "";
+  }
 }
 
 function encryptObjectFields(obj, entityType = "learner") {

@@ -341,6 +341,22 @@
     return document.body.classList.contains("imis-theme-light");
   }
 
+  function mixWith(hex, amount, target = "#ffffff") {
+    const parse = (color) => {
+      const raw = String(color || "").trim();
+      const m = raw.match(/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i);
+      if (!m) return [15, 56, 96];
+      return [parseInt(m[1], 16), parseInt(m[2], 16), parseInt(m[3], 16)];
+    };
+    const a = parse(hex);
+    const b = parse(target);
+    const t = Math.min(Math.max(Number(amount) || 0, 0), 1);
+    const mix = (i) => Math.round(a[i] + (b[i] - a[i]) * t);
+    return `#${mix(0).toString(16).padStart(2, "0")}${mix(1).toString(16).padStart(2, "0")}${mix(2)
+      .toString(16)
+      .padStart(2, "0")}`;
+  }
+
   function applySectionPaletteVars(palette) {
     const p = palette || SECTION_PALETTES[paletteIndex] || SECTION_PALETTES[0];
     const root = document.documentElement;
@@ -359,11 +375,30 @@
     const headerAccent = sections.enterprise || sections.institution || BASE_ACCENTS.enterprise;
     const sidebarAccent = sections.institution || sections.hr || BASE_ACCENTS.institution;
     const pillAccent = sections.finance || sections.teacher || BASE_ACCENTS.finance;
+    const systemHeader = mixWith(sidebarAccent, 0.08, "#0a2645");
+    const systemHeaderEnd = mixWith(sidebarAccent, 0.22, "#0f3860");
+    const systemSidebar = mixWith(sidebarAccent, 0.12, "#0d1b2e");
+    const systemMainBg = isLightTheme() ? mixWith(headerAccent, 0.94, "#f8fafc") : "#0a1020";
     root.style.setProperty("--imis-header-accent", headerAccent);
     root.style.setProperty("--imis-sidebar-accent", sidebarAccent);
     root.style.setProperty("--imis-toolbar-pill-accent", pillAccent);
+    root.style.setProperty("--imis-system-accent", headerAccent);
+    root.style.setProperty("--imis-system-header", systemHeader);
+    root.style.setProperty("--imis-system-header-end", systemHeaderEnd);
+    root.style.setProperty("--imis-system-sidebar", systemSidebar);
+    root.style.setProperty("--imis-system-main-bg", systemMainBg);
+    root.style.setProperty("--imis-gold", headerAccent);
+    root.style.setProperty("--imis-gold-border", mixWith(headerAccent, 0.35, "#ffffff"));
+    root.style.setProperty("--imis-gold-soft", mixWith(headerAccent, 0.12, "#ffffff"));
+    root.style.setProperty("--imis-gold-light", mixWith(headerAccent, 0.25, "#ffffff"));
+    root.style.setProperty("--imis-gold-dim", mixWith(headerAccent, 0.08, "#ffffff"));
+    root.style.setProperty("--imis-module-accent", sidebarAccent);
+    root.style.setProperty("--imis-module-accent-soft", mixWith(sidebarAccent, 0.14, "#ffffff"));
+    root.style.setProperty("--accent-500", headerAccent);
     root.style.setProperty("--imis-palette-label", `"${p.label}"`);
     document.body.dataset.imisPaletteLabel = p.label;
+    document.body.classList.add("imis-full-system-theme");
+    document.body.classList.add("imis-section-palette-active");
     return p;
   }
 
@@ -408,6 +443,9 @@
     document.documentElement.style.setProperty("--imis-dash-accent", accent);
     document.documentElement.style.setProperty("--accent-500", accent);
     document.body.classList.add("imis-section-palette-active");
+    const moduleId = global.currentModule || "dashboard-institution";
+    const scope = global.currentDashboardScope || global.portalContext?.scope || "institution";
+    applyDashboardTheme(moduleId, scope);
     updatePaletteButton(palette);
     updateThemeToggleButton(palette);
     return palette;
@@ -460,6 +498,9 @@
       }
       onThemeChanged("dark");
     }
+    const moduleId = global.currentModule || "dashboard-institution";
+    const scope = global.currentDashboardScope || global.portalContext?.scope || "institution";
+    syncAccent(moduleId, scope);
     return cycleIdx;
   }
 
@@ -499,7 +540,7 @@
 
   function onThemeChanged(theme) {
     const light = theme !== "dark";
-    document.body.classList.toggle("imis-section-palette-active", true);
+    document.body.classList.add("imis-section-palette-active", "imis-full-system-theme");
     if (!light) {
       const systemIdx = SECTION_PALETTES.findIndex((p) => p.system);
       if (systemIdx >= 0) {
@@ -517,6 +558,7 @@
   function init() {
     paletteIndex = loadPaletteIndex();
     applySectionPaletteVars(SECTION_PALETTES[paletteIndex]);
+    document.body.classList.add("imis-section-palette-active");
     bindPaletteCycle();
     if (document.body.classList.contains("imis-theme-dark")) {
       onThemeChanged("dark");

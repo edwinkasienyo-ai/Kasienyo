@@ -15,9 +15,9 @@ function normalizeRole(value) {
   const roleAliases = {
     SUPER_SYSTEM_DEVELOPER: ROLES.SUPER_SYSTEM_DEVELOPER,
     SUPER_SYSTEMDEVELOPER: ROLES.SUPER_SYSTEM_DEVELOPER,
-    SYSTEM_DEVELOPER: ROLES.SUPER_SYSTEM_DEVELOPER,
-    SYTEM_DEVELOPER: ROLES.SUPER_SYSTEM_DEVELOPER,
-    SYSTEMDEVELOPER: ROLES.SUPER_SYSTEM_DEVELOPER,
+    SYSTEM_DEVELOPER: ROLES.SYSTEM_DEVELOPER,
+    SYTEM_DEVELOPER: ROLES.SYSTEM_DEVELOPER,
+    SYSTEMDEVELOPER: ROLES.SYSTEM_DEVELOPER,
     HOI2: ROLES.HEAD_OF_INSTITUTION_2,
     HOI_2: ROLES.HEAD_OF_INSTITUTION_2,
     PRINCIPAL_HOI2: ROLES.HEAD_OF_INSTITUTION_2,
@@ -61,14 +61,11 @@ function isPrimarySuperSystemDeveloperUser(user = {}) {
     return false;
   }
   const roleKey = normalizeRole(user.role);
-  return roleKey === ROLES.SUPER_SYSTEM_DEVELOPER || roleKey === ROLES.SYSTEM_DEVELOPER;
+  return roleKey === ROLES.SUPER_SYSTEM_DEVELOPER;
 }
 
 function isRegisteredSuperSystemDeveloperUser(user = {}) {
-  const username = cleanValue(user.username || "");
-  if (!username || username !== "952252") return false;
-  const roleKey = normalizeRole(user.role);
-  return roleKey === ROLES.SUPER_SYSTEM_DEVELOPER || roleKey === ROLES.SYSTEM_DEVELOPER;
+  return normalizeRole(user.role) === ROLES.SUPER_SYSTEM_DEVELOPER;
 }
 
 function isSuperSystemDeveloperUsername(value) {
@@ -106,16 +103,7 @@ function resolveEffectiveAuthContext(user = {}) {
     };
   }
   const isPrimary = isPrimarySuperSystemDeveloperUser(user);
-  const isKnownSuperUsername = Boolean(
-    username
-    && isSuperSystemDeveloperUsername(username)
-    && (isSuperSystemDeveloperRole(roleFromSource) || isAnySystemDeveloperRole(roleFromSource))
-  );
-  const forceSuper =
-    isRegisteredSuperSystemDeveloperUser(user)
-    || (isPrimary && isSuperSystemDeveloperRole(roleFromSource))
-    || isKnownSuperUsername;
-  const role = forceSuper ? ROLES.SUPER_SYSTEM_DEVELOPER : roleFromSource;
+  const role = isSuperSystemDeveloperRole(roleFromSource) ? ROLES.SUPER_SYSTEM_DEVELOPER : roleFromSource;
   const isSuper = role === ROLES.SUPER_SYSTEM_DEVELOPER;
   return {
     role,

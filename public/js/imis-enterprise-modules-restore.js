@@ -20,7 +20,6 @@
   const EXTRA_PARENTS = [
     { id: "learner-attendance-management", label: "Learner Attendance & Daily Register", group: "Attendance" },
     { id: "staff-workforce-management", label: "Staff Attendance & Workforce Management", group: "Attendance" },
-    { id: "assignments-hub", label: "Assignments & Learning Resources", group: "Examinations & Academic" },
     { id: "vacancies-hub", label: "HR Vacancies", group: "HR" },
     { id: "hr-staff-hub", label: "HR Staff Hub", group: "HR" },
     { id: "leave-recovery-hub", label: "Leave & Time Off Management", group: "HR" },
@@ -30,10 +29,7 @@
     { id: "hostel-management", label: "Hostel Management", group: "Library · ICT · Boarding · Transport" },
     { id: "transport-management", label: "Transport Management", group: "Library · ICT · Boarding · Transport" },
     { id: "procurement-hub", label: "Procurement Hub", group: "Finance" },
-    { id: "stores-inventory-management", label: "Stores & Inventory Management", group: "Finance" },
     { id: "parent-management", label: "Parent Management", group: "Admissions & Learners" },
-    { id: "reporting-centre", label: "Reporting Centre", group: "Registers & Reports", roles: ["SUPER_SYSTEM_DEVELOPER"] },
-    { id: "event-management", label: "Event Management", group: "Communication" },
     { id: "content-management", label: "Circulars & School Rules", group: "Settings & Governance" },
     { id: "system-config", label: "System Configuration", group: "Settings & Governance", roles: ["SUPER_SYSTEM_DEVELOPER", "SYSTEM_DEVELOPER"] }
   ];
@@ -43,11 +39,18 @@
     if (!existingParentIds.has(item.id)) ENTERPRISE_PARENT_MODULES.push(item);
   });
 
-  const REMOVED_PARENT_MODULE_IDS = new Set(["attendance-ecosystem", "staff-daily-register"]);
+  const REMOVED_PARENT_MODULE_IDS = new Set([
+    "attendance-ecosystem",
+    "staff-daily-register",
+    "event-management",
+    "assignments-hub",
+    "misconduct-track",
+    "reporting-centre",
+    "stores-inventory-management"
+  ]);
   for (let i = ENTERPRISE_PARENT_MODULES.length - 1; i >= 0; i -= 1) {
     if (REMOVED_PARENT_MODULE_IDS.has(ENTERPRISE_PARENT_MODULES[i].id)) ENTERPRISE_PARENT_MODULES.splice(i, 1);
   }
-  delete SIDEBAR_SUBMODULES["attendance-ecosystem"];
   delete SIDEBAR_SUBMODULES["staff-daily-register"];
 
   const MODULE_LABEL_UPDATES = {
@@ -59,14 +62,11 @@
     "hr-staff-hub": { group: "HR" },
     "leave-recovery-hub": { group: "HR" },
     "procurement-hub": { group: "Finance" },
-    "stores-inventory-management": { group: "Finance" },
     "library-management": { group: "Library · ICT · Boarding · Transport" },
     "laboratory-management": { group: "Library · ICT · Boarding · Transport" },
     "ict-management": { group: "Library · ICT · Boarding · Transport" },
     "hostel-management": { group: "Library · ICT · Boarding · Transport" },
     "transport-management": { group: "Library · ICT · Boarding · Transport" },
-    "reporting-centre": { group: "Registers & Reports" },
-    "event-management": { group: "Communication" },
     "content-management": { group: "Settings & Governance", label: "Circulars & School Rules" },
     "system-config": { group: "Settings & Governance" }
   };
@@ -105,7 +105,7 @@
       ["swm-devices", "Device Monitoring Centre", "devices"],
       ["swm-audit", "Attendance Audit Centre", "audit"]
     ]),
-    "assignments-hub": sub("assignments-hub", "assignmentsFocus", [
+    "assignments-hub": sub("assessment-academic", "assignmentsFocus", [
       ["assignments-weekend", "Weekend Assignments", "weekend"],
       ["assignments-mid-term", "Mid-Term Break Assignments", "mid-term"],
       ["assignments-holiday", "End-Term Holiday Assignments", "holiday"],
@@ -114,7 +114,11 @@
       ["assignments-notes", "Learning Notes Centre", "notes"],
       ["assignments-templates", "Assignment Templates", "templates"],
       ["assignments-audit", "Assignment Audit Trail", "audit"]
-    ]),
+    ]).map((row) => ({
+      ...row,
+      targetModule: "assessment-academic",
+      options: { tab: "assignments-learning", assignmentsFocus: row.options.assignmentsFocus }
+    })),
     "vacancies-hub": sub("vacancies-hub", "vacanciesFocus", [
       ["vac-dashboard", "Vacancies Dashboard", "dashboard"],
       ["vac-declare", "Declaring Vacancies", "declare"],
@@ -212,33 +216,10 @@
       ["proc-delivery-tracking", "Delivery Tracking", "delivery-tracking"],
       ["proc-payments", "Payments", "payments"]
     ]),
-    "stores-inventory-management": sub("stores-inventory-management", "storesFocus", [
-      ["stores-store-register", "Store Register", "store-register"],
-      ["stores-stock-in", "Stock In", "stock-in"],
-      ["stores-stock-out", "Stock Out", "stock-out"],
-      ["stores-transfer", "Stock Transfer", "transfer"],
-      ["stores-adjustment", "Stock Adjustment", "adjustment"],
-      ["stores-disposal", "Stock Disposal", "disposal"]
-    ]),
     "parent-management": sub("parent-management", "parentFocus", [
       ["parent-communication", "Parent Communication", "communication"],
       ["parent-meetings", "Parent Meetings", "meetings"],
       ["parent-engagement", "Parent Engagement", "engagement"]
-    ]),
-    "reporting-centre": sub("reporting-centre", "reportFocus", [
-      ["report-academic", "Academic Reports", "academic"],
-      ["report-attendance", "Attendance Reports", "attendance"],
-      ["report-financial", "Financial Reports", "financial"],
-      ["report-hr", "HR Reports", "hr"],
-      ["report-security", "Security Reports", "security"],
-      ["report-executive", "Executive Reports", "executive"]
-    ]),
-    "event-management": sub("event-management", "eventFocus", [
-      ["event-meetings", "Meetings", "meetings"],
-      ["event-sports", "Sports Events", "sports"],
-      ["event-prize-giving", "Prize Giving", "prize-giving"],
-      ["event-trips", "Educational Trips", "trips"],
-      ["event-functions", "Functions", "functions"]
     ]),
     "hr-staff-hub": sub("hr-staff-hub", "hrStaffFocus", [
       ["hr-staff-dashboard", "HR Staff Dashboard", "dashboard"],
@@ -281,6 +262,11 @@
       });
     }
   });
+
+  if (Array.isArray(EXTRA_SUBS["assignments-hub"])) {
+    delete SIDEBAR_SUBMODULES["assignments-hub"];
+  }
+  SIDEBAR_SUBMODULES["assessment-academic"] = [];
 
   delete SIDEBAR_SUBMODULES["library-hostel-transport"];
 
@@ -344,11 +330,11 @@
 
   if (Array.isArray(SIDEBAR_SUBMODULES["communication-announcements"])) {
     const commExtras = [
-      { id: "comms-center-sub", label: "Communication Center", targetModule: "comms-center" },
-      { id: "comm-sms-centre", label: "SMS Centre", targetModule: "communication-messages", options: { commFocus: "sms" } },
-      { id: "comm-email-centre", label: "Email Centre", targetModule: "communication-messages", options: { commFocus: "email" } },
+      { id: "enterprise-communication-sub", label: "Institution Broadcast (SSD→HOI)", targetModule: "enterprise-communication", roles: ["SUPER_SYSTEM_DEVELOPER", "SYSTEM_DEVELOPER"] },
+      { id: "comm-sms-centre", label: "SMS Centre", targetModule: "comms-center", options: { commFocus: "sms" } },
+      { id: "comm-email-centre", label: "Email Centre", targetModule: "comms-center", options: { commFocus: "email" } },
       { id: "comm-circulars", label: "Circulars", targetModule: "communication-announcements", options: { commFocus: "circulars" } },
-      { id: "comm-messaging", label: "Messaging Hub", targetModule: "communication-messages", options: { commFocus: "messaging" } }
+      { id: "comm-messaging", label: "Messaging Hub", targetModule: "comms-center", options: { commFocus: "messaging" } }
     ];
     const seen = new Set(SIDEBAR_SUBMODULES["communication-announcements"].map((r) => r.id));
     commExtras.forEach((row) => {
@@ -415,7 +401,7 @@
     const keyMap = {
       "learner-attendance-management": "attendance",
       "staff-workforce-management": "attendance",
-      "assignments-hub": "cbc-curriculum-editor",
+      "assignments-hub": "assessment-academic",
       "vacancies-hub": "hr-recruitment",
       "hr-staff-hub": "hr-leave",
       "leave-recovery-hub": "hr-leave",
@@ -425,10 +411,7 @@
       "hostel-management": "learner-materials",
       "transport-management": "learner-materials",
       "procurement-hub": "finance-procurement",
-      "stores-inventory-management": "finance-procurement",
       "parent-management": "admission",
-      "reporting-centre": "registers-records",
-      "event-management": "communication-announcements",
       "content-management": "laws",
       "gov-circulars": "laws"
     };
@@ -449,10 +432,7 @@
       "hostel-management": "Hostel beds, check-in, welfare, discipline, visitors, and reports.",
       "transport-management": "Routes, buses, drivers, fuel, vehicle tracking, and analytics.",
       "procurement-hub": "Procurement planning, tenders, suppliers, purchase orders, GRN, and audit.",
-      "stores-inventory-management": "Store register, stock in/out, transfers, adjustments, and disposal.",
       "parent-management": "Parent communication, meetings, and engagement with guardians.",
-      "reporting-centre": "Academic, attendance, financial, HR, security, and executive reports.",
-      "event-management": "Meetings, sports, prize giving, trips, and school functions.",
       "content-management": "Circulars, school rules, and curriculum content management."
     });
   }
@@ -460,7 +440,7 @@
   const HUB_ROUTES = [
     ["management-staff-service", () => global.renderUsersProfileHub],
     ["vacancies-hub", () => global.IMIS_VACANCIES_HUB?.renderVacanciesHub],
-    ["assignments-hub", () => global.IMIS_ASSIGNMENTS_HUB?.renderAssignmentsHub],
+    ["assignments-hub", () => (opts) => global.renderAssessmentAcademic?.({ ...opts, tab: "assignments-learning", assignmentsFocus: opts?.assignmentsFocus || opts?.focus })],
     ["learner-attendance-management", () => global.IMIS_LEARNER_ATTENDANCE_HUB?.renderLearnerAttendanceHub],
     ["staff-workforce-management", () => global.IMIS_STAFF_WORKFORCE_HUB?.renderStaffWorkforceHub],
     ["library-management", () => global.IMIS_LIBRARY_HUB?.renderLibraryHub],
@@ -475,9 +455,6 @@
 
   const GAP_HUB_CONFIG = {
     "parent-management": { focusKey: "parentFocus", defaultFocus: "communication", title: "Parent Management", subIdPrefix: "parent" },
-    "reporting-centre": { focusKey: "reportFocus", defaultFocus: "academic", title: "Reporting Centre", subIdPrefix: "report" },
-    "event-management": { focusKey: "eventFocus", defaultFocus: "meetings", title: "Event Management", subIdPrefix: "event" },
-    "stores-inventory-management": { focusKey: "storesFocus", defaultFocus: "store-register", title: "Stores & Inventory Management", subIdPrefix: "stores" },
     "hr-staff-hub": { focusKey: "hrStaffFocus", defaultFocus: "dashboard", title: "HR Staff Hub", subIdPrefix: "hr-staff",
       submodules: {
         "staff-appraisal": { title: "Staff Appraisal", subtitle: "Appraisal cycles, due dates, scores — feeds HR dashboard widgets." }

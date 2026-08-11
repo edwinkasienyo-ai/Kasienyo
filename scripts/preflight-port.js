@@ -4,6 +4,7 @@
  * Quick bind test for IMIS listen port (Windows EACCES on reserved ranges e.g. 5002).
  * Does not start the full server — only checks Node can listen once.
  */
+require("dotenv").config();
 const net = require("net");
 
 const host = String(process.env.HOST || process.env.LISTEN_HOST || "0.0.0.0").trim() || "0.0.0.0";
@@ -42,14 +43,22 @@ function tryListen(port) {
     if (!allowFallback) {
       console.error(
         `\n[preflight] Cannot bind ${host}:${port} — ${result.code || "error"}: ${result.message || ""}\n` +
-          `  Windows often blocks 5002 (Hyper-V/WSL). In .env set:\n` +
-          `    PORT=5080\n` +
-          `    IIMS_PORT_FALLBACK=1\n` +
-          `  Then: npm start\n`
+          (result.code === "EACCES"
+            ? `  Windows reserved or blocked this port (common for 5080–5100 with Hyper-V/WSL).\n` +
+              `  In .env set a free port, e.g.:\n` +
+              `    PORT=8080\n` +
+              `  Then: npm start\n`
+            : `  Windows often blocks 5002 (Hyper-V/WSL). In .env set:\n` +
+              `    PORT=8080\n` +
+              `    IIMS_PORT_FALLBACK=1\n` +
+              `  Then: npm start\n`)
       );
       process.exit(1);
     }
   }
-  console.error(`[preflight] No free port in range ${startPort}-${startPort + maxAttempts - 1}`);
+  console.error(
+    `[preflight] No free port in range ${startPort}-${startPort + maxAttempts - 1}` +
+      ` (often EACCES — Windows reserved 5080–5100). Set PORT=8080 in .env and npm start again.`
+  );
   process.exit(1);
 })();

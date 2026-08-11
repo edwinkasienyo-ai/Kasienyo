@@ -6,6 +6,7 @@ const auditLedger = require("./securityAuditLedgerService");
 const sessionService = require("./securitySessionService");
 const systemSecurityStateService = require("./systemSecurityStateService");
 const threatMonitorService = require("./threatMonitorService");
+const { listAttemptsByIncident, ensureLoginAttemptsTable } = require("./loginAttemptLogger");
 const { dispatchSecurityAlert } = require("./securityAlertService");
 const forensicService = require("./securityForensicService");
 
@@ -166,21 +167,29 @@ async function buildThreatFeedFromDb() {
   try {
     const incidents = await threatMonitorService.listThreats({ status: "OPEN", limit: 30 });
     incidents.forEach((t) => {
+      const details = t.details_json || {};
       items.push({
         id: t.incident_code || `inc-${t.id}`,
+        incident_id: t.incident_code || details.incident_id || null,
         type: t.incident_type || t.title,
         severity: String(t.severity || "MEDIUM").toUpperCase(),
         message: t.title || t.description,
-        ip: t.details_json?.ip || "",
+        description: t.description || "",
+        ip: details.top_ips?.[0] || details.ip || "",
+        top_ips: details.top_ips || [],
+        top_usernames: details.top_usernames || [],
+        attempt_count: details.count || null,
         timestamp: t.detected_at || t.created_at,
         status: t.status,
-        source: "threat_monitor"
+        source: "threat_monitor",
+        expandable: true
       });
     });
   } catch (_) {
     /* optional */
   }
   try {
+    await ensureLoginAttemptsTable().catch(() => {});
     const fails = await query(
       `SELECT JSON_UNQUOTE(JSON_EXTRACT(details_json, '$.ip_address')) AS ip_address,
               COUNT(*) AS n, MAX(created_at) AS last_at
@@ -193,12 +202,14 @@ async function buildThreatFeedFromDb() {
     fails.forEach((f) => {
       items.push({
         id: `fail-${f.ip_address}`,
+        incident_id: null,
         type: "FAILED_LOGIN",
         severity: f.n >= 5 ? "HIGH" : "LOW",
         message: `Failed login ×${f.n}`,
         ip: f.ip_address,
         timestamp: f.last_at,
-        source: "activity_logs"
+        source: "activity_logs",
+        expandable: false
       });
     });
   } catch (_) {
@@ -206,6 +217,13 @@ async function buildThreatFeedFromDb() {
   }
   items.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
   return items.slice(0, 50);
+}
+
+async function getThreatAttempts(incidentId) {
+  if (!incidentId) return [];
+  const fromIncidents = await listAttemptsByIncident(incidentId, { limit: 200 });
+  if (fromIncidents.length) return fromIncidents;
+  return listAttemptsByIncident(String(incidentId).replace(/^inc-/, ""), { limit: 200 });
 }
 
 function computeThreatScore(threats = []) {
@@ -234,6 +252,7 @@ module.exports = {
   listBlockedIps,
   getThreatFeed,
   buildThreatFeedFromDb,
+  getThreatAttempts,
   computeThreatScore,
   getSystemStatus,
   pushThreat

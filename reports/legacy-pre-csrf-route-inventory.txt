@@ -1,0 +1,282 @@
+Total route registrations: 267
+
+=== EXAM (57) ===
+ 9075  GET     /api/cbc/curriculum
+ 9093  GET     /api/cbc/curriculum/:id(\\d+)
+ 9111  POST    /api/cbc/curriculum
+ 9150  PUT     /api/cbc/curriculum/:id(\\d+)
+ 9189  DELETE  /api/cbc/curriculum/:id(\\d+)
+ 9225  POST    /api/cbc/curriculum/ai-suggest-structure
+ 9260  POST    /api/cbc/curriculum/ai-suggest-strands
+ 9295  POST    /api/cbc/curriculum/ai-suggest-substrands
+ 9330  POST    /api/cbc/curriculum/ai-generate-notes
+ 9473  GET     /api/cbc/curriculum/materials
+ 9524  POST    /api/cbc/curriculum/materials/upload
+ 9584  PATCH   /api/cbc/curriculum/materials/:id(\\d+)
+ 9608  DELETE  /api/cbc/curriculum/materials/:id(\\d+)
+ 9644  POST    /api/cbc/curriculum/bulk-generate
+ 9914  GET     /api/cbc/curriculum/structure-mappings/template
+ 9994  GET     /api/cbc/curriculum/structure-mappings/template-doc
+10023  POST    /api/cbc/curriculum/structure-mappings/import
+10165  POST    /api/cbc/curriculum/structure-mappings
+10200  GET     /api/cbc/curriculum/structure-mappings
+10235  PATCH   /api/cbc/curriculum/structure-mappings/:id(\\d+)
+10261  GET     /api/cbc/kicd/catalog
+10281  POST    /api/cbc/kicd/import
+10483  POST    /api/cbc/curriculum/pretechnical-seed
+10677  POST    /api/cbc/local-curriculum/import
+10894  GET     /api/cbc/kicd/export/csv
+10948  GET     /api/cbc/kicd/export/excel
+13836  GET     /api/academic/question-bank
+13901  POST    /api/academic/question-bank
+13991  PATCH   /api/academic/question-bank/:id
+14068  POST    /api/academic/exams/auto-generate
+15264  GET     /api/academic/performance/class-summary
+15284  GET     /api/academic/performance/positions
+15378  POST    /api/academic/exams/allocate-serials
+15567  POST    /api/academic/exams/resolve-serial
+15655  POST    /api/academic/exams/serials/qr.png
+15682  GET     /api/academic/results/ranked
+15717  GET     /api/academic/assessment-report/:learnerId
+15835  GET     /api/examinations/analytics/overview
+15900  POST    /api/examinations/ai-copilot/recommendations
+15991  GET     /api/examinations/gradebook/overview
+16114  GET     /api/examinations/assessment-tracking/overview
+16216  GET     /api/examinations/portals/overview
+16290  GET     /api/examinations/compliance/overview
+16378  GET     /api/examinations/lifecycle/timeline
+16542  GET     /api/examinations/templates
+16560  POST    /api/examinations/templates
+16597  PUT     /api/examinations/templates/:id(\\d+)
+16636  DELETE  /api/examinations/templates/:id(\\d+)
+16656  POST    /api/examinations/templates/:id(\\d+)/clone
+16692  GET     /api/examinations/archives
+16713  POST    /api/examinations/archives
+16744  PATCH   /api/examinations/archives/:id(\\d+)
+16781  GET     /api/examinations/settings
+16800  PUT     /api/examinations/settings
+17752  GET     /api/ai/queue/stats
+17921  GET     /api/ai/settings
+17936  PUT     /api/ai/settings
+
+=== FINANCE (5) ===
+ 4524  POST    /api/finance/session-sync
+ 7027  POST    /api/finance/payroll/auto-generate
+ 7106  POST    /api/finance/salary-advances/auto-process
+16996  GET     /api/finance/fee-status
+17045  GET     /api/finance/procurement/:id/qr.png
+
+=== ATTENDANCE (4) ===
+14550  POST    /api/attendance/auto-class-register
+15127  GET     /api/attendance/participants
+15170  GET     /api/attendance/register
+15215  GET     /api/attendance/register/export/:format
+
+=== STAFF (16) ===
+ 5946  GET     /api/staff/teacher-timetable
+ 5978  POST    /api/staff/teacher-timetable/generate
+ 6071  DELETE  /api/staff/teacher-timetable/:id
+ 6100  GET     /api/staff/timetable-settings
+ 6133  PUT     /api/staff/timetable-settings
+ 6174  GET     /api/staff/lesson-allocation
+ 6192  GET     /api/staff/lesson-allocation/mine
+ 6360  POST    /api/staff/lesson-allocation
+ 6431  DELETE  /api/staff/lesson-allocation
+ 6478  POST    /api/staff/teacher-timetable/ai-auto-generate
+ 6613  GET     /api/staff/learner-discipline
+ 6631  POST    /api/staff/learner-discipline
+ 6665  DELETE  /api/staff/learner-discipline/:id
+16922  GET     /api/hr/institutional-letters
+16955  POST    /api/hr/institutional-letters
+17168  PUT     /api/hr/leave-requests/:id/decide
+
+=== LEARNERS (13) ===
+12433  POST    /api/admission/learners/bulk-import
+14593  GET     /api/admission/online-requests
+14632  GET     /api/admission/online-requests/:id
+14678  PATCH   /api/admission/online-requests/:id
+14783  GET     /api/admission/learners/register-header-meta
+14819  GET     /api/admission/learners/next-admission-number
+14853  GET     /api/admission/learners/preview-personal-number
+14878  GET     /api/admission/learners/next-learner-code
+14909  POST    /api/admission/learners/next-admission-number
+14948  GET     /api/admission/learners/:id/admission-form
+15034  GET     /api/admission/learners/:id/admission-letter
+16880  GET     /api/learner/materials
+16905  GET     /api/learner/marks
+
+=== INSTITUTION (32) ===
+ 2234  POST    /api/public/register-institution
+ 2241  POST    /api/public/register-user
+ 2248  GET     /api/public/institutions
+ 2255  GET     /api/public/institutions/:id/agreement.pdf
+ 2261  POST    /api/public/institutions/:id/agreement/send
+ 2841  POST    /api/public/hoi-unblock/send-otp
+ 2906  POST    /api/public/hoi-unblock
+ 2982  POST    /api/public/institutions/register
+ 2989  POST    /api/public/users/register
+ 3133  GET     /api/portal/current
+ 3322  POST    /api/portal/switch-institution
+ 3434  POST    /api/institutions/preview-code
+ 3468  POST    /api/institutions
+ 3711  GET     /api/institutions/:id/agreement.pdf
+ 3738  POST    /api/institutions/:id/agreement/send
+ 5405  GET     /api/institutions/streams
+ 5455  POST    /api/institutions/streams
+ 5481  DELETE  /api/institutions/streams/:id
+ 5515  PATCH   /api/institutions/streams/:id
+ 5554  POST    /api/institutions/streams/bulk
+ 5600  POST    /api/institutions/streams/sync-from-learners
+ 5808  GET     /api/institutions/letterhead
+ 5855  PATCH   /api/institutions/letterhead
+ 6681  GET     /api/institutions/:id/agreement-template
+ 6699  PUT     /api/institutions/:id/agreement-template
+ 6727  DELETE  /api/institutions/:id/agreement-template
+ 6750  PATCH   /api/institutions/:id/status
+ 7817  GET     /api/institutions/documents
+17099  GET     /api/institutional-registers/types
+17107  GET     /api/institutional-registers
+17123  POST    /api/institutional-registers
+17151  DELETE  /api/institutional-registers/:id
+
+=== MISC (140) ===
+    1  GET     /api/public/registration/meta
+    8  GET     /api/public/auth-config
+   23  POST    /api/otp/send
+   35  POST    /api/otp/verify
+   45  POST    /api/otp/resend
+   57  POST    /api/otp/invalidate
+   66  GET     /api/otp/audit
+ 1001  GET     /api/build-info
+ 1003  GET     /api/building-info
+ 1004  GET     /api/lan-access
+ 1008  GET     /api/meta
+ 1080  POST    /api/dashboard/assistant
+ 1170  GET     /api/health/live
+ 1174  GET     /api/health
+ 1223  GET     /api/system/host-lan-url
+ 1245  GET     /api/health/messaging
+ 1260  POST    /api/auth/login
+ 1730  POST    /api/auth/verify-otp
+ 1839  GET     /api/auth/me
+ 1932  POST    /api/auth/change-required-password
+ 2025  POST    /api/auth/logout
+ 2042  POST    /api/auth/rotate-token
+ 2093  PATCH   /api/users/:id/force-reset-password
+ 2155  PATCH   /api/system-developer/credentials
+ 2270  GET     /api/public/online-admission/institutions-summary
+ 2322  POST    /api/public/online-admission-requests
+ 2499  POST    /api/public/online-admission/lookup-status
+ 2572  POST    /api/public/forgot-username
+ 2579  POST    /api/public/forgot-password
+ 2996  POST    /api/auth/logout
+ 3013  POST    /api/public/recovery/username
+ 3054  POST    /api/public/recovery/password
+ 3207  GET     /api/system-developer/assigned-institutions
+ 3217  GET     /api/system-developer/institution-assignments
+ 3238  POST    /api/system-developer/institution-assignments
+ 3302  DELETE  /api/system-developer/institution-assignments/:id
+ 3364  GET     /api/users/registrar-options
+ 3777  POST    /api/uploads
+ 3795  GET     /api/public/branding/hero-image
+ 3816  GET     /api/public/profile/by-username
+ 3844  POST    /api/system/branding/hero-image
+ 3880  GET     /api/dashboard/summary
+ 4387  GET     /api/dashboard/pending-alerts
+ 4431  GET     /api/notifications/centre
+ 4597  GET     /api/search/global
+ 4991  POST    /api/search/export/pdf
+ 5023  GET     /api/users
+ 5079  POST    /api/users
+ 5289  POST    /api/management/staff-portal-account
+ 5536  GET     /api/templates/institution-streams.csv
+ 5664  GET     /api/templates/admission-bio-data.csv
+ 5686  GET     /api/public/online-admission/learning-areas
+ 5718  GET     /api/templates/staff-profiles.csv
+ 5742  GET     /api/templates/lesson-plan.csv
+ 5764  GET     /api/templates/scheme-of-work.csv
+ 5786  GET     /api/templates/record-of-work.csv
+ 6803  PATCH   /api/users/:id/status
+ 6836  PATCH   /api/users/:id/password
+ 6915  DELETE  /api/users/:id
+ 7178  POST    /api/users/module-access
+ 7239  POST    /api/users/module-access/bulk
+ 7296  GET     /api/system/module-access/overrides
+ 7336  GET     /api/system/audit-logs
+ 7516  GET     /api/system/performance
+ 7596  POST    /api/system/staff-profiles/sync-from-registry
+ 7616  GET     /api/system/registry
+ 7693  GET     /api/system/institution-documents/institutions
+ 7709  GET     /api/system/institution-documents
+ 7742  POST    /api/system/institution-documents
+ 7786  DELETE  /api/system/institution-documents/:id
+ 7842  GET     /api/system/registry/institutions/:id/view
+ 7889  PATCH   /api/system/registry/institutions/:id
+ 8028  PATCH   /api/system/registry/institutions/:id/status
+ 8086  DELETE  /api/system/registry/institutions/:id
+ 8187  GET     /api/system/registry/users/:id/view
+ 8216  PATCH   /api/system/registry/users/:id
+ 8362  PATCH   /api/system/registry/users/:id/status
+ 8427  GET     /api/system/recycle-bin
+ 8521  POST    /api/system/recycle-bin/:id/restore
+ 8631  DELETE  /api/system/recycle-bin/:id
+ 8826  GET     /api/system/ops/overview
+ 8861  POST    /api/system/ops/snapshots
+ 8905  GET     /api/system/security/incidents
+ 8951  POST    /api/system/security/incidents
+ 9006  PATCH   /api/system/security/incidents/:id(\\d+)
+10995  POST    /api/profile/change-credentials
+11068  GET     /api/profile
+11095  POST    /api/profile/request-update-otp
+11169  POST    /api/profile/update
+12571  POST    /api/management/teacher-resources/auto-generate
+15303  GET     /api/parent/results
+16844  GET     /api/parent/results/export/pdf
+17202  GET     /api/communication/chat-placeholder
+17215  POST    /api/communication/messages/recipient-preview
+17240  GET     /api/communication/messages/recipient-preview
+17265  POST    /api/communication/messages/dispatch
+17297  POST    /api/communication/messages/bulk-dispatch
+17335  POST    /api/communication/messages/:id(\\d+)/dispatch
+17359  POST    /api/communication/messages/dispatch-queued
+17398  GET     /api/communication/messages/delivery-summary
+17433  POST    /api/communication/chat/rooms
+17456  GET     /api/communication/chat/rooms
+17497  POST    /api/communication/chat/rooms/:roomKey/messages
+17540  GET     /api/communication/chat/rooms/:roomKey/messages
+17564  POST    /api/communication/chat/messages
+17605  GET     /api/communication/chat/messages
+17629  GET     /api/communication/chat/conversations
+17649  GET     /
+17653  GET     /privacy
+17656  GET     /privacy-policy
+17660  GET     /terms
+17663  GET     /terms-of-service
+17667  GET     /about
+17670  GET     /about.html
+17674  GET     /contact
+17677  GET     /contact.html
+17681  GET     /accessibility
+17684  GET     /accessibility.html
+17688  GET     /status
+17691  GET     /status.html
+17695  GET     /cookies
+17698  GET     /cookie-notice
+17701  GET     /cookies.html
+17705  GET     /security
+17708  GET     /security.html
+17712  GET     /support-compliance
+17716  GET     /support-compliance.html
+17720  GET     /compliance
+17723  GET     /compliance.html
+17727  GET     /support
+17730  GET     /support.html
+17733  GET     /privacy.html
+17736  GET     /terms.html
+17739  GET     /opensearch.xml
+17742  GET     /llms.txt
+17767  GET     /api/social-studies/maps
+17792  POST    /api/social-studies/maps
+17826  POST    /api/social-studies/maps/:id/generate-questions
+17878  GET     /api/social-studies/map-questions
+17899  POST    /api/social-studies/map-questions/:id/approve

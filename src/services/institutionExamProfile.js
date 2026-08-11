@@ -23,7 +23,8 @@ const CODE_PROFILES = Object.freeze({
     letterhead_defaults: {
       motto: "Aspire For Excellence",
       postal_address: "PO BOX 4286-40100 KISUMU",
-      phone: "0724553402",
+      phone: "0748-747-167",
+      primary_email: "joelominojuniorschool@gmail.com",
       email: "joelominopri06@yahoo.com"
     }
   }

@@ -47,12 +47,41 @@ async function promptSecureDeletionPayload(entityLabel = "this record") {
 let allowedModules = [];
 let institutionAllowedModules = [];
 let portalContext = null;
+
+function notifyPortalContextReady() {
+  if (!portalContext) return;
+  try {
+    window.dispatchEvent(new CustomEvent("imis-portal-context-ready", { detail: portalContext }));
+  } catch (_) {
+    /* ignore */
+  }
+  if (typeof window.syncPhase1HeaderContext === "function") {
+    window.syncPhase1HeaderContext();
+  }
+  if (typeof window.syncHeaderProfileAvatar === "function") {
+    window.syncHeaderProfileAvatar(portalContext);
+  }
+  if (window.IMIS_DASHBOARD_THEMES?.apply) {
+    window.IMIS_DASHBOARD_THEMES.apply(
+      window.currentModule || "dashboard-institution",
+      window.currentDashboardScope || portalContext.scope || "institution"
+    );
+  }
+  if (window.IMIS_PHASE2?.refreshRightPanel) {
+    void window.IMIS_PHASE2.refreshRightPanel();
+  }
+  try {
+    window.dispatchEvent(new CustomEvent("imis-notifications-updated"));
+  } catch (_) {
+    /* ignore */
+  }
+}
 let searchRowDrafts = {};
 let dashboardAutoRefreshHandle = null;
 let dashboardAutoRefreshInFlight = false;
 let dashboardRuntimeClockHandle = null;
 let currentSidebarSubmoduleId = null;
-const CLIENT_UI_BUNDLE_ID = "rev549-v1";
+const CLIENT_UI_BUNDLE_ID = "rev632-dash-gov-security";
 if (typeof window !== "undefined") window.CLIENT_UI_BUNDLE_ID = CLIENT_UI_BUNDLE_ID;
 
 function dispatchStaffIdentityUpdated(detail = {}) {
@@ -291,6 +320,7 @@ const MODULE_KEY_BY_ID = {
   "communication-announcements": "communication-announcements",
   "communication-messages": "communication-messages",
   "comms-center": "comms-center",
+  "enterprise-communication": "enterprise-communication",
   "moe-communication-hub": "moe-communication-hub",
   "tsc-communication-hub": "tsc-communication-hub",
   "parents-results": "parent-results",
@@ -310,6 +340,7 @@ const MODULE_KEY_BY_ID = {
   "system-institution-uploads": "institutions-users-registry",
   "system-recycle-bin": "recycle-bin",
   "system-cbc-editor": "cbc-curriculum-editor",
+  "assessment-academic": "assessment-academic",
   "system-academic-engine": "academic-engine",
   "dashboard-enterprise": "dashboard",
   "dashboard-institution": "dashboard",
@@ -372,7 +403,9 @@ const MODULE_KEY_BY_ID = {
   "institutional-registers": "registers-records",
   "misconduct-track": "misconduct-track",
   "system-users-directory": "access-control",
-  "system-credentials-reset": "security-login-audit"
+  "system-credentials-reset": "security-login-audit",
+  "enterprise-resource-store": "access-control",
+  "system-resource-store-admin": "access-control"
 };
 
 const MODULE_DESCRIPTIONS = {
@@ -398,6 +431,7 @@ const MODULE_DESCRIPTIONS = {
   "communication-announcements": "Announcements — opens Communication Center (dashboard feed + optional staff SMS).",
   "communication-messages": "Queue, dispatch, and monitor multi-channel communication.",
   "comms-center": "Unified hub: staff SMS (+254725757767), announcements, meeting invites, outbox, and SMS relay.",
+  "enterprise-communication": "SSD-only instant or scheduled broadcast to Principal/HOI and Principal/HOI 2 across institutions.",
   "event-management": "Events & meetings — opens Communication Center to schedule and SMS-invite staff.",
   "parents-results": "Provide parent and BOM-facing learner performance visibility.",
   "learner-materials": "Offer learner access to learning materials and marks.",
@@ -425,6 +459,7 @@ const MODULE_DESCRIPTIONS = {
     "Institution uploads workspace: templates, logos, letterheads, admission/assessment samples, and generated document files per institution.",
   "system-recycle-bin": "Restore or permanently purge archived deleted records.",
   "system-cbc-editor": "Examination & Assessment Engine — single academic core for CBC evaluation, generation, entry, marking, gradebooks, promotion, graduation, analytics, reports and archives.",
+  "assessment-academic": "Assessment & Academic — replacement examination engine with curriculum-aware grading (8-4-4 vs CBC), scoped data loading, and horizontal tab workspace. Runs parallel to the legacy Examination & Assessment module during verification.",
   "system-academic-engine": "Academic Engine — curriculum, teaching, academic operations, learner management, analytics, AI, and governance submodules with enterprise workspace enforcement.",
   "enterprise-control": "Enterprise and institution dashboards, live monitoring, KPIs, and analytics consoles.",
   "enterprise-registration": "Institution users and registry — registration, bio data, role onboarding, and user registry management.",
@@ -444,6 +479,7 @@ const MODULE_DESCRIPTIONS = {
 
 const ENTERPRISE_PARENT_MODULES = [
   { id: "dashboard-enterprise", label: "Enterprise Dashboard", group: "Dashboard", roles: ["SUPER_SYSTEM_DEVELOPER"] },
+  { id: "enterprise-resource-store", label: "Public Resource Store", group: "Institution Registration", roles: ["SUPER_SYSTEM_DEVELOPER"] },
   { id: "dashboard-moe", label: "Ministry of Education Dashboard", group: "Dashboard", roles: ["MOD"] },
   { id: "moe-communication-hub", label: "MoE Communication Hub", group: "Communication", roles: ["MOD"] },
   { id: "dashboard-tsc", label: "TSC Dashboard", group: "Dashboard", roles: ["TSC"] },
@@ -511,18 +547,14 @@ const ENTERPRISE_PARENT_MODULES = [
   { id: "hr-staff-hub", label: "HR Staff Hub", group: "HR" },
   { id: "vacancies-hub", label: "HR Vacancies", group: "HR" },
   { id: "leave-recovery-hub", label: "Leave & Time Off Management", group: "HR" },
-  { id: "system-cbc-editor", label: "Examination & Assessment", group: "Examinations & Academic" },
-  { id: "assignments-hub", label: "Assignments & Learning Resources", group: "Examinations & Academic" },
+  { id: "assessment-academic", label: "Assessment & Academic", group: "Examinations & Academic" },
   { id: "learner-attendance-management", label: "Learner Attendance & Daily Register", group: "Attendance" },
   { id: "staff-workforce-management", label: "Staff Attendance & Workforce Management", group: "Attendance" },
   { id: "learner-daily-register", label: "Learner Daily Register", group: "Attendance" },
-  { id: "misconduct-track", label: "Misconduct & Indiscipline", group: "Attendance & Discipline" },
   { id: "hr-leave", label: "HR Management", group: "HR" },
   { id: "finance-fee-status", label: "Finance", group: "Finance" },
   { id: "procurement-hub", label: "Procurement Hub", group: "Finance" },
-  { id: "stores-inventory-management", label: "Stores & Inventory Management", group: "Finance" },
   { id: "institutional-registers", label: "Registers & Records", group: "Registers & Reports" },
-  { id: "reporting-centre", label: "Reporting Centre", group: "Registers & Reports", roles: ["SUPER_SYSTEM_DEVELOPER"] },
   { id: "library-management", label: "Library Management", group: "Library · ICT · Boarding · Transport" },
   { id: "laboratory-management", label: "Laboratory Management", group: "Library · ICT · Boarding · Transport" },
   { id: "ict-management", label: "ICT Management", group: "Library · ICT · Boarding · Transport" },
@@ -550,22 +582,20 @@ const SIDEBAR_SUBMODULES = {
   ],
   "enterprise-registration": [
     { id: "reg-institution", label: "Institution Registration", targetModule: "system-register", options: { registrationFocus: "institution" }, roles: ["SUPER_SYSTEM_DEVELOPER"] },
-    { id: "reg-developers", label: "SSD Registration", targetModule: "system-register", options: { registrationFocus: "developers" }, roles: ["SUPER_SYSTEM_DEVELOPER"] },
+    { id: "reg-developers", label: "SSD/SD Registration", targetModule: "system-register", options: { registrationFocus: "developers" }, roles: ["SUPER_SYSTEM_DEVELOPER"] },
     { id: "reg-moe-tsc", label: "MoE & TSC Users Registration", targetModule: "system-register", options: { registrationFocus: "moe-tsc" }, roles: ["SUPER_SYSTEM_DEVELOPER"] },
     { id: "reg-hoi-admin", label: "Institution Administrators Registration", targetModule: "system-register", options: { registrationFocus: "hoi-admin" }, roles: ["SUPER_SYSTEM_DEVELOPER", "HEAD_OF_INSTITUTION", "HEAD_OF_INSTITUTION_2"] },
-    { id: "reg-user", label: "Institution Users & Registry", targetModule: "system-register", options: { registrationFocus: "user" } },
+    { id: "reg-user", label: "User Registration", targetModule: "system-register", options: { registrationFocus: "user" } },
+    { id: "reg-users-database", label: "Users Database", targetModule: "system-register", options: { registrationFocus: "users-database" } },
     { id: "reg-registry", label: "Institution User Registry", targetModule: "system-registry", options: { registryScope: "institution" } },
-    { id: "reg-profile-teacher", label: "Teacher Bio Data", targetModule: "management-staff-service", options: { staffCategory: "management-teachers", staffView: "biodata", sidebarId: "reg-profile-teacher" } },
-    { id: "reg-profile-support", label: "Support Staff Bio Data", targetModule: "management-staff-service", options: { staffCategory: "management-non-teaching", staffView: "biodata", sidebarId: "reg-profile-support" } },
-    { id: "reg-profile-tp", label: "TP / VL Bio Data", targetModule: "management-staff-service", options: { staffCategory: "management-teachers", presetCategory: "TP/PTC/VL", staffView: "biodata", sidebarId: "reg-profile-tp" } },
-    { id: "reg-profile-bom", label: "BoM Bio Data", targetModule: "management-staff-service", options: { staffCategory: "management-bom", staffView: "biodata", sidebarId: "reg-profile-bom" } },
-    { id: "reg-profile-pa", label: "PA Bio Data", targetModule: "management-staff-service", options: { staffCategory: "management-pa", staffView: "biodata", sidebarId: "reg-profile-pa" } },
-    { id: "reg-profile-sponsors", label: "Sponsors Bio Data", targetModule: "management-staff-service", options: { staffCategory: "management-sponsors", staffView: "biodata", sidebarId: "reg-profile-sponsors" } },
-    { id: "reg-profile-sp", label: "Service Providers Bio Data", targetModule: "management-staff-service", options: { staffCategory: "management-service-providers", staffView: "biodata", sidebarId: "reg-profile-sp" } },
     { id: "reg-registry-enterprise", label: "Enterprise Institutions & Users Registry", targetModule: "system-registry", options: { registryScope: "enterprise" }, roles: ["SUPER_SYSTEM_DEVELOPER"] },
     { id: "reg-upgrade", label: "Institution Upgrade", targetModule: "system-institution-edit", roles: ["SUPER_SYSTEM_DEVELOPER"] },
     { id: "reg-uploads", label: "Institution Uploads", targetModule: "system-institution-uploads", roles: ["SUPER_SYSTEM_DEVELOPER"] },
-    { id: "reg-approval", label: "Institution Approval Workflow", targetModule: "enterprise-registration", options: { registrationFocus: "approval-workflow" }, roles: ["SUPER_SYSTEM_DEVELOPER"] }
+    { id: "reg-approval", label: "Institution Approval Workflow", targetModule: "enterprise-registration", options: { registrationFocus: "approval-workflow" }, roles: ["SUPER_SYSTEM_DEVELOPER"] },
+    { id: "reg-resource-store", label: "Public Resource Store Pricing", targetModule: "system-resource-store-admin", roles: ["SUPER_SYSTEM_DEVELOPER", "SYSTEM_DEVELOPER", "ADMIN", "SYSTEM_ADMINISTRATOR"] }
+  ],
+  "enterprise-resource-store": [
+    { id: "resource-store-pricing", label: "Pricing & M-Pesa / Bank Settings", targetModule: "system-resource-store-admin", roles: ["SUPER_SYSTEM_DEVELOPER"] }
   ],
   "enterprise-security": [
     { id: "sec-users-institution", label: "Institution Users Directory", targetModule: "system-users-directory", options: { usersScope: "institution" } },
@@ -642,10 +672,10 @@ const SIDEBAR_SUBMODULES = {
     { id: "inst-reg-upload", label: "Upload Register Document", targetModule: "institutional-registers", options: { registersFocus: "upload" } }
   ],
   "misconduct-track": [
-    { id: "misconduct-entry", label: "Misconduct & Indiscipline Entry", targetModule: "misconduct-track", options: { tab: "register" } },
-    { id: "misconduct-database", label: "Misconduct & Indiscipline Database", targetModule: "misconduct-track", options: { tab: "database" } },
-    { id: "misconduct-catalogue", label: "Offence Catalogue", targetModule: "misconduct-track", options: { tab: "catalogue" } },
-    { id: "misconduct-stats", label: "Discipline Statistics", targetModule: "misconduct-track", options: { tab: "stats" } }
+    { id: "misconduct-entry", label: "Misconduct & Indiscipline Entry", targetModule: "assessment-academic", options: { tab: "misconduct-discipline", misconductTab: "register" } },
+    { id: "misconduct-database", label: "Misconduct & Indiscipline Database", targetModule: "assessment-academic", options: { tab: "misconduct-discipline", misconductTab: "incidents" } },
+    { id: "misconduct-catalogue", label: "Offence Catalogue", targetModule: "assessment-academic", options: { tab: "misconduct-discipline", misconductTab: "catalogue" } },
+    { id: "misconduct-stats", label: "Discipline Statistics", targetModule: "assessment-academic", options: { tab: "misconduct-discipline", misconductTab: "stats" } }
   ],
   "governance-hub": [
     { id: "gov-laws-docs", label: "Laws & Policies", targetModule: "laws" },
@@ -711,6 +741,8 @@ const SIDEBAR_SUBMODULES = {
   attendance: [],
   /* system-cbc-editor submodules: IMIS_EXAM_ENGINE_REGISTRY.getSidebarSubmodules() is authoritative */
   "system-cbc-editor": [],
+  /* assessment-academic: independent top-level module — no nested submodules under exam engine */
+  "assessment-academic": [],
   "hr-leave": [
     { id: "hr-leave-sub", label: "HR Management", targetModule: "hr-leave" },
     { id: "hr-recruitment-sub", label: "HR Recruitment", targetModule: "hr-recruitment" },
@@ -729,6 +761,7 @@ const SIDEBAR_SUBMODULES = {
     { id: "communication-announcements-sub", label: "Announcements", targetModule: "communication-announcements" },
     { id: "communication-messages-sub", label: "SMS/Communication", targetModule: "communication-messages" },
     { id: "comms-center-sub", label: "Communication Center", targetModule: "comms-center" },
+    { id: "enterprise-communication-sub", label: "Institution Broadcast (SSD→HOI)", targetModule: "enterprise-communication", roles: ["SUPER_SYSTEM_DEVELOPER", "SYSTEM_DEVELOPER"] },
     { id: "comm-requests", label: "Requests / Communication", targetModule: "communication-requests" },
     { id: "parents-results-sub", label: "Parents/BOM Results", targetModule: "parents-results" },
     { id: "learner-materials-sub", label: "Learner Materials", targetModule: "learner-materials" },
@@ -842,7 +875,7 @@ function isSidebarSubmoduleAllowed(submodule = {}) {
     isInstitutionScopedPortalActor() &&
     !isSuperSystemDeveloperPortal()
   ) {
-    const allowedRegSubs = new Set(["reg-user", "reg-registry"]);
+    const allowedRegSubs = new Set(["reg-user", "reg-users-database", "reg-registry"]);
     if (!allowedRegSubs.has(String(submodule?.id || "").trim())) return false;
   }
   if (
@@ -852,14 +885,8 @@ function isSidebarSubmoduleAllowed(submodule = {}) {
   ) {
     const allowedUserRegSubs = new Set([
       "reg-user",
-      "reg-registry",
-      "reg-profile-teacher",
-      "reg-profile-support",
-      "reg-profile-tp",
-      "reg-profile-bom",
-      "reg-profile-pa",
-      "reg-profile-sponsors",
-      "reg-profile-sp"
+      "reg-users-database",
+      "reg-registry"
     ]);
     if (!allowedUserRegSubs.has(String(submodule?.id || "").trim())) return false;
   }
@@ -867,7 +894,7 @@ function isSidebarSubmoduleAllowed(submodule = {}) {
   if (/\bEnterprise\b/i.test(label) && !isSuperSystemDeveloperPortal()) {
     return false;
   }
-  if (isSuperSystemDeveloperPortal() || isSystemDeveloperRole(portalContext?.role)) {
+  if (isSuperSystemDeveloperPortal()) {
     return true;
   }
   if (isMarksEntryOnlyPortal()) {
@@ -976,6 +1003,7 @@ const SUBMODULE_TAB_ICONS = Object.freeze({
   "reg-developers": "👨‍💻",
   "reg-hoi-admin": "🎓",
   "reg-user": "👥",
+  "reg-users-database": "🗂️",
   "reg-registry": "📚",
   "reg-upgrade": "⬆️",
   "reg-uploads": "📤",
@@ -1000,7 +1028,7 @@ function submoduleTabIcon(submoduleId = "", label = "") {
 
 function isSubmoduleTabVisible(submodule = {}, parentModuleId = "") {
   if (!isSidebarSubmoduleAllowed(submodule)) return false;
-  if (isSuperSystemDeveloperPortal() || isSystemDeveloperRole(portalContext?.role)) return true;
+  if (isSuperSystemDeveloperPortal()) return true;
   const targetKey = resolveSubmodulePermissionKey(submodule);
   if (targetKey && isModuleAllowed(targetKey)) return true;
   const targetModule = String(submodule?.targetModule || "").trim();
@@ -1178,6 +1206,11 @@ function isSuperSystemDeveloperPortal() {
 }
 window.isSuperSystemDeveloperPortal = isSuperSystemDeveloperPortal;
 
+function dashboardUsesInstitutionOverrideScope() {
+  const role = resolveActorRoleKey(portalContext?.role || dashboardAuthenticatedRoleHint || "");
+  return ["SUPER_SYSTEM_DEVELOPER", "SYSTEM_DEVELOPER", "MOD", "TSC"].includes(role);
+}
+
 function isSuperSystemDeveloperAccount(row = {}) {
   return normalizeRoleKey(row?.role || "") === "SUPER_SYSTEM_DEVELOPER";
 }
@@ -1317,7 +1350,7 @@ function isPrimarySuperSystemDeveloperAccount(row = {}) {
   const username = String(row?.username || "").trim();
   if (username !== "952252") return false;
   const role = normalizeRoleKey(row?.role || "");
-  return role === "SUPER_SYSTEM_DEVELOPER" || role === "SYSTEM_DEVELOPER";
+  return role === "SUPER_SYSTEM_DEVELOPER";
 }
 
 function shouldShowTechnicalDashboardFingerprint(/* roleHint = "" */) {
@@ -1513,7 +1546,6 @@ const INSTITUTION_NAV_PARENT_IDS = new Set([
   "hr-leave",
   "finance-fee-status",
   "procurement-hub",
-  "stores-inventory-management",
   "institutional-registers",
   "library-management",
   "laboratory-management",
@@ -1607,12 +1639,7 @@ function canOpenSecurityAuditModule(options = {}) {
 }
 
 function applyHeaderRoleVisibility() {
-  const isSsd = isSuperSystemDeveloperPortal();
-  const settingsBtn = document.getElementById("imisHeaderSettings");
-  if (settingsBtn) {
-    settingsBtn.hidden = !isSsd;
-    settingsBtn.style.display = isSsd ? "" : "none";
-  }
+  /* Settings control removed — no header settings target. */
 }
 
 function canOpenInstitutionsRegistry() {
@@ -1625,16 +1652,16 @@ function canOpenInstitutionsRegistry() {
 
 function isAllowedAccessControlAdministrator() {
   const role = normalizeRoleKey(portalContext?.role || "");
-  if (role === "SUPER_SYSTEM_DEVELOPER" || role === "SYSTEM_DEVELOPER") return true;
+  if (role === "SUPER_SYSTEM_DEVELOPER") return true;
   if (isInstitutionAccessManagementLeader()) return true;
   return false;
 }
+function isSystemDeveloperOnlyRole(roleValue = "") {
+  return normalizeRoleKey(roleValue || "") === "SYSTEM_DEVELOPER";
+}
 function isSystemDeveloperRole(roleValue = "") {
-  const normalized = String(roleValue || "")
-    .trim()
-    .toUpperCase()
-    .replace(/\s+/g, "_");
-  return ["SYSTEM_DEVELOPER", "SYSTEMDEVELOPER", "SYTEM_DEVELOPER", "SUPER_SYSTEM_DEVELOPER"].includes(normalized);
+  const normalized = normalizeRoleKey(roleValue || "");
+  return normalized === "SYSTEM_DEVELOPER" || normalized === "SUPER_SYSTEM_DEVELOPER";
 }
 
 function formatRoleLabel(role) {
@@ -1933,7 +1960,7 @@ function friendlyRoleName(roleValue = "") {
 function resolveWelcomeInstitutionLabel(identity = {}) {
   const roleKey = resolveActorRoleKey(identity.role || portalContext?.role || dashboardAuthenticatedRoleHint || "");
   if (roleKey === "SUPER_SYSTEM_DEVELOPER" || isSystemDeveloperRole(identity.role || portalContext?.role)) {
-    return "THE IMIS ENTERPRISE LIMITED";
+    return "Barrister Digital Solutions Limited";
   }
   if (roleKey === "MOD") return "Ministry of Education";
   if (roleKey === "TSC") return "TSC";
@@ -2032,7 +2059,7 @@ function buildWelcomeMessageTemplate(identity = {}) {
 
 function systemDeveloperWelcomeMeta(profile = {}) {
   return {
-    institutionName: "THE IMIS ENTERPRISE LIMITED",
+    institutionName: "Barrister Digital Solutions Limited",
     fullName: profile?.full_name || profile?.username || "",
     role: profile?.role || "SUPER_SYSTEM_DEVELOPER"
   };
@@ -2219,14 +2246,29 @@ function installDashboardActivityWatchers() {
 }
 
 async function fetchAuthBootstrapJson(path = "") {
-  const response = await fetch(path, {
-    credentials: "same-origin",
-    cache: "no-store",
-    headers: {
-      Authorization: `Bearer ${token}`,
-      Accept: "application/json"
+  const controller = new AbortController();
+  const bootTimeoutMs = 8000;
+  const timer = window.setTimeout(() => controller.abort(), bootTimeoutMs);
+  let response;
+  try {
+    response = await fetch(path, {
+      credentials: "same-origin",
+      cache: "no-store",
+      signal: controller.signal,
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: "application/json"
+      }
+    });
+  } catch (err) {
+    if (err?.name === "AbortError") {
+      console.warn(`[dashboard:init] ${path} timed out after ${bootTimeoutMs}ms`);
+      return { unauthorized: false, data: null, timedOut: true };
     }
-  });
+    throw err;
+  } finally {
+    window.clearTimeout(timer);
+  }
   if (response.status === 401) {
     const raw401 = await response.text();
     let data401 = null;
@@ -2664,22 +2706,22 @@ function mapInstitutionLevelToFormValue(level = "", code = "") {
   if (label.includes("COMPREHENSIVE")) return "CS";
   if (label.includes("JUNIOR")) return "JS";
   if (label.includes("SENIOR")) return "SS";
-  const codeParts = String(code || "").split("/");
-  if (codeParts.length >= 2) {
-    const mid = codeParts[1].trim().toUpperCase();
-    if (["P", "CS", "JS", "SS"].includes(mid)) return mid;
-  }
+  const codeParts = String(code || "").split("/").map((p) => p.trim().toUpperCase());
+  const levelCode = codeParts.length >= 3 ? codeParts[2] : (codeParts.length >= 2 ? codeParts[1] : "");
+  if (["P", "CS", "JS", "SS"].includes(levelCode)) return levelCode;
+  if (/comprehensive/i.test(String(code || ""))) return "CS";
   return "";
 }
 
 function resolveRegistrationModuleTitle(registrationFocus = "") {
   const focus = String(registrationFocus || "").toLowerCase();
-  if (focus === "user") return "Institution Users & Registry";
+  if (focus === "user") return "User Registration";
+  if (focus === "users-database") return "Users Database";
   if (focus === "hoi-admin") return "Institution Administrators Registration";
-  if (focus === "developers") return "SSD Registration";
+  if (focus === "developers") return "SSD/SD Registration";
   if (focus === "moe-tsc") return "MoE & TSC Users Registration";
   if (focus === "institution") return "Institution Registration";
-  return "Institution Users & Registry";
+  return "User Registration";
 }
 
 function buildInstitutionAdministratorsRestrictedPanel() {
@@ -2712,9 +2754,35 @@ function resolveRegistrationFocusForUser(roleKey = "") {
   return { registrationFocus: "user", sidebarId: "reg-user" };
 }
 
+function normalizeRegistrationUsername(value = "") {
+  return String(value || "").trim().toUpperCase();
+}
+
+function bindRegistrationUsernameUppercase() {
+  ["sysDevUsername", "sysMoeTscUsername", "sysHoiUsername", "sysUserUsername"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.setAttribute("autocapitalize", "characters");
+    el.setAttribute("autocomplete", "off");
+    el.setAttribute("spellcheck", "false");
+    el.style.textTransform = "uppercase";
+    const toUpper = () => {
+      const next = normalizeRegistrationUsername(el.value);
+      if (el.value !== next) el.value = next;
+    };
+    el.addEventListener("input", toUpper);
+    el.addEventListener("blur", toUpper);
+  });
+}
+
 function setRegistrationFieldValue(id, value) {
   const el = document.getElementById(id);
-  if (el) el.value = value ?? "";
+  if (!el) return;
+  if (String(id).endsWith("Username")) {
+    el.value = value ? normalizeRegistrationUsername(value) : "";
+    return;
+  }
+  el.value = value ?? "";
 }
 
 function setRegistrationSelectValue(id, value) {
@@ -2726,7 +2794,6 @@ function setRegistrationSelectValue(id, value) {
 function applyRegistrationUserPrefill(user = {}, focus = "") {
   const phone = splitRegistrationPhone(user.phone);
   if (focus === "developers") {
-    if (user.institution_id) setRegistrationSelectValue("sysDevInstitutionId", user.institution_id);
     setRegistrationFieldValue("sysDevFullName", user.full_name);
     setRegistrationSelectValue("sysDevPhonePrefix", phone.prefix);
     setRegistrationFieldValue("sysDevPhoneLocal", phone.local);
@@ -2737,7 +2804,7 @@ function applyRegistrationUserPrefill(user = {}, focus = "") {
     setRegistrationFieldValue("sysDevUsername", user.username);
     setRegistrationFieldValue("sysDevEmail", user.email);
     const btn = document.getElementById("sysRegisterDeveloperButton");
-    if (btn) btn.textContent = "Update SSD";
+    if (btn) btn.textContent = "Update SSD/SD";
   } else if (focus === "moe-tsc") {
     setRegistrationFieldValue("sysMoeTscFullName", user.full_name);
     setRegistrationSelectValue("sysMoeTscPhonePrefix", phone.prefix);
@@ -2761,18 +2828,30 @@ function applyRegistrationUserPrefill(user = {}, focus = "") {
   } else if (focus === "user") {
     if (user.institution_id) setRegistrationSelectValue("sysUserInstitutionId", user.institution_id);
     setRegistrationFieldValue("sysUserInstitutionCodePreview", user.institution_code || "");
-    setRegistrationFieldValue("sysUserFullName", user.full_name);
+    const categoryId = resolveRegistrationCategoryIdForRole(user.role);
+    setRegistrationSelectValue("sysUserStaffCategory", categoryId);
+    const roleSelect = document.getElementById("sysUserRole");
+    if (roleSelect) {
+      roleSelect.innerHTML = buildUserRegistrationRoleSelectHtml(
+        filterRolesForRegistrationCategory(window.__registrationRoleOptions || FALLBACK_INSTITUTION_USER_ROLE_OPTIONS, categoryId),
+        user.role
+      );
+    }
     setRegistrationFieldValue("sysUserUsername", user.username);
-    setRegistrationSelectValue("sysUserRole", user.role);
-    setRegistrationFieldValue("sysUserEmail", user.email);
     setRegistrationSelectValue("sysUserPhonePrefix", phone.prefix);
     setRegistrationFieldValue("sysUserPhoneLocal", phone.local);
+    renderUserRegistrationBioPanel(user.role, categoryId);
+    applyRegistrationProfileToBioForm({
+      full_name: user.full_name,
+      email_address: user.email,
+      phone_number: user.phone
+    });
     if (normalizeRoleKey(user.role) === "CLASS_TEACHER") {
       setRegistrationSelectValue("sysClassTeacherGrade", user.assigned_grade);
       setRegistrationSelectValue("sysClassTeacherStream", user.assigned_stream);
     }
     const btn = document.getElementById("sysRegisterUserButton");
-    if (btn) btn.textContent = "Update User";
+    if (btn) btn.textContent = "Save / Update User";
   }
 }
 
@@ -2924,6 +3003,12 @@ async function performRegistryRowAction(entityType, row = {}, action = "view") {
       return;
     }
     if (["suspend", "deactivate", "activate", "desuspend"].includes(action)) {
+      const viewRes = await request(`/api/system/registry/users/${rowId}/view`).catch(() => ({}));
+      const targetUser = { ...row, ...(viewRes?.user || {}) };
+      if (isSuperSystemDeveloperAccount(targetUser) && (action === "deactivate" || action === "suspend")) {
+        alert("Super System Developer accounts cannot be deactivated or suspended.");
+        return;
+      }
       const requiresReason = action === "suspend" || action === "deactivate";
       const reasonPrompt = requiresReason ? "Reason is required" : "Reason (optional)";
       const reason = prompt(reasonPrompt, "") || "";
@@ -3139,7 +3224,7 @@ async function renderSystemRegistration(options = {}) {
       if (normalizeRoleKey(role) !== "SUPER_SYSTEM_DEVELOPER") return true;
       return actorRole === "SUPER_SYSTEM_DEVELOPER";
     });
-    const developerRoles = ["SUPER_SYSTEM_DEVELOPER"];
+    const developerRoles = ["SUPER_SYSTEM_DEVELOPER", "SYSTEM_DEVELOPER"];
     const institutionAdminRolesRaw = Array.isArray(registrarOptions?.institution_admin_registration_roles)
       ? registrarOptions.institution_admin_registration_roles
       : ["HEAD_OF_INSTITUTION", "HEAD_OF_INSTITUTION_2", "DEPUTY_HEAD_OF_INSTITUTION", "ICT_MANAGER"];
@@ -3149,6 +3234,7 @@ async function renderSystemRegistration(options = {}) {
     const institutionUserRoleOptions = Array.isArray(registrarOptions?.institution_user_registration_role_options)
       ? registrarOptions.institution_user_registration_role_options
       : FALLBACK_INSTITUTION_USER_ROLE_OPTIONS;
+    window.__registrationRoleOptions = institutionUserRoleOptions;
     const userRegistrationRoles = institutionUserRoleOptions.map((row) => row.value);
     const canRegisterInstitution = Boolean(registrarOptions?.can_register_institution);
     const canManageAllInstitutions = Boolean(registrarOptions?.can_manage_all_institutions);
@@ -3261,12 +3347,12 @@ async function renderSystemRegistration(options = {}) {
                   .join("")}<option value="Other" data-county-code="048">Other</option></select>`
               : `<input id="sysInstitutionCounty" placeholder="County" />`
           }</div>
-          <div class="reg-field"><label>Institution Code</label><input id="sysInstitutionCodePreview" class="readonly-field" readonly placeholder="e.g. 047/CS/001" title="County code / level code / serial" /><input id="sysInstitutionCountyCode" type="hidden" /></div>
-          <div class="reg-field"><label>Institution Level</label><select id="sysInstitutionLevel"><option value="">Level</option><option value="P">Primary (P)</option><option value="CS">Comprehensive (CS)</option><option value="JS">Junior Secondary (JS)</option><option value="SS">Senior Secondary (SS)</option></select></div>
-          <div class="reg-field"><label>Category</label><select id="sysInstitutionCategory" disabled><option value="Primary">Primary</option><option value="Comprehensive School">Comprehensive School</option><option value="Junior Secondary">Junior Secondary</option><option value="Senior Secondary">Senior Secondary</option></select></div>
+          <div class="reg-field"><label>Sub County</label><input id="sysInstitutionSubCounty" placeholder="e.g. Kisumu Central" /></div>
+          <div class="reg-field"><label>Level</label><select id="sysInstitutionLevel"><option value="">Level</option><option value="P">P</option><option value="CS">CS</option><option value="JS">JS</option><option value="SS">SS</option></select></div>
+          <div class="reg-field"><label>Institution Code</label><input id="sysInstitutionCodePreview" class="readonly-field" readonly placeholder="e.g. 042/KC/CS/001" title="County / Sub County / Level / Serial" /><input id="sysInstitutionCountyCode" type="hidden" /><input id="sysInstitutionSubCountyAbbrev" type="hidden" /></div>
         </div>
         <div class="reg-inline-row reg-inline-row--6">
-          <div class="reg-field"><label>Sub County</label><input id="sysInstitutionSubCounty" placeholder="Sub county" /></div>
+          <div class="reg-field"><label>Category</label><select id="sysInstitutionCategory" disabled><option value="Primary">Primary</option><option value="Comprehensive School">Comprehensive School</option><option value="Junior Secondary">Junior Secondary</option><option value="Senior Secondary">Senior Secondary</option></select></div>
           <div class="reg-field"><label>Location</label><input id="sysInstitutionLocation" placeholder="Location" /></div>
           <div class="reg-field"><label>Village</label><input id="sysInstitutionVillage" placeholder="Village" /></div>
           <div class="reg-field"><label>Postal Address</label><input id="sysInstitutionPostalAddress" placeholder="P.O Box" /></div>
@@ -3325,31 +3411,29 @@ async function renderSystemRegistration(options = {}) {
 
       <section id="registrationDeveloperSection" class="registration-compact-card register-section-compact" style="display:none;">
         <div class="section-card-header hub-section-title submodule-section-gold">
-          <h3>SSD Registration</h3>
-          <p class="small-note">Only Super System Developer can register SSD accounts. Role auto-set to Super System Developer.</p>
+          <h3>SSD/SD Registration</h3>
+          <p class="small-note">Only Super System Developer can register SSD or SD accounts. Platform roles are not bound to a school institution — they operate across all registered institutions.</p>
         </div>
         <div class="reg-inline-row reg-inline-row--5">
-          <div class="reg-field"><label>Institution</label><select id="sysDevInstitutionId">${institutionRowsSorted
-            .map((item) => `<option value="${item.id}" ${Number(item.id) === Number(defaultInstitutionId) ? "selected" : ""}>${escapeHtml(item.institution_name || "Institution")}</option>`)
-            .join("")}</select></div>
           <div class="reg-field"><label>Name</label><input id="sysDevFullName" placeholder="Full name" /></div>
           <div class="reg-field"><label>Prefix</label><select id="sysDevPhonePrefix"><option value="+254">+254</option><option value="07">07</option><option value="01">01</option><option value="+">+</option></select></div>
           <div class="reg-field"><label>Mobile Digits</label><input id="sysDevPhoneLocal" placeholder="Mobile" /></div>
+          <div class="reg-field"><label>Role</label><select id="sysDevRole">${developerRoles.map((role) => `<option value="${escapeHtml(role)}" ${role === defaultDeveloperRole ? "selected" : ""}>${escapeHtml(toLabel(role))}</option>`).join("")}</select></div>
+          <div class="reg-field"><label>Institution Code</label><input id="sysDevInstitutionCode" class="readonly-field" readonly value="254/SSD/001" title="Platform institution for selected role" /></div>
         </div>
         <div class="reg-inline-row reg-inline-row--5">
           <div class="reg-field"><label>Postal Address</label><input id="sysDevPostalAddress" placeholder="P.O Box" /></div>
           <div class="reg-field"><label>Postal Code</label><input id="sysDevPostalCode" placeholder="Code" /></div>
           <div class="reg-field"><label>Town</label><input id="sysDevTown" placeholder="Town" /></div>
-          <div class="reg-field"><label>Role</label><select id="sysDevRole">${developerRoles.map((role) => `<option value="${escapeHtml(role)}" ${role === defaultDeveloperRole ? "selected" : ""}>${escapeHtml(toLabel(role))}</option>`).join("")}</select></div>
         </div>
         <div class="reg-inline-row reg-inline-row--4">
-          <div class="reg-field"><label>Username</label><input id="sysDevUsername" placeholder="Username" /></div>
+          <div class="reg-field"><label>Username</label><input id="sysDevUsername" placeholder="USERNAME" autocapitalize="characters" autocomplete="off" spellcheck="false" style="text-transform:uppercase" /></div>
           <div class="reg-field"><label>Password Mode</label><select id="sysDevAutoPassword"><option value="true">Auto</option><option value="false">Manual</option></select></div>
           <div class="reg-field"><label>Manual Password</label><input id="sysDevPassword" type="text" placeholder="If manual" /></div>
           <div class="reg-field"><label>Email</label><input id="sysDevEmail" placeholder="Email" /></div>
         </div>
         <div class="registration-compact-actions registration-compact-actions--compact">
-          <button id="sysRegisterDeveloperButton" type="button" class="ax-btn ax-btn--save ax-btn--sm reg-btn-mini" title="Register SSD">Register SSD</button>
+          <button id="sysRegisterDeveloperButton" type="button" class="ax-btn ax-btn--save ax-btn--sm reg-btn-mini" title="Register SSD/SD">Register SSD/SD</button>
         </div>
       </section>
 
@@ -3366,17 +3450,17 @@ async function renderSystemRegistration(options = {}) {
           <div class="reg-field"><label>Role</label><select id="sysMoeTscRole"><option value="MOD">Ministry of Education (MOD)</option><option value="TSC">TSC</option></select></div>
         </div>
         <div class="reg-inline-row reg-inline-row--4">
-          <div class="reg-field"><label>Username</label><input id="sysMoeTscUsername" placeholder="Username" /></div>
+          <div class="reg-field"><label>Username</label><input id="sysMoeTscUsername" placeholder="USERNAME" autocapitalize="characters" autocomplete="off" spellcheck="false" style="text-transform:uppercase" /></div>
           <div class="reg-field"><label>Password Mode</label><select id="sysMoeTscAutoPassword"><option value="true">Auto</option><option value="false">Manual</option></select></div>
           <div class="reg-field"><label>Manual Password</label><input id="sysMoeTscPassword" type="text" placeholder="If manual" /></div>
           <div class="reg-field"><label>Welcome Delivery</label><select id="sysMoeTscWelcomeDispatch"><option value="BOTH">Email + SMS</option><option value="EMAIL">Email</option><option value="SMS">SMS</option></select></div>
         </div>
         <div class="reg-inline-row reg-inline-row--jurisdiction">
           <div class="reg-field"><label>Jurisdiction</label><select id="sysMoeTscJurisdictionLevel"><option value="national">National</option><option value="region">Region</option><option value="county">County</option><option value="sub_county">Sub County</option></select></div>
-          <div class="reg-field"><label>Region Code Prefix</label><input id="sysMoeTscRegionCode" placeholder="e.g. 04" maxlength="8" /></div>
-          <div class="reg-field"><label>County</label><input id="sysMoeTscCounty" placeholder="County name" /></div>
-          <div class="reg-field"><label>Sub County</label><input id="sysMoeTscSubCounty" placeholder="Sub county" /></div>
-          <div class="reg-field"><label>Institution Code Prefix</label><input id="sysMoeTscCodePrefix" placeholder="e.g. 042" maxlength="12" /></div>
+          <div class="reg-field" id="sysMoeTscRegionWrap" style="display:none;"><label>Region</label><select id="sysMoeTscRegionSelect"><option value="">Select region</option></select></div>
+          <div class="reg-field" id="sysMoeTscCountyWrap" style="display:none;"><label>County</label><select id="sysMoeTscCountySelect"><option value="">Select county</option></select></div>
+          <div class="reg-field" id="sysMoeTscSubCountyWrap" style="display:none;"><label>Sub County</label><input id="sysMoeTscSubCounty" placeholder="e.g. Kisumu East" autocapitalize="words" /></div>
+          <div class="reg-field reg-field--wide"><label>Institution Code</label><input id="sysMoeTscInstitutionCode" class="readonly-field" readonly placeholder="Auto from jurisdiction and role" title="Read-only — derived from jurisdiction and MoE/TSC role" /></div>
         </div>
         <div class="registration-compact-actions registration-compact-actions--compact">
           <button id="sysRegisterMoeTscButton" type="button" class="ax-btn ax-btn--save ax-btn--sm reg-btn-mini" title="Register MoE/TSC user">Register MoE/TSC User</button>
@@ -3400,7 +3484,7 @@ async function renderSystemRegistration(options = {}) {
         <div class="reg-inline-row reg-inline-row--5">
           <div class="reg-field"><label>Phone Prefix</label><select id="sysHoiPhonePrefix" disabled><option value="+254">+254</option><option value="07">07</option><option value="01">01</option><option value="+">+</option></select></div>
           <div class="reg-field"><label>Mobile Digits</label><input id="sysHoiPhoneLocal" placeholder="Mobile" disabled /></div>
-          <div class="reg-field"><label>Username</label><input id="sysHoiUsername" placeholder="Username" disabled /></div>
+          <div class="reg-field"><label>Username</label><input id="sysHoiUsername" placeholder="USERNAME" autocapitalize="characters" autocomplete="off" spellcheck="false" style="text-transform:uppercase" disabled /></div>
           <div class="reg-field"><label>Auto Password</label><select id="sysHoiAutoPassword" disabled><option value="true">Yes</option><option value="false">No</option></select></div>
           <div class="reg-field"><label>Password (Manual)</label><input id="sysHoiPassword" type="text" placeholder="Manual" disabled /></div>
         </div>
@@ -3419,36 +3503,56 @@ async function renderSystemRegistration(options = {}) {
       <section id="registrationUserSection" class="registration-compact-card register-section-compact submodule-section-gold" style="display:none;">
         <div class="section-card-header">
           <h3>User Registration</h3>
-          <p class="small-note">Auto-generated password can be sent through Email, SMS, or both with legal onboarding text.</p>
+          <p class="small-note">One form for all staff categories. Complete bio data, portal username/role, then Save or Update. Welcome delivery None records credentials only — no email or SMS.</p>
         </div>
         <div class="reg-inline-row reg-inline-row--5">
           <div class="reg-field"><label>Institution</label><select id="sysUserInstitutionId" ${canSelectInstitutionForUser ? "" : "disabled"}>${institutionRows
             .map((item) => `<option value="${item.id}" ${Number(item.id) === Number(defaultInstitutionId) ? "selected" : ""}>${escapeHtml(item.institution_name || "Institution")}</option>`)
             .join("")}</select></div>
           <div class="reg-field"><label>Institution Code</label><input id="sysUserInstitutionCodePreview" class="readonly-field" readonly value="${escapeHtmlAttribute(defaultInstitution?.institution_code || "")}" /></div>
-          <div class="reg-field"><label>Full Name</label><input id="sysUserFullName" placeholder="Full name" /></div>
-          <div class="reg-field"><label>Username</label><input id="sysUserUsername" placeholder="Username" /></div>
-          <div class="reg-field"><label>Role</label><select id="sysUserRole">${buildUserRegistrationRoleSelectHtml(institutionUserRoleOptions, defaultUserRole)}</select></div>
+          <div class="reg-field"><label>Staff Category</label><select id="sysUserStaffCategory">${buildRegistrationStaffCategorySelectHtml("teaching")}</select></div>
+          <div class="reg-field"><label>Role</label><select id="sysUserRole">${buildUserRegistrationRoleSelectHtml(filterRolesForRegistrationCategory(institutionUserRoleOptions, "teaching"), defaultUserRole)}</select></div>
+          <div class="reg-field"><label>Username</label><input id="sysUserUsername" placeholder="USERNAME" autocapitalize="characters" autocomplete="off" spellcheck="false" style="text-transform:uppercase" /></div>
         </div>
+        <div id="sysUserBioFields" class="imis-staff-profile-grid"></div>
         <div class="reg-inline-row reg-inline-row--5">
-          <div class="reg-field"><label>Email</label><input id="sysUserEmail" placeholder="Email" /></div>
           <div class="reg-field"><label>Phone Prefix</label><select id="sysUserPhonePrefix"><option value="+254">+254</option><option value="07">07</option><option value="01">01</option><option value="+">+</option></select></div>
           <div class="reg-field"><label>Phone Digits</label><input id="sysUserPhoneLocal" maxlength="25" placeholder="Digits" /></div>
-          <div class="reg-field"><label>Password</label><input id="sysUserPassword" type="text" placeholder="Manual" /></div>
           <div class="reg-field"><label>Auto Password</label><select id="sysUserAutoPassword"><option value="true">Yes</option><option value="false">No</option></select></div>
+          <div class="reg-field"><label>Manual Password</label><input id="sysUserPassword" type="text" placeholder="When auto password is No" /></div>
+          <div class="reg-field"><label>Welcome Delivery</label><select id="sysUserWelcomeDispatch"><option value="NONE">None</option><option value="BOTH">Email + SMS</option><option value="EMAIL">Email</option><option value="SMS">SMS</option></select></div>
         </div>
-        <div class="reg-inline-row reg-inline-row--class-teacher">
+        <div class="reg-inline-row reg-inline-row--4" id="sysUserTeachingExtras" style="display:none;">
+          <div class="reg-field"><label>Is the user a Class Teacher?</label><select id="sysUserIsClassTeacher"><option value="no">No</option><option value="yes">Yes</option></select></div>
           <div class="reg-field reg-field--class-teacher-assignment" id="sysClassTeacherGradeWrap" style="display:none;"><label>Grade / Form</label><select id="sysClassTeacherGrade"><option value="">Select grade</option></select></div>
           <div class="reg-field reg-field--class-teacher-assignment" id="sysClassTeacherStreamWrap" style="display:none;"><label>Stream</label><select id="sysClassTeacherStream"><option value="">All learners in grade</option></select></div>
-          <div class="reg-field reg-field--welcome-compact" id="sysUserWelcomeDispatchWrap"><label>Welcome Delivery</label><select id="sysUserWelcomeDispatch"><option value="BOTH">Email + SMS</option><option value="EMAIL">Email</option><option value="SMS">SMS</option><option value="NONE">None</option></select></div>
+          <div class="reg-field"><label>Assess Modules Access?</label><select id="sysUserAssessModules"><option value="no">No</option><option value="yes">Yes</option></select></div>
+        </div>
+        <div id="sysUserModuleRightsHost" class="reg-module-rights-host" style="display:none;"></div>
+        <div class="reg-inline-row reg-inline-row--class-teacher" style="display:none;">
         </div>
         <div class="registration-compact-actions registration-compact-actions--compact">
-          <button id="sysRegisterUserButton" type="button" class="ax-btn ax-btn--save ax-btn--sm reg-btn-mini" title="Register user" ${canRegisterUsers ? "" : "disabled"}>Register User</button>
+          <button id="sysRegisterUserButton" type="button" class="ax-btn ax-btn--save reg-btn-primary reg-btn-mini" title="Save or update user" ${canRegisterUsers ? "" : "disabled"}>Save / Update User</button>
+          <button id="sysClearUserFormButton" type="button" class="ax-btn ax-btn--view reg-btn-mini" title="Clear form">Clear Form</button>
         </div>
+      </section>
+
+      <section id="registrationUsersDatabaseSection" class="registration-compact-card register-section-compact submodule-section-gold" style="display:none;">
+        <div class="section-card-header">
+          <h3>Users Database</h3>
+          <p class="small-note">Choose a staff category, then press Process to open the institution register with view, edit, print, and download.</p>
+        </div>
+        <div class="reg-inline-row reg-inline-row--4">
+          <div class="reg-field"><label>Staff Category</label><select id="sysUsersDbCategory">${buildRegistrationStaffCategorySelectHtml("teaching")}</select></div>
+          <div class="reg-field"><label>Output</label><select id="sysUsersDbOutputMode"><option value="view">View register</option><option value="print">Print register</option><option value="download">Download CSV</option></select></div>
+          <div class="reg-field reg-field--actions"><label>&nbsp;</label><button id="sysUsersDbProcessButton" type="button" class="ax-btn ax-btn--save reg-btn-mini">Process</button></div>
+        </div>
+        <div id="sysUsersDatabaseHost"></div>
       </section>
 
       ${buildInstitutionAdministratorsRestrictedPanel()}
     `;
+    bindRegistrationUsernameUppercase();
 
     const institutionDataRows = institutionRowsSorted.map((item) => ({
       id: Number(item.id || 0),
@@ -3584,10 +3688,15 @@ async function renderSystemRegistration(options = {}) {
       if (!canRegisterInstitution || !institutionCodePreview || !countySelect) return;
       const countyValue = String(countySelect.value || "").trim();
       const levelCode = String(levelSelect?.value || "").trim().toUpperCase();
+      const subCountyValue = String(document.getElementById("sysInstitutionSubCounty")?.value || "").trim();
       const categoryLabel = String(categorySelect?.value || "").trim();
-      if (!countyValue || !levelCode) {
+      if (!countyValue || !levelCode || !subCountyValue) {
         institutionCodePreview.value = "";
-        institutionCodePreview.placeholder = levelCode ? "Select county" : "Select county and level (P, CS, JS, SS)";
+        institutionCodePreview.placeholder = !countyValue
+          ? "Select county"
+          : !subCountyValue
+            ? "Enter sub county"
+            : "Select level (P, CS, JS, SS)";
         return;
       }
       const selectedCounty = countySelect.selectedOptions?.[0];
@@ -3601,16 +3710,22 @@ async function renderSystemRegistration(options = {}) {
             county: countyValue,
             county_code: countyCode,
             category: categoryLabel || levelCode,
-            category_code: levelCode
+            category_code: levelCode,
+            sub_county: subCountyValue
           })
         });
         const code = String(preview?.institution_code || "").trim();
         institutionCodePreview.value = code;
-        institutionCodePreview.placeholder = code ? "" : "e.g. 047/CS/001";
+        institutionCodePreview.placeholder = code ? "" : "e.g. 042/KC/CS/001";
+        const abbrevInput = document.getElementById("sysInstitutionSubCountyAbbrev");
+        if (abbrevInput && code) {
+          const parts = code.split("/");
+          if (parts.length >= 4) abbrevInput.value = parts[1];
+        }
       } catch (err) {
         institutionCodePreview.value = "";
         institutionCodePreview.placeholder =
-          String(err?.message || "").slice(0, 80) || "Preview unavailable — check county & level";
+          String(err?.message || "").slice(0, 80) || "Preview unavailable — check county, sub county & level";
       }
     };
 
@@ -3721,25 +3836,39 @@ async function renderSystemRegistration(options = {}) {
     };
 
     const toggleClassTeacherAssignmentFields = () => {
-      const isClassTeacher = normalizeRoleKey(sysUserRoleSelect?.value || "") === "CLASS_TEACHER";
-      if (sysClassTeacherGradeWrap) sysClassTeacherGradeWrap.style.display = isClassTeacher ? "" : "none";
-      if (sysClassTeacherStreamWrap) sysClassTeacherStreamWrap.style.display = isClassTeacher ? "" : "none";
-      if (!isClassTeacher) {
+      const staffCat = String(document.getElementById("sysUserStaffCategory")?.value || "teaching").toLowerCase();
+      const isTeaching = staffCat === "teaching";
+      const teachingExtras = document.getElementById("sysUserTeachingExtras");
+      if (teachingExtras) teachingExtras.style.display = isTeaching ? "" : "none";
+      const isClassTeacherRole = normalizeRoleKey(sysUserRoleSelect?.value || "") === "CLASS_TEACHER";
+      const isClassTeacherYes = String(document.getElementById("sysUserIsClassTeacher")?.value || "no") === "yes";
+      const showAssignment = isClassTeacherRole || (isTeaching && isClassTeacherYes);
+      if (sysClassTeacherGradeWrap) sysClassTeacherGradeWrap.style.display = showAssignment ? "" : "none";
+      if (sysClassTeacherStreamWrap) sysClassTeacherStreamWrap.style.display = showAssignment ? "" : "none";
+      if (!showAssignment) {
         if (sysClassTeacherGradeSelect) sysClassTeacherGradeSelect.value = "";
         resetClassTeacherStreamSelect();
-        if (sysClassTeacherStreamWrap) sysClassTeacherStreamWrap.style.display = "none";
       } else {
         refreshClassTeacherGradeOptions();
+      }
+      const assessYes = String(document.getElementById("sysUserAssessModules")?.value || "no") === "yes";
+      const rightsHost = document.getElementById("sysUserModuleRightsHost");
+      if (rightsHost) {
+        rightsHost.style.display = assessYes ? "" : "none";
+        if (assessYes && !rightsHost.dataset.loaded) renderRegistrationModuleRightsPicker(rightsHost);
       }
     };
 
     const refreshClassTeacherStreams = async () => {
       if (!sysClassTeacherStreamSelect || !sysClassTeacherStreamWrap) return;
-      const isClassTeacher = normalizeRoleKey(sysUserRoleSelect?.value || "") === "CLASS_TEACHER";
+      const isClassTeacherRole = normalizeRoleKey(sysUserRoleSelect?.value || "") === "CLASS_TEACHER";
+      const isClassTeacherYes = String(document.getElementById("sysUserIsClassTeacher")?.value || "no") === "yes";
+      const isTeaching = String(document.getElementById("sysUserStaffCategory")?.value || "teaching").toLowerCase() === "teaching";
+      const showAssignment = isClassTeacherRole || (isTeaching && isClassTeacherYes);
       const grade = String(sysClassTeacherGradeSelect?.value || "").trim();
-      if (!isClassTeacher || !grade) {
+      if (!showAssignment || !grade) {
         resetClassTeacherStreamSelect();
-        sysClassTeacherStreamWrap.style.display = "none";
+        if (sysClassTeacherStreamWrap) sysClassTeacherStreamWrap.style.display = "none";
         return;
       }
       const institutionId = Number(institutionSelect?.value || defaultInstitutionId || 0);
@@ -3788,24 +3917,73 @@ async function renderSystemRegistration(options = {}) {
       if (sysClassTeacherStreamWrap) sysClassTeacherStreamWrap.style.display = "none";
     };
 
+    document.getElementById("sysUserIsClassTeacher")?.addEventListener("change", toggleClassTeacherAssignmentFields);
+    document.getElementById("sysUserAssessModules")?.addEventListener("change", toggleClassTeacherAssignmentFields);
+
+    function renderRegistrationModuleRightsPicker(host) {
+      if (!host || host.dataset.loaded === "1") return;
+      const role = normalizeRoleKey(document.getElementById("sysUserRole")?.value || "");
+      const isAdmin = ["ADMIN", "HEAD_OF_INSTITUTION", "HEAD_OF_INSTITUTION_2", "DEPUTY_HEAD_OF_INSTITUTION", "ICT_MANAGER", "SYSTEM_ADMINISTRATOR"].includes(role);
+      const modules = isAdmin
+        ? (window.SIDEBAR_SUBMODULES ? Object.keys(window.SIDEBAR_SUBMODULES) : [])
+        : ["teacher-dashboard", "learner-attendance-management", "assessment-academic", "system-cbc-editor"];
+      host.innerHTML = `<div class="reg-module-rights-toolbar">
+        <strong>Module Access (registration)</strong>
+        <button type="button" class="ax-btn ax-btn--sm" id="sysRegRightsSelectAll">Select All</button>
+        <button type="button" class="ax-btn ax-btn--sm" id="sysRegRightsDeselectAll">Deselect All</button>
+        <button type="button" class="ax-btn ax-btn--save ax-btn--sm" id="sysRegRightsSaveNote">Save with User</button>
+      </div>
+      <div class="reg-module-rights-grid">${modules.map((m) => `<label><input type="checkbox" class="sys-reg-module-pick" value="${escapeHtmlAttribute(m)}" checked /> ${escapeHtml(m.replace(/-/g, " "))}</label>`).join("")}</div>
+      <p class="small-note">Non-admin users cannot be granted Institution/Finance/MoE dashboards. Class teachers get attendance register scoped to their grade/stream. Edit class teacher assignments later under Assessment &amp; Academic → Class Teachers Register.</p>`;
+      host.querySelector("#sysRegRightsSelectAll")?.addEventListener("click", () => host.querySelectorAll(".sys-reg-module-pick").forEach((cb) => { cb.checked = true; }));
+      host.querySelector("#sysRegRightsDeselectAll")?.addEventListener("click", () => host.querySelectorAll(".sys-reg-module-pick").forEach((cb) => { cb.checked = false; }));
+      host.dataset.loaded = "1";
+    }
+
+    function collectRegistrationModuleRights() {
+      const assessYes = String(document.getElementById("sysUserAssessModules")?.value || "no") === "yes";
+      if (!assessYes) return [];
+      return Array.from(document.querySelectorAll(".sys-reg-module-pick:checked")).map((cb) => String(cb.value || "").trim()).filter(Boolean);
+    }
+
     populateClassTeacherGradeSelect([], Number(defaultInstitutionId || 0));
     toggleClassTeacherAssignmentFields();
+
+    const refreshUserRegistrationRoleSelect = (categoryId = "teaching", preferredRole = "") => {
+      const roleSelect = document.getElementById("sysUserRole");
+      if (!roleSelect) return;
+      const filtered = filterRolesForRegistrationCategory(institutionUserRoleOptions, categoryId);
+      const nextRole =
+        filtered.find((row) => normalizeRoleKey(row.value) === normalizeRoleKey(preferredRole || roleSelect.value))?.value ||
+        filtered[0]?.value ||
+        defaultUserRole;
+      roleSelect.innerHTML = buildUserRegistrationRoleSelectHtml(filtered, nextRole);
+      return nextRole;
+    };
+
+    const syncUserRegistrationCategoryUi = (preferredRole = "") => {
+      const categoryId = String(document.getElementById("sysUserStaffCategory")?.value || "teaching").trim();
+      const roleKey = refreshUserRegistrationRoleSelect(categoryId, preferredRole);
+      toggleClassTeacherAssignmentFields();
+      refreshClassTeacherStreams();
+      renderUserRegistrationBioPanel(roleKey, categoryId);
+      return roleKey;
+    };
+
     sysUserRoleSelect?.addEventListener("change", () => {
       toggleClassTeacherAssignmentFields();
       refreshClassTeacherStreams();
-      void renderRegistrationStaffLinkPanel(sysUserRoleSelect.value, Number(institutionSelect?.value || defaultInstitutionId || 0), {
-        panelId: "sysRegistrationStaffLinkPanel",
-        listId: "sysRegistrationStaffLinkList",
-        fieldPrefix: "sysUser"
-      });
+      renderUserRegistrationBioPanel(sysUserRoleSelect.value, document.getElementById("sysUserStaffCategory")?.value || "teaching");
     });
-    void renderRegistrationStaffLinkPanel(sysUserRoleSelect?.value || defaultRole, Number(defaultInstitutionId || 0), {
-      panelId: "sysRegistrationStaffLinkPanel",
-      listId: "sysRegistrationStaffLinkList",
-      fieldPrefix: "sysUser"
+    document.getElementById("sysUserStaffCategory")?.addEventListener("change", () => {
+      syncUserRegistrationCategoryUi();
     });
+    if (!(options?.editUser && String(options?.registrationFocus || "").toLowerCase() === "user")) {
+      syncUserRegistrationCategoryUi(defaultUserRole);
+    }
     sysClassTeacherGradeSelect?.addEventListener("change", refreshClassTeacherStreams);
     countySelect?.addEventListener("change", refreshInstitutionCodePreview);
+    document.getElementById("sysInstitutionSubCounty")?.addEventListener("input", refreshInstitutionCodePreview);
     levelSelect?.addEventListener("change", () => {
       syncLevelCategory();
       refreshInstitutionCodePreview();
@@ -3875,18 +4053,29 @@ async function renderSystemRegistration(options = {}) {
         regBtn && (regBtn.disabled = true);
         const autoGenerate = String(document.getElementById("sysUserAutoPassword")?.value || "true") === "true";
         const selectedRole = String(document.getElementById("sysUserRole")?.value || defaultRole);
+        const identity = collectUnifiedRegistrationIdentity(selectedRole);
+        const welcomeDispatch = String(document.getElementById("sysUserWelcomeDispatch")?.value || "NONE").toUpperCase();
         const payload = {
           institution_id: Number(institutionSelect?.value || 0) || undefined,
-          full_name: String(document.getElementById("sysUserFullName")?.value || "").trim(),
-          username: String(document.getElementById("sysUserUsername")?.value || "").trim(),
+          full_name: identity.full_name,
+          username: normalizeRegistrationUsername(document.getElementById("sysUserUsername")?.value || ""),
           role: selectedRole,
-          email: String(document.getElementById("sysUserEmail")?.value || "").trim(),
-          phone: composePrefixedPhone("sysUserPhonePrefix", "sysUserPhoneLocal"),
+          email: identity.email,
+          phone: identity.phone,
           auto_generate_password: autoGenerate,
           password: autoGenerate ? null : String(document.getElementById("sysUserPassword")?.value || ""),
-          send_welcome_via: String(document.getElementById("sysUserWelcomeDispatch")?.value || "BOTH")
+          send_welcome_via: welcomeDispatch,
+          bio_profile: identity.bio_profile
         };
-        if (normalizeRoleKey(selectedRole) === "CLASS_TEACHER") {
+        if (!payload.full_name) {
+          alert("Full name is required in the profile section.");
+          return;
+        }
+        if (!payload.username) {
+          alert("Username is required.");
+          return;
+        }
+        if (normalizeRoleKey(selectedRole) === "CLASS_TEACHER" || (String(document.getElementById("sysUserIsClassTeacher")?.value || "no") === "yes" && String(document.getElementById("sysUserStaffCategory")?.value || "") === "teaching")) {
           const assignedGrade = String(document.getElementById("sysClassTeacherGrade")?.value || "").trim();
           if (!assignedGrade) {
             alert("Select a grade or form for the Class Teacher.");
@@ -3895,7 +4084,10 @@ async function renderSystemRegistration(options = {}) {
           payload.assigned_grade = assignedGrade;
           const assignedStream = String(document.getElementById("sysClassTeacherStream")?.value || "").trim();
           if (assignedStream) payload.assigned_stream = assignedStream;
+          payload.is_class_teacher = true;
         }
+        const moduleRights = collectRegistrationModuleRights();
+        if (moduleRights.length) payload.registration_module_keys = moduleRights;
         const editUserId = Number(window.__registrationEditUserId || 0);
         if (editUserId) {
           const result = await request(`/api/system/registry/users/${editUserId}`, {
@@ -3907,11 +4099,12 @@ async function renderSystemRegistration(options = {}) {
               phone: payload.phone,
               role: payload.role,
               assigned_grade: payload.assigned_grade,
-              assigned_stream: payload.assigned_stream
+              assigned_stream: payload.assigned_stream,
+              bio_profile: payload.bio_profile
             })
           });
           window.__registrationEditUserId = null;
-          alert(result?.message || "User updated successfully.");
+          alert(result?.message || "Saved successfully.");
           dispatchStaffIdentityUpdated({ source: "registry", userId: editUserId, sync: result?.staff_identity_sync || null });
           await renderSystemRegistration({ registrationFocus: "user" });
           return;
@@ -3921,8 +4114,8 @@ async function renderSystemRegistration(options = {}) {
           body: JSON.stringify(payload)
         });
         const passwordLine = result?.generated_password ? ` Generated Password: ${result.generated_password}` : "";
-        const dispatchNote = formatCredentialDispatchNote(result?.credential_dispatch);
-        alert(`${result.message || "User registered successfully."}${passwordLine}${dispatchNote}`);
+        const dispatchNote = welcomeDispatch === "NONE" ? " Credentials recorded — no welcome message sent." : formatCredentialDispatchNote(result?.credential_dispatch);
+        alert(`Saved successfully. ${result.message || "User registered."}${passwordLine}${dispatchNote}`);
         dispatchStaffIdentityUpdated({
           source: "registry",
           userId: Number(result?.id || 0) || null,
@@ -3934,6 +4127,24 @@ async function renderSystemRegistration(options = {}) {
       } finally {
         if (regBtn) regBtn.disabled = false;
       }
+    });
+
+    document.getElementById("sysClearUserFormButton")?.addEventListener("click", () => {
+      window.__registrationEditUserId = null;
+      ["sysUserUsername", "sysUserPassword", "sysUserPhoneLocal"].forEach((id) => setRegistrationFieldValue(id, ""));
+      setRegistrationSelectValue("sysUserAutoPassword", "true");
+      setRegistrationSelectValue("sysUserWelcomeDispatch", "NONE");
+      setRegistrationSelectValue("sysUserStaffCategory", "teaching");
+      syncUserRegistrationCategoryUi(defaultUserRole);
+      const btn = document.getElementById("sysRegisterUserButton");
+      if (btn) btn.textContent = "Save / Update User";
+    });
+
+    document.getElementById("sysUsersDbProcessButton")?.addEventListener("click", async () => {
+      const categoryId = String(document.getElementById("sysUsersDbCategory")?.value || "teaching").trim();
+      const host = document.getElementById("sysUsersDatabaseHost");
+      const institutionId = Number(institutionSelect?.value || defaultInstitutionId || 0);
+      await renderUsersDatabaseByCategory(categoryId, host, institutionId);
     });
 
     document.getElementById("refreshInstitutionRegistryButton")?.addEventListener("click", renderSystemRegistration);
@@ -3967,6 +4178,125 @@ async function renderSystemRegistration(options = {}) {
     renderRegisteredInstitutionsTable();
 
     const registerMoeTscButton = document.getElementById("sysRegisterMoeTscButton");
+    const bindMoeTscJurisdictionUi = () => {
+      const levelSelect = document.getElementById("sysMoeTscJurisdictionLevel");
+      const roleSelect = document.getElementById("sysMoeTscRole");
+      const regionWrap = document.getElementById("sysMoeTscRegionWrap");
+      const countyWrap = document.getElementById("sysMoeTscCountyWrap");
+      const subCountyWrap = document.getElementById("sysMoeTscSubCountyWrap");
+      const regionSelect = document.getElementById("sysMoeTscRegionSelect");
+      const countySelect = document.getElementById("sysMoeTscCountySelect");
+      const subCountyInput = document.getElementById("sysMoeTscSubCounty");
+      const codeInput = document.getElementById("sysMoeTscInstitutionCode");
+      if (!levelSelect || !codeInput) return;
+
+      let jurisdictionMeta = window.__moeTscJurisdictionMeta || null;
+      const loadMeta = async () => {
+        if (jurisdictionMeta) return jurisdictionMeta;
+        jurisdictionMeta = await request("/api/users/jurisdiction-meta");
+        window.__moeTscJurisdictionMeta = jurisdictionMeta;
+        return jurisdictionMeta;
+      };
+
+      const populateRegionOptions = (meta) => {
+        if (!regionSelect) return;
+        const regions = Array.isArray(meta?.regions) ? meta.regions : [];
+        regionSelect.innerHTML = `<option value="">Select region</option>${regions
+          .map((row) => `<option value="${escapeHtmlAttribute(row.code)}">${escapeHtml(row.name)} (${escapeHtml(row.code)})</option>`)
+          .join("")}`;
+      };
+
+      const populateCountyOptions = (meta, regionCode = "") => {
+        if (!countySelect) return;
+        const counties = Array.isArray(meta?.counties) ? meta.counties : [];
+        const filtered = regionCode
+          ? counties.filter((row) => String(row.region_code || "") === String(regionCode))
+          : counties;
+        countySelect.innerHTML = `<option value="">Select county</option>${filtered
+          .map((row) => `<option value="${escapeHtmlAttribute(row.code)}">${escapeHtml(row.name)} (${escapeHtml(row.code)})</option>`)
+          .join("")}`;
+      };
+
+      const syncVisibility = () => {
+        const level = String(levelSelect.value || "national").toLowerCase();
+        if (regionWrap) regionWrap.style.display = ["region", "county", "sub_county"].includes(level) ? "" : "none";
+        if (countyWrap) countyWrap.style.display = ["county", "sub_county"].includes(level) ? "" : "none";
+        if (subCountyWrap) subCountyWrap.style.display = level === "sub_county" ? "" : "none";
+      };
+
+      const refreshInstitutionCode = async () => {
+        const level = String(levelSelect.value || "national").trim();
+        const role = String(roleSelect?.value || "MOD").trim();
+        const regionCode = String(regionSelect?.value || "").trim();
+        const countyOption = countySelect?.selectedOptions?.[0];
+        const countyName = String(countyOption?.textContent || "").replace(/\s*\(\d{3}\)\s*$/, "").trim();
+        const countyCode = String(countySelect?.value || "").trim();
+        const subCounty = String(subCountyInput?.value || "").trim();
+        syncVisibility();
+        if (level === "region" && !regionCode) {
+          codeInput.value = "";
+          codeInput.placeholder = "Select region";
+          return;
+        }
+        if (level === "county" && (!regionCode || !countyCode)) {
+          codeInput.value = "";
+          codeInput.placeholder = "Select region and county";
+          return;
+        }
+        if (level === "sub_county" && (!regionCode || !countyCode || !subCounty)) {
+          codeInput.value = "";
+          codeInput.placeholder = "Select region, county, and type sub county";
+          return;
+        }
+        try {
+          const preview = await request("/api/users/preview-oversight-code", {
+            method: "POST",
+            body: JSON.stringify({
+              role,
+              jurisdiction_level: level,
+              region_code: regionCode,
+              county: countyName,
+              county_code: countyCode,
+              sub_county: subCounty
+            })
+          });
+          codeInput.value = String(preview?.institution_code || "").trim();
+          codeInput.placeholder = codeInput.value ? "" : "Unable to derive code";
+        } catch (err) {
+          codeInput.value = "";
+          codeInput.placeholder = String(err?.message || "Preview unavailable").slice(0, 72);
+        }
+      };
+
+      loadMeta()
+        .then((meta) => {
+          populateRegionOptions(meta);
+          populateCountyOptions(meta);
+          syncVisibility();
+          refreshInstitutionCode();
+        })
+        .catch(() => {
+          codeInput.placeholder = "Jurisdiction metadata unavailable";
+        });
+
+      levelSelect.addEventListener("change", async () => {
+        const meta = await loadMeta();
+        syncVisibility();
+        if (String(levelSelect.value || "") === "county" || String(levelSelect.value || "") === "sub_county") {
+          populateCountyOptions(meta, String(regionSelect?.value || ""));
+        }
+        refreshInstitutionCode();
+      });
+      roleSelect?.addEventListener("change", refreshInstitutionCode);
+      regionSelect?.addEventListener("change", async () => {
+        const meta = await loadMeta();
+        populateCountyOptions(meta, String(regionSelect.value || ""));
+        refreshInstitutionCode();
+      });
+      countySelect?.addEventListener("change", refreshInstitutionCode);
+      subCountyInput?.addEventListener("input", refreshInstitutionCode);
+    };
+
     if (registerMoeTscButton) {
       if (actorRole !== "SUPER_SYSTEM_DEVELOPER") {
         registerMoeTscButton.disabled = true;
@@ -3974,9 +4304,13 @@ async function renderSystemRegistration(options = {}) {
       registerMoeTscButton.addEventListener("click", async () => {
         try {
           const autoGenerate = String(document.getElementById("sysMoeTscAutoPassword")?.value || "true") === "true";
+          const countyOption = document.getElementById("sysMoeTscCountySelect")?.selectedOptions?.[0];
+          const countyName = String(countyOption?.textContent || "")
+            .replace(/\s*\(\d{3}\)\s*$/, "")
+            .trim();
           const payload = {
             full_name: String(document.getElementById("sysMoeTscFullName")?.value || "").trim(),
-            username: String(document.getElementById("sysMoeTscUsername")?.value || "").trim(),
+            username: String(document.getElementById("sysMoeTscUsername")?.value || "").trim().toUpperCase(),
             role: String(document.getElementById("sysMoeTscRole")?.value || "MOD").trim(),
             email: String(document.getElementById("sysMoeTscEmail")?.value || "").trim(),
             phone: composePrefixedPhone("sysMoeTscPhonePrefix", "sysMoeTscPhoneLocal"),
@@ -3985,10 +4319,11 @@ async function renderSystemRegistration(options = {}) {
             send_welcome_via: String(document.getElementById("sysMoeTscWelcomeDispatch")?.value || "BOTH"),
             oversight_scope: {
               level: String(document.getElementById("sysMoeTscJurisdictionLevel")?.value || "national").trim(),
-              region_code: String(document.getElementById("sysMoeTscRegionCode")?.value || "").trim(),
-              county: String(document.getElementById("sysMoeTscCounty")?.value || "").trim(),
+              region_code: String(document.getElementById("sysMoeTscRegionSelect")?.value || "").trim(),
+              county: countyName,
+              county_code: String(document.getElementById("sysMoeTscCountySelect")?.value || "").trim(),
               sub_county: String(document.getElementById("sysMoeTscSubCounty")?.value || "").trim(),
-              code_prefix: String(document.getElementById("sysMoeTscCodePrefix")?.value || "").trim()
+              institution_code: String(document.getElementById("sysMoeTscInstitutionCode")?.value || "").trim().toUpperCase()
             }
           };
           const result = await request("/api/users", {
@@ -4003,8 +4338,17 @@ async function renderSystemRegistration(options = {}) {
         }
       });
     }
+    bindMoeTscJurisdictionUi();
 
     const registerDeveloperButton = document.getElementById("sysRegisterDeveloperButton");
+    const syncDevInstitutionCodePreview = () => {
+      const role = String(document.getElementById("sysDevRole")?.value || "SUPER_SYSTEM_DEVELOPER").trim();
+      const codeInput = document.getElementById("sysDevInstitutionCode");
+      if (!codeInput) return;
+      codeInput.value = role === "SYSTEM_DEVELOPER" ? "254/SD/001" : "254/SSD/001";
+    };
+    document.getElementById("sysDevRole")?.addEventListener("change", syncDevInstitutionCodePreview);
+    syncDevInstitutionCodePreview();
     if (registerDeveloperButton) {
       if (actorRole !== "SUPER_SYSTEM_DEVELOPER") {
         registerDeveloperButton.disabled = true;
@@ -4013,10 +4357,9 @@ async function renderSystemRegistration(options = {}) {
         try {
           const autoGenerate = String(document.getElementById("sysDevAutoPassword")?.value || "true") === "true";
           const payload = {
-            institution_id: Number(document.getElementById("sysDevInstitutionId")?.value || 0) || undefined,
             full_name: String(document.getElementById("sysDevFullName")?.value || "").trim(),
-            username: String(document.getElementById("sysDevUsername")?.value || "").trim(),
-            role: String(document.getElementById("sysDevRoleValue")?.value || "SUPER_SYSTEM_DEVELOPER"),
+            username: String(document.getElementById("sysDevUsername")?.value || "").trim().toUpperCase(),
+            role: String(document.getElementById("sysDevRole")?.value || "SUPER_SYSTEM_DEVELOPER"),
             email: String(document.getElementById("sysDevEmail")?.value || "").trim(),
             phone: composePrefixedPhone("sysDevPhonePrefix", "sysDevPhoneLocal"),
             auto_generate_password: autoGenerate,
@@ -4028,7 +4371,7 @@ async function renderSystemRegistration(options = {}) {
             body: JSON.stringify(payload)
           });
           const generated = result?.generated_password ? ` Temporary Password: ${result.generated_password}` : "";
-          alert(`Developer account registered.${generated}`);
+          alert(`SSD/SD account registered.${generated}`);
           await renderSystemRegistration({ registrationFocus: "developers" });
         } catch (error) {
           alert(error.message);
@@ -4125,7 +4468,7 @@ async function renderSystemRegistration(options = {}) {
         const payload = {
           institution_id: institutionId,
           full_name: String(document.getElementById("sysHoiFullName")?.value || "").trim(),
-          username: String(document.getElementById("sysHoiUsername")?.value || "").trim(),
+          username: normalizeRegistrationUsername(document.getElementById("sysHoiUsername")?.value || ""),
           role: String(document.getElementById("sysHoiRole")?.value || defaultHoiAdminRole),
           email: String(document.getElementById("sysHoiEmail")?.value || "").trim(),
           phone: composePrefixedPhone("sysHoiPhonePrefix", "sysHoiPhoneLocal"),
@@ -4354,10 +4697,11 @@ async function renderSystemRegistration(options = {}) {
     const hoiAdminSection = document.getElementById("registrationHoiAdminSection");
     const hoiAdminRestrictedSection = document.getElementById("registrationHoiAdminRestrictedSection");
     const userSection = document.getElementById("registrationUserSection");
+    const usersDatabaseSection = document.getElementById("registrationUsersDatabaseSection");
     const usersListSection = document.getElementById("registrationUsersListSection");
     const registrationFocus = String(options?.registrationFocus || "").toLowerCase();
     const hideAllSections = () => {
-      [institutionSection, developerSection, moeTscSection, hoiAdminSection, hoiAdminRestrictedSection, userSection, usersListSection].forEach((section) => {
+      [institutionSection, developerSection, moeTscSection, hoiAdminSection, hoiAdminRestrictedSection, userSection, usersDatabaseSection, usersListSection].forEach((section) => {
         if (section) section.style.display = "none";
       });
     };
@@ -4392,8 +4736,13 @@ async function renderSystemRegistration(options = {}) {
     } else if (registrationFocus === "user") {
       hideAllSections();
       if (userSection) userSection.style.display = "";
-      document.querySelector("#sysUserFullName")?.focus();
-      document.querySelector("#sysUserFullName")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      document.querySelector("#sysUserStaffCategory")?.focus();
+      document.querySelector("#sysUserStaffCategory")?.scrollIntoView({ behavior: "smooth", block: "center" });
+    } else if (registrationFocus === "users-database") {
+      hideAllSections();
+      if (usersDatabaseSection) usersDatabaseSection.style.display = "";
+      document.querySelector("#sysUsersDbCategory")?.focus();
+      document.querySelector("#sysUsersDbCategory")?.scrollIntoView({ behavior: "smooth", block: "center" });
     } else {
       hideAllSections();
     }
@@ -4437,7 +4786,7 @@ async function renderSystemRegistration(options = {}) {
         }
         if (registrationFocus === "user") {
           const registerBtn = document.getElementById("sysRegisterUserButton");
-          if (registerBtn) registerBtn.textContent = "Update User";
+          if (registerBtn) registerBtn.textContent = "Save / Update User";
         }
       }
       if (registrationFocus === "user" && normalizeRoleKey(options.editUser?.role) === "CLASS_TEACHER") {
@@ -4486,24 +4835,39 @@ function formatUserLastSeenLabel(isoValue, isOnline = false) {
   return remDays > 0 ? `${months} mo ${remDays} day${remDays === 1 ? "" : "s"} ago` : `${months} month${months === 1 ? "" : "s"} ago`;
 }
 
+function formatUserLocation(row = {}) {
+  if (row.location) return row.location;
+  const parts = [row.geo_city, row.geo_country].filter(Boolean);
+  return parts.length ? parts.join(", ") : "—";
+}
+
+function formatSessionDurationParts(startIso) {
+  if (!startIso) return "—";
+  const ms = Math.max(0, Date.now() - new Date(startIso).getTime());
+  const totalSec = Math.floor(ms / 1000);
+  const hrs = Math.floor(totalSec / 3600);
+  const mins = Math.floor((totalSec % 3600) / 60);
+  const secs = totalSec % 60;
+  return `${hrs} hr, ${mins} min, ${secs} sec`;
+}
+
 function formatUserSessionLabel(row = {}) {
   const online = Boolean(row.is_online);
   if (online) {
     const start = row.session_started_at || row.last_login_at || row.time_in || row.last_seen_at;
-    if (start) {
-      const ms = Date.now() - new Date(start).getTime();
-      const mins = Math.max(0, Math.floor(ms / 60000));
-      if (mins < 60) return `Online — ${mins || 1} minute${mins === 1 ? "" : "s"} active`;
-      const hrs = Math.floor(mins / 60);
-      const remMins = mins % 60;
-      return remMins > 0
-        ? `Online — ${hrs} hr${hrs === 1 ? "" : "s"} ${remMins} min active`
-        : `Online — ${hrs} hr${hrs === 1 ? "" : "s"} active`;
-    }
-    return "Online now";
+    const duration = start ? formatSessionDurationParts(start) : "—";
+    const loginAt = start ? formatDateTime(start) : "—";
+    const ip = row.ip_address || "—";
+    const loc = formatUserLocation(row);
+    return `Logged in ${loginAt} · Active ${duration} · IP ${ip} · ${loc}`;
   }
-  const lastSeen = row.last_seen_at || row.time_out || row.last_login_at;
-  return formatUserLastSeenLabel(lastSeen, false);
+  const lastLogin = row.last_login_at || row.last_seen_at || row.time_out;
+  const ip = row.ip_address || "—";
+  const loc = formatUserLocation(row);
+  if (lastLogin) {
+    return `Last login ${formatDateTime(lastLogin)} · IP ${ip} · ${loc}`;
+  }
+  return formatUserLastSeenLabel(lastLogin, false);
 }
 
 function canManageMarksEntryUserAccess() {
@@ -4550,26 +4914,132 @@ function renderUsersDirectoryActionsCell(row = {}, opts = {}) {
 }
 
 function renderUsersDirectoryTableRow(row = {}, index = 0, opts = {}) {
-  return `<tr>
+  if (opts.variant === "failed" || opts.variant === "success") {
+    return `<tr>
+      <td>${index + 1}</td>
+      <td>${escapeHtml(row.username || "—")}</td>
+      <td>${escapeHtml(row.attempted_role || "—")}</td>
+      <td>${escapeHtml(row.institution_code || "—")}</td>
+      <td>${escapeHtml(row.ip_address || "—")}</td>
+      <td>${escapeHtml(formatUserLocation(row))}</td>
+      <td>${escapeHtml(row.failure_reason || (opts.variant === "success" ? "Successful login" : "—"))}</td>
+      <td>${escapeHtml(row.otp_method || "—")}</td>
+      <td>${escapeHtml(formatDateTime(row.attempted_at || row.created_at))}</td>
+    </tr>`;
+  }
+  const start = row.session_started_at || row.last_login_at || row.time_in || null;
+  const duration = row.is_online && start ? formatSessionDurationParts(start) : "—";
+  const loginCell = row.is_online
+    ? formatDateTime(start)
+    : formatDateTime(row.last_login_at || row.last_seen_at || row.time_out);
+  return `<tr data-sec-user-online="${row.is_online ? "1" : "0"}" data-sec-session-start="${escapeHtml(start || "")}">
     <td>${index + 1}</td>
     <td>${escapeHtml(row.username || "—")}</td>
     <td>${escapeHtml(row.full_name || "—")}</td>
-    <td>${escapeHtml(formatUserSessionLabel(row))}</td>
+    <td class="sec-users-login-at">${escapeHtml(loginCell || "—")}</td>
+    <td class="sec-users-duration">${escapeHtml(duration)}</td>
+    <td>${escapeHtml(row.ip_address || "—")}</td>
+    <td>${escapeHtml(formatUserLocation(row))}</td>
     ${renderUsersDirectoryActionsCell(row, opts)}
   </tr>`;
 }
 
 function renderUsersDirectoryTable(title, rows = [], opts = {}) {
+  if (opts.variant === "failed" || opts.variant === "success") {
+    const head =
+      opts.variant === "success"
+        ? "<th>No.</th><th>Username Attempted</th><th>Role</th><th>Institution Code</th><th>IP Address</th><th>Location</th><th>Status</th><th>OTP Method</th><th>Time</th>"
+        : "<th>No.</th><th>Username Attempted</th><th>Role</th><th>Institution Code</th><th>IP Address</th><th>Location</th><th>Reason</th><th>OTP Method</th><th>Time</th>";
+    const emptyNote =
+      opts.variant === "success" ? "No successful login attempts recorded." : "No failed login attempts recorded.";
+    return `
+    <section class="sec-users-panel sec-users-panel--goldfish">
+      <h4>${escapeHtml(title)} (${formatNumber(rows.length)})</h4>
+      ${rows.length
+        ? `<table class="sec-users-table"><thead><tr>${head}</tr></thead><tbody>${rows
+            .map((row, idx) => renderUsersDirectoryTableRow(row, idx, opts))
+            .join("")}</tbody></table>`
+        : `<p class="small-note">${emptyNote}</p>`}
+    </section>`;
+  }
   const actionsHead = opts.showActionsCol ? "<th class=\"sec-users-actions-head\">Actions</th>" : "";
   return `
     <section class="sec-users-panel sec-users-panel--goldfish">
       <h4>${escapeHtml(title)} (${formatNumber(rows.length)})</h4>
       ${rows.length
-        ? `<table class="sec-users-table sec-users-table--with-actions"><thead><tr><th>No.</th><th>Username</th><th>Name</th><th>Duration / Last seen</th>${actionsHead}</tr></thead><tbody>${rows
+        ? `<table class="sec-users-table sec-users-table--with-actions"><thead><tr><th>No.</th><th>Username</th><th>Name</th><th>Logged In / Last Login</th><th>Duration</th><th>IP Address</th><th>Location</th>${actionsHead}</tr></thead><tbody>${rows
             .map((row, idx) => renderUsersDirectoryTableRow(row, idx, opts))
             .join("")}</tbody></table>`
         : `<p class="small-note">No users in this list.</p>`}
     </section>`;
+}
+
+function wireSecUsersLiveDurationTicker(host) {
+  if (!host) return;
+  if (host._secUsersTicker) clearInterval(host._secUsersTicker);
+  host._secUsersTicker = setInterval(() => {
+    host.querySelectorAll("tr[data-sec-user-online='1']").forEach((tr) => {
+      const start = tr.getAttribute("data-sec-session-start");
+      const cell = tr.querySelector(".sec-users-duration");
+      if (cell && start) cell.textContent = formatSessionDurationParts(start);
+    });
+  }, 1000);
+}
+
+function renderLoginAttemptsFilterToolbar() {
+  return `
+    <div class="toolbar toolbar--horizontal sec-login-attempts-filter" id="secLoginAttemptsFilter">
+      <label>Username <input type="text" id="secLoginFilterUsername" placeholder="Search username" /></label>
+      <label>IP <input type="text" id="secLoginFilterIp" placeholder="Search IP" /></label>
+      <label>From <input type="datetime-local" id="secLoginFilterFrom" /></label>
+      <label>To <input type="datetime-local" id="secLoginFilterTo" /></label>
+      <button type="button" class="ax-btn ax-btn--process" id="secLoginFilterApply">Apply</button>
+      <button type="button" class="ax-btn" id="secLoginFilterClear">Clear</button>
+    </div>`;
+}
+
+function renderUsersDirectoryPanels(payload = {}, tableOpts = {}) {
+  const online = Array.isArray(payload?.online) ? payload.online : [];
+  const offline = Array.isArray(payload?.offline) ? payload.offline : [];
+  const failed = Array.isArray(payload?.failed_attempts) ? payload.failed_attempts : [];
+  const successful = Array.isArray(payload?.successful_attempts) ? payload.successful_attempts : [];
+  return `
+    <div class="sec-users-split">
+      ${renderUsersDirectoryTable("Current Users", online, tableOpts)}
+      ${renderUsersDirectoryTable("Previous Users", offline, tableOpts)}
+    </div>
+    ${renderLoginAttemptsFilterToolbar()}
+    ${renderUsersDirectoryTable("Attempted Logins (Unsuccessful)", failed, { ...tableOpts, variant: "failed" })}
+    ${renderUsersDirectoryTable("Successful Logins", successful, { ...tableOpts, variant: "success" })}`;
+}
+
+function wireSecLoginAttemptsFilter(host, reloadFn) {
+  if (!host) return;
+  const applyBtn = host.querySelector("#secLoginFilterApply");
+  const clearBtn = host.querySelector("#secLoginFilterClear");
+  if (!applyBtn || applyBtn.dataset.wired === "1") return;
+  applyBtn.dataset.wired = "1";
+  const collectFilters = () => {
+    const fromRaw = host.querySelector("#secLoginFilterFrom")?.value || "";
+    const toRaw = host.querySelector("#secLoginFilterTo")?.value || "";
+    const toIso = (value) => (value ? String(value).replace("T", " ") + ":00" : "");
+    return {
+      username: host.querySelector("#secLoginFilterUsername")?.value?.trim() || "",
+      ip: host.querySelector("#secLoginFilterIp")?.value?.trim() || "",
+      from: toIso(fromRaw),
+      to: toIso(toRaw)
+    };
+  };
+  applyBtn.addEventListener("click", () => {
+    if (typeof reloadFn === "function") reloadFn(collectFilters());
+  });
+  clearBtn?.addEventListener("click", () => {
+    ["#secLoginFilterUsername", "#secLoginFilterIp", "#secLoginFilterFrom", "#secLoginFilterTo"].forEach((sel) => {
+      const el = host.querySelector(sel);
+      if (el) el.value = "";
+    });
+    if (typeof reloadFn === "function") reloadFn({});
+  });
 }
 
 function wireSecUsersMarksEntryActions(host, reloadFn) {
@@ -4683,10 +5153,18 @@ async function renderSecurityUsersDirectory(options = {}) {
           <div id="secUsersLists"></div>
         </section>`;
     }
-    const query =
+    const attemptFilters = options.loginAttemptFilters || {};
+    const filterParams = new URLSearchParams();
+    if (attemptFilters.username) filterParams.set("username", attemptFilters.username);
+    if (attemptFilters.ip) filterParams.set("ip", attemptFilters.ip);
+    if (attemptFilters.from) filterParams.set("from", attemptFilters.from);
+    if (attemptFilters.to) filterParams.set("to", attemptFilters.to);
+    const filterQuery = filterParams.toString();
+    const queryBase =
       enterpriseView && institutionId
         ? `/api/security/users-directory?scope=enterprise&institution_id=${institutionId}`
         : "/api/security/users-directory?scope=institution";
+    const query = filterQuery ? `${queryBase}&${filterQuery}` : queryBase;
     const payload = await request(query);
     if (!payload || typeof payload !== "object") {
       throw new Error("Users directory unavailable — retry shortly.");
@@ -4699,13 +5177,12 @@ async function renderSecurityUsersDirectory(options = {}) {
       showActionsCol: true,
       canManageMarksEntry: canManageMarksEntryUserAccess()
     };
-    const reloadDirectory = () => renderSecurityUsersDirectory(options);
-    host.innerHTML = `
-      <div class="sec-users-split">
-        ${renderUsersDirectoryTable("Current Users", online, tableOpts)}
-        ${renderUsersDirectoryTable("Previous Users", offline, tableOpts)}
-      </div>`;
+    const reloadDirectory = (loginAttemptFilters = attemptFilters) =>
+      renderSecurityUsersDirectory({ ...options, loginAttemptFilters });
+    host.innerHTML = renderUsersDirectoryPanels(payload, tableOpts);
+    wireSecUsersLiveDurationTicker(host);
     wireSecUsersMarksEntryActions(host, reloadDirectory);
+    wireSecLoginAttemptsFilter(host, reloadDirectory);
     bindHorizontalSubmoduleTabs("enterprise-access-management", document.getElementById("formArea"), async (sub) => {
       currentSidebarSubmoduleId = sub.id;
       await openModule(sub.targetModule, { ...(sub.options || {}), accessHubOnly: false });
@@ -4974,23 +5451,27 @@ function formatAccountStatusLabel(row = {}) {
 }
 
 function formatInstitutionLevelDisplay(row = {}) {
-  const codeFromInstitutionCode = (() => {
-    const parts = String(row.institution_code || "").split("/");
-    return parts.length >= 2 ? parts[1].trim().toUpperCase() : "";
-  })();
+  const codeParts = String(row.institution_code || "").split("/").map((p) => p.trim().toUpperCase());
+  const levelFromCode = codeParts.length >= 3 ? codeParts[2] : "";
   const raw = String(
-    row.category_code || row.category || row.institution_level || codeFromInstitutionCode || ""
+    row.category_code || row.category || row.institution_level || levelFromCode || ""
   ).trim();
-  if (!raw) return "-";
+  if (!raw) {
+    if (/comprehensive/i.test(String(row.institution_name || row.name || ""))) return "CS";
+    return "-";
+  }
   const upper = raw.toUpperCase();
   const map = {
     PRIMARY: "P",
+    "PRIMARY SCHOOL": "P",
     PRY: "P",
     P: "P",
     COMPREHENSIVE: "CS",
+    "COMPREHENSIVE SCHOOL": "CS",
     CS: "CS",
     JUNIOR: "JP",
     JP: "JP",
+    JS: "JP",
     SECONDARY: "SS",
     SS: "SS",
     SPECIAL: "SP",
@@ -4999,6 +5480,8 @@ function formatInstitutionLevelDisplay(row = {}) {
     TVET: "TVET"
   };
   if (map[upper]) return map[upper];
+  if (/comprehensive/i.test(upper)) return "CS";
+  if (/primary/i.test(upper)) return "P";
   return upper.length <= 4 ? upper : upper;
 }
 
@@ -7920,8 +8403,10 @@ async function refreshStreamSelectForLevel(selectEl, levelChoice = "") {
     )
   ).sort((a, b) => a.localeCompare(b));
   const current = String(selectEl.value || "");
+  const streamItems = streams.length > 1 ? [`<option value="__ALL__">All</option>`] : [];
   selectEl.innerHTML = [
     `<option value="">Select stream</option>`,
+    ...streamItems,
     `<option value="N/A">N/A</option>`,
     ...streams.map((item) => `<option value="${escapeHtml(item)}">${escapeHtml(item)}</option>`)
   ].join("");
@@ -8861,9 +9346,16 @@ function wireExamGenerationPanel() {
   controls.generate?.addEventListener("click", async () => {
     const payload = getPayload();
     if (!payload) return;
+    const generateButton = controls.generate;
+    const previousLabel = String(generateButton?.textContent || "Generate");
+    if (generateButton) {
+      generateButton.disabled = true;
+      generateButton.textContent = "Generating, please wait…";
+    }
     try {
       const generated = await request("/api/academic/exams/auto-generate", {
         method: "POST",
+        timeoutMs: 300000,
         body: JSON.stringify({
           title: payload.title,
           grade: payload.grade || "",
@@ -8882,26 +9374,36 @@ function wireExamGenerationPanel() {
           total_percentage: Number(payload.totalPercentage || 0)
         })
       });
-      const serialAllocation = await request("/api/academic/exams/allocate-serials", {
-        method: "POST",
-        body: JSON.stringify({
-          exam_id: Number(generated?.id || 0) || 0,
-          grade: payload.grade,
-          form_name: payload.formName,
-          stream: payload.stream,
-          learning_area: payload.learningArea,
-          exam_type: payload.session,
-          term: payload.term,
-          year: payload.year,
-          mode:
-            payload.outputMode === "per_learner"
-              ? "per_learner"
-              : payload.outputMode === "per_stream"
-                ? "per_stream"
-                : "per_grade"
-        })
-      });
+      if (fields.generatedText) {
+        fields.generatedText.value = String(generated?.examText || "No exam text returned.").trim();
+        fields.generatedText.readOnly = true;
+      }
       examPanelState.generatedExam = { id: generated?.id, payload };
+      let serialAllocation = { serials: [] };
+      try {
+        serialAllocation = await request("/api/academic/exams/allocate-serials", {
+          method: "POST",
+          timeoutMs: 120000,
+          body: JSON.stringify({
+            exam_id: Number(generated?.id || 0) || 0,
+            grade: payload.grade,
+            form_name: payload.formName,
+            stream: payload.stream,
+            learning_area: payload.learningArea,
+            exam_type: payload.session,
+            term: payload.term,
+            year: payload.year,
+            mode:
+              payload.outputMode === "per_learner"
+                ? "per_learner"
+                : payload.outputMode === "per_stream"
+                  ? "per_stream"
+                  : "per_grade"
+          })
+        });
+      } catch (serialErr) {
+        console.warn("[exam-gen] allocate-serials skipped:", serialErr?.message || serialErr);
+      }
       examPanelState.serials = Array.isArray(serialAllocation?.serials) ? serialAllocation.serials : [];
       const previewSerial = buildLearnerExamSerial({
         learningArea: payload.learningArea,
@@ -8937,6 +9439,11 @@ function wireExamGenerationPanel() {
       }
     } catch (error) {
       alert(`${error.message}\nExam generation uses strands/sub-strands with AI even without uploaded notes.`);
+    } finally {
+      if (generateButton) {
+        generateButton.disabled = false;
+        generateButton.textContent = previousLabel;
+      }
     }
   });
 
@@ -11236,6 +11743,7 @@ function wireExamEngineDashboardSubscriptions() {
 }
 
 async function refreshDashboardFromExamEngine(event = {}) {
+  if (isDashboardReloadBlocked()) return;
   const intelPanel = document.getElementById("dashboardAnalyticsPanel");
   if (intelPanel?.querySelector(".dash-intel-command-center, .icc-command-center")) return;
   if (examEngineDashboardRefreshTimer) clearTimeout(examEngineDashboardRefreshTimer);
@@ -11305,26 +11813,167 @@ async function renderAcademicEngine(options = {}) {
   document.getElementById("formArea").innerHTML = `<div class="module-header-card submodule-section-gold"><h3>Academic Engine</h3><p class="small-note">Select an academic submodule from the sidebar.</p></div>`;
 }
 
+async function renderAssessmentAcademic(options = {}) {
+  const AA = window.IMIS_AA_SHARED;
+  lockWorkspaceModuleNavigation("assessment-academic");
+  ensureWorkspaceModuleShell("assessment-academic");
+  currentModule = "assessment-academic";
+  window.currentModule = currentModule;
+  activeWorkspaceModule = "assessment-academic";
+  setActiveSidebarButton("assessment-academic");
+  document.getElementById("moduleTitle").textContent = "Assessment & Academic";
+  stopDashboardAutoRefresh();
+
+  const topAreaEl = document.getElementById("dashboardTopArea");
+  const analyticsEl = document.getElementById("dashboardAnalyticsPanel");
+  if (topAreaEl) {
+    topAreaEl.hidden = true;
+    topAreaEl.style.display = "none";
+  }
+  if (analyticsEl) {
+    analyticsEl.hidden = true;
+    analyticsEl.innerHTML = "";
+  }
+
+  const ssdId = window.IMIS_DASHBOARD_DATA?.getSsdInstitutionId?.();
+  if (ssdId) {
+    window.dashboardSummaryInstitutionId = Number(ssdId);
+    window.dashboardInstitutionOverride = Number(ssdId);
+  }
+
+  const formArea = document.getElementById("formArea");
+  const tableArea = document.querySelector(".main-content .table-area");
+  const cardsEl = document.getElementById("cards");
+  if (tableArea) tableArea.style.display = "none";
+  if (cardsEl) {
+    cardsEl.innerHTML = "";
+    cardsEl.hidden = true;
+  }
+  if (formArea) {
+    formArea.hidden = false;
+    formArea.style.display = "block";
+  }
+
+  if (AA && !AA.isModuleEnabled()) {
+    formArea.innerHTML = `<div class="module-header-card submodule-section-gold"><h3>Assessment & Academic</h3><p class="small-note">Module disabled. Add <code>?aa=1</code> to the URL or set <code>localStorage.imis_aa_module=1</code>, then hard-refresh.</p></div>`;
+    syncDashboardChrome();
+    return;
+  }
+
+  formArea.innerHTML = `<div data-aa-shell-host class="aa-module-root"></div>`;
+  const host = formArea.querySelector("[data-aa-shell-host]");
+  if (window.IMIS_ASSESSMENT_ACADEMIC?.mountShell) {
+    if (window.IMIS_AA_SHARED?.ensureCsrfToken) void window.IMIS_AA_SHARED.ensureCsrfToken();
+    window.IMIS_ASSESSMENT_ACADEMIC.mountShell(host, options);
+    if (typeof renderCbcCurriculumEditor === "function" && !window.IMIS_EXAM_V2_GENERATION) {
+      const bootHost = document.createElement("div");
+      bootHost.hidden = true;
+      bootHost.setAttribute("aria-hidden", "true");
+      document.body.appendChild(bootHost);
+      void renderCbcCurriculumEditor({
+        _aaEmbedOnly: true,
+        _aaEmbedHost: bootHost,
+        examTab: "exam-generation",
+        _fromExamEngine: true
+      }).finally(() => bootHost.remove());
+    }
+  } else {
+    const errMsg = options._aaLoadError || "Assessment & Academic shell not loaded.";
+    host.innerHTML = `<div class="aa-error"><p class="small-note"><strong>${escapeHtml(errMsg)}</strong></p><p class="small-note">Hard-refresh (Ctrl+Shift+R) on port shown in the server banner.</p></div>`;
+  }
+  syncDashboardChrome();
+  resetDataTable("Assessment & Academic module loaded.");
+  decorateSubmoduleGoldPanels(formArea);
+}
+
+async function renderResourceStoreAdmin(options = {}) {
+  currentModule = "system-resource-store-admin";
+  setActiveSidebarButton("enterprise-resource-store");
+  document.getElementById("moduleTitle").textContent = "Public Resource Store";
+  stopDashboardAutoRefresh();
+  const formArea = document.getElementById("formArea");
+  const tableArea = document.querySelector(".main-content .table-area");
+  if (tableArea) tableArea.style.display = "none";
+  document.getElementById("cards").innerHTML = "";
+  formArea.innerHTML = `<div class="module-header-card submodule-section-gold"><h3>Public Resource Store</h3><p class="small-note">Set M-Pesa / bank payment details and per-document prices for the public library at <a href="/resources.html" target="_blank" rel="noopener">/resources.html</a>.</p></div><div data-resource-store-admin-host></div><div id="prlAccessMonitorHost" class="sec-users-hub sec-users-hub--goldfish" style="margin-top:12px"></div>`;
+  const host = formArea.querySelector("[data-resource-store-admin-host]");
+  if (window.IMIS_RESOURCE_STORE_ADMIN?.renderAdminPanel) {
+    await window.IMIS_RESOURCE_STORE_ADMIN.renderAdminPanel(host, options);
+  } else {
+    host.innerHTML = `<p class="small-note">Resource store admin script not loaded. Hard-refresh (Ctrl+Shift+R).</p>`;
+  }
+  try {
+    const monitorHost = formArea.querySelector("#prlAccessMonitorHost");
+    if (monitorHost) {
+      monitorHost.innerHTML = `<header class="sec-users-hub__head"><h3>Resource Documents — Access Monitor</h3></header><p class="small-note">Live IMIS sessions and failed login attempts for SSD monitoring.</p><div id="prlAccessMonitorLists"><p class="small-note">Loading access monitor…</p></div>`;
+      let monitorQuery = "/api/security/users-directory?scope=institution";
+      if (isSuperSystemDeveloperPortal()) {
+        const institutions = (await loadEnterpriseRegistryBundle()).institutions;
+        const firstId = Number((Array.isArray(institutions) ? institutions : [])[0]?.id || 0);
+        if (firstId) monitorQuery = `/api/security/users-directory?scope=enterprise&institution_id=${firstId}`;
+      }
+      const accessPayload = await request(monitorQuery);
+      const listsHost = monitorHost.querySelector("#prlAccessMonitorLists");
+      if (listsHost && accessPayload) {
+        listsHost.innerHTML = renderUsersDirectoryPanels(accessPayload, {
+          showActionsCol: false,
+          canManageMarksEntry: false
+        });
+        wireSecUsersLiveDurationTicker(listsHost);
+      }
+    }
+  } catch (_) {
+    /* access monitor optional */
+  }
+  bindHorizontalSubmoduleTabs("enterprise-resource-store", formArea, async (sub) => {
+    currentSidebarSubmoduleId = sub.id;
+    await openModule(sub.targetModule, { ...(sub.options || {}), accessHubOnly: false });
+  });
+  decorateSubmoduleGoldPanels(formArea);
+  const prlHost = formArea.querySelector("#prlRoot");
+  if (!prlHost) applyCompactIconButtons(formArea);
+  resetDataTable("Resource store settings loaded.");
+}
+
 async function renderCbcCurriculumEditor(options = {}) {
-  if (!options._fromExamEngine && window.IMIS_EXAM_ENGINE?.routeSubmodule) {
+  const aaEmbedOnly = Boolean(options._aaEmbedOnly && options._aaEmbedHost);
+  const aaEmbedHost = aaEmbedOnly ? options._aaEmbedHost : null;
+
+  if (!aaEmbedOnly && !options._fromExamEngine && window.IMIS_EXAM_ENGINE?.routeSubmodule) {
     const hubTab = normalizeExamTabKey(options?.examTab || "__empty__");
     if (window.IMIS_EXAM_ENGINE_REGISTRY) {
+      lockWorkspaceModuleNavigation("system-cbc-editor");
+      ensureWorkspaceModuleShell("system-cbc-editor");
       const routed = await window.IMIS_EXAM_ENGINE.routeSubmodule(hubTab, options);
-      if (routed?.handled) return;
+      if (routed?.handled) {
+        syncDashboardChrome();
+        return;
+      }
     } else if (hubTab === "dashboard" || EXAM_ENGINE_HUB_TABS.has(hubTab)) {
+      lockWorkspaceModuleNavigation("system-cbc-editor");
+      ensureWorkspaceModuleShell("system-cbc-editor");
       const routed = await window.IMIS_EXAM_ENGINE.routeSubmodule(hubTab, options);
-      if (routed?.handled) return;
+      if (routed?.handled) {
+        syncDashboardChrome();
+        return;
+      }
     }
+  }
+  if (!aaEmbedOnly) {
+    lockWorkspaceModuleNavigation("system-cbc-editor");
+    ensureWorkspaceModuleShell("system-cbc-editor");
   }
   if (options.examEntryYear) syncDashboardPerfYear(options.examEntryYear);
   if (options.examEntryGrade) {
     dashboardPerformanceFilters.grade = String(options.examEntryGrade || "").trim();
     dashboardPerformanceFilters.pendingGrade = dashboardPerformanceFilters.grade;
   }
-  setActiveSidebarButton("system-cbc-editor");
-  document.getElementById("moduleTitle").textContent = "Examination & Assessment Engine";
-  currentModule = "system-cbc-editor";
-  stopDashboardAutoRefresh();
+  if (!aaEmbedOnly) {
+    setActiveSidebarButton("system-cbc-editor");
+    document.getElementById("moduleTitle").textContent = "Examination & Assessment Engine";
+    currentModule = "system-cbc-editor";
+    stopDashboardAutoRefresh();
+  }
 
   const actorRole = normalizeRoleKey(portalContext?.role || "");
   const canManageCurriculum =
@@ -11413,9 +12062,10 @@ async function renderCbcCurriculumEditor(options = {}) {
       `;
     }
   };
-  await renderExamCards();
+  if (!aaEmbedOnly) {
+    await renderExamCards();
 
-  document.getElementById("formArea").innerHTML = `
+    document.getElementById("formArea").innerHTML = `
     <div class="module-header-card exam-v2-header exam-module-compact-header submodule-section-gold">
       <h3>Examination Management</h3>
       <p class="small-note">Use the sidebar to open each examination submodule — no blocking tab bar on this workspace.</p>
@@ -11424,18 +12074,19 @@ async function renderCbcCurriculumEditor(options = {}) {
     <section id="examMgmtSubmodulePanel" class="dashboard-section exam-module-compact-max exam-gold-workspace submodule-section-gold"></section>
     <div id="examV2Status" class="small-note"></div>
   `;
+  }
 
-  const navEl = document.getElementById("examTopNav");
-  const panel = document.getElementById("examMgmtSubmodulePanel");
-  const statusEl = document.getElementById("examV2Status");
+  const navEl = aaEmbedOnly ? null : document.getElementById("examTopNav");
+  const panel = aaEmbedOnly ? aaEmbedHost : document.getElementById("examMgmtSubmodulePanel");
+  const statusEl = aaEmbedOnly ? null : document.getElementById("examV2Status");
   const setStatus = (message) => {
     if (statusEl) statusEl.textContent = message || "";
   };
-  const stylePanel = () => {
-    applyCompactIconButtons(panel);
-    applyTemplateVisibility(panel);
-    styleExamModuleButtonsAsNamedIcons(panel);
-    panel?.querySelectorAll("button.ax-btn--icon-only").forEach((btn) => {
+  const stylePanel = (host = panel) => {
+    applyCompactIconButtons(host);
+    applyTemplateVisibility(host);
+    styleExamModuleButtonsAsNamedIcons(host);
+    host?.querySelectorAll("button.ax-btn--icon-only").forEach((btn) => {
       btn.classList.remove("ax-btn--icon-only", "exam-stack-top");
     });
     navEl?.querySelectorAll("button.ax-btn--icon-only").forEach((btn) => {
@@ -12206,7 +12857,8 @@ async function renderCbcCurriculumEditor(options = {}) {
     previewCard?.classList.add("exam-gen-preview-card--live");
   };
 
-  const renderExamGenerationTab = async () => {
+  const renderExamGenerationTab = async (targetHost) => {
+    const workPanel = targetHost || panel;
     const gradeFormOptions =
       institutionLevelCode === "SS"
         ? [...gradeOptions, ...formOptions]
@@ -12223,15 +12875,15 @@ async function renderCbcCurriculumEditor(options = {}) {
         (ay) => `<option value="${escapeHtml(ay)}"${ay === defaultAcademicYear ? " selected" : ""}>${escapeHtml(ay)}</option>`
       )
     ].join("");
-    panel.innerHTML = `
+    workPanel.innerHTML = `
       <div class="exam-v2-layout exam-module-compact">
         <div class="exam-v2-pane exam-gen-pane-gold">
           <h4 class="exam-gen-title-gold">Exam Generation</h4>
           ${scopeBanner}
           <div class="exam-gen-form-compact exam-gen-form--gold">
-            <div class="exam-gen-row exam-gen-row--4">
+            <div class="exam-gen-row exam-gen-row--scope-inline">
               <div class="exam-gen-field">
-                <label for="examV2GenSession">Examination Session</label>
+                <label for="examV2GenSession">Session</label>
                 <select id="examV2GenSession"><option value="">Select session</option>${examSessions.map((v) => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join("")}</select>
               </div>
               <div class="exam-gen-field">
@@ -12246,21 +12898,9 @@ async function renderCbcCurriculumEditor(options = {}) {
                 <label for="examV2GenLevel">Grade/Form</label>
                 <select id="examV2GenLevel" disabled><option value="">Select Grade/Form</option>${gradeFormOptions.map((v) => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join("")}</select>
               </div>
-            </div>
-            <div class="exam-gen-row exam-gen-row--5" id="examV2GenPathwayRow" style="display:none;">
-              <div class="exam-gen-field exam-gen-field--grow">
-                <label for="examV2GenPathway">Pathway (Senior Secondary)</label>
-                <select id="examV2GenPathway" disabled><option value="">All pathways</option>${getSeniorSecondaryPathwayOptions().map((name) => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`).join("")}</select>
-              </div>
-            </div>
-            <div class="exam-gen-row exam-gen-row--5">
               <div class="exam-gen-field">
                 <label for="examV2GenStreamSelect">Stream</label>
                 <select id="examV2GenStreamSelect" disabled><option value="">Select stream</option><option value="N/A">N/A</option></select>
-              </div>
-              <div class="exam-gen-field">
-                <label for="examV2GenStreamManual">Stream (manual)</label>
-                <input id="examV2GenStreamManual" placeholder="If missing" disabled />
               </div>
               <div class="exam-gen-field exam-gen-field--grow">
                 <label for="examV2GenArea">Learning Area</label>
@@ -12272,6 +12912,12 @@ async function renderCbcCurriculumEditor(options = {}) {
                   <select id="examV2GenDurH" aria-label="Exam duration hours" disabled title="Hours">${Array.from({ length: 9 }, (_, h) => h).map((h) => `<option value="${h}"${h === 1 ? " selected" : ""}>${h}h</option>`).join("")}</select>
                   <select id="examV2GenDurM" aria-label="Exam duration minutes" disabled title="Minutes">${Array.from({ length: 60 }, (_, m) => m).map((m) => `<option value="${m}"${m === 30 ? " selected" : ""}>${String(m).padStart(2, "0")}m</option>`).join("")}</select>
                 </div>
+              </div>
+            </div>
+            <div class="exam-gen-row exam-gen-row--5" id="examV2GenPathwayRow" style="display:none;">
+              <div class="exam-gen-field exam-gen-field--grow">
+                <label for="examV2GenPathway">Pathway (Senior Secondary)</label>
+                <select id="examV2GenPathway" disabled><option value="">All pathways</option>${getSeniorSecondaryPathwayOptions().map((name) => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`).join("")}</select>
               </div>
             </div>
             <div class="exam-gen-row exam-gen-row--strands">
@@ -12300,7 +12946,7 @@ async function renderCbcCurriculumEditor(options = {}) {
                 <div id="examV2GenSelectedSubs" class="exam-gen-selected-summary">No sub-strand selected.</div>
               </div>
             </div>
-            <div class="exam-gen-row exam-gen-row--5">
+            <div class="exam-gen-row exam-gen-row--structure-inline">
               <div class="exam-gen-field">
                 <label for="examV2GenStructure">Exam Structure</label>
                 <select id="examV2GenStructure" disabled><option value="unified">Unified</option><option value="structured">Structured</option><option value="multi-section">Multi-section</option></select>
@@ -12309,12 +12955,6 @@ async function renderCbcCurriculumEditor(options = {}) {
                 <label for="examV2GenStructureDetail">Sub structure</label>
                 <select id="examV2GenStructureDetail" disabled><option value="">Select sub structure</option></select>
               </div>
-            </div>
-            <div id="examV2GenSectionNumbersWrap" class="exam-gen-section-numbers" hidden>
-              <p class="exam-gen-section-numbers__title">Number of questions (per section)</p>
-              <div id="examV2GenSectionNumbersFields" class="exam-gen-row exam-gen-row--4"></div>
-            </div>
-            <div class="exam-gen-row exam-gen-row--5">
               <div class="exam-gen-field">
                 <label for="examV2GenAllocMode">Allocation Mode</label>
                 <select id="examV2GenAllocMode" disabled><option value="manual">Manual Entry</option><option value="automated">Automated</option></select>
@@ -12327,6 +12967,26 @@ async function renderCbcCurriculumEditor(options = {}) {
                 <label for="examV2GenManualPercent">Manual Total %</label>
                 <input id="examV2GenManualPercent" type="number" min="10" max="100" step="1" value="100" disabled />
               </div>
+              <div class="exam-gen-field">
+                <label id="examV2GenSectionALabel" for="examV2GenSectionA">Section A %</label>
+                <input id="examV2GenSectionA" type="number" min="0" max="100" step="1" value="0" disabled />
+              </div>
+              <div class="exam-gen-field">
+                <label id="examV2GenSectionBLabel" for="examV2GenSectionB">Section B %</label>
+                <input id="examV2GenSectionB" type="number" min="0" max="100" step="1" value="0" disabled />
+              </div>
+              <div class="exam-gen-field">
+                <label id="examV2GenSectionCLabel" for="examV2GenSectionC">Section C %</label>
+                <input id="examV2GenSectionC" type="number" min="0" max="100" step="1" value="0" disabled />
+              </div>
+              <div class="exam-gen-field">
+                <label for="examV2GenEditChoice">Edit Exam?</label>
+                <select id="examV2GenEditChoice" disabled><option value="no">No</option><option value="yes">Yes</option></select>
+              </div>
+            </div>
+            <div id="examV2GenSectionNumbersWrap" class="exam-gen-section-numbers" hidden>
+              <p class="exam-gen-section-numbers__title">Number of questions (per section)</p>
+              <div id="examV2GenSectionNumbersFields" class="exam-gen-row exam-gen-row--4"></div>
             </div>
             <div id="examV2GenSocialPanelWrap" class="exam-gen-row exam-gen-row--full exam-gen-special-panel" style="display:none;">
               <p class="exam-gen-special-note">Social Studies — Section A: 20 × 1 mark. Set Section B marks and question count below.</p>
@@ -12357,24 +13017,6 @@ async function renderCbcCurriculumEditor(options = {}) {
                 </div>
               </div>
             </div>
-            <div class="exam-gen-row exam-gen-row--5">
-              <div class="exam-gen-field">
-                <label id="examV2GenSectionALabel" for="examV2GenSectionA">Section A %</label>
-                <input id="examV2GenSectionA" type="number" min="0" max="100" step="1" value="0" disabled />
-              </div>
-              <div class="exam-gen-field">
-                <label id="examV2GenSectionBLabel" for="examV2GenSectionB">Section B %</label>
-                <input id="examV2GenSectionB" type="number" min="0" max="100" step="1" value="0" disabled />
-              </div>
-              <div class="exam-gen-field">
-                <label id="examV2GenSectionCLabel" for="examV2GenSectionC">Section C %</label>
-                <input id="examV2GenSectionC" type="number" min="0" max="100" step="1" value="0" disabled />
-              </div>
-              <div class="exam-gen-field">
-                <label for="examV2GenEditChoice">Edit Exam?</label>
-                <select id="examV2GenEditChoice" disabled><option value="no">No</option><option value="yes">Yes</option></select>
-              </div>
-            </div>
             <div class="exam-gen-row exam-gen-row--2 exam-gen-question-source-row" id="examV2GenQuestionSourceRow">
               <div class="exam-gen-field exam-gen-field--grow">
                 <label for="examV2GenQuestionBankMode">Question source</label>
@@ -12385,22 +13027,20 @@ async function renderCbcCurriculumEditor(options = {}) {
                 </select>
               </div>
             </div>
-            <div class="exam-gen-row exam-gen-row--3">
-              <div class="exam-gen-field">
-                <label for="examV2GenDeliveryMode">Download / Print</label>
-                <select id="examV2GenDeliveryMode" disabled><option value="">Select mode</option><option value="download">Download</option><option value="print">Print</option></select>
-              </div>
-              <div class="exam-gen-field">
-                <label for="examV2GenMode">Output Mode</label>
-                <select id="examV2GenMode" disabled><option value="">Select output mode</option><option value="per_learner">Per Learner</option><option value="per_stream">Per Stream</option><option value="per_grade">Per Grade</option><option value="per_form">Per Form</option><option value="per_class">Per Class</option></select>
-              </div>
-            </div>
           </div>
           <div id="examV2GenMissingLearner" class="exam-missing-learner-banner" hidden>
             <p class="exam-missing-msg"></p>
             <button type="button" class="ax-btn ax-btn--view ax-btn--sm" id="examV2GenGoExamEntryBtn">Register learners in Exam Entry</button>
           </div>
-          <div class="imis-toolbar-row exam-gen-icon-row" data-keep-button-style="1">
+          <div class="imis-toolbar-row exam-gen-icon-row exam-gen-toolbar-grid" data-keep-button-style="1">
+            <div class="exam-gen-field exam-gen-field--compact">
+              <label for="examV2GenDeliveryMode">Download / Print</label>
+              <select id="examV2GenDeliveryMode" disabled><option value="">Select mode</option><option value="download">Download</option><option value="print">Print</option></select>
+            </div>
+            <div class="exam-gen-field exam-gen-field--compact">
+              <label for="examV2GenMode">Output Mode</label>
+              <select id="examV2GenMode" disabled><option value="">Select output mode</option><option value="per_learner">Per Learner</option><option value="per_stream">Per Stream</option><option value="per_grade">Per Grade</option><option value="per_form">Per Form</option><option value="per_class">Per Class</option></select>
+            </div>
             <button class="ax-btn ax-btn--generate ax-btn--sm" id="examV2GenGenerateBtn" disabled>Generate</button>
             <button class="ax-btn ax-btn--download ax-btn--sm" id="examV2GenDownloadPaperBtn" title="Download generated exam paper" disabled>Download paper</button>
             <button class="ax-btn ax-btn--save ax-btn--sm" id="examV2GenSaveEditedBtn" title="Save edited exam" disabled>Save Edit</button>
@@ -12490,14 +13130,13 @@ async function renderCbcCurriculumEditor(options = {}) {
         </div>
       </div>
     `;
-    stylePanel();
+    stylePanel(workPanel);
 
     const sessionEl = document.getElementById("examV2GenSession");
     const yearEl = document.getElementById("examV2GenYear");
     const termEl = document.getElementById("examV2GenTerm");
     const levelEl = document.getElementById("examV2GenLevel");
     const streamSelectEl = document.getElementById("examV2GenStreamSelect");
-    const streamManualEl = document.getElementById("examV2GenStreamManual");
     const durHEl = document.getElementById("examV2GenDurH");
     const durMEl = document.getElementById("examV2GenDurM");
     const areaEl = document.getElementById("examV2GenArea");
@@ -13168,10 +13807,23 @@ async function renderCbcCurriculumEditor(options = {}) {
       return { grade: selected, form_name: "" };
     };
     const selectedStream = () => {
-      const manual = String(streamManualEl?.value || "").trim();
-      if (manual) return manual;
       const selected = String(streamSelectEl?.value || "").trim();
+      if (selected === "__ALL__") return "All";
       return selected || "N/A";
+    };
+    const loadStrandsCatalogFallback = async (learningAreaRaw, selectedLevel) => {
+      const instId = Number(global.dashboardSummaryInstitutionId || global.dashboardInstitutionOverride || 0);
+      const q = instId ? `&institution_id=${instId}` : "";
+      return request(
+        `/api/assessment-academic/curriculum/strands-catalog?learning_area=${encodeURIComponent(learningAreaRaw)}&selected_level=${encodeURIComponent(selectedLevel)}${q}`
+      ).catch(() => ({ strand_groups: [] }));
+    };
+    const loadSubstrandsCatalogFallback = async (learningAreaRaw, strand, level) => {
+      const instId = Number(global.dashboardSummaryInstitutionId || global.dashboardInstitutionOverride || 0);
+      const q = instId ? `&institution_id=${instId}` : "";
+      return request(
+        `/api/assessment-academic/curriculum/substrands-catalog?learning_area=${encodeURIComponent(learningAreaRaw)}&strand=${encodeURIComponent(strand)}&level=${encodeURIComponent(level)}${q}`
+      ).catch(() => ({ sub_strands: [] }));
     };
     const templateKeysForCurrentStructure = () => {
       const structure = String(structureEl?.value || "unified").toLowerCase();
@@ -13309,13 +13961,28 @@ async function renderCbcCurriculumEditor(options = {}) {
       syncExamV2SectionQuestionFields();
     };
     const loadCurriculumPools = async () => {
-      if (curriculumRows.length || mappingRows.length) return;
+      const needCurr = !curriculumRows.length;
+      const needMap = !mappingRows.length;
+      if (!needCurr && !needMap) return;
       const [currRows, mapRows] = await Promise.all([
-        request("/api/cbc/curriculum?limit=1000").catch(() => []),
-        request("/api/cbc/curriculum/structure-mappings").catch(() => [])
+        needCurr ? request("/api/cbc/curriculum?limit=10000").catch(() => []) : Promise.resolve(curriculumRows),
+        needMap ? request("/api/cbc/curriculum/structure-mappings").catch(() => []) : Promise.resolve(mappingRows)
       ]);
-      curriculumRows = Array.isArray(currRows) ? currRows : [];
-      mappingRows = Array.isArray(mapRows) ? mapRows : [];
+      if (needCurr) curriculumRows = Array.isArray(currRows) ? currRows : [];
+      if (needMap) mappingRows = Array.isArray(mapRows) ? mapRows : [];
+    };
+    const normalizeLaMatchKey = (value = "") =>
+      String(value || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "");
+    const learningAreaRowMatches = (rowLa, selectedLa) => {
+      const a = normalizeLaMatchKey(rowLa);
+      const b = normalizeLaMatchKey(selectedLa);
+      if (!a || !b) return false;
+      if (a === b) return true;
+      if (b.includes("pretechnical") || b.includes("pretech")) {
+        return a.includes("pretechnical") || a.includes("pretech");
+      }
+      if (b.includes("socialstud")) return a.includes("socialstud");
+      return false;
     };
     const renderSelectionChipSummary = (selectedSet, decodeFn, emptyText) => {
       if (!selectedSet.size) return emptyText;
@@ -13437,7 +14104,8 @@ async function renderCbcCurriculumEditor(options = {}) {
     };
     const refreshStrandOptions = async () => {
       await loadCurriculumPools();
-      const learningArea = String(areaEl?.value || "").trim().toLowerCase();
+      const learningAreaRaw = String(areaEl?.value || "").trim();
+      const learningArea = learningAreaRaw.toLowerCase();
       const selectedLevel = String(levelEl?.value || "").trim();
       if (!learningArea || !selectedLevel) {
         availableStrands = [];
@@ -13453,11 +14121,12 @@ async function renderCbcCurriculumEditor(options = {}) {
         renderSelectionInfo();
         return;
       }
-      const pool = [...curriculumRows, ...mappingRows];
+      const pool = curriculumRows.length ? curriculumRows : mappingRows;
       const strandsByLevel = new Map();
       pool
-        .filter((row) => String(row.learning_area || "").trim().toLowerCase() === learningArea)
+        .filter((row) => learningAreaRowMatches(row.learning_area, learningAreaRaw))
         .filter((row) => inSelectedRange(String(row.grade || row.form_name || "").trim(), selectedLevel))
+        .filter((row) => String(row.strand || "").trim())
         .forEach((row) => {
           const level = String(row.grade || row.form_name || "").trim();
           const strand = String(row.strand || "").trim();
@@ -13465,6 +14134,18 @@ async function renderCbcCurriculumEditor(options = {}) {
           if (!strandsByLevel.has(level)) strandsByLevel.set(level, new Set());
           strandsByLevel.get(level).add(strand);
         });
+      if (!strandsByLevel.size) {
+        const fb = await loadStrandsCatalogFallback(learningAreaRaw, selectedLevel);
+        for (const group of fb.strand_groups || []) {
+          const level = String(group.level || "").trim();
+          if (!level) continue;
+          if (!strandsByLevel.has(level)) strandsByLevel.set(level, new Set());
+          for (const strand of group.strands || []) {
+            const s = String(strand || "").trim();
+            if (s) strandsByLevel.get(level).add(s);
+          }
+        }
+      }
       strandChecklistGroups = sortLevelLabels(Array.from(strandsByLevel.keys())).map((level) => {
         const gradeTone = gradeToneFromLevelLabel(level);
         const items = Array.from(strandsByLevel.get(level) || [])
@@ -13500,7 +14181,8 @@ async function renderCbcCurriculumEditor(options = {}) {
     };
     const refreshSubStrandOptions = async () => {
       await loadCurriculumPools();
-      const learningArea = String(areaEl?.value || "").trim().toLowerCase();
+      const learningAreaRaw = String(areaEl?.value || "").trim();
+      const learningArea = learningAreaRaw.toLowerCase();
       const selectedLevel = String(levelEl?.value || "").trim();
       const selectedStrandScopes = selectedStrands().map(decodeStrandScopeKey).filter((scope) => scope.strand);
       if (!learningArea || !selectedLevel || !selectedStrandScopes.length) {
@@ -13512,10 +14194,10 @@ async function renderCbcCurriculumEditor(options = {}) {
         renderSelectionInfo();
         return;
       }
-      const pool = [...curriculumRows, ...mappingRows];
+      const pool = curriculumRows.length ? curriculumRows : mappingRows;
       const subsByLevel = new Map();
       pool
-        .filter((row) => String(row.learning_area || "").trim().toLowerCase() === learningArea)
+        .filter((row) => learningAreaRowMatches(row.learning_area, learningAreaRaw))
         .filter((row) => inSelectedRange(String(row.grade || row.form_name || "").trim(), selectedLevel))
         .filter((row) => selectedStrandScopes.some((scope) => strandScopeMatchesRow(scope, row)))
         .forEach((row) => {
@@ -13530,6 +14212,30 @@ async function renderCbcCurriculumEditor(options = {}) {
             levelBucket.set(scopeKey, { value: scopeKey, label: subStrand, hint: strand, level, strand, sub_strand: subStrand });
           }
         });
+      if (!subsByLevel.size) {
+        for (const scope of selectedStrandScopes) {
+          const fb = await loadSubstrandsCatalogFallback(learningAreaRaw, scope.strand, scope.level || selectedLevel);
+          const level = String(scope.level || selectedLevel).trim();
+          if (!level) continue;
+          if (!subsByLevel.has(level)) subsByLevel.set(level, new Map());
+          const levelBucket = subsByLevel.get(level);
+          for (const subStrand of fb.sub_strands || []) {
+            const sub = String(subStrand || "").trim();
+            if (!sub) continue;
+            const scopeKey = encodeSubStrandScopeKey(level, scope.strand, sub);
+            if (!levelBucket.has(scopeKey)) {
+              levelBucket.set(scopeKey, {
+                value: scopeKey,
+                label: sub,
+                hint: scope.strand,
+                level,
+                strand: scope.strand,
+                sub_strand: sub
+              });
+            }
+          }
+        }
+      }
       subChecklistGroups = sortLevelLabels(Array.from(subsByLevel.keys())).map((level) => {
         const gradeTone = gradeToneFromLevelLabel(level);
         const items = Array.from(subsByLevel.get(level).values()).sort((a, b) => {
@@ -13556,6 +14262,13 @@ async function renderCbcCurriculumEditor(options = {}) {
       renderSubsPanel();
       renderSelectionInfo();
     };
+    const learningAreaRequiresStrands = (laRaw = "", levelRaw = "") => {
+      const la = String(laRaw || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+      const m = String(levelRaw || "").match(/grade\s*(\d+)/i);
+      const n = m ? Number(m[1]) : 0;
+      if (n < 7 || n > 9) return false;
+      return la.includes("pretechnical") || la.includes("socialstud");
+    };
     const structuredTotal = () =>
       Number(sectionAEl?.value || 0) + Number(sectionBEl?.value || 0) + Number(sectionCEl?.value || 0);
     const updateActivation = () => {
@@ -13565,9 +14278,10 @@ async function renderCbcCurriculumEditor(options = {}) {
       const levelOk = termOk && Boolean(String(levelEl?.value || "").trim());
       const streamOk = levelOk && Boolean(selectedStream());
       const areaOk = levelOk && Boolean(String(areaEl?.value || "").trim());
-      const strandsOk = areaOk && selectedStrands().length > 0;
-      const subsOk = strandsOk && selectedSubs().length > 0;
-      const structureOk = subsOk && Boolean(String(structureEl?.value || "").trim());
+      const strandCoverageRequired = learningAreaRequiresStrands(areaEl?.value, levelEl?.value);
+      const strandsOk = areaOk && (!strandCoverageRequired || selectedStrands().length > 0);
+      const subsOk = areaOk && (!strandCoverageRequired || (strandsOk && selectedSubs().length > 0));
+      const structureOk = areaOk && (!strandCoverageRequired ? Boolean(String(structureEl?.value || "").trim()) : subsOk && Boolean(String(structureEl?.value || "").trim()));
       const isStructured = String(structureEl?.value || "") === "structured";
       const isMultiSection = String(structureEl?.value || "") === "multi-section";
       const nonUnified = isStructured || isMultiSection;
@@ -13618,7 +14332,6 @@ async function renderCbcCurriculumEditor(options = {}) {
       setEnabled(termEl, yearOk);
       setEnabled(levelEl, termOk);
       setEnabled(streamSelectEl, levelOk);
-      setEnabled(streamManualEl, levelOk);
       setEnabled(areaEl, levelOk);
       if (pathwayEl) setEnabled(pathwayEl, levelOk && isSeniorSecondaryLevelChoice(String(levelEl?.value || "")));
       setEnabled(durHEl, areaOk);
@@ -13697,7 +14410,6 @@ async function renderCbcCurriculumEditor(options = {}) {
       updateActivation();
     });
     streamSelectEl?.addEventListener("change", updateActivation);
-    streamManualEl?.addEventListener("input", updateActivation);
     areaEl?.addEventListener("change", async () => {
       await refreshStrandOptions();
       if (sampleAreaEl && areaEl?.value) sampleAreaEl.value = areaEl.value;
@@ -13843,9 +14555,15 @@ async function renderCbcCurriculumEditor(options = {}) {
             }
           : {})
       };
+      const previousGenerateLabel = String(generateBtn?.textContent || "Generate");
+      if (generateBtn) {
+        generateBtn.disabled = true;
+        generateBtn.textContent = "Generating, please wait…";
+      }
       try {
         const generated = await request("/api/academic/exams/auto-generate", {
           method: "POST",
+          timeoutMs: 300000,
           body: JSON.stringify(payload)
         });
         generatedExamId = Number(generated?.id || 0) || null;
@@ -13889,10 +14607,15 @@ async function renderCbcCurriculumEditor(options = {}) {
         const msg = String(error?.message || error || "").trim();
         if (/curriculum|strand|sub-strand|coverage/i.test(msg)) {
           alert(
-            `${msg}\n\nYou only need one strand and one sub-strand (Entrepreneurship is not required). If strands are missing, open the Curriculum tab or seed Grade 7–9 Pre-Technical strands, then try again.`
+            `${msg}\n\nOpen Assessment & Academic → Examination Planning → Strands & Sub-strands, save your strand/sub-strand selection, then try Generate again.`
           );
         } else {
           alert(msg);
+        }
+      } finally {
+        if (generateBtn) {
+          generateBtn.disabled = false;
+          generateBtn.textContent = previousGenerateLabel;
         }
       }
     });
@@ -16373,6 +17096,18 @@ async function renderCbcCurriculumEditor(options = {}) {
     });
   }
 
+  window.IMIS_EXAM_V2_GENERATION = {
+    mount: async (host) => {
+      if (!host) return;
+      await renderExamGenerationTab(host);
+    }
+  };
+
+  if (aaEmbedOnly) {
+    await activateTab(normalizeExamTabKey(options.examTab || "exam-generation"));
+    return;
+  }
+
   await activateTab(initialTab);
 }
 
@@ -16454,6 +17189,7 @@ const moduleConfigs = {
       { name: "full_name", label: "Full Name *" },
       { name: "tsc_number", label: "TSC Number" },
       { name: "id_number", label: "ID Number" },
+      { name: "gender", label: "Gender", type: "select", optionsKey: "genderOptions" },
       { name: "postal_address", label: "Postal Address" },
       { name: "postal_code", label: "Postal Code (Kenya)" },
       { name: "town", label: "Town" },
@@ -16466,15 +17202,22 @@ const moduleConfigs = {
         options: ["", "Primary", "Junior Secondary", "Senior Secondary"]
       },
       {
+        name: "employer_entity",
+        label: "Employer Entity",
+        type: "select",
+        options: ["TSC", "BoM", "NGO", "Volunteer", "Others"],
+        help: "TSC dashboard counts teachers with employer TSC only."
+      },
+      {
         name: "major_subject",
-        label: "Major Learning Area",
+        label: "Major area of specialization",
         type: "select",
         optionsKey: "subjectOptions",
-        help: "Junior/Senior Secondary: one major area. Primary: use ALL."
+        help: "Junior/Senior Secondary: one major area. Primary: auto-filled ALL."
       },
       {
         name: "other_subject",
-        label: "Other Learning Area",
+        label: "Other area of specialization",
         type: "select",
         optionsKey: "subjectOptions",
         help: "Select an additional learning area (Junior/Senior Secondary)."
@@ -16946,7 +17689,7 @@ async function _doFetch(path, options) {
     ...(options.headers || {})
   };
   const scopedInstitutionId = Number(window.dashboardInstitutionOverride || 0);
-  if (scopedInstitutionId > 0 && isSuperSystemDeveloperPortal()) {
+  if (scopedInstitutionId > 0 && dashboardUsesInstitutionOverrideScope()) {
     headers["X-Institution-Id"] = String(scopedInstitutionId);
   }
   const rawBody = options?.body;
@@ -16983,7 +17726,7 @@ function requestDedupeKey(path, options = {}) {
   if (method !== "GET" && method !== "HEAD") return "";
   const scopedInstitutionId = Number(window.dashboardInstitutionOverride || 0);
   const scopedPath =
-    scopedInstitutionId > 0 && isSuperSystemDeveloperPortal()
+    scopedInstitutionId > 0 && dashboardUsesInstitutionOverrideScope()
       ? `${path}${path.includes("?") ? "&" : "?"}institution_id=${scopedInstitutionId}`
       : path;
   return `${method}:${scopedPath}`;
@@ -17121,7 +17864,7 @@ async function downloadWithAuth(path, filename) {
   }
   const scopedInstitutionId = Number(window.dashboardInstitutionOverride || 0);
   const scopedPath =
-    scopedInstitutionId > 0 && isSuperSystemDeveloperPortal()
+    scopedInstitutionId > 0 && dashboardUsesInstitutionOverrideScope()
       ? `${path}${path.includes("?") ? "&" : "?"}institution_id=${scopedInstitutionId}`
       : path;
   const response = await fetch(scopedPath, {
@@ -17129,7 +17872,7 @@ async function downloadWithAuth(path, filename) {
     headers: {
       Authorization: `Bearer ${authToken}`,
       Accept: "application/pdf, application/octet-stream, */*",
-      ...(scopedInstitutionId > 0 && isSuperSystemDeveloperPortal()
+      ...(scopedInstitutionId > 0 && dashboardUsesInstitutionOverrideScope()
         ? { "X-Institution-Id": String(scopedInstitutionId) }
         : {})
     }
@@ -17436,7 +18179,10 @@ function isModuleListed(moduleKey) {
 
 function isModuleAllowed(moduleKey) {
   if (!moduleKey) return true;
-  if (isSuperSystemDeveloperPortal() || isSystemDeveloperRole(portalContext?.role)) return true;
+  const actorRole = resolveActorRoleKey(portalContext?.role || dashboardAuthenticatedRoleHint || "");
+  if (isSuperSystemDeveloperPortal()) {
+    return true;
+  }
   if (isInstitutionAccessManagementLeader() && isInstitutionAccessManagementModuleKey(moduleKey)) {
     return true;
   }
@@ -17449,11 +18195,16 @@ function isModuleAllowed(moduleKey) {
   if (isInstitutionPrivilegeAdmin() && isInstitutionGrantedModule(moduleKey)) return true;
   if (isMarksEntryOnlyPortal()) {
     if (moduleKey === "dashboard-teacher" || moduleKey === "dashboard") return true;
-    if (["cbc-curriculum-editor", "academic-exams", "academic-marks", "exam-entry", "exam-moderation"].includes(moduleKey)) {
-      return (allowedModules || []).includes(moduleKey)
-        || (allowedModules || []).includes("academic-marks")
-        || (allowedModules || []).includes("exam-entry")
-        || (allowedModules || []).includes("exam-moderation");
+    const examKeys = [
+      "cbc-curriculum-editor",
+      "assessment-academic",
+      "academic-exams",
+      "academic-marks",
+      "exam-entry",
+      "exam-moderation"
+    ];
+    if (examKeys.includes(moduleKey)) {
+      return examKeys.some((key) => (allowedModules || []).includes(key));
     }
     return false;
   }
@@ -17470,11 +18221,25 @@ function isModuleAllowed(moduleKey) {
   };
   const keys = aliases[moduleKey] || [moduleKey];
   if (!Array.isArray(allowedModules) || !allowedModules.length) return false;
+  if (moduleKey === "assessment-academic") {
+    const examKeys = [
+      "assessment-academic",
+      "cbc-curriculum-editor",
+      "academic-exams",
+      "academic-marks",
+      "exam-entry",
+      "exam-moderation"
+    ];
+    return examKeys.some((key) => allowedModules.includes(key));
+  }
   return keys.some((key) => allowedModules.includes(key));
 }
 
 function isSidebarModuleAllowed(moduleId) {
-  if (isSuperSystemDeveloperPortal() || isSystemDeveloperRole(portalContext?.role)) return true;
+  const actorRole = resolveActorRoleKey(portalContext?.role || dashboardAuthenticatedRoleHint || "");
+  if (isSuperSystemDeveloperPortal()) {
+    return true;
+  }
   if (isInstitutionAccessManagementLeader() && isInstitutionAccessManagementTargetModule(moduleId)) {
     return true;
   }
@@ -17488,12 +18253,21 @@ function isSidebarModuleAllowed(moduleId) {
       const examKeys = ["academic-exams", "academic-marks", "cbc-curriculum-editor", "exam-entry"];
       if (examKeys.some((k) => isInstitutionGrantedModule(k))) return true;
     }
+    if (moduleId === "assessment-academic") {
+      const aaKeys = ["assessment-academic", "academic-exams", "academic-marks", "cbc-curriculum-editor", "exam-entry"];
+      if (aaKeys.some((k) => isInstitutionGrantedModule(k))) return true;
+    }
   }
   if (isMarksEntryOnlyPortal()) {
     if (moduleId === "dashboard-teacher") return true;
     if (moduleId === "system-cbc-editor") {
       return (allowedModules || []).some((k) =>
         ["academic-marks", "exam-entry", "exam-moderation", "academic-exams", "cbc-curriculum-editor"].includes(k)
+      );
+    }
+    if (moduleId === "assessment-academic") {
+      return (allowedModules || []).some((k) =>
+        ["assessment-academic", "academic-marks", "exam-entry", "exam-moderation", "academic-exams", "cbc-curriculum-editor"].includes(k)
       );
     }
     return false;
@@ -17512,7 +18286,8 @@ function isSidebarModuleAllowed(moduleId) {
     const subs = sidebarSubmodulesFor(moduleId).filter((item) => isSidebarSubmoduleAllowed(item));
     if (subs.length) return true;
   }
-  return isModuleAllowed(MODULE_KEY_BY_ID[moduleId] || moduleId);
+  return isModuleAllowed(MODULE_KEY_BY_ID[moduleId] || moduleId)
+    || (moduleId === "assessment-academic" && isModuleAllowed("cbc-curriculum-editor"));
 }
 
 function isDashboardWidgetVisible(widgetKey) {
@@ -17691,8 +18466,8 @@ const STAFF_BIO_MODULE_KEYS = new Set([
 
 const STAFF_PROFILE_FORM_ROWS = {
   "management-teachers": [
-    ["full_name", "tsc_number", "id_number", "postal_address", "postal_code"],
-    ["town", "phone_number", "email_address", "category"],
+    ["full_name", "tsc_number", "id_number", "gender", "postal_address", "postal_code"],
+    ["town", "phone_number", "email_address", "category", "employer_entity"],
     ["major_subject", "other_subject", "next_of_kin_name", "next_of_kin_relationship", "next_of_kin_mobile", "next_of_kin_email", "employment_status"]
   ],
   "management-non-teaching": [
@@ -25689,10 +26464,99 @@ function isDashboardModuleActive() {
 }
 window.isDashboardModuleActive = isDashboardModuleActive;
 
+/** Modules that must not be replaced by background loadDashboard() calls */
+const DASHBOARD_RELOAD_BLOCK_MODULES = new Set([
+  "profile",
+  "assessment-academic",
+  "system-cbc-editor",
+  "system-academic-engine",
+  "system-resource-store-admin"
+]);
+
+function ensureWorkspaceModuleShell(moduleId = "", options = {}) {
+  const showTable = Boolean(options.showTable);
+  document.body.classList.add("imis-workspace-module-active");
+  const topAreaEl = document.getElementById("dashboardTopArea");
+  if (topAreaEl) {
+    topAreaEl.hidden = true;
+    topAreaEl.style.display = "none";
+  }
+  document.querySelectorAll(".imis-dashboard-panel").forEach((panel) => {
+    panel.style.display = "none";
+  });
+  const analyticsEl = document.getElementById("dashboardAnalyticsPanel");
+  if (analyticsEl) {
+    analyticsEl.hidden = true;
+    analyticsEl.innerHTML = "";
+  }
+  const formAreaEl = document.getElementById("formArea");
+  if (formAreaEl) {
+    formAreaEl.hidden = false;
+    formAreaEl.style.display = "block";
+  }
+  const cardsEl = document.getElementById("cards");
+  if (cardsEl) {
+    cardsEl.classList.remove("cards--dashboard-hidden");
+    cardsEl.hidden = false;
+    cardsEl.style.display = "";
+  }
+  const fixedHeader = document.getElementById("dashboardFixedHeader");
+  if (fixedHeader) {
+    fixedHeader.hidden = false;
+    fixedHeader.style.display = "";
+  }
+  const tableAreaEl = document.querySelector(".main-content .table-area");
+  if (tableAreaEl) tableAreaEl.style.display = showTable ? "" : "none";
+  if (moduleId && DASHBOARD_RELOAD_BLOCK_MODULES.has(String(moduleId))) {
+    persistDashboardModuleId(moduleId);
+  }
+}
+window.ensureWorkspaceModuleShell = ensureWorkspaceModuleShell;
+
+function isDashboardReloadBlocked() {
+  if (document.body?.classList?.contains("imis-workspace-module-active")) return true;
+  const mod = String(window.currentModule || currentModule || "").trim();
+  if (DASHBOARD_RELOAD_BLOCK_MODULES.has(mod)) return true;
+  try {
+    const stored = String(sessionStorage.getItem("imis_dashboard_module") || "").trim();
+    if (DASHBOARD_RELOAD_BLOCK_MODULES.has(stored)) return true;
+  } catch (_) {
+    /* ignore */
+  }
+  return false;
+}
+
+window.isDashboardReloadBlocked = isDashboardReloadBlocked;
+
+/** Cancel in-flight enterprise dashboard reloads when opening a workspace module (AA, exam engine, etc.). */
+function invalidateInFlightDashboardReload() {
+  loadDashboard._token = Number(loadDashboard._token || 0) + 1;
+  if (window.IMIS_DASHBOARD_LOADER) {
+    IMIS_DASHBOARD_LOADER._loadSeq = Number(IMIS_DASHBOARD_LOADER._loadSeq || 0) + 1;
+  }
+}
+
+window.invalidateInFlightDashboardReload = invalidateInFlightDashboardReload;
+
+function persistDashboardModuleId(moduleId) {
+  const mod = String(moduleId || currentModule || "dashboard").trim() || "dashboard";
+  currentModule = mod;
+  window.currentModule = mod;
+  try {
+    sessionStorage.setItem("imis_dashboard_module", mod);
+  } catch (_) {
+    /* ignore */
+  }
+  return mod;
+}
+
+window.persistDashboardModuleId = persistDashboardModuleId;
+
 let _lastDashboardChromeKey = "";
 
 function syncDashboardChrome() {
-  const onDashboard = isDashboardModuleActive();
+  const workspaceActive = isDashboardReloadBlocked();
+  const onDashboard = isDashboardModuleActive() && !workspaceActive;
   const analyticsEl = document.getElementById("dashboardAnalyticsPanel");
   const intelPanelActive = onDashboard && analyticsEl && !analyticsEl.hidden && analyticsEl.classList.contains("dashboard-analytics-panel--intel");
   const chromeKey = `${currentModule}|${currentDashboardScope}|${onDashboard}|${intelPanelActive}`;
@@ -25708,8 +26572,16 @@ function syncDashboardChrome() {
   const formAreaEl = document.getElementById("formArea");
   const rolePanelsActive = onDashboard && shouldUseRoleDashboardPanels();
   if (topAreaEl) {
-    topAreaEl.hidden = !onDashboard;
-    topAreaEl.style.display = onDashboard ? "" : "none";
+    if (workspaceActive) {
+      topAreaEl.hidden = true;
+      topAreaEl.style.display = "none";
+      document.querySelectorAll(".imis-dashboard-panel").forEach((p) => {
+        p.style.display = "none";
+      });
+    } else {
+      topAreaEl.hidden = !onDashboard;
+      topAreaEl.style.display = onDashboard ? "" : "none";
+    }
     /* Do NOT clear innerHTML — V2 role panels (#panel-parent, etc.) live here permanently */
   }
   if (alertRibbonEl) alertRibbonEl.hidden = !onDashboard;
@@ -25730,11 +26602,16 @@ function syncDashboardChrome() {
   }
   if (tableAreaEl) tableAreaEl.style.display = onDashboard ? "none" : "";
   const keepFormModules = new Set([
+    "profile",
+    "system-cbc-editor",
+    "system-academic-engine",
     "comms-center",
     "moe-communication-hub",
     "tsc-communication-hub",
     "communication-requests",
     "system-cbc-editor",
+    "assessment-academic",
+    "system-resource-store-admin",
     "timetable-hub",
     "teacher-professional"
   ]);
@@ -25747,6 +26624,7 @@ function syncDashboardChrome() {
     fixedHeader.classList.toggle("imis-module-header--intel-compact", intelPanelActive);
   }
   document.body.classList.toggle("dashboard-intel-active", intelPanelActive);
+  document.body.classList.toggle("imis-workspace-module-active", workspaceActive);
   if (typeof global.IMIS_EXAM_WORKFLOW?.refreshExamSessionMarquee === "function") {
     void global.IMIS_EXAM_WORKFLOW.refreshExamSessionMarquee();
   }
@@ -25893,6 +26771,7 @@ function usesInstitutionCommandCenter(scope = "institution") {
 }
 
 function renderDashboardAnalytics(stats = {}, data = {}, scope = "institution", options = {}) {
+  if (isDashboardReloadBlocked()) return;
   if (shouldUseRoleDashboardPanels() && isDashboardModuleActive()) {
     mountRoleDashboardPanels();
     return;
@@ -25998,6 +26877,17 @@ function syncRoleDashboardSession() {
 }
 
 function mountRoleDashboardPanels() {
+  if (isDashboardReloadBlocked()) {
+    const topAreaEl = document.getElementById("dashboardTopArea");
+    if (topAreaEl) {
+      topAreaEl.hidden = true;
+      topAreaEl.style.display = "none";
+    }
+    document.querySelectorAll(".imis-dashboard-panel").forEach((p) => {
+      p.style.display = "none";
+    });
+    return;
+  }
   syncRoleDashboardSession();
   try {
     sessionStorage.setItem('imis_dashboard_module', String(currentModule || 'dashboard'));
@@ -26033,12 +26923,23 @@ function mountRoleDashboardPanels() {
 window.mountRoleDashboardPanels = mountRoleDashboardPanels;
 
 async function loadDashboard(options = {}) {
+  if (!options.forceDashboard && isDashboardReloadBlocked()) {
+    return;
+  }
+  loadDashboard._token = Number(loadDashboard._token || 0) + 1;
+  const loadToken = loadDashboard._token;
+  const abortIfStale = () =>
+    !options.forceDashboard &&
+    (loadToken !== loadDashboard._token || isDashboardReloadBlocked());
   document.body.classList.remove("recycle-active");
   const { silent = false, skipAutoRefresh = false } = options;
   const scope = resolveDashboardScope(options);
   const institutionOverride = Number(options.institutionOverride || window.dashboardInstitutionOverride || 0) || 0;
+  if (abortIfStale()) return;
   currentDashboardScope = scope;
-  currentModule = dashboardModuleIdForScope(scope);
+  const dashModuleId = dashboardModuleIdForScope(scope);
+  if (abortIfStale()) return;
+  currentModule = dashModuleId;
   window.currentModule = currentModule;
   try {
     sessionStorage.setItem('imis_dashboard_module', currentModule);
@@ -26047,6 +26948,7 @@ async function loadDashboard(options = {}) {
   const useRolePanels = shouldUseRoleDashboardPanels() && isDashboardModuleActive();
   syncDashboardChrome();
   if (useRolePanels && !silent) {
+    if (abortIfStale()) return;
     mountRoleDashboardPanels();
     const tableAreaMain = document.querySelector(".main-content .table-area");
     if (tableAreaMain) tableAreaMain.style.display = "none";
@@ -26056,6 +26958,7 @@ async function loadDashboard(options = {}) {
       topAreaEl.hidden = false;
       topAreaEl.style.display = "";
     }
+    if (abortIfStale()) return;
     const formAreaEl = document.getElementById("formArea");
     if (formAreaEl) formAreaEl.innerHTML = "";
     const tableHeadEl = document.getElementById("tableHead");
@@ -26067,6 +26970,7 @@ async function loadDashboard(options = {}) {
     return;
   }
   if (useRolePanels && silent) {
+    if (abortIfStale()) return;
     if (window.IMIS_DASHBOARD_LOADER) void IMIS_DASHBOARD_LOADER.load();
     return;
   }
@@ -26075,6 +26979,7 @@ async function loadDashboard(options = {}) {
     analyticsElEarly?.querySelector(".dash-intel-command-center, .icc-command-center")
   );
   if (silent && useRolePanels) {
+    if (abortIfStale()) return;
     if (window.IMIS_DASHBOARD_LOADER) void IMIS_DASHBOARD_LOADER.load();
     return;
   }
@@ -26093,6 +26998,7 @@ async function loadDashboard(options = {}) {
         fetchDashboardSummary(scope, institutionOverride, year, true),
         iccPromise
       ]);
+      if (abortIfStale()) return;
       window.dashboardSummaryInstitutionId = Number(data.scopedInstitutionId || institutionOverride || 0) || 0;
       if (typeof renderDashboardAnalytics === "function") {
         renderDashboardAnalytics(data.stats || {}, data, scope, {
@@ -26138,6 +27044,7 @@ async function loadDashboard(options = {}) {
       fetchDashboardSummary(scope, institutionOverride, year, false),
       iccPromise
     ]);
+    if (abortIfStale()) return;
     window.dashboardSummaryInstitutionLevel = String(data.institutionLevel || "").trim();
     if (data.performanceYear) syncDashboardPerfYear(data.performanceYear);
     else if (data.selectedAcademicYear) syncDashboardPerfYear(data.selectedAcademicYear);
@@ -26175,6 +27082,7 @@ async function loadDashboard(options = {}) {
       window.IMIS_EXTENSIONS.boostDashboardCharts();
       window.IMIS_EXTENSIONS.loadDemoIndex();
     }
+    if (abortIfStale()) return;
     const topAreaEl = document.getElementById("dashboardTopArea");
     if (useRolePanels) {
       if (topAreaEl) {
@@ -26184,6 +27092,7 @@ async function loadDashboard(options = {}) {
     } else if (topAreaEl) {
       topAreaEl.hidden = true;
     }
+    if (abortIfStale()) return;
     const formAreaEl = document.getElementById("formArea");
     if (formAreaEl) formAreaEl.innerHTML = "";
     document.getElementById("tableHead").innerHTML = "";
@@ -26191,6 +27100,7 @@ async function loadDashboard(options = {}) {
     if (!skipAutoRefresh) startDashboardAutoRefresh();
     window.IMIS_INSTALL_APP?.ensureDashboardInstallVisible?.();
   } catch (error) {
+    if (abortIfStale()) return;
     if (useRolePanels) {
       mountRoleDashboardPanels();
     } else if (!silent) {
@@ -26401,6 +27311,7 @@ function stopDashboardAutoRefresh() {
   }
   stopAdmissionRibbonPoll();
   if (window.IMIS_PHASE2_MONITOR?.stop) window.IMIS_PHASE2_MONITOR.stop();
+  if (window.IMIS_DASHBOARD_LOADER?.stopAutoRefresh) window.IMIS_DASHBOARD_LOADER.stopAutoRefresh();
 }
 
 // rev156: throttle auto-refresh to 60s (was 2s causing screen blinking),
@@ -26628,6 +27539,454 @@ const REGISTRATION_PROFILE_LINK_BY_ROLE = {
   NON_TEACHING_STAFF: { endpoint: "/api/management/non-teaching-staff", label: "Support Staff" }
 };
 
+const TEACHING_STAFF_REGISTRATION_ROLES = new Set([
+  "TEACHER", "SENIOR_TEACHER", "STRETCH_TEACHER", "CLASS_TEACHER", "SUBJECT_TEACHER",
+  "SNE_TEACHER", "GUIDANCE_TEACHER", "HEAD_OF_DEPARTMENT", "DIRECTOR_OF_STUDIES",
+  "EXAMINATION_OFFICER", "ICT_OFFICER", "ICT_TEACHER",
+  "TP_STUDENT", "TP_VOLUNTEER", "TP_ATTACHEE", "TP_OTHER"
+]);
+
+const TP_VL_REGISTRATION_ROLES = new Set(["TP_STUDENT", "TP_VOLUNTEER", "TP_ATTACHEE", "TP_OTHER"]);
+
+const REGISTRATION_STAFF_CATEGORIES = [
+  { id: "teaching", label: "Teaching Staff", moduleKey: "management-teachers", presetCategory: "" },
+  { id: "support", label: "Support Staff", moduleKey: "management-non-teaching", presetCategory: "" },
+  { id: "tp-vl", label: "TP / VL", moduleKey: "management-teachers", presetCategory: "TP/PTC/VL" },
+  { id: "bom", label: "BoM", moduleKey: "management-bom", presetCategory: "" },
+  { id: "pa", label: "PA", moduleKey: "management-pa", presetCategory: "" },
+  { id: "sponsors", label: "Sponsors", moduleKey: "management-sponsors", presetCategory: "" },
+  { id: "service-providers", label: "Service Providers", moduleKey: "management-service-providers", presetCategory: "" }
+];
+
+function buildRegistrationStaffCategorySelectHtml(selectedId = "teaching") {
+  return REGISTRATION_STAFF_CATEGORIES.map((cat) => {
+    const selected = cat.id === selectedId ? " selected" : "";
+    return `<option value="${escapeHtmlAttribute(cat.id)}"${selected}>${escapeHtml(cat.label)}</option>`;
+  }).join("");
+}
+
+function roleMatchesRegistrationCategory(roleKey = "", categoryId = "") {
+  const r = normalizeRoleKey(roleKey);
+  const catId = String(categoryId || "teaching").trim();
+  if (catId === "teaching") {
+    return TEACHING_STAFF_REGISTRATION_ROLES.has(r) && !TP_VL_REGISTRATION_ROLES.has(r);
+  }
+  if (catId === "tp-vl") return TP_VL_REGISTRATION_ROLES.has(r);
+  if (catId === "support") return r === "NON_TEACHING_STAFF" || r.startsWith("NTS_");
+  if (catId === "bom") return r === "BOM" || r.startsWith("BOM_") || r === "BOARD_MEMBER";
+  if (catId === "pa") return r.startsWith("PA_") || r === "PERSONAL_ASSISTANT";
+  if (catId === "sponsors") return r.includes("SPONSOR") || r === "DONOR";
+  if (catId === "service-providers") return r === "SERVICE_PROVIDER" || r === "SUPPLIER" || r === "CONTRACTOR";
+  return true;
+}
+
+function filterRolesForRegistrationCategory(roleOptionRows = [], categoryId = "teaching") {
+  const rows = Array.isArray(roleOptionRows) ? roleOptionRows : [];
+  return rows.filter((row) => roleMatchesRegistrationCategory(row?.value, categoryId));
+}
+
+function resolveRegistrationCategoryIdForRole(roleKey = "") {
+  const r = normalizeRoleKey(roleKey);
+  if (TP_VL_REGISTRATION_ROLES.has(r)) return "tp-vl";
+  if (r === "NON_TEACHING_STAFF" || r.startsWith("NTS_")) return "support";
+  if (r === "BOM" || r.startsWith("BOM_") || r === "BOARD_MEMBER") return "bom";
+  if (r.startsWith("PA_") || r === "PERSONAL_ASSISTANT") return "pa";
+  if (r.includes("SPONSOR") || r === "DONOR") return "sponsors";
+  if (r === "SERVICE_PROVIDER" || r === "SUPPLIER" || r === "CONTRACTOR") return "service-providers";
+  if (TEACHING_STAFF_REGISTRATION_ROLES.has(r)) return "teaching";
+  return "teaching";
+}
+
+function resolveRegistrationBioModuleKeyFromCategory(categoryId = "") {
+  const cat = REGISTRATION_STAFF_CATEGORIES.find((item) => item.id === String(categoryId || "").trim());
+  return cat?.moduleKey || null;
+}
+
+function resolveRegistrationStaffCategory(categoryId = "") {
+  return REGISTRATION_STAFF_CATEGORIES.find((item) => item.id === String(categoryId || "").trim()) || REGISTRATION_STAFF_CATEGORIES[0];
+}
+
+function staffBioEndpointForCategory(categoryId = "") {
+  const cat = resolveRegistrationStaffCategory(categoryId);
+  const config = moduleConfigs[cat.moduleKey];
+  const base = String(config?.endpoint || "").trim();
+  if (!base) return base;
+  const params = new URLSearchParams();
+  params.set("limit", "500");
+  if (cat.moduleKey === "management-teachers" && cat.presetCategory === "TP/PTC/VL") {
+    params.set("bio_category", "tp-vl");
+  }
+  return `${base}?${params.toString()}`;
+}
+
+function fetchRegistryStaffRowsForCategory(categoryId = "", institutionId = 0) {
+  return request("/api/system/registry")
+    .then((registry) => {
+      const users = Array.isArray(registry?.users) ? registry.users : [];
+      const scopedInstitutionId = Number(institutionId || 0);
+      return users
+        .filter((user) => roleMatchesRegistrationCategory(user.role, categoryId))
+        .filter((user) => !scopedInstitutionId || Number(user.institution_id) === scopedInstitutionId)
+        .map((user) => ({
+          id: Number(user.id || 0),
+          user_id: Number(user.id || 0),
+          full_name: user.full_name,
+          email_address: user.email,
+          phone_number: user.phone,
+          user_role: user.role,
+          registry_role: user.role,
+          institution_id: user.institution_id,
+          tsc_number: "",
+          id_number: ""
+        }));
+    })
+    .catch(() => []);
+}
+
+function mergeStaffDatabaseRows(bioRows = [], registryRows = []) {
+  const merged = new Map();
+  (Array.isArray(bioRows) ? bioRows : []).forEach((row) => {
+    const userId = Number(row.user_id || row.portal_user_id || 0);
+    const key = userId ? `u:${userId}` : `p:${Number(row.id || 0)}`;
+    if (key !== "p:0" && key !== "u:0") merged.set(key, row);
+  });
+  (Array.isArray(registryRows) ? registryRows : []).forEach((row) => {
+    const userId = Number(row.user_id || 0);
+    if (!userId) return;
+    const key = `u:${userId}`;
+    if (merged.has(key)) {
+      merged.set(key, { ...row, ...merged.get(key) });
+    } else {
+      merged.set(key, row);
+    }
+  });
+  return Array.from(merged.values());
+}
+
+function isTeachingStaffRegistrationRole(roleKey = "") {
+  return TEACHING_STAFF_REGISTRATION_ROLES.has(normalizeRoleKey(roleKey));
+}
+
+function resolveRegistrationBioModuleKey(roleKey = "") {
+  const r = normalizeRoleKey(roleKey);
+  if (r === "NON_TEACHING_STAFF" || r.startsWith("NTS_")) return "management-non-teaching";
+  if (r === "BOM" || r.startsWith("BOM_") || r === "BOARD_MEMBER") return "management-bom";
+  if (r.startsWith("PA_") || r === "PERSONAL_ASSISTANT") return "management-pa";
+  if (r === "SERVICE_PROVIDER" || r === "SUPPLIER" || r === "CONTRACTOR") return "management-service-providers";
+  if (TEACHING_STAFF_REGISTRATION_ROLES.has(r)) return "management-teachers";
+  return null;
+}
+
+function buildUserRegistrationBioFieldHtml(field) {
+  const id = `sysUserBio-${field.name}`;
+  if (field.type === "textarea") {
+    return `<div class="imis-staff-field"><label for="${id}">${escapeHtml(field.label)}</label><textarea id="${id}" rows="2" placeholder="${escapeHtmlAttribute(field.label)}"></textarea></div>`;
+  }
+  if (field.type === "select") {
+    const options = field.options || meta[field.optionsKey] || [];
+    const optionHtml = ['<option value="">Select...</option>']
+      .concat(
+        options.map((option) => {
+          const val = typeof option === "object" && option ? String(option.value ?? option.label ?? "") : String(option);
+          const lab = typeof option === "object" && option ? String(option.label ?? option.value ?? "") : String(option);
+          return `<option value="${escapeHtmlAttribute(val)}">${escapeHtml(lab)}</option>`;
+        })
+      )
+      .join("");
+    return `<div class="imis-staff-field"><label for="${id}">${escapeHtml(field.label)}</label><select id="${id}">${optionHtml}</select></div>`;
+  }
+  return `<div class="imis-staff-field"><label for="${id}">${escapeHtml(field.label)}</label><input id="${id}" type="${field.type || "text"}" placeholder="${escapeHtmlAttribute(field.label)}" /></div>`;
+}
+
+function buildUserRegistrationBioFormHtml(config, moduleKey) {
+  const rows = STAFF_PROFILE_FORM_ROWS[moduleKey];
+  if (!rows) {
+    return staffProfileFields(config).map((field) => buildUserRegistrationBioFieldHtml(field)).join("");
+  }
+  return rows
+    .map((names) => {
+      const cells = names
+        .map((name) => {
+          const field = staffFieldByName(config, name);
+          return field ? buildUserRegistrationBioFieldHtml(field) : "";
+        })
+        .filter(Boolean)
+        .join("");
+      return cells ? `<div class="imis-staff-profile-row">${cells}</div>` : "";
+    })
+    .filter(Boolean)
+    .join("");
+}
+
+function renderUserRegistrationBioPanel(roleKey = "", categoryId = "") {
+  const host = document.getElementById("sysUserBioFields");
+  if (!host) return;
+  const catId = String(categoryId || document.getElementById("sysUserStaffCategory")?.value || resolveRegistrationCategoryIdForRole(roleKey)).trim();
+  const moduleKey = resolveRegistrationBioModuleKeyFromCategory(catId) || resolveRegistrationBioModuleKey(roleKey);
+  if (!moduleKey || !moduleConfigs[moduleKey]) {
+    host.innerHTML = `<p class="small-note">Select a staff category to load profile fields.</p>`;
+    return;
+  }
+  host.innerHTML = buildUserRegistrationBioFormHtml(moduleConfigs[moduleKey], moduleKey);
+  if (catId === "teaching" || isTeachingStaffRegistrationRole(roleKey)) {
+    const employerEl = document.getElementById("sysUserBio-employer_entity");
+    if (employerEl && !String(employerEl.value || "").trim()) employerEl.value = "TSC";
+  }
+  if (catId === "tp-vl") {
+    const categoryEl = document.getElementById("sysUserBio-category");
+    if (categoryEl && !String(categoryEl.value || "").trim()) categoryEl.value = "TP/PTC/VL";
+  }
+  if (moduleKey === "management-teachers") {
+    wireUserRegistrationPrimaryTeacherAreas();
+  }
+}
+
+function wireUserRegistrationPrimaryTeacherAreas() {
+  const categoryEl = document.getElementById("sysUserBio-category");
+  const majorEl = document.getElementById("sysUserBio-major_subject");
+  const otherEl = document.getElementById("sysUserBio-other_subject");
+  if (!categoryEl || !majorEl || !otherEl) return;
+  const majorLabel = majorEl.closest(".imis-staff-field")?.querySelector("label");
+  const otherLabel = otherEl.closest(".imis-staff-field")?.querySelector("label");
+  if (majorLabel) majorLabel.textContent = "Major area of specialization";
+  if (otherLabel) otherLabel.textContent = "Other area of specialization";
+  const sync = () => {
+    const isPrimary = /primary/i.test(String(categoryEl.value || ""));
+    const majorWrap = majorEl.closest(".imis-staff-field");
+    const otherWrap = otherEl.closest(".imis-staff-field");
+    if (majorWrap) majorWrap.style.display = "";
+    if (otherWrap) otherWrap.style.display = "";
+    majorEl.disabled = false;
+    otherEl.disabled = false;
+    if (majorLabel) majorLabel.style.display = "";
+    if (otherLabel) otherLabel.style.display = "";
+    if (isPrimary) {
+      majorEl.value = "ALL";
+      otherEl.value = "ALL";
+    }
+  };
+  if (categoryEl.dataset.primaryTeacherBound !== "1") {
+    categoryEl.dataset.primaryTeacherBound = "1";
+    categoryEl.addEventListener("change", sync);
+  }
+  sync();
+}
+
+function collectUserRegistrationBioPayload(roleKey = "") {
+  const categoryId = String(document.getElementById("sysUserStaffCategory")?.value || resolveRegistrationCategoryIdForRole(roleKey)).trim();
+  const moduleKey = resolveRegistrationBioModuleKeyFromCategory(categoryId) || resolveRegistrationBioModuleKey(roleKey);
+  if (!moduleKey || !moduleConfigs[moduleKey]) return null;
+  const config = moduleConfigs[moduleKey];
+  const payload = {};
+  staffProfileFields(config).forEach((field) => {
+    const el = document.getElementById(`sysUserBio-${field.name}`);
+    if (!el) return;
+    payload[field.name] = el.value === "" ? null : el.value;
+  });
+  return payload;
+}
+
+function collectUnifiedRegistrationIdentity(roleKey = "") {
+  const bioPayload = collectUserRegistrationBioPayload(roleKey) || {};
+  const fullName = String(bioPayload.full_name || document.getElementById("sysUserBio-full_name")?.value || "").trim();
+  const email = String(bioPayload.email_address || bioPayload.email || "").trim();
+  const phoneFromBio = String(bioPayload.phone_number || "").trim();
+  const phoneFromPrefix = composeRegistrationPhone("sysUserPhonePrefix", "sysUserPhoneLocal");
+  return {
+    full_name: fullName,
+    email,
+    phone: phoneFromPrefix || phoneFromBio,
+    bio_profile: bioPayload
+  };
+}
+
+function applyRegistrationProfileToBioForm(profile = {}) {
+  if (!profile || typeof profile !== "object") return;
+  Object.entries(profile).forEach(([key, value]) => {
+    if (value == null || value === "") return;
+    setRegistrationFieldValue(`sysUserBio-${key}`, value);
+  });
+  const phone = splitPhoneForRegistration(profile.phone_number || profile.phone || "");
+  setRegistrationSelectValue("sysUserPhonePrefix", phone.prefix);
+  setRegistrationFieldValue("sysUserPhoneLocal", phone.local);
+  if (profile.tsc_number) {
+    const hint = String(profile.tsc_number).replace(/\s+/g, "").slice(0, 40);
+    const usernameEl = document.getElementById("sysUserUsername");
+    if (usernameEl && !String(usernameEl.value || "").trim()) usernameEl.value = normalizeRegistrationUsername(hint);
+  }
+}
+
+async function renderUsersDatabaseByCategory(categoryId = "", mount, institutionId = 0) {
+  if (!mount) return;
+  const cat = resolveRegistrationStaffCategory(categoryId);
+  const config = moduleConfigs[cat.moduleKey];
+  if (!config) {
+    mount.innerHTML = `<p class="form-notice error">Category configuration not found.</p>`;
+    return;
+  }
+  mount.innerHTML = `<p class="small-note">Loading ${escapeHtml(cat.label)} register…</p>`;
+  try {
+    const scopedInstitutionId = Number(institutionId || 0);
+    if (scopedInstitutionId) {
+      await request("/api/system/staff-profiles/sync-from-registry", {
+        method: "POST",
+        body: JSON.stringify({ institution_id: scopedInstitutionId })
+      }).catch(() => null);
+    }
+    const endpoint = staffBioEndpointForCategory(cat.id);
+    let rows = await request(endpoint);
+    rows = Array.isArray(rows) ? rows : [];
+    const registryRows = await fetchRegistryStaffRowsForCategory(cat.id, scopedInstitutionId);
+    rows = mergeStaffDatabaseRows(rows, registryRows);
+    if (cat.moduleKey === "management-teachers" && cat.presetCategory === "TP/PTC/VL") {
+      rows = rows.filter((row) => {
+        const category = String(row.category || "").toUpperCase();
+        const role = String(row.user_role || row.registry_role || "").toUpperCase();
+        return category.includes("TP/PTC") || category.includes("TP/VL") || role.startsWith("TP_");
+      });
+    } else if (cat.moduleKey === "management-teachers" && !cat.presetCategory) {
+      rows = rows.filter((row) => {
+        const category = String(row.category || "").toUpperCase();
+        const role = String(row.user_role || row.registry_role || "").toUpperCase();
+        return !(category.includes("TP/PTC") || category.includes("TP/VL") || role.startsWith("TP_"));
+      });
+    }
+    if (scopedInstitutionId) {
+      rows = rows.filter((row) => !row.institution_id || Number(row.institution_id) === scopedInstitutionId);
+    }
+    const outputMode = String(document.getElementById("sysUsersDbOutputMode")?.value || "view").toLowerCase();
+    const cols = ["full_name", "id_number", "phone_number", "email_address"];
+    if (cat.moduleKey === "management-teachers") cols.splice(1, 0, "tsc_number");
+    if (cat.moduleKey === "management-non-teaching") cols.splice(1, 0, "staff_number");
+    if (cat.moduleKey === "management-bom" || cat.moduleKey === "management-pa") cols.splice(1, 0, "position");
+    if (cat.moduleKey === "management-sponsors") cols.splice(1, 0, "organisation_name");
+    if (cat.moduleKey === "management-service-providers") cols.splice(1, 0, "company_name");
+    const title = `${cat.label} — Users Database`;
+    if (outputMode === "print") {
+      const w = window.open("", "_blank", "noopener,noreferrer,width=1200,height=800");
+      if (!w) {
+        alert("Allow pop-ups to print.");
+        return;
+      }
+      const head = cols.map((key) => `<th>${escapeHtml(toLabel(key))}</th>`).join("");
+      const body = rows
+        .map((row) => `<tr>${cols.map((key) => `<td>${escapeHtml(formatCellValue(row[key]))}</td>`).join("")}</tr>`)
+        .join("");
+      w.document.write(`<!DOCTYPE html><html><head><title>${escapeHtml(title)}</title>
+        <style>body{font-family:Arial,sans-serif;font-size:11px;}table{border-collapse:collapse;width:100%;margin-top:8px;}
+        th,td{border:1px solid #94a3b8;padding:4px 6px;text-align:left;}th{background:#b3d9f2;}</style></head>
+        <body><h2>${escapeHtml(title)}</h2><p>${rows.length} record(s)</p><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></body></html>`);
+      w.document.close();
+      w.focus();
+      w.print();
+      mount.innerHTML = `<p class="small-note">${rows.length} record(s) sent to print.</p>`;
+      return;
+    }
+    if (outputMode === "download") {
+      const csvRows = [cols.map((key) => toLabel(key)).join(",")];
+      rows.forEach((row) => {
+        csvRows.push(cols.map((key) => `"${String(row[key] ?? "").replace(/"/g, '""')}"`).join(","));
+      });
+      const blob = new Blob([csvRows.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `${cat.id}-users-database.csv`;
+      link.click();
+      URL.revokeObjectURL(url);
+      mount.innerHTML = `<p class="small-note">${rows.length} record(s) downloaded as CSV.</p>`;
+      return;
+    }
+    if (!rows.length) {
+      mount.innerHTML = `<div class="dashboard-section"><h4>${escapeHtml(title)}</h4><p class="small-note">No ${escapeHtml(cat.label.toLowerCase())} registered yet.</p></div>`;
+      return;
+    }
+    mount.innerHTML = `
+      <div class="dashboard-section staff-database-panel">
+        <h4>${escapeHtml(title)}</h4>
+        <p class="small-note">${rows.length} record(s). Use Edit to load into User Registration.</p>
+        <div class="dashboard-table-wrap">
+          <table class="dashboard-table staff-database-table">
+            <thead><tr>${cols.map((key) => `<th>${escapeHtml(toLabel(key))}</th>`).join("")}<th>Actions</th></tr></thead>
+            <tbody>
+              ${rows
+                .map((row) => {
+                  const userId = Number(row.user_id || row.portal_user_id || 0);
+                  const staffId = Number(row.id || 0);
+                  return `<tr>
+                    ${cols.map((key) => `<td>${formatCellValue(row[key])}</td>`).join("")}
+                    <td class="table-actions-cell">
+                      <button type="button" class="search-action-icon view sys-users-db-view" data-staff-id="${staffId}" title="View">👁</button>
+                      <button type="button" class="search-action-icon edit sys-users-db-edit" data-user-id="${userId}" data-role="${escapeHtmlAttribute(row.user_role || row.registry_role || "")}" title="Edit">✎</button>
+                      <button type="button" class="search-action-icon print sys-users-db-print" data-staff-id="${staffId}" title="Print">🖨</button>
+                      <button type="button" class="search-action-icon download sys-users-db-download" data-staff-id="${staffId}" title="Download">⬇</button>
+                    </td>
+                  </tr>`;
+                })
+                .join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+    mount.querySelectorAll(".sys-users-db-view").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const staffId = Number(btn.getAttribute("data-staff-id") || 0);
+        const row = rows.find((item) => Number(item.id) === staffId);
+        alert(JSON.stringify(row || {}, null, 2));
+      });
+    });
+    mount.querySelectorAll(".sys-users-db-edit").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const userId = Number(btn.getAttribute("data-user-id") || 0);
+        const role = String(btn.getAttribute("data-role") || "").trim();
+        if (userId) {
+          await performRegistryRowAction("user", { id: userId, role }, "edit");
+          return;
+        }
+        const staffId = Number(btn.getAttribute("data-staff-id") || 0);
+        const row = rows.find((item) => Number(item.id) === staffId);
+        if (!row) return;
+        await navigateToRegistrationSection({
+          registrationFocus: "user",
+          sidebarId: "reg-user",
+          editUser: {
+            full_name: row.full_name,
+            email: row.email_address,
+            phone: row.phone_number,
+            role: role || "TEACHER",
+            institution_id: row.institution_id
+          }
+        });
+      });
+    });
+    mount.querySelectorAll(".sys-users-db-print, .sys-users-db-download").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const staffId = Number(btn.getAttribute("data-staff-id") || 0);
+        const row = rows.find((item) => Number(item.id) === staffId);
+        if (!row) return;
+        if (btn.classList.contains("sys-users-db-print")) {
+          const w = window.open("", "_blank", "noopener,noreferrer,width=900,height=700");
+          if (!w) return;
+          w.document.write(`<pre>${escapeHtml(JSON.stringify(row, null, 2))}</pre>`);
+          w.document.close();
+          w.print();
+          return;
+        }
+        const blob = new Blob([JSON.stringify(row, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `${cat.id}-${staffId}.json`;
+        link.click();
+        URL.revokeObjectURL(url);
+      });
+    });
+    applyCompactIconButtons(mount);
+  } catch (error) {
+    mount.innerHTML = `<p class="form-notice error">${escapeHtml(error.message)}</p>`;
+  }
+}
+
 const STAFF_HUB_ROLE_BY_MODULE = {
   "management-teachers": "TEACHER",
   "management-non-teaching": "NON_TEACHING_STAFF"
@@ -26642,6 +28001,15 @@ function splitPhoneForRegistration(phone = "") {
   return { prefix: "+254", local: raw.replace(/\D/g, "") };
 }
 
+function composeRegistrationPhone(prefixElementId = "sysUserPhonePrefix", localElementId = "sysUserPhoneLocal") {
+  const prefix = String(document.getElementById(prefixElementId)?.value || "").trim();
+  const localDigits = String(document.getElementById(localElementId)?.value || "")
+    .replace(/[^\d+]/g, "")
+    .slice(0, 25);
+  if (!prefix && !localDigits) return "";
+  return `${prefix}${localDigits}`;
+}
+
 function applyRegistrationProfileToUserForm(profile = {}, prefix = "sysUser") {
   if (!profile || typeof profile !== "object") return;
   setRegistrationFieldValue(`${prefix}FullName`, profile.full_name || "");
@@ -26652,12 +28020,12 @@ function applyRegistrationProfileToUserForm(profile = {}, prefix = "sysUser") {
   if (profile.tsc_number && prefix === "sysUser") {
     const hint = String(profile.tsc_number).replace(/\s+/g, "").slice(0, 40);
     const usernameEl = document.getElementById("sysUserUsername");
-    if (usernameEl && !String(usernameEl.value || "").trim()) usernameEl.value = hint;
+    if (usernameEl && !String(usernameEl.value || "").trim()) usernameEl.value = normalizeRegistrationUsername(hint);
   }
 }
 
 async function renderRegistrationStaffLinkPanel(roleKey = "", institutionId = 0, options = {}) {
-  return;
+  const panel = document.getElementById(options.panelId || "sysRegistrationStaffLinkPanel");
   const listHost = document.getElementById(options.listId || "sysRegistrationStaffLinkList");
   if (!panel || !listHost) return;
   const link = REGISTRATION_PROFILE_LINK_BY_ROLE[normalizeRoleKey(roleKey)];
@@ -26940,17 +28308,25 @@ async function renderStaffServiceHub(options = {}) {
       if (key === "management-teachers") {
         const syncTeacherLearningAreas = () => {
           const category = String(mount.querySelector("#field-category")?.value || "").trim();
-          const hideAreas = !category || /primary/i.test(category);
+          const isPrimary = /primary/i.test(category);
           ["major_subject", "other_subject"].forEach((fieldName) => {
             const input = mount.querySelector(`#field-${fieldName}`);
             if (!input) return;
             const fieldWrap = input.closest(".imis-staff-field");
-            const label = input.previousElementSibling;
-            if (fieldWrap) fieldWrap.style.display = hideAreas ? "none" : "";
+            const label = fieldWrap?.querySelector("label") || input.previousElementSibling;
+            if (fieldWrap) fieldWrap.style.display = "";
             input.style.display = "";
-            input.disabled = hideAreas;
-            if (hideAreas) input.value = category && /primary/i.test(category) ? "ALL" : "";
-            if (label && label.tagName === "LABEL") label.style.display = hideAreas ? "none" : "";
+            input.disabled = false;
+            if (label && label.tagName === "LABEL") {
+              label.style.display = "";
+              label.textContent =
+                fieldName === "major_subject" ? "Major area of specialization" : "Other area of specialization";
+            }
+            if (isPrimary) {
+              input.value = "ALL";
+            } else if (!category) {
+              input.value = "";
+            }
           });
           mount.querySelector("#teacher-other-areas-multi")?.remove();
           wireTeacherOtherLearningAreaSelect(mount);
@@ -27835,12 +29211,7 @@ async function globalSearch() {
 }
 
 async function changeCredentials() {
-  try {
-    const profile = await request("/api/profile");
-    renderProfileCenter(profile || {});
-  } catch (error) {
-    alert(error.message);
-  }
+  return openUserProfile();
 }
 
 function renderPasswordPolicyBanner(user = {}, portal = {}) {
@@ -28731,6 +30102,88 @@ function openSecCredUsernameEditor({ id, username, full_name, options = {} }) {
   document.getElementById("secCredNewUsername")?.select();
 }
 
+function lockWorkspaceModuleNavigation(moduleId) {
+  if (!DASHBOARD_RELOAD_BLOCK_MODULES.has(String(moduleId || ""))) {
+    document.body.classList.remove("imis-workspace-module-active");
+    return false;
+  }
+  persistDashboardModuleId(moduleId);
+  invalidateInFlightDashboardReload();
+  stopDashboardAutoRefresh();
+  document.body.classList.add("imis-workspace-module-active");
+  const topAreaEl = document.getElementById("dashboardTopArea");
+  if (topAreaEl) {
+    topAreaEl.hidden = true;
+    topAreaEl.style.display = "none";
+  }
+  document.querySelectorAll(".imis-dashboard-panel").forEach((panel) => {
+    panel.style.display = "none";
+  });
+  return true;
+}
+
+window.lockWorkspaceModuleNavigation = lockWorkspaceModuleNavigation;
+
+async function openModuleLazyAssets(targetModule, options = {}) {
+  const lazyLoader = window.IMIS_MODULE_LOADER;
+  const EXAM_TRIGGER_IDS = new Set([
+    "system-cbc-editor",
+    "system-academic-engine",
+    "exam-qr-scan",
+    "marks-entry-window-comms"
+  ]);
+  const AA_TRIGGER_IDS = new Set(["assessment-academic"]);
+  const CHART_TRIGGER_IDS = new Set([
+    "dashboard",
+    "dashboard-enterprise",
+    "dashboard-institution",
+    "dashboard-moe",
+    "dashboard-tsc",
+    "dashboard-finance",
+    "dashboard-hr",
+    "dashboard-teacher",
+    "dashboard-parent",
+    "dashboard-bom",
+    "dashboard-learner",
+    "dashboard-support-staff",
+    "dashboard-service-provider"
+  ]);
+  if (!lazyLoader?.lazyLoadingEnabled?.()) return;
+  const moduleTitleEl = document.getElementById("moduleTitle");
+  const prevModuleTitle = moduleTitleEl?.textContent || "";
+  if (EXAM_TRIGGER_IDS.has(targetModule)) {
+    if (moduleTitleEl) moduleTitleEl.textContent = "Loading examination module…";
+    try {
+      await lazyLoader.ensureExamScriptsLoaded();
+      refreshExamEngineSidebarSubmodules(["system-cbc-editor", "system-academic-engine"]);
+    } catch (err) {
+      console.error("[IMIS] Exam script lazy-load failed:", err);
+      notify(err?.message || "Failed to load examination modules.", "error");
+      if (moduleTitleEl) moduleTitleEl.textContent = prevModuleTitle;
+      throw err;
+    }
+    if (moduleTitleEl) moduleTitleEl.textContent = prevModuleTitle;
+  }
+  if (AA_TRIGGER_IDS.has(targetModule)) {
+    if (moduleTitleEl) moduleTitleEl.textContent = "Loading Assessment & Academic…";
+    try {
+      await lazyLoader.ensureAssessmentAcademicCoreLoaded();
+    } catch (err) {
+      console.error("[IMIS] Assessment & Academic lazy-load failed:", err);
+      notify(err?.message || "Failed to load Assessment & Academic module.", "error");
+      options._aaLoadError = err?.message || "Assessment & Academic scripts failed to load.";
+    }
+    if (moduleTitleEl) moduleTitleEl.textContent = prevModuleTitle;
+  }
+  if (CHART_TRIGGER_IDS.has(targetModule)) {
+    try {
+      await lazyLoader.ensureChartScriptsLoaded();
+    } catch (err) {
+      console.error("[IMIS] Chart script lazy-load failed:", err);
+    }
+  }
+}
+
 async function openModule(targetModule, options = {}) {
   openModule._seq = Number(openModule._seq || 0) + 1;
   const openSeq = openModule._seq;
@@ -28738,6 +30191,7 @@ async function openModule(targetModule, options = {}) {
   portalReadOnlySession = false;
   clearSecurityAuditPollTimer();
   global.IMIS_EXAM_WORKFLOW?.disposeMarksEntryBackgroundWork?.("open-module-nav");
+
   if (isInstitutionPolicyForbiddenParent(targetModule)) {
     return;
   }
@@ -28814,12 +30268,21 @@ async function openModule(targetModule, options = {}) {
     ].includes(targetModule)
   ) {
     alert(buildAccessDeniedMessage(moduleKey));
+    if (isDashboardReloadBlocked()) return;
     return loadDashboard();
   }
+  const workspaceNav = lockWorkspaceModuleNavigation(targetModule);
+  try {
+    await openModuleLazyAssets(targetModule, options);
+  } catch (lazyErr) {
+    if (targetModule !== "assessment-academic") return;
+    options._aaLoadError =
+      options._aaLoadError || lazyErr?.message || "Assessment & Academic scripts failed to load.";
+  }
+  if (openSeq !== openModule._latestSeq) return;
   stripSubmoduleWorkspaceChrome();
   closeMobileSidebarIfOpen();
-  currentModule = targetModule;
-  window.currentModule = targetModule;
+  if (!workspaceNav) persistDashboardModuleId(targetModule);
   activeWorkspaceModule = targetModule;
   activeWorkspaceOptions = { ...options };
   currentEditId = null;
@@ -28856,6 +30319,31 @@ async function openModule(targetModule, options = {}) {
       await window.IMIS_MARKS_ENTRY_WINDOW_COMMS.render(formArea.querySelector("#mewCommsHost"));
       return;
     }
+  }
+  if (targetModule === "enterprise-communication") {
+    if (!isSuperSystemDeveloperPortal() && !isSystemDeveloperRole(portalContext?.role)) {
+      notify("Institution Broadcast is available to SSD only.", "error");
+      return;
+    }
+    setActiveSidebarButton("communication-announcements");
+    document.getElementById("moduleTitle").textContent = "Communication Centre — Institution Broadcast";
+    const formArea = document.getElementById("formArea");
+    const cardsEl = document.getElementById("cards");
+    const tableAreaEc = document.querySelector(".main-content .table-area");
+    if (cardsEl) cardsEl.innerHTML = "";
+    if (tableAreaEc) tableAreaEc.style.display = "none";
+    if (!formArea) return;
+    formArea.hidden = false;
+    formArea.style.display = "block";
+    formArea.innerHTML = `<div id="enterpriseCommunicationHost"></div>`;
+    decorateSubmoduleGoldPanels(formArea);
+    const host = formArea.querySelector("#enterpriseCommunicationHost");
+    if (window.IMIS_ENTERPRISE_COMMUNICATION?.render) {
+      await window.IMIS_ENTERPRISE_COMMUNICATION.render(host);
+    } else {
+      host.innerHTML = `<div class="module-header-card submodule-section-gold"><h3>Communication Centre — Institution Broadcast</h3><p class="small-note">Module script not loaded. Hard refresh (Ctrl+Shift+R).</p></div>`;
+    }
+    return;
   }
   if (targetModule === "comms-center" || targetModule === "communication-announcements" || targetModule === "event-management") {
     const commsPage = options.commsPage
@@ -29018,6 +30506,21 @@ async function openModule(targetModule, options = {}) {
     decorateSubmoduleGoldPanels(document.getElementById("formArea"));
     return;
   }
+  if (targetModule === "assessment-academic" || targetModule === "assignments-hub" || targetModule === "misconduct-track") {
+    if (openSeq !== openModule._latestSeq) return;
+    const aaOptions = { ...options };
+    if (targetModule === "assignments-hub") {
+      aaOptions.tab = aaOptions.tab || "assignments-learning";
+      aaOptions.assignmentsFocus = aaOptions.assignmentsFocus || aaOptions.focus || options.assignmentsFocus;
+    }
+    if (targetModule === "misconduct-track") {
+      aaOptions.tab = aaOptions.tab || "misconduct-discipline";
+      aaOptions.misconductTab = aaOptions.misconductTab || aaOptions.tab || "register";
+      if (aaOptions.misconductTab === "database") aaOptions.misconductTab = "incidents";
+    }
+    return renderAssessmentAcademic(aaOptions);
+  }
+  if (targetModule === "system-resource-store-admin") return renderResourceStoreAdmin(options);
   if (targetModule === "system-cbc-editor") return renderCbcCurriculumEditor(options);
   if (targetModule === "system-academic-engine") return renderAcademicEngine(options);
   if (targetModule === "management-staff-service") {
@@ -29061,7 +30564,6 @@ async function openModule(targetModule, options = {}) {
   if (["welfare-members", "welfare-contributions", "welfare-loans"].includes(targetModule)) {
     return renderWelfareHub({ ...options, welfareFocus: targetModule });
   }
-  if (targetModule === "misconduct-track") return renderMisconductTrackModule(options);
   if (targetModule === "institutional-registers") return renderInstitutionalRegistersHub(options);
   if (targetModule === "admission-processing-centre") return renderAdmissionProcessingCentre();
   if (targetModule === "admission-register-horizontal") return renderAdmissionRegisterHorizontal();
@@ -29122,6 +30624,77 @@ function groupExamEngineSidebarItems(allSubs = []) {
   return groups;
 }
 
+function attachSidebarSubmodulesForModule(button, moduleId) {
+  if (!button || !moduleId) return false;
+  const existing = document.querySelector(`.sidebar-submodule-list[data-parent-module="${moduleId}"]`);
+  if (existing) existing.remove();
+
+  const allSubs = sidebarSubmodulesFor(moduleId);
+  const submodules = allSubs.filter(
+    (item) => !item.groupLabel && isSidebarModuleAllowed(item.targetModule) && isSidebarSubmoduleAllowed(item)
+  );
+  const visibleSubs = allSubs.filter(
+    (item) => item.groupLabel || (isSidebarModuleAllowed(item.targetModule) && isSidebarSubmoduleAllowed(item))
+  );
+  if (!submodules.length) return false;
+
+  const list = document.createElement("div");
+  list.className = "sidebar-submodule-list";
+  list.dataset.parentModule = moduleId;
+  list.hidden = true;
+  const isExamEngine = moduleId === "system-cbc-editor";
+  list.innerHTML = isExamEngine
+    ? renderExamEngineSidebarHtml(moduleId, visibleSubs)
+    : visibleSubs
+      .map((item) => {
+        if (item.groupLabel) {
+          return `<div class="sidebar-submodule-divider" role="separator" aria-label="${escapeHtmlAttribute(item.groupLabel)}">${escapeHtml(item.groupLabel)}</div>`;
+        }
+        return `<button type="button" class="sidebar-submodule-btn" data-submodule-id="${escapeHtmlAttribute(item.id)}" data-target-module="${escapeHtmlAttribute(item.targetModule)}">
+            ${escapeHtml(item.label)}
+          </button>`;
+      })
+      .join("");
+  button.insertAdjacentElement("afterend", list);
+  if (isExamEngine) {
+    list.querySelectorAll("[data-exam-focus-toggle]").forEach((focusBtn) => {
+      focusBtn.onclick = (event) => {
+        event.stopPropagation();
+        const focusKey = focusBtn.getAttribute("data-exam-focus-toggle");
+        const panel = list.querySelector(`[data-exam-focus-panel="${focusKey}"]`);
+        const isOpen = panel && !panel.hidden && focusBtn.classList.contains("active");
+        if (isOpen) {
+          panel.hidden = true;
+          focusBtn.classList.remove("active");
+          return;
+        }
+        void openExamEngineFocus(focusKey, moduleId, list, submodules, visibleSubs).catch((error) => {
+          console.error("[IMIS] Exam focus navigation failed:", error);
+          global.imisNotify?.(error?.message || "Could not open examination section.", "error");
+        });
+      };
+    });
+  }
+  list.querySelectorAll(".sidebar-submodule-btn[data-submodule-id]").forEach((subBtn) => {
+    wireSidebarLeafButton(subBtn, submodules, moduleId, list);
+  });
+  return true;
+}
+
+function refreshExamEngineSidebarSubmodules(moduleIds = ["system-cbc-editor", "system-academic-engine"]) {
+  if (!window.IMIS_EXAM_ENGINE_REGISTRY?.getSidebarSubmodules) return false;
+  let wired = false;
+  moduleIds.forEach((moduleId) => {
+    const button = document.querySelector(
+      `#enterpriseSidebarNav button[data-module="${moduleId}"], .sidebar button[data-module="${moduleId}"]`
+    );
+    if (!button || button.style.display === "none") return;
+    if (attachSidebarSubmodulesForModule(button, moduleId)) wired = true;
+  });
+  return wired;
+}
+window.refreshExamEngineSidebarSubmodules = refreshExamEngineSidebarSubmodules;
+
 function renderExamEngineSidebarHtml(moduleId, allSubs) {
   return groupExamEngineSidebarItems(allSubs).map((group) => {
     const focusKey = String(group.focus.id || "").replace("exam-focus-", "");
@@ -29160,9 +30733,13 @@ async function openExamEngineFocus(focusKey, moduleId, list, submodules, visible
   const group = groups.find((g) => String(g.focus.id || "").replace("exam-focus-", "") === focusKey);
   currentSidebarSubmoduleId = `exam-focus-${focusKey}`;
 
+  lockWorkspaceModuleNavigation(moduleId);
+  ensureWorkspaceModuleShell(moduleId);
   const formArea = document.getElementById("formArea");
   const label = group?.focus?.groupLabel || focusKey;
   if (formArea) {
+    formArea.hidden = false;
+    formArea.style.display = "block";
     formArea.innerHTML = `<p class="small-note imis-uph-loading">Loading ${escapeHtml(label)}…</p>`;
   }
   await openModule("system-cbc-editor", {
@@ -29186,8 +30763,12 @@ function wireSidebarLeafButton(subBtn, submodules, moduleId, list) {
       list?.querySelectorAll(".sidebar-submodule-btn[data-submodule-id]").forEach((b) => {
         if (b !== subBtn) b.classList.remove("active");
       });
+      lockWorkspaceModuleNavigation(selected.targetModule || moduleId);
+      ensureWorkspaceModuleShell(selected.targetModule || moduleId);
       const formArea = document.getElementById("formArea");
       if (formArea) {
+        formArea.hidden = false;
+        formArea.style.display = "block";
         formArea.innerHTML = `<p class="small-note imis-uph-loading">Loading ${escapeHtml(selected.label)}…</p>`;
       }
       await openModule(selected.targetModule, {
@@ -29211,8 +30792,11 @@ function wireSidebarLeafButton(subBtn, submodules, moduleId, list) {
 async function returnToDashboardHome() {
   currentSidebarSubmoduleId = null;
   collapseSidebarSubmoduleLists("");
+  document.body.classList.remove("imis-workspace-module-active");
   const scope = resolveActiveDashboardScope();
-  await loadDashboard({ scope });
+  const dashId = dashboardModuleIdForScope(scope);
+  persistDashboardModuleId(dashId);
+  await loadDashboard({ scope, forceDashboard: true });
 }
 
 async function handleSidebarModuleDoubleClick(moduleId = "") {
@@ -29240,6 +30824,20 @@ function isEnterpriseParentVisible(parentId) {
     return false;
   }
   const roleKey = resolveActorRoleKey(portalContext?.role || dashboardAuthenticatedRoleHint || "");
+  if (parentId === "assessment-academic" || parentId === "system-cbc-editor") {
+    const examKeys = [
+      "assessment-academic",
+      "cbc-curriculum-editor",
+      "academic-exams",
+      "academic-marks",
+      "exam-entry",
+      "exam-moderation"
+    ];
+    if (examKeys.some((key) => isModuleAllowed(key))) return true;
+  }
+  if (parentId === "enterprise-resource-store") {
+    return roleKey === "SUPER_SYSTEM_DEVELOPER" || isModuleAllowed("access-control");
+  }
   if (["SUPER_SYSTEM_DEVELOPER", "SYSTEM_DEVELOPER"].includes(roleKey)) {
     return true;
   }
@@ -29799,54 +31397,8 @@ function bindSidebar() {
       return;
     }
     button.style.display = "";
-    const allSubs = sidebarSubmodulesFor(moduleId);
-    const submodules = allSubs.filter(
-      (item) => !item.groupLabel && isSidebarModuleAllowed(item.targetModule) && isSidebarSubmoduleAllowed(item)
-    );
-    const visibleSubs = allSubs.filter(
-      (item) => item.groupLabel || (isSidebarModuleAllowed(item.targetModule) && isSidebarSubmoduleAllowed(item))
-    );
-    if (submodules.length) {
-      const list = document.createElement("div");
-      list.className = "sidebar-submodule-list";
-      list.dataset.parentModule = moduleId;
-      list.hidden = true;
-      const isExamEngine = moduleId === "system-cbc-editor";
-      list.innerHTML = isExamEngine
-        ? renderExamEngineSidebarHtml(moduleId, visibleSubs)
-        : visibleSubs
-          .map((item) => {
-            if (item.groupLabel) {
-              return `<div class="sidebar-submodule-divider" role="separator" aria-label="${escapeHtmlAttribute(item.groupLabel)}">${escapeHtml(item.groupLabel)}</div>`;
-            }
-            return `<button type="button" class="sidebar-submodule-btn" data-submodule-id="${escapeHtmlAttribute(item.id)}" data-target-module="${escapeHtmlAttribute(item.targetModule)}">
-            ${escapeHtml(item.label)}
-          </button>`;
-          })
-          .join("");
-      button.insertAdjacentElement("afterend", list);
-      if (isExamEngine) {
-        list.querySelectorAll("[data-exam-focus-toggle]").forEach((focusBtn) => {
-          focusBtn.onclick = (event) => {
-            event.stopPropagation();
-            const focusKey = focusBtn.getAttribute("data-exam-focus-toggle");
-            const panel = list.querySelector(`[data-exam-focus-panel="${focusKey}"]`);
-            const isOpen = panel && !panel.hidden && focusBtn.classList.contains("active");
-            if (isOpen) {
-              panel.hidden = true;
-              focusBtn.classList.remove("active");
-              return;
-            }
-            void openExamEngineFocus(focusKey, moduleId, list, submodules, visibleSubs).catch((error) => {
-              console.error("[IMIS] Exam focus navigation failed:", error);
-              global.imisNotify?.(error?.message || "Could not open examination section.", "error");
-            });
-          };
-        });
-      }
-      list.querySelectorAll(".sidebar-submodule-btn[data-submodule-id]").forEach((subBtn) => {
-        wireSidebarLeafButton(subBtn, submodules, moduleId, list);
-      });
+    if (!attachSidebarSubmodulesForModule(button, moduleId)) {
+      /* no submodules for this parent */
     }
     button.ondblclick = (event) => {
       event.preventDefault();
@@ -29855,11 +31407,17 @@ function bindSidebar() {
     };
     button.onclick = async () => {
       try {
-        if (submodules.length) {
-          const list = document.querySelector(`.sidebar-submodule-list[data-parent-module="${moduleId}"]`);
-          const willOpen = Boolean(list?.hidden);
+        let list = document.querySelector(`.sidebar-submodule-list[data-parent-module="${moduleId}"]`);
+        if ((moduleId === "system-cbc-editor" || moduleId === "system-academic-engine") && !list) {
+          const loader = window.IMIS_MODULE_LOADER;
+          if (loader?.ensureExamScriptsLoaded) await loader.ensureExamScriptsLoaded();
+          refreshExamEngineSidebarSubmodules([moduleId]);
+          list = document.querySelector(`.sidebar-submodule-list[data-parent-module="${moduleId}"]`);
+        }
+        if (list) {
+          const willOpen = Boolean(list.hidden);
           collapseSidebarSubmoduleLists(willOpen ? moduleId : "");
-          if (list) list.hidden = !willOpen;
+          list.hidden = !willOpen;
           setActiveSidebarButton(moduleId);
           currentModule = moduleId;
           if (!willOpen) {
@@ -29868,6 +31426,16 @@ function bindSidebar() {
           }
           currentSidebarSubmoduleId = null;
           await openModule(moduleId);
+          if (moduleId === "system-cbc-editor" && list) {
+            const firstPanel = list.querySelector("[data-exam-focus-panel]");
+            const firstBtn = list.querySelector("[data-exam-focus-toggle]");
+            if (firstPanel && firstBtn) {
+              list.querySelectorAll("[data-exam-focus-panel]").forEach((p) => { p.hidden = true; });
+              list.querySelectorAll("[data-exam-focus-toggle]").forEach((b) => b.classList.remove("active"));
+              firstPanel.hidden = false;
+              firstBtn.classList.add("active");
+            }
+          }
           return;
         }
         collapseSidebarSubmoduleLists("");
@@ -29940,6 +31508,8 @@ async function initDashboardAssistant() {
   const sendBtn = document.getElementById("assistantSendButton");
   const toggleBtn = document.getElementById("assistantToggleButton");
   if (!panel || !messagesEl || !inputEl || !sendBtn || !toggleBtn) return;
+  if (sendBtn.dataset.imisAssistantWired === "1") return;
+  sendBtn.dataset.imisAssistantWired = "1";
   panel.setAttribute("data-collapsed", panel.getAttribute("data-collapsed") === "1" ? "1" : "0");
   toggleBtn.textContent = panel.getAttribute("data-collapsed") === "1" ? "Open" : "Hide";
   const append = (role, message) => {
@@ -29953,9 +31523,10 @@ async function initDashboardAssistant() {
     const prompt = String(inputEl.value || "").trim();
     if (!prompt) return;
     append("user", prompt);
-    append("ai", "Checking system modules...");
+    append("ai", "Analyzing your question…");
     const pendingNode = messagesEl.lastElementChild;
     inputEl.value = "";
+    sendBtn.disabled = true;
     try {
       const response = await request("/api/dashboard/assistant", {
         method: "POST",
@@ -29965,15 +31536,17 @@ async function initDashboardAssistant() {
     } catch (error) {
       if (pendingNode) {
         pendingNode.textContent =
-          "I cannot answer right now. For complex questions consult System Developer / Institution System Administrator.";
+          "Could not reach AI Assistant. Check your connection or contact support@theimis.com.";
       }
+    } finally {
+      sendBtn.disabled = false;
     }
   };
   sendBtn.addEventListener("click", () => {
     submit();
   });
   inputEl.addEventListener("keydown", (event) => {
-    if (event.key === "Enter") {
+    if (event.key === "Enter" && !event.shiftKey) {
       event.preventDefault();
       submit();
     }
@@ -29985,7 +31558,11 @@ async function initDashboardAssistant() {
     toggleBtn.textContent = collapsed ? "Hide" : "Open";
   });
   messagesEl.innerHTML = "";
-  append("ai", "Ask where to find modules/sub-modules. Complex issues are escalated to your system developer/admin.");
+  append("ai", "Ask about IMIS navigation (marks entry, assessment, admission) or any question. Click Process to analyze.");
+}
+
+if (typeof window !== "undefined") {
+  window.__imisInitDashboardAssistant = initDashboardAssistant;
 }
 
 function focusMainWorkspace() {
@@ -30010,6 +31587,10 @@ function showProfileImmediately() {
 }
 
 async function refreshEntireDashboard() {
+  if (isDashboardReloadBlocked()) {
+    if (global.imisNotify) global.imisNotify("Dashboard refresh skipped while a workspace module is open.", "info");
+    return;
+  }
   const scope =
     typeof resolveActiveDashboardScope === "function" ? resolveActiveDashboardScope() : "institution";
   const isEnterprise =
@@ -30090,7 +31671,7 @@ function bindTopbarButtons() {
     await returnToDashboardHome();
     focusMainWorkspace();
   });
-  document.getElementById("logoutButton").addEventListener("click", async () => {
+  document.getElementById("logoutButton")?.addEventListener("click", async () => {
     try {
       await request("/api/auth/logout", { method: "POST" });
     } catch (_) {
@@ -30100,17 +31681,18 @@ function bindTopbarButtons() {
       window.location.href = "/";
     }
   });
-  document
-    .getElementById("changeCredentialsButton")
-    .addEventListener("click", async () => {
-      try {
-        const profile = await request("/api/profile");
-        renderProfileCenter(profile || {});
-        showProfileImmediately();
-      } catch (error) {
-        alert(error.message);
-      }
-    });
+  document.getElementById("changeCredentialsButton")?.addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    void openUserProfile();
+  });
+  document.querySelector(".imis-header")?.addEventListener("click", (event) => {
+    const btn = event.target.closest?.("#changeCredentialsButton");
+    if (!btn) return;
+    event.preventDefault();
+    event.stopPropagation();
+    void openUserProfile();
+  });
   const heroButton = document.getElementById("updateHeroImageButton");
   const heroInput = document.getElementById("heroImageInput");
   const canManageHeroImage = ["SUPER_SYSTEM_DEVELOPER", "SYSTEM_DEVELOPER", "SYSTEM_ADMINISTRATOR", "ADMIN", "HEAD_OF_INSTITUTION"].includes(
@@ -30120,38 +31702,91 @@ function bindTopbarButtons() {
     if (!canManageHeroImage) {
       heroButton.style.display = "none";
       heroInput.disabled = true;
-      return;
+    } else {
+      heroButton.addEventListener("click", () => {
+        heroInput.click();
+      });
+      heroInput.addEventListener("change", async () => {
+        const file = heroInput.files?.[0];
+        if (!file) return;
+        const allowedTypes = ["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"];
+        if (!allowedTypes.includes(file.type)) {
+          alert("Unsupported image format. Use JPEG, PNG, WEBP, GIF, or AVIF.");
+          heroInput.value = "";
+          return;
+        }
+        try {
+          const result = await uploadHeroImage(file);
+          alert(result.message || "Login hero image updated.");
+        } catch (error) {
+          alert(error.message);
+        } finally {
+          heroInput.value = "";
+        }
+      });
     }
-    heroButton.addEventListener("click", () => {
-      heroInput.click();
-    });
-    heroInput.addEventListener("change", async () => {
-      const file = heroInput.files?.[0];
-      if (!file) return;
-      const allowedTypes = ["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"];
-      if (!allowedTypes.includes(file.type)) {
-        alert("Unsupported image format. Use JPEG, PNG, WEBP, GIF, or AVIF.");
-        heroInput.value = "";
-        return;
-      }
-      try {
-        const result = await uploadHeroImage(file);
-        alert(result.message || "Login hero image updated.");
-      } catch (error) {
-        alert(error.message);
-      } finally {
-        heroInput.value = "";
-      }
-    });
   }
   applyCompactIconButtons(document.querySelector(".topbar-right"));
 }
 
+async function openUserProfile() {
+  try {
+    closeMobileSidebarIfOpen();
+    persistDashboardModuleId("profile");
+    if (typeof lockWorkspaceModuleNavigation === "function") {
+      lockWorkspaceModuleNavigation("profile");
+    }
+    const profile = await request("/api/profile");
+    renderProfileCenter(profile || {});
+    syncDashboardChrome();
+    showProfileImmediately();
+    focusMainWorkspace();
+  } catch (error) {
+    if (global.imisNotify) global.imisNotify(error.message || "Could not open profile.", "error");
+    else alert(error.message || "Could not open profile.");
+  }
+}
+window.openUserProfile = openUserProfile;
+
 function renderProfileCenter(profile) {
   currentModule = "profile";
+  activeWorkspaceModule = "profile";
+  ensureWorkspaceModuleShell("profile", { showTable: true });
   stopDashboardAutoRefresh();
   currentSidebarSubmoduleId = null;
   setActiveSidebarButton(null);
+  document.body.classList.add("imis-workspace-module-active");
+  const topAreaEl = document.getElementById("dashboardTopArea");
+  if (topAreaEl) {
+    topAreaEl.hidden = true;
+    topAreaEl.style.display = "none";
+  }
+  document.querySelectorAll(".imis-dashboard-panel").forEach((panel) => {
+    panel.style.display = "none";
+  });
+  const analytics = document.getElementById("dashboardAnalyticsPanel");
+  if (analytics) {
+    analytics.hidden = true;
+    analytics.innerHTML = "";
+  }
+  const cardsEl = document.getElementById("cards");
+  if (cardsEl) {
+    cardsEl.classList.remove("cards--dashboard-hidden");
+    cardsEl.hidden = false;
+    cardsEl.style.display = "";
+  }
+  const formAreaEl = document.getElementById("formArea");
+  if (formAreaEl) {
+    formAreaEl.hidden = false;
+    formAreaEl.style.display = "";
+  }
+  const fixedHeader = document.getElementById("dashboardFixedHeader");
+  if (fixedHeader) {
+    fixedHeader.hidden = false;
+    fixedHeader.style.display = "";
+  }
+  const tableAreaEl = document.querySelector(".main-content .table-area");
+  if (tableAreaEl) tableAreaEl.style.display = "";
   const photoSrc = String(
     profile?.photo_url || profile?.profile_photo_url || profile?.avatar_url || profile?.photo || ""
   ).trim();
@@ -30178,7 +31813,7 @@ function renderProfileCenter(profile) {
   `;
   document.getElementById("formArea").innerHTML = `
     <div class="profile-center-grid">
-      <div class="profile-card">
+      <div class="profile-card" id="profileViewCard">
         <div class="profile-avatar-shell">
           ${
             photoSrc
@@ -30186,47 +31821,56 @@ function renderProfileCenter(profile) {
               : `<div class="profile-avatar-fallback">${escapeHtml(profileInitial)}</div>`
           }
         </div>
-        <h3>${escapeHtml(profile?.full_name || "-")}</h3>
-        <p><strong>Email:</strong> ${escapeHtml(profile?.email || "-")}</p>
-        <p><strong>Mobile:</strong> ${escapeHtml(profile?.phone || "-")}</p>
-        <p><strong>Institution:</strong> ${escapeHtml(profile?.institution_name || "-")}</p>
-        <p><strong>Role:</strong> ${escapeHtml(roleLabel || "-")}</p>
+        <h3 id="profileDisplayName">${escapeHtml(profile?.full_name || "-")}</h3>
+        <dl class="profile-details-dl">
+          <dt>Username</dt><dd id="profileDisplayUsername">${escapeHtml(profile?.username || "-")}</dd>
+          <dt>Email</dt><dd id="profileDisplayEmail">${escapeHtml(profile?.email || "-")}</dd>
+          <dt>Mobile</dt><dd id="profileDisplayPhone">${escapeHtml(profile?.phone || "-")}</dd>
+          <dt>Institution</dt><dd id="profileDisplayInstitution">${escapeHtml(profile?.institution_name || "-")}</dd>
+          <dt>Role</dt><dd id="profileDisplayRole">${escapeHtml(roleLabel || "-")}</dd>
+        </dl>
+        <div class="profile-view-actions">
+          <button id="profileEditButton" type="button" class="ax-btn ax-btn--view ax-btn--sm"><i class="fa-solid fa-pen" aria-hidden="true"></i> Edit</button>
+        </div>
       </div>
-      <div class="profile-edit-card">
-        <h3>Update Contacts / Password</h3>
-        <p class="small-note">Use OTP channel (Email/SMS) for verification where required.</p>
+      <div class="profile-edit-card" id="profileEditCard" hidden>
+        <h3>Edit profile</h3>
+        <p class="small-note">Update your contact details. Password changes require OTP verification.</p>
         <div class="form-grid">
+          <label>Full name</label>
+          <input id="profileEditFullName" type="text" value="${escapeHtmlAttribute(profile?.full_name || "")}" />
+          <label>Email</label>
+          <input id="profileNewEmail" type="email" value="${escapeHtmlAttribute(profile?.email || "")}" />
+          <label>Mobile number</label>
+          <input id="profileNewPhone" value="${escapeHtmlAttribute(profile?.phone || "")}" />
           <label>OTP Channel (required when changing password)</label>
           <select id="profileOtpChannel">
             <option value="email">Email</option>
             <option value="sms">SMS</option>
             <option value="both">Both (Email + SMS)</option>
           </select>
-          <label>Previous Password</label>
+          <label>Previous password (only if changing password)</label>
           <input id="profileCurrentPassword" type="password" placeholder="Previous password" />
-          <label>New Password</label>
+          <label>New password</label>
           <input id="profileNewPassword" type="password" placeholder="New password" />
-          <label>Confirm New Password</label>
+          <label>Confirm new password</label>
           <input id="profileConfirmPassword" type="password" placeholder="Confirm new password" />
-          <label>New Email</label>
-          <input id="profileNewEmail" type="email" placeholder="Email" value="${escapeHtmlAttribute(profile?.email || "")}" />
-          <label>New Mobile Number</label>
-          <input id="profileNewPhone" placeholder="Mobile number" value="${escapeHtmlAttribute(profile?.phone || "")}" />
-          <label>OTP Code</label>
+          <label>OTP code</label>
           <input id="profileOtpCode" placeholder="Enter OTP when requested" />
         </div>
-        <div class="actions-row">
-          <button id="requestProfileOtpButton">Request OTP</button>
-          <button id="saveProfileButton">Save Profile Updates</button>
+        <div class="profile-edit-actions">
+          <button id="requestProfileOtpButton" type="button" class="ax-btn ax-btn--view ax-btn--sm">Request OTP</button>
+          <button id="saveProfileButton" type="button" class="ax-btn ax-btn--generate ax-btn--sm"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Save</button>
+          <button id="profileCancelEditButton" type="button" class="ax-btn ax-btn--view ax-btn--sm">Cancel</button>
         </div>
         ${
           showInstitutionSwitch
             ? `
         <hr />
-        <h4>Institution Scope</h4>
+        <h4>Institution scope</h4>
         <p class="small-note">Switch to one of your assigned institutions.</p>
         <div class="form-grid">
-          <label>Assigned Institution</label>
+          <label>Assigned institution</label>
           <select id="profileInstitutionSwitch">
             ${institutionScopeOptions
               .map((row) => {
@@ -30238,8 +31882,8 @@ function renderProfileCenter(profile) {
               .join("")}
           </select>
         </div>
-        <div class="actions-row">
-          <button id="profileSwitchInstitutionButton">Switch Institution</button>
+        <div class="profile-edit-actions">
+          <button id="profileSwitchInstitutionButton" type="button" class="ax-btn ax-btn--view ax-btn--sm">Switch institution</button>
         </div>`
             : ""
         }
@@ -30247,6 +31891,14 @@ function renderProfileCenter(profile) {
     </div>
   `;
   resetDataTable("Profile information is shown above.");
+  const viewCard = document.getElementById("profileViewCard");
+  const editCard = document.getElementById("profileEditCard");
+  const setProfileEditMode = (editing) => {
+    if (viewCard) viewCard.hidden = editing;
+    if (editCard) editCard.hidden = !editing;
+  };
+  document.getElementById("profileEditButton")?.addEventListener("click", () => setProfileEditMode(true));
+  document.getElementById("profileCancelEditButton")?.addEventListener("click", () => setProfileEditMode(false));
   document.getElementById("requestProfileOtpButton")?.addEventListener("click", async () => {
     try {
       const otpChannel = String(document.getElementById("profileOtpChannel")?.value || "email");
@@ -30281,12 +31933,22 @@ function renderProfileCenter(profile) {
           new_password: newPassword || null,
           email: String(document.getElementById("profileNewEmail")?.value || "").trim() || null,
           phone: String(document.getElementById("profileNewPhone")?.value || "").trim() || null,
+          full_name: String(document.getElementById("profileEditFullName")?.value || "").trim() || null,
           otp_code: String(document.getElementById("profileOtpCode")?.value || "").trim() || null
         })
       });
-      alert(result.message || "Profile updated successfully.");
       const refreshed = await request("/api/profile");
-      renderProfileCenter(refreshed || profile);
+      const nextProfile = refreshed || profile;
+      document.getElementById("profileDisplayName")?.replaceChildren(document.createTextNode(nextProfile?.full_name || "-"));
+      document.getElementById("profileDisplayUsername")?.replaceChildren(document.createTextNode(nextProfile?.username || "-"));
+      document.getElementById("profileDisplayEmail")?.replaceChildren(document.createTextNode(nextProfile?.email || "-"));
+      document.getElementById("profileDisplayPhone")?.replaceChildren(document.createTextNode(nextProfile?.phone || "-"));
+      document.getElementById("profileDisplayInstitution")?.replaceChildren(document.createTextNode(nextProfile?.institution_name || "-"));
+      document.getElementById("profileDisplayRole")?.replaceChildren(document.createTextNode(formatDashboardRoleLabel(nextProfile?.role || "") || "-"));
+      if (global.syncHeaderProfileAvatar) global.syncHeaderProfileAvatar(nextProfile);
+      setProfileEditMode(false);
+      if (global.imisNotify) global.imisNotify(result.message || "Profile updated.", "success");
+      else alert(result.message || "Profile updated successfully.");
     } catch (error) {
       alert(error.message);
     }
@@ -30442,61 +32104,99 @@ async function renderInstitutionalLettersHub() {
 async function renderCapitationUploadHub() {
   stopDashboardAutoRefresh();
   currentModule = "finance-capitation-upload";
-  document.getElementById("moduleTitle").textContent = "Capitation Upload";
+  document.getElementById("moduleTitle").textContent = "Capitation & Vote Heads";
   const container = document.getElementById("formArea");
   document.getElementById("cards").innerHTML = "";
-  const ctx = window.IMIS_EXAM_ACADEMIC_CONTEXT_MODULE?.getContext?.() || {};
+  const ctx = window.IMIS_EXAM_ACADEMIC_CONTEXT_MODULE?.getContext?.() || window.IMIS_EXAM_ACADEMIC_CONTEXT || {};
+  const capTerm = window.IMIS_NATIONAL_PANELS?.normalizeTermForCapitation?.(ctx.term) || ctx.term || "Term 3";
   container.innerHTML = `
-    <div class="module-header-card submodule-section-gold"><h3>Capitation Records Upload</h3><p class="small-note">Upload capitation disbursement records by academic year and term.</p></div>
+    <div class="module-header-card submodule-section-gold"><h3>Capitation & Vote Heads — MoE FDJSE</h3><p class="small-note">Tuition, Operations &amp; Infrastructure accounts · Disbursed to schools only · Amounts entered by institution.</p></div>
     <div class="form-grid">
       <label for="capUploadYear">Academic Year</label>
       <input id="capUploadYear" type="text" placeholder="2026/2027" value="${escapeHtmlAttribute(ctx.academic_year || "")}" />
       <label for="capUploadTerm">Term</label>
       <select id="capUploadTerm">
-        <option value="Term 1"${ctx.term === "Term 1" ? " selected" : ""}>Term 1</option>
-        <option value="Term 2"${ctx.term === "Term 2" ? " selected" : ""}>Term 2</option>
-        <option value="Term 3"${ctx.term === "Term 3" ? " selected" : ""}>Term 3</option>
+        <option value="Term 1"${capTerm === "Term 1" ? " selected" : ""}>Term 1</option>
+        <option value="Term 2"${capTerm === "Term 2" ? " selected" : ""}>Term 2</option>
+        <option value="Term 3"${capTerm === "Term 3" ? " selected" : ""}>Term 3</option>
       </select>
-      <label for="capUploadFile">Capitation CSV</label>
-      <input id="capUploadFile" type="file" accept=".csv,text/csv" />
     </div>
+    <div id="capVoteHeadsHost" class="moe-finance-panel"><p class="small-note">Loading vote head template…</p></div>
     <div class="imis-toolbar-row" data-keep-button-style="1">
-      <button type="button" id="capTemplateBtn" class="ax-btn ax-btn--download ax-btn--sm">Download Template</button>
-      <button type="button" id="capUploadBtn" class="ax-btn ax-btn--upload ax-btn--sm">Upload Capitation</button>
+      <button type="button" id="capAddRowBtn" class="ax-btn ax-btn--view ax-btn--sm">Add Custom Vote Head</button>
+      <button type="button" id="capSaveBtn" class="ax-btn ax-btn--save ax-btn--sm">Save Capitation</button>
     </div>
     <div id="capUploadStatus" class="small-note" aria-live="polite"></div>
   `;
-  document.getElementById("capTemplateBtn")?.addEventListener("click", () => {
-    const sample = "admission_number,learner_name,grade,stream,amount,term,academic_year\nADM001,Sample Learner,Grade 7,A,1500,Term 1,2026/2027";
-    downloadTextFile("capitation-upload-template.csv", sample, "text/csv");
-  });
-  document.getElementById("capUploadBtn")?.addEventListener("click", async () => {
-    const status = document.getElementById("capUploadStatus");
-    const fileEl = document.getElementById("capUploadFile");
-    const file = fileEl?.files?.[0];
-    const academic_year = document.getElementById("capUploadYear")?.value?.trim() || "";
+
+  async function loadCapTemplate() {
+    const host = document.getElementById("capVoteHeadsHost");
+    const year = document.getElementById("capUploadYear")?.value?.trim() || "";
     const term = document.getElementById("capUploadTerm")?.value || "";
-    if (!file) {
-      if (status) status.textContent = "Choose a CSV file to upload.";
-      return;
+    try {
+      const qs = new URLSearchParams();
+      if (year) qs.set("academic_year", year);
+      if (term) qs.set("term_name", term);
+      const data = await request(`/api/finance/capitation/vote-heads?${qs.toString()}`);
+      const accounts = Array.isArray(data?.accounts) ? data.accounts : [];
+      host.innerHTML = accounts.map((acct) => {
+        const rows = (acct.items || []).map((vh) => `<tr data-vh-key="${escapeHtmlAttribute(vh.key)}">
+          <td>${escapeHtml(acct.account_label)}</td>
+          <td>${escapeHtml(String(vh.sno || ""))}</td>
+          <td>${escapeHtml(vh.label)}</td>
+          <td><input type="number" min="0" step="0.01" class="cap-vh-amount" data-key="${escapeHtmlAttribute(vh.key)}" data-account="${escapeHtmlAttribute(acct.account_key)}" data-label="${escapeHtmlAttribute(vh.label)}" value="${vh.amount != null ? Number(vh.amount) : ""}" placeholder="Enter amount" style="width:120px;" /></td>
+        </tr>`).join("");
+        return `<div class="moe-cap-account-block"><h4>${escapeHtml(acct.account_label)}</h4><table class="sec-users-table"><thead><tr><th>Account</th><th>S/No.</th><th>Item Description</th><th>Disbursed to School (KES)</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+      }).join("");
+    } catch (err) {
+      if (host) host.innerHTML = `<p class="small-note">${escapeHtml(err.message || "Could not load template.")}</p>`;
     }
-    if (!academic_year || !term) {
+  }
+
+  function collectVoteHeads() {
+    return Array.from(document.querySelectorAll(".cap-vh-amount")).map((input) => ({
+      key: input.getAttribute("data-key"),
+      account_key: input.getAttribute("data-account"),
+      label: input.getAttribute("data-label"),
+      amount: Number(input.value || 0) || null
+    }));
+  }
+
+  document.getElementById("capUploadYear")?.addEventListener("change", () => void loadCapTemplate());
+  document.getElementById("capUploadTerm")?.addEventListener("change", () => void loadCapTemplate());
+  document.getElementById("capAddRowBtn")?.addEventListener("click", () => {
+    const label = prompt("Custom vote head description:");
+    if (!label) return;
+    const account = prompt("Account (tuition / operation / infrastructure):", "operation") || "operation";
+    const host = document.querySelector("#capVoteHeadsHost .moe-cap-account-block tbody") || document.querySelector("#capVoteHeadsHost tbody");
+    if (!host) return;
+    const key = `custom-${Date.now()}`;
+    host.insertAdjacentHTML("beforeend", `<tr><td>${escapeHtml(account)}</td><td>+</td><td>${escapeHtml(label)}</td><td><input type="number" min="0" step="0.01" class="cap-vh-amount" data-key="${escapeHtmlAttribute(key)}" data-account="${escapeHtmlAttribute(account)}" data-label="${escapeHtmlAttribute(label)}" placeholder="Enter amount" style="width:120px;" /></td></tr>`);
+  });
+  document.getElementById("capSaveBtn")?.addEventListener("click", async () => {
+    const status = document.getElementById("capUploadStatus");
+    const academic_year = document.getElementById("capUploadYear")?.value?.trim() || "";
+    const term_name = document.getElementById("capUploadTerm")?.value || "";
+    const vote_heads = collectVoteHeads();
+    const capitation_received = vote_heads.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+    if (!academic_year || !term_name) {
       if (status) status.textContent = "Academic year and term are required.";
       return;
     }
-    if (status) status.textContent = "Uploading capitation records…";
+    if (status) status.textContent = "Saving capitation vote heads…";
     try {
-      const text = await file.text();
-      const result = await request("/api/finance/capitation/upload", {
+      const result = await request("/api/finance/capitation/vote-heads", {
         method: "POST",
-        body: JSON.stringify({ academic_year, term, csv: text, filename: file.name })
+        body: JSON.stringify({ academic_year, term_name, vote_heads, capitation_received })
       });
-      if (status) status.textContent = result.message || "Capitation records uploaded.";
-      if (fileEl) fileEl.value = "";
+      if (status) status.textContent = result.message || "Saved successfully.";
+      if (window.imisNotify) window.imisNotify("Saved successfully", "success");
+      if (window.IMIS_DASH_HUB?.invalidate) window.IMIS_DASH_HUB.invalidate();
     } catch (err) {
-      if (status) status.textContent = err.message || "Upload failed.";
+      if (status) status.textContent = err.message || "Save failed.";
     }
   });
+  await loadCapTemplate();
   applyImisPhase3ModuleHome("finance-fee-status", {});
 }
 
@@ -32462,6 +34162,7 @@ async function init() {
       applyDashboardIdentity(meData || {});
     }
   });
+  notifyPortalContextReady();
   applyHeaderRoleVisibility();
   if (typeof window.IMIS_PHASE1?.applyHeaderRoleVisibility === "function") {
     window.IMIS_PHASE1.applyHeaderRoleVisibility();
@@ -32517,6 +34218,9 @@ async function init() {
       }
     }
     const showSsdChips = shouldShowTechnicalDashboardFingerprint(roleHints);
+    document.querySelectorAll(".imis-v2-build").forEach((node) => {
+      if (showSsdChips) node.textContent = CLIENT_UI_BUNDLE_ID;
+    });
     document.querySelectorAll(".live-build-chip, .dashboard-footer-build-chip, #dashLiveBuildChip").forEach((node) => {
       if (!showSsdChips) {
         node.setAttribute("hidden", "true");
@@ -32524,6 +34228,7 @@ async function init() {
       } else {
         node.removeAttribute("hidden");
         node.style.display = "";
+        node.textContent = CLIENT_UI_BUNDLE_ID;
       }
     });
     document.querySelectorAll(".imis-header__meta-sep--ssd").forEach((node) => {
@@ -32541,12 +34246,11 @@ async function init() {
   // CRITICAL: bind sidebar/topbar BEFORE the dashboard cockpit fetch so module
   // navigation always works even if /api/dashboard/summary fails.
   await safeStep("applyInstitutionSearchScopeRestrictions", async () => applyInstitutionSearchScopeRestrictions());
-  await safeStep("bindSidebar", async () => {
-    bindSidebar();
-    if (global.IMIS_ENTERPRISE_MODULES_RESTORE?.refreshSidebarIfReady) {
-      global.IMIS_ENTERPRISE_MODULES_RESTORE.refreshSidebarIfReady();
-    }
-  });
+  // Bind navigation early so the shell is usable even if KPI APIs are slow.
+  bindSidebar();
+  if (global.IMIS_ENTERPRISE_MODULES_RESTORE?.refreshSidebarIfReady) {
+    global.IMIS_ENTERPRISE_MODULES_RESTORE.refreshSidebarIfReady();
+  }
   await safeStep("bindSidebarMobileToggle", async () => bindSidebarMobileToggle());
   await safeStep("bindTopbarButtons", async () => bindTopbarButtons());
   await safeStep("startRuntimeClock", async () => startRuntimeClock());
@@ -32580,6 +34284,8 @@ async function init() {
   const loaded = await safeStep("loadDashboard", () => loadDashboard(bootScope));
   if (loaded === null) {
     showInitErrorBanner("dashboard summary failed");
+  } else {
+    notifyPortalContextReady();
   }
   await safeStep("ensureRoleDashboardV2", async () => {
     if (!shouldUseRoleDashboardPanels() || !window.IMIS_DASHBOARD_LOADER) return;
@@ -32591,8 +34297,12 @@ async function init() {
         console.warn("[IMIS] Dashboard KPIs still empty — soft refresh");
         void INSTITUTION_DASHBOARD.loadAll({ fresh: false, deferHeavy: false });
       }
-    }, 8000);
+    }, 5000);
   });
+
+  if (window.IMIS_MODULE_LOADER?.kickDeferredDashboardHubs) {
+    window.IMIS_MODULE_LOADER.kickDeferredDashboardHubs();
+  }
 
   await safeStep("renderPasswordPolicyBanner", async () =>
     renderPasswordPolicyBanner(meData, portalData)

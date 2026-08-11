@@ -102,7 +102,29 @@
     global.IMIS_MOBILE_FIT = { width: DESKTOP_W, scale, active: true, logicalHeight: logicalH, stack: false };
   }
 
+  function isDashboardShell(doc) {
+    return Boolean(doc.body?.classList?.contains("dashboard-page"));
+  }
+
+  function applyDashboardMobileStack(doc) {
+    clearMobileFitShell(doc);
+    doc.documentElement.classList.add("imis-mobile-stack");
+    doc.documentElement.classList.remove("imis-mobile-fit", "imis-desktop-parity");
+    const meta = doc.getElementById("imis-viewport-meta") || doc.querySelector('meta[name="viewport"]');
+    if (meta) {
+      meta.setAttribute(
+        "content",
+        "width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover"
+      );
+    }
+    global.IMIS_MOBILE_FIT = { active: false, stack: true };
+  }
+
   function syncLayout(doc) {
+    if (isDashboardShell(doc) && shouldUseMobileFit()) {
+      applyDashboardMobileStack(doc);
+      return;
+    }
     doc.documentElement.classList.remove("imis-mobile-stack");
     if (shouldUseMobileFit()) {
       applyMobileFit(doc);

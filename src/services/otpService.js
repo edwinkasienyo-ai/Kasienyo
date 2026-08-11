@@ -88,10 +88,12 @@ function interpretOtpSendResults(sendResults = []) {
   const okLines = lines.filter((line) => line.endsWith(":ok"));
   const realOkLines = okLines.filter((line) => !line.startsWith("console:"));
   const consoleOk = okLines.some((line) => line.startsWith("console:"));
+  const queued = lines.some((line) => line === "dispatch:queued" || line.endsWith(":queued"));
   return {
     lines,
-    anyOk: okLines.length > 0,
-    anyRealDelivery: realOkLines.length > 0,
+    anyOk: okLines.length > 0 || queued,
+    anyRealDelivery: realOkLines.length > 0 || queued,
+    queued,
     consoleOnlySuccess: okLines.length > 0 && realOkLines.length === 0 && consoleOk,
     failures: lines.filter((line) => line.includes(":fail:") || line.includes(":timeout"))
   };

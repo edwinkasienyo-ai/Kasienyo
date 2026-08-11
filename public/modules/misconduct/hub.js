@@ -590,12 +590,12 @@
     };
 
     container.innerHTML = `
-      <div class="module-header-card misconduct-header submodule-section-gold">
+      ${options.aaEmbed ? "" : `<div class="module-header-card misconduct-header submodule-section-gold">
         <h3>Misconduct &amp; Indiscipline Track</h3>
         <p class="small-note">Record incidents, browse the discipline database, manage offence catalogue, and view statistics.</p>
-      </div>
+      </div>`}
       <p id="misconductInitBanner" class="form-notice" hidden></p>
-      <div class="submodule-tab-bar misconduct-tab-row imis-inline-icon-toolbar" role="tablist" aria-label="Misconduct sub-modules" data-keep-button-style="1">
+      ${options.aaSingleTab ? "" : `<div class="submodule-tab-bar misconduct-tab-row imis-inline-icon-toolbar" role="tablist" aria-label="Misconduct sub-modules" data-keep-button-style="1">
         ${TABS.map(
           (tab) =>
             `<button type="button" role="tab" class="submodule-tab-chip${tab.id === activeTab ? " is-active" : ""}" data-mc-tab="${escapeHtml(tab.id)}" title="${escapeHtml(tab.label)}" aria-selected="${tab.id === activeTab ? "true" : "false"}" data-keep-button-style="1">
@@ -603,16 +603,18 @@
               <span class="submodule-tab-label">${escapeHtml(tab.label)}</span>
             </button>`
         ).join("")}
-      </div>
+      </div>`}
       <div id="misconductTabPane"></div>`;
 
-    container.querySelectorAll("[data-mc-tab]").forEach((btn) => {
-      btn.addEventListener("click", async () => {
-        activeTab = btn.getAttribute("data-mc-tab") || "register";
-        container.querySelectorAll("[data-mc-tab]").forEach((b) => b.classList.toggle("is-active", b === btn));
-        await paintActiveTab();
+    if (!options.aaSingleTab) {
+      container.querySelectorAll("[data-mc-tab]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          activeTab = btn.getAttribute("data-mc-tab") || "register";
+          container.querySelectorAll("[data-mc-tab]").forEach((b) => b.classList.toggle("is-active", b === btn));
+          await paintActiveTab();
+        });
       });
-    });
+    }
 
     try {
       await loadOffences();

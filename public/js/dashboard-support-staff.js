@@ -46,7 +46,6 @@ const SUPPORT_DASHBOARD = {
             </div>
           </div>
         </div>
-        ${window.IMIS_V2_CATALOG ? IMIS_V2_CATALOG.renderExtras('support', card) : ''}
       </div>
     `);
   },
@@ -114,6 +113,5 @@ const SUPPORT_DASHBOARD = {
       document.getElementById('sup-announcements-rows').innerHTML =
         '<div style="font-size:10px;color:#a8d4c0;opacity:0.6;padding:8px 0;">No announcements</div>';
     }
-    if (window.IMIS_V2_CATALOG) IMIS_V2_CATALOG.hydrate('support', {});
   }
 };

@@ -36,8 +36,14 @@
 
   async function apiGet(path) {
     if (typeof request === "function") return request(path);
-    const token = String(localStorage.getItem("token") || "").trim();
+    const token = String(
+      (typeof global.getDashboardAuthToken === "function" ? global.getDashboardAuthToken() : "")
+      || global.localStorage?.getItem("token")
+      || global.localStorage?.getItem("imis_token")
+      || ""
+    ).trim();
     const res = await fetch(path, {
+      credentials: "same-origin",
       headers: token ? { Authorization: `Bearer ${token}` } : {}
     });
     if (!res.ok) {
@@ -90,33 +96,17 @@
   }
 
   function getCalendarHtml() {
-    const yearEl = document.getElementById("imisHeaderAcademicYear");
-    const termEl = document.getElementById("imisHeaderTerm");
-    const weekEl = document.getElementById("imisHeaderWeek");
-    const year = yearEl?.textContent || "—";
-    const term = termEl?.textContent || "—";
-    const week = weekEl?.textContent || "—";
+    if (typeof global.IMIS_HEADER_UTILS?.renderInteractiveCalendarHtml === "function") {
+      return global.IMIS_HEADER_UTILS.renderInteractiveCalendarHtml();
+    }
     const now = new Date();
     const monthLabel = now.toLocaleString(undefined, { month: "long", year: "numeric" });
-    return `<div class="imis-right-calendar">
-      <p class="imis-right-pane__title">Academic calendar</p>
-      <dl class="imis-right-calendar__dl">
-        <dt>Academic year</dt><dd>${esc(year)}</dd>
-        <dt>Term</dt><dd>${esc(term)}</dd>
-        <dt>Week</dt><dd>${esc(week)}</dd>
-        <dt>Month</dt><dd>${esc(monthLabel)}</dd>
-      </dl>
-      <p class="imis-right-pane__hint">Term dates sync from institution settings. Full calendar module ships in Phase 3.</p>
-    </div>`;
+    return `<div class="imis-right-calendar"><p class="imis-right-pane__title">Academic calendar</p><p>${esc(monthLabel)}</p></div>`;
   }
 
   function getScaffoldPanes() {
     return {
-      chat: `<p class="imis-right-pane__title">Team chat</p>
-        <p class="imis-right-pane__hint">Message colleagues and institution groups. Use <strong>Communication → Messages</strong> for official notices; real-time chat connects in Phase 3.</p>
-        <button type="button" class="imis-right-pane__link-btn" data-imis-open-module="communication-messages">Open Messages</button>`,
       help: `<p class="imis-right-pane__title">Help &amp; support</p>
-        <p class="imis-right-pane__hint">Browse guides, report issues, and contact IMIS support. Documentation and ticket routing expand in Phase 3.</p>
         <ul class="imis-right-help-links">
           <li><a href="/support.html" target="_blank" rel="noopener">Support centre</a></li>
           <li><a href="/support-compliance.html" target="_blank" rel="noopener">Compliance help</a></li>
@@ -313,8 +303,21 @@
       bodyEl.innerHTML = renderTasksList(lastTasks);
       bindUtilityTaskActions(bodyEl);
     } else if (panelKind === "calendar") {
+      if (typeof global.IMIS_HEADER_UTILS?.openCalendarFlyout === "function") {
+        global.IMIS_HEADER_UTILS.openCalendarFlyout();
+        return;
+      }
       titleEl.textContent = "Calendar";
       bodyEl.innerHTML = getCalendarHtml();
+      const calRoot = bodyEl.querySelector("[data-imis-cal-root]");
+      if (calRoot && typeof global.IMIS_HEADER_UTILS?.wireInteractiveCalendar === "function") {
+        global.IMIS_HEADER_UTILS.wireInteractiveCalendar(calRoot);
+      }
+    } else if (panelKind === "messages") {
+      if (typeof global.IMIS_HEADER_UTILS?.openMessagesFlyout === "function") {
+        await global.IMIS_HEADER_UTILS.openMessagesFlyout();
+        return;
+      }
     } else {
       return;
     }
@@ -361,12 +364,32 @@
     ensurePaneShell("activity", "Recent activity", renderActivityList(activityRows));
 
     ensurePaneShell("calendar", "Calendar", getCalendarHtml());
+    const calPane = document.querySelector('[data-imis-pane-body="calendar"]');
+    const calRoot = calPane?.querySelector("[data-imis-cal-root]");
+    if (calRoot && typeof global.IMIS_HEADER_UTILS?.wireInteractiveCalendar === "function") {
+      global.IMIS_HEADER_UTILS.wireInteractiveCalendar(calRoot);
+    }
+
+    if (typeof global.IMIS_HEADER_UTILS?.fetchMessages === "function") {
+      global.IMIS_HEADER_UTILS.fetchMessages().then(({ items }) => {
+        const html = global.IMIS_HEADER_UTILS.renderMessagesHtml(items);
+        const chatBody = ensurePaneShell("chat", "Messages", html);
+        bindPaneActions(chatBody?.closest(".imis-right-pane") || chatBody);
+      }).catch(() => {
+        ensurePaneShell("chat", "Messages", global.IMIS_HEADER_UTILS.renderMessagesHtml([]));
+      });
+    }
 
     const scaffolds = getScaffoldPanes();
     Object.entries(scaffolds).forEach(([id, html]) => {
       const body = ensurePaneShell(id, "", html);
       if (body) bindPaneActions(body.closest(".imis-right-pane") || body);
     });
+    try {
+      global.dispatchEvent(new CustomEvent("imis-notifications-updated"));
+    } catch (_) {
+      /* ignore */
+    }
   }
 
   function syncPanelOpenState() {
@@ -425,6 +448,12 @@
 
   function init() {
     wirePanelObservers();
+    global.addEventListener("imis-portal-context-ready", () => {
+      refreshRightPanel().catch(() => {});
+    });
+    global.addEventListener("imis-enterprise-dashboard-refresh", () => {
+      refreshRightPanel().catch(() => {});
+    });
     refreshRightPanel().catch(() => {});
     startPoll();
     syncPanelOpenState();

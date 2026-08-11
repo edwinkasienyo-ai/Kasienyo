@@ -1,0 +1,70 @@
+{
+  "at": "2026-08-07T12:28:00.325Z",
+  "apply": true,
+  "report": {
+    "joel": [
+      {
+        "key": "t1_et",
+        "batch_id": 57,
+        "batch_number": "042/CS/001-A-26-27-01-ET-ALL",
+        "term": "Term 1",
+        "exam_session": "End Term",
+        "marks": 0,
+        "learners": 0,
+        "regs": 15,
+        "moderation_json_bytes": 0
+      },
+      {
+        "key": "t2_hs",
+        "batch_id": 32,
+        "batch_number": "042/CS/001-A-26-27-02-HS-G9",
+        "term": "Term 2",
+        "exam_session": "Head Start",
+        "marks": 0,
+        "learners": 0,
+        "regs": 0,
+        "moderation_json_bytes": 288960
+      },
+      {
+        "key": "t2_mt",
+        "batch_id": 84,
+        "batch_number": "042/CS/001-A-26-27-02-MT-ALL",
+        "term": "Term 2",
+        "exam_session": "Mid Term",
+        "marks": 0,
+        "learners": 0,
+        "regs": 0,
+        "moderation_json_bytes": 0
+      },
+      {
+        "key": "t2_et",
+        "batch_id": 56,
+        "batch_number": "042/CS/001-A-26-27-02-ET-SEL",
+        "term": "Term 2",
+        "exam_session": "End Term 2",
+        "marks": 38033,
+        "learners": 2260,
+        "regs": 2330,
+        "moderation_json_bytes": 1890983
+      }
+    ],
+    "wanyama": {
+      "id": 58,
+      "batch_number": "043/CS/001-A-26-27-02-ET-G789",
+      "academic_year": "2026/2027",
+      "term": "Term 2",
+      "exam_session": "End Term 2",
+      "grade": "Grade 7-9",
+      "marks": 1155,
+      "learners": 129,
+      "regs": 129
+    },
+    "created": [
+      {
+        "institution_id": 3,
+        "batch_number": "042/CS/001-A-26-27-02-MT-ALL",
+        "id": 84
+      }
+    ]
+  }
+}

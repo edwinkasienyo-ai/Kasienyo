@@ -56,7 +56,6 @@ const HR_DASHBOARD = {
             <div id="hr-att-rows"></div>
           </div>
         </div>
-        ${window.IMIS_V2_CATALOG ? IMIS_V2_CATALOG.renderExtras('hr', card) : ''}
       </div>
     `);
   },
@@ -145,13 +144,6 @@ const HR_DASHBOARD = {
     } else {
       document.getElementById('hr-att-rows').innerHTML =
         '<div style="font-size:10px;color:#b89ac8;opacity:0.6;padding:8px 0;">No attendance data</div>';
-    }
-    if (window.IMIS_V2_CATALOG) {
-      IMIS_V2_CATALOG.hydrate('hr', {
-        'hr-x-total': hr ? String(IMIS_DATA.safe(hr.totalStaff, 0)) : null,
-        'hr-x-vacancies': hr ? String(IMIS_DATA.safe(hr.vacancies, 0)) : null,
-        'hr-x-appraisal': hr ? String(IMIS_DATA.safe(hr.appraisalsDue, 0)) : null
-      });
     }
   }
 };

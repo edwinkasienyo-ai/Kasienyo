@@ -1,0 +1,384 @@
+{
+  "reviewed_at": "2026-07-27T14:03:38.354Z",
+  "fuzzy_count": 32,
+  "items": [
+    {
+      "grade": "Grade 1",
+      "stream": "Violet",
+      "sheet_name": "JOY PRECIOUS",
+      "matched_to": "SOPHY PRECIOUS",
+      "learner_id": 7696,
+      "possible_duplicates": []
+    },
+    {
+      "grade": "Grade 1",
+      "stream": "Yellow",
+      "sheet_name": "AMRIT ZAWADI",
+      "matched_to": "ANGIE ZAWADI",
+      "learner_id": 7704,
+      "possible_duplicates": []
+    },
+    {
+      "grade": "Grade 1",
+      "stream": "Yellow",
+      "sheet_name": "BLACKSTONES SALOME",
+      "matched_to": "Blackstinius Salome",
+      "learner_id": 7731,
+      "possible_duplicates": []
+    },
+    {
+      "grade": "Grade 1",
+      "stream": "Yellow",
+      "sheet_name": "IVINITA ANYANGO",
+      "matched_to": "IVYNTER ANYANGO",
+      "learner_id": 7722,
+      "possible_duplicates": []
+    },
+    {
+      "grade": "Grade 1",
+      "stream": "Yellow",
+      "sheet_name": "JERETIN RENNER",
+      "matched_to": "JEREMMY RENNER",
+      "learner_id": 7725,
+      "possible_duplicates": []
+    },
+    {
+      "grade": "Grade 1",
+      "stream": "Yellow",
+      "sheet_name": "TIBIATIAN ACHIENG",
+      "matched_to": "CATHERINE ACHIENG",
+      "learner_id": 7707,
+      "possible_duplicates": [
+        {
+          "id": 7715,
+          "name": "EUNICE ACHIENG",
+          "score": 0.65
+        },
+        {
+          "id": 7737,
+          "name": "MEGHAN ACHIENG",
+          "score": 0.65
+        },
+        {
+          "id": 7766,
+          "name": "TYBIANAH ACHIENG",
+          "score": 0.65
+        }
+      ]
+    },
+    {
+      "grade": "Grade 1",
+      "stream": "Yellow",
+      "sheet_name": "SYPROSE ATIENO",
+      "matched_to": "Blessing Atieno",
+      "learner_id": 7732,
+      "possible_duplicates": [
+        {
+          "id": 7741,
+          "name": "MILDRED ATIENO",
+          "score": 0.65
+        }
+      ]
+    },
+    {
+      "grade": "Grade 2",
+      "stream": "Yellow",
+      "sheet_name": "Allison Atieno",
+      "matched_to": "ANNETTE ATIENO",
+      "learner_id": 7919,
+      "possible_duplicates": [
+        {
+          "id": 7961,
+          "name": "MARY ATIENO",
+          "score": 0.65
+        }
+      ]
+    },
+    {
+      "grade": "Grade 2",
+      "stream": "Yellow",
+      "sheet_name": "Habil Kendra",
+      "matched_to": "KENDRAH HABIL",
+      "learner_id": 7952,
+      "possible_duplicates": []
+    },
+    {
+      "grade": "Grade 2",
+      "stream": "Orange",
+      "sheet_name": "Alicia Akinyi Kim",
+      "matched_to": "ALICIA KIM",
+      "learner_id": 7769,
+      "possible_duplicates": []
+    },
+    {
+      "grade": "Grade 2",
+      "stream": "Orange",
+      "sheet_name": "Dean Denzel",
+      "matched_to": "DENZEL DEAN",
+      "learner_id": 7778,
+      "possible_duplicates": []
+    },
+    {
+      "grade": "Grade 2",
+      "stream": "Orange",
+      "sheet_name": "Jemelhaius Racer",
+      "matched_to": "JAMELHANS RACER",
+      "learner_id": 7792,
+      "possible_duplicates": []
+    },
+    {
+      "grade": "Grade 2",
+      "stream": "Orange",
+      "sheet_name": "Menzel Recheal",
+      "matched_to": "RACHEAL MENZEL",
+      "learner_id": 7820,
+      "possible_duplicates": []
+    },
+    {
+      "grade": "Grade 2",
+      "stream": "Orange",
+      "sheet_name": "Patrick Favour",
+      "matched_to": "FAVOUR PATRICK",
+      "learner_id": 7784,
+      "possible_duplicates": []
+    },
+    {
+      "grade": "Grade 2",
+      "stream": "Orange",
+      "sheet_name": "Ryan Babu H",
+      "matched_to": "RYAN BABU",
+      "learner_id": 7826,
+      "possible_duplicates": []
+    },
+    {
+      "grade": "Grade 2",
+      "stream": "Orange",
+      "sheet_name": "Shalim John",
+      "matched_to": "JOHN SHALIM",
+      "learner_id": 7798,
+      "possible_duplicates": []
+    },
+    {
+      "grade": "Grade 3",
+      "stream": "Yellow",
+      "sheet_name": "MELANY ACHIENG",
+      "matched_to": "Valary Achieng",
+      "learner_id": 8138,
+      "possible_duplicates": [
+        {
+          "id": 8146,
+          "name": "ASHLEY ACHIENG",
+          "score": 0.65
+        },
+        {
+          "id": 8197,
+          "name": "SEREANA ACHIENG",
+          "score": 0.65
+        },
+        {
+          "id": 8202,
+          "name": "SHANIM ACHIENG",
+          "score": 0.65
+        }
+      ]
+    },
+    {
+      "grade": "Grade 3",
+      "stream": "Yellow",
+      "sheet_name": "ADRIANA AUDRY",
+      "matched_to": "AUDREY ADRIANA",
+      "learner_id": 8148,
+      "possible_duplicates": []
+    },
+    {
+      "grade": "Grade 3",
+      "stream": "Yellow",
+      "sheet_name": "ASHLEY ACHIENG. O",
+      "matched_to": "ASHLEY ACHIENG",
+      "learner_id": 8146,
+      "possible_duplicates": [
+        {
+          "id": 8138,
+          "name": "Valary Achieng",
+          "score": 0.65
+        },
+        {
+          "id": 8197,
+          "name": "SEREANA ACHIENG",
+          "score": 0.65
+        },
+        {
+          "id": 8202,
+          "name": "SHANIM ACHIENG",
+          "score": 0.65
+        }
+      ]
+    },
+    {
+      "grade": "Grade 3",
+      "stream": "Yellow",
+      "sheet_name": "MELANY AKINYI",
+      "matched_to": "JUNE AKINYI",
+      "learner_id": 8180,
+      "possible_duplicates": [
+        {
+          "id": 8216,
+          "name": "ZARI AKINYI",
+          "score": 0.65
+        }
+      ]
+    },
+    {
+      "grade": "Grade 3",
+      "stream": "Yellow",
+      "sheet_name": "KARISHA TIBERIOUS",
+      "matched_to": "TIBERIOUS IKARISTUS",
+      "learner_id": 8210,
+      "possible_duplicates": []
+    },
+    {
+      "grade": "Grade 3",
+      "stream": "Yellow",
+      "sheet_name": "JOHNSON OCHIENG",
+      "matched_to": "JEREMY OCHIENG",
+      "learner_id": 8175,
+      "possible_duplicates": [
+        {
+          "id": 8187,
+          "name": "MAURICE OCHIENG",
+          "score": 0.65
+        }
+      ]
+    },
+    {
+      "grade": "Grade 3",
+      "stream": "Violet",
+      "sheet_name": "Everlyne Malia",
+      "matched_to": "EVALINE MALIA",
+      "learner_id": 8081,
+      "possible_duplicates": []
+    },
+    {
+      "grade": "Grade 3",
+      "stream": "Violet",
+      "sheet_name": "Immaculate Blessing",
+      "matched_to": "CORTNEY BLESSING",
+      "learner_id": 8069,
+      "possible_duplicates": []
+    },
+    {
+      "grade": "Grade 3",
+      "stream": "Violet",
+      "sheet_name": "Joywhitney Adhiambo",
+      "matched_to": "PATIENCE ADHIAMBO",
+      "learner_id": 8117,
+      "possible_duplicates": [
+        {
+          "id": 8136,
+          "name": "WINNIE ADHIAMBO",
+          "score": 0.65
+        }
+      ]
+    },
+    {
+      "grade": "Grade 3",
+      "stream": "Violet",
+      "sheet_name": "Sheivren Omondi",
+      "matched_to": "EMMANUEL OMONDI",
+      "learner_id": 8077,
+      "possible_duplicates": [
+        {
+          "id": 8086,
+          "name": "IBRAHIM OMONDI",
+          "score": 0.65
+        },
+        {
+          "id": 8103,
+          "name": "KEVIN OMONDI",
+          "score": 0.65
+        },
+        {
+          "id": 8126,
+          "name": "RUBEN OMONDI",
+          "score": 0.65
+        }
+      ]
+    },
+    {
+      "grade": "Grade 3",
+      "stream": "Violet",
+      "sheet_name": "Vera Carah",
+      "matched_to": "ENNA CARAH",
+      "learner_id": 8079,
+      "possible_duplicates": []
+    },
+    {
+      "grade": "Grade 3",
+      "stream": "Violet",
+      "sheet_name": "Sylvester Onyango",
+      "matched_to": "MESHACK ONYANGO",
+      "learner_id": 8111,
+      "possible_duplicates": [
+        {
+          "id": 8114,
+          "name": "MOSES ONYANGO",
+          "score": 0.65
+        }
+      ]
+    },
+    {
+      "grade": "Grade 3",
+      "stream": "Orange",
+      "sheet_name": "Ketty Winslate",
+      "matched_to": "KATE WINSLATE",
+      "learner_id": 8024,
+      "possible_duplicates": []
+    },
+    {
+      "grade": "Grade 3",
+      "stream": "Orange",
+      "sheet_name": "Rose Akinyi",
+      "matched_to": "ELIZABETH AKINYI",
+      "learner_id": 8001,
+      "possible_duplicates": [
+        {
+          "id": 8023,
+          "name": "JOYVIN AKINYI",
+          "score": 0.65
+        }
+      ]
+    },
+    {
+      "grade": "Grade 3",
+      "stream": "Orange",
+      "sheet_name": "Shanton odhiambo",
+      "matched_to": "DENZEL ODHIAMBO",
+      "learner_id": 7999,
+      "possible_duplicates": [
+        {
+          "id": 8016,
+          "name": "JAMES ODHIAMBO",
+          "score": 0.65
+        },
+        {
+          "id": 8021,
+          "name": "JOSHUA ODHIAMBO",
+          "score": 0.65
+        },
+        {
+          "id": 8036,
+          "name": "MITCHY ODHIAMBO",
+          "score": 0.65
+        }
+      ]
+    },
+    {
+      "grade": "Grade 3",
+      "stream": "Orange",
+      "sheet_name": "Wyne Francis",
+      "matched_to": "TERRENCE FRANCIS",
+      "learner_id": 8053,
+      "possible_duplicates": []
+    }
+  ]
+}

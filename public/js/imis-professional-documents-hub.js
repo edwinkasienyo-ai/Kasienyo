@@ -9,6 +9,8 @@
     focusKey: "pdFocus",
     title: "Professional Documents Engine",
     submodules: {
+      catalog: { title: "Resource Library", subtitle: "Same catalog as the public resource store." },
+      resources: { title: "Resource Library", subtitle: "Browse and download approved documents." },
       dashboard: { title: "Professional Documents Dashboard", subtitle: "KPIs, trends, compliance." },
       generator: { title: "Document Generator", subtitle: "Curriculum-driven document generation." },
       database: { title: "Generated Documents Database", subtitle: "Manage generated documents." },

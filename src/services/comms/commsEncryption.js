@@ -26,11 +26,16 @@ function decryptConfigSecrets(config = {}) {
   if (!config || typeof config !== "object") return {};
   const out = { ...config };
   if (out.api_password_encrypted) {
-    out.api_password = decryptField(out.api_password_encrypted);
+    const decrypted = decryptField(out.api_password_encrypted);
+    if (decrypted) out.api_password = decrypted;
+    delete out.api_password_encrypted;
   }
   for (const key of SECRET_KEYS) {
     if (key === "api_password" || key === "api_password_encrypted") continue;
-    if (out[key]) out[key] = decryptField(out[key]);
+    if (out[key]) {
+      const decrypted = decryptField(out[key]);
+      if (decrypted) out[key] = decrypted;
+    }
   }
   return out;
 }

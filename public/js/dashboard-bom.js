@@ -63,7 +63,6 @@ const BOM_DASHBOARD = {
           </div>
           <div id="bom-overview-rows"></div>
         </div>
-        ${window.IMIS_V2_CATALOG ? IMIS_V2_CATALOG.renderExtras('bom', card) : ''}
       </div>
     `);
   },
@@ -151,6 +150,5 @@ const BOM_DASHBOARD = {
       `;
       IMIS_CHARTS.drawFeeDonut('chart-bom-fees', finance.feeCollected, finance.feeOutstanding);
     }
-    if (window.IMIS_V2_CATALOG) IMIS_V2_CATALOG.hydrate('bom', {});
   }
 };

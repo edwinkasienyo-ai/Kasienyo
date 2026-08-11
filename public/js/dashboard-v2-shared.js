@@ -2,7 +2,10 @@
  * IMIS Dashboard V2 — shared UI components (spec v2.0 Part 1 & 15)
  */
 const IMIS_V2 = (() => {
-  const BUILD = 'rev547-v1';
+  const resolveBuild = () => (typeof window !== "undefined" && window.CLIENT_UI_BUNDLE_ID)
+    ? window.CLIENT_UI_BUNDLE_ID
+    : "rev601-aa-full-sync";
+  const BUILD = resolveBuild();
 
   /** Shown when a widget has no API data yet — tells user which module to use */
   const pendingData = (moduleName, label) =>
@@ -88,14 +91,18 @@ const IMIS_V2 = (() => {
     </div>`;
   };
 
-  const kpiCard = ({ id, label, icon, border, bg, module, value = '—' }) => `
+  const kpiCard = ({ id, label, shortLabel, icon, border, bg, module, value = '—' }) => {
+    const display = shortLabel || label;
+    const tip = shortLabel ? ` title="${String(label).replace(/"/g, '&quot;')}"` : '';
+    return `
     <div class="imis-kpi imis-v2-kpi" style="background:${bg};border-left:3px solid ${border};"
       data-module="${module || ''}" role="button" tabindex="0">
-      <div class="imis-v2-kpi__label"><i class="fa ${icon}" style="color:${border};" aria-hidden="true"></i> ${label}</div>
+      <div class="imis-v2-kpi__label"${tip}><i class="fa ${icon}" style="color:${border};" aria-hidden="true"></i> ${display}</div>
       <div class="imis-kpi-value imis-v2-kpi__value" id="${id}">${value}</div>
       <div class="imis-kpi-sub imis-v2-kpi__sub" id="${id}-sub">—</div>
       <div class="imis-v2-kpi__trend" id="${id}-trend"></div>
     </div>`;
+  };
 
   const renderClock = (id = 'portal-clock') => `
     <div id="${id}" class="imis-v2-clock" aria-live="polite">00:00:00</div>`;
@@ -195,7 +202,7 @@ const IMIS_V2 = (() => {
         ${rightExtra}
         ${renderClock(clockId)}
         ${showLive ? '<span class="imis-pill live">LIVE</span>' : ''}
-        ${showSsdChip ? `<span class="imis-pill imis-v2-build">${BUILD}</span>` : ''}
+        ${showSsdChip ? `<span class="imis-pill imis-v2-build">${resolveBuild()}</span>` : ''}
       </div>
     </div>`;
   };
@@ -428,7 +435,7 @@ const IMIS_V2 = (() => {
   }
 
   return {
-    BUILD, PORTALS, BORDER, navigateTo, setKPI, statRow, progressBar, kpiCard,
+    BUILD, resolveBuild, PORTALS, BORDER, navigateTo, setKPI, statRow, progressBar, kpiCard,
     pendingData, setHtml, scheduleCharts, renderMetricGrid,
     renderClock, startClock, startAllClocks, renderSearchBar, bindSearch, renderHeader, renderCockpit,
     loadCockpit, sectionHeader, bindSections, renderRiskPanel, loadRiskPanel,
@@ -440,7 +447,7 @@ window.IMIS_V2 = IMIS_V2;
 window.IMIS_V2_BUILD = IMIS_V2.BUILD;
 
 (function applyDashboardV2BuildStamp() {
-  const stamp = IMIS_V2.BUILD;
+  const stamp = window.CLIENT_UI_BUNDLE_ID || "rev601-aa-full-sync";
   const chip = document.getElementById("dashboardFooterBuildChip");
   const showSsd = typeof window.shouldShowTechnicalDashboardFingerprint === 'function'
     ? window.shouldShowTechnicalDashboardFingerprint()
@@ -453,6 +460,14 @@ window.IMIS_V2_BUILD = IMIS_V2.BUILD;
       chip.textContent = '';
       chip.setAttribute('hidden', 'true');
     }
+  }
+  document.querySelectorAll(".imis-v2-build").forEach((node) => {
+    node.textContent = stamp;
+  });
+  const liveChip = document.getElementById("dashLiveBuildChip");
+  if (liveChip && showSsd) {
+    liveChip.textContent = stamp;
+    liveChip.removeAttribute("hidden");
   }
   if (typeof console !== "undefined" && console.info && showSsd) {
     console.info("[IMIS Dashboard V2]", stamp, "— hard refresh (Ctrl+F5) if widgets look stale.");

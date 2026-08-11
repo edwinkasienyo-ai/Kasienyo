@@ -82,7 +82,18 @@ function mountSecurityModuleV527(app, deps = {}) {
   );
 
   app.get(
-    "/api/security/v527/intrusion",
+    "/api/security/v527/threats/:incidentId/attempts",
+    auth,
+    enforceRole?.(emergencyRoles),
+    asyncHandler(async (req, res) => {
+      const incidentId = String(req.params?.incidentId || "").trim();
+      if (!incidentId) return res.status(400).json({ error: "incidentId is required." });
+      const attempts = await orchestrator.getThreatAttempts(incidentId);
+      res.json({ incident_id: incidentId, attempts, count: attempts.length });
+    })
+  );
+
+  app.get(
     auth,
     enforceRole?.(emergencyRoles),
     asyncHandler(async (_req, res) => {

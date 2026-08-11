@@ -42,6 +42,73 @@ function cleanValue(v) {
   return String(v).trim();
 }
 
+function normalizeRoleKey(role = "") {
+  return String(role || "").trim().toUpperCase().replace(/\s+/g, "_");
+}
+
+function resolveDailyRegisterActorScope(user = {}, query = {}) {
+  const role = normalizeRoleKey(user.role);
+  const adminRoles = new Set([
+    "SYSTEM_DEVELOPER",
+    "ADMIN",
+    "HEAD_OF_INSTITUTION",
+    "DEPUTY_HEAD_OF_INSTITUTION",
+    "ICT_MANAGER",
+    "SYSTEM_ADMINISTRATOR",
+    "MOD",
+    "MINISTRY_OVERSIGHT"
+  ]);
+  if (adminRoles.has(role)) {
+    return {
+      canMark: true,
+      grade: cleanValue(query.grade),
+      stream: cleanValue(query.stream),
+      restricted: false
+    };
+  }
+  if (role === "CLASS_TEACHER") {
+    const grade = cleanValue(user.assigned_grade);
+    const stream = cleanValue(user.assigned_stream);
+    const queryGrade = cleanValue(query.grade);
+    const queryStream = cleanValue(query.stream);
+    if (queryGrade && grade && queryGrade !== grade) {
+      return { error: "You can only access the register for your assigned grade.", status: 403 };
+    }
+    if (queryStream && stream && queryStream !== stream) {
+      return { error: "You can only access the register for your assigned stream.", status: 403 };
+    }
+    return {
+      canMark: true,
+      grade: grade || queryGrade,
+      stream: stream || queryStream,
+      restricted: true
+    };
+  }
+  return {
+    canMark: false,
+    grade: cleanValue(query.grade),
+    stream: cleanValue(query.stream),
+    restricted: false
+  };
+}
+
+function assertDailyRegisterMarkScope(scope, body = {}) {
+  if (scope?.canMark === false) {
+    return { error: "Only administrators and class teachers can mark the daily register.", status: 403 };
+  }
+  if (scope?.restricted && scope.canMark) {
+    const grade = cleanValue(body.grade);
+    const stream = cleanValue(body.stream);
+    if (scope.grade && grade && grade !== scope.grade) {
+      return { error: "You can only mark attendance for your assigned grade.", status: 403 };
+    }
+    if (scope.stream && stream && stream !== scope.stream) {
+      return { error: "You can only mark attendance for your assigned stream.", status: 403 };
+    }
+  }
+  return null;
+}
+
 function todayStr() {
   return new Date().toISOString().slice(0, 10);
 }
@@ -649,8 +716,10 @@ function mountLearnerAttendanceManagement(app, deps = {}) {
       await ensureLamTables(query);
       const institutionId = await resolveInstitution(deps, req);
       const date = cleanValue(req.query.date) || todayStr();
-      const grade = cleanValue(req.query.grade);
-      const stream = cleanValue(req.query.stream);
+      const actorScope = resolveDailyRegisterActorScope(req.user || {}, req.query || {});
+      if (actorScope.error) return res.status(actorScope.status || 403).json({ error: actorScope.error });
+      const grade = actorScope.grade || cleanValue(req.query.grade);
+      const stream = actorScope.stream || cleanValue(req.query.stream);
 
       if (!institutionId) {
         let rows = DEMO_LEARNERS.map((l, i) => ({ ...l, register_date: date, row_no: i + 1, late_minutes: l.status === "Late" ? 25 : 0 }));
@@ -672,7 +741,12 @@ function mountLearnerAttendanceManagement(app, deps = {}) {
       }
       sql += ` ORDER BY grade, stream, learner_name ASC LIMIT 500`;
       const rows = await query(sql, params);
-      res.json({ rev: REV, date, rows: rows.map((r, i) => ({ ...r, row_no: i + 1 })) });
+      res.json({
+        rev: REV,
+        date,
+        rows: rows.map((r, i) => ({ ...r, row_no: i + 1 })),
+        scope: actorScope.restricted ? { grade, stream, canMark: actorScope.canMark } : null
+      });
     })
   );
 
@@ -683,6 +757,10 @@ function mountLearnerAttendanceManagement(app, deps = {}) {
       await ensureLamTables(query);
       const institutionId = await resolveInstitution(deps, req);
       if (!institutionId) return res.status(400).json({ error: "Institution scope required for clock events." });
+
+      const actorScope = resolveDailyRegisterActorScope(req.user || {}, req.body || {});
+      const markDenied = assertDailyRegisterMarkScope(actorScope, req.body || {});
+      if (markDenied) return res.status(markDenied.status || 403).json({ error: markDenied.error });
 
       const body = req.body || {};
       const eventType = cleanValue(body.event_type || body.action).toLowerCase();
@@ -1272,8 +1350,10 @@ function mountLearnerAttendanceManagement(app, deps = {}) {
       const institutionId = await resolveInstitution(deps, req);
       const format = cleanValue(req.params.format).toLowerCase();
       const date = cleanValue(req.query.date) || todayStr();
-      const grade = cleanValue(req.query.grade);
-      const stream = cleanValue(req.query.stream);
+      const actorScope = resolveDailyRegisterActorScope(req.user || {}, req.query || {});
+      if (actorScope.error) return res.status(actorScope.status || 403).json({ error: actorScope.error });
+      const grade = actorScope.grade || cleanValue(req.query.grade);
+      const stream = actorScope.stream || cleanValue(req.query.stream);
       const reportType = cleanValue(req.query.type) || "daily-register";
 
       let rows = [];

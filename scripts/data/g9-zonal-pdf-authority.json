@@ -1,0 +1,193 @@
+{
+  "generated_at": "2026-08-07T18:48:16.892Z",
+  "source_pdf": "C:/Users/PSC-0013/Desktop/Zonal Assessment Script — Grade 9.pdf",
+  "count": 5,
+  "learners": [
+    {
+      "no": null,
+      "name": "OCHUALHO",
+      "gender": null,
+      "marks": {
+        "eng1": null,
+        "eng2": null,
+        "engTot": null,
+        "kis1": null,
+        "kis2": null,
+        "kisTot": null,
+        "maths": null,
+        "is1": null,
+        "is2": null,
+        "isTot": null,
+        "sst": null,
+        "cre": null,
+        "agric": null,
+        "ca": null,
+        "pt": null,
+        "total": 0
+      }
+    },
+    {
+      "no": null,
+      "name": "OCHUODHO",
+      "gender": null,
+      "marks": {
+        "eng1": null,
+        "eng2": null,
+        "engTot": null,
+        "kis1": null,
+        "kis2": null,
+        "kisTot": null,
+        "maths": null,
+        "is1": null,
+        "is2": null,
+        "isTot": null,
+        "sst": null,
+        "cre": null,
+        "agric": null,
+        "ca": null,
+        "pt": null,
+        "total": 0
+      }
+    },
+    {
+      "no": null,
+      "name": "OCHUODHO",
+      "gender": null,
+      "marks": {
+        "eng1": null,
+        "eng2": null,
+        "engTot": null,
+        "kis1": null,
+        "kis2": null,
+        "kisTot": null,
+        "maths": null,
+        "is1": null,
+        "is2": null,
+        "isTot": null,
+        "sst": null,
+        "cre": null,
+        "agric": null,
+        "ca": null,
+        "pt": null,
+        "total": 0
+      }
+    },
+    {
+      "no": null,
+      "name": "OCHUODHO",
+      "gender": null,
+      "marks": {
+        "eng1": null,
+        "eng2": null,
+        "engTot": null,
+        "kis1": null,
+        "kis2": null,
+        "kisTot": null,
+        "maths": null,
+        "is1": null,
+        "is2": null,
+        "isTot": null,
+        "sst": null,
+        "cre": null,
+        "agric": null,
+        "ca": null,
+        "pt": null,
+        "total": 0
+      }
+    },
+    {
+      "no": null,
+      "name": "ODHIAMBO",
+      "gender": null,
+      "marks": {
+        "eng1": null,
+        "eng2": null,
+        "engTot": null,
+        "kis1": null,
+        "kis2": null,
+        "kisTot": null,
+        "maths": null,
+        "is1": null,
+        "is2": null,
+        "isTot": null,
+        "sst": null,
+        "cre": null,
+        "agric": null,
+        "ca": null,
+        "pt": null,
+        "total": 0
+      }
+    }
+  ],
+  "byName": {
+    "OCHUALHO": {
+      "no": null,
+      "name": "OCHUALHO",
+      "gender": null,
+      "marks": {
+        "eng1": null,
+        "eng2": null,
+        "engTot": null,
+        "kis1": null,
+        "kis2": null,
+        "kisTot": null,
+        "maths": null,
+        "is1": null,
+        "is2": null,
+        "isTot": null,
+        "sst": null,
+        "cre": null,
+        "agric": null,
+        "ca": null,
+        "pt": null,
+        "total": 0
+      }
+    },
+    "OCHUODHO": {
+      "no": null,
+      "name": "OCHUODHO",
+      "gender": null,
+      "marks": {
+        "eng1": null,
+        "eng2": null,
+        "engTot": null,
+        "kis1": null,
+        "kis2": null,
+        "kisTot": null,
+        "maths": null,
+        "is1": null,
+        "is2": null,
+        "isTot": null,
+        "sst": null,
+        "cre": null,
+        "agric": null,
+        "ca": null,
+        "pt": null,
+        "total": 0
+      }
+    },
+    "ODHIAMBO": {
+      "no": null,
+      "name": "ODHIAMBO",
+      "gender": null,
+      "marks": {
+        "eng1": null,
+        "eng2": null,
+        "engTot": null,
+        "kis1": null,
+        "kis2": null,
+        "kisTot": null,
+        "maths": null,
+        "is1": null,
+        "is2": null,
+        "isTot": null,
+        "sst": null,
+        "cre": null,
+        "agric": null,
+        "ca": null,
+        "pt": null,
+        "total": 0
+      }
+    }
+  }
+}

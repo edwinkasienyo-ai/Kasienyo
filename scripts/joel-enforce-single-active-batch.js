@@ -28,9 +28,9 @@ function pickPrimaryBatch(rows) {
     const hit = rows.find((r) => String(r.batch_number || "") === keepNum);
     if (hit) return hit;
   }
-  const mt = rows.find((r) => /MT-ALL/i.test(String(r.batch_number || "")));
+  const mt = rows.find((r) => /ET-SEL/i.test(String(r.batch_number || "")));
   if (mt) return mt;
-  const et = rows.filter((r) => /-ET-/i.test(String(r.batch_number || "")))
+  const et = rows.filter((r) => /-02-ET-/i.test(String(r.batch_number || "")))
     .sort((a, b) => Number(b.id) - Number(a.id));
   if (et.length) return et[0];
   return rows.slice().sort((a, b) => Number(b.id) - Number(a.id))[0];

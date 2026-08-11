@@ -1,0 +1,59 @@
+{
+  "report": {
+    "merged_marks": 0,
+    "deleted_batches": 0,
+    "deleted_marks": 0,
+    "errors": []
+  },
+  "verify": {
+    "institutions": [
+      {
+        "id": 3,
+        "institution_name": "JOEL OMINO COMPREHENSIVE SCHOOL",
+        "institution_code": "042/CS/001"
+      },
+      {
+        "id": 4,
+        "institution_name": "WANYAMA COMPREHENSIVE SCHOOL",
+        "institution_code": "043/CS/001"
+      }
+    ],
+    "joel_batches": [
+      {
+        "id": 57,
+        "batch_number": "042/CS/001-A-26-27-01-ET-ALL",
+        "status": "inactive"
+      },
+      {
+        "id": 56,
+        "batch_number": "042/CS/001-A-26-27-02-ET-SEL",
+        "status": "inactive"
+      },
+      {
+        "id": 32,
+        "batch_number": "042/CS/001-A-26-27-02-HS-G9",
+        "status": "inactive"
+      }
+    ],
+    "wanyama_batches": [
+      {
+        "id": 58,
+        "batch_number": "043/CS/001-A-26-27-02-ET-G789",
+        "status": "inactive"
+      }
+    ],
+    "joel_marks": [
+      {
+        "batch_id": 56,
+        "n": 38033
+      }
+    ],
+    "wanyama_marks": [
+      {
+        "batch_id": 58,
+        "n": 1155
+      }
+    ]
+  },
+  "at": "2026-08-07T11:56:52.072Z"
+}

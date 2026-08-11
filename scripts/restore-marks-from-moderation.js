@@ -30,6 +30,12 @@ async function ensureReg(institutionId, batchId, learner) {
     );
     return existing[0].id;
   }
+  const bySession = await query(
+    `SELECT id FROM exam_candidate_registrations
+     WHERE institution_id=? AND learner_id=? AND session_id=1 LIMIT 1`,
+    [institutionId, lid]
+  );
+  if (bySession[0]?.id) return bySession[0].id;
   const ins = await query(
     `INSERT INTO exam_candidate_registrations
      (institution_id, batch_id, learner_id, learner_name, admission_number, grade, stream, status, session_id)

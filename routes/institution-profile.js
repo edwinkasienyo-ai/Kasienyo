@@ -102,7 +102,16 @@ function mountInstitutionProfileRoutes(app, deps = {}) {
       const institutionId = await resolveInstitutionId(req);
       if (!institutionId) return res.status(400).json({ error: "institution_id required.", rev: REV });
       if (!req.file) return res.status(400).json({ error: "logo file required.", rev: REV });
-      const rel = `/uploads/institution-profile/${institutionId}/${req.file.filename}`;
+      const imgSvc = require("../src/services/imageProcessingService");
+      let rel;
+      const destDir = path.dirname(req.file.path);
+      const baseName = path.basename(req.file.filename, path.extname(req.file.filename));
+      if (imgSvc.isProcessableImage(req.file.mimetype, req.file.originalname)) {
+        const variants = await imgSvc.processUploadedImage(req.file.path, destDir, baseName);
+        rel = `/uploads/institution-profile/${institutionId}/${path.basename(variants.medium)}`;
+      } else {
+        rel = `/uploads/institution-profile/${institutionId}/${req.file.filename}`;
+      }
       const saved = await profileSvc.saveInstitutionProfile(query, institutionId, { logo_file_path: rel });
       res.json({ message: "Logo uploaded.", logo_file_path: rel, profile: saved, rev: REV });
     })

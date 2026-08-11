@@ -15,11 +15,16 @@ services:
     image: imis-basic-learning:rev56
     container_name: imis_app
     restart: unless-stopped
+    mem_limit: 3072m
+    cpus: 1.0
     env_file: .env
     environment:
       NODE_ENV: production
       HOST: "0.0.0.0"
       PORT: "5002"
+      NODE_OPTIONS: "--max-old-space-size=2048"
+      MYSQL_MAX_CONNECTIONS: "100"
+      PM2_INSTANCES: "1"
       FORCE_HTTPS: "${FORCE_HTTPS:-false}"
       FRONTEND_ORIGIN: "${FRONTEND_ORIGIN:-http://46.202.135.220}"
       DB_HOST: db
@@ -62,17 +67,23 @@ services:
     image: mysql:8.4
     container_name: imis_db
     restart: unless-stopped
+    mem_limit: 3584m
+    cpus: 1.0
     environment:
       MYSQL_ROOT_PASSWORD: "${MYSQL_ROOT_PASSWORD:-change-me}"
       MYSQL_DATABASE: iims_school_system
       MYSQL_USER: imis_app
       MYSQL_PASSWORD: "${IMIS_DB_PASS:-${DB_PASS:-change-me}}"
     command:
-      - --innodb-buffer-pool-size=${MYSQL_INNODB_BUFFER_POOL:-768M}
-      - --max-connections=200
+      - --innodb-buffer-pool-size=${MYSQL_INNODB_BUFFER_POOL:-3G}
+      - --innodb-buffer-pool-instances=2
+      - --max-connections=100
+      - --innodb-log-file-size=512M
       - --innodb-flush-log-at-trx-commit=2
       - --character-set-server=utf8mb4
       - --collation-server=utf8mb4_unicode_ci
+      - --slow-query-log=1
+      - --long-query-time=1
     volumes:
       - imis_db_data:/var/lib/mysql
       - ./sql/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro

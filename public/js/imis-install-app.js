@@ -75,8 +75,12 @@
     return Promise.resolve();
   }
 
+  function isLoginPage() {
+    return global.document.body?.classList.contains("login-page");
+  }
+
   function showInstallBanner() {
-    if (isStandalonePwa()) return;
+    if (isStandalonePwa() || isLoginPage()) return;
     const host = global.document.querySelector(".main-content.imis-main") || global.document.body;
     if (!host || global.document.getElementById("imisInstallAppBanner")) return;
     const bar = global.document.createElement("div");
@@ -175,16 +179,22 @@
   global.addEventListener("beforeinstallprompt", (event) => {
     event.preventDefault();
     deferredPrompt = event;
-    showInstallBanner();
-    mountHeaderInstallChip();
+    if (!isLoginPage()) {
+      showInstallBanner();
+      mountHeaderInstallChip();
+    }
   });
 
   global.addEventListener("load", () => {
     showLanConnectBanner();
     bindLoginDownloadControls();
-    if (deferredPrompt) showInstallBanner();
+    if (deferredPrompt && !isLoginPage()) showInstallBanner();
     if (global.document.body.classList.contains("dashboard-page")) {
       ensureDashboardInstallVisible();
+      if (sessionStorage.getItem("imisShowInstallAfterLogin") === "1") {
+        sessionStorage.removeItem("imisShowInstallAfterLogin");
+        showLoginInstallPrompt();
+      }
     }
   });
 
@@ -197,13 +207,11 @@
         requestInstallApp();
       });
     }
-    if (global.document.body?.classList.contains("login-page")) {
-      showLoginInstallPrompt();
-    }
+    /* Install prompt only after successful login — see main.js post-auth handler. */
   }
 
   function showLoginInstallPrompt() {
-    if (isStandalonePwa()) return Promise.resolve(false);
+    if (isStandalonePwa() || isLoginPage()) return Promise.resolve(false);
     if (sessionStorage.getItem("imisInstallPromptDismissed") === "1") return Promise.resolve(false);
     showInstallConfirmModal();
     return Promise.resolve(true);

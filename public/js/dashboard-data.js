@@ -106,20 +106,7 @@ const IMIS_DATA = (() => {
     return Object.keys(result).length === 0;
   };
 
-  const withDemo = async (key, fetcher) => {
-    const result = await fetcher();
-    if (isPresentationDemoInstitution()) return result;
-    if (result !== null && result !== undefined) {
-      if (isSsdUser() && isEmptyDemoResult(result) && DEMO[key] !== undefined) {
-        demoModeActive = true;
-        return DEMO[key];
-      }
-      return result;
-    }
-    if (!isSsdUser() || DEMO[key] === undefined) return null;
-    demoModeActive = true;
-    return DEMO[key];
-  };
+  const withDemo = async (key, fetcher) => fetcher();
 
   const showDemoBanner = (rootEl) => {
     if (!isSsdUser() || !demoModeActive || !rootEl) return;
@@ -174,11 +161,11 @@ const IMIS_DATA = (() => {
   const isPrivatePortalInstitution = (item = {}) => {
     const code = String(item.code || '').trim().toUpperCase();
     const name = String(item.name || '').trim().toUpperCase();
-    if (code === '0001' || /(?:^|\/)0*001$/.test(code)) {
-      if (name.includes('THE IMIS ENTERPRISE') || name.includes('IMIS ENTERPRISE')
+    if (code === '0001' || /(?:^|\/)0*001$/.test(code) || code.startsWith('254/SSD/') || code.startsWith('254/SD/')) {
+      if (name.includes('BARRISTER') || name.includes('THE IMIS ENTERPRISE') || name.includes('IMIS ENTERPRISE')
         || name.includes('MWENDEGU') || name.includes('SYSTEM DEVELOPER')) return true;
     }
-    if (name.includes('THE IMIS ENTERPRISE') || name.includes('IMIS ENTERPRISE LIMITED')
+    if (name.includes('BARRISTER DIGITAL') || name.includes('THE IMIS ENTERPRISE') || name.includes('IMIS ENTERPRISE LIMITED')
       || name.includes('MWENDEGU ENTERPRISE') || name.includes('MWENDEGU')) {
       if (!code || code.endsWith('0001') || code === '0001') return true;
     }
@@ -202,11 +189,50 @@ const IMIS_DATA = (() => {
     name: i.institution_name || i.name || '',
     code: i.institution_code || i.code || '',
     county: i.county || '',
-    level: i.institution_level || i.category || i.level || '',
+    level: resolveInstitutionLevelLabel(i),
     isActive: i.is_active !== 0 && i.is_active !== false,
     learners: Number(i.learners || 0),
     teachers: Number(i.teachers || 0)
   });
+
+  function resolveInstitutionLevelLabel(row = {}) {
+    const raw = String(
+      row.institution_level || row.category_code || row.category || row.level || ''
+    ).trim();
+    if (/comprehensive/i.test(raw) || String(raw).toUpperCase() === 'CS') return 'Comprehensive School';
+    if (/primary/i.test(raw) || String(raw).toUpperCase() === 'P') return 'Primary School';
+    if (/junior/i.test(raw) || String(raw).toUpperCase() === 'JP' || String(raw).toUpperCase() === 'JS') {
+      return 'Junior Secondary';
+    }
+    if (/senior/i.test(raw) || String(raw).toUpperCase() === 'SS') return 'Senior Secondary';
+    const parts = String(row.institution_code || row.code || '').split('/').map((p) => p.trim().toUpperCase());
+    const levelCode = parts.length >= 3 ? parts[2] : (parts.length >= 2 ? parts[1] : '');
+    const codeMap = {
+      CS: 'Comprehensive School',
+      P: 'Primary School',
+      JP: 'Junior Secondary',
+      JS: 'Junior Secondary',
+      SS: 'Senior Secondary',
+      SP: 'Special Needs School',
+      TVET: 'Technical / TVET'
+    };
+    if (codeMap[levelCode]) return codeMap[levelCode];
+    if (/comprehensive/i.test(String(row.institution_name || row.name || ''))) return 'Comprehensive School';
+    return raw || levelCode || '';
+  }
+
+  const getDashboardInstitutionId = () => {
+    const ssd = getSsdInstitutionId();
+    if (ssd) return ssd;
+    const ctx = typeof window !== 'undefined' ? window.portalContext || {} : {};
+    const id = Number(
+      sessionStorage.getItem('imis_institution_id') ||
+      ctx.institution_id ||
+      ctx.institutionId ||
+      0
+    );
+    return id > 0 ? id : null;
+  };
 
   const setSsdInstitutionScope = (id, name = '') => {
     const numId = Number(id || 0);
@@ -307,7 +333,7 @@ const IMIS_DATA = (() => {
     });
   };
 
-  const GET_TIMEOUT_MS = 15000;
+  const GET_TIMEOUT_MS = 8000;
   const ACTIVE_BATCH_CACHE_KEY = "imis_active_batch_cache";
   const lastGoodDashboard = new Map();
   let dashboardUsedRecall = false;
@@ -330,13 +356,9 @@ const IMIS_DATA = (() => {
     const batchNumber = String(batch.batchNumber || batch.batch_number || "").trim();
     if (!batchNumber) return null;
     const normalized = {
-      batchId: Number(batch.batchId || batch.id || 0) || 0,
       batchNumber,
       session: batch.session || batch.exam_session || "",
       grade: batch.grade || "",
-      term: batch.term || "",
-      year: batch.year || batch.academic_year || "",
-      status: batch.status || "active",
       refreshedAt: batch.refreshedAt || new Date().toISOString()
     };
     try {
@@ -475,10 +497,10 @@ const IMIS_DATA = (() => {
       if (cached) applyBatchLabel(batchEl, { batch: cached });
       else batchEl.textContent = "Batch: — (retry to reload)";
     }
-    rootEl?.querySelectorAll?.(".imis-loading")?.forEach((el) => {
+    rootEl?.querySelectorAll?.(".imis-loading--busy, .imis-loading")?.forEach((el) => {
       if (/loading/i.test(String(el.textContent || ""))) {
         el.textContent = "Data temporarily unavailable — use Retry";
-        el.classList.remove("imis-loading");
+        el.classList.remove("imis-loading", "imis-loading--busy");
         el.classList.add("imis-v2-pending");
       }
     });
@@ -529,7 +551,7 @@ const IMIS_DATA = (() => {
         });
         if (data !== null && data !== undefined) {
           if (path.startsWith('/api/dashboard')) rememberDashboard(path, data);
-          return data;
+        return data;
         }
         if (path.startsWith('/api/dashboard') && !options.noRecall) {
           const cached = recallDashboard(path);
@@ -1013,6 +1035,35 @@ const IMIS_DATA = (() => {
   const getTSCLessonCoverage = (params = {}) =>
     get('/api/tsc/dashboard/lesson-coverage', params, { skipScope: true });
 
+  const getTSCEnrollment = (params = {}) =>
+    get('/api/tsc/dashboard/enrollment', params, { skipScope: true });
+
+  const getTSCExamPerformance = (params = {}) =>
+    get('/api/tsc/dashboard/exam-performance', params, { skipScope: true });
+
+  const getTSCLeave = (params = {}) =>
+    get('/api/tsc/dashboard/leave', params, { skipScope: true });
+
+  const getTSCLaRatio = (params = {}) =>
+    get('/api/tsc/dashboard/la-ratio', params, { skipScope: true });
+
+  const getTSCTeachers = (params = {}) =>
+    get('/api/tsc/dashboard/teachers', params, { skipScope: true });
+
+  const getTSCTeacherDetail = (teacherId) =>
+    get('/api/tsc/dashboard/teacher-detail', { teacher_id: teacherId }, { skipScope: true });
+
+  const getTSCEstablishment = (params = {}) =>
+    get('/api/tsc/dashboard/establishment', params, { skipScope: true });
+
+  const patchTSCTeacherGender = (teacherId, gender) =>
+    fetch('/api/tsc/dashboard/teacher-gender', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      body: JSON.stringify({ teacher_id: teacherId, gender })
+    }).then((r) => r.json());
+
   // ─── MoE (national learner view) ─────────────────────────
 
   const getMoEStats = (params = {}) =>
@@ -1026,6 +1077,21 @@ const IMIS_DATA = (() => {
 
   const getMoEBomCompliance = (params = {}) =>
     get('/api/moe/dashboard/bom-compliance', params, { skipScope: true });
+
+  const getMoEAttendanceGrid = (params = {}) =>
+    get('/api/moe/dashboard/attendance-grid', params, { skipScope: true });
+
+  const getMoEDiscipline = (params = {}) =>
+    get('/api/moe/dashboard/discipline', params, { skipScope: true });
+
+  const getMoEAssets = (params = {}) =>
+    get('/api/moe/dashboard/assets', params, { skipScope: true });
+
+  const getMoEFinanceRecords = (params = {}) =>
+    get('/api/moe/dashboard/finance-records', params, { skipScope: true });
+
+  const getMoEExamPerformance = (params = {}) =>
+    get('/api/moe/dashboard/exam-performance', params, { skipScope: true });
 
   // ─── ENTERPRISE (SSD multi-institution) ───────────────────
 
@@ -1305,6 +1371,12 @@ const IMIS_DATA = (() => {
   const getEnterpriseRecoveryRequests = () =>
     get('/api/enterprise/recovery-requests', {}, { skipScope: true });
 
+  const getEnterpriseSecuritySummary = () =>
+    get('/api/enterprise/security-summary', {}, { skipScope: true });
+
+  const getEnterpriseNationalAnalytics = () =>
+    get('/api/enterprise/national-analytics', {}, { skipScope: true });
+
   const getAiPredictions = (role = 'institution') =>
     get(`/api/ai/predictions/${role}`, {}, { skipScope: true });
 
@@ -1355,10 +1427,23 @@ const IMIS_DATA = (() => {
     getTSCStats,
     getTSCAttendanceByType,
     getTSCLessonCoverage,
+    getTSCEnrollment,
+    getTSCExamPerformance,
+    getTSCLeave,
+    getTSCLaRatio,
+    getTSCTeachers,
+    getTSCTeacherDetail,
+    getTSCEstablishment,
+    patchTSCTeacherGender,
     getMoEStats,
     getMoEEnrollmentByLevel,
     getMoEPerformanceByCounty,
     getMoEBomCompliance,
+    getMoEAttendanceGrid,
+    getMoEDiscipline,
+    getMoEAssets,
+    getMoEFinanceRecords,
+    getMoEExamPerformance,
     getEnterpriseStats,
     getInstitutionList,
     getSystemHealth,
@@ -1377,9 +1462,13 @@ const IMIS_DATA = (() => {
     getEnterpriseBillingActions,
     getEnterpriseSupportTickets,
     getEnterpriseRecoveryRequests,
+    getEnterpriseSecuritySummary,
+    getEnterpriseNationalAnalytics,
     getAiPredictions,
     isSsdUser,
     getSsdInstitutionId,
+    getDashboardInstitutionId,
+    resolveInstitutionLevelLabel,
     getSsdInstitutionName,
     getInstitutionDisplayName,
     setSsdInstitutionScope,

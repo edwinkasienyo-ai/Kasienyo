@@ -2,7 +2,18 @@
  * IMIS Institution-Wide Merit List Grade 1–9 — official report renderer (rev524).
  */
 (function (global) {
-  const REV = "rev718-g123-active-las-v99";
+  const REV = "rev731-zonal-la-analysis-v300";
+
+  function fetchJsonWithTimeout(url, ms = 8000) {
+    return Promise.race([
+      fetch(url).then((r) => (r.ok ? r.json() : null)),
+      new Promise((resolve) => setTimeout(() => resolve(null), ms))
+    ]).catch(() => null);
+  }
+  const JOEL_OMINO_PHONE = "0748-747-167";
+  const JOEL_OMINO_EMAILS = "JOELOMINOJUNIORSCHOOL@GMAIL.COM / joelominopri06@yahoo.com";
+  const JOEL_OMINO_EMAIL_ZONAL = "joelominojuniorschool@gmail.com";
+  const ZONAL_ROWS_PER_PAGE = 45;
   const MAX_JOEL_MARK = 100;
 
   function isPlaceholderMeritSerial(serial, batchNo) {
@@ -26,6 +37,46 @@
     const d = document.createElement("div");
     d.textContent = String(t ?? "");
     return d.innerHTML;
+  }
+
+  function normalizeGenderBG(g) {
+    const s = String(g || "").trim().toUpperCase();
+    if (!s || s === "—" || s === "-") return "—";
+    if (s === "B" || s.startsWith("M") || s === "BOY" || s === "BOYS") return "B";
+    if (s === "G" || s.startsWith("F") || s === "GIRL" || s === "GIRLS") return "G";
+    return "—";
+  }
+
+  function normalizeGenderMF(g) {
+    const bg = normalizeGenderBG(g);
+    if (bg === "B") return "M";
+    if (bg === "G") return "F";
+    return "—";
+  }
+
+  function zonalSessionLabel(batch = {}) {
+    const bn = String(batch.batch_number || batch.exam_session || "");
+    const session = String(batch.exam_session || batch.batch_json?.exam_session || "");
+    if (/ET-|END\s*TERM/i.test(`${bn} ${session}`)) return "End Term Summative";
+    if (/MT-|MID\s*TERM/i.test(`${bn} ${session}`)) return "Mid Term Summative";
+    return session || "End Term Summative";
+  }
+
+  const G9_GENDER_AUTHORITY = {
+    "BENITA MARTINA": "G"
+  };
+
+  const G9_ZONAL_PDF_NAME_ALIASES = {
+    "ERICK JUNIOR": "ERICK JUNIOR OBILO",
+    "NICOLE JACKY ATIENO": "NICOLE ATIENO",
+    "LEON HENRY OMONDI": "LEON HENRY"
+  };
+
+  function zonalRowGender(r, genderMap, genderAuthority) {
+    const name = normRegName(r.name || r.learner_name || "");
+    const auth = genderAuthority || G9_GENDER_AUTHORITY;
+    if (name && auth[name]) return normalizeGenderBG(auth[name]);
+    return "—";
   }
 
   function escAttr(t) {
@@ -56,6 +107,19 @@
 
   function isMeritScoped(d) {
     return Boolean(d && (d._filteredGrade || d._filteredStream));
+  }
+
+  function institutionUsesRealStreams(d = {}, inst = {}) {
+    const rows = (d.fullMeritByGrade || []).flatMap((s) => s.rows || []);
+    const streams = new Set(
+      rows.map((r) => String(r.stream || "").trim()).filter((s) => s && !/^all$|^—$|^-$/i.test(s))
+    );
+    if (streams.size <= 1) {
+      const only = [...streams][0] || "";
+      if (!only || /^a$/i.test(only)) return false;
+    }
+    if (inst.usesStreams === false || inst.hasStreams === false) return false;
+    return streams.size > 1;
   }
 
   function meritScopeLabel(d) {
@@ -190,6 +254,33 @@
       .trim();
   }
 
+  function comprehensiveCbcAliases(la) {
+    const key = String(la || "").trim();
+    const map = {
+      "English/KSL": ["English/KSL", "English", "English Language", "ENG", "Eng/KSL"],
+      "Kiswahili/KSL": ["Kiswahili/KSL", "Kiswahili", "Kiswahili Language", "KIS", "Kis/KSL"],
+      Mathematics: ["Mathematics", "Mathematical Activities", "MATH", "MTH", "Math"],
+      "Integrated Science": ["Integrated Science", "INTS", "Int Sci", "INT. SC", "INT.SC"],
+      "Social Studies": ["Social Studies", "SST", "S/ST", "Social Studies Activities"],
+      "Religious Education": ["Religious Education", "CRE", "RE", "Religious Education Activities"],
+      "Agriculture and Nutrition": ["Agriculture and Nutrition", "Agriculture", "AGRC", "AGR"],
+      "Pre-Technical Studies": ["Pre-Technical Studies", "Pre-Technical", "PT", "PRE-TECH"],
+      "Creative Arts and Sports": ["Creative Arts and Sports", "Creative Arts", "CA", "C/A", "CRT"]
+    };
+    return map[key] || [key];
+  }
+
+  function institutionUsesMarksOnlyColumns(d, inst) {
+    if (d?.marksOnlyColumns != null) return Boolean(d.marksOnlyColumns);
+    const name = String(inst?.name || d?.institution?.name || "");
+    const code = String(inst?.imis || inst?.nemis || d?.meta?.imis || "");
+    if (/wanyama|043\/cs\/001/i.test(`${name} ${code}`)) return true;
+    if (inst?.isJoel || d?.joelCompositeLayout) return false;
+    const grades = (d?.fullMeritByGrade || []).map((s) => gradeNumFromLabel(s.grade)).filter(Boolean);
+    if (grades.length && grades.every((g) => g >= 7 && g <= 9)) return true;
+    return false;
+  }
+
   function resolveMeritSignatures(opts = {}) {
     const existing = opts.signatures;
     const hasValidExisting = Array.isArray(existing) && existing.some((s) => String(s?.name || "").trim());
@@ -205,7 +296,34 @@
       || /joel\s*omino/i.test(String(opts.institutionName || ""))
     );
     if (isJoel) return JOEL_SIGNATURE_FALLBACKS.map((s) => ({ ...s }));
-    return [{ label: "Principal / HOI", name: "" }];
+    const portalCtx = (typeof window !== "undefined" ? (window.portalContext || {}) : {});
+    const instName = String(opts.institutionName || "");
+    const isWanyama = /wanyama|043\/cs\/001/i.test(instName);
+    if (isWanyama) {
+      const dosName = normalizePersonNameUpper(
+        portalCtx.dos_name || portalCtx.director_of_studies_name || portalCtx.dos_full_name
+      );
+      return [
+        { label: "Principal / HOI", name: "Erick Ochieng Onyango" },
+        { label: "Director of Studies", name: dosName || "" },
+        { label: "Class Teacher", name: "" }
+      ];
+    }
+    const hoiName = normalizePersonNameUpper(
+      portalCtx.principal_name || portalCtx.hoi_name || portalCtx.head_name || currentUserFromPortal()?.full_name
+    );
+    const dosName = normalizePersonNameUpper(
+      portalCtx.dos_name || portalCtx.director_of_studies_name || portalCtx.dos_full_name
+    );
+    return [
+      { label: "Principal / HOI", name: hoiName || "" },
+      { label: "Director of Studies", name: dosName || "" },
+      { label: "Class Teacher", name: "" }
+    ];
+  }
+
+  function currentUserFromPortal() {
+    return (typeof window !== "undefined" ? (window.currentUser || {}) : {});
   }
 
   function resolveMeritTeachers(opts = {}) {
@@ -288,6 +406,102 @@
     return `<div class="${meritHeadClass("section-head-blue")}">📊 Performance Per Level — Learning Areas</div><div class="teacher-grid">${blocks}</div>`;
   }
 
+  function learnerScoreForLa(entry, laLabel, grade, isJoel) {
+    const raw = entry.subject_scores || entry.subjectScores || {};
+    if (isJoel) {
+      const group = joelColumnGroupsForGrade(grade).find((g) => g.label === laLabel);
+      if (group) {
+        const expanded = expandJoelSubjectScores(raw, grade, { inferParts: false });
+        const val = joelGroupDisplayValue(expanded, group, grade, raw);
+        return joelLaScoreForAggregation(val);
+      }
+    }
+    return joelLaScoreForAggregation(pickSubjectScore(raw, [laLabel]));
+  }
+
+  function buildTopBestPerLearningAreaFromEntries(byGrade, isJoel) {
+    const cards = [];
+    Object.entries(byGrade || {}).forEach(([grade, entries]) => {
+      const rows = [];
+      const laLabels = new Set();
+      if (isJoel) {
+        joelColumnGroupsForGrade(grade).forEach((g) => laLabels.add(g.label));
+      } else {
+        (entries || []).forEach((e) => {
+          Object.keys(e.subject_scores || e.subjectScores || {}).forEach((k) => laLabels.add(k));
+        });
+      }
+      [...laLabels].sort((a, b) => String(a).localeCompare(String(b))).forEach((la) => {
+        const scored = (entries || []).map((e) => {
+          const score = isJoel
+            ? learnerScoreForLa(e, la, grade, isJoel)
+            : (() => {
+              const raw = pickSubjectScore(e.subject_scores || e.subjectScores || {}, comprehensiveCbcAliases(la));
+              const num = Number(raw);
+              return Number.isFinite(num) ? num : null;
+            })();
+          if (score == null) return null;
+          const name = normalizePersonNameUpper(e.learner_name || e.name) || "—";
+          return { name, score };
+        }).filter(Boolean);
+        if (!scored.length) return;
+        const max = Math.max(...scored.map((s) => s.score));
+        const ties = scored.filter((s) => s.score === max);
+        rows.push({
+          la,
+          score: max,
+          learners: ties.map((t) => t.name).join(", "),
+          count: ties.length
+        });
+      });
+      if (rows.length) cards.push({ title: `${grade} — Top Best Per Learning Area`, rows });
+    });
+    return cards;
+  }
+
+  function buildTopBestPerLearningAreaForGrade(data, grade, isJoel) {
+    const gNum = gradeNumFromLabel(grade);
+    if (!gNum) return [];
+    const rows = (data.fullMeritByGrade || [])
+      .filter((s) => gradeNumFromLabel(s.grade) === gNum)
+      .flatMap((s) => (s.rows || []).map((r) => ({
+        grade,
+        learner_name: r.name,
+        name: r.name,
+        subject_scores: r.subjectScores || r.subject_scores || {}
+      })));
+    if (!rows.length) return [];
+    return buildTopBestPerLearningAreaFromEntries({ [grade]: rows }, isJoel);
+  }
+
+  function buildTopBestPerLearningAreaFromByGrade(byGrade, isJoel) {
+    return Object.keys(byGrade || {}).sort(compareGradesMeritDesc).flatMap((grade) => {
+      const entries = (byGrade[grade] || []).map((e) => ({
+        ...e,
+        learner_name: e.learner_name || e.name,
+        subject_scores: e.subject_scores || e.subjectScores || {}
+      }));
+      return buildTopBestPerLearningAreaFromEntries({ [grade]: entries }, isJoel);
+    });
+  }
+
+  function renderTopBestPerLearningArea(cards) {
+    if (!cards?.length) return "";
+    const blocks = cards.map((card) => {
+      const rows = card.rows || [];
+      if (!rows.length) return "";
+      const head = rows.map((r) => `<th>${esc(laColumnShort(r.la))}</th>`).join("");
+      const scoreCells = rows.map((r) =>
+        `<td class="top-best-score"><strong>${r.score}</strong><div class="top-best-name">${esc(r.learners)}</div></td>`
+      ).join("");
+      return `<div class="teacher-card top-best-horizontal-card">
+        <div class="tc-head">${esc(card.title)}</div>
+        <div class="table-wrap"><table class="top-best-horizontal-table"><thead><tr>${head}</tr></thead><tbody><tr>${scoreCells}</tr></tbody></table></div>
+      </div>`;
+    }).join("");
+    return `<div class="${meritHeadClass("section-head-blue")}">🏆 Top Best Per Learning Area</div><div class="teacher-grid top-best-horizontal-grid">${blocks}</div>`;
+  }
+
   function renderStreamComparison(sections) {
     if (!sections?.length) return "";
     const blocks = sections.map((sec) => {
@@ -322,7 +536,13 @@
   function roundMean(x) { return r2(x); }
 
   function entryPctEligibleForMean(entry) {
-    const pct = entry?.percentage ?? entry?.mean;
+    let pct = entry?.percentage ?? entry?.mean ?? entry?.total_pct ?? entry?.overall_pct;
+    if (pct == null && entry?.total != null && entry?.max != null && Number(entry.max) > 0) {
+      pct = (Number(entry.total) / Number(entry.max)) * 100;
+    }
+    if (pct == null && entry?.marks != null && entry?.max_marks != null && Number(entry.max_marks) > 0) {
+      pct = (Number(entry.marks) / Number(entry.max_marks)) * 100;
+    }
     if (pct === "X" || pct === "Y") return false;
     if (typeof pct === "string" && (pct.trim() === "-" || pct.trim() === "\u2014")) return false;
     const n = Number(pct);
@@ -496,7 +716,7 @@
     const rankRows = ranked.map((x, i) =>
       `<tr><td>${i + 1}</td><td style="text-align:left;font-weight:600;">${esc(x.label)}</td><td style="color:#2563eb;font-weight:700;">${x.mean}%</td><td>${x.passRate}%</td><td>${x.distinctions}</td><td>${x.belowExp}</td></tr>`
     ).join("");
-    const rankTable = `<div class="${meritHeadClass("section-head-blue")}">🏅 ${esc(gradeLabel)} — Subject Ranking</div>
+    const rankTable = `<div class="${meritHeadClass("section-head-blue")}">🏅 ${esc(gradeLabel)} — Learning Area Ranking</div>
       <div class="table-wrap"><table><thead><tr><th>RANK</th><th style="text-align:left;">LEARNING AREA</th><th>MEAN%</th><th>PASS%</th><th>DISTINCTIONS (≥80)</th><th>BELOW EXP (&lt;25)</th></tr></thead><tbody>${rankRows}</tbody></table></div>`;
     return laTable + rankTable;
   }
@@ -749,12 +969,23 @@
   function renderMeritScoresCells(scores, row, opts = {}) {
     const joelMode = Boolean(opts.joelComposite || opts.laColumnGroups?.length);
     if (joelMode) {
-      const cells = row?.scoreCells?.length
-        ? row.scoreCells
-        : null;
+      let cells = row?.scoreCells?.length ? row.scoreCells : null;
+      if (!cells?.length && Array.isArray(scores) && scores.length) {
+        const flatCols = (opts.laColumnGroups || JOEL_JS_COLUMN_GROUPS).flatMap((g) => g.cols || []);
+        cells = scores.map((val, i) => ({
+          value: val,
+          label: flatCols[i]?.label || "",
+          isTotal: Boolean(flatCols[i]?.total)
+        }));
+      }
+      if (!cells?.length && (row?.subjectScores || row?.subject_scores)) {
+        cells = buildJoelScoreCellsFromEntry(row.subjectScores || row.subject_scores || {}, row.grade || opts.grade, {
+          activeGroups: opts.laColumnGroups
+        });
+      }
       if (!cells?.length) {
         return (opts.laColumnGroups || JOEL_JS_COLUMN_GROUPS).flatMap((g) =>
-          g.cols.map(() => "<td>X</td>")
+          g.cols.map(() => "<td class=\"joel-la-missing\">—</td>")
         ).join("");
       }
       return cells.map((c) => {
@@ -769,10 +1000,20 @@
         return `<td class="${cls.trim()}">${esc(shown)}</td>`;
       }).join("");
     }
-    return (scores || []).map((s) => {
-      const val = normalizeReportCellValue(s);
-      const shown = val === "-" ? "\u2014" : val;
-      return `<td class="iml-merit-em">${esc(shown)}</td>`;
+    return (scores || []).flatMap((s) => {
+      const num = scoreNum(s);
+      const mk = normalizeReportCellValue(s);
+      const mkShown = mk === "-" ? "\u2014" : mk;
+      if (opts.marksOnlyColumns) {
+        return [`<td class="iml-merit-em">${esc(mkShown)}</td>`];
+      }
+      let gd = "—";
+      if (num != null && Number.isFinite(num)) gd = band8FromScore(num);
+      else if (mk === "X" || mk === "Y") gd = mk;
+      return [
+        `<td class="iml-merit-em">${esc(mkShown)}</td>`,
+        `<td class="iml-merit-em">${esc(gd)}</td>`
+      ];
     }).join("");
   }
 
@@ -1908,6 +2149,9 @@
     if (n >= 1 && n <= 3) {
       return joelCoreAssessedGroupsForGrade(grade);
     }
+    if (n >= 7 && n <= 9) {
+      return joelColumnGroupsForGrade(grade);
+    }
     const all = joelColumnGroupsForGrade(grade);
     const filtered = filterJoelColumnGroupsByMarks(all, gradeEntries, grade);
     return filtered.length ? filtered : all;
@@ -2016,65 +2260,128 @@
 
   function renderMeritRow(r, pctColor, rowOpts = {}) {
     const secJoel = rowOpts.joelComposite;
+    const hideStream = Boolean(rowOpts.hideStreamColumns);
     const bandCode = typeof r.band === "object" && r.band?.code ? r.band.code : r.band;
     const pctColorSafe = bandCode === "EE" ? "#1a7a3a" : pctColor;
     const serialNo = rowOpts.seqNo != null ? rowOpts.seqNo : r.instRank;
     const displayName = normalizePersonNameUpper(r.name) || "—";
+    const streamCell = hideStream ? "" : `<td class="iml-merit-em iml-merit-stream iml-merit-compact">${esc(meritStreamAbbrev(r.stream))}</td>`;
+    const posCells = hideStream
+      ? `<td class="pos-cell iml-merit-em iml-merit-compact">${r.gdPos}</td>`
+      : `<td class="pos-cell iml-merit-em iml-merit-compact">${r.stPos}</td><td class="pos-cell iml-merit-em iml-merit-compact">${r.gdPos}</td>`;
+    const bandOrPl = secJoel || !hideStream
+      ? `<td class="iml-merit-em iml-merit-compact">${esc(r.pl || r.band8 || band8FromScore(r.pct) || "—")}</td><td class="iml-merit-em iml-merit-compact">${formatMeritPoints(resolveMeritPointsRow(r))}</td>`
+      : `<td class="iml-merit-em iml-merit-compact">${esc(r.pl || r.band8 || band8FromScore(r.pct) || r.band || "—")}</td><td class="iml-merit-em iml-merit-compact">${formatMeritPoints(resolveMeritPointsRow(r))}</td>`;
     return `<tr class="${esc(r.posClass || "")}">
       <td class="pos-cell iml-merit-seq iml-merit-em">${esc(serialNo)}</td>
       <td class="name-cell iml-merit-em iml-merit-name">${r.photo ? `<img src="${escAttr(r.photo)}" alt="" style="width:16px;height:16px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:4px;">` : ""}${esc(displayName)}</td>
-      <td class="iml-merit-em iml-merit-stream iml-merit-compact">${esc(meritStreamAbbrev(r.stream))}</td>
-      ${renderMeritScoresCells(r.scores, r, { joelComposite: secJoel, laColumnGroups: rowOpts.laColumnGroups })}
+      ${streamCell}
+      ${renderMeritScoresCells(r.scores, r, { joelComposite: secJoel, laColumnGroups: rowOpts.laColumnGroups, marksOnlyColumns: rowOpts.marksOnlyColumns })}
       <td class="total-cell iml-merit-em iml-merit-compact">${formatMeritTotal(r.total)}</td>
-      ${secJoel
-        ? `<td class="iml-merit-em iml-merit-compact">${esc(r.pl || r.band8 || band8FromScore(r.pct) || "—")}</td><td class="iml-merit-em iml-merit-compact">${formatMeritPoints(resolveMeritPointsRow(r))}</td>`
-        : `<td class="iml-merit-em iml-merit-compact">${esc(r.band || "—")}</td>`}
-      <td class="pos-cell iml-merit-em iml-merit-compact">${r.stPos}</td><td class="pos-cell iml-merit-em iml-merit-compact">${r.gdPos}</td>
+      ${bandOrPl}
+      ${posCells}
     </tr>`;
+  }
+
+  function buildJoelColgroup(hideStream, laColCount) {
+    const streamCol = hideStream ? "" : '<col class="iml-col-stream">';
+    const laCols = Array(Math.max(0, laColCount)).fill('<col class="iml-col-la">').join("");
+    return `<colgroup><col class="iml-col-seq"><col class="iml-col-name">${streamCol}${laCols}<col class="iml-col-sum"><col class="iml-col-sum"><col class="iml-col-sum"><col class="iml-col-compact"><col class="iml-col-compact"></colgroup>`;
+  }
+
+  function buildMarksOnlyColgroup(hideStream, laCount) {
+    const laCols = Array(Math.max(0, laCount)).fill("<col class=\"iml-col-la\">").join("");
+    const streamCol = hideStream ? "" : "<col class=\"iml-col-stream\">";
+    const tailCols = hideStream
+      ? "<col class=\"iml-col-sum\"><col class=\"iml-col-sum\"><col class=\"iml-col-sum\"><col class=\"iml-col-sum\">"
+      : "<col class=\"iml-col-sum\"><col class=\"iml-col-sum\"><col class=\"iml-col-sum\"><col class=\"iml-col-sum\"><col class=\"iml-col-sum\">";
+    return `<colgroup><col class="iml-col-seq"><col class="iml-col-name">${streamCol}${laCols}${tailCols}</colgroup>`;
+  }
+
+  function fitMarksOnlyNameColumns(root) {
+    if (!root?.querySelectorAll) return;
+    root.querySelectorAll("table.iml-merit-marks-only").forEach((table) => {
+      const nameCells = table.querySelectorAll("td.iml-merit-name, th.iml-merit-name");
+      if (!nameCells.length) return;
+      let maxW = 0;
+      nameCells.forEach((cell) => {
+        const prev = cell.style.minWidth;
+        cell.style.minWidth = "0";
+        maxW = Math.max(maxW, cell.scrollWidth || cell.offsetWidth || 0);
+        cell.style.minWidth = prev;
+      });
+      const widthPx = Math.max(120, Math.ceil(maxW) + 14);
+      const col = table.querySelector("col.iml-col-name");
+      if (col) col.style.width = `${widthPx}px`;
+      nameCells.forEach((cell) => {
+        cell.style.minWidth = `${widthPx}px`;
+      });
+    });
   }
 
   function renderMeritTableBlock(sections, laShort, sectionTitle, opts = {}) {
     if (!sections?.length) return "";
     const joelComposite = Boolean(opts.joelComposite || opts.institutionIsJoel);
+    const hideStream = Boolean(opts.hideStreamColumns);
+    const marksOnly = Boolean(opts.marksOnlyColumns);
     const defaultGroups = opts.laColumnGroups || sections[0]?.laColumnGroups || resolveJoelColumnGroupsFromReport(opts.reportData) || null;
     const perSectionTables = sections.map((section) => {
       const secGroups = section.laColumnGroups || defaultGroups;
       const secJoel = joelComposite && secGroups?.length;
       const secLas = section.laShort || section.learningAreas?.map((_, i) => `LA ${i + 1}`) || laShort || [];
       let laSubHeads;
-      let laMkGd;
-      let colCount = 7;
+      let laMkGd = "";
+      let colCount = hideStream ? 6 : 8;
       if (secJoel) {
         const jh = buildJoelLaHeaders(secGroups);
         laSubHeads = jh.groupHeads;
         laMkGd = jh.subHeads;
-        colCount = 8 + jh.colCount;
+        colCount = (hideStream ? 6 : 8) + jh.colCount;
+      } else if (marksOnly) {
+        laSubHeads = secLas.map((la) => `<th class="iml-merit-th-em">${esc(la)}</th>`).join("");
+        colCount = (hideStream ? 6 : 8) + secLas.length;
       } else {
         laSubHeads = secLas.map((la) => `<th colspan="2" class="iml-merit-th-em">${esc(la)}</th>`).join("");
         laMkGd = secLas.map(() => "<th class=\"iml-merit-th-em\">MK</th><th class=\"iml-merit-th-em\">GD</th>").join("");
-        colCount = 7 + secLas.length * 2;
+        colCount = (hideStream ? 6 : 8) + secLas.length * 2;
       }
       const scopeSuffix = meritGradeScopeSuffix(opts.reportData || opts);
       const header = `<tr><td colspan="${colCount}" class="grade-header iml-grade-header-center">▸ ${esc(section.grade)}${scopeSuffix ? esc(scopeSuffix) : ""}</td></tr>`;
+      const rowOptsBase = { joelComposite: secJoel, laColumnGroups: secGroups, hideStreamColumns: hideStream, marksOnlyColumns: marksOnly };
       const body = (section.rows || []).map((r, i) => {
         const pctColor = r.band === "EE" ? "#1a7a3a" : "#2563eb";
-        return renderMeritRow(r, pctColor, { joelComposite: secJoel, laColumnGroups: secGroups, seqNo: i + 1 });
+        return renderMeritRow(r, pctColor, { ...rowOptsBase, seqNo: i + 1 });
       }).join("");
+      const streamHead = hideStream ? "" : `<th rowspan="2" class="iml-merit-th-em iml-merit-compact">STR</th>`;
+      const posHead = hideStream
+        ? `<th rowspan="2" class="iml-merit-th-em iml-merit-compact">GD</th>`
+        : `<th rowspan="2" class="iml-merit-th-em iml-merit-compact">ST</th><th rowspan="2" class="iml-merit-th-em iml-merit-compact">GD</th>`;
       const theadRow1 = secJoel
         ? `<tr>
   <th rowspan="2" class="iml-merit-seq iml-merit-th-em">No.</th>
   <th rowspan="2" class="iml-merit-th-em iml-merit-name" style="text-align:left;padding-left:4px;">LEARNER NAME</th>
-  <th rowspan="2" class="iml-merit-th-em iml-merit-compact">STR</th>${laSubHeads}
+  ${streamHead}${laSubHeads}
   <th rowspan="2" class="iml-merit-th-em iml-merit-compact">TOTAL</th><th rowspan="2" class="iml-merit-th-em iml-merit-compact">PL</th><th rowspan="2" class="iml-merit-th-em iml-merit-compact">PTS</th>
-  <th rowspan="2" class="iml-merit-th-em iml-merit-compact">ST</th><th rowspan="2" class="iml-merit-th-em iml-merit-compact">GD</th>
+  ${posHead}
 </tr><tr class="sub-head joel-la-sub">${laMkGd}</tr>`
-        : `<tr>
+        : marksOnly
+          ? `<tr>
+  <th class="iml-merit-seq iml-merit-th-em">No.</th><th class="iml-merit-th-em iml-merit-name" style="text-align:left;padding-left:4px;">LEARNER NAME</th>
+  ${streamHead.replace(/rowspan="2"/g, "")}${laSubHeads}
+  <th class="iml-merit-th-em iml-merit-compact">TOTAL</th><th class="iml-merit-th-em iml-merit-compact">PL</th><th class="iml-merit-th-em iml-merit-compact">PTS</th>
+  ${posHead.replace(/rowspan="2"/g, "")}
+</tr>`
+          : `<tr>
   <th rowspan="2" class="iml-merit-seq iml-merit-th-em">No.</th><th rowspan="2" class="iml-merit-th-em iml-merit-name" style="text-align:left;padding-left:4px;">LEARNER NAME</th>
-  <th rowspan="2" class="iml-merit-th-em iml-merit-compact">STR</th>${laSubHeads}
-  <th rowspan="2" class="iml-merit-th-em iml-merit-compact">TOTAL</th><th rowspan="2">BAND</th>
-  <th rowspan="2" class="iml-merit-th-em iml-merit-compact">ST</th><th rowspan="2" class="iml-merit-th-em iml-merit-compact">GD</th>
+  ${streamHead}${laSubHeads}
+  <th rowspan="2" class="iml-merit-th-em iml-merit-compact">TOTAL</th><th rowspan="2" class="iml-merit-th-em iml-merit-compact">PL</th><th rowspan="2" class="iml-merit-th-em iml-merit-compact">PTS</th>
+  ${posHead}
 </tr><tr class="sub-head">${laMkGd}</tr>`;
-      return `<div class="table-wrap${secJoel ? " joel-composite-merit" : ""}"><table class="iml-merit-table"><thead>${theadRow1}</thead><tbody>${header}${body}</tbody></table></div>`;
+      const tableCls = ["iml-merit-table", secJoel ? "joel-composite-merit" : "", marksOnly ? "iml-merit-marks-only" : ""].filter(Boolean).join(" ");
+      const colgroup = marksOnly
+        ? buildMarksOnlyColgroup(hideStream, secLas.length)
+        : (secJoel ? buildJoelColgroup(hideStream, colCount - (hideStream ? 6 : 8)) : "");
+      return `<div class="table-wrap${secJoel ? " joel-composite-merit" : marksOnly ? " iml-merit-marks-only-wrap" : ""}"><table class="${tableCls}">${colgroup}<thead>${theadRow1}</thead><tbody>${header}${body}</tbody></table></div>`;
     }).join("");
     return `
 <div class="${meritHeadClass()}">${esc(sectionTitle)}</div>
@@ -2182,12 +2489,19 @@ ${perSectionTables}`;
     const skipMeritListRebuild = Boolean(
       opts.skipMeritListRebuild || report._filteredGrade || report._filteredStream
     );
-    const isJoel = Boolean(
-      report.institution?.isJoel
-      || Number(ctx.institution_id || batch.institution_id || 0) === 3
-      || /joel\s*omino/i.test(String(ctx.institution_name || report.institution?.name || ""))
+    const isJoel = institutionUsesJoelMeritLayout(ctx, batch, meritList?.entries || [])
+      || Boolean(
+        report.institution?.isJoel
+        || Number(ctx.institution_id || batch.institution_id || 0) === 3
+        || /joel\s*omino/i.test(String(ctx.institution_name || report.institution?.name || ""))
+      );
+    const serverReportReady = Boolean(
+      report.source === "snapshot"
+      || report.source === "database"
+      || report.source === "marks_sync"
+      || (Array.isArray(report.meritByGrade) && report.meritByGrade.length)
     );
-    if (meritList.entries?.length && isJoel && !skipMeritListRebuild) {
+    if (meritList.entries?.length && isJoel && !skipMeritListRebuild && !serverReportReady) {
       const rebuilt = buildFromMeritListJson(ctx, batch, meritList, meritListReportBuildOpts(meritList, { isFinal: opts.isFinal, ...opts }));
       if (rebuilt) {
         const signatures = resolveMeritSignatures({
@@ -2296,7 +2610,11 @@ ${perSectionTables}`;
 
     const portalCtx = (typeof window !== "undefined" ? (window.portalContext || {}) : {});
     const currentUser = (typeof window !== "undefined" ? (window.currentUser || {}) : {});
-    const gradesLabel = (exam.gradesCovered || "Grade 1–9").replace(/,\s*/g, ", ");
+    const isScoped = isMeritScoped(d);
+    const scopeLabel = meritScopeLabel(d);
+    const gradesLabel = isScoped && scopeLabel
+      ? scopeLabel
+      : (exam.gradesCovered || "Grade 1–9").replace(/,\s*/g, ", ");
     const defaultTitle = meritListKindTitle(
       Boolean(d.isFinal || /past/i.test(String(meta.status || ""))),
       gradesLabel.includes("Grade") ? gradesLabel : `Grade ${gradesLabel}`
@@ -2350,9 +2668,17 @@ ${perSectionTables}`;
     if (isJoelInstitution) {
       instMotto = "Aspire For Excellence";
       instAddress = "P.O. Box 4286-40100, Kisumu";
-      instPhone = "0724553402";
-      instEmail = "joelominopri06@yahoo.com";
+      instPhone = JOEL_OMINO_PHONE;
+      instEmail = JOEL_OMINO_EMAILS;
       imisCode = "042/CS/001";
+      inst.logoUrl = inst.logoUrl || "/images/joel-omino-logo.png";
+    } else if (/wanyama/i.test(instName) || /043\/cs\/001/i.test(imisCode)) {
+      instMotto = instMotto || "Strive to Excel";
+      instAddress = instAddress !== "—" ? instAddress : "P. O. BOX 243-40305; MBITA";
+      instPhone = instPhone !== "—" ? instPhone : "0720739573 / 0143441781";
+      instEmail = instEmail !== "—" ? instEmail : "wanyamaprimary@gmail.com / wanyamajuniorschool@gmail.com";
+      imisCode = imisCode !== "—" ? imisCode : "043/CS/001";
+      inst.logoUrl = inst.logoUrl || "/images/wanyama-school-logo.png";
     }
     const hideSystem = meta.hideSystemMeta !== false;
     const statusColor = /past/i.test(String(meta.status || "")) ? "#f59e0b" : "#4ade80";
@@ -2361,9 +2687,14 @@ ${perSectionTables}`;
     const laShortResolved = laColumnGroups
       ? laColumnGroups.flatMap((g) => g.cols.map((c) => c.label))
       : laShort;
-    const meritOpts = { joelComposite, laColumnGroups, institutionIsJoel: inst.isJoel, reportData: d };
-    const isScoped = isMeritScoped(d);
-    const scopeLabel = meritScopeLabel(d);
+    const meritOpts = {
+      joelComposite,
+      laColumnGroups,
+      institutionIsJoel: inst.isJoel,
+      reportData: d,
+      hideStreamColumns: !institutionUsesRealStreams(d, inst),
+      marksOnlyColumns: institutionUsesMarksOnlyColumns(d, inst)
+    };
     const laGradeStreamAnalysis = d.laGradeStreamAnalysis?.length
       ? d.laGradeStreamAnalysis
       : buildLaGradeStreamAnalysis(d.laStreamMeans || [], {
@@ -2460,7 +2791,12 @@ ${perSectionTables}`;
       ? `${lowScorePct}%`
       : (computedLow != null ? `${Math.round(computedLow * 10) / 10}%` : "—");
 
-    const performancePerLevelHtml = isScoped ? "" : renderPerformancePerLevel(d.performancePerLevel || []);
+    const performancePerLevelHtml = (d.performancePerLevel || []).length
+      ? renderPerformancePerLevel(d.performancePerLevel)
+      : "";
+    const topBestPerLaHtml = (d.topBestPerLearningArea || []).length
+      ? renderTopBestPerLearningArea(d.topBestPerLearningArea)
+      : "";
 
     const schoolNominal = schoolTotal.nominal || (d.gradeSummary || []).reduce((a, g) => a + Number(g.registeredOnNominalRoll ?? g.nominalRoll ?? 0), 0);
     const schoolEnrolled = schoolTotal.enrolled || schoolNominal;
@@ -2556,12 +2892,13 @@ ${gradeSummaryRows}
   <div class="skpi-card"><div class="skpi-val white">${kpi.streams || 0}</div><div class="skpi-lbl">Streams</div></div>
 </div>
 ${gradeStreamEnrollmentHtml}
-${gradeByGradeSummaryHtml}
-${performancePerLevelHtml}
-${institutionAnalysisHtml}
 <div class="${meritHeadClass("iml-pergrade-anchor")}">${perGradeAnchorTitle}</div>
 ${perGradeSectionsHtml}
-<div class="sig-block">${sigBlock}</div>
+${gradeByGradeSummaryHtml}
+${performancePerLevelHtml}
+${topBestPerLaHtml}
+${institutionAnalysisHtml}
+<div class="sig-block iml-sig-block-spaced">${sigBlock}</div>
 <div class="doc-footer">
   <div class="footer-left"><span data-iml-serial>Serial No: ${esc(meta.serial)}</span> · Batch: ${esc(meta.batch)}<br>
     Printed: ${esc(meta.datePrinted)} at ${esc(meta.timePrinted)} by ${esc(meta.printedBy)} (${esc(meta.role)})${meta.ip && meta.ip !== "—" ? `<br>IP: ${esc(meta.ip)}` : ""}</div>
@@ -2569,10 +2906,10 @@ ${perGradeSectionsHtml}
     <span style="font-size:8px;color:#aac;font-family:Inter,sans-serif;font-weight:400;">
       OFFICIAL ORIGINAL DOCUMENT · ${esc(reportTitle)} · ${totalAssessed.toLocaleString()} Learners · School Mean: ${esc(schoolMean)} · Band: ${esc(schoolBand)}<br>
       Verify authenticity using Serial No. or QR Code above</span></div>
-  <div class="footer-right">THE IMIS ENTERPRISE LIMITED<br>© 2017 THE-IMIS. All Rights Reserved.</div>
+  <div class="footer-right">Barrister Digital Solutions Limited<br>© 2017 THE-IMIS. All Rights Reserved.</div>
 </div>
 </div></div>`;
-    if (typeof window !== "undefined") {
+    if (typeof window !== "undefined" && !opts.skipSerialHydration) {
       scheduleMeritSerialHydration(d, opts);
     }
     return html;
@@ -2844,13 +3181,15 @@ ${styleBlock}
 
   function printPdfBlobViaIframe(blob, title) {
     if (!blob) return false;
+    const viewOnly = typeof global.IMIS_AA_SHARED?.isSystemDeveloperViewOnly === "function"
+      && global.IMIS_AA_SHARED.isSystemDeveloperViewOnly();
     const safeTitle = String(title || "Merit List").replace(/\.pdf$/i, "");
     const prevTitle = document.title;
     document.title = safeTitle;
     const url = URL.createObjectURL(blob);
     const overlay = document.createElement("div");
     overlay.className = "imis-print-overlay";
-    overlay.innerHTML = `<div class="imis-print-overlay-bar"><button type="button" class="imis-print-back-btn">← Back to dashboard</button><span class="imis-print-overlay-title">${esc(title || "Print preview")}</span></div>`;
+    overlay.innerHTML = `<div class="imis-print-overlay-bar"><button type="button" class="imis-print-back-btn">← Back to dashboard</button><span class="imis-print-overlay-title">${esc(title || "Print preview")}${viewOnly ? " (view only)" : ""}</span></div>`;
     const iframe = document.createElement("iframe");
     iframe.className = "imis-print-frame";
     iframe.setAttribute("title", title || "Print preview");
@@ -2863,6 +3202,7 @@ ${styleBlock}
     };
     overlay.querySelector(".imis-print-back-btn")?.addEventListener("click", cleanup);
     iframe.onload = () => {
+      if (viewOnly) return;
       const waitMs = 700;
       setTimeout(() => {
         try {
@@ -2879,12 +3219,18 @@ ${styleBlock}
   }
 
   function printHtmlViaIframe(html, title, opts = {}) {
+    if (!opts.viewOnly && typeof global.IMIS_AA_SHARED?.isSystemDeveloperViewOnly === "function") {
+      if (global.IMIS_AA_SHARED.isSystemDeveloperViewOnly()) {
+        return printHtmlViaIframe(html, title, { ...opts, viewOnly: true });
+      }
+    }
+    const viewOnly = Boolean(opts.viewOnly);
     const safeTitle = String(title || "Print preview").replace(/\.pdf$/i, "");
     const prevTitle = document.title;
     document.title = safeTitle;
     const overlay = document.createElement("div");
     overlay.className = "imis-print-overlay";
-    overlay.innerHTML = `<div class="imis-print-overlay-bar"><button type="button" class="imis-print-back-btn">← Back to dashboard</button><span class="imis-print-overlay-title">${esc(safeTitle)}</span></div>`;
+    overlay.innerHTML = `<div class="imis-print-overlay-bar"><button type="button" class="imis-print-back-btn">← Back to dashboard</button><span class="imis-print-overlay-title">${esc(safeTitle)}${viewOnly ? " (view only)" : ""}</span></div>`;
     const iframe = document.createElement("iframe");
     iframe.className = "imis-print-frame";
     iframe.setAttribute("title", safeTitle);
@@ -2903,6 +3249,7 @@ ${styleBlock}
     doc.close();
     const waitMs = Number(opts.waitMs || 900);
     const doPrint = () => {
+      if (viewOnly) return;
       try {
         const frameDoc = iframe.contentWindow?.document;
         if (frameDoc) {
@@ -2916,6 +3263,7 @@ ${styleBlock}
       } catch (_) { /* noop */ }
     };
     const triggerPrint = () => {
+      if (viewOnly) return;
       const imgs = Array.from(doc.images || []);
       const pending = imgs.filter((img) => !img.complete);
       if (pending.length) {
@@ -2982,6 +3330,9 @@ ${styleBlock}
   }
 
   function downloadBlob(blob, filename) {
+    if (typeof global.IMIS_AA_SHARED?.guardViewOnlyAction === "function") {
+      if (global.IMIS_AA_SHARED.guardViewOnlyAction("Download")) return;
+    }
     const safeName = sanitizeExportFilename(filename);
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -3451,7 +3802,7 @@ ${styleBlock}
 
   function learningAreasWithMarksForGrade(entries, las) {
     return (las || []).filter((la) => entries.some((e) => {
-      const v = e.subject_scores?.[la];
+      const v = pickSubjectScore(e.subject_scores || {}, comprehensiveCbcAliases(la));
       return v != null && v !== "" && v !== "—" && String(v).trim().toUpperCase() !== "X" && String(v).trim().toUpperCase() !== "Y";
     }));
   }
@@ -3475,6 +3826,14 @@ ${styleBlock}
       const n = gradeNumFromLabel(grade);
       if (n >= 1 && n <= 3) {
         const resolved = joelCoreAssessedGroupsForGrade(grade);
+        return {
+          laColumnGroups: resolved,
+          laShort: resolved.flatMap((g) => g.cols.map((c) => c.label)),
+          learningAreas: resolved.map((g) => g.label)
+        };
+      }
+      if (n >= 7 && n <= 9) {
+        const resolved = joelColumnGroupsForGrade(grade);
         return {
           laColumnGroups: resolved,
           laShort: resolved.flatMap((g) => g.cols.map((c) => c.label)),
@@ -3505,12 +3864,17 @@ ${styleBlock}
         learningAreas: resolved.map((g) => g.label)
       };
     }
+    const gNum = gradeNumFromLabel(grade);
+    const useFullCurriculum = !isJoel && gNum >= 7 && gNum <= 9;
     const markedLas = learningAreasWithMarksForGrade(gradeEntries, allLas);
-    const shortLas = (markedLas.length ? markedLas : allLas).map(laColumnShort);
+    const resolvedLas = useFullCurriculum
+      ? (allLas?.length ? allLas : markedLas)
+      : (markedLas.length ? markedLas : allLas);
+    const shortLas = resolvedLas.map(laColumnShort);
     return {
       laColumnGroups: null,
       laShort: shortLas,
-      learningAreas: markedLas.length ? markedLas : allLas
+      learningAreas: resolvedLas
     };
   }
 
@@ -3542,8 +3906,9 @@ ${styleBlock}
     const scores = joelMode && scoreCells?.length
       ? scoreCells.map((c) => c.value)
       : las.map((la) => {
-        const v = rowEntry.subject_scores?.[la];
-        return v != null && v !== "" && v !== "—" ? v : 0;
+        const v = pickSubjectScore(rowEntry.subject_scores || {}, comprehensiveCbcAliases(la));
+        if (v != null && v !== "" && v !== "—") return v;
+        return "—";
       });
     const posClass = gradeRank === 1 ? "pos-1" : gradeRank === 2 ? "pos-2" : gradeRank === 3 ? "pos-3" : "";
     const instRankEmoji = ["🥇1", "🥈2", "🥉3"];
@@ -3557,7 +3922,7 @@ ${styleBlock}
       adm: rowEntry.admission_number || "—",
       name: normalizePersonNameUpper(rowEntry.learner_name) || "—",
       photo: rowEntry.photo_url || rowEntry.photo || "",
-      gender: rowEntry.gender === "M" || rowEntry.gender === "F" ? rowEntry.gender : "—",
+      gender: normalizeGenderMF(rowEntry.gender),
       grade: gNum ? `Gr.${gNum}` : String(rowEntry.grade || "—"),
       stream: meritStreamAbbrev(rowEntry.stream || ""),
       scores,
@@ -3576,6 +3941,24 @@ ${styleBlock}
       remarks: incomplete ? "Incomplete record — ranking pending" : meritRemarksFromPct(pct),
       posClass
     };
+  }
+
+  function buildPerformancePerLevelForGrade(data, grade, isJoel) {
+    const gNum = gradeNumFromLabel(grade);
+    if (!gNum) return [];
+    const rows = (data.fullMeritByGrade || [])
+      .filter((s) => gradeNumFromLabel(s.grade) === gNum)
+      .flatMap((s) => s.rows || []);
+    if (!rows.length) return [];
+    const byGrade = { [grade]: rows.map((r) => ({
+      grade,
+      subject_scores: r.subjectScores || r.subject_scores || {},
+      percentage: r.pct,
+      mean: r.mean
+    })) };
+    const cards = buildPerformancePerLevelFromEntries(byGrade, isJoel);
+    if (!cards.length) return cards;
+    return cards.map((c) => ({ ...c, title: `${grade} — Performance Per Learning Area` }));
   }
 
   function buildPerformancePerLevelFromEntries(byGrade, isJoel) {
@@ -3916,14 +4299,41 @@ ${styleBlock}
 </tr></thead><tbody>${body}</tbody></table></div>`;
   }
 
+  function institutionUsesJoelMeritLayout(ctx, batch, entries) {
+    if (Number(ctx?.institution_id || batch?.institution_id || 0) === 3) return true;
+    const name = String(ctx?.institution_name || batch?.institution_name || "");
+    if (/joel\s*omino/i.test(name)) return true;
+    const code = String(ctx?.institution_code || ctx?.imis || batch?.institution_code || "");
+    if (/wanyama|043\/cs\/001|\d+\/cs\//i.test(`${name} ${code}`)) return true;
+    const sample = (entries || [])[0]?.subject_scores || (entries || [])[0]?.subjectScores || {};
+    return sample.GRM != null || sample.COMP != null || sample.LUG != null || sample.JUM != null;
+  }
+
+  function resolveEntryPctForBand8(e, isJoel, activeGroupsByGrade) {
+    let pct = e?.percentage ?? e?.mean ?? e?.total_pct ?? e?.overall_pct;
+    if (pct == null && e?.total != null && e?.max != null && Number(e.max) > 0) {
+      pct = (Number(e.total) / Number(e.max)) * 100;
+    }
+    if (pct == null && e?.marks != null && e?.max_marks != null && Number(e.max_marks) > 0) {
+      pct = (Number(e.marks) / Number(e.max_marks)) * 100;
+    }
+    if (isJoel && gradeNumFromLabel(e?.grade) >= 1) {
+      const computed = computeJoelMeritTotals(e.subject_scores || e.subjectScores || {}, e.grade, {
+        activeGroups: activeGroupsByGrade?.[e.grade] || joelColumnGroupsForGrade(e.grade)
+      });
+      if (typeof computed.pct === "number" && Number.isFinite(computed.pct)) pct = computed.pct;
+      else if (typeof computed.mean === "number" && Number.isFinite(computed.mean)) pct = computed.mean;
+    }
+    return Number(pct);
+  }
+
   function buildFromMeritListJson(ctx, batch, meritList, opts = {}) {
     const entries = meritList?.entries || [];
     if (!entries.length) return null;
 
     const isFinal = Boolean(opts.isFinal || meritList?.final);
     const allLas = meritList.learning_areas || [];
-    const isJoel = Number(ctx?.institution_id || batch?.institution_id || 0) === 3
-      || /joel\s*omino/i.test(String(ctx?.institution_name || ""));
+    const isJoel = institutionUsesJoelMeritLayout(ctx, batch, entries);
     const now = new Date();
     const byGradeRaw = {};
     entries.forEach((e) => {
@@ -4040,7 +4450,9 @@ ${styleBlock}
     const notRegisteredTotal = gradeStreamEnrollment.reduce((s, r) => s + Number(r.notRegistered || 0), 0);
 
     const totalSat = normalizedEntries.length;
-    const allPcts = normalizedEntries.filter(entryPctEligibleForMean).map((e) => Number(e.percentage ?? e.mean ?? 0));
+    const allPcts = normalizedEntries
+      .map((e) => resolveEntryPctForBand8(e, isJoel, activeGroupsByGrade))
+      .filter((n) => Number.isFinite(n));
     const assessedPcts = allPcts.slice();
     const allPoints = normalizedEntries
       .filter(entryPctEligibleForMean)
@@ -4091,6 +4503,7 @@ ${styleBlock}
     else if (!laStreamMeans.length) laStreamMeans = rebuiltLaStreamMeans;
 
     const performancePerLevel = buildPerformancePerLevelFromEntries(byGrade, isJoel);
+    const topBestPerLearningArea = buildTopBestPerLearningAreaFromByGrade(byGrade, isJoel);
     const streamComparison = buildStreamComparisonByGrade(byGrade);
     const laGradeStreamAnalysis = buildLaGradeStreamAnalysis(laStreamMeans, {
       isJoel,
@@ -4210,6 +4623,7 @@ ${styleBlock}
       laMeans,
       laStreamMeans,
       performancePerLevel,
+      topBestPerLearningArea,
       streamComparison,
       laGradeStreamAnalysis,
       gradeOverallMeans: gradeSummary.map((g) => g.mean),
@@ -4287,6 +4701,17 @@ ${styleBlock}
   }
 
   function buildFromWorkflowContext(ctx, batch, meritList, apiReport, opts = {}) {
+    const serverReportReady = Boolean(
+      apiReport
+      && !apiReport.error
+      && (
+        apiReport.source === "snapshot"
+        || apiReport.source === "database"
+        || apiReport.source === "marks_sync"
+        || (Array.isArray(apiReport.meritByGrade) && apiReport.meritByGrade.length)
+      )
+    );
+    if (serverReportReady) return normalizeMeritReportForDisplay(apiReport, { ctx, batch, meritList, ...opts, skipMeritListRebuild: true });
     if (meritList?.entries?.length) {
       const built = buildFromMeritListJson(ctx, batch, meritList, meritListReportBuildOpts(meritList, opts));
       if (built) {
@@ -4606,9 +5031,14 @@ ${styleBlock}
         }))
       },
       reportTitle: filterLabel
-        ? `${data.reportTitle || "Institution Assessment Merit List"} — ${filterLabel}`
+        ? meritListKindTitle(Boolean(data.isFinal), filterLabel)
         : data.reportTitle,
-      performancePerLevel: (data._filteredGrade || data._filteredStream) ? [] : data.performancePerLevel
+      performancePerLevel: data._filteredGrade
+        ? buildPerformancePerLevelForGrade(data, data._filteredGrade, Boolean(data.institution?.isJoel))
+        : ((data._filteredGrade || data._filteredStream) ? [] : data.performancePerLevel),
+      topBestPerLearningArea: data._filteredGrade
+        ? buildTopBestPerLearningAreaForGrade(data, data._filteredGrade, Boolean(data.institution?.isJoel))
+        : ((data._filteredGrade || data._filteredStream) ? [] : data.topBestPerLearningArea)
     };
     return rebuildTopPerformersFromFullSections(statsOut);
   }
@@ -4682,16 +5112,28 @@ ${styleBlock}
     let imisCode = pickDisplayText(inst.imis, inst.nemis, portalCtx.nemis_code, portalCtx.institution_nemis, currentUser.nemis_code) || "—";
     let instMotto = pickDisplayText(inst.motto);
     let logoUrl = inst.logoUrl || "";
-    const isJoel = Boolean(inst.isJoel || /joel\s*omino/i.test(instName));
+    const isJoel = Boolean(
+      inst.isJoel
+      || /joel\s*omino/i.test(instName)
+      || /042\/cs\/001/i.test(String(inst.imis || imisCode || inst.institution_code || portalCtx.institution_code || currentUser.institution_code || ""))
+    );
+    const isWanyama = /wanyama/i.test(instName) || /043\/cs\/001/i.test(String(inst.imis || imisCode));
     if (isJoel) {
       instMotto = "Aspire For Excellence";
       instAddress = "P.O. Box 4286-40100, Kisumu";
-      instPhone = "0724553402";
-      instEmail = "joelominopri06@yahoo.com";
+      instPhone = JOEL_OMINO_PHONE;
+      instEmail = JOEL_OMINO_EMAILS;
       imisCode = "042/CS/001";
       logoUrl = logoUrl || "/images/joel-omino-logo.png";
+    } else if (isWanyama) {
+      instMotto = instMotto || "Strive to Excel";
+      instAddress = instAddress !== "—" ? instAddress : "P. O. BOX 243-40305; MBITA";
+      instPhone = instPhone !== "—" ? instPhone : "0720739573 / 0143441781";
+      instEmail = instEmail !== "—" ? instEmail : "wanyamaprimary@gmail.com / wanyamajuniorschool@gmail.com";
+      imisCode = imisCode !== "—" ? imisCode : "043/CS/001";
+      logoUrl = logoUrl || "/images/wanyama-school-logo.png";
     }
-    return { name: instName, address: instAddress, phone: instPhone, email: instEmail, imis: imisCode, motto: instMotto, logoUrl, isJoel };
+    return { name: instName, address: instAddress, phone: instPhone, email: instEmail, imis: imisCode, motto: instMotto, logoUrl, isJoel, usesStreams: isJoel ? true : undefined };
   }
 
   function buildLetterheadDocumentHtml(opts = {}) {
@@ -4738,8 +5180,753 @@ ${styleBlock}
     return downloadPdfClient(html, `${filename}.pdf`, {});
   }
 
+  function zonalPickScore(subjectScores, aliases) {
+    for (const key of aliases) {
+      const v = subjectScores?.[key];
+      if (v != null && v !== "" && v !== "—") {
+        if (String(v).toUpperCase() === "X" || String(v).toUpperCase() === "Y") return String(v).toUpperCase();
+        const n = Number(v);
+        if (Number.isFinite(n)) return zonalCapMark(n);
+      }
+    }
+    return "—";
+  }
+
+  function zonalCapMark(v) {
+    const n = Number(v);
+    if (!Number.isFinite(n)) return v;
+    return Math.min(99, Math.max(0, Math.round(n)));
+  }
+
+  function zonalCompositeTotal(pp1, pp2, storedTot) {
+    const a = Number(pp1);
+    const b = Number(pp2);
+    if (Number.isFinite(a) && Number.isFinite(b)) {
+      return Math.min(99, Math.round(a + b));
+    }
+    const stored = Number(storedTot);
+    if (Number.isFinite(stored)) return Math.min(100, Math.round(stored));
+    return "—";
+  }
+
+  function zonalNumeric(v) {
+    if (v == null || v === "" || v === "—") return null;
+    if (String(v).toUpperCase() === "X" || String(v).toUpperCase() === "Y") return null;
+    const n = Number(v);
+    return Number.isFinite(n) ? Math.round(n) : null;
+  }
+
+  function zonalGrandTotal(parts) {
+    let sum = 0;
+    let any = false;
+    for (const p of parts) {
+      const n = zonalNumeric(p);
+      if (n != null) { sum += n; any = true; }
+    }
+    return any ? sum : null;
+  }
+
+  function zonalBlankScore(v) {
+    return v == null || v === "" || v === "—";
+  }
+
+  function applyZonalScoreFill(scores, fill) {
+    const out = { ...scores };
+    if (fill) {
+      ["eng1", "eng2", "kis1", "kis2", "is1", "is2", "maths", "sst", "cre", "agric", "ca", "pt"].forEach((k) => {
+        if (zonalBlankScore(out[k]) && fill[k] != null && fill[k] !== "—") out[k] = fill[k];
+      });
+    }
+    return recomputeZonalCompositeTotals(out);
+  }
+
+  function recomputeZonalCompositeTotals(scores) {
+    const out = { ...scores };
+    if (!zonalBlankScore(out.eng1) && !zonalBlankScore(out.eng2)) {
+      out.engTot = zonalCompositeTotal(out.eng1, out.eng2, null);
+    }
+    if (!zonalBlankScore(out.kis1) && !zonalBlankScore(out.kis2)) {
+      out.kisTot = zonalCompositeTotal(out.kis1, out.kis2, null);
+    }
+    if (!zonalBlankScore(out.is1) && !zonalBlankScore(out.is2)) {
+      out.isTot = zonalCompositeTotal(out.is1, out.is2, null);
+    } else if (zonalBlankScore(out.is1) && zonalBlankScore(out.is2) && !zonalBlankScore(out.isTot)) {
+      /* keep stored IS total when PP missing */
+    } else if (!zonalBlankScore(out.isTot) && (zonalBlankScore(out.is1) || zonalBlankScore(out.is2))) {
+      /* total without PP — leave PP blank */
+    }
+    const computedTotal = zonalGrandTotal([out.engTot, out.kisTot, out.maths, out.isTot, out.sst, out.cre, out.agric, out.ca, out.pt]);
+    if (computedTotal != null) out.total = computedTotal;
+    return out;
+  }
+
+  function zonalPdfFillForRow(r, pdfAuthority) {
+    const name = normRegName(r.name || r.learner_name || "");
+    const alias = G9_ZONAL_PDF_NAME_ALIASES[name];
+    const auth = pdfAuthority?.byName?.[name] || (alias ? pdfAuthority?.byName?.[alias] : null);
+    if (!auth?.marks) return null;
+    const m = auth.marks;
+    return {
+      eng1: m.eng1, eng2: m.eng2, engTot: m.engTot,
+      kis1: m.kis1, kis2: m.kis2, kisTot: m.kisTot,
+      maths: m.maths, is1: m.is1, is2: m.is2, isTot: m.isTot,
+      sst: m.sst, cre: m.cre, agric: m.agric, ca: m.ca, pt: m.pt,
+      total: m.total
+    };
+  }
+
+  function zonalRowScores(r, opts = {}) {
+    const ss = r.subjectScores || r.subject_scores || {};
+    const eng1 = zonalPickScore(ss, ["English Grammar", "English PP1", "English Paper 1", "ENG PP1", "GRM"]);
+    const eng2 = zonalPickScore(ss, ["English Composition", "English PP2", "English Paper 2", "ENG PP2", "COMP"]);
+    const engStored = zonalPickScore(ss, ["English Literature", "English Total", "English"]);
+    const engTot = zonalCompositeTotal(eng1, eng2, engStored);
+    const kis1 = zonalPickScore(ss, ["Kiswahili Lugha", "Kiswahili PP1", "Kiswahili Paper 1", "KISW PP1", "LUG"]);
+    const kis2 = zonalPickScore(ss, ["Kiswahili Insha", "Kiswahili PP2", "Kiswahili Paper 2", "KISW PP2", "INS"]);
+    const kisStored = zonalPickScore(ss, ["Kiswahili Jumla", "Kiswahili Total", "Kiswahili"]);
+    const kisTot = zonalCompositeTotal(kis1, kis2, kisStored);
+    const maths = zonalPickScore(ss, ["Mathematics", "MATHS"]);
+    const is1 = zonalPickScore(ss, ["Integrated Science Paper 1", "Integrated Science PP1", "INT/SCIE PP1"]);
+    const is2 = zonalPickScore(ss, ["Integrated Science Paper 2", "Integrated Science PP2", "INT/SCIE PP2"]);
+    const isStored = zonalPickScore(ss, ["Integrated Science", "Integrated Science Total"]);
+    const isTot = zonalCompositeTotal(is1, is2, isStored);
+    const sst = zonalPickScore(ss, ["Social Studies", "SST"]);
+    const cre = zonalPickScore(ss, ["Religious Education", "CRE", "Christian Religious Education", "Christian Religious Education Activities"]);
+    const agric = zonalPickScore(ss, ["Agriculture and Nutrition", "AGRIC", "Agriculture"]);
+    const ca = zonalPickScore(ss, ["Creative Arts and Sports", "Creative Arts", "C.A'S", "C/A"]);
+    const pt = zonalPickScore(ss, ["Pre-Technical Studies", "PRE-TEC", "Pre-Technical"]);
+    const computedTotal = zonalGrandTotal([engTot, kisTot, maths, isTot, sst, cre, agric, ca, pt]);
+    const storedTotal = zonalNumeric(r.total);
+    const total = computedTotal != null ? computedTotal : storedTotal;
+    const base = { eng1, eng2, engTot, kis1, kis2, kisTot, maths, is1, is2, isTot, sst, cre, agric, ca, pt, total };
+    const pdfFill = zonalPdfFillForRow(r, opts.pdfAuthority);
+    if (pdfFill) {
+      const ppOnly = {
+        eng1: pdfFill.eng1, eng2: pdfFill.eng2,
+        kis1: pdfFill.kis1, kis2: pdfFill.kis2,
+        is1: pdfFill.is1, is2: pdfFill.is2,
+        maths: pdfFill.maths, sst: pdfFill.sst, cre: pdfFill.cre,
+        agric: pdfFill.agric, ca: pdfFill.ca, pt: pdfFill.pt
+      };
+      return applyZonalScoreFill(base, ppOnly);
+    }
+    return recomputeZonalCompositeTotals(base);
+  }
+
+  function zonalSortRows(rows, scoreOpts = {}) {
+    return rows.slice().sort((a, b) => {
+      const sa = zonalRowScores(a, scoreOpts);
+      const sb = zonalRowScores(b, scoreOpts);
+      const ta = sa.total;
+      const tb = sb.total;
+      if (ta != null && tb != null && tb !== ta) return tb - ta;
+      if (tb != null && ta == null) return -1;
+      if (ta != null && tb == null) return 1;
+      return String(a.name || "").localeCompare(String(b.name || ""));
+    });
+  }
+
+  const ZONAL_SCRIPT_CSS = `
+    .zonal-script-table td.zonal-la-total,.zonal-script-table th.zonal-la-total-h{font-weight:800;color:#0c4a6e;background:#e0f2fe!important;}
+    .zonal-script-table td.zonal-grand-total,.zonal-script-table th.zonal-grand-total-h{font-weight:900!important;color:#7c2d12!important;background:#ffedd5!important;font-size:11px!important;}
+    .zonal-script-table tr.zonal-row-sparse td{color:#94a3b8;}
+    .zonal-meta-center{text-align:center!important;margin:12px auto 8px!important;font-size:12px!important;color:#334!important;line-height:1.5!important;}
+    .zonal-meta-center strong{color:#0c4a6e;}
+    .zonal-batch-title{font-weight:900!important;font-size:13px!important;color:#0c4a6e!important;text-transform:uppercase!important;letter-spacing:.03em!important;margin:4px 0 8px!important;text-align:center!important;}
+    .zonal-sig-row{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:20px 0 8px;padding:0 12px;}
+    .zonal-sig-cell{flex:1;min-width:0;text-align:left;}
+    .zonal-sig-cell.zonal-sig-center{text-align:center;}
+    .zonal-sig-cell.zonal-sig-right{text-align:right;}
+    .zonal-sig-line{border-top:1px solid #123;height:0;margin:28px 0 4px;}
+    .zonal-sig-name{font-weight:700;font-size:11px;color:#0d1b2e;text-transform:uppercase;}
+    .zonal-sig-role{font-size:10px;color:#64748b;margin-top:2px;}
+    .zonal-page-num{text-align:center;font-size:11px;color:#64748b;margin:8px 0 0;font-weight:600;}
+    .zonal-page-break{page-break-after:always;break-after:page;}
+    .zonal-script-page{position:relative;min-height:auto;}
+    .letterhead .lh-doc-title .title-main{font-weight:900!important;text-transform:uppercase!important;letter-spacing:.04em;}
+    .letterhead .lh-doc-sub.zonal-subtitle-bold{font-weight:900!important;color:#0c4a6e!important;text-transform:uppercase!important;text-shadow:none!important;font-size:12px!important;}
+    .letterhead .lh-contacts .zonal-email-lower{text-transform:lowercase;}
+    .imis-doc-body .zonal-script-table thead th{font-size:8.5px;line-height:1.15;padding:4px 3px;white-space:nowrap;}
+    .imis-doc-body .zonal-script-table tbody td{font-size:10px;padding:3px 4px;text-align:center;}
+    .imis-doc-body .zonal-script-table tbody td:nth-child(2){text-align:left;font-weight:600;}
+    .iml-page .lh-logo img{max-height:72px;width:auto;object-fit:contain;display:block;}
+    .iml-page .lh-motto{white-space:normal;text-align:center;line-height:1.3;}
+    @media print{
+      .zonal-page-break{page-break-after:always;}
+      .iml-page .letterhead{page-break-inside:avoid;background:#fff!important;color:#000!important;border-bottom:2px solid #000!important;}
+      .iml-page .lh-logo img{max-height:64px!important;}
+      .iml-page .lh-motto,.iml-page .lh-contacts{color:#333!important;}
+      .iml-page .lh-doc-title .title-main{color:#000!important;}
+      .zonal-script-table td.zonal-grand-total,.zonal-script-table th.zonal-grand-total-h{color:#7c2d12!important;background:#ffedd5!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    }
+    .zonal-la-analysis-wrap{margin:12px 0 16px;padding:14px 16px;background:linear-gradient(180deg,#f8fafc 0%,#fff 100%);border:1px solid #cbd5e1;border-radius:10px;}
+    .zonal-la-analysis-title{margin:0 0 8px;font-size:14px;font-weight:800;color:#0c4a6e;}
+    .zonal-la-analysis-overall{margin:0 0 12px;font-size:12px;color:#334155;}
+    .zonal-la-analysis-grid{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch;}
+    .zonal-la-analysis-card{flex:1 1 0;min-width:92px;max-width:140px;padding:10px 8px;border-radius:8px;border:1px solid #e2e8f0;background:#fff;text-align:center;box-shadow:0 1px 2px rgba(15,23,42,.06);}
+    .zonal-la-analysis-code{font-size:10px;font-weight:800;color:#64748b;letter-spacing:.04em;}
+    .zonal-la-analysis-label{font-size:9px;color:#475569;line-height:1.2;min-height:22px;margin:2px 0 6px;}
+    .zonal-la-analysis-mean{font-size:18px;font-weight:900;color:#0c4a6e;line-height:1.1;}
+    .zonal-la-analysis-band{margin:4px 0 2px;}
+    .zonal-la-analysis-band .grade-badge{font-size:10px;padding:2px 6px;}
+    .zonal-la-analysis-n{font-size:9px;color:#94a3b8;}
+    .zonal-la-band-EE .zonal-la-analysis-mean{color:#065f46;}
+    .zonal-la-band-ME .zonal-la-analysis-mean{color:#1d4ed8;}
+    .zonal-la-band-AE .zonal-la-analysis-mean{color:#b45309;}
+    .zonal-la-band-BE .zonal-la-analysis-mean{color:#b91c1c;}
+  `;
+
+  /** Nine zonal grand-total learning areas (grade mean, all streams). */
+  const ZONAL_NINE_LAS = [
+    { key: "engTot", label: "English", code: "ENG" },
+    { key: "kisTot", label: "Kiswahili", code: "KIS" },
+    { key: "maths", label: "Mathematics", code: "MAT" },
+    { key: "isTot", label: "Integrated Science", code: "INT" },
+    { key: "sst", label: "Social Studies", code: "SST" },
+    { key: "cre", label: "CRE", code: "CRE" },
+    { key: "agric", label: "Agriculture", code: "AGR" },
+    { key: "ca", label: "Creative Arts", code: "CA" },
+    { key: "pt", label: "Pre-Technical", code: "PT" }
+  ];
+
+  function computeZonalGradeLaAnalysis(rows, scoreOpts = {}) {
+    const list = Array.isArray(rows) ? rows : [];
+    const las = ZONAL_NINE_LAS.map((la) => {
+      const vals = [];
+      list.forEach((r) => {
+        const s = zonalRowScores(r, scoreOpts);
+        const v = zonalNumeric(s[la.key]);
+        if (v != null) vals.push(v);
+      });
+      const mean = vals.length
+        ? Math.round((vals.reduce((a, b) => a + b, 0) / vals.length) * 10) / 10
+        : null;
+      return {
+        ...la,
+        mean,
+        band: mean != null ? band8FromScore(mean) : "—",
+        n: vals.length
+      };
+    });
+    const gradeMeanPcts = [];
+    list.forEach((r) => {
+      const t = zonalNumeric(zonalRowScores(r, scoreOpts).total);
+      if (t != null) gradeMeanPcts.push(t);
+    });
+    const gradeMean = gradeMeanPcts.length
+      ? Math.round((gradeMeanPcts.reduce((a, b) => a + b, 0) / gradeMeanPcts.length) * 10) / 10
+      : null;
+    return {
+      las,
+      gradeMean,
+      gradeBand: gradeMean != null ? band8FromScore(gradeMean) : "—",
+      learners: list.length,
+      assessed: gradeMeanPcts.length
+    };
+  }
+
+  function ensureZonalLaAnalysisCss() {
+    if (typeof document === "undefined") return;
+    if (document.getElementById("zonal-la-analysis-css")) return;
+    const st = document.createElement("style");
+    st.id = "zonal-la-analysis-css";
+    st.textContent = ZONAL_SCRIPT_CSS;
+    document.head.appendChild(st);
+  }
+
+  function renderZonalGradeLaAnalysisHtml(analysis, gradeLabel) {
+    ensureZonalLaAnalysisCss();
+    if (!analysis?.las?.length) {
+      return "<p class=\"small-note\">Select a grade — learning-area means load from live moderation marks (all streams combined).</p>";
+    }
+    const cards = analysis.las.map((la) => {
+      const meanTxt = la.mean != null ? `${la.mean}%` : "—";
+      const bandFamily = la.band && la.band !== "—" ? la.band.slice(0, 2) : "";
+      const bandCls = bandFamily ? ` zonal-la-band-${bandFamily}` : "";
+      return `<div class="zonal-la-analysis-card${bandCls}">
+        <div class="zonal-la-analysis-code">${esc(la.code)}</div>
+        <div class="zonal-la-analysis-label">${esc(la.label)}</div>
+        <div class="zonal-la-analysis-mean">${esc(meanTxt)}</div>
+        <div class="zonal-la-analysis-band">${bandBadge(null, la.band)}</div>
+        <div class="zonal-la-analysis-n">n=${la.n}</div>
+      </div>`;
+    }).join("");
+    const gm = analysis.gradeMean != null ? `${analysis.gradeMean}%` : "—";
+    return `<div class="zonal-la-analysis-wrap">
+      <h4 class="zonal-la-analysis-title"><i class="fa fa-chart-bar"></i> ${esc(gradeLabel || "Grade")} — mean by learning area <span class="small-note">(all streams · linked to moderation)</span></h4>
+      <div class="zonal-la-analysis-overall">Overall grade mean: <strong>${esc(gm)}</strong> ${bandBadge(null, analysis.gradeBand)} · ${analysis.assessed}/${analysis.learners} learners with totals</div>
+      <div class="zonal-la-analysis-grid">${cards}</div>
+    </div>`;
+  }
+
+  let g9MasterRegisterCache = null;
+  let g9MasterRegisterPromise = null;
+  let g9ZonalPdfAuthorityCache = null;
+  let g9ZonalPdfAuthorityPromise = null;
+
+  function normRegName(n) {
+    return String(n || "").toUpperCase().replace(/[^A-Z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+  }
+
+  function loadG9ZonalPdfAuthority() {
+    if (g9ZonalPdfAuthorityCache) return Promise.resolve(g9ZonalPdfAuthorityCache);
+    if (g9ZonalPdfAuthorityPromise) return g9ZonalPdfAuthorityPromise;
+    g9ZonalPdfAuthorityPromise = fetchJsonWithTimeout(`/data/g9-zonal-pdf-authority.json?v=${REV}`, 8000)
+      .then((data) => {
+        g9ZonalPdfAuthorityCache = data || null;
+        return g9ZonalPdfAuthorityCache;
+      });
+    return g9ZonalPdfAuthorityPromise;
+  }
+
+  function loadG9MasterRegister() {
+    if (g9MasterRegisterCache) return Promise.resolve(g9MasterRegisterCache);
+    if (g9MasterRegisterPromise) return g9MasterRegisterPromise;
+    g9MasterRegisterPromise = fetchJsonWithTimeout(`/data/g9-master-register-authority.json?v=${REV}`, 8000)
+      .then((data) => {
+        g9MasterRegisterCache = data || null;
+        return g9MasterRegisterCache;
+      });
+    return g9MasterRegisterPromise;
+  }
+
+  function buildRegisterLookup(reg) {
+    const byStreamNorm = {};
+    const canonicalByNorm = {};
+    if (!reg?.streams) return { byStreamNorm, canonicalByNorm };
+    Object.entries(reg.streams).forEach(([stream, entries]) => {
+      byStreamNorm[stream] = new Set();
+      (entries || []).forEach((e) => {
+        const n = normRegName(e.name);
+        byStreamNorm[stream].add(n);
+        canonicalByNorm[`${stream}|${n}`] = e.name;
+      });
+    });
+    return { byStreamNorm, canonicalByNorm };
+  }
+
+  function normalizeMeritStreamLabel(s) {
+    const t = String(s || "").trim();
+    if (!t || /^all$|^—$|^-$/i.test(t)) return "";
+    const map = { B: "Blue", O: "Orange", V: "Violet", Y: "Yellow" };
+    if (t.length === 1 && map[t.toUpperCase()]) return map[t.toUpperCase()];
+    const lower = t.toLowerCase();
+    if (/^blue$/i.test(lower)) return "Blue";
+    if (/^orange$/i.test(lower)) return "Orange";
+    if (/^violet$/i.test(lower)) return "Violet";
+    if (/^yellow$/i.test(lower)) return "Yellow";
+    return t;
+  }
+
+  function zonalBatchDisplayNumber(batch = {}, opts = {}) {
+    if (opts.batchDisplayCode) return String(opts.batchDisplayCode);
+    const bj = batch.batch_json || {};
+    if (bj.institution_batch_code) return String(bj.institution_batch_code);
+    const bn = String(batch.batch_number || batch.exam_session || "").trim();
+    if (/^042\/CS\/001-[A-Z]{1,3}-/i.test(bn)) return bn;
+    const compact = bn.replace(/^.*\//, "").replace(/^042\/CS\/001-/, "");
+    if (/ET-SEL-001/i.test(compact) || /ET-SEL-001/i.test(bn)) {
+      return `042/CS/001-A-${compact.includes("ET-SEL") ? compact : "26-27-02-ET-SEL-001"}`;
+    }
+    return bn || "—";
+  }
+
+  function nameMatchScore(a, b) {
+    const ta = normRegName(a).split(/\s+/).filter(Boolean);
+    const tb = normRegName(b).split(/\s+/).filter(Boolean);
+    if (!ta.length || !tb.length) return 0;
+    if (normRegName(a) === normRegName(b)) return 1;
+    const set = new Set(ta);
+    let shared = 0;
+    tb.forEach((t) => { if (set.has(t)) shared += 1; });
+    let score = shared / Math.max(ta.length, tb.length);
+    if (ta[ta.length - 1] === tb[tb.length - 1]) score += 0.1;
+    if (ta[0] === tb[0]) score += 0.08;
+    return Math.min(1, score);
+  }
+
+  function meritRowKey(row) {
+    const id = row?.learner_id ?? row?.id;
+    if (id != null && String(id).trim()) return `id:${id}`;
+    const stream = normalizeMeritStreamLabel(row?.stream || row?.enrollment_stream || "");
+    return `n:${String(stream).toLowerCase()}|${normRegName(row?.name)}`;
+  }
+
+  function dedupeMeritRowsForZonal(rows) {
+    const best = new Map();
+    for (const row of rows || []) {
+      const key = meritRowKey(row);
+      const prev = best.get(key);
+      if (!prev) {
+        best.set(key, row);
+        continue;
+      }
+      const a = zonalNumeric(zonalRowScores(prev).total) ?? -1;
+      const b = zonalNumeric(zonalRowScores(row).total) ?? -1;
+      if (b > a) best.set(key, row);
+    }
+    return [...best.values()];
+  }
+
+  function indexMeritRowsForRegister(rows) {
+    const byStreamName = new Map();
+    const byName = new Map();
+    const byId = new Map();
+    for (const row of dedupeMeritRowsForZonal(rows)) {
+      const stream = normalizeMeritStreamLabel(row.stream || row.enrollment_stream || "");
+      const n = normRegName(row.name);
+      if (!n) continue;
+      if (stream) byStreamName.set(`${stream.toLowerCase()}|${n}`, row);
+      if (!byName.has(n)) byName.set(n, row);
+      const id = row.learner_id ?? row.id;
+      if (id != null) byId.set(String(id), row);
+    }
+    return { byStreamName, byName, byId };
+  }
+
+  function findMeritRowForRegisterEntry(entry, index, stream, usedMerit) {
+    const n = normRegName(entry.name);
+    const tryRow = (row) => {
+      if (!row) return null;
+      const key = meritRowKey(row);
+      if (usedMerit.has(key)) return null;
+      return row;
+    };
+    let row = tryRow(index.byStreamName.get(`${String(stream).toLowerCase()}|${n}`));
+    if (row) return row;
+    row = tryRow(index.byName.get(n));
+    if (row) {
+      const candStream = normalizeMeritStreamLabel(row.stream);
+      if (candStream && candStream.toLowerCase() !== String(stream).toLowerCase()) row = null;
+    }
+    if (row) return row;
+    let best = null;
+    let bestScore = 0;
+    for (const [, candidate] of index.byStreamName) {
+      const key = meritRowKey(candidate);
+      if (usedMerit.has(key)) continue;
+      const score = nameMatchScore(entry.name, candidate.name);
+      const candStream = normalizeMeritStreamLabel(candidate.stream);
+      if (candStream && candStream.toLowerCase() !== String(stream).toLowerCase()) continue;
+      if (score > bestScore && score >= 0.92) {
+        bestScore = score;
+        best = candidate;
+      }
+    }
+    return best;
+  }
+
+  function filterZonalRowsByMasterRegister(rows, reg, streamFilter) {
+    if (!reg?.streams) return dedupeMeritRowsForZonal(rows || []);
+    const streams = streamFilter && streamFilter !== "All"
+      ? [normalizeMeritStreamLabel(streamFilter)]
+      : ["Blue", "Orange", "Violet", "Yellow"];
+    const index = indexMeritRowsForRegister(rows);
+    const out = [];
+    const seen = new Set();
+    const usedMerit = new Set();
+    for (const stream of streams) {
+      for (const entry of reg.streams[stream] || []) {
+        if (entry.status && String(entry.status).toLowerCase() !== "active") continue;
+        const key = `${stream}|${normRegName(entry.name)}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        const row = findMeritRowForRegisterEntry(entry, index, stream, usedMerit);
+        if (row) {
+          usedMerit.add(meritRowKey(row));
+          out.push({
+            ...row,
+            name: entry.name,
+            stream: normalizeMeritStreamLabel(row.stream) || stream,
+            lin: entry.lin,
+            bc: entry.bc
+          });
+        } else {
+          out.push({
+            name: entry.name,
+            stream,
+            lin: entry.lin,
+            bc: entry.bc,
+            subjectScores: {},
+            subject_scores: {},
+            _registerOnly: true
+          });
+        }
+      }
+    }
+    return out;
+  }
+
+  async function buildZonalAssessmentScriptHtmlAsync(reportData, opts = {}) {
+    const [reg, pdfAuth, css] = await Promise.all([
+      opts.masterRegister || loadG9MasterRegister().catch(() => null),
+      opts.pdfAuthority !== undefined ? Promise.resolve(opts.pdfAuthority) : loadG9ZonalPdfAuthority().catch(() => null),
+      loadMeritExportCss().catch(() => "")
+    ]);
+    return buildZonalAssessmentScriptHtml(reportData, {
+      ...opts,
+      masterRegister: reg,
+      pdfAuthority: pdfAuth,
+      inlineCss: `${css || ""}${ZONAL_SCRIPT_CSS}`
+    });
+  }
+
+  function resolveJoelZonalSignatures(opts = {}) {
+    const portalCtx = (typeof window !== "undefined" ? (window.portalContext || {}) : {});
+    const principal = pickDisplayText(
+      opts.principalName,
+      portalCtx.principal_name,
+      portalCtx.hoi_name,
+      "Mrs. Veronica Otieno"
+    );
+    const dos = pickDisplayText(
+      opts.dosName,
+      portalCtx.dos_name,
+      portalCtx.director_of_studies_name,
+      "Mr. Seth Olila"
+    );
+    const deputy = pickDisplayText(opts.deputyName, "Mr. Frederick Okello");
+    return { principal, dos, deputy };
+  }
+
+  function buildZonalTableHeadHtml() {
+    return `<tr><th>No.</th><th>Name</th><th>Gender (B/G)</th><th>Eng PP1</th><th>Eng PP2</th><th class="zonal-la-total-h">Total %</th><th>Kisw PP1</th><th>Kisw PP2</th><th class="zonal-la-total-h">Total %</th><th>Maths</th><th>INT PP1</th><th>INT PP2</th><th class="zonal-la-total-h">Total %</th><th>SST</th><th>CRE</th><th>Agric</th><th>C.A's</th><th>Pre-Tec</th><th class="zonal-grand-total-h">Total</th></tr>`;
+  }
+
+  function buildZonalTableBodyRows(rows, scoreOpts, genderMap, startNo = 0) {
+    return rows.map((r, i) => {
+      const s = zonalRowScores(r, scoreOpts);
+      const sparse = s.total == null;
+      const rowCls = sparse ? ' class="zonal-row-sparse"' : "";
+      return `<tr${rowCls}>
+        <td>${startNo + i + 1}</td><td style="text-align:left;">${esc(normalizePersonNameUpper(r.name))}</td><td>${esc(zonalRowGender(r, genderMap, G9_GENDER_AUTHORITY))}</td>
+        <td>${esc(s.eng1)}</td><td>${esc(s.eng2)}</td><td class="zonal-la-total">${esc(s.engTot)}</td>
+        <td>${esc(s.kis1)}</td><td>${esc(s.kis2)}</td><td class="zonal-la-total">${esc(s.kisTot)}</td>
+        <td>${esc(s.maths)}</td><td>${esc(s.is1)}</td><td>${esc(s.is2)}</td><td class="zonal-la-total">${esc(s.isTot)}</td>
+        <td>${esc(s.sst)}</td><td>${esc(s.cre)}</td><td>${esc(s.agric)}</td><td>${esc(s.ca)}</td><td>${esc(s.pt)}</td>
+        <td class="zonal-grand-total"><strong>${esc(s.total != null ? s.total : "—")}</strong></td>
+      </tr>`;
+    }).join("");
+  }
+
+  function buildZonalSignatureFooter(sigs) {
+    return `<div class="zonal-sig-row">
+      <div class="zonal-sig-cell"><div class="zonal-sig-line"></div><div class="zonal-sig-name">${esc(normalizePersonNameUpper(sigs.principal))}</div><div class="zonal-sig-role">Principal / HOI</div></div>
+      <div class="zonal-sig-cell zonal-sig-center"><div class="zonal-sig-line"></div><div class="zonal-sig-name">${esc(normalizePersonNameUpper(sigs.dos))}</div><div class="zonal-sig-role">Director of Studies</div></div>
+      <div class="zonal-sig-cell zonal-sig-right"><div class="zonal-sig-line"></div><div class="zonal-sig-name">${esc(normalizePersonNameUpper(sigs.deputy))}</div><div class="zonal-sig-role">Deputy Principal</div></div>
+    </div>`;
+  }
+
+  function buildJoelZonalLetterheadHtml(inst, title, batchTitle) {
+    const emailHtml = `<span class="zonal-email-lower">✉ ${esc(JOEL_OMINO_EMAIL_ZONAL)}</span>`;
+    return `<div class="letterhead">
+  ${logoHtml(inst)}
+  <div class="lh-center">
+    <div class="lh-school">${esc(inst.name)}</div>
+    ${inst.motto ? `<div class="lh-motto">"${esc(inst.motto)}"</div>` : ""}
+    <div class="lh-contacts"><span>📍 ${esc(inst.address)}</span><span>📞 ${esc(inst.phone)}</span>${emailHtml}<span>IMIS: ${esc(inst.imis)}</span></div>
+    <div class="lh-doc-title"><div class="title-main">${esc(title)}</div><div class="lh-doc-sub zonal-subtitle-bold">${esc(batchTitle)}</div></div>
+  </div>
+</div>`;
+  }
+
+  function buildJoelZonalScriptDocumentHtml(opts) {
+    const inst = resolveLetterheadInstitution(opts);
+    inst.email = JOEL_OMINO_EMAIL_ZONAL;
+    const title = String(opts.title || "ZONAL ASSESSMENT SCRIPT");
+    const batchTitle = String(opts.batchTitle || opts.subtitle || "");
+    const rows = opts.rows || [];
+    const scoreOpts = opts.scoreOpts || {};
+    const genderMap = opts.genderMap || {};
+    const sigs = resolveJoelZonalSignatures(opts);
+    const batchNo = opts.batchNo || "—";
+    const sessionLabel = opts.sessionLabel || "End Term Summative";
+    const gradeMean = opts.gradeMean ?? 0;
+    const inlineCss = typeof opts.inlineCss === "string" ? opts.inlineCss : "";
+    const perPage = ZONAL_ROWS_PER_PAGE;
+    const totalPages = Math.max(1, Math.ceil(rows.length / perPage));
+    const metaBlock = `<div class="zonal-meta-center"><strong>Batch:</strong> ${esc(batchNo)} · <strong>Session:</strong> ${esc(sessionLabel)}<br><strong>Grade mean:</strong> ${gradeMean}% · <strong>Learners:</strong> ${rows.length}</div>`;
+    const pages = [];
+    for (let p = 0; p < totalPages; p += 1) {
+      const slice = rows.slice(p * perPage, (p + 1) * perPage);
+      const isFirst = p === 0;
+      const isLast = p === totalPages - 1;
+      const head = isFirst ? buildJoelZonalLetterheadHtml(inst, title, batchTitle) : `<div class="zonal-batch-title">${esc(batchTitle)}</div>`;
+      const table = `<table class="iml-merit-table zonal-script-table"><thead>${buildZonalTableHeadHtml()}</thead><tbody>${buildZonalTableBodyRows(slice, scoreOpts, genderMap, p * perPage)}</tbody></table>`;
+      const footer = isLast ? `${metaBlock}${buildZonalSignatureFooter(sigs)}` : "";
+      const pageNum = `<div class="zonal-page-num">${p + 1} / ${totalPages}</div>`;
+      const breakCls = isLast ? "" : " zonal-page-break";
+      pages.push(`<div class="iml-page imis-doc-page zonal-script-page${breakCls}"><div class="page">${head}<div class="imis-doc-body">${table}${footer}${pageNum}</div></div></div>`);
+    }
+    const docCss = `@page{size:landscape;margin:8mm 8mm 10mm 8mm}`
+      + `.imis-doc-body{padding:14px 20px 10px;font-family:'Inter',Segoe UI,sans-serif;color:#0d1b2e}`;
+    const styleBlock = inlineCss ? `<style>${inlineCss}</style>` : `<link rel="stylesheet" href="${CSS_HREF}?v=${REV}">`;
+    return `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>${esc(title)}</title>${styleBlock}<style>${docCss}</style></head><body>${pages.join("")}</body></html>`;
+  }
+
+  function buildZonalAssessmentScriptHtml(reportData, opts = {}) {
+    const inst = resolveLetterheadInstitution({
+      institution: {
+        ...(opts.institution || reportData?.institution || {}),
+        isJoel: opts.institution?.isJoel ?? reportData?.institution?.isJoel
+      }
+    });
+    const batch = opts.batch || {};
+    const genderMap = opts.genderMap || {};
+    const pdfAuthority = opts.pdfAuthority || null;
+    const scoreOpts = { pdfAuthority };
+    const targetGradeNum = gradeNumFromLabel(opts.grade || "Grade 9");
+    const section = (reportData?.fullMeritByGrade || []).find((s) => gradeNumFromLabel(s.grade) === targetGradeNum)
+      || (reportData?.fullMeritByGrade || [])[0];
+    let rawRows = section?.rows || [];
+    if (opts.masterRegister && targetGradeNum === 9) {
+      rawRows = filterZonalRowsByMasterRegister(rawRows.slice(), opts.masterRegister, opts.stream || "All");
+    }
+    const rankedRows = zonalSortRows(rawRows, scoreOpts);
+    const rows = rankedRows.filter((r) => zonalRowScores(r, scoreOpts).total != null).concat(
+      rankedRows.filter((r) => zonalRowScores(r, scoreOpts).total == null)
+    );
+    const meanPcts = rows.map((r) => {
+      const s = zonalRowScores(r, scoreOpts);
+      const t = zonalNumeric(s.total);
+      return t != null && t > 0 ? Math.round((t / 9) * 10) / 10 : Number(r.pct ?? r.mean);
+    }).filter((n) => Number.isFinite(n) && n > 0);
+    const gradeMean = meanPcts.length ? (Math.round((meanPcts.reduce((a, b) => a + b, 0) / meanPcts.length) * 10) / 10) : 0;
+    const gradeLabel = String(section?.grade || opts.grade || "Grade 9").replace(/\s*—\s*ALL LEARNERS/i, "").trim();
+    const batchNo = zonalBatchDisplayNumber(batch, opts);
+    const sessionLabel = zonalSessionLabel(batch);
+    const batchTitle = `${batchNo} · ${sessionLabel}`.toUpperCase();
+    const isJoel = Boolean(inst.isJoel);
+    if (isJoel) {
+      return buildJoelZonalScriptDocumentHtml({
+        ...opts,
+        institution: inst,
+        title: `ZONAL ASSESSMENT SCRIPT — ${String(gradeLabel).toUpperCase()} — ALL LEARNERS`,
+        batchTitle,
+        batchNo,
+        sessionLabel,
+        gradeMean,
+        rows,
+        scoreOpts,
+        genderMap,
+        inlineCss: (typeof opts.inlineCss === "string" ? opts.inlineCss : "") + ZONAL_SCRIPT_CSS
+      });
+    }
+    const bodyRows = rows.map((r, i) => {
+      const s = zonalRowScores(r, scoreOpts);
+      const sparse = s.total == null;
+      const rowCls = sparse ? ' class="zonal-row-sparse"' : "";
+      return `<tr${rowCls}>
+        <td>${i + 1}</td><td style="text-align:left;">${esc(normalizePersonNameUpper(r.name))}</td><td>${esc(zonalRowGender(r, genderMap, G9_GENDER_AUTHORITY))}</td>
+        <td>${esc(s.eng1)}</td><td>${esc(s.eng2)}</td><td class="zonal-la-total">${esc(s.engTot)}</td>
+        <td>${esc(s.kis1)}</td><td>${esc(s.kis2)}</td><td class="zonal-la-total">${esc(s.kisTot)}</td>
+        <td>${esc(s.maths)}</td><td>${esc(s.is1)}</td><td>${esc(s.is2)}</td><td class="zonal-la-total">${esc(s.isTot)}</td>
+        <td>${esc(s.sst)}</td><td>${esc(s.cre)}</td><td>${esc(s.agric)}</td><td>${esc(s.ca)}</td><td>${esc(s.pt)}</td>
+        <td class="zonal-grand-total"><strong>${esc(s.total != null ? s.total : "—")}</strong></td>
+      </tr>`;
+    }).join("");
+    const table = `<table class="iml-merit-table zonal-script-table"><thead>
+      ${buildZonalTableHeadHtml()}
+    </thead><tbody>${bodyRows}</tbody></table>
+    <div class="zonal-meta-center"><strong>Batch:</strong> ${esc(batchNo)} · <strong>Session:</strong> ${esc(sessionLabel)}<br><strong>Grade mean:</strong> ${gradeMean}% · <strong>Learners:</strong> ${rows.length}</div>`;
+    return buildLetterheadDocumentHtml({
+      institution: inst,
+      title: `ZONAL ASSESSMENT SCRIPT — ${String(gradeLabel).toUpperCase()} — ALL LEARNERS`,
+      subtitle: batchTitle,
+      bodyHtml: table,
+      orientation: "landscape",
+      inlineCss: (typeof opts.inlineCss === "string" ? opts.inlineCss : "") + ZONAL_SCRIPT_CSS
+    });
+  }
+
+  function printHtmlDocument(html, title) {
+    return printHtmlViaIframe(html, String(title || "IMIS Report"), { waitMs: 700 });
+  }
+
+  async function downloadHtmlAsPdf(html, filename, opts = {}) {
+    const safeName = sanitizeExportFilename(String(filename || "report.pdf"));
+    const preferServer = opts.preferServerPdf !== false;
+    if (preferServer) {
+      try {
+        const token = global.localStorage?.getItem("token") || global.sessionStorage?.getItem("token");
+        const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+        const timer = controller ? setTimeout(() => controller.abort(), Number(opts.timeoutMs || 120000)) : null;
+        const res = await fetch("/api/exam-engine/workflow/merit-report/pdf-from-json", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: token ? `Bearer ${token}` : ""
+          },
+          body: JSON.stringify({
+            html,
+            filename: safeName.replace(/\.pdf$/i, ""),
+            landscape: Boolean(opts.landscape)
+          }),
+          signal: controller?.signal
+        });
+        if (timer) clearTimeout(timer);
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          throw new Error(err.error || err.message || `PDF download failed (${res.status})`);
+        }
+        const blob = await res.blob();
+        downloadBlob(blob, safeName);
+        return true;
+      } catch (serverErr) {
+        if (opts.preferServerPdf === true) throw serverErr;
+      }
+    }
+    return downloadPdfClient(html, safeName, opts);
+  }
+
+  function downloadZonalScriptExcel(reportData, opts = {}) {
+    const targetGradeNum = gradeNumFromLabel(opts.grade || "Grade 9");
+    const section = (reportData?.fullMeritByGrade || []).find((s) => gradeNumFromLabel(s.grade) === targetGradeNum)
+      || (reportData?.fullMeritByGrade || [])[0];
+    let rawRows = section?.rows || [];
+    if (opts.masterRegister && targetGradeNum === 9) {
+      rawRows = filterZonalRowsByMasterRegister(rawRows.slice(), opts.masterRegister, opts.stream || "All");
+    }
+    const rows = zonalSortRows(rawRows);
+    const headers = ["No.", "Name", "Gender (B/G)", "Eng PP1", "Eng PP2", "Eng Total %", "Kisw PP1", "Kisw PP2", "Kisw Total %", "Maths", "INT PP1", "INT PP2", "INT Total %", "SST", "CRE", "Agric", "C.A's", "Pre-Tec", "Total"];
+    const bodyRows = rows.map((r, i) => {
+      const s = zonalRowScores(r);
+      return `<tr><td>${i + 1}</td><td>${esc(r.name || "")}</td><td>${esc(zonalRowGender(r, opts.genderMap || {}))}</td>`
+        + `<td>${esc(s.eng1)}</td><td>${esc(s.eng2)}</td><td>${esc(s.engTot)}</td>`
+        + `<td>${esc(s.kis1)}</td><td>${esc(s.kis2)}</td><td>${esc(s.kisTot)}</td>`
+        + `<td>${esc(s.maths)}</td><td>${esc(s.is1)}</td><td>${esc(s.is2)}</td><td>${esc(s.isTot)}</td>`
+        + `<td>${esc(s.sst)}</td><td>${esc(s.cre)}</td><td>${esc(s.agric)}</td><td>${esc(s.ca)}</td><td>${esc(s.pt)}</td>`
+        + `<td>${esc(s.total != null ? s.total : "—")}</td></tr>`;
+    }).join("");
+    const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"></head><body><table border="1"><thead><tr>${headers.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${bodyRows}</tbody></table></body></html>`;
+    const blob = new Blob([html], { type: "application/vnd.ms-excel;charset=utf-8" });
+    const fname = sanitizeExportFilename(`zonal-assessment-${String(opts.grade || "grade9").replace(/\s+/g, "-").toLowerCase()}.xls`);
+    downloadBlob(blob, fname);
+    return true;
+  }
+
   global.IMIS_MERIT_REPORT = {
     REV,
+    institutionUsesRealStreams,
+    buildPerformancePerLevelForGrade,
+    buildTopBestPerLearningAreaForGrade,
+    renderTopBestPerLearningArea,
+    buildZonalAssessmentScriptHtml,
+    buildZonalAssessmentScriptHtmlAsync,
+    loadG9MasterRegister,
+    loadG9ZonalPdfAuthority,
+    filterZonalRowsByMasterRegister,
+    downloadZonalScriptExcel,
+    zonalRowScores,
+    computeZonalGradeLaAnalysis,
+    renderZonalGradeLaAnalysisHtml,
+    ZONAL_NINE_LAS,
+    zonalRowGender,
+    normalizeGenderBG,
+    G9_GENDER_AUTHORITY,
+    printHtmlDocument,
+    downloadHtmlAsPdf,
+    meritListKindTitle,
     filterByGradeStream,
     rebuildTopPerformersFromFullSections,
     recomputeFilteredReportStats,
@@ -4775,6 +5962,7 @@ ${styleBlock}
     mergeMeritReportEnrollment,
     pickInstitutionEnrollmentMap,
     renderMeritPage,
+    fitMarksOnlyNameColumns,
     renderDocument,
     buildLetterheadDocumentHtml,
     openDocumentPrint,

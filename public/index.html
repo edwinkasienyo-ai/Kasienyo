@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <script>/*IMIS*/var global=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined"?window:self;try{global.global=global}catch(_){if(typeof window!=="undefined")window.global=window}</script>
+    <script src="/imis-browser-polyfill.js?v=590-ui-restore"></script>
     <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, private" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" id="imis-viewport-meta" />
     <title>THE-IMIS | www.theimis.com — Integrated Management Information System</title>
@@ -31,170 +31,468 @@
       {"@context":"https://schema.org","@type":"EducationalOrganization","name":"THE-IMIS","url":"https://www.theimis.com/","description":"Integrated Management Information System for Basic Learning Institutions in Kenya."}
     </script>
     <meta name="theme-color" content="#001a33" />
-    <script>
-      /* Phones/tablets: exact desktop 50/50 layout scaled via imis-desktop-parity.js */
-      (function () {
-        document.documentElement.classList.remove("imis-mobile-stack");
-      })();
-    </script>
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-title" content="IMIS" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="apple-touch-icon" href="/icon.svg" />
     <link rel="icon" type="image/jpeg" href="/uploads/index-hero.jpg?v=20260502" />
-    <link rel="preload" href="/styles/theimis-login.css?v=354" as="style" />
-    <link rel="stylesheet" href="/styles/theimis-login.css?v=570" />
-    <link rel="stylesheet" href="/css/imis-header-toolbar-rev396.css?v=396" />
-    <link rel="stylesheet" href="/css/imis-desktop-parity.css?v=442" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <script src="/imis-browser-polyfill.js?v=3"></script>
-    <script src="/imis-frontend-guard.js?v=3"></script>
-    <script src="/js/imis-polling-guard.js?v=1"></script>
-    <script src="/js/imis-desktop-parity.js?v=443"></script>
-    <style id="imis-login-critical">
-      html, body { height: 100%; margin: 0; padding: 0; overflow: hidden; }
-      html.imis-mobile-stack,
-      html.imis-mobile-stack body.login-page {
-        width: 100%;
-        height: auto !important;
-        min-height: 100dvh;
-        overflow-x: hidden !important;
-        overflow-y: auto !important;
-      }
-      html.imis-mobile-stack #imis-fit-shell,
-      html.imis-mobile-stack .main-container {
-        height: auto !important;
-        overflow: visible !important;
-      }
+    <script src="/imis-frontend-guard.js?v=590-ui-restore"></script>
+    <script src="/js/imis-polling-guard.js?v=590-ui-restore"></script>
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body { height: 100%; margin: 0; padding: 0; }
       body.login-page {
-        background: #001a33 url("/assets/index-campus-bg.png?v=288") center center / cover no-repeat fixed;
+        font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
         color: #f8fafc;
+        overflow-x: hidden;
+        overflow-y: auto;
       }
-      /* Phone: exact laptop 50/50 row — scaled via transform in imis-desktop-parity.js */
-      html.imis-mobile-fit #imis-fit-shell {
-        position: fixed;
-        top: 0;
-        left: 0;
-        transform-origin: top left;
-        overflow: hidden;
-        background: #001a33;
-      }
-      html.imis-mobile-fit .main-container {
-        display: flex !important;
-        flex-direction: row !important;
-        flex-wrap: nowrap !important;
-        width: 1366px !important;
-        max-width: 1366px !important;
-        height: 100% !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        overflow: hidden !important;
-      }
-      html.imis-mobile-fit .left-panel,
-      html.imis-mobile-fit .right-panel {
-        flex: 0 0 50% !important;
-        width: 50% !important;
-        max-width: 50% !important;
-        min-width: 0 !important;
-      }
-      html.imis-mobile-fit .right-portal-grid {
-        display: grid !important;
-        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-      }
-      html.imis-mobile-fit .persona-tiles {
-        display: grid !important;
-        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-      }
-      html.imis-mobile-fit .credential-row,
-      html.imis-mobile-fit .portal-meta-row {
-        display: grid !important;
-        grid-template-columns: 1fr 1fr !important;
-      }
-      /* Desktop layout only — mobile uses /css/imis-index-mobile.css */
-      @media (min-width: 769px) {
-      #imis-fit-shell { width: 100%; height: 100%; overflow: hidden; }
-      .main-container {
+      .login-shell {
+        min-height: 100dvh;
         display: flex;
-        flex-direction: row;
-        flex-wrap: nowrap;
-        height: 100dvh;
-        width: 100%;
-        margin: 0;
-        padding: 0;
-        overflow: hidden;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 12px 12px;
+        background: #001a33 url("/images/institution-bg.jpg") center center / cover no-repeat fixed;
         position: relative;
-        background: transparent;
       }
-      .left-panel, .right-panel { position: relative; flex: 0 0 50%; width: 50%; max-width: 50%; min-width: 0; margin: 0; padding: 0; background: transparent; }
+      .login-shell::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 18, 36, 0.72);
+        pointer-events: none;
+        z-index: 0;
       }
-      .login-scene { background: transparent; border: none; box-shadow: none; }
-      /* Readable text — gold/light on navy (matches laptop index) */
-      body.login-page .brand-cap, body.login-page .brand-wordmark { color: #fbbf24 !important; text-shadow: 0 2px 8px rgba(0,0,0,.9); }
-      body.login-page .brand-line { color: #bae6fd !important; text-shadow: 0 1px 6px rgba(0,0,0,.9); font-size: clamp(10px, 1.1vw, 13px) !important; line-height: 1.25 !important; text-transform: none !important; }
-      body.login-page .brand-tagline { color: #fef3c7 !important; text-shadow: 0 1px 6px rgba(0,0,0,.9); }
-      body.login-page .brand-tagline__imis { color: #fbbf24 !important; }
-      body.login-page .brand-lead { color: #fde68a !important; text-shadow: 0 1px 6px rgba(0,0,0,.9); }
-      body.login-page .login-box label,
-      body.login-page .login-form-card label,
-      body.login-page .mfa-label,
-      body.login-page #portalRoleWrap label,
-      body.login-page #institutionCodeWrap label,
-      body.login-page #otpSection > label { color: #fbbf24 !important; font-weight: 800 !important; text-shadow: 0 1px 5px rgba(0,0,0,.95); }
-      body.login-page .persona-tile__label { color: #fef3c7 !important; }
-      body.login-page .persona-tile__hint { color: #fde68a !important; }
-      body.login-page input, body.login-page select, body.login-page textarea { background: #f8fafc !important; color: #0f172a !important; border: 1px solid #94a3b8 !important; }
-      body.login-page .otp-btn { color: #1e3a5f !important; }
-      body.login-page .bottom-links--recovery .link-btn,
-      body.login-page .auth-panel-back {
-        color: #fde68a !important;
-        font-size: clamp(11px, 1.35vmin, 15px) !important;
-        font-weight: 900 !important;
-        text-transform: uppercase !important;
+      .login-shell > * { position: relative; z-index: 1; }
+      .login-card {
+        width: 100%;
+        max-width: 960px;
+        background: rgba(255, 255, 255, 0.97);
+        border-radius: 12px;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+        border: 1px solid rgba(201, 162, 39, 0.35);
+        overflow: hidden;
+        color: #0f172a;
+      }
+      .login-card__header {
+        padding: 12px 18px 8px;
+        text-align: center;
+        border-bottom: 1px solid rgba(201, 162, 39, 0.2);
+        background: linear-gradient(180deg, rgba(201, 162, 39, 0.08), transparent);
+      }
+      .login-card__brand {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-bottom: 6px;
+      }
+      .login-card__brand-cap { font-size: 1.5rem; }
+      .login-card__brand-name {
+        font-size: 1.4rem;
+        font-weight: 800;
+        color: #001a33;
         letter-spacing: 0.04em;
-        text-shadow: 0 2px 8px rgba(0,0,0,.95) !important;
       }
-      body.login-page .bottom-links--recovery .link-btn:hover,
-      body.login-page .auth-panel-back:hover { color: #fff7cc !important; }
-      body.login-page .otp-btn.is-active { background: #fbbf24 !important; color: #1e293b !important; border-color: #d97706 !important; }
-      html.imis-mobile-fit .right-portal-grid .portal-tab--tile { background: rgba(0, 22, 44, 0.9) !important; border: 1px solid rgba(212, 175, 55, 0.5) !important; }
-      html.imis-mobile-fit .right-portal-grid .portal-tab__label { color: #f3ead4 !important; text-shadow: 0 1px 3px rgba(0,0,0,.9) !important; }
-      html.imis-mobile-fit .login-submit-btn { color: #1e293b !important; background: linear-gradient(180deg, #fbbf24, #f59e0b) !important; font-weight: 800 !important; }
-      body.login-page .login-submit-btn { background: linear-gradient(180deg, #fbbf24, #f59e0b) !important; color: #1e293b !important; font-weight: 800 !important; }
-      html.imis-mobile-fit body.login-page .left-panel {
-        overflow: hidden !important;
-        justify-content: flex-start !important;
+      @keyframes imisPrlBlink {
+        0%, 100% { opacity: 1; color: #ef4444; }
+        50% { opacity: 0.35; color: #991b1b; }
       }
-      html.imis-mobile-fit body.login-page .left-inner {
-        padding-top: 4px !important;
+      @keyframes imisShineBlue {
+        0%, 100% {
+          text-shadow:
+            0 0 8px rgba(0, 255, 255, 0.95),
+            0 0 16px rgba(0, 240, 255, 0.75),
+            0 0 28px rgba(125, 255, 255, 0.55),
+            0 1px 2px rgba(255, 255, 255, 1);
+        }
+        50% {
+          text-shadow:
+            0 0 14px rgba(0, 255, 255, 1),
+            0 0 28px rgba(0, 240, 255, 0.95),
+            0 0 42px rgba(255, 255, 0, 0.65),
+            0 1px 2px rgba(255, 255, 255, 1);
+        }
       }
-      html.imis-mobile-fit body.login-page .login-scene {
-        flex: 0 0 auto !important;
-        max-height: 38vh !important;
-        margin: 4px 0 6px !important;
+      @keyframes imisFooterShine {
+        0%, 100% {
+          text-shadow: 0 0 8px rgba(253, 230, 138, 0.45), 0 1px 2px rgba(0, 0, 0, 0.35);
+        }
+        50% {
+          text-shadow: 0 0 14px rgba(253, 230, 138, 0.85), 0 0 22px rgba(250, 204, 21, 0.45), 0 1px 2px rgba(0, 0, 0, 0.25);
+        }
       }
-      html.imis-mobile-fit body.login-page .login-scene__img,
-      html.imis-mobile-fit body.login-page .hero-image {
-        max-height: 38vh !important;
-        height: auto !important;
-        width: 100% !important;
-        object-fit: cover !important;
-        object-position: center 25% !important;
+      @keyframes imisOtpPromptBlink {
+        0%, 100% {
+          opacity: 1;
+          color: #fff !important;
+          background: #dc2626 !important;
+          border-color: #991b1b !important;
+          box-shadow: 0 0 14px rgba(239, 68, 68, 0.65);
+        }
+        50% {
+          opacity: 0.82;
+          color: #fff !important;
+          background: #ef4444 !important;
+          border-color: #b91c1c !important;
+          box-shadow: 0 0 22px rgba(248, 113, 113, 0.85);
+        }
       }
-      html.imis-mobile-fit body.login-page .persona-tiles {
-        margin-top: 4px !important;
+      .login-card__tagline,
+      .login-card__lead,
+      .login-card__welcome {
+        margin: 0;
+        font-size: clamp(0.82rem, 1.65vw, 1rem);
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #0284c7;
+        line-height: 1.35;
+        white-space: nowrap;
       }
-      html.imis-mobile-fit body.login-page .right-panel {
-        justify-content: flex-start !important;
+      .login-card__lead { margin-top: 6px; }
+      .login-card__welcome { margin-top: 6px; }
+      .login-card__welcome strong {
+        color: #0284c7;
+        font-weight: 800;
+        letter-spacing: 0.04em;
       }
-      html.imis-mobile-fit body.login-page .right-inner,
-      html.imis-mobile-fit body.login-page .right-fit {
-        padding-top: 6px !important;
-        justify-content: flex-start !important;
+      .login-form-card { padding: 10px 18px 12px; }
+      .login-box label,
+      .login-box .mfa-label {
+        display: block;
+        font-size: 0.68rem;
+        font-weight: 700;
+        color: #334155;
+        margin-bottom: 2px;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
       }
-      body.login-page .left-footer, body.login-page .right-footer { color: #fbbf24 !important; }
-      body.login-page .left-footer a, body.login-page .right-footer a { color: #fde68a !important; }
-      /* Console MFA tab — never show in production UI */
+      .login-box input,
+      .login-box select,
+      .login-box textarea {
+        width: 100%;
+        padding: 6px 8px;
+        border: 1px solid #cbd5e1;
+        border-radius: 5px;
+        font-size: 0.84rem;
+        background: #fff;
+        color: #0f172a;
+      }
+      .login-box input:disabled,
+      .login-box select:disabled {
+        background: #f1f5f9;
+        color: #94a3b8;
+      }
+      .portal-meta-row,
+      .credential-row {
+        display: grid;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+      .portal-meta-row { grid-template-columns: 1fr 1fr; }
+      .portal-meta-row__cell label {
+        display: block;
+        font-size: 0.72rem;
+        font-weight: 700;
+        margin-bottom: 4px;
+        color: #334155;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+      }
+      .portal-quick-links-row { margin-top: 0; margin-bottom: 8px; }
+      .portal-external-row { margin-bottom: 10px; }
+      .portal-external-section { min-width: 0; }
+      .portal-external-section__btn {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+        padding: 10px 12px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+        cursor: pointer;
+        text-align: left;
+        color: #0f172a;
+      }
+      .portal-external-section__btn:hover {
+        border-color: #94a3b8;
+        background: #f1f5f9;
+      }
+      .portal-external-section__btn.is-active {
+        border-color: #2563eb;
+        background: #eff6ff;
+        box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.15);
+      }
+      .portal-external-section__title {
+        font-size: 0.82rem;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        color: #1e3a8a;
+      }
+      .portal-external-section__hint {
+        font-size: 0.72rem;
+        color: #64748b;
+        line-height: 1.3;
+      }
+      .portal-quick-link {
+        width: 100%;
+        padding: 8px 10px;
+        border: 1px solid #cbd5e1;
+        border-radius: 5px;
+        background: #f8fafc;
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+        text-align: center;
+        color: #0f172a;
+      }
+      .portal-quick-link:hover { background: #e2e8f0; }
+      .portal-quick-link.is-active {
+        border-color: #2563eb;
+        background: #eff6ff;
+        color: #1d4ed8;
+      }
+      .credential-row { grid-template-columns: 1fr 1fr 1fr; }
+      .credential-row--double { grid-template-columns: 1fr 1fr; }
+      .field-with-icon { margin-bottom: 0; }
+      .input-icon-wrap { position: relative; }
+      .input-icon-wrap .field-icon {
+        position: absolute;
+        left: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        opacity: 0.5;
+        pointer-events: none;
+      }
+      .input-icon-wrap input { padding-left: 32px; }
+      .input-icon-wrap--password { display: flex; gap: 4px; }
+      .input-icon-wrap--password input { flex: 1; }
+      .credential-password-row {
+        display: flex;
+        gap: 6px;
+        align-items: stretch;
+      }
+      .credential-password-row__input { flex: 1; min-width: 0; }
+      .credential-verify-btn {
+        align-self: stretch;
+        min-width: 74px;
+        padding: 0 10px;
+        font-size: 0.72rem;
+        white-space: nowrap;
+      }
+      .password-toggle {
+        border: 1px solid #cbd5e1;
+        background: #f8fafc;
+        border-radius: 6px;
+        padding: 0 10px;
+        cursor: pointer;
+      }
+      .password-toggle:disabled { opacity: 0.5; cursor: not-allowed; }
+      .otp-section { margin: 6px 0 4px; }
+      .otp-generate-btn.is-prompt-blink {
+        animation: imisOtpPromptBlink 1s ease-in-out infinite;
+        font-weight: 800 !important;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        border-width: 2px !important;
+      }
+      .otp-section.is-prompt-ready {
+        outline: 2px solid rgba(239, 68, 68, 0.35);
+        outline-offset: 3px;
+        border-radius: 8px;
+        padding: 4px 6px;
+      }
+      .otp-section.section-muted { opacity: 0.55; }
+      .otp-inline-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+      }
+      .otp-inline-row .mfa-label {
+        margin: 0;
+        white-space: nowrap;
+        font-size: 0.65rem;
+      }
+      .otp-buttons {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 4px;
+      }
+      .otp-btn {
+        padding: 4px 7px;
+        border: 1px solid #cbd5e1;
+        border-radius: 5px;
+        background: #f8fafc;
+        font-size: 0.68rem;
+        font-weight: 600;
+        cursor: pointer;
+        color: #334155;
+        white-space: nowrap;
+      }
+      .otp-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+      .otp-btn.is-active {
+        background: #C9A227;
+        border-color: #a8861f;
+        color: #1e293b;
+      }
+      .otp-input-wrap { flex: 1; min-width: 90px; max-width: 140px; display: flex; gap: 2px; }
+      .otp-input-wrap input { flex: 1; min-width: 0; }
+      .otp-inline-row .otp-generate-btn,
+      .otp-inline-row .otp-resend-btn { flex-shrink: 0; }
+      .btn-primary,
+      .login-submit-btn {
+        width: 100%;
+        margin-top: 8px;
+        padding: 8px 14px;
+        border: none;
+        border-radius: 7px;
+        font-size: 0.88rem;
+        font-weight: 800;
+        cursor: pointer;
+        background: linear-gradient(180deg, #d4b44a, #C9A227);
+        color: #1e293b;
+        letter-spacing: 0.02em;
+      }
+      .btn-primary:disabled,
+      .login-submit-btn:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+      .auth-notice {
+        font-size: 0.82rem;
+        margin: 0 0 10px;
+        padding: 8px 10px;
+        border-radius: 6px;
+      }
+      .auth-notice:not(:empty) { background: #fef3c7; color: #92400e; }
+      .bottom-links--recovery {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        justify-content: center;
+        margin-top: 8px;
+        padding-top: 8px;
+        border-top: 1px solid #e2e8f0;
+      }
+      .link-btn {
+        background: none;
+        border: none;
+        color: #92710d;
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        cursor: pointer;
+        padding: 4px 6px;
+      }
+      .link-btn:hover { color: #C9A227; text-decoration: underline; }
+      .auth-panel { margin-top: 12px; }
+      .auth-panel-heading { margin: 8px 0; font-size: 1rem; color: #001a33; }
+      .auth-panel .description { font-size: 0.85rem; color: #64748b; margin: 0 0 10px; }
+      .auth-inline-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+      .auth-inline-field span { display: block; font-size: 0.72rem; font-weight: 700; color: #475569; margin-bottom: 3px; }
+      .auth-inline-field input { width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; }
+      .auth-inline-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: end; }
+      .forgot-password-field-error { color: #b91c1c; font-size: 0.82rem; }
+      .portal-embed { margin-top: 12px; }
+      .portal-embed__frame {
+        width: 100%;
+        min-height: 420px;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        background: #fff;
+      }
+      .portal-embed-fallback { padding: 12px; background: #fef3c7; border-radius: 8px; font-size: 0.85rem; }
+      .public-resources-link {
+        display: block;
+        margin: 10px auto 0;
+        padding: 10px 18px;
+        max-width: 960px;
+        width: 100%;
+        text-align: center;
+        font-size: clamp(0.78rem, 1.55vw, 0.98rem);
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        text-decoration: none;
+        color: #ef4444;
+        border: 1px solid rgba(239, 68, 68, 0.55);
+        border-radius: 7px;
+        background: rgba(69, 10, 10, 0.35);
+        animation: imisPrlBlink 1.4s ease-in-out infinite;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .public-resources-link:hover {
+        color: #fff;
+        background: rgba(185, 28, 28, 0.55);
+        animation: none;
+        opacity: 1;
+      }
+      .login-footer {
+        margin-top: 10px;
+        text-align: center;
+        font-size: clamp(0.78rem, 1.65vw, 0.95rem);
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: rgba(253, 230, 138, 0.95);
+        line-height: 1.45;
+        animation: imisFooterShine 2.8s ease-in-out infinite;
+      }
+      .login-footer a {
+        color: #fde68a;
+        text-transform: none;
+        font-size: inherit;
+        font-weight: inherit;
+        letter-spacing: 0.02em;
+      }
+      .login-footer__sep { margin: 0 6px; opacity: 0.6; }
+      .feature-modal[hidden] { display: none !important; }
+      .feature-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      }
+      .feature-modal__backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.6);
+      }
+      .feature-modal__panel {
+        position: relative;
+        background: #fff;
+        border-radius: 12px;
+        max-width: 520px;
+        width: 100%;
+        max-height: 85vh;
+        overflow: auto;
+        padding: 16px 20px;
+        color: #0f172a;
+      }
+      .feature-modal__close {
+        float: right;
+        border: none;
+        background: none;
+        font-size: 1.4rem;
+        cursor: pointer;
+      }
       .otp-btn--console,
       #otpConsoleDevBtn,
       .hide-always {
@@ -202,223 +500,112 @@
         visibility: hidden !important;
         pointer-events: none !important;
       }
-      /* Desktop: footer sibling sits at bottom of right column */
-      @media (min-width: 769px) {
-        body.login-page .main-container {
-          position: relative !important;
-        }
-        body.login-page .main-container > .imis-login-footer {
-          position: absolute !important;
-          bottom: 0 !important;
-          left: 50% !important;
-          width: 50% !important;
-          max-width: 50% !important;
-          box-sizing: border-box !important;
-          padding: 2px 12px 4px !important;
-          z-index: 2 !important;
-        }
+      .section-muted label { color: #94a3b8 !important; }
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
       }
-      /* Phone stack fallback (if external mobile CSS cache misses) */
-      @media (max-width: 768px) {
-        html.imis-mobile-stack body.login-page .main-container {
-          display: flex !important;
-          flex-direction: column !important;
-          position: relative !important;
-          inset: auto !important;
-          width: 100% !important;
-          height: auto !important;
-          max-height: none !important;
-          overflow: visible !important;
+      @media (max-width: 640px) {
+        .login-card__tagline,
+        .login-card__lead,
+        .login-card__welcome,
+        .public-resources-link {
+          white-space: normal;
+          font-size: clamp(0.72rem, 3.2vw, 0.88rem);
         }
-        html.imis-mobile-stack body.login-page .left-panel {
-          display: none !important;
-        }
-        html.imis-mobile-stack body.login-page .right-panel {
-          width: 100% !important;
-          max-width: 100% !important;
-          flex: 1 1 100% !important;
-          min-height: 100dvh;
-          padding: 20px 18px !important;
-        }
-        html.imis-mobile-stack body.login-page .right-portal-grid {
-          display: grid !important;
-          grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-          gap: 6px !important;
-        }
-        html.imis-mobile-stack body.login-page .persona-tiles {
-          display: flex !important;
-          flex-wrap: wrap !important;
-          gap: 6px !important;
-        }
-        html.imis-mobile-stack body.login-page .persona-tile {
-          flex: 1 1 calc(50% - 3px) !important;
-          max-width: calc(50% - 3px) !important;
-          background: rgba(0, 26, 51, 0.85) !important;
-          border-color: rgba(251, 191, 36, 0.35) !important;
-        }
-        html.imis-mobile-stack body.login-page .persona-tile__hint {
-          display: none !important;
-        }
-        html.imis-mobile-stack body.login-page .persona-tile__label {
-          color: #fef3c7 !important;
-        }
-        html.imis-mobile-stack body.login-page .right-portal-grid .portal-tab--tile {
-          background: rgba(0, 22, 44, 0.92) !important;
-          border-color: rgba(212, 175, 55, 0.5) !important;
-          min-height: 44px !important;
-          height: auto !important;
-          max-height: none !important;
-        }
-        html.imis-mobile-stack body.login-page .right-portal-grid .portal-tab__label {
-          color: #f3ead4 !important;
-          white-space: normal !important;
-          line-height: 1.2 !important;
-        }
-        html.imis-mobile-stack body.login-page .portal-meta-row,
-        html.imis-mobile-stack body.login-page .credential-row {
-          grid-template-columns: 1fr !important;
-        }
-        html.imis-mobile-stack body.login-page #otpMethodButtons,
-        html.imis-mobile-stack body.login-page #forgotPasswordMethodButtons {
-          display: grid !important;
-          grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        }
-        html.imis-mobile-stack body.login-page .bottom-links--recovery {
-          display: flex !important;
-          flex-direction: column !important;
-          gap: 8px !important;
-        }
-        html.imis-mobile-stack body.login-page .bottom-links--recovery .link-btn {
-          width: 100% !important;
-          display: block !important;
-          text-align: center !important;
-        }
+        .portal-meta-row,
+        .credential-row,
+        .credential-row--double { grid-template-columns: 1fr; }
+        .otp-inline-row { flex-direction: column; align-items: stretch; }
+        .otp-buttons { flex-wrap: wrap; }
+        .bottom-links--recovery { flex-direction: column; }
+        .bottom-links--recovery .link-btn { width: 100%; text-align: center; }
       }
     </style>
-    <link rel="stylesheet" href="/css/imis-mobile-responsive-rev432.css?v=570-login-only" />
-    <link rel="stylesheet" href="/css/imis-index-mobile.css?v=570" />
-    <link rel="stylesheet" href="/css/imis-display-stability-rev455.css?v=456" />
   </head>
   <body class="login-page">
-    <div id="imis-fit-shell">
-    <div class="main-container">
-      <aside class="left-panel" aria-label="Platform information">
-        <div class="left-inner">
-          <header class="left-copy">
-            <a href="/site.webmanifest" id="imisLoginDownloadApp" class="imis-login-download-app" title="Download / install THE-IMIS app">
-              <i class="fa-solid fa-download" aria-hidden="true"></i>
-              <span>Download App</span>
-            </a>
-            <div class="brand-logo-row">
-              <span class="brand-cap" aria-hidden="true">&#127891;</span>
-              <span class="brand-wordmark">IMIS</span>
-            </div>
-            <p class="brand-lines">
-              <span class="brand-line">Integrated Management Information System for Basic Learning Institutions</span>
-            </p>
-            <p class="brand-tagline">Learning today with <span class="brand-tagline__imis">IMIS</span></p>
-            <p class="brand-lead">A smarter way to manage, teach, learn and grow together.</p>
-          </header>
-
-          <div class="login-scene">
-            <img
-              class="login-scene__img hero-image"
-              src="/uploads/index-hero.jpg?v=20260502"
-              alt="Teachers and learners collaborating with technology in class"
-              width="640"
-              height="400"
-              loading="eager"
-              decoding="async"
-            />
+    <div class="login-shell">
+      <div class="login-card">
+        <header class="login-card__header">
+          <div class="login-card__brand">
+            <span class="login-card__brand-cap" aria-hidden="true">&#127891;</span>
+            <span class="login-card__brand-name">THE-IMIS</span>
           </div>
+          <p class="login-card__tagline">Integrated Management Information System for Basic Learning Institutions</p>
+          <p class="login-card__lead">Learning today with IMIS — manage, teach, learn and grow together.</p>
+          <p class="login-card__welcome"><strong>WELCOME</strong> TO THE IMIS — feel free to interact with us</p>
+        </header>
 
-          <div class="persona-tiles" aria-label="Platform audiences">
-            <button type="button" class="persona-tile" data-persona="learner" title="Learner portal">
-              <span class="persona-tile__icon" aria-hidden="true">&#127891;</span>
-              <span class="persona-tile__label">Learner</span>
-              <span class="persona-tile__hint">Engaged Learners — academic growth</span>
-            </button>
-            <button type="button" class="persona-tile" data-persona="teacher" title="Teacher portal">
-              <span class="persona-tile__icon" aria-hidden="true">&#128104;&#8205;&#127979;</span>
-              <span class="persona-tile__label">Teacher</span>
-              <span class="persona-tile__hint">Empowered Teachers — teach effectively</span>
-            </button>
-            <button type="button" class="persona-tile" data-persona="partner" title="Partner portal">
-              <span class="persona-tile__icon" aria-hidden="true">&#129309;</span>
-              <span class="persona-tile__label">Partner</span>
-              <span class="persona-tile__hint">Better Management — operations</span>
-            </button>
-            <button type="button" class="persona-tile" data-persona="admin" title="Parent / Guardian portal">
-              <span class="persona-tile__icon" aria-hidden="true">&#128101;</span>
-              <span class="persona-tile__label">Parent</span>
-              <span class="persona-tile__hint">Informed Parents — stay connected</span>
-            </button>
-          </div>
+        <div class="login-form-card">
+          <div class="login-box" id="loginBox" data-portal-tab="teaching-staff">
+            <p id="authNotice" class="auth-notice" aria-live="polite"></p>
 
-        </div>
-      </aside>
+            <div id="loginFormSection">
+              <div id="portalExternalRow" class="portal-meta-row portal-external-row" aria-label="External portals">
+                <section class="portal-external-section" id="applicationPortalSection">
+                  <button type="button" class="portal-external-section__btn" data-portal-tab="application">
+                    <span class="portal-external-section__title">Application Portal</span>
+                    <span class="portal-external-section__hint">Register institutions and submit onboarding requests</span>
+                  </button>
+                </section>
+                <section class="portal-external-section" id="vacanciesPortalSection">
+                  <button type="button" class="portal-external-section__btn" data-portal-tab="vacancies">
+                    <span class="portal-external-section__title">Vacancies Portal</span>
+                    <span class="portal-external-section__hint">Browse vacancies and submit job or admission applications</span>
+                  </button>
+                </section>
+              </div>
+              <select id="loginPortalCategory" hidden aria-hidden="true" tabindex="-1">
+                <option value="teaching-staff" selected>Teaching Staff Portal</option>
+              </select>
+              <select id="loginPortalRole" hidden aria-hidden="true" tabindex="-1">
+                <option value="TEACHER" selected>Teacher</option>
+              </select>
 
-      <div class="right-panel">
-        <div class="right-inner">
-          <div class="right-fit">
-          <nav class="right-portal-grid" aria-label="IMIS portals">
-            <button type="button" class="portal-tab portal-tab--tile" data-portal-tab="developer"><span class="portal-tab__glyph" aria-hidden="true">◈</span><span class="portal-tab__label">Developer Portal</span></button>
-            <button type="button" class="portal-tab portal-tab--tile is-active" data-portal-tab="teaching-staff"><span class="portal-tab__glyph" aria-hidden="true">✎</span><span class="portal-tab__label portal-tab__label--compact">Teaching Staff Portal</span></button>
-            <button type="button" class="portal-tab portal-tab--tile" data-portal-tab="support-staff"><span class="portal-tab__glyph" aria-hidden="true">⚙</span><span class="portal-tab__label portal-tab__label--compact">Support Staff Portal</span></button>
-            <button type="button" class="portal-tab portal-tab--tile" data-portal-tab="bom-pa"><span class="portal-tab__glyph" aria-hidden="true">⚖</span><span class="portal-tab__label">BoM &amp; PA Portal</span></button>
-            <button type="button" class="portal-tab portal-tab--tile" data-portal-tab="parent"><span class="portal-tab__glyph" aria-hidden="true">♡</span><span class="portal-tab__label portal-tab__label--compact">Parent / Guardian Portal</span></button>
-            <button type="button" class="portal-tab portal-tab--tile" data-portal-tab="learner"><span class="portal-tab__glyph" aria-hidden="true">★</span><span class="portal-tab__label">Learner Portal</span></button>
-            <button type="button" class="portal-tab portal-tab--tile" data-portal-tab="service-provider"><span class="portal-tab__glyph" aria-hidden="true">◉</span><span class="portal-tab__label portal-tab__label--compact">Service Provider Portal</span></button>
-            <button type="button" class="portal-tab portal-tab--tile" data-portal-tab="tsc"><span class="portal-tab__glyph" aria-hidden="true">◆</span><span class="portal-tab__label portal-tab__label--compact">Teacher Service Commission</span></button>
-            <button type="button" class="portal-tab portal-tab--tile" data-portal-tab="moe"><span class="portal-tab__glyph" aria-hidden="true">▣</span><span class="portal-tab__label portal-tab__label--compact">Ministry of Education</span></button>
-            <button type="button" class="portal-tab portal-tab--tile" data-portal-tab="application"><span class="portal-tab__glyph" aria-hidden="true">▤</span><span class="portal-tab__label">Application Portal</span></button>
-            <button type="button" class="portal-tab portal-tab--tile" data-portal-tab="vacancies"><span class="portal-tab__glyph" aria-hidden="true">▥</span><span class="portal-tab__label portal-tab__label--compact">Vacancies Portal</span></button>
-            <button type="button" class="portal-tab portal-tab--tile" data-portal-tab="tp-ptc-vl-at"><span class="portal-tab__glyph" aria-hidden="true">◇</span><span class="portal-tab__label portal-tab__label--compact">Staff on TP/PT/VL/AT</span></button>
-          </nav>
-          <div class="login-form-card">
-            <div class="login-box" id="loginBox" data-portal-tab="teaching-staff">
-              <p id="authNotice" class="auth-notice" aria-live="polite"></p>
-
-              <div id="loginFormSection">
-                <div id="portalMetaRow" class="portal-meta-row">
-                  <div id="portalRoleWrap" class="portal-meta-row__cell">
-                    <label for="loginPortalRole">Portal Role</label>
-                    <select id="loginPortalRole">
-                      <option value="">Choose portal role</option>
-                    </select>
-                  </div>
-                  <div id="institutionCodeWrap" class="portal-meta-row__cell">
-                    <label for="institutionCode" id="institutionCodeLabel">Institution Code</label>
-                    <input
-                      type="text"
-                      id="institutionCode"
-                      placeholder="Enter institution code"
-                      disabled
-                      autocomplete="organization"
-                      spellcheck="false"
-                    />
+              <div id="credentialRow" class="credential-row" autocomplete="off">
+                <div id="institutionCodeWrap" class="field-with-icon">
+                  <label for="institutionCode" id="institutionCodeLabel">Institution Code</label>
+                  <input
+                    type="text"
+                    id="institutionCode"
+                    name="imis_institution_code"
+                    placeholder="INSTITUTION CODE"
+                    autocomplete="off"
+                    autocorrect="off"
+                    autocapitalize="characters"
+                    spellcheck="false"
+                    style="text-transform: uppercase"
+                  />
+                </div>
+                <div class="field-with-icon">
+                  <label for="username" id="usernameLabel">Username</label>
+                  <div class="input-icon-wrap">
+                    <span class="field-icon" aria-hidden="true">&#128100;</span>
+                    <input type="text" id="username" name="imis_username" placeholder="USERNAME" autocomplete="off" autocorrect="off" autocapitalize="characters" style="text-transform: uppercase" />
                   </div>
                 </div>
-
-                <div class="credential-row">
-                  <div class="field-with-icon">
-                    <label for="username" id="usernameLabel">Username</label>
-                    <div class="input-icon-wrap">
-                      <span class="field-icon" aria-hidden="true">&#128100;</span>
-                      <input type="text" id="username" placeholder="Enter Username" disabled autocomplete="username" />
+                <div class="field-with-icon">
+                  <label for="password" id="passwordLabel">Password</label>
+                  <div class="credential-password-row">
+                    <div class="input-icon-wrap input-icon-wrap--password credential-password-row__input">
+                      <input type="password" id="password" name="imis_password" placeholder="Enter Password" autocomplete="new-password" />
+                      <button type="button" id="passwordToggle" class="password-toggle" aria-label="Show password">&#128065;</button>
                     </div>
-                  </div>
-                  <div class="field-with-icon">
-                    <label for="password" id="passwordLabel">Password</label>
-                    <div class="input-icon-wrap input-icon-wrap--password">
-                      <input type="password" id="password" placeholder="Enter Password" disabled autocomplete="current-password" />
-                      <button type="button" id="passwordToggle" class="password-toggle" aria-label="Show password" disabled>&#128065;</button>
-                    </div>
+                    <button type="button" id="verifyCredentialButton" class="otp-btn credential-verify-btn" disabled>Verify</button>
                   </div>
                 </div>
+              </div>
 
-                <div id="otpSection" class="otp-section">
-                  <label id="mfaMethodLabel" class="mfa-label">MFA Email</label>
+              <div id="otpSection" class="otp-section">
+                <div class="otp-inline-row">
+                  <span id="mfaMethodLabel" class="mfa-label">MFA Email</span>
                   <div class="otp-buttons" id="otpMethodButtons" role="group" aria-label="MFA method">
                     <button type="button" class="otp-btn is-active" data-otp-channel="email" disabled>Email</button>
                     <button type="button" class="otp-btn" data-otp-channel="sms" disabled>SMS</button>
@@ -426,144 +613,142 @@
                     <button type="button" class="otp-btn otp-btn--bio" data-otp-channel="biometric" disabled>Face Biometric</button>
                     <button type="button" class="otp-btn otp-btn--console hide-always" data-otp-channel="console" id="otpConsoleDevBtn" hidden>Console</button>
                   </div>
-                  <label for="otp">OTP Code</label>
-                  <div class="otp-action-row">
-                    <div class="otp-input-wrap">
-                      <input type="text" id="otp" placeholder="Enter OTP Code" disabled autocomplete="one-time-code" inputmode="numeric" />
-                      <button type="button" id="otpViewToggle" class="otp-view-toggle" aria-label="Show OTP" hidden disabled>View OTP</button>
-                    </div>
-                    <button type="button" id="generateOtpButton" class="otp-btn otp-generate-btn" disabled>Generate OTP</button>
-                    <button type="button" id="resendOtpButton" class="otp-btn otp-resend-btn" disabled>Resend OTP</button>
+                  <div class="otp-input-wrap">
+                    <label for="otp" class="sr-only">OTP Code</label>
+                    <input type="text" id="otp" placeholder="OTP Code" disabled autocomplete="one-time-code" inputmode="numeric" aria-label="OTP Code" />
+                    <button type="button" id="otpViewToggle" class="otp-view-toggle" aria-label="Show OTP" hidden disabled>View OTP</button>
                   </div>
+                  <button type="button" id="generateOtpButton" class="otp-btn otp-generate-btn" disabled>Generate OTP</button>
+                  <button type="button" id="resendOtpButton" class="otp-btn otp-resend-btn" disabled>Resend OTP</button>
                 </div>
-
-                <select id="otpChannel" hidden aria-hidden="true">
-                  <option value="email" selected>Email only</option>
-                  <option value="sms_email">SMS &amp; Email</option>
-                  <option value="sms">SMS only</option>
-                  <option value="face">Face Biometric</option>
-                  <option value="biometric">Face Biometric (legacy)</option>
-                  <option value="console" data-sysdev-only="1">Console</option>
-                </select>
-
-                <button type="button" id="verifyButton" hidden aria-hidden="true" tabindex="-1">Verify OTP</button>
-
-                <button type="button" id="loginButton" class="login-submit-btn" disabled>Start Session</button>
               </div>
 
-              <div id="loginRecoveryLinks" class="bottom-links bottom-links--recovery">
-                <button type="button" class="link-btn link-btn--recovery" data-auth-panel="forgotUsernamePanel">FORGOT USERNAME</button>
-                <button type="button" class="link-btn link-btn--recovery" data-auth-panel="hoiUnblockPanel">PRINCIPAL / HOI UNBLOCK</button>
-                <button type="button" class="link-btn link-btn--recovery" data-auth-panel="forgotPasswordPanel">FORGOT PASSWORD</button>
-              </div>
+              <select id="otpChannel" hidden aria-hidden="true">
+                <option value="email" selected>Email only</option>
+                <option value="sms_email">SMS &amp; Email</option>
+                <option value="sms">SMS only</option>
+                <option value="face">Face Biometric</option>
+                <option value="biometric">Face Biometric (legacy)</option>
+                <option value="console" data-sysdev-only="1">Console</option>
+              </select>
 
-              <section id="forgotPasswordPanel" class="auth-panel auth-panel--recovery" hidden>
-                <button type="button" class="link-btn auth-panel-back" data-auth-panel="loginFormSection">← BACK TO LOGIN</button>
-                <h4 class="auth-panel-heading">Forgot Password</h4>
-                <p class="description mb-8">Enter institution code and username. Choose how to receive your OTP.</p>
-                <div class="forgot-password-flow auth-flow-grid">
-                  <div class="forgot-password-step">
-                    <h5>Step 1 — Identify account</h5>
-                    <label class="mfa-label forgot-password-mfa-label">Delivery method</label>
-                    <div class="otp-buttons forgot-password-method-buttons" id="forgotPasswordMethodButtons" role="group" aria-label="OTP delivery method">
-                      <button type="button" class="otp-btn is-active" data-fp-channel="email">Email</button>
-                      <button type="button" class="otp-btn" data-fp-channel="sms">SMS</button>
-                      <button type="button" class="otp-btn otp-btn--both" data-fp-channel="sms_email">Both</button>
-                      <button type="button" class="otp-btn otp-btn--bio" data-fp-channel="biometric" disabled title="Biometric is not available for password reset">Biometric</button>
-                    </div>
-                    <div class="auth-inline-row auth-inline-row--4">
-                      <label class="auth-inline-field" for="forgotPasswordInstitutionCode"><span>Institution Code</span><input id="forgotPasswordInstitutionCode" placeholder="Institution Code" autocomplete="organization" /></label>
-                      <label class="auth-inline-field" for="forgotPasswordUsername"><span>Username</span><input id="forgotPasswordUsername" placeholder="Username" autocomplete="username" /></label>
-                      <label class="auth-inline-field" id="forgotPasswordEmailWrap" for="forgotPasswordEmail"><span>Registered Email</span><input id="forgotPasswordEmail" type="email" placeholder="Registered email" autocomplete="email" /></label>
-                      <label class="auth-inline-field" id="forgotPasswordPhoneWrap" for="forgotPasswordPhone" hidden><span>Registered Mobile</span><input id="forgotPasswordPhone" placeholder="07… / +254…" inputmode="tel" autocomplete="tel" /></label>
-                      <button type="button" id="forgotPasswordSendOtpButton" class="otp-btn auth-inline-action">Send OTP</button>
-                    </div>
+              <button type="button" id="verifyButton" hidden aria-hidden="true" tabindex="-1">Verify OTP</button>
+
+              <button type="button" id="loginButton" class="login-submit-btn btn-primary" disabled>Start Session</button>
+            </div>
+
+            <div id="loginRecoveryLinks" class="bottom-links bottom-links--recovery">
+              <button type="button" class="link-btn link-btn--recovery" data-auth-panel="forgotUsernamePanel">Forgot Username</button>
+              <button type="button" class="link-btn link-btn--recovery" data-auth-panel="hoiUnblockPanel">Principal / HOI Unblock</button>
+              <button type="button" class="link-btn link-btn--recovery" data-auth-panel="forgotPasswordPanel">Forgot Password</button>
+            </div>
+
+            <section id="forgotPasswordPanel" class="auth-panel auth-panel--recovery" hidden>
+              <button type="button" class="link-btn auth-panel-back" data-auth-panel="loginFormSection">← Back to Login</button>
+              <h4 class="auth-panel-heading">Forgot Password</h4>
+              <p class="description mb-8">Enter institution code and username. Choose how to receive your OTP.</p>
+              <div class="forgot-password-flow auth-flow-grid">
+                <div class="forgot-password-step">
+                  <h5>Step 1 — Identify account</h5>
+                  <label class="mfa-label forgot-password-mfa-label">Delivery method</label>
+                  <div class="otp-buttons forgot-password-method-buttons" id="forgotPasswordMethodButtons" role="group" aria-label="OTP delivery method">
+                    <button type="button" class="otp-btn is-active" data-fp-channel="email">Email</button>
+                    <button type="button" class="otp-btn" data-fp-channel="sms">SMS</button>
+                    <button type="button" class="otp-btn otp-btn--both" data-fp-channel="sms_email">Both</button>
+                    <button type="button" class="otp-btn otp-btn--bio" data-fp-channel="biometric" disabled title="Biometric is not available for password reset">Biometric</button>
                   </div>
-                  <div class="forgot-password-step forgot-password-step--verify">
-                    <h5>Step 2 — Verify OTP &amp; set password</h5>
-                    <div class="auth-inline-row auth-inline-row--4">
-                      <label class="auth-inline-field" for="forgotPasswordOtp"><span>OTP Code</span><input id="forgotPasswordOtp" placeholder="6-digit OTP" inputmode="numeric" maxlength="6" autocomplete="one-time-code" /></label>
-                      <label class="auth-inline-field auth-inline-field--password" for="forgotPasswordNewPassword"><span>New Password</span>
-                        <span class="auth-password-wrap"><input id="forgotPasswordNewPassword" type="password" autocomplete="new-password" /><button type="button" class="auth-password-toggle" data-toggle-for="forgotPasswordNewPassword" aria-label="Show new password">Show</button></span>
-                      </label>
-                      <label class="auth-inline-field auth-inline-field--password" for="forgotPasswordConfirmNewPassword"><span>Confirm New Password</span>
-                        <span class="auth-password-wrap"><input id="forgotPasswordConfirmNewPassword" type="password" autocomplete="new-password" /><button type="button" class="auth-password-toggle" data-toggle-for="forgotPasswordConfirmNewPassword" aria-label="Show confirm password">Show</button></span>
-                      </label>
-                      <button type="button" id="forgotPasswordButton" class="otp-btn auth-inline-action">Reset Password</button>
-                    </div>
-                    <p id="forgotPasswordFieldError" class="forgot-password-field-error" hidden aria-live="polite"></p>
+                  <div class="auth-inline-row auth-inline-row--4">
+                    <label class="auth-inline-field" for="forgotPasswordInstitutionCode"><span>Institution Code</span><input id="forgotPasswordInstitutionCode" placeholder="Institution Code" autocomplete="organization" /></label>
+                    <label class="auth-inline-field" for="forgotPasswordUsername"><span>Username</span><input id="forgotPasswordUsername" placeholder="USERNAME" autocomplete="off" autocapitalize="characters" style="text-transform: uppercase" /></label>
+                    <label class="auth-inline-field" id="forgotPasswordEmailWrap" for="forgotPasswordEmail"><span>Registered Email</span><input id="forgotPasswordEmail" type="email" placeholder="Registered email" autocomplete="email" /></label>
+                    <label class="auth-inline-field" id="forgotPasswordPhoneWrap" for="forgotPasswordPhone" hidden><span>Registered Mobile</span><input id="forgotPasswordPhone" placeholder="07… / +254…" inputmode="tel" autocomplete="tel" /></label>
+                    <button type="button" id="forgotPasswordSendOtpButton" class="otp-btn auth-inline-action">Send OTP</button>
                   </div>
                 </div>
-              </section>
+                <div class="forgot-password-step forgot-password-step--verify">
+                  <h5>Step 2 — Verify OTP &amp; set password</h5>
+                  <div class="auth-inline-row auth-inline-row--4">
+                    <label class="auth-inline-field" for="forgotPasswordOtp"><span>OTP Code</span><input id="forgotPasswordOtp" placeholder="6-digit OTP" inputmode="numeric" maxlength="6" autocomplete="one-time-code" /></label>
+                    <label class="auth-inline-field auth-inline-field--password" for="forgotPasswordNewPassword"><span>New Password</span>
+                      <span class="auth-password-wrap"><input id="forgotPasswordNewPassword" type="password" autocomplete="new-password" /><button type="button" class="auth-password-toggle" data-toggle-for="forgotPasswordNewPassword" aria-label="Show new password">Show</button></span>
+                    </label>
+                    <label class="auth-inline-field auth-inline-field--password" for="forgotPasswordConfirmNewPassword"><span>Confirm New Password</span>
+                      <span class="auth-password-wrap"><input id="forgotPasswordConfirmNewPassword" type="password" autocomplete="new-password" /><button type="button" class="auth-password-toggle" data-toggle-for="forgotPasswordConfirmNewPassword" aria-label="Show confirm password">Show</button></span>
+                    </label>
+                    <button type="button" id="forgotPasswordButton" class="otp-btn auth-inline-action">Reset Password</button>
+                  </div>
+                  <p id="forgotPasswordFieldError" class="forgot-password-field-error" hidden aria-live="polite"></p>
+                </div>
+              </div>
+            </section>
 
-              <section id="forgotUsernamePanel" class="auth-panel auth-panel--recovery" hidden>
-                <button type="button" class="link-btn auth-panel-back" data-auth-panel="loginFormSection">← BACK TO LOGIN</button>
-                <h4 class="auth-panel-heading">Forgot Username?</h4>
-                <p class="forgot-username-guidance description">
-                  For username reset, contact your <strong>Principal / HOI</strong> or the <strong>System Developer</strong>.
-                  They will verify your identity and reset your portal username.
+            <section id="forgotUsernamePanel" class="auth-panel auth-panel--recovery" hidden>
+              <button type="button" class="link-btn auth-panel-back" data-auth-panel="loginFormSection">← Back to Login</button>
+              <h4 class="auth-panel-heading">Forgot Username?</h4>
+              <p class="forgot-username-guidance description">
+                For username reset, contact your <strong>Principal / HOI</strong> or the <strong>System Developer</strong>.
+                They will verify your identity and reset your portal username.
+              </p>
+            </section>
+
+            <section id="hoiUnblockPanel" class="auth-panel auth-panel--recovery" hidden>
+              <button type="button" class="link-btn auth-panel-back" data-auth-panel="loginFormSection">← Back to Login</button>
+              <h4 class="auth-panel-heading">Principal / HOI Unblock</h4>
+              <p class="description mb-8">Unblock your Principal/HOI account after lockout.</p>
+              <div class="hoi-unblock-flow auth-flow-grid">
+                <div class="auth-inline-row auth-inline-row--4">
+                  <label class="auth-inline-field" for="hoiUnblockPortalRole"><span>Portal Role</span><input id="hoiUnblockPortalRole" value="Principal / HOI" readonly /></label>
+                  <label class="auth-inline-field" for="hoiUnblockInstitutionCode"><span>Institution Code</span><input id="hoiUnblockInstitutionCode" placeholder="Institution code" autocomplete="organization" /></label>
+                  <label class="auth-inline-field" for="hoiUnblockPhone"><span>Phone Number</span><input id="hoiUnblockPhone" placeholder="07… / +254…" inputmode="tel" /></label>
+                  <label class="auth-inline-field" for="hoiUnblockEmail"><span>Email</span><input id="hoiUnblockEmail" type="email" placeholder="Registered email" autocomplete="email" /></label>
+                </div>
+                <div class="auth-inline-row auth-inline-row--4">
+                  <label class="auth-inline-field" for="hoiUnblockNewPassword"><span>New Password</span><input id="hoiUnblockNewPassword" type="password" autocomplete="new-password" /></label>
+                  <label class="auth-inline-field" for="hoiUnblockConfirmPassword"><span>Confirm Password</span><input id="hoiUnblockConfirmPassword" type="password" autocomplete="new-password" /></label>
+                  <label class="auth-inline-field" for="hoiUnblockOtp"><span>OTP Code</span><input id="hoiUnblockOtp" placeholder="6-digit OTP" inputmode="numeric" maxlength="6" /></label>
+                  <div class="auth-inline-actions">
+                    <button type="button" id="hoiUnblockSendOtp" class="otp-btn">Send OTP</button>
+                    <button type="button" id="hoiUnblockResendOtp" class="otp-btn">Resend OTP</button>
+                    <button type="button" id="hoiUnblockSubmit" class="otp-btn">Unblock Account</button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <div id="portalRedirectSection" class="portal-redirect" hidden aria-hidden="true"></div>
+
+            <div id="portalEmbedSection" class="portal-embed" hidden>
+              <button type="button" id="portalEmbedBackBtn" class="link-btn portal-embed-back">← Back to Main Index</button>
+              <iframe
+                id="portalEmbedFrame"
+                class="portal-embed__frame"
+                title="Portal"
+                referrerpolicy="same-origin"
+                scrolling="yes"
+              ></iframe>
+              <div id="portalEmbedFallback" class="portal-embed-fallback" hidden>
+                <p class="portal-embed-fallback__text">
+                  Portal could not load. Open the IMIS app at the same address as this page (for example
+                  <strong>this server’s URL</strong>), not as a saved file, then try again.
                 </p>
-              </section>
-
-              <section id="hoiUnblockPanel" class="auth-panel auth-panel--recovery" hidden>
-                <button type="button" class="link-btn auth-panel-back" data-auth-panel="loginFormSection">← BACK TO LOGIN</button>
-                <h4 class="auth-panel-heading">Principal / HOI Unblock</h4>
-                <p class="description mb-8">Unblock your Principal/HOI account after lockout.</p>
-                <div class="hoi-unblock-flow auth-flow-grid">
-                  <div class="auth-inline-row auth-inline-row--4">
-                    <label class="auth-inline-field" for="hoiUnblockPortalRole"><span>Portal Role</span><input id="hoiUnblockPortalRole" value="Principal / HOI" readonly /></label>
-                    <label class="auth-inline-field" for="hoiUnblockInstitutionCode"><span>Institution Code</span><input id="hoiUnblockInstitutionCode" placeholder="Institution code" autocomplete="organization" /></label>
-                    <label class="auth-inline-field" for="hoiUnblockPhone"><span>Phone Number</span><input id="hoiUnblockPhone" placeholder="07… / +254…" inputmode="tel" /></label>
-                    <label class="auth-inline-field" for="hoiUnblockEmail"><span>Email</span><input id="hoiUnblockEmail" type="email" placeholder="Registered email" autocomplete="email" /></label>
-                  </div>
-                  <div class="auth-inline-row auth-inline-row--4">
-                    <label class="auth-inline-field" for="hoiUnblockNewPassword"><span>New Password</span><input id="hoiUnblockNewPassword" type="password" autocomplete="new-password" /></label>
-                    <label class="auth-inline-field" for="hoiUnblockConfirmPassword"><span>Confirm Password</span><input id="hoiUnblockConfirmPassword" type="password" autocomplete="new-password" /></label>
-                    <label class="auth-inline-field" for="hoiUnblockOtp"><span>OTP Code</span><input id="hoiUnblockOtp" placeholder="6-digit OTP" inputmode="numeric" maxlength="6" /></label>
-                    <div class="auth-inline-actions">
-                      <button type="button" id="hoiUnblockSendOtp" class="otp-btn">Send OTP</button>
-                      <button type="button" id="hoiUnblockResendOtp" class="otp-btn">Resend OTP</button>
-                      <button type="button" id="hoiUnblockSubmit" class="otp-btn">Unblock Account</button>
-                    </div>
-                  </div>
-                </div>
-              </section>
-
-              <div id="portalRedirectSection" class="portal-redirect" hidden aria-hidden="true"></div>
-
-              <div id="portalEmbedSection" class="portal-embed" hidden>
-                <button type="button" id="portalEmbedBackBtn" class="link-btn portal-embed-back">← Back to Main Index</button>
-                <iframe
-                  id="portalEmbedFrame"
-                  class="portal-embed__frame"
-                  title="Portal"
-                  referrerpolicy="same-origin"
-                  scrolling="yes"
-                ></iframe>
-                <div id="portalEmbedFallback" class="portal-embed-fallback" hidden>
-                  <p class="portal-embed-fallback__text">
-                    Portal could not load. Open the IMIS app at the same address as this page (for example
-                    <strong>this server’s URL</strong>), not as a saved file, then try again.
-                  </p>
-                  <a id="portalEmbedFallbackLink" class="portal-embed-fallback__link" href="/institution-application.html" target="_blank" rel="noopener">Open portal in a new tab</a>
-                </div>
+                <a id="portalEmbedFallbackLink" class="portal-embed-fallback__link" href="/institution-application.html" target="_blank" rel="noopener">Open portal in a new tab</a>
               </div>
             </div>
-          </div>
           </div>
         </div>
       </div>
 
-      <p class="right-footer imis-login-footer">
-        Powered by <strong>THE IMIS ENTERPRISE LIMITED</strong>
-        <span class="right-footer__sep" aria-hidden="true">·</span>
+      <a href="/resources.html" class="public-resources-link">GENERATE PROFESSIONAL DOCUMENTS, EXAM PAPERS &amp; TEACHER NOTES</a>
+
+      <p class="login-footer imis-login-footer">
+        Powered by <strong>Barrister Digital Solutions Limited</strong>
+        <span class="login-footer__sep" aria-hidden="true">·</span>
         <span>0725757767</span>
-        <span class="right-footer__sep" aria-hidden="true">·</span>
+        <span class="login-footer__sep" aria-hidden="true">·</span>
         <a href="mailto:support@theimis.com">support@theimis.com</a>
-        <span class="right-footer__sep" aria-hidden="true">·</span>
+        <span class="login-footer__sep" aria-hidden="true">·</span>
         <span>&copy; 2017 THE-IMIS. All Rights Reserved.</span>
       </p>
-    </div>
     </div>
 
     <div id="featureDetailModal" class="feature-modal" hidden>
@@ -577,10 +762,8 @@
       </div>
     </div>
 
-    <script src="/js/imis-install-app.js?v=548-v1"></script>
     <script src="/js/imis-biometric-camera.js?v=494"></script>
     <script src="/imis-biometric.js?v=263"></script>
-    <script src="/main.js?v=575"></script>
-    <script src="/pwa-register.js?v=110" defer></script>
+    <script src="/main.js?v=rev632-dash-gov-security"></script>
   </body>
 </html>

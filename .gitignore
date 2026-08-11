@@ -15,3 +15,15 @@ logs/**/*.log
 !logs/**/.gitkeep
 data/exam-engine/*
 !data/exam-engine/.gitkeep
+
+# Large local backups — keep on disk/VPS, not GitHub (>100MB limit)
+backups/*.sql
+backups/*.sql.gz
+backups/**/*.sql.gz
+backups/*.tar.gz
+backups/*.json
+!backups/backup-manifest.json
+!backups/README.txt
+*.tar.gz
+imis-*.tar.gz
+attempted-changes-review.patch

@@ -1,5 +1,7 @@
 const TSC_DASHBOARD = {
   panel: null,
+  refreshTimer: null,
+  selectedTeacherId: null,
   pickerIds: {
     instSelect: 'tsc-inst-select',
     instFilter: 'tsc-inst-filter',
@@ -19,7 +21,31 @@ const TSC_DASHBOARD = {
     this.bindEvents();
     IMIS_V2.bindSections(this.panel);
     IMIS_V2.startClock('portal-clock');
+    this.startRefresh();
     await this.loadAll();
+  },
+
+  startRefresh() {
+    if (this.refreshTimer) clearInterval(this.refreshTimer);
+    this.refreshTimer = setInterval(() => {
+      if (document.getElementById('panel-tsc')?.style.display === 'none') return;
+      void this.loadAll(true);
+    }, 20000);
+    this.laRatioTimer = setInterval(() => {
+      if (document.getElementById('panel-tsc')?.style.display === 'none') return;
+      void this.refreshLaRatio();
+    }, 2000);
+  },
+
+  staticSection(id, icon, title, colour) {
+    return `
+      <div class="imis-v2-section-header imis-v2-section-header--static" style="border-left-color:${colour};cursor:default;">
+        <div class="imis-v2-section-header__left">
+          <i class="fa ${icon}" style="color:${colour};" aria-hidden="true"></i>
+          <span>${title.toUpperCase()}</span>
+        </div>
+      </div>
+      <div id="section-body-${id}" class="imis-v2-section-body">`;
   },
 
   render() {
@@ -40,55 +66,152 @@ const TSC_DASHBOARD = {
       })}
       <div class="imis-dash-body">
         ${IMIS_NATIONAL_FILTERS.renderPickerBar('tsc', this.pickerIds)}
-        <div id="tsc-inst-detail" class="imis-card imis-v2-card" style="display:none;background:${card};margin-bottom:10px;">
-          <div class="imis-card-title" style="color:${accent};">
-            <i class="fa fa-school"></i> Institution Teacher Overview
+        <div class="imis-v2-kpi-row-8 imis-v2-kpi-row-compact">
+          ${V.kpiCard({ id: 'tsc-total-learners', label: 'Total Learners', icon: 'fa-users', border: V.BORDER.gold, bg: card, module: 'admission' })}
+          ${V.kpiCard({ id: 'tsc-disability-learners', label: 'Learners with Disabilities', shortLabel: 'Disability Learners', icon: 'fa-wheelchair', border: V.BORDER.purple, bg: card, module: 'admission' })}
+          ${V.kpiCard({ id: 'tsc-male-learners', label: 'Male Learners', shortLabel: 'Male Learners', icon: 'fa-mars', border: V.BORDER.blue, bg: card })}
+          ${V.kpiCard({ id: 'tsc-female-learners', label: 'Female Learners', shortLabel: 'Female Learners', icon: 'fa-venus', border: V.BORDER.pink, bg: card })}
+          ${V.kpiCard({ id: 'tsc-enroll-term', label: 'Enrollment This Term', shortLabel: 'Enroll This Term', icon: 'fa-user-plus', border: V.BORDER.teal, bg: card, module: 'admissions-hub' })}
+          ${V.kpiCard({ id: 'tsc-enroll-yoy', label: 'Enrollment vs Last Year', shortLabel: 'Enroll vs Last Yr', icon: 'fa-chart-line', border: V.BORDER.green, bg: card })}
+          ${V.kpiCard({ id: 'tsc-enroll-trend', label: 'Enrollment Trend', shortLabel: 'Enroll Trend', icon: 'fa-arrow-trend-up', border: V.BORDER.amber, bg: card })}
+          ${V.kpiCard({ id: 'tsc-gpi', label: 'Gender Parity Index', shortLabel: 'GPI', icon: 'fa-scale-balanced', border: V.BORDER.purple, bg: card })}
+        </div>
+        <div class="imis-v2-kpi-row-7 imis-v2-kpi-row-compact">
+          ${V.kpiCard({ id: 'tsc-att', label: 'Attendance Rate (Today)', shortLabel: 'Attendance Today', icon: 'fa-user-check', border: V.BORDER.green, bg: card, module: 'learner-attendance-management' })}
+          ${V.kpiCard({ id: 'tsc-chronic-abs', label: 'Absent Today', shortLabel: 'Absent Today', icon: 'fa-user-xmark', border: V.BORDER.red, bg: card, module: 'learner-attendance-management' })}
+          ${V.kpiCard({ id: 'tsc-teacher-present', label: 'Teachers Present Today', shortLabel: 'Teachers Present', icon: 'fa-chalkboard-user', border: V.BORDER.orange, bg: card, module: 'staff-attendance' })}
+          ${V.kpiCard({ id: 'tsc-teacher-awop', label: 'Teachers AWoP Today', shortLabel: 'Teachers AWoP', icon: 'fa-user-clock', border: V.BORDER.red, bg: card, module: 'staff-attendance' })}
+          ${V.kpiCard({ id: 'tsc-institutions', label: 'Registered Institutions', shortLabel: 'Institutions', icon: 'fa-school', border: V.BORDER.gold, bg: card })}
+          ${V.kpiCard({ id: 'tsc-not-reporting', label: 'Institutions Not Reporting', shortLabel: 'Not Reporting', icon: 'fa-triangle-exclamation', border: V.BORDER.amber, bg: card })}
+          ${V.kpiCard({ id: 'tsc-dropout', label: 'Dropout Rate', shortLabel: 'Dropout Rate', icon: 'fa-person-walking-arrow-right', border: V.BORDER.red, bg: card, module: 'admission' })}
+        </div>
+        <div class="imis-v2-kpi-row-7 imis-v2-kpi-row-compact">
+          ${V.kpiCard({ id: 'tsc-total-teachers', label: 'TSC Teachers', shortLabel: 'TSC Teachers', icon: 'fa-chalkboard-user', border: V.BORDER.orange, bg: card, module: 'management-staff-service' })}
+          ${V.kpiCard({ id: 'tsc-male', label: 'Male Teachers', shortLabel: 'Male Teachers', icon: 'fa-mars', border: V.BORDER.blue, bg: card })}
+          ${V.kpiCard({ id: 'tsc-female', label: 'Female Teachers', shortLabel: 'Female Teachers', icon: 'fa-venus', border: V.BORDER.pink, bg: card })}
+          ${V.kpiCard({ id: 'tsc-on-leave', label: 'On Leave (HR)', shortLabel: 'On Leave', icon: 'fa-plane-departure', border: V.BORDER.orange, bg: card, module: 'hr-leave' })}
+          ${V.kpiCard({ id: 'tsc-tlr', label: 'Teacher–Learner Ratio', shortLabel: 'TLR', icon: 'fa-scale-balanced', border: V.BORDER.gold, bg: card })}
+          ${V.kpiCard({ id: 'tsc-missing-tsc', label: 'Missing TSC Numbers', shortLabel: 'Missing TSC #', icon: 'fa-id-card', border: V.BORDER.red, bg: card, module: 'management-staff-service' })}
+          ${V.kpiCard({ id: 'tsc-vacancies', label: 'Vacancies Open', icon: 'fa-briefcase', border: V.BORDER.green, bg: card })}
+        </div>
+
+        ${V.sectionHeader('tsc-finance', 'fa-coins', 'Finance Records', accent, true)}
+        <div id="section-body-tsc-finance" class="imis-v2-section-body">
+          <div class="imis-card imis-v2-card" style="background:${card};margin-bottom:10px;">
+            <div class="imis-card-title" style="color:${accent};">
+              Capitation &amp; Vote Heads
+              <span class="imis-source-tag">Source: finance_session_sync</span>
+            </div>
+            <div id="tsc-finance-rows"></div>
           </div>
-          <div id="tsc-inst-detail-rows"></div>
         </div>
-        <div class="imis-v2-kpi-row-6">
-          ${V.kpiCard({ id: 'tsc-total-teachers', label: 'Total Teachers', icon: 'fa-chalkboard-user', border: V.BORDER.orange, bg: card, module: 'management-staff-service' })}
-          ${V.kpiCard({ id: 'tsc-active', label: 'Active Teachers', icon: 'fa-circle-check', border: V.BORDER.green, bg: card })}
-          ${V.kpiCard({ id: 'tsc-male', label: 'Male Teachers', icon: 'fa-mars', border: V.BORDER.blue, bg: card })}
-          ${V.kpiCard({ id: 'tsc-female', label: 'Female Teachers', icon: 'fa-venus', border: V.BORDER.pink, bg: card })}
-          ${V.kpiCard({ id: 'tsc-on-leave', label: 'Teachers on Leave', icon: 'fa-plane-departure', border: V.BORDER.orange, bg: card, module: 'hr-leave' })}
-          ${V.kpiCard({ id: 'tsc-pending-deploy', label: 'Pending Deployment', icon: 'fa-truck', border: V.BORDER.amber, bg: card, module: 'management-staff-service' })}
+
+        ${V.sectionHeader('tsc-learners-register', 'fa-id-card', 'Learners Master Register', accent, true)}
+        <div id="section-body-tsc-learners-register" class="imis-v2-section-body">
+          <div class="imis-card imis-v2-card" style="background:${card};margin-bottom:10px;">
+            <div id="tsc-learners-register-mount"></div>
+          </div>
         </div>
-        <div class="imis-v2-kpi-row-6">
-          ${V.kpiCard({ id: 'tsc-avg-att', label: 'Average Attendance Today', icon: 'fa-user-check', border: V.BORDER.green, bg: card, module: 'attendance' })}
-          ${V.kpiCard({ id: 'tsc-absent', label: 'Absent Unexcused', icon: 'fa-user-xmark', border: V.BORDER.red, bg: card, module: 'attendance' })}
-          ${V.kpiCard({ id: 'tsc-coverage', label: `Lesson Coverage (${f.term_name})`, icon: 'fa-chart-gantt', border: V.BORDER.gold, bg: card, module: 'timetable-hub' })}
-          ${V.kpiCard({ id: 'tsc-vacancies', label: 'Vacancies Posted', icon: 'fa-briefcase', border: V.BORDER.green, bg: card, module: 'vacancies-hub' })}
-          ${V.kpiCard({ id: 'tsc-transfers', label: 'Teachers on Transfer', icon: 'fa-right-left', border: V.BORDER.blue, bg: card, module: 'management-staff-service' })}
-          ${V.kpiCard({ id: 'tsc-cpd', label: 'CPD Pending', icon: 'fa-graduation-cap', border: V.BORDER.purple, bg: card, module: 'hr-training' })}
+
+        ${V.sectionHeader('tsc-enrollment', 'fa-users-rectangle', 'Learner Enrollment Analytics', accent, true)}
+        <div id="section-body-tsc-enrollment" class="imis-v2-section-body">
+          <div class="imis-card imis-v2-card" style="background:${card};margin-bottom:10px;">
+            <div class="imis-card-title" style="color:${accent};">
+              Enrollment per Grade / Stream
+              <span class="imis-source-tag">Source: Admission Register</span>
+            </div>
+            <div id="tsc-grade-stream-grid" class="moe-h-grid-wrap"></div>
+          </div>
+          <div class="moe-la-bom-split">
+            <div class="imis-card imis-v2-card" style="background:${card};">
+              <div class="imis-card-title" style="color:${accent};">
+                Teacher Learning Area Ratio
+                <span class="imis-source-tag">Refreshes every 2s · Teacher Profiles</span>
+              </div>
+              <div id="tsc-la-ratio-grid" class="moe-h-grid-wrap"></div>
+            </div>
+            <div class="imis-card imis-v2-card" style="background:${card};">
+              <div class="imis-card-title" style="color:${accent};">
+                BOM &amp; PA Members
+                <span class="imis-source-tag">Source: User Registration · bom_profiles · pa_profiles</span>
+              </div>
+              <div id="tsc-bom-grid" class="moe-h-grid-wrap"></div>
+            </div>
+          </div>
+          <div class="imis-card imis-v2-card moe-establishment-block" style="background:${card};">
+            <div class="imis-card-title" style="color:${accent};">
+              Teacher Establishment by Level &amp; Gender
+              <span class="imis-source-tag">Source: Teacher Registration (employer: TSC)</span>
+            </div>
+            <div id="tsc-establishment-rows"></div>
+          </div>
         </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;" class="imis-mid-row">
+
+        ${this.staticSection('tsc-discipline', 'fa-gavel', 'Learners Discipline Records', '#ff7070')}
           <div class="imis-card imis-v2-card" style="background:${card};">
-            <div class="imis-card-title" style="color:${accent};">Teacher Category</div>
-            <div id="tsc-category-rows"></div>
-          </div>
-          <div class="imis-card imis-v2-card" style="background:${card};">
-            <div class="imis-card-title" style="color:${accent};">Attendance by Institution Type</div>
-            <div id="tsc-att-type-rows"></div>
-          </div>
-          <div class="imis-card imis-v2-card" style="background:${card};">
-            <div class="imis-card-title" style="color:${accent};">Lesson Coverage per LA</div>
-            <div id="tsc-coverage-la-rows"></div>
+            <div class="imis-card-title" style="color:${accent};">
+              Misconduct &amp; Indiscipline
+              <span class="imis-source-tag">Source: Misconduct Register</span>
+            </div>
+            <div id="tsc-discipline-rows"></div>
           </div>
         </div>
-        <div class="imis-card imis-v2-card" style="background:${card};">
-          <div class="imis-card-title" style="color:${accent};">National Teacher Attendance Trend</div>
-          <div class="imis-chart-wrap" style="height:130px;">
-            <canvas id="chart-tsc-att-trend" role="img" aria-label="Teacher attendance trend"></canvas>
+
+        ${this.staticSection('tsc-assets', 'fa-boxes-stacked', 'Assets Registered', '#ffbb45')}
+          <div class="imis-card imis-v2-card" style="background:${card};">
+            <div class="imis-card-title" style="color:${accent};">
+              Institution Assets &amp; Strategic Plan
+              <span class="imis-source-tag">Source: Asset Register</span>
+            </div>
+            <div id="tsc-assets-rows"></div>
           </div>
         </div>
-        ${window.IMIS_V2_CATALOG ? IMIS_V2_CATALOG.renderExtras('tsc', card) : ''}
+
+        ${this.staticSection('tsc-lesson', 'fa-chalkboard', 'Teacher Lesson Coverage', '#ffbb45')}
+          <div class="imis-card imis-v2-card" style="background:${card};margin-bottom:8px;">
+            <div class="imis-card-title" style="color:${accent};">Select TSC Teacher (TSC Number Required)</div>
+            <select id="tsc-teacher-select" class="imis-select" style="max-width:480px;">
+              <option value="">— Select teacher with TSC number —</option>
+            </select>
+            <div id="tsc-teacher-select-note" class="moe-source-note"></div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;" class="imis-mid-row">
+            <div class="imis-card imis-v2-card" style="background:${card};">
+              <div class="imis-card-title" style="color:${accent};">Weekly Timetable</div>
+              <div id="tsc-teacher-timetable"><div class="imis-loading">Select a teacher</div></div>
+            </div>
+            <div class="imis-card imis-v2-card" style="background:${card};">
+              <div class="imis-card-title" style="color:${accent};">Attendance Trend (14 days)</div>
+              <div class="imis-chart-wrap" style="height:120px;"><canvas id="chart-tsc-teacher-att" role="img"></canvas></div>
+            </div>
+            <div class="imis-card imis-v2-card" style="background:${card};">
+              <div class="imis-card-title" style="color:${accent};">Professional Documents</div>
+              <div id="tsc-teacher-pd"><div class="imis-loading">Select a teacher</div></div>
+            </div>
+          </div>
+        </div>
+
+        ${this.staticSection('tsc-leave', 'fa-plane-departure', 'Teachers on Leave (Leave Management)', '#74b9ff')}
+          <div class="imis-card imis-v2-card" style="background:${card};">
+            <div class="imis-card-title" style="color:${accent};">
+              HR Leave Register
+              <span class="imis-source-tag">Source: Leave Management → hr_leave_requests</span>
+            </div>
+            <div id="tsc-leave-rows"></div>
+          </div>
+        </div>
       </div>
     `);
   },
 
   bindEvents() {
     IMIS_NATIONAL_FILTERS.bindPickerEvents('tsc', this.pickerIds, () => this.reload());
+    this.panel?.addEventListener('change', (e) => {
+      if (e.target?.id === 'tsc-teacher-select') {
+        this.selectedTeacherId = Number(e.target.value || 0) || null;
+        void this.loadTeacherDetail(this.selectedTeacherId);
+      }
+    });
   },
 
   async reload() {
@@ -99,31 +222,311 @@ const TSC_DASHBOARD = {
     await this.loadAll();
   },
 
-  async loadAll() {
+  _gradeSortKey(grade) {
+    const g = String(grade || '').trim();
+    const m = g.match(/(\d+)/);
+    return m ? Number(m[1]) : 999;
+  },
+
+  renderGradeStreamGrid(grid) {
+    if (!grid || !grid.length) {
+      return '<div class="imis-loading">No enrollment data for selected scope</div>';
+    }
+    const byGrade = {};
+    grid.forEach((row) => {
+      const grade = row.grade || 'Unassigned';
+      if (!byGrade[grade]) byGrade[grade] = { streams: [], total: 0, male: 0, female: 0 };
+      byGrade[grade].streams.push(row);
+      byGrade[grade].total += Number(row.total || 0);
+      byGrade[grade].male += Number(row.male || 0);
+      byGrade[grade].female += Number(row.female || 0);
+    });
+    const grades = Object.keys(byGrade).sort((a, b) => this._gradeSortKey(a) - this._gradeSortKey(b) || a.localeCompare(b));
+    const cols = grades.map((grade) => {
+      const g = byGrade[grade];
+      const streamRows = g.streams
+        .sort((a, b) => String(a.stream).localeCompare(String(b.stream)))
+        .map((s) => {
+          const streamLabel = s.stream && s.stream !== '—' ? s.stream : 'Main';
+          return `<div class="moe-h-cell moe-h-stream">
+            <div class="moe-h-stream-name">${streamLabel}</div>
+            <div class="moe-h-num">${Number(s.total || 0).toLocaleString()}</div>
+            <div class="moe-h-sub">♂ ${Number(s.male || 0).toLocaleString()} · ♀ ${Number(s.female || 0).toLocaleString()}</div>
+          </div>`;
+        }).join('');
+      return `<div class="moe-h-col">
+        <div class="moe-h-grade">${grade}</div>
+        ${streamRows}
+        <div class="moe-h-total">Total: ${g.total.toLocaleString()}</div>
+      </div>`;
+    }).join('');
+    return `<div class="moe-h-grid">${cols}</div>`;
+  },
+
+  renderBomGrid(bom) {
+    return window.IMIS_NATIONAL_PANELS?.renderBomPaMembers(bom, { prefix: 'tsc' })
+      || '<div class="imis-loading">No compliance data</div>';
+  },
+
+  renderDisciplineTable(data, filters) {
+    return window.IMIS_NATIONAL_PANELS?.renderDisciplineOffences(data, filters, { prefix: 'tsc' })
+      || '<div class="imis-loading">Panel loader not ready</div>';
+  },
+
+  renderAssetsTable(data, filters) {
+    const instId = filters?.institution_id
+      || IMIS_NATIONAL_FILTERS.getFilters('tsc').institution_id
+      || Number(sessionStorage.getItem('imis_institution_id') || 0)
+      || null;
+    return window.IMIS_NATIONAL_PANELS?.renderInstitutionAssets(data, {
+      institutionId: instId,
+      prefix: 'tsc',
+      showUpload: window.IMIS_NATIONAL_PANELS?.canUploadInstitutionAssets?.() && !window.IMIS_NATIONAL_PANELS?.isMinistryOversightRole?.()
+    }) || '<div class="imis-loading">Panel loader not ready</div>';
+  },
+
+  renderLaRatioGrid(data) {
+    if (window.IMIS_DASH_SHARED?.renderLaRatioGrid) {
+      return IMIS_DASH_SHARED.renderLaRatioGrid(data, { prefix: 'tsc' });
+    }
+    const sections = data?.coverageSections || [];
+    if (sections.length) {
+      return sections.map((section) => {
+        const items = (section.items || []).map((r) => {
+          const label = r.la === 'ALL' ? 'Learning areas — ALL' : (r.la || '—');
+          return `<div class="moe-la-item">
+            <span>${label.replace(/</g, '&lt;')}</span>
+            <span class="moe-la-item__count">${Number(r.teachers || 0).toLocaleString()}</span>
+          </div>`;
+        }).join('');
+        return `<div style="margin-bottom:8px;">
+          <div class="moe-member-head" style="color:#5de8d8;">${section.level} · ${section.mode}</div>
+          <div class="moe-la-list">${items}</div>
+        </div>`;
+      }).join('') + `<div class="moe-h-sub" style="margin-top:8px;">TLR ${IMIS_DATA.safe(data.teacherLearnerRatio, '—')} · ${IMIS_DATA.safe(data.teachers, 0).toLocaleString()} TSC teachers · ${IMIS_DATA.safe(data.learners, 0).toLocaleString()} learners</div>`;
+    }
+    const items = data?.grid || [];
+    if (!items.length) {
+      return '<div class="imis-loading">No learning area coverage data</div>';
+    }
+    return `<div class="moe-la-list">${items.map((r) => `
+      <div class="moe-la-item">
+        <span>${(r.la || '—').replace(/</g, '&lt;')} · ${(r.level || '').replace(/</g, '&lt;')}</span>
+        <span class="moe-la-item__count">${Number(r.teachers || 0).toLocaleString()}</span>
+      </div>`).join('')}</div>
+    <div class="moe-h-sub" style="margin-top:8px;">TLR ${IMIS_DATA.safe(data.teacherLearnerRatio, '—')} · ${IMIS_DATA.safe(data.teachers, 0).toLocaleString()} TSC teachers · ${IMIS_DATA.safe(data.learners, 0).toLocaleString()} learners</div>`;
+  },
+
+  renderExamPerformance(exam, filters) {
+    if (!filters.institution_id) {
+      const batchEl = document.getElementById('tsc-exam-batch');
+      const summaryEl = document.getElementById('tsc-exam-summary');
+      if (batchEl) batchEl.innerHTML = '';
+      if (summaryEl) summaryEl.innerHTML = '<div class="imis-loading">Select an institution to view exam performance</div>';
+      return;
+    }
+    if (!exam || !exam.hasData) {
+      const batchEl = document.getElementById('tsc-exam-batch');
+      const summaryEl = document.getElementById('tsc-exam-summary');
+      if (batchEl) batchEl.innerHTML = '';
+      if (summaryEl) {
+        summaryEl.innerHTML = `<div class="imis-loading">${exam?.pendingMessage || exam?.message || `No exam data for ${filters.academic_year}, ${filters.term_name}`}</div>`;
+      }
+      return;
+    }
+    if (window.INSTITUTION_DASHBOARD?.renderExamPerformanceBlock) {
+      INSTITUTION_DASHBOARD.renderExamPerformanceBlock(exam, {
+        batch: 'tsc-exam-batch',
+        summary: 'tsc-exam-summary',
+        top3: 'tsc-exam-top3'
+      }, (s) => String(s || '').replace(/</g, '&lt;'));
+      const batchEl = document.getElementById('tsc-exam-batch');
+      if (batchEl && exam.batches?.length) {
+        batchEl.innerHTML = '';
+      }
+    }
+  },
+
+  async refreshLaRatio() {
+    const hub = window.IMIS_DASH_HUB;
+    const params = { ...IMIS_NATIONAL_FILTERS.apiParams('tsc'), _: Date.now() };
+    let laRatio;
+    if (hub?.loadNationalPanels) {
+      const snap = await hub.loadNationalPanels(params);
+      laRatio = snap?.laRatio;
+    } else {
+      laRatio = await IMIS_DATA.getTSCLaRatio(params);
+    }
+    const el = document.getElementById('tsc-la-ratio-grid');
+    if (el) {
+      el.innerHTML = this.renderLaRatioGrid(laRatio);
+      IMIS_DASH_SHARED?.bindPanelExports?.(el, { prefix: 'tsc', kind: 'la-ratio', params: { institution_id: IMIS_NATIONAL_FILTERS.getFilters('tsc').institution_id } });
+    }
+  },
+
+  async loadTeacherDetail(teacherId) {
     const V = IMIS_V2;
-    const filters = IMIS_NATIONAL_FILTERS.getFilters('tsc');
-    IMIS_NATIONAL_FILTERS.syncHeaderLabels('tsc', this.pickerIds);
+    if (!teacherId) {
+      document.getElementById('tsc-teacher-timetable').innerHTML = '<div class="imis-loading">Select a teacher</div>';
+      document.getElementById('tsc-teacher-pd').innerHTML = '<div class="imis-loading">Select a teacher</div>';
+      return;
+    }
+    const detail = await IMIS_DATA.getTSCTeacherDetail(teacherId);
+    const ttEl = document.getElementById('tsc-teacher-timetable');
+    const pdEl = document.getElementById('tsc-teacher-pd');
+    if (!detail?.teacher) {
+      if (ttEl) ttEl.innerHTML = '<div class="imis-loading">Teacher not found</div>';
+      return;
+    }
+    const t = detail.teacher;
+    if (ttEl) {
+      const slots = detail.timetable || [];
+      ttEl.innerHTML = slots.length
+        ? slots.map((s) => V.statRow(`${s.day} P${s.period}`, `${s.la || '—'} · ${s.grade || ''} ${s.stream || ''}`.trim(), '#5de8d8')).join('')
+        : '<div class="imis-loading">No timetable slots registered</div>';
+    }
+    if (pdEl) {
+      const docs = detail.professionalDocs || [];
+      const esc = (t) => String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
+      pdEl.innerHTML = docs.length
+        ? docs.map((d) => {
+          const status = d.status === 'uploaded' || d.downloadUrl ? 'Uploaded' : (d.status || 'Pending');
+          const icons = d.downloadUrl
+            ? `<a href="${esc(d.downloadUrl)}" target="_blank" rel="noopener" title="Download" style="margin-left:6px;color:#6ee89a;"><i class="fa fa-download"></i></a>
+               <a href="${esc(d.printUrl || d.downloadUrl)}" target="_blank" rel="noopener" title="Print" style="margin-left:4px;color:#74b9ff;"><i class="fa fa-print"></i></a>`
+            : '';
+          return `<div class="imis-stat-row" style="align-items:center;">
+            <span class="stat-label">${esc(d.title || d.type)}</span>
+            <span class="stat-value" style="color:#d4a8ff;">${esc(status)}${icons}</span>
+          </div>`;
+        }).join('')
+        : '<div class="imis-loading">No professional documents uploaded for this teacher</div>';
+    }
+    const trend = detail.attendanceTrend || [];
+    if (trend.length && window.IMIS_CHARTS?.drawAttendanceTrend) {
+      V.scheduleCharts(() => IMIS_CHARTS.drawAttendanceTrend(
+        'chart-tsc-teacher-att',
+        trend.map((r) => r.day),
+        trend.map((r) => r.pct)
+      ));
+    }
+  },
 
-    await IMIS_NATIONAL_FILTERS.populateInstitutionSelect(
-      'tsc', this.pickerIds.instSelect, this.pickerIds.instFilter, this.pickerIds.instCount
-    );
+  populateTeacherSelect(teachers) {
+    if (window.IMIS_DASH_SHARED?.populateTeacherSelect) {
+      return IMIS_DASH_SHARED.populateTeacherSelect(teachers, {
+        selectId: 'tsc-teacher-select',
+        noteId: 'tsc-teacher-select-note',
+        selectedId: this.selectedTeacherId,
+        institutionScoped: Boolean(IMIS_NATIONAL_FILTERS.getFilters('tsc').institution_id)
+      });
+    }
+    const sel = document.getElementById('tsc-teacher-select');
+    const note = document.getElementById('tsc-teacher-select-note');
+    if (!sel) return;
+    const current = this.selectedTeacherId;
+    const list = (teachers || []).filter((t) => String(t.tscNumber || t.tsc_number || '').trim());
+    sel.innerHTML = '<option value="">— Select teacher with TSC number —</option>' +
+      list.map((t) =>
+        `<option value="${t.id}">${(t.name || 'Teacher').replace(/</g, '&lt;')} · TSC ${String(t.tscNumber || t.tsc_number).replace(/</g, '&lt;')}</option>`
+      ).join('');
+    if (note) {
+      note.textContent = list.length
+        ? `${list.length} TSC-registered teacher(s) with valid TSC numbers`
+        : 'No teachers with TSC numbers in this scope — register TSC numbers in Teacher Bio Data';
+    }
+    if (current && [...sel.options].some((o) => Number(o.value) === current)) {
+      sel.value = String(current);
+    }
+  },
 
-    const params = IMIS_NATIONAL_FILTERS.apiParams('tsc');
-    const [stats, attByType, laCoverage, trend, drill] = await Promise.all([
-      IMIS_DATA.getTSCStats(params),
-      IMIS_DATA.getTSCAttendanceByType(params),
-      IMIS_DATA.getTSCLessonCoverage(params),
-      IMIS_DATA.getStaffAttendanceTrend(8),
-      filters.institution_id ? IMIS_DATA.getInstitutionDrilldown(filters.institution_id) : null
-    ]);
+  paintMoEStats(stats, filters) {
+    const V = IMIS_V2;
+    if (!stats) return;
+    const total = IMIS_DATA.safe(stats.totalLearners ?? stats.learners?.total, 0);
+    const male = IMIS_DATA.safe(stats.male ?? stats.learners?.boys, 0);
+    const female = IMIS_DATA.safe(stats.female ?? stats.learners?.girls, 0);
+    const gpi = stats.genderParityIndex != null
+      ? Number(stats.genderParityIndex).toFixed(2)
+      : (male > 0 ? (female / male).toFixed(2) : '—');
+    const yoyCurrent = IMIS_DATA.safe(stats.enrollmentCurrentYear ?? total, 0);
+    const yoyLast = IMIS_DATA.safe(stats.enrollmentLastYear, yoyCurrent);
+    const trend = stats.enrollmentTrendLabel || 'Constant';
 
-    const hasAny = stats?.hasData || attByType?.hasData || laCoverage?.hasData;
-    const noDataMsg = !hasAny
-      ? `No teacher data for ${filters.institution_name ? `<strong>${filters.institution_name}</strong>, ` : ''}academic year <strong>${filters.academic_year}</strong>, <strong>${filters.term_name}</strong>. Try another selection.`
-      : (!laCoverage?.hasData && filters.academic_year)
-        ? `No lesson plan data for academic year <strong>${filters.academic_year}</strong>, <strong>${filters.term_name}</strong>. Teacher counts may still appear below.`
-        : '';
-    IMIS_NATIONAL_FILTERS.showNoData(this.pickerIds.noData, noDataMsg);
+    V.setKPI('tsc-total-learners', total.toLocaleString(), `♂ ${male.toLocaleString()} · ♀ ${female.toLocaleString()}`);
+    V.setKPI('tsc-disability-learners', IMIS_DATA.safe(stats.learnersWithDisabilities, 0).toLocaleString(),
+      `♂ ${IMIS_DATA.safe(stats.disabilityMale, 0).toLocaleString()} · ♀ ${IMIS_DATA.safe(stats.disabilityFemale, 0).toLocaleString()}`);
+    V.setKPI('tsc-male-learners', male.toLocaleString());
+    V.setKPI('tsc-female-learners', female.toLocaleString());
+    V.setKPI('tsc-enroll-term', IMIS_DATA.safe(stats.enrollmentThisTerm ?? stats.newThisTerm, 0).toLocaleString(),
+      `Year joined ${filters.academic_year?.split('/')[0] || '—'} · ${filters.term_name}`);
+    V.setKPI('tsc-enroll-yoy', yoyCurrent.toLocaleString(), `Last year: ${yoyLast.toLocaleString()}`);
+    V.setKPI('tsc-enroll-trend', trend, stats.enrollmentTrend === 0 ? 'No change vs last year' : 'Vs prior year intake');
+    V.setKPI('tsc-gpi', gpi, Number(gpi) >= 0.95 && Number(gpi) <= 1.05 ? 'On target' : 'Review parity');
+    V.setKPI('tsc-att', stats.registerUpdatedToday
+      ? IMIS_DATA.safe(stats.attendanceRate, 0).toFixed(1) + '%'
+      : '—', stats.registerUpdatedToday ? 'From daily register' : 'Register not updated');
+    V.setKPI('tsc-chronic-abs', IMIS_DATA.safe(stats.chronicAbsenteeism, 0).toLocaleString(), 'Not present today');
+    const tAtt = stats.teacherAttendanceToday || {};
+    V.setKPI('tsc-teacher-present', IMIS_DATA.safe(tAtt.present, 0).toLocaleString(), 'Teacher daily register');
+    V.setKPI('tsc-teacher-awop', IMIS_DATA.safe(tAtt.absentWithoutPermission, 0).toLocaleString(),
+      `AWP ${IMIS_DATA.safe(tAtt.absentWithPermission, 0)} · Duty ${IMIS_DATA.safe(tAtt.onOfficialDuty, 0)}`);
+    V.setKPI('tsc-institutions', IMIS_DATA.safe(stats.institutions?.total ?? stats.institutions, 0).toLocaleString());
+    V.setKPI('tsc-not-reporting', IMIS_DATA.safe(stats.institutionsNotReporting, 0).toLocaleString(), 'No register today');
+    V.setKPI('tsc-dropout', IMIS_DATA.safe(stats.dropoutRatePct, 0).toFixed(1) + '%', 'From learner status');
+  },
+
+  async loadAll(silent) {
+    const V = IMIS_V2;
+    const filters = { ...IMIS_NATIONAL_FILTERS.getFilters('tsc'), ...window.IMIS_NATIONAL_PANELS?.getCalendarContext?.() };
+    if (!silent) IMIS_NATIONAL_FILTERS.syncHeaderLabels('tsc', this.pickerIds);
+
+    if (!silent) {
+      await IMIS_NATIONAL_FILTERS.populateInstitutionSelect(
+        'tsc', this.pickerIds.instSelect, this.pickerIds.instFilter, this.pickerIds.instCount
+      );
+    }
+
+    const params = {
+      ...IMIS_NATIONAL_FILTERS.apiParams('tsc'),
+      academic_year: filters.academic_year,
+      term_name: filters.term_name,
+      _: Date.now()
+    };
+
+    let moeStats; let stats; let enrollment; let bom; let establishment; let laRatio; let leave; let teachers; let discipline; let assets; let finance;
+    if (window.IMIS_DASH_HUB?.loadNationalPanels) {
+      const snap = await IMIS_DASH_HUB.loadNationalPanels(params);
+      moeStats = snap.moeStats;
+      stats = snap.tscStats;
+      enrollment = snap.tscEnrollment || snap.moeEnrollment;
+      bom = snap.bom;
+      establishment = snap.establishment;
+      laRatio = snap.laRatio;
+      leave = snap.leave;
+      teachers = snap.teachers;
+      discipline = snap.discipline;
+      assets = snap.assets;
+      finance = snap.finance;
+    } else {
+      [moeStats, stats, enrollment, bom, establishment, laRatio, leave, teachers, discipline, assets, finance] = await Promise.all([
+        IMIS_DATA.getMoEStats(params),
+        IMIS_DATA.getTSCStats(params),
+        IMIS_DATA.getTSCEnrollment(params),
+        IMIS_DATA.getMoEBomCompliance(params),
+        IMIS_DATA.getTSCEstablishment(params),
+        IMIS_DATA.getTSCLaRatio(params),
+        IMIS_DATA.getTSCLeave(params),
+        IMIS_DATA.getTSCTeachers(params),
+        IMIS_DATA.getMoEDiscipline(params),
+        IMIS_DATA.getMoEAssets(params),
+        IMIS_DATA.getMoEFinanceRecords(params)
+      ]);
+    }
+
+    const hasAny = moeStats?.hasData || stats?.hasData || enrollment?.hasData || (teachers?.teachers?.length > 0);
+    IMIS_NATIONAL_FILTERS.showNoData(this.pickerIds.noData, hasAny ? '' :
+      `No TSC teacher data for ${filters.academic_year}, ${filters.term_name}${filters.institution_name ? `, ${filters.institution_name}` : ''}.`);
 
     const titleEl = document.getElementById('tsc-title');
     if (titleEl) {
@@ -134,88 +537,79 @@ const TSC_DASHBOARD = {
     const pill = document.getElementById('tsc-scope-pill');
     if (pill) pill.textContent = filters.institution_name ? 'Institution' : 'National';
 
+    this.paintMoEStats(moeStats, filters);
+
     if (stats) {
       V.setKPI('tsc-total-teachers', IMIS_DATA.safe(stats.totalTeachers, 0).toLocaleString());
-      V.setKPI('tsc-active', IMIS_DATA.safe(stats.activeTeachers ?? stats.totalTeachers, 0).toLocaleString());
       V.setKPI('tsc-male', IMIS_DATA.safe(stats.male, 0).toLocaleString());
       V.setKPI('tsc-female', IMIS_DATA.safe(stats.female, 0).toLocaleString());
       V.setKPI('tsc-on-leave', IMIS_DATA.safe(stats.onLeave, 0).toLocaleString());
-      V.setKPI('tsc-pending-deploy', IMIS_DATA.safe(stats.pendingDeployment, 0).toLocaleString());
-      const avgAtt = stats.hasData ? IMIS_DATA.safe(stats.avgAttendance, 0) : 0;
-      V.setKPI('tsc-avg-att', avgAtt.toFixed(1) + '%');
-      V.setKPI('tsc-absent', IMIS_DATA.safe(stats.absentUnexcused ?? stats.absentToday, 0).toLocaleString());
-      V.setKPI('tsc-coverage', IMIS_DATA.safe(stats.lessonCoverage ?? stats.lessonCompliancePct, 0).toFixed(1) + '%');
-      V.setKPI('tsc-vacancies', IMIS_DATA.safe(stats.vacanciesOpen, 0));
-      V.setKPI('tsc-transfers', IMIS_DATA.safe(stats.onTransfer, 0).toLocaleString());
-      V.setKPI('tsc-cpd', IMIS_DATA.safe(stats.cpdPending, 0).toLocaleString());
-      const categories = stats.byCategory || [];
-      document.getElementById('tsc-category-rows').innerHTML = categories.length
-        ? categories.map(c => V.statRow(c.label, Number(c.count || 0).toLocaleString(), '#74b9ff')).join('')
-        : stats?.totalTeachers
-          ? V.statRow('Joel Omino Teachers', IMIS_DATA.safe(stats.totalTeachers, 0).toLocaleString(), '#74b9ff')
-          : '<div class="imis-loading">No category data — 0 teachers</div>';
+      V.setKPI('tsc-tlr', String(IMIS_DATA.safe(stats.teacherLearnerRatio, '—')));
+      V.setKPI('tsc-missing-tsc', IMIS_DATA.safe(stats.missingTsc, 0).toLocaleString());
+      V.setKPI('tsc-vacancies', IMIS_DATA.safe(stats.vacanciesOpen, 0).toLocaleString());
     }
 
-    const types = attByType?.types || [];
-    if (types.length) {
-      document.getElementById('tsc-att-type-rows').innerHTML = types.map(t => {
-        const col = t.pct >= 92 ? '#6ee89a' : t.pct >= 85 ? '#ffbb45' : '#ff7070';
-        return V.statRow(t.type, t.pct.toFixed(1) + '%', col);
-      }).join('');
-    } else {
-      document.getElementById('tsc-att-type-rows').innerHTML =
-        V.statRow('No attendance data', '0%', '#8ab4cc');
+    const gridEl = document.getElementById('tsc-grade-stream-grid');
+    if (gridEl) gridEl.innerHTML = this.renderGradeStreamGrid(enrollment?.gradeStreamGrid);
+
+    const financeEl = document.getElementById('tsc-finance-rows');
+    if (financeEl) {
+      financeEl.innerHTML = window.IMIS_NATIONAL_PANELS?.renderFinanceRecords(finance, filters, { prefix: 'tsc' })
+        || '<div class="imis-loading">Finance data unavailable</div>';
+      window.IMIS_NATIONAL_PANELS?.bindFinanceEnter?.(financeEl);
     }
 
-    const las = laCoverage?.las || laCoverage?.byLearningArea?.map(l => ({
-      name: l.label, pct: laCoverage.coveragePct
-    })) || [];
-    if (las.length) {
-      document.getElementById('tsc-coverage-la-rows').innerHTML = las.map(la => {
-        const col = la.pct >= 88 ? '#6ee89a' : la.pct >= 75 ? '#ffbb45' : '#ff7070';
-        return V.statRow(la.name, Number(la.pct || 0).toFixed(0) + '%', col);
-      }).join('');
-    } else {
-      document.getElementById('tsc-coverage-la-rows').innerHTML =
-        `<div class="imis-loading">No lesson coverage for ${filters.academic_year}, ${filters.term_name}</div>`;
+    const lrMount = document.getElementById('tsc-learners-register-mount');
+    if (lrMount) {
+      lrMount.innerHTML = window.IMIS_NATIONAL_PANELS?.renderLearnersMasterRegister({ prefix: 'tsc' }, filters) || '';
+      window.IMIS_NATIONAL_PANELS?.bindLearnersRegister?.(lrMount);
     }
 
-    if (trend?.labels?.length && window.IMIS_CHARTS?.drawAttendanceTrend) {
-      V.scheduleCharts(() => IMIS_CHARTS.drawAttendanceTrend('chart-tsc-att-trend', trend.labels, trend.data));
+    const bomEl = document.getElementById('tsc-bom-grid');
+    if (bomEl) {
+      bomEl.innerHTML = this.renderBomGrid(bom);
+      window.IMIS_NATIONAL_PANELS?.bindBomPa?.(bomEl, { prefix: 'tsc', params: { institution_id: filters.institution_id } });
     }
 
-    const detailWrap = document.getElementById('tsc-inst-detail');
-    const detailRows = document.getElementById('tsc-inst-detail-rows');
-    if (filters.institution_id && drill && detailWrap && detailRows) {
-      detailWrap.style.display = 'block';
-      const inst = drill.institution || {};
-      detailRows.innerHTML = `
-        ${V.statRow('Institution', inst.name || '—', '#ffffff')}
-        ${V.statRow('County', inst.county || '—', '#ffffff')}
-        ${V.statRow('Teachers', IMIS_DATA.safe(drill.teachers, 0).toLocaleString(), '#ffbb45')}
-        ${V.statRow('Learners', IMIS_DATA.safe(drill.learners?.total, 0).toLocaleString(), '#ffbb45')}
-        ${V.statRow('Learner Attendance Today', IMIS_DATA.safe(drill.learnerAttendanceTodayPct, 0).toFixed(1) + '%', '#6ee89a')}
-      `;
-    } else if (detailWrap) {
-      detailWrap.style.display = 'none';
+    const discEl = document.getElementById('tsc-discipline-rows');
+    if (discEl) {
+      discEl.innerHTML = this.renderDisciplineTable(discipline, filters);
+      window.IMIS_NATIONAL_PANELS?.bindDiscipline?.(discEl, { prefix: 'tsc', params: { institution_id: filters.institution_id } });
     }
-    if (window.IMIS_V2_CATALOG) {
-      const fmtList = (rows, max = 4) =>
-        (rows || [])
-          .slice(0, max)
-          .map((r) => `${r.label}: ${Number(r.count || 0).toLocaleString()}`)
-          .join(' · ') || null;
-      IMIS_V2_CATALOG.hydrate('tsc', {
-        'tsc-x-tlr': stats ? String(IMIS_DATA.safe(stats.teacherLearnerRatio, '—')) : null,
-        'tsc-x-by-county': stats?.byCounty?.length ? fmtList(stats.byCounty) : null,
-        'tsc-x-by-subject': stats?.bySubject?.length ? fmtList(stats.bySubject) : null,
-        'tsc-x-by-inst': stats?.byInstitution?.length ? fmtList(stats.byInstitution) : null,
-        'tsc-x-missing-tsc': stats ? String(IMIS_DATA.safe(stats.missingTsc, 0)) : null,
-        'tsc-x-shortage': stats ? String(IMIS_DATA.safe(stats.subjectShortages ?? stats.vacanciesOpen, 0)) : null,
-        'tsc-x-unverified': stats ? String(IMIS_DATA.safe(stats.missingTsc, 0)) : null,
-        'tsc-x-cpd': stats ? `${IMIS_DATA.safe(stats.lessonCompliancePct ?? stats.lessonCoverage, 0).toFixed(1)}%` : null,
-        'tsc-x-training': stats ? String(IMIS_DATA.safe(stats.onLeave, 0)) : null
-      });
+
+    const assetsEl = document.getElementById('tsc-assets-rows');
+    if (assetsEl) {
+      assetsEl.innerHTML = this.renderAssetsTable(assets, filters);
+      window.IMIS_NATIONAL_PANELS?.bindAssetRowActions?.(assetsEl);
     }
+
+    const estEl = document.getElementById('tsc-establishment-rows');
+    if (estEl) {
+      estEl.innerHTML = window.IMIS_DASH_SHARED?.renderEstablishmentRows
+        ? IMIS_DASH_SHARED.renderEstablishmentRows(establishment, V, { prefix: 'tsc' })
+        : (establishment?.rows?.length
+          ? establishment.rows.map((r) =>
+            V.statRow(String(r.level || '').toUpperCase(), `♂ ${r.male} · ♀ ${r.female} · Total ${r.total}`, '#d4a8ff')
+          ).join('')
+          : '<div class="imis-loading">No establishment data — register teachers with level/category in Teacher Bio Data</div>');
+      IMIS_DASH_SHARED?.bindPanelExports?.(estEl, { prefix: 'tsc', kind: 'establishment', params: { institution_id: filters.institution_id } });
+    }
+
+    const laEl = document.getElementById('tsc-la-ratio-grid');
+    if (laEl) {
+      laEl.innerHTML = this.renderLaRatioGrid(laRatio);
+      IMIS_DASH_SHARED?.bindPanelExports?.(laEl, { prefix: 'tsc', kind: 'la-ratio', params: { institution_id: filters.institution_id } });
+    }
+
+    const leaveEl = document.getElementById('tsc-leave-rows');
+    if (leaveEl) {
+      leaveEl.innerHTML = window.IMIS_DASH_SHARED?.renderLeaveRegister
+        ? IMIS_DASH_SHARED.renderLeaveRegister(leave, V, { prefix: 'tsc' })
+        : '<div class="imis-loading">No leave records in HR module</div>';
+      IMIS_DASH_SHARED?.bindPanelExports?.(leaveEl, { prefix: 'tsc', kind: 'leave', params: { institution_id: filters.institution_id } });
+    }
+
+    this.populateTeacherSelect(teachers?.teachers);
+    if (this.selectedTeacherId) void this.loadTeacherDetail(this.selectedTeacherId);
   }
 };

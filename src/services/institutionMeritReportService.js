@@ -39,10 +39,13 @@ const {
 } = require("./meritListCalculationService");
 const { isBatchScoped } = require("../utils/batchScopeGuard");
 const { gradesEquivalent, standardizeGradeLabel } = require("../utils/gradeLabels");
-const { enrichMeritReport } = require("./meritAnalysisEnhancementsService");
+function enrichMeritReportLazy(query, institutionId, reportCore, opts) {
+  const { enrichMeritReport } = require("./meritAnalysisEnhancementsService");
+  return enrichMeritReport(query, institutionId, reportCore, opts);
+}
 
 const JOEL_OMINO_CODE = "042/CS/001";
-const MERIT_REPORT_CACHE_TTL_SECONDS = Math.max(30, Number(process.env.MERIT_REPORT_CACHE_TTL_SECONDS || 900));
+const MERIT_REPORT_CACHE_TTL_SECONDS = Math.max(300, Number(process.env.MERIT_REPORT_CACHE_TTL_SECONDS || 3600));
 /** Concurrent requests for the same batch share one build (no duplicate 11s DB work). */
 const meritInflightBuilds = new Map();
 
@@ -67,7 +70,23 @@ function buildMeritReportCacheParts(params, options = {}) {
 }
 
 async function invalidateInstitutionMeritReportCache(institutionId) {
-  await cacheService.delPrefix(meritReportCacheNamespace(institutionId));
+  const iid = Number(institutionId || 0);
+  await cacheService.delPrefix(meritReportCacheNamespace(iid));
+  await cacheService.delPrefix(`merit_api_provisional:${iid}`);
+}
+
+function buildEnrollmentFromLearnerMeans(learnerMeans) {
+  const map = new Map();
+  (learnerMeans || []).forEach((r) => {
+    const grade = standardizeGradeLabel(r.grade) || r.grade || "Grade 1";
+    const stream = String(r.stream || "All").trim() || "All";
+    const key = `${grade}|${stream}`;
+    map.set(key, (map.get(key) || 0) + 1);
+  });
+  return [...map.entries()].map(([key, enrolled]) => {
+    const [grade, stream] = key.split("|");
+    return { grade, stream, enrolled };
+  });
 }
 
 function bandFromPct(p) {
@@ -284,6 +303,7 @@ function learningAreaHasBatchData(la, subjectMarkMap, learnerRows, isJoel, grade
 }
 
 function filterLearningAreasForBatch(las, subjectMarkMap, learnerRows, isJoel, grade) {
+  if (!isJoel) return las || [];
   return (las || []).filter((la) => learningAreaHasBatchData(la, subjectMarkMap, learnerRows, isJoel, grade));
 }
 
@@ -394,8 +414,8 @@ function buildInstitutionBlock(row) {
       : (row?.postal_address
         ? `P.O. Box ${row.postal_address}, ${row.village || row.county || "Kenya"}`
         : `${row?.location || ""}, ${row?.county || "Kenya"}`.replace(/^,\s*/, "")),
-    phone: isJoel ? "0724553402" : "—",
-    email: isJoel ? "joelominopri06@yahoo.com" : "info@school.sc.ke",
+    phone: isJoel ? "0748-747-167" : "—",
+    email: isJoel ? "JOELOMINOJUNIORSCHOOL@GMAIL.COM / joelominopri06@yahoo.com" : "info@school.sc.ke",
     imis: row?.institution_code || "—",
     logoUrl: isJoel ? "/images/joel-omino-logo.png" : null,
     county: row?.county,
@@ -695,53 +715,76 @@ async function loadMarksFromWorkflowBatch(query, institutionId, batchNumber, isJ
     [institutionId, batch.id]
   ).catch(() => []);
 
-  const rosterRows = batchGrade
-    ? await query(
-      `SELECT l.id, l.full_name, l.admission_number, l.grade, l.stream,
-              UPPER(LEFT(COALESCE(l.gender,''),1)) AS gender
-       FROM learners l
-       WHERE l.institution_id = ? AND l.grade = ?
-         AND (l.status IS NULL OR l.status = '' OR LOWER(l.status) IN ('active','in session','in_session'))
-         AND (
-           EXISTS (
-             SELECT 1 FROM exam_marks_records m
-             WHERE m.institution_id = l.institution_id AND m.batch_id = ? AND m.learner_id = l.id
-               AND ${sqlMarkFilled("m")}
-           )
-           OR EXISTS (
-             SELECT 1 FROM exam_candidate_registrations cr
-             WHERE cr.institution_id = l.institution_id AND cr.batch_id = ? AND cr.learner_id = l.id
-           )
-           OR EXISTS (
-             SELECT 1 FROM exam_nominal_roll nr
-             WHERE nr.institution_id = l.institution_id AND nr.batch_id = ? AND nr.learner_id = l.id AND nr.included = 1
-           )
-         )`,
-      [institutionId, batchGrade, batch.id, batch.id, batch.id]
-    ).catch(() => [])
-    : await query(
-      `SELECT DISTINCT l.id, l.full_name, l.admission_number,
-              COALESCE(NULLIF(TRIM(cr.grade), ''), l.grade, l.form_name) AS grade,
-              COALESCE(NULLIF(TRIM(cr.stream), ''), l.stream) AS stream,
-              UPPER(LEFT(COALESCE(l.gender,''),1)) AS gender
-       FROM learners l
-       INNER JOIN (
-         SELECT learner_id FROM exam_candidate_registrations
-         WHERE institution_id = ? AND batch_id = ? AND status IN ('registered','confirmed')
-         UNION
-         SELECT DISTINCT learner_id FROM exam_marks_records
-         WHERE institution_id = ? AND batch_id = ?
-           AND ${sqlMarkFilled()}
-         UNION
-         SELECT learner_id FROM exam_nominal_roll
-         WHERE institution_id = ? AND batch_id = ? AND COALESCE(included, 1) = 1
-       ) src ON src.learner_id = l.id
-       LEFT JOIN exam_candidate_registrations cr
-         ON cr.institution_id = l.institution_id AND cr.batch_id = ? AND cr.learner_id = l.id
-       WHERE l.institution_id = ?
-         AND (l.status IS NULL OR l.status = '' OR LOWER(l.status) IN ('active','in session','in_session'))`,
-      [institutionId, batch.id, institutionId, batch.id, institutionId, batch.id, batch.id, institutionId]
-    ).catch(() => []);
+  const marksLearnerIdsEarly = new Set(
+    marksRows.map((r) => Number(r.learner_id)).filter((id) => id > 0)
+  );
+  const useMarksOnlyRoll = marksLearnerIdsEarly.size > 0;
+
+  let rosterRows = [];
+  if (!useMarksOnlyRoll) {
+    rosterRows = batchGrade
+      ? await query(
+        `SELECT l.id, l.full_name, l.admission_number, l.grade, l.stream,
+                UPPER(LEFT(COALESCE(l.gender,''),1)) AS gender
+         FROM learners l
+         WHERE l.institution_id = ? AND l.grade = ?
+           AND (l.status IS NULL OR l.status = '' OR LOWER(l.status) IN ('active','in session','in_session'))
+           AND (
+             EXISTS (
+               SELECT 1 FROM exam_marks_records m
+               WHERE m.institution_id = l.institution_id AND m.batch_id = ? AND m.learner_id = l.id
+                 AND ${sqlMarkFilled("m")}
+             )
+             OR EXISTS (
+               SELECT 1 FROM exam_candidate_registrations cr
+               WHERE cr.institution_id = l.institution_id AND cr.batch_id = ? AND cr.learner_id = l.id
+             )
+             OR EXISTS (
+               SELECT 1 FROM exam_nominal_roll nr
+               WHERE nr.institution_id = l.institution_id AND nr.batch_id = ? AND nr.learner_id = l.id AND nr.included = 1
+             )
+           )`,
+        [institutionId, batchGrade, batch.id, batch.id, batch.id]
+      ).catch(() => [])
+      : await query(
+        `SELECT DISTINCT l.id, l.full_name, l.admission_number,
+                COALESCE(NULLIF(TRIM(cr.grade), ''), l.grade, l.form_name) AS grade,
+                COALESCE(NULLIF(TRIM(cr.stream), ''), l.stream) AS stream,
+                UPPER(LEFT(COALESCE(l.gender,''),1)) AS gender
+         FROM learners l
+         INNER JOIN (
+           SELECT learner_id FROM exam_candidate_registrations
+           WHERE institution_id = ? AND batch_id = ? AND status IN ('registered','confirmed')
+           UNION
+           SELECT DISTINCT learner_id FROM exam_marks_records
+           WHERE institution_id = ? AND batch_id = ?
+             AND ${sqlMarkFilled()}
+           UNION
+           SELECT learner_id FROM exam_nominal_roll
+           WHERE institution_id = ? AND batch_id = ? AND COALESCE(included, 1) = 1
+         ) src ON src.learner_id = l.id
+         LEFT JOIN exam_candidate_registrations cr
+           ON cr.institution_id = l.institution_id AND cr.batch_id = ? AND cr.learner_id = l.id
+         WHERE l.institution_id = ?
+           AND (l.status IS NULL OR l.status = '' OR LOWER(l.status) IN ('active','in session','in_session'))`,
+        [institutionId, batch.id, institutionId, batch.id, institutionId, batch.id, batch.id, institutionId]
+      ).catch(() => []);
+  } else {
+    const seen = new Set();
+    marksRows.forEach((r) => {
+      const lid = Number(r.learner_id);
+      if (!lid || seen.has(lid)) return;
+      seen.add(lid);
+      rosterRows.push({
+        id: lid,
+        full_name: r.full_name,
+        admission_number: r.admission_number,
+        grade: r.grade,
+        stream: r.stream,
+        gender: r.gender
+      });
+    });
+  }
 
   if (!marksRows.length && !rosterRows.length) return null;
 
@@ -764,19 +807,32 @@ async function loadMarksFromWorkflowBatch(query, institutionId, batchNumber, isJ
 
   rosterRows.forEach((r) => ensureLearner({ ...r, learner_id: r.id }));
 
-  const nominalRows = await query(
-    `SELECT learner_id FROM exam_nominal_roll
-     WHERE institution_id = ? AND batch_id = ? AND COALESCE(included, 1) = 1`,
-    [institutionId, batch.id]
-  ).catch(() => []);
-  const regRows = await query(
-    `SELECT learner_id FROM exam_candidate_registrations
-     WHERE institution_id = ? AND batch_id = ? AND status IN ('registered','confirmed')`,
-    [institutionId, batch.id]
-  ).catch(() => []);
-  const allowedLearnerIds = new Set(
-    [...nominalRows, ...regRows].map((r) => Number(r.learner_id)).filter((id) => id > 0)
-  );
+  let allowedLearnerIds;
+  if (useMarksOnlyRoll) {
+    allowedLearnerIds = marksLearnerIdsEarly;
+  } else {
+    const nominalRows = await query(
+      `SELECT learner_id FROM exam_nominal_roll
+       WHERE institution_id = ? AND batch_id = ? AND COALESCE(included, 1) = 1`,
+      [institutionId, batch.id]
+    ).catch(() => []);
+    const regRows = await query(
+      `SELECT learner_id FROM exam_candidate_registrations
+       WHERE institution_id = ? AND batch_id = ? AND status IN ('registered','confirmed')`,
+      [institutionId, batch.id]
+    ).catch(() => []);
+    const marksLearnerIds = new Set(
+      marksRows.map((r) => Number(r.learner_id)).filter((id) => id > 0)
+    );
+    const rollLearnerIds = new Set(
+      [...nominalRows, ...regRows].map((r) => Number(r.learner_id)).filter((id) => id > 0)
+    );
+    const rollLooksComplete = nominalRows.length > 0 && rollLearnerIds.size >= marksLearnerIds.size * 0.85;
+    allowedLearnerIds = rollLearnerIds;
+    if (marksLearnerIds.size > 0 && !rollLooksComplete && marksLearnerIds.size > rollLearnerIds.size) {
+      allowedLearnerIds = marksLearnerIds;
+    }
+  }
 
   marksRows.forEach((r) => {
     if (allowedLearnerIds.size > 0 && !allowedLearnerIds.has(Number(r.learner_id))) return;
@@ -1814,7 +1870,14 @@ async function buildInstitutionMeritReport(query, institutionId, options = {}) {
     system_status: options.system_status
   });
   if (options.persist_serial) {
-    report = await persistMeritDocumentSerial(query, institutionId, report, options);
+    report = await persistMeritDocumentSerial(query, institutionId, report, {
+      ...options,
+      batch_id: options.batch_id || report.batch_id || null,
+      reuse_existing: options.reuse_existing !== false
+    });
+    if (!report.qrDataUrl && report.meta?.serial && !options.skip_qr) {
+      report.qrDataUrl = await buildQrPayload(report);
+    }
   }
   return report;
 }
@@ -1836,7 +1899,8 @@ async function persistMeritDocumentSerial(query, institutionId, report, options 
     ip: options.ip,
     system_status: systemStatus,
     learner_id: options.learner_id || null,
-    admissionNo: options.admissionNo || null
+    admissionNo: options.admissionNo || null,
+    reuse_existing: options.reuse_existing !== false
   });
   if (serialRec?.serialNo) {
     report.meta = {
@@ -1871,14 +1935,24 @@ async function buildMeritReportCore(query, institutionId, options, ctx) {
     const batchRow = await resolveWorkflowBatchRow(query, institutionId, lookupBatch);
     if (batchRow?.id) resolvedWorkflowBatch = batchRow;
 
-    /* Moderation snapshot is canonical — roster-only rows must not inflate merit to 1949. */
+    /* Load workflow marks first; moderation snapshot only when it covers the full cohort. */
     let workflowMarks = null;
+    let moderationMarks = null;
     if (batchRow?.id) {
-      workflowMarks = await loadMarksFromModerationBatch(query, institutionId, batchRow.id, isJoel);
+      moderationMarks = await loadMarksFromModerationBatch(query, institutionId, batchRow.id, isJoel);
     }
-    if (!workflowMarks?.learnerMeans?.length) {
-      workflowMarks = await loadMarksFromWorkflowBatch(query, institutionId, lookupBatch, isJoel);
-      if (workflowMarks?.batch?.id) resolvedWorkflowBatch = workflowMarks.batch;
+    workflowMarks = await loadMarksFromWorkflowBatch(query, institutionId, lookupBatch, isJoel);
+    if (workflowMarks?.batch?.id) resolvedWorkflowBatch = workflowMarks.batch;
+    const wfCount = workflowMarks?.learnerMeans?.length || 0;
+    const modCount = moderationMarks?.learnerMeans?.length || 0;
+    if (
+      moderationMarks?.learnerMeans?.length
+      && wfCount > 0
+      && modCount >= wfCount
+    ) {
+      workflowMarks = moderationMarks;
+    } else if (!workflowMarks?.learnerMeans?.length && moderationMarks?.learnerMeans?.length) {
+      workflowMarks = moderationMarks;
     }
     /* Never fall back to academic_marks by exam_type+term — that leaks Mid Term into End Term batches. */
     if (resolvedWorkflowBatch?.id) {
@@ -1928,7 +2002,11 @@ async function buildMeritReportCore(query, institutionId, options, ctx) {
     };
   }
 
-  const enrollment = await loadLearnerEnrollment(query, institutionId);
+  const previewMode = Boolean(options.preview_mode || options.skip_enhancements);
+
+  const enrollment = batchScoped
+    ? buildEnrollmentFromLearnerMeans(learnerMeans)
+    : await loadLearnerEnrollment(query, institutionId);
   if (!subjectMarkMap) {
     subjectMarkMap = await loadAllLearnerSubjectMarks(query, institutionId, examType, term);
   }
@@ -1978,18 +2056,22 @@ async function buildMeritReportCore(query, institutionId, options, ctx) {
   const attendanceCompletion = attendanceCompletionPct(totalSat, totalRegistered);
   let marksEntryExpected = 0;
   let marksEntryMissing = 0;
-  learnerMeans.forEach((r) => {
-    const marks = subjectMarkMap.get(r.id) || {};
-    const las = isJoel
-      ? (resolveActiveGroupsForGrade(r.grade, subjectMarkMap, [r]).map((g) => g.parentLa))
-      : learningAreasForGrade(r.grade);
-    (las.length ? las : learningAreasForGrade(r.grade)).forEach((la) => {
-      marksEntryExpected += 1;
-      const v = marks[la];
-      if (v == null || v === "" || v === "X" || v === "-") marksEntryMissing += 1;
+  if (!previewMode) {
+    learnerMeans.forEach((r) => {
+      const marks = subjectMarkMap.get(r.id) || {};
+      const las = isJoel
+        ? (resolveActiveGroupsForGrade(r.grade, subjectMarkMap, [r]).map((g) => g.parentLa))
+        : learningAreasForGrade(r.grade);
+      (las.length ? las : learningAreasForGrade(r.grade)).forEach((la) => {
+        marksEntryExpected += 1;
+        const v = marks[la];
+        if (v == null || v === "" || v === "X" || v === "-") marksEntryMissing += 1;
+      });
     });
-  });
-  const marksEntryCompletion = marksEntryCompletionPct(marksEntryExpected, marksEntryMissing);
+  }
+  const marksEntryCompletion = previewMode
+    ? null
+    : marksEntryCompletionPct(marksEntryExpected, marksEntryMissing);
 
   const bands = { EE: 0, ME: 0, AE: 0, BE: 0 };
   scoredLearners.forEach((r) => { bands[bandFromPct(r.mean_pct)] += 1; });
@@ -2010,13 +2092,13 @@ async function buildMeritReportCore(query, institutionId, options, ctx) {
   const systemStatus = options.system_status || await resolveSystemOperationalStatus(query);
 
   const [teacherRows, signatoryByRole] = await Promise.all([
-    isJoel ? listTeachers(institutionId).catch(() => []) : Promise.resolve([]),
-    isJoel ? Promise.resolve({}) : loadInstitutionSignatories(query, institutionId).catch(() => ({}))
+    !previewMode && isJoel ? listTeachers(institutionId).catch(() => []) : Promise.resolve([]),
+    !previewMode && !isJoel ? loadInstitutionSignatories(query, institutionId).catch(() => ({})) : Promise.resolve({})
   ]);
   const teachersFromRegistry = teacherRows.length ? buildTeachersRegisterForMerit(teacherRows) : null;
 
   const joelCols = resolveJoelColumnGroupsForReport(params, learnerMeans, subjectMarkMap, isJoel);
-  const positionByLearnerId = options.batch_number
+  const positionByLearnerId = !previewMode && options.batch_number
     ? await loadMeritListPositionByLearnerId(query, institutionId, options.batch_number, learnerMeans)
     : null;
 
@@ -2116,45 +2198,37 @@ async function buildMeritReportCore(query, institutionId, options, ctx) {
     reportCore.user_message = "Moderation and verification complete.";
   }
 
-  reportCore.qrDataUrl = process.env.MERIT_SKIP_QR === "1"
+  reportCore.qrDataUrl = (process.env.MERIT_SKIP_QR === "1" || options.skip_qr)
     ? null
     : await buildQrPayload(reportCore);
-  if (options.persist_serial) {
-    await persistMeritDocumentSerial(query, institutionId, reportCore, {
-      ...options,
-      batch_id: resolvedWorkflowBatch?.id,
-      scope: meritScope,
-      system_status: systemStatus
-    });
-    if (!reportCore.qrDataUrl && reportCore.meta?.serial) {
-      reportCore.qrDataUrl = await buildQrPayload(reportCore);
-    }
-  } else if (!reportCore.meta.serial) {
+  if (!options.persist_serial && !reportCore.meta.serial) {
     reportCore.meta.serial = `IMIS/ML/${now.getFullYear()}/${String(institutionId).padStart(4, "0")}${isJoel ? "JOC" : "GEN"}`;
   }
 
   try {
-    reportCore.enhancements = await enrichMeritReport(query, institutionId, reportCore, {
-      batch_id: resolvedWorkflowBatch?.id,
-      grade: params.grade_filter,
-      learnerMeans,
-      subjectMarkMap
-    });
-    if (reportCore.enhancements?.narratives) {
-      reportCore.narratives = reportCore.enhancements.narratives;
-    }
-    if (reportCore.enhancements?.formativeAssessment) {
-      reportCore.formativeAssessment = reportCore.enhancements.formativeAssessment;
-    }
-    if (reportCore.enhancements?.grade6Flag?.message) {
-      reportCore.data_flags = [...(reportCore.data_flags || []), reportCore.enhancements.grade6Flag];
-    }
-    reportCore.previousGradeMeans = {};
-    Object.entries(reportCore.enhancements?.growth?.byGrade || {}).forEach(([g, series]) => {
-      if (series.length >= 2) {
-        reportCore.previousGradeMeans[g] = series[series.length - 2].mean_pct;
+    if (!options.skip_enhancements) {
+      reportCore.enhancements = await enrichMeritReportLazy(query, institutionId, reportCore, {
+        batch_id: resolvedWorkflowBatch?.id,
+        grade: params.grade_filter,
+        learnerMeans,
+        subjectMarkMap
+      });
+      if (reportCore.enhancements?.narratives) {
+        reportCore.narratives = reportCore.enhancements.narratives;
       }
-    });
+      if (reportCore.enhancements?.formativeAssessment) {
+        reportCore.formativeAssessment = reportCore.enhancements.formativeAssessment;
+      }
+      if (reportCore.enhancements?.grade6Flag?.message) {
+        reportCore.data_flags = [...(reportCore.data_flags || []), reportCore.enhancements.grade6Flag];
+      }
+      reportCore.previousGradeMeans = {};
+      Object.entries(reportCore.enhancements?.growth?.byGrade || {}).forEach(([g, series]) => {
+        if (series.length >= 2) {
+          reportCore.previousGradeMeans[g] = series[series.length - 2].mean_pct;
+        }
+      });
+    }
   } catch (enhErr) {
     console.error("[merit_enhancements]", enhErr?.message || enhErr);
     reportCore.enhancements = reportCore.enhancements || {};
@@ -2172,8 +2246,31 @@ async function buildMeritReportCore(query, institutionId, options, ctx) {
   }
 }
 
+/** Strip heavy analytics before JSON transport; keep marks maps for screen/PDF parity. */
+function compactMeritReportForApi(report) {
+  if (!report || typeof report !== "object") return report;
+  const slimSection = (sec) => ({
+    grade: sec?.grade,
+    rows: sec?.rows || [],
+    learningAreas: sec?.learningAreas,
+    laShort: sec?.laShort,
+    laColumnGroups: sec?.laColumnGroups
+  });
+  return {
+    ...report,
+    fullMeritByGrade: (report.fullMeritByGrade || []).map(slimSection),
+    meritByGrade: (report.meritByGrade || []).map(slimSection),
+    enhancements: undefined,
+    narratives: undefined,
+    formativeAssessment: undefined,
+    growthHistory: undefined,
+    laGradeStreamAnalysis: undefined
+  };
+}
+
 module.exports = {
   buildInstitutionMeritReport,
+  compactMeritReportForApi,
   persistMeritDocumentSerial,
   loadMarksFromWorkflowBatch,
   bandFromPct,

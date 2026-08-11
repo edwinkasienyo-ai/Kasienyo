@@ -7,11 +7,13 @@ const {
   readPublicDashboardFingerprint
 } = require("./readIndexFingerprint");
 
-const IIMS_BUILD_STAMP = process.env.IIMS_BUILD_STAMP || "rev202-dash-amend";
+const IIMS_BUILD_STAMP = process.env.IIMS_BUILD_STAMP || "rev601-aa-full-sync";
 const { seedPretechKjseaBankForAllInstitutions } = require("./services/pretechKjseaBankSeedService");
 const { query } = require("./config/db");
 const { hashPassword } = require("./utils/password");
 const { ROLES, MODULE_KEYS } = require("./config/constants");
+const { PLATFORM_COMPANY_NAME } = require("./constants/platformBrand");
+const { PLATFORM_INSTITUTION_CODES } = require("./config/institutionCodeSchema");
 const { seedJssCoreCurriculumForInstitution } = require("./services/jssCurriculumSeedService");
 
 function startLearnerAutoPromotionScheduler() {
@@ -155,6 +157,12 @@ function ensureJwtSecretConfig() {
 }
 
 async function ensureDefaultInstitutionAndAdmin() {
+  if (truthyEnv(process.env.IMIS_LIVE_ONLY_INSTITUTIONS, false)) {
+    const liveRows = await query(
+      "SELECT id FROM institutions WHERE id IN (3, 4) AND is_active = 1 ORDER BY id ASC LIMIT 1"
+    );
+    return liveRows[0]?.id || null;
+  }
   const institutionName = "Default Institution";
   const existingInstitutions = await query(
     "SELECT id FROM institutions WHERE institution_name = ? LIMIT 1",
@@ -413,23 +421,28 @@ async function seedTeacherExaminationStackIfRequested() {
 }
 
 async function ensureSystemDeveloperAccount(defaultInstitutionId) {
+  const liveOnly = truthyEnv(process.env.IMIS_LIVE_ONLY_INSTITUTIONS, false);
   const systemDeveloperEmail = process.env.SYSTEM_DEVELOPER_EMAIL || "mwendeguenterpriseltd@gmail.com";
   const systemDeveloperPhone = process.env.SYSTEM_DEVELOPER_PHONE || "+254725757767";
   const systemDeveloperInstitutionName =
-    process.env.SYSTEM_DEVELOPER_INSTITUTION_NAME || "THE IMIS ENTERPRISE LIMITED";
+    process.env.SYSTEM_DEVELOPER_INSTITUTION_NAME || PLATFORM_COMPANY_NAME;
   const systemDeveloperInstitutionCode =
-    process.env.SYSTEM_DEVELOPER_INSTITUTION_CODE || "0001";
+    process.env.SYSTEM_DEVELOPER_INSTITUTION_CODE || PLATFORM_INSTITUTION_CODES.SSD;
   const maxSystemDevelopers = Number(process.env.SYSTEM_DEVELOPER_MAX_ACCOUNTS || 5000);
   const maxSuperSystemDevelopers = Number(process.env.SUPER_SYSTEM_DEVELOPER_MAX_ACCOUNTS || 5);
   let systemDeveloperInstitutionId = defaultInstitutionId;
   const institutionRows = await query(
     `SELECT id
      FROM institutions
-     WHERE institution_code = ?
+     WHERE UPPER(institution_code) = ?
         OR institution_name = ?
-     ORDER BY id ASC
+     ORDER BY CASE WHEN UPPER(institution_code) = ? THEN 0 ELSE 1 END, id ASC
      LIMIT 1`,
-    [systemDeveloperInstitutionCode, systemDeveloperInstitutionName]
+    [
+      systemDeveloperInstitutionCode.toUpperCase(),
+      systemDeveloperInstitutionName,
+      systemDeveloperInstitutionCode.toUpperCase()
+    ]
   );
   if (institutionRows.length) {
     systemDeveloperInstitutionId = institutionRows[0].id;
@@ -457,10 +470,10 @@ async function ensureSystemDeveloperAccount(defaultInstitutionId) {
         systemDeveloperInstitutionCode,
         systemDeveloperEmail,
         systemDeveloperPhone,
-        "N/A",
-        "N/A",
-        "N/A",
-        "N/A"
+        "Nairobi",
+        "SSD",
+        "National",
+        "National"
       ]
     );
     systemDeveloperInstitutionId = insertedInstitution.insertId || defaultInstitutionId;
@@ -473,6 +486,15 @@ async function ensureSystemDeveloperAccount(defaultInstitutionId) {
       role: ROLES.SUPER_SYSTEM_DEVELOPER
     }
   ].slice(0, maxSuperSystemDevelopers);
+  const reservedSuperUsernames = new Set(
+    [
+      process.env.SUPER_SYSTEM_DEVELOPER_USERNAME,
+      ...(process.env.SUPER_SYSTEM_DEVELOPER_USERNAMES || process.env.PRIMARY_SUPER_SYSTEM_DEVELOPER_USERNAMES || "952252")
+        .split(",")
+    ]
+      .map((item) => String(item || "").trim())
+      .filter(Boolean)
+  );
   const optionalSystemDevelopers = [
     {
       username: process.env.SYSTEM_DEVELOPER_USERNAME || "",
@@ -480,19 +502,30 @@ async function ensureSystemDeveloperAccount(defaultInstitutionId) {
       full_name: process.env.SYSTEM_DEVELOPER_FULL_NAME || "System Developer",
       role: ROLES.SYSTEM_DEVELOPER
     }
-  ].filter((item) => item.username && item.password);
+  ].filter((item) => item.username && item.password && !reservedSuperUsernames.has(String(item.username).trim()));
   const seedAccounts = [...superSystemDevelopers, ...optionalSystemDevelopers];
-
+  const seedByUsername = new Map();
   for (const seed of seedAccounts) {
-    const passwordHash = await hashPassword(seed.password);
+    const key = String(seed.username || "").trim().toUpperCase();
+    if (!key) continue;
+    const existingSeed = seedByUsername.get(key);
+    if (!existingSeed || seed.role === ROLES.SUPER_SYSTEM_DEVELOPER) {
+      seedByUsername.set(key, seed);
+    }
+  }
+  const dedupedSeedAccounts = Array.from(seedByUsername.values());
+
+  for (const seed of dedupedSeedAccounts) {
+    const seedUsername = String(seed.username || "").trim().toUpperCase();
     const existing = await query(
       `SELECT id
        FROM users
-       WHERE username = ?
+       WHERE UPPER(username) = ?
        ORDER BY id ASC`,
-      [seed.username]
+      [seedUsername]
     );
     if (!existing.length) {
+      const passwordHash = await hashPassword(seed.password);
       if (seed.role === ROLES.SYSTEM_DEVELOPER) {
         const [{ total: totalSystemDevelopersRaw } = { total: 0 }] = await query(
           "SELECT COUNT(*) AS total FROM users WHERE role = ?",
@@ -514,7 +547,7 @@ async function ensureSystemDeveloperAccount(defaultInstitutionId) {
         [
           systemDeveloperInstitutionId,
           seed.full_name,
-          seed.username,
+          seedUsername,
           passwordHash,
           seed.role,
           systemDeveloperEmail,
@@ -522,38 +555,33 @@ async function ensureSystemDeveloperAccount(defaultInstitutionId) {
         ]
       );
       // eslint-disable-next-line no-console
-      console.log(`${seed.role} account created: ${seed.username}`);
+      console.log(`${seed.role} account created: ${seedUsername}`);
       // eslint-disable-next-line no-continue
       continue;
     }
     await query(
       `UPDATE users
-       SET institution_id = ?,
-           full_name = ?,
-           password_hash = ?,
-           role = ?,
-           is_active = 1,
-           password_last_changed_at = NOW(),
-           password_expires_at = NULL,
-           must_change_password = 0,
-           failed_login_attempts = 0,
-           locked_until = NULL,
-           last_failed_login_at = NULL,
-           email = ?,
-           phone = ?
-       WHERE username = ?`,
+       SET full_name = ?,
+           institution_id = ?,
+           role = CASE
+             WHEN ? = ? AND UPPER(TRIM(role)) = ? THEN ?
+             ELSE ?
+           END,
+           is_active = 1
+       WHERE UPPER(username) = ?`,
       [
-        systemDeveloperInstitutionId,
         seed.full_name,
-        passwordHash,
+        systemDeveloperInstitutionId,
         seed.role,
-        systemDeveloperEmail,
-        systemDeveloperPhone,
-        seed.username
+        ROLES.SYSTEM_DEVELOPER,
+        ROLES.SUPER_SYSTEM_DEVELOPER,
+        ROLES.SUPER_SYSTEM_DEVELOPER,
+        seed.role,
+        seedUsername
       ]
     );
     // eslint-disable-next-line no-console
-    console.log(`${seed.role} account refreshed: ${seed.username}`);
+    console.log(`${seed.role} account metadata synced: ${seedUsername}`);
   }
 
   await query(
@@ -1271,6 +1299,16 @@ async function ensureUserPasswordPolicyColumns() {
   if (!Number(financeSessionAvailableBalanceRows[0]?.total || 0)) {
     await query("ALTER TABLE finance_session_sync ADD COLUMN available_balance DECIMAL(12,2) NOT NULL DEFAULT 0");
   }
+  const financeSessionVoteHeadsRows = await query(
+    `SELECT COUNT(*) total
+     FROM INFORMATION_SCHEMA.COLUMNS
+     WHERE TABLE_SCHEMA = DATABASE()
+       AND TABLE_NAME = 'finance_session_sync'
+       AND COLUMN_NAME = 'vote_heads_json'`
+  );
+  if (!Number(financeSessionVoteHeadsRows[0]?.total || 0)) {
+    await query("ALTER TABLE finance_session_sync ADD COLUMN vote_heads_json TEXT NULL");
+  }
 
   const otpVerifyAttemptsRows = await query(
     `SELECT COUNT(*) total
@@ -1526,6 +1564,17 @@ async function ensureUserPasswordPolicyColumns() {
   );
   if (!Number(teacherAccountabilityStatusRows[0]?.total || 0)) {
     await query("ALTER TABLE teacher_profiles ADD COLUMN accountability_status VARCHAR(60) NULL");
+  }
+
+  const teacherEmployerEntityRows = await query(
+    `SELECT COUNT(*) total
+     FROM INFORMATION_SCHEMA.COLUMNS
+     WHERE TABLE_SCHEMA = DATABASE()
+       AND TABLE_NAME = 'teacher_profiles'
+       AND COLUMN_NAME = 'employer_entity'`
+  );
+  if (!Number(teacherEmployerEntityRows[0]?.total || 0)) {
+    await query("ALTER TABLE teacher_profiles ADD COLUMN employer_entity VARCHAR(40) NULL DEFAULT NULL AFTER employment_status");
   }
 
   const teacherPostalCols = [
@@ -3007,6 +3056,12 @@ async function start() {
   await backfillExaminationSerials();
   await ensureDemoDataRegistryTable();
   await ensureMisconductTrackTables();
+
+  const { ensureLoginAttemptsTable } = require("./services/loginAttemptLogger");
+  await ensureLoginAttemptsTable().catch((err) => {
+    // eslint-disable-next-line no-console
+    console.warn("[IIMS] login_attempts schema migration skipped:", err.message);
+  });
 
   const { ensureLeaveRecoveryTables } = require("./services/leaveRecoveryService");
   await ensureLeaveRecoveryTables().catch((err) => {

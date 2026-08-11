@@ -1068,5 +1068,5 @@
     });
   }
 
-  global.IMIS_MERIT_GRADE_ANALYTICS = { REV, render, wire, buildModel };
+  global.IMIS_MERIT_GRADE_ANALYTICS = { REV, render, wire, buildModel, renderOverview, renderPerformance, section };
 })(typeof window !== "undefined" ? window : global);

@@ -276,11 +276,12 @@
       host.innerHTML = `<div class="section-card-header hub-section-title"><h3>Vacancies Dashboard</h3><p class="small-note">${escapeHtml(SUBMODULES.dashboard.subtitle)}</p></div><div id="vacanciesDashboardMount" class="imis-vacancies-panel"><p class="small-note">Loading metrics…</p></div>`;
       try {
         const stats = await request("/api/vacancies/dashboard");
+        const s = stats || {};
         document.getElementById("vacanciesDashboardMount").innerHTML = `
           <div class="imis-vacancies-kpi-grid">
-            <div class="imis-vacancies-kpi"><span class="imis-vacancies-kpi__value">${Number(stats.open_vacancies || 0)}</span><span class="imis-vacancies-kpi__label">Open vacancies</span></div>
-            <div class="imis-vacancies-kpi"><span class="imis-vacancies-kpi__value">${Number(stats.pending_applications || 0)}</span><span class="imis-vacancies-kpi__label">Pending applications</span></div>
-            <div class="imis-vacancies-kpi"><span class="imis-vacancies-kpi__value">${Number(stats.approved_applications || 0)}</span><span class="imis-vacancies-kpi__label">Approved</span></div>
+            <div class="imis-vacancies-kpi"><span class="imis-vacancies-kpi__value">${Number(s.open_vacancies || 0)}</span><span class="imis-vacancies-kpi__label">Open vacancies</span></div>
+            <div class="imis-vacancies-kpi"><span class="imis-vacancies-kpi__value">${Number(s.pending_applications || 0)}</span><span class="imis-vacancies-kpi__label">Pending applications</span></div>
+            <div class="imis-vacancies-kpi"><span class="imis-vacancies-kpi__value">${Number(s.approved_applications || 0)}</span><span class="imis-vacancies-kpi__label">Approved</span></div>
           </div>`;
       } catch (error) {
         document.getElementById("vacanciesDashboardMount").innerHTML = `<p class="small-note error">${escapeHtml(error.message)}</p>`;

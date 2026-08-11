@@ -4,17 +4,34 @@
  */
 (function (global) {
   const FOCUS_ORDER = [
+    { key: "batch-generation", label: "Exam Batch Generation", icon: "fa-barcode" },
     { key: "exam-planning", label: "Examination Planning", icon: "fa-calendar-check" },
     { key: "session-reporting", label: "In-session Management", icon: "fa-clipboard-list" },
-    { key: "exam-generation", label: "Exam Generation", icon: "fa-wand-magic-sparkles" },
-    { key: "marking-entry", label: "Exam Entry and Result Processing", icon: "fa-keyboard" }
+    { key: "exam-generation", label: "Exam Generation", icon: "fa-wand-magic-sparkles" }
   ];
 
+  /** Removed entirely from Examination & Assessment UI (marks live in Assessment & Academic). */
+  const PURGED_FOCUS_KEYS = new Set(["marking-entry", "results-processing", "analytics"]);
+  const PURGED_GROUPS = new Set([
+    "Exam Entry and Result Processing",
+    "Results Processing",
+    "Analytics"
+  ]);
+
+  /** Emergency marks mode — only lightweight entry modules + learner registers. */
+  const EMERGENCY_MARKS_MODE = false;
+
+  const EMERGENCY_VISIBLE_TABS = new Set([
+    "emergency-marks-entry",
+    "generate-zonal-script",
+    "exam-learners-registration",
+    "exam-nominal-roll"
+  ]);
+
   /** Only these exam tabs appear in the Examination & Assessment sidebar (rev346). */
-  const VISIBLE_SIDEBAR_TABS = new Set([
+  const FULL_VISIBLE_SIDEBAR_TABS = new Set([
     "exam-planning-curriculum",
     "exam-planning-curriculum-database",
-    "exam-ai-auto-timetable",
     "assessment-mapping",
     "batch-number-database",
     "exam-timetabling",
@@ -37,12 +54,10 @@
     "exam-database",
     "marking-scheme",
     "exam-paper-design",
-    "exam-paper-design-biodata",
-    "exam-malpractice",
-    "batch-status",
-    "exam-entry",
-    "moderation"
+    "exam-paper-design-biodata"
   ]);
+
+  const VISIBLE_SIDEBAR_TABS = EMERGENCY_MARKS_MODE ? EMERGENCY_VISIBLE_TABS : FULL_VISIBLE_SIDEBAR_TABS;
 
   /** Removed from sidebar — handled inside Timetabling workflow */
   const HIDDEN_PLANNING_TABS = new Set(["invigilation"]);
@@ -89,6 +104,8 @@
   /** Removed from Examination UI — backend-only / deprecated pillars */
   const REMOVED_EXAM_TABS = new Set([
     "archives", "exam-repository", "result-repository", "assessment-repository", "script-repository",
+    "batch-status", "exam-entry", "entry-trail", "emergency-marks-entry", "generate-zonal-script", "verification",
+    "moderation", "la-teachers-register", "class-teachers-register",
     "cbc-center", "competency-tracking", "portfolio-mgmt", "continuous-assessment",
     "competency-evidence-repository", "cbc-progression-tracker", "learner-mastery-tracker",
     "parent-comm", "learner-comm", "teacher-comm", "sms-results-publishing",
@@ -99,12 +116,19 @@
     "ai-assistant", "ai-marking", "ai-moderation", "ai-predictor", "ai-risk", "ai-comments",
     "ai-report-writer", "ai-blueprint-generator", "ai-competency-analyzer", "ai-intervention-generator",
     "promotion", "department-analysis", "bulk-operations-center", "data-validation-engine",
-    "exam-results-hub"
+    "exam-results-hub", "merit-list", "final-merit-list", "result-database", "subject-analysis",
+    "stream-analysis", "learner-result-scripts", "report-cards", "gradebook", "ranking", "position",
+    "results-processing", "exam-malpractice", "assessment-intelligence-centre",
+    "assessment-analytics-dashboard", "examination-analytics-dashboard"
   ]);
-  REMOVED_EXAM_TABS.add("subject-analysis");
-  REMOVED_EXAM_TABS.add("stream-analysis");
-  REMOVED_EXAM_TABS.add("entry-trail");
   REMOVED_EXAM_TABS.forEach((tab) => BACKEND_ONLY_TABS.add(tab));
+
+  function isPurgedModule(mod) {
+    if (!mod) return true;
+    if (PURGED_FOCUS_KEYS.has(mod.focusKey)) return true;
+    if (PURGED_GROUPS.has(mod.group)) return true;
+    return false;
+  }
 
   const GROUP_ORDER = FOCUS_ORDER.map((f) => f.label);
 
@@ -122,19 +146,17 @@
     mod({ id: "exam-command-center", label: "Examination Command Center", examTab: "exam-command-center", group: "Dashboard", focusKey: "dashboard", icon: "fa-tower-broadcast", backendOnly: true }),
     mod({ id: "exam-achievement-dashboard", label: "Achievement Level Dashboard", examTab: "outcome-engine", group: "Dashboard", focusKey: "dashboard", icon: "fa-star", backendOnly: true }),
     mod({ id: "exam-cbc-competency-dashboard", label: "CBC Competency Dashboard", examTab: "cbc-competency-dashboard", group: "Dashboard", focusKey: "dashboard", icon: "fa-bullseye", backendOnly: true }),
-    mod({ id: "exam-analytics-dashboard", label: "Examination Analytics Dashboard", examTab: "examination-analytics-dashboard", group: "Dashboard", focusKey: "dashboard", icon: "fa-chart-line", backendOnly: true }),
-    mod({ id: "exam-assessment-analytics-dashboard", label: "Assessment Analytics Dashboard", examTab: "assessment-analytics-dashboard", group: "Dashboard", focusKey: "dashboard", icon: "fa-chart-area", backendOnly: true }),
 
     /* ── 2. EXAMINATION PLANNING ── */
     mod({ id: "exam-planning-curriculum", label: "Curriculum Design", examTab: "exam-planning-curriculum", group: "Examination Planning", focusKey: "exam-planning", icon: "fa-book-open", menuOrder: 10 }),
     mod({ id: "exam-planning-curriculum-database", label: "Curriculum Database", examTab: "exam-planning-curriculum-database", group: "Examination Planning", focusKey: "exam-planning", icon: "fa-database", menuOrder: 20 }),
-    mod({ id: "exam-ai-auto-timetable", label: "AI Auto Timetable", examTab: "exam-ai-auto-timetable", group: "Examination Planning", focusKey: "exam-planning", icon: "fa-wand-magic-sparkles", menuOrder: 30 }),
+    mod({ id: "exam-ai-auto-timetable", label: "AI Auto Timetable", examTab: "exam-ai-auto-timetable", group: "Examination Planning", focusKey: "exam-planning", icon: "fa-wand-magic-sparkles", menuOrder: 30, backendOnly: true }),
     mod({ id: "exam-room-seating", label: "Room & Seating Arrangement", examTab: "room-seating", group: "Examination Planning", focusKey: "exam-planning", icon: "fa-chair", menuOrder: 40 }),
     mod({ id: "exam-room-seating-database", label: "Room & Seating Database", examTab: "room-seating-database", group: "Examination Planning", focusKey: "exam-planning", icon: "fa-database", menuOrder: 41 }),
 
     /* ── 3. IN-SESSION MANAGEMENT ── */
-    mod({ id: "exam-assessment-mapping", label: "AssessmentMapping&Batch No. Generation", examTab: "assessment-mapping", group: "In-session Management", focusKey: "session-reporting", icon: "fa-sitemap", menuOrder: 10 }),
-    mod({ id: "exam-batch-database", label: "Examination and Assessment Schedule", examTab: "batch-number-database", group: "In-session Management", focusKey: "session-reporting", icon: "fa-barcode", menuOrder: 15 }),
+    mod({ id: "exam-assessment-mapping", label: "Exam Batch Generation", examTab: "assessment-mapping", group: "Exam Batch Generation", focusKey: "batch-generation", icon: "fa-barcode", menuOrder: 1 }),
+    mod({ id: "exam-batch-database", label: "Batch Database", examTab: "batch-number-database", group: "In-session Management", focusKey: "session-reporting", icon: "fa-database", menuOrder: 15 }),
     mod({ id: "exam-timetabling", label: "Timetabling", examTab: "exam-timetabling", group: "In-session Management", focusKey: "session-reporting", icon: "fa-clock", menuOrder: 20 }),
     mod({ id: "exam-timetabling-database", label: "Timetabling Database", examTab: "timetabling-database", group: "In-session Management", focusKey: "session-reporting", icon: "fa-database", menuOrder: 21 }),
     mod({ id: "exam-marking-authorization", label: "Marking Authorization", examTab: "exam-marking-authorization", group: "In-session Management", focusKey: "session-reporting", icon: "fa-user-check", menuOrder: 25 }),
@@ -157,35 +179,6 @@
     mod({ id: "exam-paper-design", label: "Exam Paper Design", examTab: "exam-paper-design", group: "Exam Generation", focusKey: "exam-generation", icon: "fa-pen-ruler", menuOrder: 50 }),
     mod({ id: "exam-paper-design-biodata", label: "Exam Paper Design Biodata", examTab: "exam-paper-design-biodata", group: "Exam Generation", focusKey: "exam-generation", icon: "fa-id-badge", menuOrder: 51 }),
 
-    /* ── 5. MARKING & ENTRY ── */
-    mod({ id: "batch-status", label: "Batch Status", examTab: "batch-status", group: "Exam Entry and Result Processing", focusKey: "marking-entry", icon: "fa-toggle-on", menuOrder: 5, roles: ["HEAD_OF_INSTITUTION", "HEAD_OF_INSTITUTION_2", "DEPUTY_HEAD_OF_INSTITUTION", "DEPUTY_PRINCIPAL", "DIRECTOR_OF_STUDIES", "ICT_MANAGER", "SYSTEM_ADMINISTRATOR", "SUPER_SYSTEM_DEVELOPER", "SYSTEM_DEVELOPER"] }),
-    mod({ id: "exam-malpractice", label: "Exam Malpractice Management", examTab: "exam-malpractice", group: "Exam Entry and Result Processing", focusKey: "marking-entry", icon: "fa-triangle-exclamation", menuOrder: 10 }),
-    mod({ id: "exam-entry", label: "Marks Entry", examTab: "exam-entry", group: "Exam Entry and Result Processing", focusKey: "marking-entry", icon: "fa-keyboard", menuOrder: 20 }),
-    mod({ id: "exam-entry-trail", label: "Entry Trail", examTab: "entry-trail", group: "Exam Entry and Result Processing", focusKey: "marking-entry", icon: "fa-clock-rotate-left", menuOrder: 25, backendOnly: true }),
-    mod({ id: "exam-moderation", label: "Exam Moderation and Merit Lists", examTab: "moderation", group: "Exam Entry and Result Processing", focusKey: "marking-entry", icon: "fa-scale-balanced", menuOrder: 30 }),
-    mod({ id: "exam-verification", label: "Exam Verification", examTab: "verification", group: "Exam Entry and Result Processing", focusKey: "marking-entry", icon: "fa-circle-check", menuOrder: 40, backendOnly: true }),
-
-    /* ── Results Processing (merged into Exam Moderation hub — sidebar hidden) ── */
-    mod({ id: "exam-merit-list", label: "Provisional Merit List", examTab: "merit-list", group: "Results Processing", focusKey: "results-processing", icon: "fa-medal", menuOrder: 10, backendOnly: true }),
-    mod({ id: "exam-final-merit-list", label: "Final Merit List", examTab: "final-merit-list", group: "Results Processing", focusKey: "results-processing", icon: "fa-award", menuOrder: 11, backendOnly: true }),
-    mod({ id: "exam-learner-result-scripts", label: "Learners Assessment Report", examTab: "learner-result-scripts", group: "Results Processing", focusKey: "results-processing", icon: "fa-file-contract", menuOrder: 12, backendOnly: true }),
-    mod({ id: "exam-la-teachers-register", label: "Learning Area Teachers Register", examTab: "la-teachers-register", group: "Exam Entry and Result Processing", focusKey: "marking-entry", icon: "fa-chalkboard-user", menuOrder: 35, backendOnly: true }),
-    mod({ id: "exam-class-teachers-register", label: "Class Teachers Register", examTab: "class-teachers-register", group: "Exam Entry and Result Processing", focusKey: "marking-entry", icon: "fa-users-rectangle", menuOrder: 36, backendOnly: true }),
-    mod({ id: "exam-subject-analysis", label: "Analysis Per Learning Area", examTab: "subject-analysis", group: "Results Processing", focusKey: "results-processing", icon: "fa-book-open", menuOrder: 20, backendOnly: true }),
-    mod({ id: "exam-stream-analysis", label: "Analysis Per Grade/Stream", examTab: "stream-analysis", group: "Results Processing", focusKey: "results-processing", icon: "fa-code-branch", menuOrder: 30, backendOnly: true }),
-    mod({ id: "exam-transcripts", label: "Exam Transcripts", examTab: "transcripts", group: "Results Processing", focusKey: "results-processing", icon: "fa-scroll", menuOrder: 40, backendOnly: true }),
-    mod({ id: "exam-result-database", label: "Result Database", examTab: "result-database", group: "Results Processing", focusKey: "results-processing", icon: "fa-database", menuOrder: 45, backendOnly: true }),
-    mod({ id: "exam-report-cards", label: "Report Cards", examTab: "report-cards", group: "Results Processing", focusKey: "results-processing", icon: "fa-id-card-clip", menuOrder: 50, backendOnly: true }),
-    mod({ id: "exam-gradebook", label: "Gradebook", examTab: "gradebook", group: "Results Processing", focusKey: "results-processing", icon: "fa-table", menuOrder: 60, backendOnly: true }),
-    mod({ id: "exam-ranking", label: "Ranking", examTab: "ranking", group: "Results Processing", focusKey: "results-processing", icon: "fa-ranking-star", menuOrder: 70, backendOnly: true }),
-    mod({ id: "exam-results-hub", label: "Exam Results Hub", examTab: "exam-results-hub", group: "Results Processing", focusKey: "results-processing", icon: "fa-folder-open", menuOrder: 75, backendOnly: true }),
-    mod({ id: "exam-results-processing", label: "Results Processing Center", examTab: "results-processing", group: "Results Processing", focusKey: "results-processing", icon: "fa-gears", backendOnly: true }),
-    mod({ id: "exam-position", label: "Position Engine", examTab: "position", group: "Results Processing", focusKey: "results-processing", icon: "fa-arrow-up-wide-short", backendOnly: true }),
-    mod({ id: "exam-promotion", label: "Promotion Engine", examTab: "promotion", group: "Results Processing", focusKey: "results-processing", icon: "fa-person-walking-arrow-right", backendOnly: true }),
-    mod({ id: "exam-department-analysis", label: "Department Analysis", examTab: "department-analysis", group: "Results Processing", focusKey: "results-processing", icon: "fa-sitemap", backendOnly: true }),
-    mod({ id: "exam-bulk-operations", label: "Bulk Operations Center", examTab: "bulk-operations-center", group: "Results Processing", focusKey: "results-processing", icon: "fa-bolt", backendOnly: true }),
-    mod({ id: "exam-data-validation", label: "Data Validation Engine", examTab: "data-validation-engine", group: "Results Processing", focusKey: "results-processing", icon: "fa-shield-check", backendOnly: true }),
-
     /* ── 6. CBC ASSESSMENT (removed from UI) ── */
     mod({ id: "exam-cbc-center", label: "CBC Assessment Center", examTab: "cbc-center", group: "CBC Assessment", focusKey: "cbc-assessment", icon: "fa-certificate", backendOnly: true }),
     mod({ id: "exam-competency-tracking", label: "Competency Tracking Center", examTab: "competency-tracking", group: "CBC Assessment", focusKey: "cbc-assessment", icon: "fa-bullseye", backendOnly: true }),
@@ -202,47 +195,6 @@
     mod({ id: "exam-sms-results", label: "SMS Results Publishing", examTab: "sms-results-publishing", group: "Communication", focusKey: "communication", icon: "fa-comment-sms", backendOnly: true }),
     mod({ id: "exam-email-results", label: "Email Results Publishing", examTab: "email-results-publishing", group: "Communication", focusKey: "communication", icon: "fa-envelope", backendOnly: true }),
     mod({ id: "exam-parent-results-portal", label: "Parent Results Portal", examTab: "parent-results-portal", group: "Communication", focusKey: "communication", icon: "fa-globe", backendOnly: true }),
-
-    /* ── 8. ANALYTICS (removed from UI) ── */
-    mod({ id: "exam-analytics", label: "Examination Analytics Center", examTab: "analytics", group: "Analytics", focusKey: "analytics", icon: "fa-chart-line", backendOnly: true }),
-    mod({ id: "exam-cbc-analytics", label: "Examination CBC Analytics", examTab: "cbc-analytics", group: "Analytics", focusKey: "analytics", icon: "fa-chart-pie", backendOnly: true }),
-    mod({ id: "exam-competency-analytics", label: "Examination Competency Analytics", examTab: "competency-analytics", group: "Analytics", focusKey: "analytics", icon: "fa-chart-simple", backendOnly: true }),
-    mod({ id: "exam-institutional-analytics", label: "Institution Analytics", examTab: "institutional-analytics", group: "Analytics", focusKey: "analytics", icon: "fa-building", backendOnly: true }),
-    mod({ id: "exam-department-analytics", label: "Department Analytics", examTab: "department-analytics", group: "Analytics", focusKey: "analytics", icon: "fa-sitemap", backendOnly: true }),
-    mod({ id: "exam-teacher-analytics", label: "Teacher Analytics", examTab: "teacher-analytics", group: "Analytics", focusKey: "analytics", icon: "fa-person-chalkboard", backendOnly: true }),
-    mod({ id: "exam-learner-analytics", label: "Learner Analytics", examTab: "learner-analytics", group: "Analytics", focusKey: "analytics", icon: "fa-users", backendOnly: true }),
-    mod({ id: "exam-assessment-trends", label: "Assessment Trend Analytics", examTab: "assessment-trend-analytics", group: "Analytics", focusKey: "analytics", icon: "fa-arrow-trend-up", backendOnly: true }),
-    mod({ id: "exam-risk-prediction", label: "Risk Prediction Analytics", examTab: "risk-prediction-analytics", group: "Analytics", focusKey: "analytics", icon: "fa-triangle-exclamation", backendOnly: true }),
-    mod({
-      id: "exam-county-analytics",
-      label: "County Analytics Center",
-      examTab: "county-analytics",
-      group: "Analytics",
-      focusKey: "analytics",
-      icon: "fa-map",
-      roles: SUPER_ANALYTICS_ROLES,
-      backendOnly: true
-    }),
-    mod({
-      id: "exam-national-analytics",
-      label: "National Analytics Center",
-      examTab: "national-analytics",
-      group: "Analytics",
-      focusKey: "analytics",
-      icon: "fa-earth-africa",
-      roles: SUPER_ANALYTICS_ROLES,
-      backendOnly: true
-    }),
-    mod({
-      id: "exam-national-benchmarking",
-      label: "National Benchmarking",
-      examTab: "national-benchmarking",
-      group: "Analytics",
-      focusKey: "analytics",
-      icon: "fa-chart-bar",
-      roles: SUPER_ANALYTICS_ROLES,
-      backendOnly: true
-    }),
 
     /* ── 9. AI ACADEMIC INTELLIGENCE (removed from UI) ── */
     mod({ id: "exam-ai-assistant", label: "AI Academic Intelligence Center", examTab: "ai-assistant", group: "AI Academic Intelligence", focusKey: "ai-intelligence", icon: "fa-brain", backendOnly: true }),
@@ -304,9 +256,11 @@
   }
 
   function isMenuVisible(mod) {
+    if (isPurgedModule(mod)) return false;
     if (mod.backendOnly || BACKEND_ONLY_TABS.has(mod.examTab)) return false;
     if (mod.focusKey === "backend") return false;
     if (HIDDEN_PLANNING_TABS.has(mod.examTab)) return false;
+    if (EMERGENCY_MARKS_MODE && !EMERGENCY_VISIBLE_TABS.has(mod.examTab)) return false;
     return true;
   }
 
@@ -419,7 +373,9 @@
   }
 
   global.IMIS_EXAM_ENGINE_REGISTRY = {
-    version: "rev404-restore",
+    version: "rev410-emergency-restore",
+    EMERGENCY_MARKS_MODE,
+    EMERGENCY_VISIBLE_TABS,
     VISIBLE_SIDEBAR_TABS,
     total: MODULES.length,
     visibleMenuCount: MODULES.filter(isMenuVisible).length,

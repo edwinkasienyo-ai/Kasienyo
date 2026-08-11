@@ -1,0 +1,3 @@
+#!/bin/sh
+# IMIS git pre-commit — module governance guards
+exec node scripts/check-module-size.js && node scripts/check-eager-payload.js

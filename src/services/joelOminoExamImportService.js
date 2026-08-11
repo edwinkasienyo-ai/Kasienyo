@@ -567,12 +567,20 @@ async function upsertEndTermRegistration(institutionId, batchId, learnerId, lear
 async function resyncEndTermToExistingBatch(parsedData, options = {}) {
   const institutionId = Number(options.institution_id || 0) || (await resolveInstitutionId());
   const actorUserId = Number(options.actor_user_id || 1);
-  const batchRows = await query(
-    `SELECT id FROM exam_batch_numbers WHERE institution_id = ? AND batch_number = ? LIMIT 1`,
-    [institutionId, ET_ALL_BATCH_NUMBER]
-  );
-  if (!batchRows.length) throw new Error(`Batch ${ET_ALL_BATCH_NUMBER} not found.`);
-  const batchId = batchRows[0].id;
+  let batchId = Number(options.batch_id || 0) || 0;
+  let batchNumber = options.batch_number || ET_ALL_BATCH_NUMBER;
+  if (!batchId) {
+    const batchRows = await query(
+      `SELECT id, batch_number FROM exam_batch_numbers
+       WHERE institution_id = ?
+         AND (batch_number = ? OR batch_number LIKE ? OR id = ?)
+       ORDER BY id DESC LIMIT 1`,
+      [institutionId, batchNumber, "%ET-ALL%", 57]
+    );
+    if (!batchRows.length) throw new Error(`Batch ${batchNumber} not found.`);
+    batchId = batchRows[0].id;
+    batchNumber = batchRows[0].batch_number || batchNumber;
+  }
 
   await query(
     `DELETE FROM academic_marks WHERE institution_id = ? AND exam_type = ? AND term = ?`,
@@ -583,7 +591,7 @@ async function resyncEndTermToExistingBatch(parsedData, options = {}) {
   const summary = {
     institution_id: institutionId,
     batch_id: batchId,
-    batch_number: ET_ALL_BATCH_NUMBER,
+    batch_number: batchNumber,
     marks_resynced: 0,
     exam_rows_resynced: 0,
     learners_resynced: 0,

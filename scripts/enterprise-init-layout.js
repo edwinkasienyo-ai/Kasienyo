@@ -60,4 +60,6 @@ if (fs.existsSync(fePublic) && !fs.existsSync(path.join(fePublic, "index.html"))
 
 console.log("[enterprise-init] Layout ready.");
 console.log("[enterprise-init] Public root:", resolvePublicRoot());
-console.log("[enterprise-init] Next: npm start → http://localhost:5002/");
+try { require("dotenv").config({ path: path.join(ROOT, ".env") }); } catch (_) { /* optional */ }
+const initPort = Number(process.env.PORT || 8080);
+console.log(`[enterprise-init] Next: npm start → http://localhost:${initPort}/`);

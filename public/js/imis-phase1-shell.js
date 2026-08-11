@@ -8,7 +8,7 @@
 
   const RIGHT_TABS = [
     { id: "ai", label: "AI Copilot", icon: "fa-robot" },
-    { id: "chat", label: "Chat", icon: "fa-comments" },
+    { id: "chat", label: "Messages", icon: "fa-envelope" },
     { id: "help", label: "Help", icon: "fa-life-ring" },
     { id: "notifications", label: "Alerts", icon: "fa-bell" },
     { id: "tasks", label: "Tasks", icon: "fa-list-check" },
@@ -97,6 +97,11 @@
       saved = "light";
     }
     applyTheme(saved);
+    if (global.IMIS_DASHBOARD_THEMES?.apply) {
+      const moduleId = global.currentModule || "dashboard-institution";
+      const scope = global.currentDashboardScope || global.portalContext?.scope || "institution";
+      global.IMIS_DASHBOARD_THEMES.apply(moduleId, scope);
+    }
   }
 
   function toggleTheme() {
@@ -127,6 +132,16 @@
 
   function activateRightTab(tabId) {
     const id = String(tabId || "ai");
+    if (id === "ai") {
+      const aiPanel = document.getElementById("dashboardAiAssistant");
+      if (aiPanel) {
+        aiPanel.hidden = false;
+        aiPanel.removeAttribute("hidden");
+        aiPanel.setAttribute("data-collapsed", "0");
+        const toggleBtn = document.getElementById("assistantToggleButton");
+        if (toggleBtn) toggleBtn.textContent = "Hide";
+      }
+    }
     document.querySelectorAll("[data-imis-right-tab]").forEach((btn) => {
       const active = btn.getAttribute("data-imis-right-tab") === id;
       btn.classList.toggle("is-active", active);
@@ -151,7 +166,7 @@
       .map(
         (t) => `<div class="imis-right-pane imis-right-pane--placeholder" data-imis-right-pane="${t.id}" hidden>
           <p class="imis-right-pane__title">${t.label}</p>
-          <p class="imis-right-pane__hint">Phase 1 scaffold — connects in Phase 2+.</p>
+          <p class="imis-right-pane__hint">Loading live data…</p>
         </div>`
       )
       .join("");
@@ -163,6 +178,9 @@
       ai.removeAttribute("hidden");
       ai.classList.add("dashboard-ai-assistant--embedded");
       slot.appendChild(ai);
+    }
+    if (typeof global.__imisInitDashboardAssistant === "function") {
+      void global.__imisInitDashboardAssistant();
     }
   }
 
@@ -305,21 +323,26 @@
   }
 
   function openDashboardAiAssistant() {
-    const panel = document.getElementById("dashboardAiAssistant");
-    if (!panel) {
-      openHeaderInfoPanel(
-        "AI Assistant",
-        `<div class="imis-header-utility-card"><p>AI Assistant panel is not available on this page.</p></div>`
-      );
-      return false;
+    if (typeof global.IMIS_HEADER_UTILS?.openAiFlyout === "function") {
+      global.IMIS_HEADER_UTILS.openAiFlyout();
+      return true;
     }
+    const panel = document.getElementById("dashboardAiAssistant");
+    if (!panel) return false;
     panel.hidden = false;
     panel.removeAttribute("hidden");
     panel.setAttribute("data-collapsed", "0");
     const toggleBtn = document.getElementById("assistantToggleButton");
     if (toggleBtn) toggleBtn.textContent = "Hide";
+    if (document.getElementById("imisRightPanel")) {
+      setRightPanelOpen(true);
+      activateRightTab("ai");
+    }
     setUtilityFlyoutOpen(false);
     setNotificationsFlyoutOpen(false);
+    if (typeof global.__imisInitDashboardAssistant === "function") {
+      void global.__imisInitDashboardAssistant();
+    }
     const input = document.getElementById("assistantInput");
     window.setTimeout(() => input?.focus(), 120);
     return true;
@@ -420,7 +443,7 @@
         return;
       }
       if (kind === "calendar" && typeof global.openModule === "function") {
-        global.openModule("event-management");
+        global.openModule("comms-center", { commsPage: "events" });
       } else if (kind === "tasks" && typeof global.openModule === "function") {
         global.openModule("admission-processing-centre");
       }
@@ -441,6 +464,8 @@
       const bell = document.getElementById("imisHeaderNotifications");
       const tasksBtn = document.getElementById("imisHeaderTasks");
       const calendarBtn = document.getElementById("imisHeaderCalendar");
+      const messagesBtn = document.getElementById("imisHeaderMessages");
+      const aiBtn = document.getElementById("imisHeaderAiButton");
       if (notifFlyout && !notifFlyout.hidden) {
         if (!notifFlyout.contains(event.target) && !bell?.contains(event.target)) {
           setNotificationsFlyoutOpen(false);
@@ -450,20 +475,27 @@
         if (
           !utilFlyout.contains(event.target) &&
           !tasksBtn?.contains(event.target) &&
-          !calendarBtn?.contains(event.target)
+          !calendarBtn?.contains(event.target) &&
+          !messagesBtn?.contains(event.target) &&
+          !aiBtn?.contains(event.target)
         ) {
           setUtilityFlyoutOpen(false);
         }
       }
     });
-    document.getElementById("imisHeaderMessages")?.addEventListener("click", () => {
+    document.getElementById("imisHeaderMessages")?.addEventListener("click", (event) => {
+      event.stopPropagation();
+      if (typeof global.IMIS_HEADER_UTILS?.openMessagesFlyout === "function") {
+        global.IMIS_HEADER_UTILS.openMessagesFlyout();
+        return;
+      }
       if (typeof global.openModule === "function") {
         global.openModule("communication-messages");
         return;
       }
       openHeaderInfoPanel(
         "Messages",
-        `<div class="imis-header-utility-card"><p>Open the Communication module to read and send institution messages.</p></div>`
+        `<div class="imis-header-utility-card"><p>No messages loaded. Open the Communication module to read and send institution messages.</p></div>`
       );
     });
     document.getElementById("imisHeaderTasks")?.addEventListener("click", (event) => {

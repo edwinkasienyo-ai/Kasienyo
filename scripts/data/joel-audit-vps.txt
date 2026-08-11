@@ -1,0 +1,188 @@
+[IIMS][DB] Connection pool ready on 127.0.0.1:3306 — limit 230
+[IIMS][DB] Single-port mode (DB_ALLOW_PORT_FALLBACK≠1). All exam data uses 127.0.0.1:3306. See docs/EXAM_DB_CONNECTION.md
+Batch #83 26-27-02-ET-SEL-001
+
+=== JOEL OMINO MARKS COVERAGE (Grade 9 → 1) ===
+
+
+## Grade 9 (296 learners)
+  Stream: Blue — 72 on roll, 18 LA(s) with data
+    Agriculture: 62/72 with marks (86%), 10 missing
+    Agriculture and Nutrition: 65/72 with marks (90%), 7 missing
+    Creative Arts: 63/72 with marks (88%), 9 missing
+    Creative Arts and Sports: 63/72 with marks (88%), 9 missing
+    English Composition: 68/72 with marks (94%), 4 missing
+    English Grammar: 68/72 with marks (94%), 4 missing
+    English Literature: 68/72 with marks (94%), 4 missing
+    English/KSL: 68/72 with marks (94%), 4 missing
+    Integrated Science: 25/72 with marks (35%), 47 missing
+    Integrated Science Paper 1: 25/72 with marks (35%), 47 missing
+    Kiswahili Insha: 66/72 with marks (92%), 6 missing
+    Kiswahili Jumla: 66/72 with marks (92%), 6 missing
+    Kiswahili Lugha: 66/72 with marks (92%), 6 missing
+    Kiswahili/KSL: 66/72 with marks (92%), 6 missing
+    Mathematics: 64/72 with marks (89%), 8 missing
+    Pre-Technical Studies: 62/72 with marks (86%), 10 missing
+    Religious Education: 64/72 with marks (89%), 8 missing
+    Social Studies: 64/72 with marks (89%), 8 missing
+  Stream: Orange — 69 on roll, 18 LA(s) with data
+    Agriculture: 63/69 with marks (91%), 6 missing
+    Agriculture and Nutrition: 63/69 with marks (91%), 6 missing
+    Creative Arts: 61/69 with marks (88%), 8 missing
+    Creative Arts and Sports: 61/69 with marks (88%), 8 missing
+    English Composition: 62/69 with marks (90%), 7 missing
+    English Grammar: 62/69 with marks (90%), 7 missing
+    English Literature: 62/69 with marks (90%), 7 missing
+    English/KSL: 62/69 with marks (90%), 7 missing
+    Integrated Science: 63/69 with marks (91%), 6 missing
+    Integrated Science Paper 1: 62/69 with marks (90%), 7 missing
+    Integrated Science Paper 2: 31/69 with marks (45%), 38 missing
+    Kiswahili Insha: 61/69 with marks (88%), 8 missing
+    Kiswahili Jumla: 61/69 with marks (88%), 8 missing
+    Kiswahili Lugha: 61/69 with marks (88%), 8 missing
+    Mathematics: 63/69 with marks (91%), 6 missing
+    Pre-Technical Studies: 63/69 with marks (91%), 6 missing
+    Religious Education: 63/69 with marks (91%), 6 missing
+    Social Studies: 62/69 with marks (90%), 7 missing
+  Stream: Violet — 78 on roll, 13 LA(s) with data
+    Agriculture and Nutrition: 31/78 with marks (40%), 47 missing
+    English Composition: 63/78 with marks (81%), 15 missing
+    English Grammar: 63/78 with marks (81%), 15 missing
+    English Literature: 63/78 with marks (81%), 15 missing
+    Integrated Science: 69/78 with marks (88%), 9 missing
+    Integrated Science Paper 1: 69/78 with marks (88%), 9 missing
+    Integrated Science Paper 2: 69/78 with marks (88%), 9 missing
+    Kiswahili Insha: 68/78 with marks (87%), 10 missing
+    Kiswahili Jumla: 68/78 with marks (87%), 10 missing
+    Kiswahili Lugha: 68/78 with marks (87%), 10 missing
+    Mathematics: 69/78 with marks (88%), 9 missing
+    Pre-Technical Studies: 68/78 with marks (87%), 10 missing
+    Religious Education: 66/78 with marks (85%), 12 missing
+  Stream: Yellow — 77 on roll, 20 LA(s) with data
+    Agriculture: 64/77 with marks (83%), 13 missing
+    Agriculture and Nutrition: 64/77 with marks (83%), 13 missing
+    CRE: 64/77 with marks (83%), 13 missing
+    Christian Religious Education Activities: 64/77 with marks (83%), 13 missing
+    Creative Arts: 63/77 with marks (82%), 14 missing
+    Creative Arts and Sports: 63/77 with marks (82%), 14 missing
+    English Composition: 63/77 with marks (82%), 14 missing
+    English Grammar: 63/77 with marks (82%), 14 missing
+    English Literature: 63/77 with marks (82%), 14 missing
+    English/KSL: 21/77 with marks (27%), 56 missing
+    Integrated Science: 63/77 with marks (82%), 14 missing
+    Integrated Science Paper 1: 63/77 with marks (82%), 14 missing
+    Integrated Science Paper 2: 62/77 with marks (81%), 15 missing
+    Kiswahili Insha: 64/77 with marks (83%), 13 missing
+    Kiswahili Jumla: 64/77 with marks (83%), 13 missing
+    Kiswahili Lugha: 64/77 with marks (83%), 13 missing
+    Mathematics: 68/77 with marks (88%), 9 missing
+    Pre-Technical Studies: 63/77 with marks (82%), 14 missing
+    Religious Education: 64/77 with marks (83%), 13 missing
+    Social Studies: 65/77 with marks (84%), 12 missing
+
+## Grade 8 (255 learners)
+  Stream: Blue — 64 on roll, 4 LA(s) with data
+    English Composition: 64/64 with marks (100%), 0 missing
+    English Grammar: 64/64 with marks (100%), 0 missing
+    English Literature: 64/64 with marks (100%), 0 missing
+    English/KSL: 61/64 with marks (95%), 3 missing
+  Stream: Orange — 71 on roll, 5 LA(s) with data
+    Agriculture: 58/71 with marks (82%), 13 missing
+    Agriculture and Nutrition: 58/71 with marks (82%), 13 missing
+    English Composition: 62/71 with marks (87%), 9 missing
+    English Grammar: 61/71 with marks (86%), 10 missing
+    English Literature: 63/71 with marks (89%), 8 missing
+  Stream: Violet — 59 on roll, 0 LA(s) with data
+    (no marks entered yet)
+  Stream: Yellow — 61 on roll, 1 LA(s) with data
+    Pre-Technical Studies: 1/61 with marks (2%), 60 missing
+
+## Grade 7 (236 learners)
+  Stream: Blue — 59 on roll, 4 LA(s) with data
+    English Composition: 57/59 with marks (97%), 2 missing
+    English Grammar: 57/59 with marks (97%), 2 missing
+    English Literature: 57/59 with marks (97%), 2 missing
+    English/KSL: 57/59 with marks (97%), 2 missing
+  Stream: Orange — 58 on roll, 0 LA(s) with data
+    (no marks entered yet)
+  Stream: Violet — 58 on roll, 4 LA(s) with data
+    English Composition: 55/58 with marks (95%), 3 missing
+    English Grammar: 55/58 with marks (95%), 3 missing
+    English Literature: 55/58 with marks (95%), 3 missing
+    English/KSL: 55/58 with marks (95%), 3 missing
+  Stream: Yellow — 61 on roll, 4 LA(s) with data
+    English Composition: 60/61 with marks (98%), 1 missing
+    English Grammar: 60/61 with marks (98%), 1 missing
+    English Literature: 60/61 with marks (98%), 1 missing
+    English/KSL: 60/61 with marks (98%), 1 missing
+
+## Grade 6 (237 learners)
+  Stream: Orange — 77 on roll, 0 LA(s) with data
+    (no marks entered yet)
+  Stream: Violet — 77 on roll, 1 LA(s) with data
+    Religious Education: 77/77 with marks (100%), 0 missing
+  Stream: Yellow — 83 on roll, 0 LA(s) with data
+    (no marks entered yet)
+
+## Grade 5 (277 learners)
+  Stream: Orange — 92 on roll, 1 LA(s) with data
+    English/KSL: 89/92 with marks (97%), 3 missing
+  Stream: Violet — 95 on roll, 0 LA(s) with data
+    (no marks entered yet)
+  Stream: Yellow — 90 on roll, 0 LA(s) with data
+    (no marks entered yet)
+
+## Grade 4 (272 learners)
+  Stream: Orange — 88 on roll, 3 LA(s) with data
+    Agriculture and Nutrition: 83/88 with marks (94%), 5 missing
+    Creative Arts: 83/88 with marks (94%), 5 missing
+    Mathematics: 85/88 with marks (97%), 3 missing
+  Stream: Violet — 94 on roll, 5 LA(s) with data
+    Agriculture and Nutrition: 5/94 with marks (5%), 89 missing
+    Creative Arts: 92/94 with marks (98%), 2 missing
+    Kiswahili/KSL: 58/94 with marks (62%), 36 missing
+    Mathematics: 92/94 with marks (98%), 2 missing
+    Religious Education: 90/94 with marks (96%), 4 missing
+  Stream: Yellow — 90 on roll, 4 LA(s) with data
+    Agriculture and Nutrition: 4/90 with marks (4%), 86 missing
+    Creative Arts: 88/90 with marks (98%), 2 missing
+    Mathematics: 88/90 with marks (98%), 2 missing
+    Religious Education: 84/90 with marks (93%), 6 missing
+
+## Grade 3 (234 learners)
+  Stream: Orange — 74 on roll, 0 LA(s) with data
+    (no marks entered yet)
+  Stream: Violet — 79 on roll, 0 LA(s) with data
+    (no marks entered yet)
+  Stream: Yellow — 81 on roll, 1 LA(s) with data
+    Mathematical Activities: 1/81 with marks (1%), 80 missing
+
+## Grade 2 (226 learners)
+  Stream: Orange — 76 on roll, 0 LA(s) with data
+    (no marks entered yet)
+  Stream: Violet — 75 on roll, 0 LA(s) with data
+    (no marks entered yet)
+  Stream: Yellow — 75 on roll, 0 LA(s) with data
+    (no marks entered yet)
+
+## Grade 1 (213 learners)
+  Stream: Orange — 73 on roll, 5 LA(s) with data
+    English Grammar: 41/73 with marks (56%), 32 missing
+    English Literature: 42/73 with marks (58%), 31 missing
+    English Reading: 40/73 with marks (55%), 33 missing
+    Integrated Learning Activities: 60/73 with marks (82%), 13 missing
+    Mathematical Activities: 3/73 with marks (4%), 70 missing
+  Stream: Violet — 70 on roll, 9 LA(s) with data
+    English Grammar: 5/70 with marks (7%), 65 missing
+    English Literature: 5/70 with marks (7%), 65 missing
+    English Reading: 5/70 with marks (7%), 65 missing
+    Integrated Learning Activities: 68/70 with marks (97%), 2 missing
+    Kiswahili Jumla: 58/70 with marks (83%), 12 missing
+    Kiswahili Kusoma: 58/70 with marks (83%), 12 missing
+    Kiswahili Language Activities/KSL - Jumla (Total): 58/70 with marks (83%), 12 missing
+    Kiswahili Lugha: 58/70 with marks (83%), 12 missing
+    Mathematical Activities: 68/70 with marks (97%), 2 missing
+  Stream: Yellow — 70 on roll, 0 LA(s) with data
+    (no marks entered yet)
+
+Full report: /var/www/imis/scripts/data/joel-omino-marks-coverage-audit.json

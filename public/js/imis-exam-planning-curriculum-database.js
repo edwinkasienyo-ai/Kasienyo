@@ -238,10 +238,14 @@
     const flash = state.flashMsg
       ? `<div class="imis-exam-curr-flash imis-exam-curr-flash--${state.flashType || "success"}" data-curr-flash>${esc(state.flashMsg)}</div>`
       : "";
-    return `<div class="imis-exam-planning-curriculum-db imis-exam-curr-horizontal">
+    return `<div class="imis-exam-planning-curriculum-db imis-exam-curr-horizontal aa-curr-db-shell">
+      <div class="aa-curr-db-header">
+        <h3><i class="fa fa-database"></i> Curriculum Database</h3>
+        <p class="small-note">Browse strands and sub-strands by level, grade and learning area. Filter below, then expand a grade band to view or edit rows.</p>
+      </div>
       ${flash}
       ${filterBar}
-      <div data-db-list>${listHtml}</div>
+      <div class="aa-curr-db-body" data-db-list>${listHtml}</div>
     </div>`;
   }
 

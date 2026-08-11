@@ -71,7 +71,6 @@ const LEARNER_DASHBOARD = {
             </div>
           </div>
         </div>
-        ${window.IMIS_V2_CATALOG ? IMIS_V2_CATALOG.renderExtras('learner', card) : ''}
       </div>
     `);
   },
@@ -83,7 +82,7 @@ const LEARNER_DASHBOARD = {
     const assignments = raw.assignments || {};
     return {
       id: learner.id,
-      name: learner.name || sessionStorage.getItem('imis_display_name') || '—',
+      name: raw.name || learner.name || sessionStorage.getItem('imis_display_name') || '—',
       grade: learner.grade || '—',
       stream: learner.stream || '',
       meanScore: raw.meanScore ?? raw.lastExam?.mean ?? null,
@@ -142,7 +141,7 @@ const LEARNER_DASHBOARD = {
       assignmentsPromise
     ]);
 
-    const report = this._normalizeReport(reportRaw);
+    const report = this._normalizeLearner(reportRaw);
     if (report) {
       document.getElementById('lrnr-name').textContent = report.name;
       document.getElementById('lrnr-grade-stream').textContent =
@@ -218,12 +217,6 @@ const LEARNER_DASHBOARD = {
     } else {
       document.getElementById('lrnr-announcements-rows').innerHTML =
         '<div style="font-size:10px;color:#7ab8cc;opacity:0.6;padding:8px 0;">No announcements</div>';
-    }
-    if (window.IMIS_V2_CATALOG) {
-      IMIS_V2_CATALOG.hydrate('learner', {
-        'l-x-grades': report?.meanScore != null ? `${report.meanScore.toFixed(1)}%` : null,
-        'l-x-assign': String(dueCount)
-      });
     }
   }
 };

@@ -18,7 +18,9 @@
     "parent-management",
     "content-management",
     "system-config",
-    "management-staff-service"
+    "management-staff-service",
+    "reporting-centre",
+    "stores-inventory-management"
   ]);
 
   const GROUP_PATCH = {
@@ -99,7 +101,6 @@
   labelPatch("misconduct-track", "Misconduct & Indiscipline Hub", "Misconduct & Indiscipline Hub");
   labelPatch("finance-fee-status", "Finance & Procurement", "Finance & Procurement");
   labelPatch("institutional-registers", "Institution Asset Register & Records Hub", "Institution Asset Register & Records Hub");
-  labelPatch("reporting-centre", "Institution Reports Center", "Institution Reports Center");
   labelPatch("governance-hub", "Governance", "Governance");
   labelPatch("hr-leave", "Human Resource Management", "Human Resource Management");
 
@@ -162,6 +163,12 @@
       targetModule: "control-requests",
       options: { requestsScope: "enterprise" },
       roles: ["SUPER_SYSTEM_DEVELOPER"]
+    },
+    {
+      id: "access-module-suspension",
+      label: "Module Suspension Control",
+      targetModule: "system-module-suspension",
+      roles: ["SUPER_SYSTEM_DEVELOPER", "SYSTEM_DEVELOPER", "SYSTEM_ADMINISTRATOR", "ADMIN", "HEAD_OF_INSTITUTION", "HEAD_OF_INSTITUTION_2", "ICT_MANAGER"]
     }
   ];
 
@@ -236,57 +243,21 @@
     },
     {
       id: "reg-user",
-      label: "Users Registration",
+      label: "User Registration",
       targetModule: "system-register",
       options: { registrationFocus: "user" }
+    },
+    {
+      id: "reg-users-database",
+      label: "Users Database",
+      targetModule: "system-register",
+      options: { registrationFocus: "users-database" }
     },
     {
       id: "reg-registry",
       label: "Institution User Registry",
       targetModule: "system-registry",
       options: { registryScope: "institution" }
-    },
-    {
-      id: "reg-profile-teacher",
-      label: "Teacher Bio Data",
-      targetModule: "management-staff-service",
-      options: { staffCategory: "management-teachers", staffView: "biodata", sidebarId: "reg-profile-teacher" }
-    },
-    {
-      id: "reg-profile-support",
-      label: "Support Staff Bio Data",
-      targetModule: "management-staff-service",
-      options: { staffCategory: "management-non-teaching", staffView: "biodata", sidebarId: "reg-profile-support" }
-    },
-    {
-      id: "reg-profile-tp",
-      label: "TP / VL Bio Data",
-      targetModule: "management-staff-service",
-      options: { staffCategory: "management-teachers", presetCategory: "TP/PTC/VL", staffView: "biodata", sidebarId: "reg-profile-tp" }
-    },
-    {
-      id: "reg-profile-bom",
-      label: "BoM Bio Data",
-      targetModule: "management-staff-service",
-      options: { staffCategory: "management-bom", staffView: "biodata", sidebarId: "reg-profile-bom" }
-    },
-    {
-      id: "reg-profile-pa",
-      label: "PA Bio Data",
-      targetModule: "management-staff-service",
-      options: { staffCategory: "management-pa", staffView: "biodata", sidebarId: "reg-profile-pa" }
-    },
-    {
-      id: "reg-profile-sponsors",
-      label: "Sponsors Bio Data",
-      targetModule: "management-staff-service",
-      options: { staffCategory: "management-sponsors", staffView: "biodata", sidebarId: "reg-profile-sponsors" }
-    },
-    {
-      id: "reg-profile-sp",
-      label: "Service Providers Bio Data",
-      targetModule: "management-staff-service",
-      options: { staffCategory: "management-service-providers", staffView: "biodata", sidebarId: "reg-profile-sp" }
     },
     {
       id: "reg-registry-enterprise",
@@ -375,5 +346,5 @@
     options: s.options || {},
     roles: s.roles || []
   }));
-  console.info("[IMIS] sidebar rev521 applied");
+  console.info("[IMIS] sidebar rev591-aa-full applied");
 })(typeof window !== "undefined" ? window : globalThis);

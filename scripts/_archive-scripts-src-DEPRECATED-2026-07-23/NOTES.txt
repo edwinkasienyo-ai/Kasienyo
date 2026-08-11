@@ -1,0 +1,6 @@
+Archived 2026-08-02.
+Not referenced by src/server.js or any import path.
+Superseded by src/ at project root.
+See reports/STRUCTURAL-INVENTORY-REPORT.txt for the investigation that confirmed this.
+Snapshot date of contents: 2026-07-23 (stale vs canonical src/app.js).
+Safe to delete after 2026-11-02 (3 months of stable operation on the split app).

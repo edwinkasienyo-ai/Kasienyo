@@ -236,15 +236,26 @@
 .ex-wf-learner-group {
   margin-bottom: 0.75rem;
   padding: 0.35rem 0.5rem;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #d4af37;
   border-radius: 6px;
-  background: #fff;
+  background: #fffef5;
 }
 .ex-wf-learner-group__title {
   margin: 0 0 0.35rem;
   font-size: 0.8125rem;
   font-weight: 700;
-  color: #0d5e6e;
+  color: #000;
+  background: linear-gradient(90deg, #d4af37, #f5d76e);
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+.ex-wf-learner-card--horizontal {
+  background: #fef9c3;
+  border: 1px solid #d4af37;
+}
+.ex-wf-learner-name {
+  color: #000 !important;
+  font-weight: 600;
 }
 .ex-wf-learner-row--horizontal {
   display: grid !important;

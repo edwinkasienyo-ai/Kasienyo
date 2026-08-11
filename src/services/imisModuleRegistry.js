@@ -96,13 +96,6 @@ const DIRECTIVE_MODULES = Object.freeze({
       "proc-delivery-tracking", "proc-payments"
     ]
   },
-  Stores: {
-    parents: ["stores-inventory-management"],
-    submodules: [
-      "stores-store-register", "stores-stock-in", "stores-stock-out", "stores-transfer",
-      "stores-adjustment", "stores-disposal"
-    ]
-  },
   Finance: {
     parents: ["finance-fee-status"],
     submodules: [
@@ -133,24 +126,12 @@ const DIRECTIVE_MODULES = Object.freeze({
       "welfare-counselling-sessions", "welfare-referrals", "welfare-follow-up", "welfare-welfare-cases"
     ]
   },
-  Communication: {
-    parents: ["communication-announcements", "comms-center"],
+  CommunicationCentre: {
+    parents: ["communication-announcements"],
     submodules: [
-      "communication-announcements-sub", "communication-messages-sub", "comms-center-sub", "comm-requests",
+      "communication-announcements-sub", "comms-center-sub",
+      "enterprise-communication-sub", "comm-requests",
       "comm-sms-centre", "comm-email-centre", "comm-circulars", "comm-messaging"
-    ]
-  },
-  Events: {
-    parents: ["event-management"],
-    submodules: [
-      "event-meetings", "event-sports", "event-prize-giving", "event-trips", "event-functions"
-    ]
-  },
-  Reporting: {
-    parents: ["reporting-centre"],
-    submodules: [
-      "report-academic", "report-attendance", "report-financial", "report-hr",
-      "report-security", "report-executive"
     ]
   },
   AI: {
@@ -198,9 +179,6 @@ const HUB_MODULES = new Set([
   "enterprise-registration",
   "enterprise-security",
   "parent-management",
-  "reporting-centre",
-  "stores-inventory-management",
-  "event-management",
   "hr-staff-hub",
   "system-config"
 ]);

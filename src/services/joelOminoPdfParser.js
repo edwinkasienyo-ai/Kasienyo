@@ -16,19 +16,19 @@ const STREAM_ORDER = { Blue: 1, Orange: 2, Violet: 3, Yellow: 4 };
 const PDF_BASE = process.env.JOEL_OMINO_PDF_DIR || "C:/Users/PSC-0013/Downloads";
 
 const GRADE_FILES = {
-  1: `${PDF_BASE}/GRADE ONE E T ONE 2026.pdf`,
-  2: `${PDF_BASE}/GRADE 2 E T ONE 2026.pdf`,
-  3: `${PDF_BASE}/GRADE 3 E T ONE 2026.pdf`,
-  4: `${PDF_BASE}/GRADE 4 E T ONE 2026.pdf`,
-  5: `${PDF_BASE}/GRADE FIVE 2026 E T0NE.pdf`,
-  6: `${PDF_BASE}/GRADE 6 END TERM 1_260405_191325.pdf`,
-  7: `${PDF_BASE}/GRADE 7 END TERM 1 2026_260405_191210.pdf`,
-  8: `${PDF_BASE}/Copy of GRADE_EIGHT_ET_ONE_2026(1)_260405_191411.pdf`,
-  9: `${PDF_BASE}/Copy of GRADE_NINE_END TERM1 - Copy_260405_191252.pdf`
+  1: `${PDF_BASE}/GRADE ONE E T ONE 2026 (1).pdf`,
+  2: `${PDF_BASE}/GRADE 2 E T ONE 2026 (1).pdf`,
+  3: `${PDF_BASE}/GRADE 3 E T ONE 2026 (1).pdf`,
+  4: `${PDF_BASE}/GRADE 4 E T ONE 2026 (1).pdf`,
+  5: `${PDF_BASE}/GRADE FIVE 2026 E T0NE (1).pdf`,
+  6: `${PDF_BASE}/GRADE 6 END TERM 1_260405_191325 (1).pdf`,
+  7: `${PDF_BASE}/GRADE 7 END TERM 1 2026_260405_191210 (1).pdf`,
+  8: `${PDF_BASE}/Copy of GRADE_EIGHT_ET_ONE_2026(1)_260405_191411 (1).pdf`,
+  9: `${PDF_BASE}/Copy of GRADE_NINE_END TERM1 - Copy_260405_191252 (1).pdf`
 };
 
 const HEADSTART_FILES = {
-  9: `${PDF_BASE}/GRADE NINE HEADSTART TERM 2 2026 (1).pdf`
+  9: `${PDF_BASE}/GRADE NINE HEADSTART TERM 2 2026 (2).pdf`
 };
 
 /** Grade 9 Head Start Term 2 — 13 learning areas per row (GRM COMP TOT LUG INS JUM MATS INT AGRIC SST CRE C/A PRE). */
@@ -397,6 +397,11 @@ function preprocessMultilineStreamRows(rawText = "") {
       i += 1;
       continue;
     }
+    const nameDigits = line.match(/^([A-Z][A-Z\s\-'\.]+?)(\d{10,})$/);
+    if (nameDigits && !/^[BYOV]/i.test(nameDigits[1].charAt(0))) {
+      out.push(line);
+      continue;
+    }
     out.push(line);
   }
   return out.join("\n");
@@ -410,6 +415,7 @@ function parseGradeText(gradeNum, rawText, options = {}) {
     ? [...GRADE_9_HEADSTART_SUBJECTS]
     : subjectsForSection(gradeNum, "");
   let currentHeader = "";
+  let lastStreamLetter = "";
   const pending = { stream: "", name: "" };
   const rows = [];
 
@@ -475,7 +481,17 @@ function parseGradeText(gradeNum, rawText, options = {}) {
 
     const inline = parseInlineStreamNameDigits(line);
     if (inline) {
+      lastStreamLetter = inline.streamLetter;
       flushRow(inline.streamLetter, inline.name, inline.digits, currentSubjects);
+      pending.stream = "";
+      pending.name = "";
+      continue;
+    }
+
+    const bareNameDigits = line.match(/^([A-Z][A-Z\s\-'\.]+?)(\d{10,})$/);
+    if (bareNameDigits && headStart && gradeNum === 9) {
+      const streamLetter = lastStreamLetter || "B";
+      flushRow(streamLetter, bareNameDigits[1].trim(), bareNameDigits[2], currentSubjects);
       pending.stream = "";
       pending.name = "";
       continue;
@@ -483,6 +499,7 @@ function parseGradeText(gradeNum, rawText, options = {}) {
 
     if (isStreamOnly(line)) {
       pending.stream = line;
+      lastStreamLetter = line.charAt(0);
       pending.name = "";
       continue;
     }
@@ -648,5 +665,6 @@ module.exports = {
   parseHeadStartPdf,
   parseScoresFromDigits,
   splitMarksVariableWidth,
-  parseCompositeGradeScoresFromDigits
+  parseCompositeGradeScoresFromDigits,
+  mergeLearnerRows
 };

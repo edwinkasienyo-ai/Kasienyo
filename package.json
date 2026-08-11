@@ -51,7 +51,11 @@
     "load:marks": "node scripts/run-directive-500-load-test.js",
     "load:http": "node scripts/run-directive-500-login-marks-http-test.js",
     "load:fresh-login": "node scripts/run-directive-500-fresh-login-test.js",
-    "test:ocr-marks": "node scripts/test-ocr-marks-upload.js"
+    "test:ocr-marks": "node scripts/test-ocr-marks-upload.js",
+    "check:module-size": "node scripts/check-module-size.js",
+    "check:eager-payload": "node scripts/check-eager-payload.js",
+    "check:module-guards": "npm run check:module-size && npm run check:eager-payload",
+    "verify:phase1-lazy": "node scripts/phase1-browser-verify.js"
   },
   "keywords": [
     "education",
@@ -77,6 +81,7 @@
     "exceljs": "^4.4.0",
     "express": "^4.21.2",
     "express-rate-limit": "^7.5.1",
+    "geoip-lite": "^1.4.10",
     "helmet": "^8.0.0",
     "ioredis": "^5.10.1",
     "jsonwebtoken": "^9.0.2",
@@ -88,7 +93,9 @@
     "openai": "^6.37.0",
     "pdf-parse": "^1.1.1",
     "pdfkit": "^0.15.0",
+    "pm2": "^5.4.3",
     "qrcode": "^1.5.4",
+    "sharp": "^0.35.3",
     "speakeasy": "^2.0.0",
     "twilio": "^5.3.6",
     "uuid": "^10.0.0",
@@ -96,6 +103,7 @@
   },
   "devDependencies": {
     "docx": "^9.7.1",
-    "nodemon": "^3.1.7"
+    "nodemon": "^3.1.7",
+    "playwright": "^1.62.1"
   }
 }

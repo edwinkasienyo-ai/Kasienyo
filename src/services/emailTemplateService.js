@@ -638,6 +638,48 @@ function buildExamEntryWindowDeadlineReminderEmail({
   };
 }
 
+function buildEnterpriseCommunicationEmail({
+  title = "Institution Message",
+  messageBody = "",
+  senderName = "THE-IMIS",
+  recipientName = ""
+}) {
+  const greeting = recipientName ? `Dear ${recipientName},` : "Dear Colleague,";
+  const plainBody = String(messageBody || "").trim();
+  const text = [
+    greeting,
+    "",
+    plainBody,
+    "",
+    "—",
+    `Sent via THE-IMIS Communication Centre by ${senderName}`,
+    "",
+    "This is a system-generated email. Please do not reply directly to this message.",
+    "For assistance, contact your institution ICT Manager or THE-IMIS support."
+  ].join("\n");
+
+  const bodyHtml = `
+    <p style="margin:0 0 16px;font-size:14px;color:#334155;line-height:1.65;">${escapeHtml(greeting)}</p>
+    <div style="background:#f8fafc;border-left:4px solid #0D5E6E;border-radius:0 8px 8px 0;padding:16px 20px;margin:0 0 20px;">
+      <p style="margin:0;font-size:14px;color:#0f172a;line-height:1.7;white-space:pre-wrap;">${escapeHtml(plainBody)}</p>
+    </div>
+    <p style="margin:0 0 8px;font-size:12px;color:#64748b;">Sent via <strong style="color:#0D5E6E;">THE-IMIS Communication Centre</strong>${senderName ? ` · ${escapeHtml(senderName)}` : ""}</p>
+    <p style="margin:0;font-size:11px;color:#94a3b8;font-style:italic;">This is a system-generated email. Please do not reply directly to this message.</p>`;
+
+  const html = wrapImisHtmlEmail({
+    title,
+    bodyHtml,
+    preheader: plainBody.slice(0, 120)
+  });
+
+  return {
+    subject: `THE-IMIS: ${title}`,
+    text,
+    html,
+    preheader: plainBody.slice(0, 120)
+  };
+}
+
 module.exports = {
   buildNewUserRegistrationEmail,
   buildAccountAmendmentEmail,
@@ -650,6 +692,7 @@ module.exports = {
   buildMarksEntrySessionScriptEmail,
   buildOtpRequestEmail,
   buildOtpSecurityAlertEmail,
+  buildEnterpriseCommunicationEmail,
   formatEntryDateTimeEAT,
   normalizeEntryDatetime,
   LOGIN_URL,

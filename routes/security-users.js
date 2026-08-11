@@ -2,7 +2,12 @@
 
 const dayjs = require("dayjs");
 const { ROLES } = require("../src/config/constants");
+const { describeLoginFailureDetail } = require("../src/bootstrap/shared");
 const marksEntrySuspension = require("../src/services/marksEntrySuspensionService");
+const {
+  listLoginAttempts,
+  humanizeFailureReason
+} = require("../src/services/loginAttemptLogger");
 
 const ONLINE_WINDOW_MINUTES = 45;
 const DEVELOPER_ROLES = new Set([ROLES.SUPER_SYSTEM_DEVELOPER, ROLES.SYSTEM_DEVELOPER]);
@@ -57,7 +62,39 @@ function mountSecurityUsersRoutes(app, deps) {
     return { user: target };
   }
 
-  async function buildUsersDirectory(institutionId, { hideDevelopers = true } = {}) {
+  async function loadFailedLoginAttempts(institutionId, filters = {}) {
+    if (!institutionId) return [];
+    const instRows = await query(`SELECT institution_code FROM institutions WHERE id = ? LIMIT 1`, [institutionId]);
+    const scopeCode = cleanValue(instRows[0]?.institution_code || "").toUpperCase();
+    return listLoginAttempts({
+      institutionId,
+      institutionCode: scopeCode,
+      success: false,
+      username: filters.username,
+      ip: filters.ip,
+      from: filters.from,
+      to: filters.to,
+      limit: filters.limit || 100
+    });
+  }
+
+  async function loadSuccessfulLoginAttempts(institutionId, filters = {}) {
+    if (!institutionId) return [];
+    const instRows = await query(`SELECT institution_code FROM institutions WHERE id = ? LIMIT 1`, [institutionId]);
+    const scopeCode = cleanValue(instRows[0]?.institution_code || "").toUpperCase();
+    return listLoginAttempts({
+      institutionId,
+      institutionCode: scopeCode,
+      success: true,
+      username: filters.username,
+      ip: filters.ip,
+      from: filters.from,
+      to: filters.to,
+      limit: filters.limit || 100
+    });
+  }
+
+  async function buildUsersDirectory(institutionId, { hideDevelopers = true, attemptFilters = {} } = {}) {
     const params = [];
     let where = "WHERE u.is_active = 1";
     if (institutionId) {
@@ -86,7 +123,7 @@ function mountSecurityUsersRoutes(app, deps) {
       : "WHERE ls.revoked_at IS NULL AND ls.last_seen >= DATE_SUB(NOW(), INTERVAL ? MINUTE)";
     const activeSessions = await query(
       `SELECT ls.user_id, ls.created_at AS session_started_at, ls.last_seen,
-              ls.geo_ip AS ip_address, ls.device_fingerprint
+              ls.geo_ip AS ip_address, ls.geo_country, ls.geo_city, ls.device_fingerprint
        FROM login_sessions ls
        INNER JOIN users u ON u.id = ls.user_id
        ${sessionWhere}
@@ -123,6 +160,12 @@ function mountSecurityUsersRoutes(app, deps) {
         created_at: row.created_at,
         ip_address: cleanValue(details.ip_address),
         machine_name: cleanValue(details.machine_name),
+        geo_city: cleanOptionalValue(details.geo_city),
+        geo_country: cleanOptionalValue(details.geo_country),
+        location:
+          cleanOptionalValue(details.location) ||
+          [cleanOptionalValue(details.geo_city), cleanOptionalValue(details.geo_country)].filter(Boolean).join(", ") ||
+          null,
         activity_done: cleanValue(details.activity_done || row.action),
         login_time: normalizeDateTime(details.login_time || details.request_time) || normalizeDateTime(row.created_at),
         logout_time: normalizeDateTime(details.logout_time)
@@ -138,6 +181,12 @@ function mountSecurityUsersRoutes(app, deps) {
       const isOnline = Boolean(session);
       const sessionStarted = session?.session_started_at || activity.login_time || null;
       const lastSeen = session?.last_seen || activity.created_at || activity.logout_time || activity.login_time || null;
+      const geoCity = session?.geo_city || activity.geo_city || null;
+      const geoCountry = session?.geo_country || activity.geo_country || null;
+      const location =
+        activity.location ||
+        [geoCity, geoCountry].filter(Boolean).join(", ") ||
+        null;
       const row = {
         id: user.id,
         username: user.username,
@@ -148,6 +197,9 @@ function mountSecurityUsersRoutes(app, deps) {
         time_in: sessionStarted,
         session_started_at: sessionStarted,
         ip_address: session?.ip_address || activity.ip_address || null,
+        geo_city: geoCity,
+        geo_country: geoCountry,
+        location,
         machine_name: activity.machine_name || null,
         last_activity: isOnline ? "Active session" : activity.activity_done || activity.action || null,
         time_out: isOnline ? null : activity.logout_time || null,
@@ -164,9 +216,13 @@ function mountSecurityUsersRoutes(app, deps) {
       const tb = b.last_seen_at ? Date.parse(b.last_seen_at) : 0;
       return tb - ta;
     });
+    const failedAttempts = await loadFailedLoginAttempts(institutionId, attemptFilters);
+    const successfulAttempts = await loadSuccessfulLoginAttempts(institutionId, attemptFilters);
     return {
       online,
       offline,
+      failed_attempts: failedAttempts,
+      successful_attempts: successfulAttempts,
       total: users.length
     };
   }
@@ -207,10 +263,70 @@ function mountSecurityUsersRoutes(app, deps) {
       if (!institutionId) {
         return res.status(400).json({ error: "Institution scope is required." });
       }
+      const attemptFilters = {
+        username: cleanValue(req.query?.username),
+        ip: cleanValue(req.query?.ip),
+        from: cleanValue(req.query?.from),
+        to: cleanValue(req.query?.to),
+        limit: Number(req.query?.limit || 100)
+      };
       const payload = await buildUsersDirectory(institutionId, {
-        hideDevelopers: !isSuperSystemDeveloperRole(req.user.role)
+        hideDevelopers: !isSuperSystemDeveloperRole(req.user.role),
+        attemptFilters
       });
       res.json(payload);
+    })
+  );
+
+  app.get(
+    "/api/security/login-attempts",
+    auth,
+    enforceModuleAccess(MODULE_KEYS.ACCESS_CONTROL),
+    enforceRole([
+      ROLES.SUPER_SYSTEM_DEVELOPER,
+      ROLES.SYSTEM_DEVELOPER,
+      ROLES.SYSTEM_ADMINISTRATOR,
+      ROLES.ADMIN,
+      ROLES.HEAD_OF_INSTITUTION,
+      ROLES.ICT_MANAGER,
+      ROLES.DEPUTY_HEAD_OF_INSTITUTION
+    ]),
+    asyncHandler(async (req, res) => {
+      let institutionId = Number(req.user.institution_id || 0);
+      const scope = cleanValue(req.query?.scope || "institution").toLowerCase();
+      if (scope === "enterprise") {
+        institutionId = Number(req.query?.institution_id || 0);
+      }
+      if (!institutionId) {
+        return res.status(400).json({ error: "Institution scope is required." });
+      }
+      const successParam = cleanValue(req.query?.success);
+      let success = null;
+      if (successParam === "1" || successParam === "true") success = true;
+      if (successParam === "0" || successParam === "false") success = false;
+      const instRows = await query(`SELECT institution_code FROM institutions WHERE id = ? LIMIT 1`, [institutionId]);
+      const scopeCode = cleanValue(instRows[0]?.institution_code || "").toUpperCase();
+      const attempts = await listLoginAttempts({
+        institutionId,
+        institutionCode: scopeCode,
+        success,
+        username: cleanValue(req.query?.username),
+        ip: cleanValue(req.query?.ip),
+        from: cleanValue(req.query?.from),
+        to: cleanValue(req.query?.to),
+        limit: Number(req.query?.limit || 100)
+      });
+      res.json({
+        attempts,
+        count: attempts.length,
+        filters: {
+          success,
+          username: cleanValue(req.query?.username) || null,
+          ip: cleanValue(req.query?.ip) || null,
+          from: cleanValue(req.query?.from) || null,
+          to: cleanValue(req.query?.to) || null
+        }
+      });
     })
   );
 

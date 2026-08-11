@@ -581,15 +581,19 @@ async function syncAuthoritativeMeritPositions(institutionId, batchId, parsedLea
   );
 }
 
-async function resyncHeadStartToExistingBatch(parsedData, institutionId, options = {}) {
+async function resyncHeadStartToExistingBatch(parsedData, institutionIdArg, options = {}) {
   const actorUserId = Number(options.actor_user_id || 1);
+  const institutionId = Number(institutionIdArg || options.institution_id || 0) || (await resolveInstitutionId());
   const gradePayload = parsedData.grades?.[GRADE_NUM] || parsedData.grades?.[String(GRADE_NUM)];
   if (!gradePayload?.learners?.length) {
     throw new Error("No Grade 9 Head Start learners found in parsed data.");
   }
   const batchRows = await query(
-    `SELECT id, batch_number FROM exam_batch_numbers WHERE institution_id = ? AND batch_number = ? LIMIT 1`,
-    [institutionId, batchNumberForHeadStart()]
+    `SELECT id, batch_number FROM exam_batch_numbers
+     WHERE institution_id = ?
+       AND (batch_number = ? OR batch_number LIKE ? OR id = ?)
+     ORDER BY id DESC LIMIT 1`,
+    [institutionId, batchNumberForHeadStart(), "%HS-G9%", 32]
   );
   if (!batchRows.length) throw new Error(`Batch ${batchNumberForHeadStart()} not found — run full import first.`);
   const batchId = batchRows[0].id;

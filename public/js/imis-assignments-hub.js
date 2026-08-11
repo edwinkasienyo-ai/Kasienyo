@@ -647,6 +647,37 @@
     return TYPE_MAP[raw] ? raw : "__empty__";
   }
 
+  async function renderAssignmentsSection(host, focus) {
+    if (!host) return;
+    const meta = TYPE_MAP[focus] || TYPE_MAP.__empty__;
+    host.innerHTML = `<div class="aa-assign-section-host submodule-section-gold"></div>`;
+    const inner = host.querySelector(".aa-assign-section-host") || host;
+
+    if (focus === "notes") await renderNotesCentre(inner);
+    else if (focus === "templates") await renderTemplates(inner);
+    else if (focus === "audit") await renderAudit(inner);
+    else if (focus === "demo") {
+      inner.innerHTML = `<div class="section-card-header"><h3>Demo Data (SSD)</h3></div>
+        <button type="button" id="asgnDemoSeed" class="ax-btn ax-btn--process ax-btn--sm" data-keep-button-style="1">Seed demo assignments</button>
+        <p id="asgnDemoStatus" class="small-note"></p>`;
+      inner.querySelector("#asgnDemoSeed")?.addEventListener("click", async () => {
+        try {
+          const result = await api("/api/assignments/demo-data", { method: "POST", body: "{}" });
+          const st = inner.querySelector("#asgnDemoStatus");
+          if (st) st.textContent = result.message || "Done.";
+          notify(result.message, "success");
+        } catch (error) {
+          const st = inner.querySelector("#asgnDemoStatus");
+          if (st) st.textContent = error.message;
+          notify(error.message, "error");
+        }
+      });
+    } else {
+      renderTypedList(inner, focus, meta.title);
+    }
+    applyCompactIconButtons?.(inner);
+  }
+
   async function renderAssignmentsHub(options = {}) {
     const focus = resolveFocus(options);
     const meta = TYPE_MAP[focus];
@@ -690,5 +721,5 @@
     applyCompactIconButtons?.(host);
   }
 
-  global.IMIS_ASSIGNMENTS_HUB = { renderAssignmentsHub, resolveFocus, TYPE_MAP };
+  global.IMIS_ASSIGNMENTS_HUB = { renderAssignmentsHub, renderAssignmentsSection, resolveFocus, TYPE_MAP };
 })(typeof window !== "undefined" ? window : globalThis);

@@ -368,14 +368,14 @@
 .imis-pill.national { background: #4ecdc4; color: #111830; }
 .imis-pill.alert    { background: var(--imis-red); color: #fff; }
 
-/* --- Data loading spinner --- */
+/* --- Data loading spinner (only when --busy; static placeholders must not spin) --- */
 .imis-loading {
   text-align: center;
   padding: 20px;
   font-size: 11px;
-  opacity: 0.5;
+  opacity: 0.72;
 }
-.imis-loading::after {
+.imis-loading.imis-loading--busy::after {
   content: '';
   display: inline-block;
   width: 14px;
@@ -386,6 +386,12 @@
   animation: spin 0.7s linear infinite;
   margin-left: 6px;
   vertical-align: middle;
+}
+.imis-muted-note {
+  text-align: center;
+  padding: 12px;
+  font-size: 11px;
+  opacity: 0.72;
 }
 @keyframes spin { to { transform: rotate(360deg); } }
 

@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Professional Documents &amp; Resources — THE-IMIS</title>
+    <meta name="description" content="Browse schemes of work, lesson plans, exam papers and revision notes — no login required." />
+    <link rel="icon" type="image/jpeg" href="/uploads/index-hero.jpg?v=20260502" />
+    <script src="/imis-browser-polyfill.js?v=3"></script>
+    <script src="/imis-frontend-guard.js?v=3"></script>
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: "Segoe UI", system-ui, sans-serif;
+        background: #001a33 url("/images/institution-bg.jpg") center / cover fixed;
+        color: #0f172a;
+        min-height: 100dvh;
+        overflow-x: hidden;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 18, 36, 0.78);
+        pointer-events: none;
+        z-index: 0;
+      }
+      .resources-page { position: relative; z-index: 1; min-height: 100dvh; display: flex; flex-direction: column; }
+      .resources-header {
+        padding: 14px 16px 10px;
+        text-align: center;
+        color: #fde68a;
+        flex-shrink: 0;
+      }
+      .resources-header__brand {
+        margin: 0 0 8px;
+        font-size: clamp(1.1rem, 3vw, 1.65rem);
+        font-weight: 900;
+        color: #f5e6a8;
+        line-height: 1.35;
+        text-shadow: 0 0 12px rgba(245,230,168,.6), 0 2px 4px rgba(0,0,0,.4);
+        animation: goldShimmer 2.5s ease-in-out infinite;
+      }
+      .resources-header__tagline {
+        margin: 0 0 6px;
+        font-size: clamp(0.95rem, 2.2vw, 1.2rem);
+        font-weight: 800;
+        color: #fde68a;
+        text-shadow: 0 0 8px rgba(253,230,138,.5);
+        animation: goldShimmer 2.5s ease-in-out infinite 0.3s;
+      }
+      .resources-header__welcome {
+        margin: 0 0 10px;
+        font-size: clamp(0.88rem, 2vw, 1.1rem);
+        font-weight: 800;
+        color: #f5d060;
+        text-shadow: 0 0 6px rgba(245,208,96,.45);
+        animation: goldShimmer 2.5s ease-in-out infinite 0.6s;
+      }
+      @keyframes goldShimmer {
+        0%, 100% { opacity: 1; filter: brightness(1); }
+        50% { opacity: 0.92; filter: brightness(1.15); }
+      }
+      .resources-header__blink {
+        margin: 0 0 12px;
+        font-size: clamp(0.95rem, 2.4vw, 1.25rem);
+        font-weight: 900;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #ef4444;
+        text-shadow: 0 0 10px rgba(239,68,68,.8), 0 0 20px rgba(239,68,68,.4);
+        animation: prlBlink 0.9s step-start infinite;
+      }
+      @keyframes prlBlink {
+        0%, 100% { opacity: 1; color: #ef4444; }
+        50% { opacity: 0.35; color: #991b1b; }
+      }
+      .resources-header h1 { display: none; }
+      .resources-header p { display: none; }
+      .resources-back {
+        display: inline-block;
+        margin-top: 6px;
+        color: #C9A227;
+        font-weight: 700;
+        text-decoration: none;
+        font-size: 0.78rem;
+      }
+      .resources-back:hover { color: #fde68a; }
+      .resources-layout {
+        flex: 1;
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        gap: 10px;
+        max-width: 1200px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 0 12px 8px;
+        min-height: 0;
+      }
+      .resources-sidebar,
+      .resources-main {
+        background: rgba(255, 255, 255, 0.97);
+        border-radius: 12px;
+        border: 1px solid rgba(201, 162, 39, 0.3);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      }
+      .resources-sidebar {
+        padding: 10px;
+        align-self: start;
+        position: sticky;
+        top: 8px;
+        max-height: calc(100dvh - 120px);
+        overflow-y: auto;
+      }
+      .resources-sidebar h2 {
+        margin: 0 0 8px;
+        font-size: 0.82rem;
+        color: #001a33;
+        border-bottom: 2px solid #C9A227;
+        padding-bottom: 4px;
+      }
+      .resources-access-monitor {
+        margin-top: 12px;
+        padding-top: 8px;
+        border-top: 1px dashed rgba(201, 162, 39, 0.45);
+        font-size: 0.72rem;
+      }
+      .resources-access-monitor table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 6px;
+        font-size: 0.68rem;
+      }
+      .resources-access-monitor th,
+      .resources-access-monitor td {
+        border: 1px solid #e2e8f0;
+        padding: 3px 4px;
+        text-align: left;
+        vertical-align: top;
+      }
+      .filter-field { margin-bottom: 8px; }
+      .filter-field label {
+        display: block;
+        font-size: 0.65rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: #64748b;
+        margin-bottom: 2px;
+      }
+      .filter-field select,
+      .filter-field input {
+        width: 100%;
+        padding: 5px 6px;
+        border: 1px solid #cbd5e1;
+        border-radius: 5px;
+        font-size: 0.8rem;
+      }
+      .btn-primary {
+        width: 100%;
+        padding: 7px;
+        border: none;
+        border-radius: 6px;
+        font-weight: 800;
+        font-size: 0.82rem;
+        cursor: pointer;
+        background: linear-gradient(180deg, #d4b44a, #C9A227);
+        color: #1e293b;
+        margin-top: 2px;
+      }
+      .btn-primary:hover { filter: brightness(1.05); }
+      .btn-secondary {
+        width: 100%;
+        padding: 6px;
+        margin-top: 4px;
+        border: 1px solid #cbd5e1;
+        border-radius: 5px;
+        background: #f8fafc;
+        cursor: pointer;
+        font-size: 0.78rem;
+      }
+      .resources-main { padding: 10px 14px; min-height: 0; overflow-y: auto; max-height: calc(100dvh - 120px); }
+      .resources-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        margin-bottom: 10px;
+      }
+      .resources-toolbar input[type="search"] {
+        flex: 1;
+        min-width: 160px;
+        padding: 6px 10px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        font-size: 0.82rem;
+      }
+      .resources-count { font-size: 0.78rem; color: #64748b; }
+      .resources-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 10px;
+      }
+      .resource-card {
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 10px;
+        background: #fff;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .resource-card__type {
+        font-size: 0.68rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .resource-card__type::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--type-color, #92710d);
+      }
+      .resource-card[data-type="scheme_of_work"] .resource-card__type { --type-color: #2563eb; }
+      .resource-card[data-type="lesson_plan"] .resource-card__type { --type-color: #059669; }
+      .resource-card[data-type="lesson_notes"] .resource-card__type,
+      .resource-card[data-type="revision_notes"] .resource-card__type { --type-color: #7c3aed; }
+      .resource-card[data-type="exam_paper"] .resource-card__type { --type-color: #dc2626; }
+      .resource-card[data-type="record_of_work"] .resource-card__type { --type-color: #0891b2; }
+      .resource-card[data-type="assessment_tool"] .resource-card__type { --type-color: #ca8a04; }
+      .skeleton-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 10px;
+      }
+      .skeleton-grid[hidden],
+      #resourcesSkeleton[hidden] {
+        display: none !important;
+      }
+      .skeleton-card {
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 10px;
+        background: #fff;
+      }
+      .skeleton-line {
+        height: 10px;
+        border-radius: 4px;
+        background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+        background-size: 200% 100%;
+        animation: shimmer 1.2s infinite;
+        margin-bottom: 8px;
+      }
+      .skeleton-line--short { width: 45%; }
+      .skeleton-line--title { height: 14px; width: 85%; }
+      .skeleton-line--btn { height: 32px; width: 100%; margin-top: 8px; }
+      @keyframes shimmer {
+        0% { background-position: 200% 0; }
+        100% { background-position: -200% 0; }
+      }
+      .sidebar-toggle {
+        display: none;
+        width: 100%;
+        margin-bottom: 8px;
+        padding: 8px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        background: #f8fafc;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .resources-toolbar select {
+        padding: 6px 8px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        font-size: 0.82rem;
+        background: #fff;
+      }
+      .resource-card__title {
+        margin: 0;
+        font-size: 0.95rem;
+        color: #001a33;
+        line-height: 1.3;
+      }
+      .resource-card__meta {
+        font-size: 0.78rem;
+        color: #64748b;
+        line-height: 1.4;
+      }
+      .resource-card__download {
+        margin-top: auto;
+        display: inline-block;
+        text-align: center;
+        padding: 8px 12px;
+        border-radius: 6px;
+        background: #C9A227;
+        color: #1e293b;
+        font-weight: 700;
+        font-size: 0.82rem;
+        text-decoration: none;
+      }
+      .resource-card__download:hover { background: #d4b44a; }
+      .resources-empty,
+      .resources-error,
+      .resources-loading {
+        text-align: center;
+        padding: 24px 12px;
+        color: #64748b;
+        font-size: 0.85rem;
+      }
+      .resources-pagination {
+        display: flex;
+        justify-content: center;
+        gap: 6px;
+        margin-top: 10px;
+        flex-wrap: wrap;
+      }
+      .resources-footer {
+        flex-shrink: 0;
+        text-align: center;
+        padding: 16px 20px 20px;
+        font-size: clamp(1rem, 2.5vw, 1.35rem);
+        font-weight: 800;
+        color: #fde68a;
+        line-height: 1.55;
+        text-shadow: 0 0 8px rgba(253,230,138,.35);
+      }
+      .resources-footer a { color: #fde68a; }
+      .resources-footer__sep { margin: 0 5px; opacity: 0.6; }
+      .page-btn {
+        padding: 8px 14px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        background: #fff;
+        cursor: pointer;
+        font-size: 0.85rem;
+      }
+      .page-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+      .page-btn.is-active {
+        background: #C9A227;
+        border-color: #a8861f;
+        font-weight: 700;
+      }
+      .resource-card__price { font-weight: 800; color: #a8861f; font-size: 0.85rem; margin: 0; }
+      .resource-card__download { border: none; cursor: pointer; font-family: inherit; }
+      .store-modal { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.55); padding: 12px; }
+      .store-modal[hidden] { display: none; }
+      .store-modal__card { background: #fff; border-radius: 12px; max-width: 460px; width: 100%; padding: 16px; border: 2px solid rgba(201,162,39,.5); max-height: 90vh; overflow-y: auto; }
+      .store-modal__card h3 { margin: 0 0 8px; font-size: 1rem; color: #7a5c0a; font-weight: 800; }
+      .store-auth-tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+      .store-auth-tab { flex: 1; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; font-weight: 700; cursor: pointer; font-size: 0.82rem; }
+      .store-auth-tab.is-active { background: linear-gradient(180deg,#e8cc5a,#C9A227); border-color: #a8861f; color: #1e293b; }
+      #storeAuthForm:not([hidden]), #storeVerifyForm:not([hidden]) { display: block !important; }
+      .store-modal__card input, .store-modal__card textarea { width: 100%; margin-bottom: 8px; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.85rem; }
+      .store-pay-row { display: flex; flex-wrap: nowrap; gap: 6px; overflow: visible; margin-top: 8px; align-items: flex-end; }
+      .store-pay-row label { flex: 1; min-width: 0; font-size: 0.58rem; font-weight: 800; color: #64748b; text-transform: uppercase; letter-spacing: 0.02em; margin: 0; }
+      .store-pay-row input { display: block; width: 100%; margin: 2px 0 0; padding: 4px 6px; font-size: 0.72rem; border: 1px solid #cbd5e1; border-radius: 5px; min-width: 0; box-sizing: border-box; }
+      .store-meta-row { margin: 0 0 8px; padding: 0; }
+      .store-meta-heading { margin: 0 0 6px; font-size: 0.72rem; font-weight: 800; color: #7a5c0a; line-height: 1.3; }
+      .store-meta-line { display: flex; flex-wrap: nowrap; gap: 6px; align-items: flex-end; overflow: visible; }
+      .store-meta-line--gap { margin-top: 8px; }
+      .store-meta-line label { flex: 1; min-width: 0; font-size: 0.58rem; font-weight: 800; color: #64748b; text-transform: uppercase; letter-spacing: 0.02em; margin: 0; }
+      .store-meta-line input { display: block; width: 100%; margin: 2px 0 0; padding: 4px 6px; font-size: 0.72rem; border: 1px solid #cbd5e1; border-radius: 5px; min-width: 0; box-sizing: border-box; }
+      .store-meta-line select { display: block; width: 100%; margin: 2px 0 0; padding: 4px 4px; font-size: 0.72rem; border: 1px solid #cbd5e1; border-radius: 5px; min-width: 0; box-sizing: border-box; }
+      .store-download-panel { margin-top: 8px; }
+      .store-download-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 0; border-bottom: 1px solid #e2e8f0; font-size: 0.78rem; }
+      .store-download-btn { padding: 5px 10px; border-radius: 5px; border: none; font-size: 0.72rem; font-weight: 700; cursor: pointer; background: linear-gradient(180deg,#d4b44a,#C9A227); color: #1e293b; }
+      .store-download-btn.is-locked { background: #e2e8f0; color: #64748b; cursor: not-allowed; }
+      .resource-cart-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px 10px; margin-bottom: 8px; background: linear-gradient(90deg,#fff9e6,#fff); border: 1px solid rgba(201,162,39,.45); border-radius: 8px; }
+      .resource-cart-bar #resourceCartSummary { font-weight: 800; color: #7a5c0a; flex: 1; }
+      .resource-card__select { display: flex; align-items: center; gap: 6px; font-size: 0.72rem; font-weight: 700; color: #64748b; margin-bottom: 6px; }
+      .small-note { font-size: 0.78rem; color: #64748b; margin: 0 0 10px; }
+      .store-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+      .store-actions button { flex: 1; min-width: 120px; padding: 8px; border-radius: 6px; border: none; cursor: pointer; font-weight: 700; font-size: 0.82rem; }
+      .store-btn-primary { background: linear-gradient(180deg, #d4b44a, #C9A227); color: #1e293b; }
+      .store-btn-secondary { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1 !important; }
+      .store-user-bar { font-size: 0.75rem; color: #64748b; margin-bottom: 8px; text-align: right; }
+      .link-btn { background: none; border: none; color: #92710d; cursor: pointer; text-decoration: underline; font-size: inherit; padding: 0; }
+      .resource-type-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
+      .resource-type-step { padding: 10px 8px; border-radius: 8px; border: 1px solid rgba(201,162,39,.35); background: linear-gradient(180deg,#fffdf5,#fff); color: #7a5c0a; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer; text-align: center; line-height: 1.25; }
+      .resource-type-step:hover { border-color: #C9A227; background: linear-gradient(180deg,#fff9e6,#fff); }
+      .resource-type-step.is-active { border-color: #C9A227; box-shadow: 0 0 0 2px rgba(201,162,39,.25); background: linear-gradient(180deg,#fff3cc,#fff9e6); }
+      .resource-flow-note { font-size: 0.72rem; color: #64748b; margin: 0 0 8px; }
+      @media (max-width: 768px) {
+        .resource-type-steps { grid-template-columns: repeat(2, 1fr); }
+      }
+      @media (max-width: 768px) {
+        .resources-layout { grid-template-columns: 1fr; }
+        .resources-sidebar { position: static; }
+        .sidebar-toggle { display: block; }
+        .resources-sidebar.is-collapsed { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="resources-page">
+      <header class="resources-header">
+        <p class="resources-header__brand">Integrated Management Information System for Basic Learning Institutions</p>
+        <p class="resources-header__tagline">Learning Today with IMIS — Manage, Teach, Learn and Grow Together</p>
+        <p class="resources-header__welcome">Welcome to THE IMIS — Explore, Connect and Experience Smart School Management</p>
+        <p class="resources-header__blink">Generate Professional Documents, Exam Papers &amp; Teacher Notes</p>
+        <a class="resources-back" href="/index.html">← Back to Login</a>
+      </header>
+
+      <div class="resources-layout">
+        <aside class="resources-sidebar" aria-label="Filters">
+          <h2>Filter Resources</h2>
+          <form id="resourceFilters">
+            <div class="filter-field">
+              <label for="filterResourceType">Resource Type</label>
+              <select id="filterResourceType" name="resource_type">
+                <option value="">All types</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label for="filterGrade">Grade</label>
+              <select id="filterGrade" name="grade"><option value="">All grades</option></select>
+            </div>
+            <div class="filter-field">
+              <label for="filterLearningArea">Learning Area</label>
+              <select id="filterLearningArea" name="learning_area"><option value="">All areas</option></select>
+            </div>
+            <div class="filter-field">
+              <label for="filterTerm">Term</label>
+              <select id="filterTerm" name="term"><option value="">All terms</option><option value="Term 3" selected>Term 3</option><option value="Term 1">Term 1</option><option value="Term 2">Term 2</option></select>
+            </div>
+            <div class="filter-field">
+              <label for="filterAcademicYear">Academic Year</label>
+              <select id="filterAcademicYear" name="academic_year"><option value="">All years</option></select>
+            </div>
+            <div class="filter-field" id="subtypeWrap">
+              <label for="filterDocumentSubtype">Document Subtype</label>
+              <select id="filterDocumentSubtype" name="document_subtype"><option value="">All subtypes</option></select>
+            </div>
+            <div class="filter-field">
+              <label for="filterStrand">Strand</label>
+              <select id="filterStrand" name="strand"><option value="">All strands</option></select>
+            </div>
+            <div class="filter-field">
+              <label for="filterSubStrand">Sub-strand</label>
+              <select id="filterSubStrand" name="sub_strand"><option value="">All sub-strands</option></select>
+            </div>
+            <button type="submit" class="btn-primary">Apply Filters</button>
+            <button type="button" class="btn-secondary" id="clearFilters">Clear Filters</button>
+          </form>
+          <section id="imisSsdAccessMonitor" class="resources-access-monitor" hidden>
+            <h2>IMIS Access Monitor</h2>
+            <p class="small-note">Logged-in users and failed login attempts (institution administrators).</p>
+            <div id="imisSsdAccessMonitorBody"><p class="small-note">Loading…</p></div>
+          </section>
+        </aside>
+
+        <main class="resources-main">
+          <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-expanded="true">Hide filters</button>
+          <p class="resource-flow-note"><strong>Step 1:</strong> Choose a resource category · <strong>Step 2:</strong> Pick a document · <strong>Step 3:</strong> Create account &amp; pay to download</p>
+          <div class="resource-type-steps" role="group" aria-label="Resource category">
+            <button type="button" class="resource-type-step" data-type-step data-label="Professional Documents" data-types="scheme_of_work,lesson_plan,record_of_work,assessment_tool">Professional Documents</button>
+            <button type="button" class="resource-type-step" data-type-step data-label="Exam Papers" data-types="exam_paper">Exam Papers</button>
+            <button type="button" class="resource-type-step" data-type-step data-label="Teacher Notes" data-types="lesson_notes,revision_notes">Teacher Notes</button>
+            <button type="button" class="resource-type-step" data-type-step data-label="Other" data-types="other">Other</button>
+          </div>
+          <div class="resources-toolbar">
+            <input type="search" id="searchQuery" name="q_resource_title" placeholder="Search title or description…" aria-label="Search resources" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other" readonly />
+            <select id="sortOrder" aria-label="Sort resources">
+              <option value="recent">Recently added</option>
+              <option value="downloads">Most downloaded</option>
+            </select>
+            <span class="resources-count" id="resultsCount"></span>
+          </div>
+          <div id="resourcesStatus" class="resources-loading">Loading filters…</div>
+          <div id="resourcesSkeleton" class="skeleton-grid" hidden aria-hidden="true">
+            <div class="skeleton-card"><div class="skeleton-line skeleton-line--short"></div><div class="skeleton-line skeleton-line--title"></div><div class="skeleton-line"></div><div class="skeleton-line skeleton-line--btn"></div></div>
+            <div class="skeleton-card"><div class="skeleton-line skeleton-line--short"></div><div class="skeleton-line skeleton-line--title"></div><div class="skeleton-line"></div><div class="skeleton-line skeleton-line--btn"></div></div>
+            <div class="skeleton-card"><div class="skeleton-line skeleton-line--short"></div><div class="skeleton-line skeleton-line--title"></div><div class="skeleton-line"></div><div class="skeleton-line skeleton-line--btn"></div></div>
+          </div>
+          <div id="storeUserBar" class="store-user-bar" hidden></div>
+          <div id="resourceCartBar" class="resource-cart-bar" hidden>
+            <span id="resourceCartSummary">0 selected · KES 0</span>
+            <button type="button" class="btn-primary" id="resourceCartCheckout">Checkout selected</button>
+            <button type="button" class="btn-secondary" id="resourceCartClear">Clear</button>
+          </div>
+          <div id="resourcesGrid" class="resources-grid" hidden></div>
+          <nav id="resourcesPagination" class="resources-pagination" aria-label="Pagination" hidden></nav>
+        </main>
+      </div>
+
+      <div id="storeModal" class="store-modal" hidden role="dialog" aria-modal="true" aria-labelledby="storeModalTitle">
+        <div class="store-modal__card">
+          <h3 id="storeModalTitle">Get this resource</h3>
+          <p id="storeModalDesc" class="small-note"></p>
+          <div id="storeAuthTabs" class="store-auth-tabs">
+            <button type="button" class="store-auth-tab is-active" data-mode="register">Create account</button>
+            <button type="button" class="store-auth-tab" data-mode="login">Log in</button>
+          </div>
+          <div id="storeAuthForm">
+            <input type="email" id="storeEmail" placeholder="Email address (unique — required)" autocomplete="email" />
+            <input type="password" id="storePassword" placeholder="Password (min 6 characters)" autocomplete="current-password" />
+            <input type="text" id="storeFullName" placeholder="Full name (optional)" autocomplete="name" />
+          </div>
+          <div id="storeVerifyForm" hidden>
+            <p class="small-note"><strong>Step 2:</strong> Enter the 6-digit code sent to your email.</p>
+            <input type="text" id="storeVerifyCode" placeholder="Verification code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" />
+            <button type="button" class="link-btn" id="storeResendCode">Resend verification code</button>
+          </div>
+          <div id="storePaymentPanel" hidden>
+            <div id="storeTeacherMetaRow" class="store-meta-row" hidden></div>
+            <p id="storePaymentInfo"></p>
+            <div class="store-pay-row">
+              <label>Payer M-Pesa No.<input type="tel" id="storePayerPhone" placeholder="07XXXXXXXX" autocomplete="off" /></label>
+              <label>Amount (KES)<input type="text" id="storePayAmount" readonly /></label>
+              <label>M-Pesa Code<input type="text" id="storePaymentRef" placeholder="Confirmation code from SMS" autocomplete="off" /></label>
+            </div>
+          </div>
+          <div id="storeDownloadPanel" class="store-download-panel" hidden>
+            <p id="storeDownloadStatus" class="small-note"></p>
+            <div id="storeDownloadItems"></div>
+          </div>
+          <div id="storeWalletPanel" hidden>
+            <p id="storeWalletPayInfo" class="small-note"></p>
+            <input type="number" id="storeTopUpAmount" min="10" step="1" placeholder="Amount to load (KES)" />
+            <input type="text" id="storeTopUpReceipt" placeholder="M-Pesa confirmation code" />
+          </div>
+          <div class="store-actions">
+            <button type="button" class="store-btn-primary" id="storePrimaryBtn">Create account &amp; continue</button>
+            <button type="button" class="store-btn-secondary" id="storeLoginBtn">I have an account — log in</button>
+            <button type="button" class="store-btn-secondary" id="storeCloseBtn">Close</button>
+          </div>
+          <p id="storeModalMsg" class="resources-error" hidden></p>
+        </div>
+      </div>
+
+      <p class="resources-footer">
+        Powered by <strong>Barrister Digital Solutions Limited</strong>
+        <span class="resources-footer__sep" aria-hidden="true">·</span>
+        <span>0725757767</span>
+        <span class="resources-footer__sep" aria-hidden="true">·</span>
+        <a href="mailto:support@theimis.com">support@theimis.com</a>
+        <span class="resources-footer__sep" aria-hidden="true">·</span>
+        <span>&copy; 2017 THE-IMIS. All Rights Reserved.</span>
+      </p>
+    </div>
+
+    <script src="/js/imis-public-resources.js?v=601-aa-full-sync"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll("input, textarea, select").forEach(function (el) {
+          if (!el.readOnly) el.setAttribute("autocomplete", "off");
+          el.setAttribute("data-lpignore", "true");
+          el.setAttribute("data-1p-ignore", "true");
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -142,7 +142,14 @@
   }
 
   function instQuery() {
-    const inst = Number(global.dashboardSummaryInstitutionId || global.portalContext?.institution_id || 0);
+    const ssdId = Number(global.IMIS_DASHBOARD_DATA?.getSsdInstitutionId?.() || sessionStorage.getItem("imis_ssd_institution_id") || 0);
+    const inst = Number(
+      ssdId
+      || global.dashboardSummaryInstitutionId
+      || global.dashboardInstitutionOverride
+      || global.portalContext?.institution_id
+      || 0
+    );
     return inst ? `&institution_id=${inst}` : "";
   }
 
@@ -2634,6 +2641,23 @@
 
     if (["outcome-engine", "cbc-competency-dashboard", "examination-analytics-dashboard", "assessment-analytics-dashboard", "exam-command-center"].includes(key)) {
       await renderRev305Dashboard(key, options);
+      return { handled: true };
+    }
+
+    if (key === "assessment-intelligence-centre") {
+      const mod = registryModule(key) || { examTab: key, label: "Assessment Intelligence Centre", handler: "workspace" };
+      activeExamTab = key;
+      wireContextRefresh();
+      const host = document.createElement("div");
+      host.id = "assessmentIntelligenceHost";
+      const formArea = mountExamOsShell(mod, host.outerHTML);
+      const slot = formArea.querySelector("#assessmentIntelligenceHost") || formArea;
+      if (global.IMIS_ASSESSMENT_INTELLIGENCE_CENTRE?.render) {
+        await global.IMIS_ASSESSMENT_INTELLIGENCE_CENTRE.render(slot);
+      } else {
+        slot.innerHTML = `<p class="small-note">Assessment Intelligence Centre script not loaded. Hard refresh (Ctrl+Shift+R).</p>`;
+      }
+      wireShell(formArea);
       return { handled: true };
     }
 

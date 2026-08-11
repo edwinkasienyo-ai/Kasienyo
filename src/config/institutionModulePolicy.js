@@ -83,6 +83,7 @@ const INSTITUTION_FORBIDDEN_PARENT_IDS = new Set([
   "attendance-ecosystem",
   "system-demo-data",
   "reporting-centre",
+  "stores-inventory-management",
   "institutional-enhancement-hub",
   "enterprise-institution-registration"
 ]);

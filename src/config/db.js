@@ -13,9 +13,10 @@ let activePort = null;
 function resolveConnectionLimit() {
   const explicit = Number(process.env.DB_CONNECTION_LIMIT || 0);
   if (explicit > 0) return explicit;
-  const mysqlMax = Math.max(50, Number(process.env.MYSQL_MAX_CONNECTIONS || 500));
+  const mysqlMax = Math.max(50, Number(process.env.MYSQL_MAX_CONNECTIONS || 100));
   const workers = Math.max(1, Number(process.env.PM2_INSTANCES || os.cpus().length || 2));
-  // Reserve ~8% of MySQL max_connections for admin/replication; split remainder across PM2 workers.
+  // Reserve ~8% of MySQL max_connections for admin/replication; split remainder across workers.
+  // Example: max_connections=100, PM2×2 → ~46 per worker (92 total), ~8 headroom.
   return Math.max(20, Math.floor((mysqlMax * 0.92) / workers));
 }
 

@@ -4,6 +4,11 @@ const dayjs = require("dayjs");
 const { query } = require("../config/db");
 const { dispatchSecurityAlert } = require("./securityAlertService");
 const systemSecurityStateService = require("./systemSecurityStateService");
+const {
+  ensureLoginAttemptsTable,
+  linkRecentFailuresToIncident,
+  listAttemptsByIncident
+} = require("./loginAttemptLogger");
 
 const SCAN_INTERVAL_MS = Math.max(Number(process.env.THREAT_SCAN_INTERVAL_MS || 5 * 60 * 1000), 60_000);
 const lastScanAt = { value: 0 };
@@ -16,7 +21,7 @@ const THREAT_RULES = [
     severity: "HIGH",
     windowMinutes: 15,
     threshold: Number(process.env.THREAT_BRUTE_FORCE_THRESHOLD || 25),
-    sql: `SELECT COUNT(*) AS total FROM activity_logs WHERE action = 'LOGIN_FAILED' AND created_at >= DATE_SUB(NOW(), INTERVAL ? MINUTE)`
+    sql: `SELECT COUNT(*) AS total FROM login_attempts WHERE success = 0 AND created_at >= DATE_SUB(NOW(), INTERVAL ? MINUTE)`
   },
   {
     id: "MASS_DELETE",
@@ -100,6 +105,26 @@ async function recordThreatIncident({ rule, count, details = {} }) {
   const institutionId = await resolveDefaultInstitutionId();
   const incidentCode = `THR-${dayjs().format("YYYYMMDD-HHmmss")}-${String(Math.floor(Math.random() * 10000)).padStart(4, "0")}`;
   const description = `${rule.title}: ${count} events in ${rule.windowMinutes} minutes.`;
+  let linkedAttempts = [];
+  if (rule.id === "BRUTE_FORCE") {
+    await ensureLoginAttemptsTable().catch(() => {});
+    await linkRecentFailuresToIncident({
+      incidentId: incidentCode,
+      windowMinutes: rule.windowMinutes
+    }).catch(() => {});
+    linkedAttempts = await listAttemptsByIncident(incidentCode, { limit: 50 }).catch(() => []);
+  }
+  const topIps = [...new Set(linkedAttempts.map((row) => row.ip_address).filter(Boolean))].slice(0, 5);
+  const topUsers = [...new Set(linkedAttempts.map((row) => row.username).filter(Boolean))].slice(0, 5);
+  const payloadDetails = {
+    count,
+    window_minutes: rule.windowMinutes,
+    incident_id: incidentCode,
+    top_ips: topIps,
+    top_usernames: topUsers,
+    sample_attempts: linkedAttempts.slice(0, 10),
+    ...details
+  };
   try {
     await query(
       `INSERT INTO system_security_incidents
@@ -113,14 +138,14 @@ async function recordThreatIncident({ rule, count, details = {} }) {
         rule.severity,
         rule.title,
         description,
-        JSON.stringify({ count, window_minutes: rule.windowMinutes, ...details })
+        JSON.stringify(payloadDetails)
       ]
     );
   } catch (err) {
     // eslint-disable-next-line no-console
     console.warn("[threat-monitor] incident insert failed:", err.message);
   }
-  return { incidentCode, description };
+  return { incidentCode, description, details: payloadDetails };
 }
 
 async function evaluateRule(rule) {

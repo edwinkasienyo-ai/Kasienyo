@@ -19,19 +19,45 @@ async function isMarksEntrySuspended(query, userId, institutionId) {
   const hasCol = await userMarksEntrySuspensionColumns(query);
   if (!hasCol) return false;
   const rows = await query(
-    `SELECT marks_entry_suspended
+    `SELECT marks_entry_suspended, role
      FROM users
      WHERE id = ? AND institution_id = ? AND is_active = 1
      LIMIT 1`,
     [userId, institutionId]
   ).catch(() => []);
-  return Number(rows[0]?.marks_entry_suspended || 0) === 1;
+  const row = rows[0];
+  if (!row) return false;
+  const role = String(row.role || "").toUpperCase();
+  if (MARKS_ENTRY_PROTECTED_ROLES.has(role)) return false;
+  return Number(row.marks_entry_suspended || 0) === 1;
 }
+
+const MARKS_ENTRY_PROTECTED_ROLES = new Set([
+  "SUPER_SYSTEM_DEVELOPER",
+  "SYSTEM_DEVELOPER",
+  "SYSTEM_ADMINISTRATOR",
+  "ADMIN",
+  "HEAD_OF_INSTITUTION",
+  "HEAD_OF_INSTITUTION_2",
+  "DEPUTY_HEAD_OF_INSTITUTION",
+  "ICT_MANAGER",
+  "DIRECTOR_OF_STUDIES"
+]);
 
 async function setMarksEntrySuspended(query, userId, institutionId, suspended, actorUserId) {
   const hasCol = await userMarksEntrySuspensionColumns(query);
   if (!hasCol) {
     return { error: "Marks entry suspension is not available on this server yet. Run migration 030.", status: 503 };
+  }
+  if (Number(Boolean(suspended)) === 1) {
+    const targetRows = await query(
+      `SELECT id, role FROM users WHERE id = ? AND institution_id = ? LIMIT 1`,
+      [userId, institutionId]
+    ).catch(() => []);
+    const targetRole = String(targetRows[0]?.role || "").toUpperCase();
+    if (MARKS_ENTRY_PROTECTED_ROLES.has(targetRole)) {
+      return { error: "Administrators and institution leaders cannot be suspended from marks entry.", status: 403 };
+    }
   }
   const next = Number(Boolean(suspended)) === 1 ? 1 : 0;
   await query(

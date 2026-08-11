@@ -1,0 +1,227 @@
+{
+  "missing": [
+    {
+      "rank": 0,
+      "stream": "Blue",
+      "name": "ARNOLD ODHIAMBO",
+      "missing": [
+        "is1",
+        "is2"
+      ],
+      "inDb": true
+    },
+    {
+      "rank": 0,
+      "stream": "Blue",
+      "name": "CHRIS OWINO",
+      "missing": [
+        "is1",
+        "is2"
+      ],
+      "inDb": true
+    },
+    {
+      "rank": 0,
+      "stream": "Blue",
+      "name": "ERICK JUNIOR",
+      "missing": [
+        "is1",
+        "is2",
+        "isTot",
+        "sst",
+        "cre",
+        "agric",
+        "pt",
+        "ca"
+      ],
+      "inDb": true
+    },
+    {
+      "rank": 0,
+      "stream": "Blue",
+      "name": "EUGINE OTIENO",
+      "missing": [
+        "is1",
+        "is2"
+      ],
+      "inDb": true
+    },
+    {
+      "rank": 0,
+      "stream": "Blue",
+      "name": "FIDELIS OMULO",
+      "missing": [
+        "sst",
+        "cre",
+        "agric"
+      ],
+      "inDb": true
+    },
+    {
+      "rank": 0,
+      "stream": "Blue",
+      "name": "FREZIA AKINYI",
+      "missing": [
+        "is1"
+      ],
+      "inDb": true
+    },
+    {
+      "rank": 0,
+      "stream": "Blue",
+      "name": "HILLARY OOKO",
+      "missing": [
+        "is1",
+        "is2"
+      ],
+      "inDb": true
+    },
+    {
+      "rank": 0,
+      "stream": "Blue",
+      "name": "JOB ODHIAMBO",
+      "missing": [
+        "is1",
+        "is2"
+      ],
+      "inDb": true
+    },
+    {
+      "rank": 0,
+      "stream": "Blue",
+      "name": "KIMBERLY RHODA",
+      "missing": [
+        "is1",
+        "is2"
+      ],
+      "inDb": true
+    },
+    {
+      "rank": 0,
+      "stream": "Blue",
+      "name": "NICOLE ATIENO",
+      "missing": [
+        "cre"
+      ],
+      "inDb": true
+    },
+    {
+      "rank": 0,
+      "stream": "Blue",
+      "name": "NICOLE JACKY ATIENO",
+      "missing": [
+        "cre"
+      ],
+      "inDb": true
+    },
+    {
+      "rank": 0,
+      "stream": "Blue",
+      "name": "RUTHERFORD IMANI",
+      "missing": [
+        "is1",
+        "is2"
+      ],
+      "inDb": true
+    },
+    {
+      "rank": 0,
+      "stream": "Blue",
+      "name": "VICTOR NDEGE",
+      "missing": [
+        "is1",
+        "is2"
+      ],
+      "inDb": false
+    },
+    {
+      "rank": 0,
+      "stream": "Orange",
+      "name": "VIVIEN ROZYL",
+      "missing": [
+        "ca"
+      ],
+      "inDb": false
+    },
+    {
+      "rank": 0,
+      "stream": "Violet",
+      "name": "BRIANA KAGEHA",
+      "missing": [
+        "ca"
+      ],
+      "inDb": false
+    },
+    {
+      "rank": 0,
+      "stream": "Violet",
+      "name": "VIOLET KAMENE",
+      "missing": [
+        "maths",
+        "cre"
+      ],
+      "inDb": true
+    },
+    {
+      "rank": 0,
+      "stream": "Yellow",
+      "name": "CLEMENT OUMA",
+      "missing": [
+        "cre"
+      ],
+      "inDb": true
+    },
+    {
+      "rank": 0,
+      "stream": "Yellow",
+      "name": "EDWIN ODHIAMBO",
+      "missing": [
+        "cre"
+      ],
+      "inDb": true
+    },
+    {
+      "rank": 0,
+      "stream": "Yellow",
+      "name": "VONIA VEALER",
+      "missing": [
+        "kis1",
+        "kis2",
+        "maths",
+        "is1",
+        "is2",
+        "isTot",
+        "sst",
+        "cre",
+        "agric",
+        "pt",
+        "ca"
+      ],
+      "inDb": false
+    }
+  ],
+  "applied": 3913,
+  "capped": 0,
+  "notInDb": [
+    {
+      "stream": "Blue",
+      "name": "VICTOR NDEGE",
+      "lin": "LIN-023"
+    },
+    {
+      "stream": "Orange",
+      "name": "VIVIEN ROZYL",
+      "lin": "LIN-090"
+    },
+    {
+      "stream": "Violet",
+      "name": "BRIANA KAGEHA",
+      "lin": "LIN-196"
+    },
+    {
+      "stream": "Yellow",
+      "name": "VONIA VEALER",
+      "lin": "LIN-240"
+    }
+  ]
+}

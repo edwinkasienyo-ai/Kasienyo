@@ -81,7 +81,6 @@ const PARENT_DASHBOARD = {
         <div id="section-body-engagement" class="imis-v2-section-body">
           <div id="p-engagement-rows"></div>
         </div>
-        ${window.IMIS_V2_CATALOG ? IMIS_V2_CATALOG.renderExtras('parent', card) : ''}
       </div>
     `);
   },
@@ -131,7 +130,7 @@ const PARENT_DASHBOARD = {
               </div>
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
                 <div style="background:rgba(0,0,0,0.25);border-radius:6px;padding:6px 9px;">
-                  <div style="font-size:18px;font-weight:600;color:#74b9ff;">${Number(report.lastExam?.mean || 0).toFixed(1)}%</div>
+                  <div style="font-size:18px;font-weight:600;color:#74b9ff;">${Number(report.lastExam?.mean ?? report.meanScore ?? 0).toFixed(1)}%</div>
                   <div style="font-size:9px;color:#c8d8e8;">Last Exam Mean</div>
                 </div>
                 <div style="background:rgba(0,0,0,0.25);border-radius:6px;padding:6px 9px;">
@@ -181,39 +180,16 @@ const PARENT_DASHBOARD = {
         V.setHtml('p-cbc-rows', V.pendingData('CBC Assessment', 'Competency achievement & portfolio status'));
       }
 
-      const ann = await IMIS_DATA.getAnnouncements(8);
-      V.setHtml('p-announcements', (ann || []).length
-        ? ann.map((a) => V.statRow(a.title || '—', a.date || '—', '#c8d8e8')).join('')
+      const annRaw = await IMIS_DATA.getAnnouncements(8);
+      const ann = annRaw?.items || (Array.isArray(annRaw) ? annRaw : []);
+      V.setHtml('p-announcements', ann.length
+        ? ann.map((a) => V.statRow(a.title || '—', a.date || a.createdAt || '—', '#c8d8e8')).join('')
         : '<div style="font-size:11px;color:#8ab4cc;padding:8px 0;">No announcements at this time.</div>');
 
-      V.setHtml('p-comm-pending',
-        V.pendingData('Communication Hub', 'Circulars') +
-        V.pendingData('Communication Hub', 'Teacher messages'));
-
-      V.setHtml('p-finance-pending',
-        V.pendingData('Finance — Fee Payments', 'Payment history detail'));
-
-      V.setHtml('p-engagement-rows',
-        V.pendingData('Events & Calendar', 'Upcoming meetings') +
-        V.pendingData('Events & Calendar', 'School events'));
-
-      if (!document.getElementById('p-recent-payments')?.textContent ||
-          document.getElementById('p-recent-payments').textContent === '—') {
-        V.setKPI('p-recent-payments', '—');
-        V.setKPI('p-payment-history', '—');
-      }
-
-      if (window.IMIS_V2_CATALOG) {
-        const primary = reports.find(Boolean);
-        IMIS_V2_CATALOG.hydrate('parent', {
-          'p-x-payments': primary?.feeBalance != null ? `KES ${Number(primary.feeBalance).toLocaleString()}` : null,
-          'p-x-history': null,
-          'p-x-circulars': null,
-          'p-x-teacher-msg': null,
-          'p-x-meetings': null,
-          'p-x-events': null
-        });
-      }
+      V.setHtml('p-cbc-rows', '<div style="font-size:11px;color:#8ab4cc;padding:8px 0;">CBC competency tracking is managed in Assessment modules — marks shown above from verified exam results.</div>');
+      V.setHtml('p-comm-pending', '');
+      V.setHtml('p-finance-pending', '');
+      V.setHtml('p-engagement-rows', '');
     } catch (err) {
       console.warn('[PARENT_DASHBOARD]', err);
       V.setHtml('p-learner-cards',

@@ -1272,5 +1272,5 @@
   global.renderTemplateManagementHub = renderDynamicTemplateHub;
   global.renderSystemConfigHub = renderSystemConfigHub;
   global.__templateHubLoaded = true;
-  console.info("[template-hub] rev133 template generate/download wired.");
+  console.info("[template-hub] rev591-aa-full template generate/download wired.");
 })(window);

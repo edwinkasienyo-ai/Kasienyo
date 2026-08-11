@@ -1,0 +1,4458 @@
+{
+  "meta": {
+    "batch": "26-27-02-ET-SEL-001",
+    "term": 2,
+    "year": 2026,
+    "school": "Joel Omino Primary School"
+  },
+  "sections": [
+    {
+      "grade": "Grade 1",
+      "stream": "Violet",
+      "learners": [
+        {
+          "name": "ANTONIO OTIENO",
+          "gra": 52,
+          "com": 40,
+          "lug": 58,
+          "insh": 38,
+          "mat": 91
+        },
+        {
+          "name": "ALVIN ONDICHO",
+          "gra": 54,
+          "com": 38,
+          "lug": 60,
+          "insh": 40,
+          "mat": 91
+        },
+        {
+          "name": "ADRIAN SAMUEL",
+          "gra": 40,
+          "com": 38,
+          "lug": 48,
+          "insh": 28,
+          "mat": 67
+        },
+        {
+          "name": "ALVIN OCHIENG",
+          "gra": 54,
+          "com": 38,
+          "lug": 58,
+          "insh": 36,
+          "mat": 97
+        },
+        {
+          "name": "ANDREW WILES",
+          "gra": 50,
+          "com": 38,
+          "lug": 54,
+          "insh": 38,
+          "mat": 82
+        },
+        {
+          "name": "BRIAN ONYANGO",
+          "gra": 50,
+          "com": 38,
+          "lug": 60,
+          "insh": 34,
+          "mat": 82
+        },
+        {
+          "name": "BECKY GIWAN",
+          "gra": 46,
+          "com": 40,
+          "lug": 58,
+          "insh": 40,
+          "mat": 73
+        },
+        {
+          "name": "BLESSING RADELIA",
+          "gra": 52,
+          "com": 34,
+          "lug": 56,
+          "insh": 36,
+          "mat": 88
+        },
+        {
+          "name": "BLESSING PAMELA",
+          "gra": 52,
+          "com": 38,
+          "lug": 58,
+          "insh": 32,
+          "mat": 82
+        },
+        {
+          "name": "CATHERINE AKINYI",
+          "gra": 50,
+          "com": 36,
+          "lug": 58,
+          "insh": 38,
+          "mat": 82
+        },
+        {
+          "name": "CLARENCE GEORGE",
+          "gra": 24,
+          "com": 24,
+          "lug": 20,
+          "insh": 6,
+          "mat": 64
+        },
+        {
+          "name": "CONCLATE JOY",
+          "gra": 50,
+          "com": 38,
+          "lug": 52,
+          "insh": 38,
+          "mat": 85
+        },
+        {
+          "name": "CALEB SAM",
+          "gra": 40,
+          "com": 32,
+          "lug": 44,
+          "insh": 34,
+          "mat": 88
+        },
+        {
+          "name": "DESMOND PETER",
+          "gra": 46,
+          "com": 16,
+          "lug": 34,
+          "insh": 16,
+          "mat": 67
+        },
+        {
+          "name": "DAVID HANINGTON",
+          "gra": 42,
+          "com": 30,
+          "lug": 40,
+          "insh": 12,
+          "mat": 82
+        },
+        {
+          "name": "DAVID ODHIAMBO",
+          "gra": 42,
+          "com": 12,
+          "lug": 26,
+          "insh": 12,
+          "mat": 52
+        },
+        {
+          "name": "ENOCK DALVINE",
+          "gra": 20,
+          "com": 30,
+          "lug": 50,
+          "insh": 26,
+          "mat": 45
+        },
+        {
+          "name": "ELOHIM AZOR",
+          "gra": 12,
+          "com": 20,
+          "lug": 32,
+          "insh": 24,
+          "mat": 36
+        },
+        {
+          "name": "EVELYNE TALIA",
+          "gra": 46,
+          "com": 34,
+          "lug": 60,
+          "insh": 40,
+          "mat": 73
+        },
+        {
+          "name": "GRACIOUS JOY",
+          "gra": 40,
+          "com": 34,
+          "lug": 58,
+          "insh": 34,
+          "mat": 61
+        },
+        {
+          "name": "GYSEL ATIENO",
+          "gra": 40,
+          "com": 38,
+          "lug": 44,
+          "insh": 18,
+          "mat": 52
+        },
+        {
+          "name": "GIANNE ARIEL",
+          "gra": 48,
+          "com": 38,
+          "lug": 50,
+          "insh": 32,
+          "mat": 76
+        },
+        {
+          "name": "HILLARY RONALD",
+          "gra": 28,
+          "com": 24,
+          "lug": 28,
+          "insh": 14,
+          "mat": 39
+        },
+        {
+          "name": "HURLEY NYAMACHE",
+          "gra": 46,
+          "com": 38,
+          "lug": 38,
+          "insh": 22,
+          "mat": 82
+        },
+        {
+          "name": "HENRY ISAAC",
+          "gra": 30,
+          "com": 38,
+          "lug": 36,
+          "insh": 30,
+          "mat": 55
+        },
+        {
+          "name": "HIMAYA KATIBA",
+          "gra": 48,
+          "com": 30,
+          "lug": 44,
+          "insh": 12,
+          "mat": 61
+        },
+        {
+          "name": "IAN KIRAINI",
+          "gra": 42,
+          "com": 40,
+          "lug": 58,
+          "insh": 40,
+          "mat": 91
+        },
+        {
+          "name": "JENIPHER APIYO",
+          "gra": 48,
+          "com": 38,
+          "lug": 56,
+          "insh": 38,
+          "mat": 88
+        },
+        {
+          "name": "JANE SCORVIA",
+          "gra": 38,
+          "com": 34,
+          "lug": 40,
+          "insh": 30,
+          "mat": 55
+        },
+        {
+          "name": "JOHN TERRY",
+          "gra": 46,
+          "com": 32,
+          "lug": 50,
+          "insh": 26,
+          "mat": 67
+        },
+        {
+          "name": "JOUVIN ODHIAMBO",
+          "gra": 24,
+          "com": 32,
+          "lug": 38,
+          "insh": 22,
+          "mat": 88
+        },
+        {
+          "name": "JEACON WAILER",
+          "gra": 52,
+          "com": 32,
+          "lug": 56,
+          "insh": 28,
+          "mat": 91
+        },
+        {
+          "name": "JOSEPH OMONDI",
+          "gra": 16,
+          "com": 6,
+          "lug": 6,
+          "insh": 4,
+          "mat": 42
+        },
+        {
+          "name": "JAMES WILLIAM",
+          "gra": 48,
+          "com": 38,
+          "lug": 58,
+          "insh": 36,
+          "mat": 94
+        },
+        {
+          "name": "JACKSON OTIENO",
+          "gra": 36,
+          "com": 26,
+          "lug": 34,
+          "insh": 6,
+          "mat": 67
+        },
+        {
+          "name": "JABALI PEDAN",
+          "gra": 46,
+          "com": 36,
+          "lug": 50,
+          "insh": 36,
+          "mat": 85
+        },
+        {
+          "name": "JAKE HILLARY",
+          "gra": 58,
+          "com": 38,
+          "lug": 60,
+          "insh": 36,
+          "mat": 100
+        },
+        {
+          "name": "JOY PRECIOUS",
+          "gra": 42,
+          "com": 34,
+          "lug": 52,
+          "insh": 30,
+          "mat": 70
+        },
+        {
+          "name": "KIMBERLY SHARLET",
+          "gra": 8,
+          "com": 32,
+          "lug": 20,
+          "insh": 16,
+          "mat": 48
+        },
+        {
+          "name": "LUPEDE IRAM",
+          "gra": 46,
+          "com": 32,
+          "lug": 32,
+          "insh": 10,
+          "mat": 64
+        },
+        {
+          "name": "LUCY DAVINE",
+          "gra": 52,
+          "com": 28,
+          "lug": 50,
+          "insh": 26,
+          "mat": 91
+        },
+        {
+          "name": "LISA HARRIET",
+          "gra": 12,
+          "com": 20,
+          "lug": 14,
+          "insh": 4,
+          "mat": 30
+        },
+        {
+          "name": "MAYA LIZ",
+          "gra": 50,
+          "com": 40,
+          "lug": 60,
+          "insh": 38,
+          "mat": 82
+        },
+        {
+          "name": "MARBLINE CARLINE",
+          "gra": 48,
+          "com": 32,
+          "lug": 52,
+          "insh": 18,
+          "mat": 88
+        },
+        {
+          "name": "MARION APEL",
+          "gra": 32,
+          "com": 38,
+          "lug": 58,
+          "insh": 36,
+          "mat": 82
+        },
+        {
+          "name": "MARLIN KEILAH",
+          "gra": 46,
+          "com": 35,
+          "lug": 44,
+          "insh": 38,
+          "mat": 61
+        },
+        {
+          "name": "MARY BAHATI",
+          "gra": 48,
+          "com": 38,
+          "lug": 54,
+          "insh": 34,
+          "mat": 64
+        },
+        {
+          "name": "MARY AWUOR",
+          "gra": 40,
+          "com": 32,
+          "lug": 48,
+          "insh": 6,
+          "mat": 73
+        },
+        {
+          "name": "MICHAEL JOSEPH",
+          "gra": 38,
+          "com": 22,
+          "lug": 28,
+          "insh": 8,
+          "mat": 67
+        },
+        {
+          "name": "NICOLE DREXLER",
+          "gra": 56,
+          "com": 40,
+          "lug": 60,
+          "insh": 38,
+          "mat": 91
+        },
+        {
+          "name": "OCTAVIO VALARIA",
+          "gra": 42,
+          "com": 38,
+          "lug": 44,
+          "insh": 36,
+          "mat": 76
+        },
+        {
+          "name": "PARTRIC JERRY",
+          "gra": 34,
+          "com": 20,
+          "lug": 18,
+          "insh": 12,
+          "mat": 55
+        },
+        {
+          "name": "PATIENCE LAWRENCE",
+          "gra": 6,
+          "com": 12,
+          "lug": 12,
+          "insh": 14,
+          "mat": 18
+        },
+        {
+          "name": "RUEBEN OTIENO",
+          "gra": 30,
+          "com": 38,
+          "lug": 56,
+          "insh": 38,
+          "mat": 85
+        },
+        {
+          "name": "RAYAN DIVIA",
+          "gra": 26,
+          "com": 24,
+          "lug": 14,
+          "insh": 16,
+          "mat": 21
+        },
+        {
+          "name": "RICHARD JAYDEN",
+          "gra": 14,
+          "com": 8,
+          "lug": 14,
+          "insh": 10,
+          "mat": 27
+        },
+        {
+          "name": "RAY MICHAEL",
+          "gra": 56,
+          "com": 40,
+          "lug": 54,
+          "insh": 34,
+          "mat": 100
+        },
+        {
+          "name": "SHANTEL NYAMBEKI",
+          "gra": 52,
+          "com": 40,
+          "lug": 58,
+          "insh": 40,
+          "mat": 100
+        },
+        {
+          "name": "SHEY MITCHEL",
+          "gra": 56,
+          "com": 40,
+          "lug": 60,
+          "insh": 40,
+          "mat": 94
+        },
+        {
+          "name": "SHIRLEY ANNE",
+          "gra": 60,
+          "com": 40,
+          "lug": 60,
+          "insh": 40,
+          "mat": 97
+        },
+        {
+          "name": "SIMON PETER",
+          "gra": 38,
+          "com": 38,
+          "lug": 54,
+          "insh": 36,
+          "mat": 73
+        },
+        {
+          "name": "SOPHY PRECIOUS",
+          "gra": 48,
+          "com": 28,
+          "lug": 52,
+          "insh": 6,
+          "mat": 70
+        },
+        {
+          "name": "SHANTY MAYA",
+          "gra": 46,
+          "com": 38,
+          "lug": 56,
+          "insh": 40,
+          "mat": 91
+        },
+        {
+          "name": "TALIA AUMA",
+          "gra": 32,
+          "com": 32,
+          "lug": 52,
+          "insh": 8,
+          "mat": 76
+        },
+        {
+          "name": "TEMMY JOY",
+          "gra": 54,
+          "com": 40,
+          "lug": 58,
+          "insh": 40,
+          "mat": 94
+        },
+        {
+          "name": "TAVLEEN JERRENY",
+          "gra": 36,
+          "com": 26,
+          "lug": 36,
+          "insh": 8,
+          "mat": 67
+        },
+        {
+          "name": "TAMARA ESTHER",
+          "gra": 48,
+          "com": 28,
+          "lug": 32,
+          "insh": 18,
+          "mat": 70
+        },
+        {
+          "name": "WINSTON OMONDI",
+          "gra": 48,
+          "com": 38,
+          "lug": 58,
+          "insh": 34,
+          "mat": 61
+        },
+        {
+          "name": "WESLEY KINGS",
+          "gra": 52,
+          "com": 38,
+          "lug": 52,
+          "insh": 28,
+          "mat": 64
+        }
+      ]
+    },
+    {
+      "grade": "Grade 1",
+      "stream": "Yellow",
+      "learners": [
+        {
+          "name": "AMRIT ZAWADI",
+          "gra": 50,
+          "com": 38,
+          "lug": 36,
+          "insh": 38,
+          "mat": 73,
+          "env": 82
+        },
+        {
+          "name": "BERNICE MAYA",
+          "gra": 30,
+          "com": 24,
+          "lug": 12,
+          "insh": 30,
+          "mat": 52,
+          "env": 52
+        },
+        {
+          "name": "BILLY JAYDEN",
+          "com": 4,
+          "insh": 6
+        },
+        {
+          "name": "BLACKSTONES SALOME",
+          "gra": 40,
+          "com": 34,
+          "lug": 24,
+          "insh": 38,
+          "mat": 55,
+          "env": 82
+        },
+        {
+          "name": "BLESSING ATIENO",
+          "gra": 48,
+          "com": 40,
+          "lug": 44,
+          "insh": 40,
+          "mat": 67,
+          "env": 96
+        },
+        {
+          "name": "BRENDA ATIENO",
+          "gra": 36,
+          "com": 28,
+          "lug": 36,
+          "insh": 22,
+          "mat": 32,
+          "env": 58
+        },
+        {
+          "name": "BRIGHTON BAHATI",
+          "gra": 42,
+          "com": 22,
+          "lug": 26,
+          "insh": 12,
+          "mat": 37,
+          "env": 48
+        },
+        {
+          "name": "CATE BEATRICE",
+          "gra": 22,
+          "com": 28,
+          "lug": 16,
+          "insh": 12,
+          "mat": 34,
+          "env": 54
+        },
+        {
+          "name": "CATHERINE ACHIENG",
+          "com": 6,
+          "insh": 4
+        },
+        {
+          "name": "CHARLES DAWIN",
+          "gra": 30,
+          "com": 4,
+          "lug": 54,
+          "insh": 2,
+          "mat": 55,
+          "env": 58
+        },
+        {
+          "name": "DAVIS TITO",
+          "gra": 46,
+          "com": 38,
+          "lug": 44,
+          "insh": 38,
+          "mat": 79,
+          "env": 96
+        },
+        {
+          "name": "DEBRA STEPHANY",
+          "com": 28,
+          "insh": 14
+        },
+        {
+          "name": "DIVA DIVINE",
+          "gra": 38,
+          "com": 38,
+          "lug": 36,
+          "insh": 36,
+          "mat": 81,
+          "env": 68
+        },
+        {
+          "name": "ELAVELZEN VERA",
+          "gra": 32,
+          "com": 32,
+          "lug": 32,
+          "insh": 30,
+          "mat": 31,
+          "env": 78
+        },
+        {
+          "name": "ELLY KELVIN",
+          "gra": 30,
+          "com": 30,
+          "lug": 18,
+          "insh": 38,
+          "mat": 22,
+          "env": 32
+        },
+        {
+          "name": "EUNICE ACHIENG",
+          "gra": 44,
+          "com": 36,
+          "lug": 38,
+          "insh": 38,
+          "mat": 61,
+          "env": 68
+        },
+        {
+          "name": "EURALIA AKIRTI",
+          "gra": 42,
+          "com": 36,
+          "lug": 44,
+          "insh": 38,
+          "mat": 46,
+          "env": 84
+        },
+        {
+          "name": "FIDEL CASTRO",
+          "gra": 30,
+          "com": 40,
+          "lug": 10,
+          "insh": 32,
+          "mat": 34,
+          "env": 50
+        },
+        {
+          "name": "FLORENCE BLESSING",
+          "gra": 48,
+          "com": 40,
+          "lug": 46,
+          "insh": 40,
+          "mat": 37,
+          "env": 72
+        },
+        {
+          "name": "GABRIEL HAGI",
+          "com": 14,
+          "insh": 12
+        },
+        {
+          "name": "GAVIN DECLAN",
+          "gra": 42,
+          "com": 32,
+          "lug": 40,
+          "insh": 32,
+          "mat": 40,
+          "env": 76
+        },
+        {
+          "name": "GIFT EMERIZA",
+          "gra": 32,
+          "com": 20,
+          "lug": 14,
+          "insh": 8,
+          "mat": 22,
+          "env": 44
+        },
+        {
+          "name": "IAN RYAN",
+          "gra": 8,
+          "com": 4,
+          "lug": 6,
+          "insh": 4,
+          "mat": 25,
+          "env": 38
+        },
+        {
+          "name": "IVINITA ANYANGO",
+          "gra": 40,
+          "com": 24,
+          "lug": 32,
+          "insh": 12,
+          "mat": 43,
+          "env": 60
+        },
+        {
+          "name": "JACKY KEYLER",
+          "gra": 52,
+          "com": 36,
+          "lug": 56,
+          "insh": 40,
+          "mat": 52,
+          "env": 86
+        },
+        {
+          "name": "JAYDEN MARK",
+          "gra": 1,
+          "com": 14,
+          "lug": 6,
+          "insh": 6,
+          "mat": 1,
+          "env": 8
+        },
+        {
+          "name": "JEREMY PHILIP",
+          "gra": 20,
+          "com": 34,
+          "lug": 28,
+          "insh": 18,
+          "mat": 37,
+          "env": 64
+        },
+        {
+          "name": "JERETIN RENNER",
+          "gra": 32,
+          "com": 32,
+          "lug": 36,
+          "insh": 28,
+          "mat": 40,
+          "env": 78
+        },
+        {
+          "name": "JESMIN JENTRIX",
+          "gra": 48,
+          "com": 38,
+          "lug": 52,
+          "insh": 36,
+          "mat": 67,
+          "env": 92
+        },
+        {
+          "name": "JOAN ADHIAMBO",
+          "gra": 34,
+          "com": 36,
+          "lug": 40,
+          "insh": 40,
+          "mat": 35,
+          "env": 62
+        },
+        {
+          "name": "JOSHUA OMONDI",
+          "gra": 58,
+          "com": 38,
+          "lug": 52,
+          "insh": 38,
+          "mat": 94,
+          "env": 100
+        },
+        {
+          "name": "KIM FIDELIA",
+          "gra": 46,
+          "com": 34,
+          "lug": 46,
+          "insh": 40,
+          "mat": 64,
+          "env": 88
+        },
+        {
+          "name": "KIMBERLY SOLEY",
+          "gra": 20,
+          "com": 24,
+          "lug": 28,
+          "insh": 2,
+          "mat": 37,
+          "env": 76
+        },
+        {
+          "name": "LIAM SIMON",
+          "gra": 54,
+          "com": 40,
+          "lug": 50,
+          "insh": 38,
+          "mat": 85,
+          "env": 96
+        },
+        {
+          "name": "LISA IMANI",
+          "gra": 34,
+          "com": 36,
+          "lug": 52,
+          "insh": 10,
+          "mat": 49,
+          "env": 66
+        },
+        {
+          "name": "MARK TYLER",
+          "gra": 30,
+          "com": 36,
+          "lug": 26,
+          "insh": 12,
+          "mat": 34,
+          "env": 52
+        },
+        {
+          "name": "MARY PRECIOUS",
+          "com": 4,
+          "insh": 2
+        },
+        {
+          "name": "MEGHAN ACHIENG",
+          "gra": 48,
+          "com": 40,
+          "lug": 46,
+          "insh": 38,
+          "mat": 76,
+          "env": 76
+        },
+        {
+          "name": "MELVITS DEBRA",
+          "gra": 34,
+          "com": 32,
+          "lug": 38,
+          "insh": 12,
+          "mat": 52,
+          "env": 76
+        },
+        {
+          "name": "MERCY CATHERINE",
+          "gra": 12,
+          "com": 34,
+          "lug": 10,
+          "insh": 10,
+          "mat": 22,
+          "env": 44
+        },
+        {
+          "name": "MILDRED ACHIENO",
+          "gra": 30,
+          "com": 28,
+          "lug": 34,
+          "insh": 14,
+          "mat": 46,
+          "env": 64
+        },
+        {
+          "name": "MORGAN ONYANGO",
+          "gra": 26,
+          "com": 26,
+          "lug": 22,
+          "insh": 4,
+          "mat": 19,
+          "env": 30
+        },
+        {
+          "name": "MOSES OKIDA",
+          "gra": 46,
+          "com": 38,
+          "lug": 48,
+          "insh": 40,
+          "mat": 79,
+          "env": 98
+        },
+        {
+          "name": "NASHON OCHIENG",
+          "gra": 44,
+          "com": 38,
+          "lug": 46,
+          "insh": 38,
+          "mat": 70,
+          "env": 100
+        },
+        {
+          "name": "NATALI GRACE",
+          "com": 34,
+          "insh": 38
+        },
+        {
+          "name": "NEEMA HADASSAH",
+          "gra": 54,
+          "com": 38,
+          "lug": 50,
+          "insh": 36,
+          "mat": 58,
+          "env": 88
+        },
+        {
+          "name": "NEVILE JOEL",
+          "gra": 36,
+          "com": 38,
+          "lug": 32,
+          "insh": 34,
+          "mat": 58,
+          "env": 62
+        },
+        {
+          "name": "PRECIOUS GIFT",
+          "gra": 10,
+          "com": 20,
+          "lug": 18,
+          "insh": 4,
+          "mat": 34,
+          "env": 58
+        },
+        {
+          "name": "PRINCESS ATIN",
+          "gra": 44,
+          "com": 38,
+          "lug": 24,
+          "insh": 40,
+          "mat": 73,
+          "env": 88
+        },
+        {
+          "name": "PRINCESS NATASHA",
+          "gra": 44,
+          "com": 40,
+          "lug": 44,
+          "insh": 38,
+          "mat": 37,
+          "env": 64
+        },
+        {
+          "name": "RASHFORD MACHIO",
+          "gra": 32,
+          "com": 34,
+          "lug": 22,
+          "insh": 16,
+          "mat": 34,
+          "env": 52
+        },
+        {
+          "name": "RAY FAVOUR",
+          "gra": 42,
+          "com": 30,
+          "lug": 40,
+          "insh": 36,
+          "mat": 46,
+          "env": 78
+        },
+        {
+          "name": "RUTHELIZABETH ACHIENG",
+          "gra": 28,
+          "com": 14,
+          "lug": 8,
+          "insh": 12,
+          "mat": 25,
+          "env": 22
+        },
+        {
+          "name": "SALA LETICIA",
+          "gra": 32,
+          "com": 40,
+          "lug": 34,
+          "insh": 38,
+          "mat": 40,
+          "env": 84
+        },
+        {
+          "name": "SALIMA TARATI",
+          "gra": 58,
+          "com": 40,
+          "lug": 56,
+          "insh": 40,
+          "mat": 85,
+          "env": 100
+        },
+        {
+          "name": "SAMUEL OTIENO",
+          "gra": 2,
+          "com": 26,
+          "lug": 6,
+          "insh": 12,
+          "mat": 10,
+          "env": 10
+        },
+        {
+          "name": "SHALICE TRATA",
+          "gra": 1,
+          "com": 10,
+          "lug": 10,
+          "insh": 8,
+          "mat": 16,
+          "env": 6
+        },
+        {
+          "name": "SHANTEL AKINYI",
+          "gra": 40,
+          "com": 34,
+          "lug": 32,
+          "insh": 36,
+          "mat": 43,
+          "env": 70
+        },
+        {
+          "name": "SHANTEL PRECIOUS",
+          "gra": 36,
+          "com": 30,
+          "lug": 38,
+          "insh": 12,
+          "mat": 88,
+          "env": 84
+        },
+        {
+          "name": "TALIA PRECIOUS",
+          "gra": 46,
+          "com": 38,
+          "lug": 44,
+          "insh": 38,
+          "mat": 82,
+          "env": 98
+        },
+        {
+          "name": "TALIA CHARLICE",
+          "gra": 30,
+          "com": 28,
+          "lug": 44,
+          "insh": 6,
+          "mat": 37,
+          "env": 62
+        },
+        {
+          "name": "TEDDY REMMY",
+          "gra": 38,
+          "com": 37,
+          "lug": 28,
+          "insh": 34,
+          "mat": 43,
+          "env": 54
+        },
+        {
+          "name": "TRAVIS WILLSTANLEY",
+          "gra": 12,
+          "com": 12,
+          "lug": 8,
+          "insh": 8,
+          "mat": 22,
+          "env": 32
+        },
+        {
+          "name": "TIBIATIAN ACHIENG",
+          "gra": 20,
+          "com": 16,
+          "lug": 22,
+          "insh": 22,
+          "mat": 16,
+          "env": 32
+        },
+        {
+          "name": "VELVIN VENDOR",
+          "gra": 38,
+          "com": 36,
+          "lug": 46,
+          "insh": 40,
+          "mat": 61,
+          "env": 80
+        },
+        {
+          "name": "WAYNE ONYANGO",
+          "gra": 48,
+          "com": 38,
+          "lug": 50,
+          "insh": 40,
+          "mat": 67,
+          "env": 98
+        },
+        {
+          "name": "SYPROSE ATIENO",
+          "gra": 40,
+          "com": 28,
+          "lug": 30,
+          "insh": 10,
+          "mat": 49,
+          "env": 56
+        },
+        {
+          "name": "ADAMS ODHIAMBO",
+          "gra": 32,
+          "com": 16,
+          "lug": 22,
+          "insh": 16,
+          "mat": 37,
+          "env": 50
+        }
+      ]
+    },
+    {
+      "grade": "Grade 2",
+      "stream": "Yellow",
+      "learners": [
+        {
+          "name": "Aldone Manasseh",
+          "gra": 46,
+          "com": 32,
+          "lug": 36,
+          "insh": 36,
+          "mat": 85
+        },
+        {
+          "name": "Allison Atieno",
+          "gra": 54,
+          "com": 36,
+          "lug": 38,
+          "insh": 36,
+          "mat": 58
+        },
+        {
+          "name": "Angella Mogaka",
+          "gra": 52,
+          "com": 36,
+          "lug": 44,
+          "insh": 34,
+          "mat": 73
+        },
+        {
+          "name": "Annette Atieno",
+          "gra": 20,
+          "com": 34,
+          "lug": 12,
+          "insh": 18,
+          "mat": 43
+        },
+        {
+          "name": "Arvin Poulsen",
+          "gra": 16,
+          "com": 30,
+          "lug": 18,
+          "insh": 14,
+          "mat": 25
+        },
+        {
+          "name": "Ashley Bianca",
+          "gra": 48,
+          "com": 38,
+          "lug": 46,
+          "insh": 32,
+          "mat": 79
+        },
+        {
+          "name": "Audrey Stephanie",
+          "gra": 32,
+          "com": 20,
+          "lug": 20,
+          "insh": 24,
+          "mat": 31
+        },
+        {
+          "name": "Blaise Trevor",
+          "gra": 14,
+          "com": 16,
+          "lug": 18,
+          "insh": 10,
+          "mat": 31
+        },
+        {
+          "name": "Blessing Audrey",
+          "gra": 50,
+          "com": 36,
+          "lug": 34,
+          "insh": 32,
+          "mat": 70
+        },
+        {
+          "name": "Blessing Shallel",
+          "gra": 58,
+          "com": 40,
+          "lug": 52,
+          "insh": 40,
+          "mat": 70
+        },
+        {
+          "name": "Bob Omondi",
+          "gra": 10,
+          "com": 22,
+          "lug": 12,
+          "insh": 8,
+          "mat": 22
+        },
+        {
+          "name": "Brenda Adhiambo",
+          "gra": 28,
+          "com": 18,
+          "lug": 24,
+          "insh": 20,
+          "mat": 52
+        },
+        {
+          "name": "Bruno Skatel",
+          "gra": 56,
+          "com": 38,
+          "lug": 40,
+          "insh": 32,
+          "mat": 67
+        },
+        {
+          "name": "Benedict Otieno",
+          "gra": 54,
+          "com": 40,
+          "lug": 44,
+          "insh": 26,
+          "mat": 82
+        },
+        {
+          "name": "Claudia Queen",
+          "gra": 6,
+          "com": 26,
+          "lug": 12,
+          "insh": 10,
+          "mat": 10
+        },
+        {
+          "name": "Daniel Ochieng",
+          "gra": 24,
+          "com": 18,
+          "lug": 14,
+          "insh": 6,
+          "mat": 43
+        },
+        {
+          "name": "Darrell Alphine",
+          "gra": 58,
+          "com": 40,
+          "lug": 46,
+          "insh": 38,
+          "mat": 52
+        },
+        {
+          "name": "Davine Sweema",
+          "gra": 22,
+          "com": 2,
+          "lug": 4,
+          "insh": 2,
+          "mat": 19
+        },
+        {
+          "name": "Edward Munuka",
+          "gra": 22,
+          "com": 24,
+          "lug": 12,
+          "insh": 12,
+          "mat": 37
+        },
+        {
+          "name": "Edwin Hazard",
+          "gra": 42,
+          "com": 32,
+          "lug": 32,
+          "insh": 32,
+          "mat": 67
+        },
+        {
+          "name": "Elijah Jayram",
+          "gra": 58,
+          "com": 40,
+          "lug": 44,
+          "insh": 36,
+          "mat": 82
+        },
+        {
+          "name": "Emmanuel Ochieng",
+          "gra": 48,
+          "com": 38,
+          "lug": 40,
+          "insh": 38,
+          "mat": 73
+        },
+        {
+          "name": "Emmanuel Williams",
+          "gra": 30,
+          "com": 34,
+          "lug": 26,
+          "insh": 34,
+          "mat": 31
+        },
+        {
+          "name": "Ephrahim Johnson",
+          "gra": 24,
+          "com": 28,
+          "lug": 18,
+          "insh": 4,
+          "mat": 28
+        },
+        {
+          "name": "Eshan Opijo",
+          "gra": 30,
+          "com": 30,
+          "lug": 26,
+          "insh": 30,
+          "mat": 31
+        },
+        {
+          "name": "Esther Amani",
+          "gra": 36,
+          "com": 6,
+          "lug": 22,
+          "insh": 2,
+          "mat": 55
+        },
+        {
+          "name": "Favia Candy",
+          "gra": 14,
+          "com": 12,
+          "lug": 8,
+          "insh": 12,
+          "mat": 31
+        },
+        {
+          "name": "Falcon Ochieng",
+          "gra": 38,
+          "com": 30,
+          "lug": 38,
+          "insh": 32,
+          "mat": 61
+        },
+        {
+          "name": "Felix Junior",
+          "gra": 4,
+          "com": 8,
+          "lug": 18,
+          "insh": 2,
+          "mat": 10
+        },
+        {
+          "name": "Festus Clause",
+          "gra": 48,
+          "com": 40,
+          "lug": 42,
+          "insh": 34,
+          "mat": 85
+        },
+        {
+          "name": "Gabriella Gift",
+          "gra": 40,
+          "com": 32,
+          "lug": 14,
+          "insh": 24,
+          "mat": 46
+        },
+        {
+          "name": "Gemlex Odhiambo",
+          "gra": 38,
+          "com": 28,
+          "lug": 24,
+          "insh": 22,
+          "mat": 49
+        },
+        {
+          "name": "Gift Arian",
+          "gra": 50,
+          "com": 36,
+          "lug": 44,
+          "insh": 30,
+          "mat": 64
+        },
+        {
+          "name": "Hellen Adisa",
+          "gra": 34,
+          "com": 34,
+          "lug": 24,
+          "insh": 32,
+          "mat": 31
+        },
+        {
+          "name": "Hydrine Helline",
+          "gra": 58,
+          "com": 38,
+          "lug": 50,
+          "insh": 38,
+          "mat": 97
+        },
+        {
+          "name": "Humphrey Tilian",
+          "gra": 42,
+          "com": 38,
+          "lug": 46,
+          "insh": 36,
+          "mat": 58
+        },
+        {
+          "name": "Habil Kendra",
+          "gra": 36,
+          "com": 30,
+          "lug": 24,
+          "insh": 12,
+          "mat": 64
+        },
+        {
+          "name": "Jasmine Salma",
+          "gra": 52,
+          "com": 32,
+          "lug": 38,
+          "insh": 34,
+          "mat": 94
+        },
+        {
+          "name": "Joseph Nirel",
+          "gra": 26,
+          "com": 8,
+          "lug": 16,
+          "insh": 10,
+          "mat": 31
+        },
+        {
+          "name": "Joseph Otieno",
+          "gra": 8,
+          "com": 2,
+          "lug": 10,
+          "insh": 6,
+          "mat": 25
+        },
+        {
+          "name": "Joshua Onyango",
+          "gra": 16,
+          "com": 26,
+          "lug": 14,
+          "insh": 24,
+          "mat": 25
+        },
+        {
+          "name": "Junior Akadonit",
+          "gra": 40,
+          "com": 34,
+          "lug": 38,
+          "insh": 32,
+          "mat": 79
+        },
+        {
+          "name": "Kyla Jacqueen",
+          "gra": 42,
+          "com": 36,
+          "lug": 20,
+          "insh": 36,
+          "mat": 37
+        },
+        {
+          "name": "Lebron Oketch",
+          "gra": 40,
+          "com": 32,
+          "lug": 20,
+          "insh": 30,
+          "mat": 64
+        },
+        {
+          "name": "Liam Jayden",
+          "gra": 24,
+          "com": 30,
+          "lug": 34,
+          "insh": 30,
+          "mat": 34
+        },
+        {
+          "name": "Lucy Adhiambo",
+          "gra": 4,
+          "com": 2,
+          "lug": 6,
+          "insh": 16,
+          "mat": 16
+        },
+        {
+          "name": "Macos Milan",
+          "gra": 52,
+          "com": 40,
+          "lug": 34,
+          "insh": 34,
+          "mat": 67
+        },
+        {
+          "name": "Martina Abuge",
+          "gra": 16,
+          "com": 22,
+          "lug": 14,
+          "insh": 20,
+          "mat": 25
+        },
+        {
+          "name": "Mary Atieno",
+          "gra": 26,
+          "com": 36,
+          "lug": 24,
+          "insh": 30,
+          "mat": 49
+        },
+        {
+          "name": "Mary Magdalene",
+          "gra": 40,
+          "com": 34,
+          "lug": 32,
+          "insh": 32,
+          "mat": 55
+        },
+        {
+          "name": "Maryanne Akinyi",
+          "gra": 4,
+          "com": 16,
+          "lug": 10,
+          "insh": 24,
+          "mat": 25
+        },
+        {
+          "name": "Maryanne Apondi",
+          "gra": 40,
+          "com": 32,
+          "lug": 28,
+          "insh": 34,
+          "mat": 49
+        },
+        {
+          "name": "Maxwel Ochieng",
+          "gra": 32,
+          "com": 32,
+          "lug": 28,
+          "insh": 24,
+          "mat": 64
+        },
+        {
+          "name": "Merceline Adhiambo",
+          "gra": 48,
+          "com": 40,
+          "lug": 28,
+          "insh": 30,
+          "mat": 79
+        },
+        {
+          "name": "Mercy Camila",
+          "gra": 40,
+          "com": 32,
+          "lug": 20,
+          "insh": 32,
+          "mat": 28
+        },
+        {
+          "name": "Micheal Ryan",
+          "gra": 50,
+          "com": 34,
+          "lug": 40,
+          "insh": 34,
+          "mat": 67
+        },
+        {
+          "name": "Mirriam Kemunto",
+          "gra": 54,
+          "com": 34,
+          "lug": 40,
+          "insh": 30,
+          "mat": 73
+        },
+        {
+          "name": "Moses Collins",
+          "gra": 46,
+          "com": 40,
+          "lug": 42,
+          "insh": 28,
+          "mat": 88
+        },
+        {
+          "name": "Patience Shantel",
+          "gra": 46,
+          "com": 28,
+          "lug": 28,
+          "insh": 16,
+          "mat": 61
+        },
+        {
+          "name": "Rachel Christine",
+          "gra": 16,
+          "com": 30,
+          "lug": 22,
+          "insh": 34,
+          "mat": 34
+        },
+        {
+          "name": "Roseline Achieng",
+          "gra": 34,
+          "com": 26,
+          "lug": 18,
+          "insh": 30,
+          "mat": 46
+        },
+        {
+          "name": "Ronzo Mellanie",
+          "gra": 56,
+          "com": 38,
+          "lug": 44,
+          "insh": 34,
+          "mat": 73
+        },
+        {
+          "name": "Ruth Blessing",
+          "gra": 50,
+          "com": 36,
+          "lug": 42,
+          "insh": 34,
+          "mat": 82
+        },
+        {
+          "name": "Sharlot Sue",
+          "gra": 54,
+          "com": 40,
+          "lug": 40,
+          "insh": 34,
+          "mat": 85
+        },
+        {
+          "name": "Sheldrick Mikel",
+          "gra": 44,
+          "com": 28,
+          "lug": 24,
+          "insh": 16,
+          "mat": 49
+        },
+        {
+          "name": "Stacy Adhiambo",
+          "gra": 22,
+          "com": 30,
+          "lug": 22,
+          "insh": 22,
+          "mat": 34
+        },
+        {
+          "name": "Sydney Brilliant",
+          "gra": 38,
+          "com": 26,
+          "lug": 16,
+          "insh": 12,
+          "mat": 55
+        },
+        {
+          "name": "Tiffany Adhiambo",
+          "gra": 4,
+          "com": 4,
+          "lug": 8,
+          "insh": 4,
+          "mat": 16
+        },
+        {
+          "name": "Tiffany Georgette",
+          "gra": 50,
+          "com": 34,
+          "lug": 24,
+          "insh": 26,
+          "mat": 64
+        },
+        {
+          "name": "Van Kamau",
+          "gra": 34,
+          "com": 2,
+          "lug": 6,
+          "insh": 2,
+          "mat": 55
+        },
+        {
+          "name": "Velsie Akinyi",
+          "gra": 38,
+          "com": 22,
+          "lug": 32,
+          "insh": 22,
+          "mat": 55
+        },
+        {
+          "name": "Whitney Akinyi",
+          "gra": 54,
+          "com": 36,
+          "lug": 40,
+          "insh": 36,
+          "mat": 85
+        },
+        {
+          "name": "Whitney Tricia",
+          "gra": 56,
+          "com": 36,
+          "lug": 38,
+          "insh": 26,
+          "mat": 79
+        },
+        {
+          "name": "Yanick Kimick",
+          "gra": 52,
+          "com": 32,
+          "lug": 38,
+          "insh": 32,
+          "mat": 76
+        }
+      ]
+    },
+    {
+      "grade": "Grade 2",
+      "stream": "Orange",
+      "learners": [
+        {
+          "name": "Alicia Akinyi Kim",
+          "gra": 52,
+          "com": 36,
+          "lug": 34,
+          "insh": 34,
+          "mat": 72,
+          "env": 84
+        },
+        {
+          "name": "Ashley Joy",
+          "gra": 46,
+          "com": 36,
+          "lug": 46,
+          "insh": 32,
+          "mat": 58,
+          "env": 74
+        },
+        {
+          "name": "Amelia Akinyi",
+          "gra": 22,
+          "com": 32,
+          "lug": 28,
+          "insh": 10,
+          "mat": 31,
+          "env": 50
+        },
+        {
+          "name": "Atlanta Bruna",
+          "gra": 58,
+          "com": 40,
+          "lug": 52,
+          "insh": 38,
+          "mat": 79,
+          "env": 88
+        },
+        {
+          "name": "Adrian Ochieng",
+          "gra": 32,
+          "com": 36,
+          "lug": 36,
+          "insh": 34,
+          "mat": 70,
+          "env": 74
+        },
+        {
+          "name": "Andy Nashon",
+          "gra": 4,
+          "com": 4,
+          "lug": 0,
+          "insh": 4,
+          "mat": 13,
+          "env": 16
+        },
+        {
+          "name": "Belinda Brania",
+          "gra": 42,
+          "com": 18,
+          "lug": 18,
+          "insh": 16,
+          "mat": 34,
+          "env": 52
+        },
+        {
+          "name": "Brighton Dickens",
+          "gra": 44,
+          "com": 32,
+          "lug": 30,
+          "insh": 30,
+          "mat": 61,
+          "env": 68
+        },
+        {
+          "name": "Brandon Slendy",
+          "gra": 36,
+          "com": 32,
+          "lug": 30,
+          "insh": 30,
+          "mat": 49,
+          "env": 62
+        },
+        {
+          "name": "Benter Adongo",
+          "gra": 54,
+          "com": 24,
+          "lug": 34,
+          "insh": 22,
+          "mat": 55,
+          "env": 70
+        },
+        {
+          "name": "catherine Adhiambo",
+          "gra": 40,
+          "com": 36,
+          "lug": 24,
+          "insh": 28,
+          "mat": 28,
+          "env": 66
+        },
+        {
+          "name": "Cecilia carol",
+          "gra": 22,
+          "com": 26,
+          "lug": 14,
+          "insh": 26,
+          "mat": 19,
+          "env": 86
+        },
+        {
+          "name": "Cecil Odhiambo",
+          "gra": 22,
+          "com": 30,
+          "lug": 10,
+          "insh": 16,
+          "mat": 43,
+          "env": 34
+        },
+        {
+          "name": "collins Mike",
+          "gra": 40,
+          "com": 38,
+          "lug": 42,
+          "insh": 26,
+          "mat": 88,
+          "env": 80
+        },
+        {
+          "name": "Darren Blessing",
+          "gra": 50,
+          "com": 34,
+          "lug": 36,
+          "insh": 34,
+          "mat": 72,
+          "env": 68
+        },
+        {
+          "name": "Dean Denzel",
+          "gra": 56,
+          "com": 38,
+          "lug": 40,
+          "insh": 34,
+          "mat": 97,
+          "env": 86
+        },
+        {
+          "name": "faith Emmy Barak",
+          "gra": 52,
+          "com": 36,
+          "lug": 46,
+          "insh": 34,
+          "mat": 67,
+          "env": 90
+        },
+        {
+          "name": "faith suzzan",
+          "gra": 54,
+          "com": 40,
+          "lug": 44,
+          "insh": 34,
+          "mat": 82,
+          "env": 74
+        },
+        {
+          "name": "Felicia Anyango",
+          "gra": 44,
+          "com": 24,
+          "lug": 18,
+          "insh": 8,
+          "mat": 49,
+          "env": 52
+        },
+        {
+          "name": "Grace Hope",
+          "gra": 32,
+          "com": 13,
+          "lug": 10,
+          "insh": 10,
+          "mat": 25,
+          "env": 60
+        },
+        {
+          "name": "Georgina Achieno",
+          "gra": 54,
+          "com": 40,
+          "lug": 48,
+          "insh": 36,
+          "mat": 91,
+          "env": 88
+        },
+        {
+          "name": "Garvin Keter",
+          "gra": 42,
+          "com": 28,
+          "lug": 26,
+          "insh": 26,
+          "mat": 49,
+          "env": 74
+        },
+        {
+          "name": "Isaac Sheltone",
+          "gra": 12,
+          "com": 20,
+          "lug": 6,
+          "insh": 4,
+          "mat": 25,
+          "env": 16
+        },
+        {
+          "name": "Jael Akinyi",
+          "gra": 26,
+          "com": 26,
+          "lug": 22,
+          "insh": 2,
+          "mat": 31,
+          "env": 34
+        },
+        {
+          "name": "Janet Natasha",
+          "gra": 10,
+          "com": 6,
+          "lug": 14,
+          "insh": 0,
+          "mat": 19,
+          "env": 32
+        },
+        {
+          "name": "James Rico",
+          "gra": 12,
+          "com": 4,
+          "lug": 6,
+          "insh": 4,
+          "mat": 43,
+          "env": 48
+        },
+        {
+          "name": "James Japheth",
+          "gra": 38,
+          "com": 38,
+          "lug": 38,
+          "insh": 34,
+          "mat": 79,
+          "env": 78
+        },
+        {
+          "name": "John Henry",
+          "gra": 4,
+          "com": 2,
+          "lug": 0,
+          "insh": 4,
+          "mat": 10,
+          "env": 20
+        },
+        {
+          "name": "Justine Narilan",
+          "gra": 36,
+          "com": 34,
+          "lug": 30,
+          "insh": 34,
+          "mat": 76,
+          "env": 64
+        },
+        {
+          "name": "Jibtil Radous",
+          "gra": 12,
+          "com": 2,
+          "lug": 8,
+          "insh": 0,
+          "mat": 85,
+          "env": 36
+        },
+        {
+          "name": "Jemelhaius Racer",
+          "gra": 44,
+          "com": 34,
+          "lug": 26,
+          "insh": 34,
+          "mat": 49,
+          "env": 58
+        },
+        {
+          "name": "Kelly Owino",
+          "gra": 14,
+          "com": 16,
+          "lug": 4,
+          "insh": 6,
+          "mat": 7,
+          "env": 10
+        },
+        {
+          "name": "Kingsley Angelo",
+          "gra": 24,
+          "com": 10,
+          "lug": 14,
+          "insh": 12,
+          "mat": 25,
+          "env": 32
+        },
+        {
+          "name": "Linda Branice",
+          "gra": 56,
+          "com": 38,
+          "lug": 50,
+          "insh": 34,
+          "mat": 79,
+          "env": 86
+        },
+        {
+          "name": "Leticia Amanda",
+          "gra": 56,
+          "com": 36,
+          "lug": 42,
+          "insh": 26,
+          "mat": 85,
+          "env": 96
+        },
+        {
+          "name": "Lindsay Amara",
+          "gra": 50,
+          "com": 34,
+          "lug": 46,
+          "insh": 36,
+          "mat": 79,
+          "env": 90
+        },
+        {
+          "name": "Liz Crecencia",
+          "gra": 44,
+          "com": 36,
+          "lug": 46,
+          "insh": 36,
+          "mat": 58,
+          "env": 76
+        },
+        {
+          "name": "Leris Miltone",
+          "gra": 38,
+          "com": 38,
+          "lug": 12,
+          "insh": 28,
+          "mat": 55,
+          "env": 44
+        },
+        {
+          "name": "Mary Pamela",
+          "gra": 18,
+          "com": 8,
+          "lug": 12,
+          "insh": 6,
+          "mat": 43,
+          "env": 36
+        },
+        {
+          "name": "Mitchell Purity",
+          "gra": 58,
+          "com": 38,
+          "lug": 38,
+          "insh": 38,
+          "mat": 79,
+          "env": 82
+        },
+        {
+          "name": "Marion Jenipher",
+          "gra": 58,
+          "com": 36,
+          "lug": 38,
+          "insh": 36,
+          "mat": 64,
+          "env": 82
+        },
+        {
+          "name": "Menzel Recheal",
+          "gra": 44,
+          "com": 34,
+          "lug": 28,
+          "insh": 30,
+          "mat": 40,
+          "env": 62
+        },
+        {
+          "name": "Micheal Odhiambo",
+          "gra": 22,
+          "com": 30,
+          "lug": 12,
+          "insh": 20,
+          "mat": 31,
+          "env": 38
+        },
+        {
+          "name": "Natasha Atieno",
+          "gra": 56,
+          "com": 20,
+          "lug": 24,
+          "insh": 28,
+          "mat": 67,
+          "env": 54
+        },
+        {
+          "name": "Natalie Wairimu",
+          "gra": 58,
+          "com": 36,
+          "lug": 50,
+          "insh": 32,
+          "mat": 70,
+          "env": 90
+        },
+        {
+          "name": "Neema Kibali",
+          "gra": 56,
+          "com": 32,
+          "lug": 36,
+          "insh": 36,
+          "mat": 43,
+          "env": 72
+        },
+        {
+          "name": "Nesta charles",
+          "gra": 52,
+          "com": 38,
+          "lug": 50,
+          "insh": 38,
+          "mat": 88,
+          "env": 84
+        },
+        {
+          "name": "Nimrod Kieran",
+          "gra": 28,
+          "com": 26,
+          "lug": 18,
+          "insh": 22,
+          "mat": 49,
+          "env": 34
+        },
+        {
+          "name": "Princess Gloria",
+          "gra": 44,
+          "com": 32,
+          "lug": 28,
+          "insh": 34,
+          "mat": 52,
+          "env": 54
+        },
+        {
+          "name": "Patrick Favour",
+          "gra": 46,
+          "com": 36,
+          "lug": 40,
+          "insh": 36,
+          "mat": 82,
+          "env": 80
+        },
+        {
+          "name": "Pharel Klicklife",
+          "gra": 16,
+          "com": 34,
+          "lug": 12,
+          "insh": 24,
+          "mat": 28,
+          "env": 38
+        },
+        {
+          "name": "Richard Odhiambo",
+          "gra": 46,
+          "com": 40,
+          "lug": 40,
+          "insh": 34,
+          "mat": 79,
+          "env": 80
+        },
+        {
+          "name": "Rexin Bravin",
+          "gra": 40,
+          "com": 34,
+          "lug": 42,
+          "insh": 38,
+          "mat": 46,
+          "env": 66
+        },
+        {
+          "name": "Ryan Babu H",
+          "gra": 36,
+          "com": 30,
+          "lug": 24,
+          "insh": 36,
+          "mat": 49,
+          "env": 60
+        },
+        {
+          "name": "Sandra Mitchell",
+          "gra": 14,
+          "com": 2,
+          "lug": 14,
+          "insh": 0,
+          "mat": 40,
+          "env": 34
+        },
+        {
+          "name": "Sunny Angel",
+          "gra": 28,
+          "com": 8,
+          "lug": 18,
+          "insh": 2,
+          "mat": 46,
+          "env": 30
+        },
+        {
+          "name": "Shannel Breffy",
+          "gra": 42,
+          "com": 32,
+          "lug": 38,
+          "insh": 38,
+          "mat": 61,
+          "env": 78
+        },
+        {
+          "name": "Shannice Angella",
+          "gra": 46,
+          "com": 36,
+          "lug": 34,
+          "insh": 32,
+          "mat": 49,
+          "env": 80
+        },
+        {
+          "name": "Snowline Marla",
+          "gra": 48,
+          "com": 38,
+          "lug": 36,
+          "insh": 34,
+          "mat": 55,
+          "env": 72
+        },
+        {
+          "name": "Stephanie Shania",
+          "gra": 34,
+          "com": 32,
+          "lug": 26,
+          "insh": 38,
+          "mat": 52,
+          "env": 58
+        },
+        {
+          "name": "Shauna Angella",
+          "gra": 42,
+          "com": 30,
+          "lug": 28,
+          "insh": 34,
+          "mat": 55,
+          "env": 74
+        },
+        {
+          "name": "Samuel Otieno",
+          "gra": 14,
+          "com": 14,
+          "lug": 14,
+          "insh": 12,
+          "mat": 43,
+          "env": 24
+        },
+        {
+          "name": "Shalim John",
+          "gra": 38,
+          "com": 10,
+          "lug": 12,
+          "insh": 8,
+          "mat": 76,
+          "env": 50
+        },
+        {
+          "name": "Scerer Dwayne",
+          "gra": 46,
+          "com": 36,
+          "lug": 38,
+          "insh": 34,
+          "mat": 67,
+          "env": 86
+        },
+        {
+          "name": "Titania Kennedy",
+          "gra": 50,
+          "com": 40,
+          "lug": 44,
+          "insh": 36,
+          "mat": 85,
+          "env": 76
+        },
+        {
+          "name": "Talia Marion",
+          "gra": 54,
+          "com": 34,
+          "lug": 44,
+          "insh": 38,
+          "mat": 82,
+          "env": 84
+        },
+        {
+          "name": "Tommy Alvin",
+          "gra": 8,
+          "com": 20,
+          "lug": 8,
+          "insh": 4,
+          "mat": 16,
+          "env": 30
+        },
+        {
+          "name": "Vincent Ochieng",
+          "gra": 56,
+          "com": 34,
+          "lug": 38,
+          "insh": 34,
+          "mat": 72,
+          "env": 76
+        },
+        {
+          "name": "Zanet Akoth",
+          "gra": 56,
+          "com": 36,
+          "lug": 40,
+          "insh": 36,
+          "mat": 58,
+          "env": 84
+        },
+        {
+          "name": "Zwena Tasha",
+          "gra": 50,
+          "com": 18,
+          "lug": 18,
+          "insh": 2,
+          "mat": 25,
+          "env": 36
+        },
+        {
+          "name": "Zachary Zawadi",
+          "gra": 56,
+          "com": 40,
+          "lug": 50,
+          "insh": 38,
+          "mat": 88,
+          "env": 98
+        },
+        {
+          "name": "Zeph Salma",
+          "gra": 44,
+          "com": 32,
+          "lug": 22,
+          "insh": 34,
+          "mat": 61,
+          "env": 66
+        }
+      ]
+    },
+    {
+      "grade": "Grade 3",
+      "stream": "Yellow",
+      "learners": [
+        {
+          "name": "MARY VALARY",
+          "gra": 40,
+          "com": 30,
+          "lug": 38,
+          "insh": 36,
+          "mat": 82,
+          "env": 94
+        },
+        {
+          "name": "NIVIA AWINO",
+          "gra": 26,
+          "com": 6,
+          "lug": 12,
+          "insh": 12,
+          "mat": 34,
+          "env": 56
+        },
+        {
+          "name": "MAURICE OCHIENG",
+          "gra": 50,
+          "com": 26,
+          "lug": 50,
+          "insh": 32,
+          "mat": 79,
+          "env": 86
+        },
+        {
+          "name": "PATIENCE VICTORIA",
+          "gra": 46,
+          "com": 28,
+          "lug": 30,
+          "insh": 32,
+          "mat": 67,
+          "env": 76
+        },
+        {
+          "name": "POLICAP JUNIOR",
+          "gra": 36,
+          "com": 32,
+          "lug": 24,
+          "insh": 30,
+          "mat": 73,
+          "env": 88
+        },
+        {
+          "name": "PETER JUNIOR",
+          "gra": 46,
+          "com": 36,
+          "lug": 46,
+          "insh": 34,
+          "mat": 94,
+          "env": 94
+        },
+        {
+          "name": "REBECCA ROSE",
+          "gra": 16,
+          "com": 20,
+          "lug": 14,
+          "insh": 10,
+          "mat": 31,
+          "env": 38
+        },
+        {
+          "name": "RANNY RIYA",
+          "gra": 34,
+          "com": 34,
+          "lug": 26,
+          "insh": 24,
+          "mat": 70,
+          "env": 54
+        },
+        {
+          "name": "REAGAN ANUNGA",
+          "gra": 34,
+          "com": 36,
+          "lug": 38,
+          "insh": 36,
+          "mat": 79,
+          "env": 90
+        },
+        {
+          "name": "SHALLET HELLEN",
+          "gra": 36,
+          "com": 40,
+          "lug": 46,
+          "insh": 40,
+          "mat": 67,
+          "env": 96
+        },
+        {
+          "name": "SELIN DION",
+          "gra": 46,
+          "com": 36,
+          "lug": 44,
+          "insh": 36,
+          "mat": 85,
+          "env": 92
+        },
+        {
+          "name": "STEPHANY EDITH",
+          "gra": 42,
+          "com": 30,
+          "lug": 36,
+          "insh": 28,
+          "mat": 70,
+          "env": 90
+        },
+        {
+          "name": "SHANIM ACHIENG",
+          "gra": 20,
+          "com": 2,
+          "lug": 20,
+          "insh": 4,
+          "mat": 70,
+          "env": 82
+        },
+        {
+          "name": "SHAMIM MELISSA",
+          "gra": 44,
+          "com": 28,
+          "lug": 36,
+          "insh": 30,
+          "mat": 61,
+          "env": 84
+        },
+        {
+          "name": "SEREANA ACHIENG",
+          "gra": 40,
+          "com": 30,
+          "lug": 36,
+          "insh": 32,
+          "mat": 76,
+          "env": 90
+        },
+        {
+          "name": "STACY HELLENA",
+          "gra": 48,
+          "com": 36,
+          "lug": 52,
+          "insh": 38,
+          "mat": 91,
+          "env": 90
+        },
+        {
+          "name": "SHELIAN ATIENO",
+          "gra": 36,
+          "com": 24,
+          "lug": 46,
+          "insh": 26,
+          "mat": 82,
+          "env": 60
+        },
+        {
+          "name": "SHALIN DALI",
+          "gra": 16,
+          "com": 6,
+          "lug": 8,
+          "insh": 6,
+          "mat": 28,
+          "env": 46
+        },
+        {
+          "name": "SHANTEL ACHIENG",
+          "gra": 38,
+          "com": 38,
+          "lug": 50,
+          "insh": 36,
+          "mat": 76,
+          "env": 86
+        },
+        {
+          "name": "SUNRISE DAVID",
+          "gra": 44,
+          "com": 34,
+          "lug": 44,
+          "insh": 40,
+          "mat": 91,
+          "env": 92
+        },
+        {
+          "name": "STANLEY WILLIAM",
+          "gra": 48,
+          "com": 38,
+          "lug": 50,
+          "insh": 36,
+          "mat": 82,
+          "env": 88
+        },
+        {
+          "name": "TALIA MALLEN",
+          "gra": 46,
+          "com": 36,
+          "lug": 48,
+          "insh": 40,
+          "mat": 85,
+          "env": 86
+        },
+        {
+          "name": "TRIZA AMINA",
+          "gra": 38,
+          "com": 34,
+          "lug": 36,
+          "insh": 34,
+          "mat": 64,
+          "env": 94
+        },
+        {
+          "name": "TRISHIA FATIMA",
+          "gra": 26,
+          "com": 16,
+          "lug": 20,
+          "insh": 14,
+          "mat": 37,
+          "env": 60
+        },
+        {
+          "name": "TYRA MARY",
+          "gra": 16,
+          "com": 18,
+          "lug": 20,
+          "insh": 30,
+          "mat": 46,
+          "env": 40
+        },
+        {
+          "name": "VALLARY ACHIENG",
+          "gra": 44,
+          "com": 32,
+          "lug": 48,
+          "insh": 40,
+          "mat": 82,
+          "env": 84
+        },
+        {
+          "name": "WESLY CENICK",
+          "gra": 46,
+          "com": 26,
+          "lug": 48,
+          "insh": 32,
+          "mat": 96,
+          "env": 74
+        },
+        {
+          "name": "ZARY AKINYI",
+          "gra": 6,
+          "com": 8,
+          "lug": 26,
+          "insh": 18,
+          "mat": 46,
+          "env": 82
+        },
+        {
+          "name": "MELANY ACHIENG",
+          "gra": 50,
+          "com": 38,
+          "lug": 54,
+          "insh": 38,
+          "mat": 91,
+          "env": 92
+        },
+        {
+          "name": "ALICE OGIECHI",
+          "gra": 52,
+          "com": 40,
+          "lug": 46,
+          "insh": 38,
+          "mat": 70,
+          "env": 86
+        },
+        {
+          "name": "ANDY ASHLEY",
+          "gra": 52,
+          "com": 38,
+          "lug": 50,
+          "insh": 40,
+          "mat": 85,
+          "env": 94
+        },
+        {
+          "name": "ALWEL ACUEL",
+          "gra": 34,
+          "com": 34,
+          "lug": 34,
+          "insh": 38,
+          "mat": 55,
+          "env": 84
+        },
+        {
+          "name": "ASHLEY NOEL",
+          "gra": 46,
+          "com": 38,
+          "lug": 54,
+          "insh": 40,
+          "mat": 88,
+          "env": 92
+        },
+        {
+          "name": "ADRIANA AUDRY",
+          "gra": 32,
+          "com": 38,
+          "lug": 36,
+          "insh": 38,
+          "mat": 52,
+          "env": 76
+        },
+        {
+          "name": "ALICIA SHALLEI",
+          "gra": 38,
+          "com": 26,
+          "lug": 38,
+          "insh": 32,
+          "mat": 46,
+          "env": 64
+        },
+        {
+          "name": "ASHLEY ACHIENG. O",
+          "gra": 40,
+          "com": 24,
+          "lug": 42,
+          "insh": 34,
+          "mat": 52,
+          "env": 88
+        },
+        {
+          "name": "APRIL ADHIAMBO",
+          "gra": 30,
+          "com": 24,
+          "lug": 20,
+          "insh": 34,
+          "mat": 55,
+          "env": 58
+        },
+        {
+          "name": "ASHAVIN DAVID",
+          "gra": 14,
+          "com": 18,
+          "lug": 26,
+          "insh": 24,
+          "mat": 49,
+          "env": 60
+        },
+        {
+          "name": "BENTAZEL NASI",
+          "gra": 48,
+          "com": 34,
+          "lug": 32,
+          "insh": 40,
+          "mat": 91,
+          "env": 96
+        },
+        {
+          "name": "BLESSING TIFFANY",
+          "gra": 40,
+          "com": 24,
+          "lug": 36,
+          "insh": 32,
+          "mat": 73,
+          "env": 86
+        },
+        {
+          "name": "BARACK POLO",
+          "gra": 48,
+          "com": 38,
+          "lug": 46,
+          "insh": 40,
+          "mat": 37,
+          "env": 80
+        },
+        {
+          "name": "CAROL AMANDA",
+          "gra": 36,
+          "com": 24,
+          "lug": 28,
+          "insh": 34,
+          "mat": 88,
+          "env": 58
+        },
+        {
+          "name": "CARLOS FERNANDO",
+          "gra": 48,
+          "com": 36,
+          "lug": 56,
+          "insh": 40,
+          "mat": 61,
+          "env": 90
+        },
+        {
+          "name": "CHRISTIAN ODERO",
+          "gra": 26,
+          "com": 32,
+          "lug": 20,
+          "insh": 28,
+          "mat": 58,
+          "env": 56
+        },
+        {
+          "name": "DAPHINE BILLWIZ",
+          "gra": 46,
+          "com": 26,
+          "lug": 46,
+          "insh": 34,
+          "mat": 82,
+          "env": 90
+        },
+        {
+          "name": "DENZEL JAVU",
+          "gra": 42,
+          "com": 20,
+          "lug": 32,
+          "insh": 30,
+          "mat": 70,
+          "env": 80
+        },
+        {
+          "name": "DANIEL ANDREU",
+          "gra": 32,
+          "com": 24,
+          "lug": 46,
+          "insh": 32,
+          "mat": 67,
+          "env": 72
+        },
+        {
+          "name": "ESTER JAEL",
+          "gra": 50,
+          "com": 40,
+          "lug": 46,
+          "insh": 40,
+          "mat": 70,
+          "env": 84
+        },
+        {
+          "name": "EDWIN ZEDEKIAH",
+          "gra": 40,
+          "com": 30,
+          "lug": 42,
+          "insh": 36,
+          "mat": 58,
+          "env": 82
+        },
+        {
+          "name": "DANIEL OCHIENG. OYI",
+          "gra": 42,
+          "com": 24,
+          "lug": 46,
+          "insh": 30,
+          "mat": 67,
+          "env": 82
+        },
+        {
+          "name": "EMMANUEL OMONDI",
+          "gra": 50,
+          "com": 36,
+          "lug": 48,
+          "insh": 40,
+          "mat": 79,
+          "env": 90
+        },
+        {
+          "name": "FAVOUR KADZO",
+          "gra": 52,
+          "com": 38,
+          "lug": 56,
+          "insh": 38,
+          "mat": 88,
+          "env": 94
+        },
+        {
+          "name": "FAITH MERAB",
+          "gra": 52,
+          "com": 28,
+          "lug": 52,
+          "insh": 36,
+          "mat": 91,
+          "env": 94
+        },
+        {
+          "name": "ELORA JENIFA",
+          "gra": 30,
+          "com": 26,
+          "lug": 40,
+          "insh": 36,
+          "mat": 73,
+          "env": 76
+        },
+        {
+          "name": "FAIDA VIOLA",
+          "gra": 46,
+          "com": 32,
+          "lug": 44,
+          "insh": 36,
+          "mat": 82,
+          "env": 92
+        },
+        {
+          "name": "FERDINAND ISAAC",
+          "gra": 36,
+          "com": 26,
+          "lug": 50,
+          "insh": 34,
+          "mat": 61,
+          "env": 82
+        },
+        {
+          "name": "FRANK OMONDI",
+          "gra": 16,
+          "com": 20,
+          "lug": 16,
+          "insh": 28,
+          "mat": 46,
+          "env": 54
+        },
+        {
+          "name": "FAVOUR ERNESTUS",
+          "gra": 30,
+          "com": 32,
+          "lug": 36,
+          "insh": 36,
+          "mat": 64,
+          "env": 80
+        },
+        {
+          "name": "GILBERT INONDA",
+          "gra": 48,
+          "com": 34,
+          "lug": 48,
+          "insh": 38,
+          "mat": 82,
+          "env": 92
+        },
+        {
+          "name": "GEORGE FRANCIS",
+          "gra": 42,
+          "com": 28,
+          "lug": 46,
+          "insh": 28,
+          "mat": 64,
+          "env": 88
+        },
+        {
+          "name": "MELANY AKINYI",
+          "gra": 50,
+          "com": 38,
+          "lug": 54,
+          "insh": 38,
+          "mat": 91,
+          "env": 92
+        },
+        {
+          "name": "IBRAHIM OTIENO",
+          "gra": 54,
+          "com": 36,
+          "lug": 50,
+          "insh": 38,
+          "mat": 85,
+          "env": 90
+        },
+        {
+          "name": "KARISHA TIBERIOUS",
+          "gra": 8,
+          "com": 22,
+          "lug": 2,
+          "insh": 10,
+          "mat": 58,
+          "env": 40
+        },
+        {
+          "name": "JOY NATECHO",
+          "gra": 42,
+          "com": 32,
+          "lug": 50,
+          "insh": 40,
+          "mat": 82,
+          "env": 96
+        },
+        {
+          "name": "JOY NYABOKE",
+          "gra": 52,
+          "com": 34,
+          "lug": 52,
+          "insh": 38,
+          "mat": 91,
+          "env": 92
+        },
+        {
+          "name": "JOY PRECIOUS",
+          "gra": 14,
+          "com": 12,
+          "lug": 20,
+          "insh": 24,
+          "mat": 43,
+          "env": 42
+        },
+        {
+          "name": "JUNE AKINYI",
+          "gra": 50,
+          "com": 30,
+          "lug": 40,
+          "insh": 40,
+          "mat": 67,
+          "env": 90
+        },
+        {
+          "name": "JANE GRACE",
+          "gra": 56,
+          "com": 36,
+          "lug": 54,
+          "insh": 40,
+          "mat": 88,
+          "env": 96
+        },
+        {
+          "name": "JANEL HARRIET",
+          "gra": 36,
+          "com": 28,
+          "lug": 26,
+          "insh": 34,
+          "mat": 64,
+          "env": 82
+        },
+        {
+          "name": "JEREMY OCHIENG",
+          "gra": 18,
+          "com": 12,
+          "lug": 22,
+          "insh": 34,
+          "mat": 55,
+          "env": 38
+        },
+        {
+          "name": "JARED MARAGA",
+          "gra": 40,
+          "com": 28,
+          "lug": 42,
+          "insh": 36,
+          "mat": 70,
+          "env": 74
+        },
+        {
+          "name": "JOHNSON OCHIENG",
+          "gra": 34,
+          "com": 30,
+          "lug": 34,
+          "insh": 34,
+          "mat": 79,
+          "env": 88
+        },
+        {
+          "name": "JOHN MILTON",
+          "gra": 32,
+          "com": 30,
+          "lug": 40,
+          "insh": 36,
+          "mat": 49,
+          "env": 86
+        },
+        {
+          "name": "JAYDEN HENRY",
+          "gra": 18,
+          "com": 18,
+          "lug": 12,
+          "insh": 28,
+          "mat": 31,
+          "env": 34
+        },
+        {
+          "name": "KATE KELLY",
+          "gra": 46,
+          "com": 32,
+          "lug": 44,
+          "insh": 40,
+          "mat": 76,
+          "env": 84
+        },
+        {
+          "name": "KERRY YVET",
+          "gra": 22,
+          "com": 22,
+          "lug": 20,
+          "insh": 20,
+          "mat": 70,
+          "env": 74
+        },
+        {
+          "name": "LEAH SHANIZ",
+          "gra": 40,
+          "com": 28,
+          "lug": 50,
+          "insh": 28,
+          "mat": 73,
+          "env": 86
+        },
+        {
+          "name": "LENCER BRENDA",
+          "gra": 36,
+          "com": 30,
+          "lug": 44,
+          "insh": 38,
+          "mat": 90,
+          "env": 88
+        },
+        {
+          "name": "MERLIN WHITNEY",
+          "gra": 46,
+          "com": 34,
+          "lug": 46,
+          "insh": 40,
+          "mat": 70,
+          "env": 84
+        }
+      ]
+    },
+    {
+      "grade": "Grade 3",
+      "stream": "Violet",
+      "learners": [
+        {
+          "name": "Adriana Sandra",
+          "gra": 50,
+          "com": 30,
+          "lug": 52,
+          "insh": 26,
+          "mat": 87,
+          "env": 40
+        },
+        {
+          "name": "Angeline Hellen",
+          "gra": 50,
+          "com": 30,
+          "lug": 56,
+          "insh": 36,
+          "mat": 100,
+          "env": 88
+        },
+        {
+          "name": "Amelia Ajumbo",
+          "gra": 34,
+          "com": 20,
+          "lug": 40,
+          "insh": 32,
+          "mat": 73,
+          "env": 62
+        },
+        {
+          "name": "Angie Flavian",
+          "gra": 44,
+          "com": 30,
+          "lug": 58,
+          "insh": 34,
+          "mat": 97,
+          "env": 96
+        },
+        {
+          "name": "Alex Barasa",
+          "gra": 42,
+          "com": 38,
+          "lug": 36,
+          "insh": 38,
+          "mat": 76,
+          "env": 80
+        },
+        {
+          "name": "Barbra Sosa",
+          "gra": 32,
+          "com": 24,
+          "lug": 34,
+          "insh": 28,
+          "mat": 79,
+          "env": 56
+        },
+        {
+          "name": "Bravin Okoth",
+          "gra": 40,
+          "com": 28,
+          "lug": 52,
+          "insh": 34,
+          "mat": 82,
+          "env": 86
+        },
+        {
+          "name": "Bright Goodwill",
+          "gra": 34,
+          "com": 20,
+          "lug": 54,
+          "insh": 36,
+          "mat": 94,
+          "env": 82
+        },
+        {
+          "name": "Bravine Sheldon",
+          "gra": 44,
+          "com": 28,
+          "lug": 50,
+          "insh": 34,
+          "mat": 58,
+          "env": 78
+        },
+        {
+          "name": "Brighten Williams",
+          "gra": 44,
+          "com": 20,
+          "lug": 40,
+          "insh": 28,
+          "mat": 79,
+          "env": 54
+        },
+        {
+          "name": "Brian Jones",
+          "gra": 56,
+          "com": 38,
+          "lug": 58,
+          "insh": 36,
+          "mat": 97,
+          "env": 92
+        },
+        {
+          "name": "Christine Marion",
+          "gra": 40,
+          "com": 18,
+          "lug": 44,
+          "insh": 30,
+          "mat": 44,
+          "env": 52
+        },
+        {
+          "name": "Cindy Nafula",
+          "gra": 40,
+          "com": 26,
+          "lug": 50,
+          "insh": 32,
+          "mat": 73,
+          "env": 80
+        },
+        {
+          "name": "Courtney Blessing",
+          "gra": 48,
+          "com": 20,
+          "lug": 44,
+          "insh": 26,
+          "mat": 82,
+          "env": 62
+        },
+        {
+          "name": "Dalia Zahra",
+          "gra": 48,
+          "com": 40,
+          "lug": 60,
+          "insh": 34,
+          "mat": 82,
+          "env": 92
+        },
+        {
+          "name": "Derrick James",
+          "gra": 40,
+          "com": 16,
+          "lug": 26,
+          "insh": 26,
+          "mat": 91,
+          "env": 56
+        },
+        {
+          "name": "Deymon Cliff",
+          "gra": 40,
+          "com": 32,
+          "lug": 44,
+          "insh": 36,
+          "mat": 82,
+          "env": 80
+        },
+        {
+          "name": "Daniel Odhiambo",
+          "gra": 30,
+          "com": 12,
+          "lug": 18,
+          "insh": 4,
+          "mat": 61,
+          "env": 36
+        },
+        {
+          "name": "Emmy Shantel",
+          "gra": 52,
+          "com": 22,
+          "lug": 54,
+          "insh": 34,
+          "mat": 76,
+          "env": 90
+        },
+        {
+          "name": "Everlyne Malia",
+          "gra": 44,
+          "com": 32,
+          "lug": 54,
+          "insh": 30,
+          "mat": 100,
+          "env": 92
+        },
+        {
+          "name": "Emmanuel Musi",
+          "gra": 46,
+          "com": 22,
+          "lug": 36,
+          "insh": 30,
+          "mat": 82,
+          "env": 62
+        },
+        {
+          "name": "Easton Jayden",
+          "gra": 42,
+          "com": 24,
+          "lug": 40,
+          "insh": 30,
+          "mat": 88,
+          "env": 76
+        },
+        {
+          "name": "Emmanuel Omandi",
+          "gra": 54,
+          "com": 32,
+          "lug": 56,
+          "insh": 36,
+          "mat": 85,
+          "env": 100
+        },
+        {
+          "name": "Felix Okwiri",
+          "gra": 40,
+          "com": 38,
+          "lug": 58,
+          "insh": 36,
+          "mat": 97,
+          "env": 92
+        },
+        {
+          "name": "Fidel Peter",
+          "gra": 50,
+          "com": 30,
+          "lug": 56,
+          "insh": 40,
+          "mat": 97,
+          "env": 90
+        },
+        {
+          "name": "Hibrahim Omandi",
+          "gra": 28,
+          "com": 18,
+          "lug": 36,
+          "insh": 32,
+          "mat": 58,
+          "env": 52
+        },
+        {
+          "name": "Henry Ryan",
+          "gra": 46,
+          "com": 30,
+          "lug": 48,
+          "insh": 38,
+          "mat": 85,
+          "env": 88
+        },
+        {
+          "name": "Immaculate Blessing",
+          "gra": 56,
+          "com": 34,
+          "lug": 52,
+          "insh": 36,
+          "mat": 88,
+          "env": 90
+        },
+        {
+          "name": "Javine Achieng",
+          "gra": 36,
+          "com": 24,
+          "lug": 38,
+          "insh": 34,
+          "mat": 40,
+          "env": 48
+        },
+        {
+          "name": "Joywhitney Adhiambo",
+          "gra": 34,
+          "com": 34,
+          "lug": 52,
+          "insh": 36,
+          "mat": 85,
+          "env": 92
+        },
+        {
+          "name": "Jesca Hayley",
+          "gra": 56,
+          "com": 34,
+          "lug": 52,
+          "insh": 36,
+          "mat": 88,
+          "env": 74
+        },
+        {
+          "name": "Joyce Candy",
+          "gra": 50,
+          "com": 30,
+          "lug": 56,
+          "insh": 38,
+          "mat": 85,
+          "env": 92
+        },
+        {
+          "name": "Joy Maveleous",
+          "gra": 48,
+          "com": 26,
+          "lug": 26,
+          "insh": 26,
+          "mat": 88,
+          "env": 78
+        },
+        {
+          "name": "James Maurice",
+          "gra": 38,
+          "com": 22,
+          "lug": 42,
+          "insh": 30,
+          "mat": 82,
+          "env": 40
+        },
+        {
+          "name": "Joshua Ochuodho",
+          "gra": 54,
+          "com": 28,
+          "lug": 50,
+          "insh": 34,
+          "mat": 88,
+          "env": 92
+        },
+        {
+          "name": "Jeremy Charles",
+          "gra": 44,
+          "com": 30,
+          "lug": 50,
+          "insh": 36,
+          "mat": 67,
+          "env": 92
+        },
+        {
+          "name": "Joshua Ochieng",
+          "gra": 56,
+          "com": 34,
+          "lug": 56,
+          "insh": 36,
+          "mat": 97,
+          "env": 96
+        },
+        {
+          "name": "Jeremy Baldwin",
+          "gra": 12,
+          "com": 4,
+          "lug": 8,
+          "insh": 2,
+          "mat": 16,
+          "env": 32
+        },
+        {
+          "name": "Javan Clinton",
+          "gra": 46,
+          "com": 34,
+          "lug": 58,
+          "insh": 28,
+          "mat": 85,
+          "env": 98
+        },
+        {
+          "name": "Jim Andrew",
+          "gra": 48,
+          "com": 22,
+          "lug": 54,
+          "insh": 32,
+          "mat": 79,
+          "env": 92
+        },
+        {
+          "name": "Jayden Mich",
+          "gra": 38,
+          "com": 30,
+          "lug": 44,
+          "insh": 36,
+          "mat": 85,
+          "env": 87
+        },
+        {
+          "name": "Kate Winslate",
+          "gra": 28,
+          "com": 2,
+          "lug": 14,
+          "insh": 0,
+          "mat": 43,
+          "env": 44
+        },
+        {
+          "name": "Keylen Akinyi",
+          "gra": 60,
+          "com": 40,
+          "lug": 58,
+          "insh": 40,
+          "mat": 97,
+          "env": 96
+        },
+        {
+          "name": "Kimberly Florence",
+          "gra": 56,
+          "com": 36,
+          "lug": 58,
+          "insh": 40,
+          "mat": 88,
+          "env": 98
+        },
+        {
+          "name": "Korah Sasha",
+          "gra": 46,
+          "com": 28,
+          "lug": 52,
+          "insh": 26,
+          "mat": 82,
+          "env": 90
+        },
+        {
+          "name": "Kevin Omandi",
+          "gra": 38,
+          "com": 28,
+          "lug": 42,
+          "insh": 34,
+          "mat": 55,
+          "env": 46
+        },
+        {
+          "name": "Kelly Roy",
+          "gra": 46,
+          "com": 36,
+          "lug": 52,
+          "insh": 36,
+          "mat": 91,
+          "env": 86
+        },
+        {
+          "name": "Ladasha Precious",
+          "gra": 46,
+          "com": 18,
+          "lug": 52,
+          "insh": 28,
+          "mat": 88,
+          "env": 88
+        },
+        {
+          "name": "Ladasha Atieno",
+          "gra": 40,
+          "com": 32,
+          "lug": 58,
+          "insh": 34,
+          "mat": 79,
+          "env": 64
+        },
+        {
+          "name": "Laysha Benny",
+          "gra": 52,
+          "com": 36,
+          "lug": 60,
+          "insh": 38,
+          "mat": 91,
+          "env": 90
+        },
+        {
+          "name": "Malkia Celyne",
+          "gra": 50,
+          "com": 32,
+          "lug": 58,
+          "insh": 38,
+          "mat": 88,
+          "env": 94
+        },
+        {
+          "name": "Marvel Seraphine",
+          "gra": 46,
+          "com": 28,
+          "lug": 44,
+          "insh": 30,
+          "mat": 82,
+          "env": 80
+        },
+        {
+          "name": "Molly Akinyi",
+          "gra": 40,
+          "com": 10,
+          "lug": 36,
+          "insh": 16,
+          "mat": 64,
+          "env": 72
+        },
+        {
+          "name": "Mirabbel Makokha",
+          "gra": 50,
+          "com": 34,
+          "lug": 54,
+          "insh": 36,
+          "mat": 97,
+          "env": 94
+        },
+        {
+          "name": "Moses Onyango",
+          "gra": 28,
+          "com": 8,
+          "lug": 26,
+          "insh": 12,
+          "mat": 21,
+          "env": 38
+        },
+        {
+          "name": "Meshack Onyango",
+          "gra": 34,
+          "com": 26,
+          "lug": 52,
+          "insh": 36,
+          "mat": 61,
+          "env": 76
+        },
+        {
+          "name": "Nivah Atieno",
+          "gra": 44,
+          "com": 20,
+          "lug": 50,
+          "insh": 26,
+          "mat": 73,
+          "env": 80
+        },
+        {
+          "name": "Nadia Achieng",
+          "gra": 42,
+          "com": 20,
+          "lug": 38,
+          "insh": 30,
+          "mat": 79,
+          "env": 70
+        },
+        {
+          "name": "Precious Natalia",
+          "gra": 56,
+          "com": 36,
+          "lug": 54,
+          "insh": 36,
+          "mat": 97,
+          "env": 92
+        },
+        {
+          "name": "Patience Adhiambo",
+          "gra": 52,
+          "com": 24,
+          "lug": 44,
+          "insh": 18,
+          "mat": 79,
+          "env": 82
+        },
+        {
+          "name": "Patrick Odhiambo",
+          "gra": 54,
+          "com": 34,
+          "lug": 56,
+          "insh": 36,
+          "mat": 67,
+          "env": 84
+        },
+        {
+          "name": "Reynell Atieno",
+          "gra": 48,
+          "com": 22,
+          "lug": 50,
+          "insh": 34,
+          "mat": 88,
+          "env": 80
+        },
+        {
+          "name": "Reuben Omondi",
+          "gra": 38,
+          "com": 36,
+          "lug": 48,
+          "insh": 34,
+          "mat": 79,
+          "env": 92
+        },
+        {
+          "name": "Sherly Blessing",
+          "gra": 42,
+          "com": 20,
+          "lug": 28,
+          "insh": 26,
+          "mat": 56,
+          "env": 40
+        },
+        {
+          "name": "Shannon Kerry",
+          "gra": 34,
+          "com": 20,
+          "lug": 46,
+          "insh": 34,
+          "mat": 74,
+          "env": 74
+        },
+        {
+          "name": "Scott Nganga",
+          "gra": 38,
+          "com": 28,
+          "lug": 54,
+          "insh": 34,
+          "mat": 64,
+          "env": 78
+        },
+        {
+          "name": "Sebastian Syrell",
+          "gra": 48,
+          "com": 34,
+          "lug": 48,
+          "insh": 34,
+          "mat": 94,
+          "env": 92
+        },
+        {
+          "name": "Sheivren Omondi",
+          "gra": 44,
+          "com": 32,
+          "lug": 58,
+          "insh": 34,
+          "mat": 76,
+          "env": 84
+        },
+        {
+          "name": "Tamira Ann",
+          "gra": 44,
+          "com": 32,
+          "lug": 54,
+          "insh": 36,
+          "mat": 82,
+          "env": 94
+        },
+        {
+          "name": "Tiffany Esther",
+          "gra": 44,
+          "com": 36,
+          "lug": 56,
+          "insh": 34,
+          "mat": 70,
+          "env": 86
+        },
+        {
+          "name": "Talia Leila",
+          "gra": 44,
+          "com": 24,
+          "lug": 42,
+          "insh": 34,
+          "mat": 70,
+          "env": 76
+        },
+        {
+          "name": "Vera Carah",
+          "gra": 42,
+          "com": 30,
+          "lug": 48,
+          "insh": 34,
+          "mat": 76,
+          "env": 82
+        },
+        {
+          "name": "Nessy Bianca",
+          "gra": 32,
+          "com": 30,
+          "lug": 56,
+          "insh": 34,
+          "mat": 58,
+          "env": 86
+        },
+        {
+          "name": "Vallencia Julie",
+          "gra": 48,
+          "com": 32,
+          "lug": 50,
+          "insh": 34,
+          "mat": 73,
+          "env": 86
+        },
+        {
+          "name": "Winnie Adhiambo",
+          "gra": 40,
+          "com": 18,
+          "lug": 30,
+          "insh": 22,
+          "mat": 34,
+          "env": 60
+        },
+        {
+          "name": "William Baraka",
+          "gra": 60,
+          "com": 36,
+          "lug": 56,
+          "insh": 34,
+          "mat": 94,
+          "env": 98
+        },
+        {
+          "name": "Zaitune Brandy",
+          "gra": 16,
+          "com": 4,
+          "lug": 12,
+          "insh": 6,
+          "mat": 22,
+          "env": 36
+        },
+        {
+          "name": "Sylvester Onyango",
+          "gra": 18,
+          "com": 16,
+          "lug": 16,
+          "insh": 14,
+          "mat": 37,
+          "env": 44
+        }
+      ]
+    },
+    {
+      "grade": "Grade 3",
+      "stream": "Orange",
+      "learners": [
+        {
+          "name": "Avril Kasichana",
+          "gra": 46,
+          "com": 36,
+          "lug": 44,
+          "insh": 40,
+          "mat": 79
+        },
+        {
+          "name": "Abraham Melcheo",
+          "gra": 12,
+          "com": 8,
+          "lug": 14,
+          "insh": 6,
+          "mat": 16
+        },
+        {
+          "name": "Adrian Javance",
+          "gra": 48,
+          "com": 24,
+          "lug": 34,
+          "insh": 32,
+          "mat": 73
+        },
+        {
+          "name": "Anjel Sao",
+          "gra": 50,
+          "com": 36,
+          "lug": 40,
+          "insh": 36,
+          "mat": 82
+        },
+        {
+          "name": "Arshly Tishdel",
+          "gra": 46,
+          "com": 22,
+          "lug": 38,
+          "insh": 34,
+          "mat": 65
+        },
+        {
+          "name": "Carvins Marshal",
+          "gra": 46,
+          "com": 26,
+          "lug": 30,
+          "insh": 32,
+          "mat": 67
+        },
+        {
+          "name": "Cathrine Adhiambo",
+          "gra": 42,
+          "com": 22,
+          "lug": 36,
+          "insh": 34,
+          "mat": 82
+        },
+        {
+          "name": "Costa Shedric",
+          "gra": 28,
+          "com": 22,
+          "lug": 18,
+          "insh": 30,
+          "mat": 34
+        },
+        {
+          "name": "Caple Joseph",
+          "gra": 36,
+          "com": 14,
+          "lug": 18,
+          "insh": 14,
+          "mat": 61
+        },
+        {
+          "name": "Cynthia Imkloh",
+          "gra": 16,
+          "com": 8,
+          "lug": 24,
+          "insh": 20,
+          "mat": 49
+        },
+        {
+          "name": "David Benayun",
+          "gra": 52,
+          "com": 40,
+          "lug": 50,
+          "insh": 40,
+          "mat": 73
+        },
+        {
+          "name": "Denisel Odhiambo",
+          "gra": 42,
+          "com": 22,
+          "lug": 26,
+          "insh": 26,
+          "mat": 43
+        },
+        {
+          "name": "Dilan Okwaro",
+          "gra": 18,
+          "com": 18,
+          "lug": 32,
+          "insh": 26,
+          "mat": 40
+        },
+        {
+          "name": "Didan Washington",
+          "gra": 30,
+          "com": 23,
+          "lug": 30,
+          "insh": 28,
+          "mat": 67
+        },
+        {
+          "name": "Elizabeth Akinyi",
+          "gra": 50,
+          "com": 40,
+          "lug": 44,
+          "insh": 40,
+          "mat": 91
+        },
+        {
+          "name": "Elizabeth Achiamho",
+          "gra": 50,
+          "com": 12,
+          "lug": 36,
+          "insh": 34,
+          "mat": 79
+        },
+        {
+          "name": "Eric Donalson",
+          "gra": 18,
+          "com": 10,
+          "lug": 20,
+          "insh": 12,
+          "mat": 37
+        },
+        {
+          "name": "Esther Becky",
+          "gra": 46,
+          "com": 24,
+          "lug": 44,
+          "insh": 20,
+          "mat": 85
+        },
+        {
+          "name": "Fredric Wesonga",
+          "gra": 32,
+          "com": 8,
+          "lug": 28,
+          "insh": 28,
+          "mat": 58
+        },
+        {
+          "name": "Faith Awinja",
+          "gra": 44,
+          "com": 34,
+          "lug": 20,
+          "insh": 38,
+          "mat": 64
+        },
+        {
+          "name": "Gavin Blea",
+          "gra": 46,
+          "com": 28,
+          "lug": 36,
+          "insh": 38,
+          "mat": 88
+        },
+        {
+          "name": "Grifton Adrian",
+          "gra": 34,
+          "com": 14,
+          "lug": 42,
+          "insh": 36,
+          "mat": 70
+        },
+        {
+          "name": "Grivins Otieno",
+          "gra": 20,
+          "com": 24,
+          "lug": 2,
+          "insh": 6,
+          "mat": 22
+        },
+        {
+          "name": "Hope Arshly",
+          "gra": 50,
+          "com": 36,
+          "lug": 48,
+          "insh": 34,
+          "mat": 88
+        },
+        {
+          "name": "Hunnington Lawrence",
+          "gra": 46,
+          "com": 38,
+          "lug": 46,
+          "insh": 30,
+          "mat": 64
+        },
+        {
+          "name": "Jane Blessing",
+          "gra": 34,
+          "com": 16,
+          "lug": 28,
+          "insh": 18,
+          "mat": 49
+        },
+        {
+          "name": "James Treva",
+          "gra": 34,
+          "com": 12,
+          "lug": 12,
+          "insh": 10,
+          "mat": 28
+        },
+        {
+          "name": "Jeremy Okoth",
+          "gra": 8,
+          "com": 4,
+          "lug": 2,
+          "insh": 8,
+          "mat": 16
+        },
+        {
+          "name": "John Emmanuel",
+          "gra": 38,
+          "com": 20,
+          "lug": 22,
+          "insh": 28,
+          "mat": 73
+        },
+        {
+          "name": "Joshua Odhiambo",
+          "gra": 40,
+          "com": 26,
+          "lug": 40,
+          "insh": 38,
+          "mat": 55
+        },
+        {
+          "name": "Jovin Kelly",
+          "gra": 48,
+          "com": 36,
+          "lug": 42,
+          "insh": 30,
+          "mat": 70
+        },
+        {
+          "name": "Joyvin Akinyi",
+          "gra": 44,
+          "com": 32,
+          "lug": 46,
+          "insh": 36,
+          "mat": 76
+        },
+        {
+          "name": "Jane Gloria",
+          "gra": 20,
+          "com": 10,
+          "lug": 20,
+          "insh": 24,
+          "mat": 58
+        },
+        {
+          "name": "Ketty Winslate",
+          "gra": 66,
+          "com": 30,
+          "lug": 40,
+          "insh": 32,
+          "mat": 91
+        },
+        {
+          "name": "Kevin Ochieng",
+          "gra": 8,
+          "com": 14,
+          "lug": 12,
+          "insh": 20,
+          "mat": 34
+        },
+        {
+          "name": "Kimberly Shama",
+          "gra": 28,
+          "com": 16,
+          "lug": 26,
+          "insh": 32,
+          "mat": 76
+        },
+        {
+          "name": "Keila Jones",
+          "gra": 50,
+          "com": 40,
+          "lug": 38,
+          "insh": 38,
+          "mat": 100
+        },
+        {
+          "name": "Lexi Gweth",
+          "gra": 34,
+          "com": 22,
+          "lug": 32,
+          "insh": 30,
+          "mat": 70
+        },
+        {
+          "name": "Lyn Precious",
+          "gra": 52,
+          "com": 36,
+          "lug": 48,
+          "insh": 34,
+          "mat": 82
+        },
+        {
+          "name": "Madison Halong",
+          "gra": 20,
+          "com": 22,
+          "lug": 10,
+          "insh": 20,
+          "mat": 34
+        },
+        {
+          "name": "Mark Riziki",
+          "gra": 36,
+          "com": 32,
+          "lug": 26,
+          "insh": 38,
+          "mat": 58
+        },
+        {
+          "name": "Mary Ann Achieng",
+          "gra": 20,
+          "com": 16,
+          "lug": 12,
+          "insh": 28,
+          "mat": 37
+        },
+        {
+          "name": "Maxwel Warren",
+          "gra": 38,
+          "com": 24,
+          "lug": 30,
+          "insh": 36,
+          "mat": 40
+        },
+        {
+          "name": "Mirriam Khanze",
+          "gra": 52,
+          "com": 40,
+          "lug": 50,
+          "insh": 40,
+          "mat": 88
+        },
+        {
+          "name": "Mitchy Odhiambo",
+          "gra": 30,
+          "com": 16,
+          "lug": 24,
+          "insh": 22,
+          "mat": 34
+        },
+        {
+          "name": "Nadia Blessing",
+          "gra": 44,
+          "com": 30,
+          "lug": 32,
+          "insh": 30,
+          "mat": 61
+        },
+        {
+          "name": "Najim Alamin",
+          "gra": 12,
+          "com": 12,
+          "lug": 8,
+          "insh": 12,
+          "mat": 4
+        },
+        {
+          "name": "Nancy Mboga",
+          "gra": 40,
+          "com": 34,
+          "lug": 28,
+          "insh": 30,
+          "mat": 64
+        },
+        {
+          "name": "Nicolete Venessa",
+          "gra": 42,
+          "com": 38,
+          "lug": 50,
+          "insh": 38,
+          "mat": 82
+        },
+        {
+          "name": "Penina Noah",
+          "gra": 40,
+          "com": 30,
+          "lug": 36,
+          "insh": 32,
+          "mat": 61
+        },
+        {
+          "name": "Gavin Trevor H",
+          "gra": 8,
+          "com": 36
+        },
+        {
+          "name": "Precious Tamaro",
+          "gra": 46,
+          "com": 14,
+          "lug": 26,
+          "insh": 34,
+          "mat": 82
+        },
+        {
+          "name": "Rhyan Riaz",
+          "gra": 44,
+          "com": 28,
+          "lug": 46,
+          "insh": 38,
+          "mat": 79
+        },
+        {
+          "name": "Ridna Adhiambo",
+          "gra": 42,
+          "com": 24,
+          "lug": 36,
+          "insh": 38,
+          "mat": 85
+        },
+        {
+          "name": "Rina Ayiera",
+          "gra": 36,
+          "com": 20,
+          "lug": 26,
+          "insh": 20,
+          "mat": 70
+        },
+        {
+          "name": "Rose Akinyi",
+          "gra": 4,
+          "com": 4,
+          "lug": 0,
+          "insh": 8,
+          "mat": 10
+        },
+        {
+          "name": "Sabastrian Luke",
+          "gra": 42,
+          "com": 34,
+          "lug": 46,
+          "insh": 32,
+          "mat": 79
+        },
+        {
+          "name": "Sandra phemia",
+          "gra": 34,
+          "com": 4,
+          "lug": 12,
+          "insh": 4,
+          "mat": 43
+        },
+        {
+          "name": "Shaniz Jenipher",
+          "gra": 48,
+          "com": 30,
+          "lug": 36,
+          "insh": 36,
+          "mat": 61
+        },
+        {
+          "name": "Shanton odhiambo",
+          "gra": 14,
+          "com": 0,
+          "lug": 10,
+          "insh": 4,
+          "mat": 10
+        },
+        {
+          "name": "Sharon Whitney",
+          "gra": 42,
+          "com": 28,
+          "lug": 24,
+          "insh": 32,
+          "mat": 46
+        },
+        {
+          "name": "Silvester Rashford",
+          "gra": 20,
+          "com": 16,
+          "lug": 34,
+          "insh": 26,
+          "mat": 55
+        },
+        {
+          "name": "Shadrac Ngambwa",
+          "gra": 36,
+          "com": 20,
+          "lug": 34,
+          "insh": 32,
+          "mat": 73
+        },
+        {
+          "name": "Stephany Donald",
+          "gra": 26,
+          "com": 16,
+          "lug": 16,
+          "insh": 16,
+          "mat": 22
+        },
+        {
+          "name": "Terry Awino",
+          "gra": 42,
+          "com": 28,
+          "lug": 36,
+          "insh": 30,
+          "mat": 67
+        },
+        {
+          "name": "Torrence Francis",
+          "gra": 12,
+          "com": 10,
+          "lug": 4,
+          "insh": 4,
+          "mat": 13
+        },
+        {
+          "name": "Valentine Nahwaine",
+          "gra": 18,
+          "com": 8,
+          "lug": 8,
+          "insh": 2,
+          "mat": 16
+        },
+        {
+          "name": "Vena Adhiambo",
+          "gra": 48,
+          "com": 40,
+          "lug": 36,
+          "insh": 40,
+          "mat": 73
+        },
+        {
+          "name": "Veron precious",
+          "gra": 48,
+          "com": 32,
+          "lug": 48,
+          "insh": 34,
+          "mat": 88
+        },
+        {
+          "name": "Warren Gilbert",
+          "gra": 52,
+          "com": 38,
+          "lug": 46,
+          "insh": 36,
+          "mat": 82
+        },
+        {
+          "name": "Wendy Ariana",
+          "gra": 32,
+          "com": 12,
+          "lug": 12,
+          "insh": 28,
+          "mat": 64
+        },
+        {
+          "name": "Wisdom patience",
+          "gra": 46,
+          "com": 36,
+          "lug": 26,
+          "insh": 34,
+          "mat": 67
+        },
+        {
+          "name": "Gavin Irera",
+          "gra": 42,
+          "com": 36,
+          "lug": 46,
+          "insh": 30,
+          "mat": 70
+        },
+        {
+          "name": "Malcom Lincolin",
+          "gra": 42,
+          "com": 34,
+          "lug": 42,
+          "insh": 32,
+          "mat": 40
+        },
+        {
+          "name": "Rolex Daele",
+          "gra": 14,
+          "com": 4,
+          "lug": 2,
+          "insh": 8,
+          "mat": 40
+        },
+        {
+          "name": "Wyne Francis",
+          "gra": 10,
+          "com": 18,
+          "lug": 8,
+          "insh": 14,
+          "mat": 25
+        },
+        {
+          "name": "Kate Joseph",
+          "gra": 36,
+          "com": 17,
+          "lug": 34,
+          "insh": 14,
+          "mat": 40
+        }
+      ]
+    }
+  ]
+}

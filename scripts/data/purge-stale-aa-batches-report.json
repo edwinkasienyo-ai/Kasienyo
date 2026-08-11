@@ -1,0 +1,93 @@
+{
+  "at": "2026-08-07T18:22:10.776Z",
+  "apply": true,
+  "joel": {
+    "kept": [
+      {
+        "id": 32,
+        "batch_number": "042-CS-001-26-27-02-B-HS-G9",
+        "status": "inactive"
+      },
+      {
+        "id": 56,
+        "batch_number": "042-CS-001-26-27-02-C-ET-SEL",
+        "status": "inactive"
+      },
+      {
+        "id": 57,
+        "batch_number": "042-CS-001-26-27-01-A-ET-ALL",
+        "status": "inactive"
+      },
+      {
+        "id": 84,
+        "batch_number": "042-CS-001-26-27-02-A-MT-ALL",
+        "status": "inactive"
+      }
+    ],
+    "deleted": [],
+    "renumbered": []
+  },
+  "wanyama": {
+    "kept": [
+      {
+        "id": 58,
+        "batch_number": "043-CS-001-26-27-02-A-ET-G789",
+        "status": "inactive"
+      }
+    ],
+    "deleted": [
+      {
+        "id": 95,
+        "batch_number": "26-27-01-ET-ALL-001"
+      },
+      {
+        "id": 96,
+        "batch_number": "26-27-02-HS-9-001"
+      },
+      {
+        "id": 97,
+        "batch_number": "26-27-02-MT-ALL-001"
+      },
+      {
+        "id": 98,
+        "batch_number": "26-27-02-ET-SEL-001"
+      },
+      {
+        "id": 99,
+        "batch_number": "26-27-02-ET-ALL-001"
+      }
+    ],
+    "renumbered": []
+  },
+  "verify": {
+    "joel": [
+      {
+        "id": 32,
+        "batch_number": "042-CS-001-26-27-02-B-HS-G9",
+        "status": "inactive"
+      },
+      {
+        "id": 56,
+        "batch_number": "042-CS-001-26-27-02-C-ET-SEL",
+        "status": "inactive"
+      },
+      {
+        "id": 57,
+        "batch_number": "042-CS-001-26-27-01-A-ET-ALL",
+        "status": "inactive"
+      },
+      {
+        "id": 84,
+        "batch_number": "042-CS-001-26-27-02-A-MT-ALL",
+        "status": "inactive"
+      }
+    ],
+    "wanyama": [
+      {
+        "id": 58,
+        "batch_number": "043-CS-001-26-27-02-A-ET-G789",
+        "status": "inactive"
+      }
+    ]
+  }
+}

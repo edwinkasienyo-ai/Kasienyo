@@ -1,0 +1,6 @@
+Archived 2026-08-02.
+Not served by express.static and not imported by runtime code.
+Intentional June 2026 design bundle (rev279) for Claude/dashboard redesign reference.
+Superseded by public/ for all live frontend work.
+See reports/STRUCTURAL-INVENTORY-REPORT.txt and original README in this folder.
+Safe to delete after 2026-11-02 (3 months of stable operation on the split app).

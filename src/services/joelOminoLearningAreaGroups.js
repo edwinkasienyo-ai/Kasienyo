@@ -142,6 +142,7 @@ function collectGroupMarkAliases(group) {
 const _laMismatchWarned = new Set();
 
 function warnUnmatchedLa(group, subjectMarks, grade) {
+  if (process.env.MERIT_LA_DEBUG !== "1") return;
   if (process.env.NODE_ENV === "production") return;
   const marks = subjectMarks || {};
   const hasAnyMark = Object.values(marks).some((v) => readMarkVal(v) != null);
@@ -153,7 +154,7 @@ function warnUnmatchedLa(group, subjectMarks, grade) {
   if (_laMismatchWarned.has(warnKey)) return;
   _laMismatchWarned.add(warnKey);
   const markKeys = Object.keys(marks).filter((k) => readMarkVal(marks[k]) != null);
-  console.warn(
+  console.debug(
     `[merit-la] Grade ${grade}: no mark match for "${group?.parentLa}" (group ${group?.key}). ` +
     `Mark keys present: ${markKeys.slice(0, 8).join(", ")}${markKeys.length > 8 ? "…" : ""}`
   );
@@ -271,10 +272,10 @@ const GRADE_7_9_GROUPS = [
     ]
   },
   { key: "mathematics", label: "MAT", parentLa: "Mathematics", single: true, subjects: ["Mathematics"] },
-  { key: "integrated_science", label: "INTS", parentLa: "Integrated Science", single: true, subjects: ["Integrated Science"] },
+  { key: "integrated_science", label: "INTS", parentLa: "Integrated Science", single: true, subjects: ["Integrated Science", "Integrated Science Paper 1", "Integrated Science Paper 2"] },
   { key: "agriculture", label: "AGRIC", parentLa: "Agriculture and Nutrition", single: true, subjects: ["Agriculture and Nutrition", "Agriculture & Nutrition", "Agriculture"] },
   { key: "social_studies", label: "SST", parentLa: "Social Studies", single: true, subjects: ["Social Studies"] },
-  { key: "re", label: "CRE", parentLa: "Religious Education", single: true, subjects: ["Religious Education", "CRE", "Religious Education Activities", "RE"] },
+  { key: "re", label: "CRE", parentLa: "Religious Education", single: true, subjects: ["Religious Education", "CRE", "Religious Education Activities", "Christian Religious Education Activities", "RE"] },
   { key: "creative_arts", label: "CA", parentLa: "Creative Arts and Sports", single: true, subjects: ["Creative Arts and Sports", "Creative Arts", "Sports & PE"] },
   { key: "pre_technical", label: "PT", parentLa: "Pre-Technical Studies", single: true, subjects: ["Pre-Technical Studies", "Pre-Technical Studies 2"] }
 ];
@@ -524,11 +525,11 @@ function sanitizeJoelSubjectMarks(subjectMarks, grade) {
   const n = gradeNum(grade);
   if (n >= 7) {
     const engParent = firstMark(out, ["English", "English/KSL", "English Literature"]);
-    const grm = firstMark(out, ["English Grammar"]);
-    const comp = firstMark(out, ["English Composition"]);
+    const grm = firstDirectMark(out, ["English Grammar", "GRM"]);
+    const comp = firstDirectMark(out, ["English Composition", "COMP"]);
     const kisParent = firstMark(out, ["Kiswahili", "Kiswahili/KSL", "Kiswahili Jumla"]);
-    const lug = firstMark(out, ["Kiswahili Lugha"]);
-    const ins = firstMark(out, ["Kiswahili Insha"]);
+    const lug = firstDirectMark(out, ["Kiswahili Lugha", "LUG"]);
+    const ins = firstDirectMark(out, ["Kiswahili Insha", "INS"]);
     if (typeof engParent === "number" && grm == null && comp == null) {
       out["English Literature"] = engParent;
     }
@@ -538,9 +539,9 @@ function sanitizeJoelSubjectMarks(subjectMarks, grade) {
     ["English", "English/KSL"].forEach((k) => { delete out[k]; });
     ["Kiswahili", "Kiswahili/KSL"].forEach((k) => { delete out[k]; });
     const grm2 = firstDirectMark(out, ["English Grammar", "GRM"]);
-    const comp2 = firstMark(out, ["English Composition"]);
+    const comp2 = firstDirectMark(out, ["English Composition", "COMP"]);
     const lug2 = firstDirectMark(out, ["Kiswahili Lugha", "LUG"]);
-    const ins2 = firstMark(out, ["Kiswahili Insha"]);
+    const ins2 = firstDirectMark(out, ["Kiswahili Insha", "INS"]);
     if (hasNumericComponentPart(grm2) || hasNumericComponentPart(comp2)) {
       delete out["English Literature"];
     }

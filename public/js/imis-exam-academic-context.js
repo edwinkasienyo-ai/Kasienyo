@@ -7,7 +7,7 @@
   const STORAGE_KEY_BY_INST = "imis_exam_academic_context_by_inst";
   const PERSIST_FIELDS = ["academic_year", "term", "week", "day", "week_anchor_monday", "week_anchor_number", "grade", "stream", "learning_area", "department", "assessment_session", "assessment_type", "term_manual", "calendar_applied", "period_mode", "month_day", "calendar_month"];
   const BOOL_PERSIST_FIELDS = new Set(["term_manual", "calendar_applied"]);
-  const MANUAL_CONTEXT_SOURCES = new Set(["apply", "header-apply", "save", "reset"]);
+  const MANUAL_CONTEXT_SOURCES = new Set(["apply", "header-apply", "save", "reset", "calendar-save"]);
   const CORE_GROUP = "Core";
   const AUTO_CAL_TITLE = "Auto-updated every Monday / daily";
   const DEFAULT_TERMS = ["Term One", "Term Two", "Term Three"];
@@ -1152,6 +1152,13 @@
       calendar_applied: true
     };
     setContext({ ...manual, ...buildApplyCalendarPatch(manual) }, true);
+    sessionStorage.setItem('imis_calendar_saved', '1');
+    sessionStorage.setItem('imis_calendar_saved_at', new Date().toISOString());
+    if (typeof global.imisNotify === 'function') global.imisNotify('Saved successfully', 'success');
+    window.dispatchEvent(new CustomEvent('imis-calendar-saved', { detail: manual }));
+    if (window.IMIS_NATIONAL_FILTERS?.syncFromCalendarContext) {
+      window.IMIS_NATIONAL_FILTERS.syncFromCalendarContext();
+    }
     publishContextChanged("header-apply");
     syncHeaderSelectsFromContext();
   }

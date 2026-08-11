@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script>/*IMIS*/var global=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined"?window:self;try{global.global=global}catch(_){if(typeof window!=="undefined")window.global=window}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Professional Documents &amp; Resources — THE-IMIS</title>
+    <meta name="description" content="Browse schemes of work, lesson plans, exam papers and revision notes — no login required." />
+    <link rel="icon" type="image/jpeg" href="/uploads/index-hero.jpg?v=20260502" />
+    <script src="/imis-browser-polyfill.js?v=3"></script>
+    <script src="/imis-frontend-guard.js?v=3"></script>
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: "Segoe UI", system-ui, sans-serif;
+        background: #001a33 url("/images/institution-bg.jpg") center / cover fixed;
+        color: #0f172a;
+        min-height: 100dvh;
+        overflow-x: hidden;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 18, 36, 0.78);
+        pointer-events: none;
+        z-index: 0;
+      }
+      .resources-page { position: relative; z-index: 1; min-height: 100dvh; display: flex; flex-direction: column; }
+      .resources-header {
+        padding: 10px 16px 6px;
+        text-align: center;
+        color: #fde68a;
+        flex-shrink: 0;
+      }
+      .resources-header h1 { margin: 0 0 4px; font-size: 1.25rem; color: #fff; }
+      .resources-header p { margin: 0; font-size: 0.78rem; opacity: 0.9; }
+      .resources-back {
+        display: inline-block;
+        margin-top: 6px;
+        color: #C9A227;
+        font-weight: 700;
+        text-decoration: none;
+        font-size: 0.78rem;
+      }
+      .resources-back:hover { color: #fde68a; }
+      .resources-layout {
+        flex: 1;
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        gap: 10px;
+        max-width: 1200px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 0 12px 8px;
+        min-height: 0;
+      }
+      .resources-sidebar,
+      .resources-main {
+        background: rgba(255, 255, 255, 0.97);
+        border-radius: 12px;
+        border: 1px solid rgba(201, 162, 39, 0.3);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      }
+      .resources-sidebar {
+        padding: 10px;
+        align-self: start;
+        position: sticky;
+        top: 8px;
+        max-height: calc(100dvh - 120px);
+        overflow-y: auto;
+      }
+      .resources-sidebar h2 {
+        margin: 0 0 8px;
+        font-size: 0.82rem;
+        color: #001a33;
+        border-bottom: 2px solid #C9A227;
+        padding-bottom: 4px;
+      }
+      .filter-field { margin-bottom: 8px; }
+      .filter-field label {
+        display: block;
+        font-size: 0.65rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: #64748b;
+        margin-bottom: 2px;
+      }
+      .filter-field select,
+      .filter-field input {
+        width: 100%;
+        padding: 5px 6px;
+        border: 1px solid #cbd5e1;
+        border-radius: 5px;
+        font-size: 0.8rem;
+      }
+      .btn-primary {
+        width: 100%;
+        padding: 7px;
+        border: none;
+        border-radius: 6px;
+        font-weight: 800;
+        font-size: 0.82rem;
+        cursor: pointer;
+        background: linear-gradient(180deg, #d4b44a, #C9A227);
+        color: #1e293b;
+        margin-top: 2px;
+      }
+      .btn-primary:hover { filter: brightness(1.05); }
+      .btn-secondary {
+        width: 100%;
+        padding: 6px;
+        margin-top: 4px;
+        border: 1px solid #cbd5e1;
+        border-radius: 5px;
+        background: #f8fafc;
+        cursor: pointer;
+        font-size: 0.78rem;
+      }
+      .resources-main { padding: 10px 14px; min-height: 0; overflow-y: auto; max-height: calc(100dvh - 120px); }
+      .resources-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        margin-bottom: 10px;
+      }
+      .resources-toolbar input[type="search"] {
+        flex: 1;
+        min-width: 160px;
+        padding: 6px 10px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        font-size: 0.82rem;
+      }
+      .resources-count { font-size: 0.78rem; color: #64748b; }
+      .resources-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 10px;
+      }
+      .resource-card {
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 10px;
+        background: #fff;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .resource-card__type {
+        font-size: 0.68rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        color: #92710d;
+        letter-spacing: 0.04em;
+      }
+      .resource-card__title {
+        margin: 0;
+        font-size: 0.95rem;
+        color: #001a33;
+        line-height: 1.3;
+      }
+      .resource-card__meta {
+        font-size: 0.78rem;
+        color: #64748b;
+        line-height: 1.4;
+      }
+      .resource-card__download {
+        margin-top: auto;
+        display: inline-block;
+        text-align: center;
+        padding: 8px 12px;
+        border-radius: 6px;
+        background: #C9A227;
+        color: #1e293b;
+        font-weight: 700;
+        font-size: 0.82rem;
+        text-decoration: none;
+      }
+      .resource-card__download:hover { background: #d4b44a; }
+      .resources-empty,
+      .resources-error,
+      .resources-loading {
+        text-align: center;
+        padding: 24px 12px;
+        color: #64748b;
+        font-size: 0.85rem;
+      }
+      .resources-pagination {
+        display: flex;
+        justify-content: center;
+        gap: 6px;
+        margin-top: 10px;
+        flex-wrap: wrap;
+      }
+      .resources-footer {
+        flex-shrink: 0;
+        text-align: center;
+        padding: 6px 12px 10px;
+        font-size: 0.65rem;
+        color: rgba(253, 230, 138, 0.85);
+        line-height: 1.4;
+      }
+      .resources-footer a { color: #fde68a; }
+      .resources-footer__sep { margin: 0 5px; opacity: 0.6; }
+      .page-btn {
+        padding: 8px 14px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        background: #fff;
+        cursor: pointer;
+        font-size: 0.85rem;
+      }
+      .page-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+      .page-btn.is-active {
+        background: #C9A227;
+        border-color: #a8861f;
+        font-weight: 700;
+      }
+      @media (max-width: 768px) {
+        .resources-layout { grid-template-columns: 1fr; }
+        .resources-sidebar { position: static; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="resources-page">
+      <header class="resources-header">
+        <h1>Generate Professional Documents, Exam Papers &amp; Teacher Notes</h1>
+        <p>Public resource library — browse and download approved materials.</p>
+        <a class="resources-back" href="/index.html">← Back to Login</a>
+      </header>
+
+      <div class="resources-layout">
+        <aside class="resources-sidebar" aria-label="Filters">
+          <h2>Filter Resources</h2>
+          <form id="resourceFilters">
+            <div class="filter-field">
+              <label for="filterResourceType">Resource Type</label>
+              <select id="filterResourceType" name="resource_type">
+                <option value="">All types</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label for="filterGrade">Grade</label>
+              <select id="filterGrade" name="grade"><option value="">All grades</option></select>
+            </div>
+            <div class="filter-field">
+              <label for="filterLearningArea">Learning Area</label>
+              <select id="filterLearningArea" name="learning_area"><option value="">All areas</option></select>
+            </div>
+            <div class="filter-field">
+              <label for="filterTerm">Term</label>
+              <select id="filterTerm" name="term"><option value="">All terms</option></select>
+            </div>
+            <div class="filter-field">
+              <label for="filterAcademicYear">Academic Year</label>
+              <select id="filterAcademicYear" name="academic_year"><option value="">All years</option></select>
+            </div>
+            <div class="filter-field" id="subtypeWrap">
+              <label for="filterDocumentSubtype">Document Subtype</label>
+              <select id="filterDocumentSubtype" name="document_subtype"><option value="">All subtypes</option></select>
+            </div>
+            <div class="filter-field">
+              <label for="filterStrand">Strand</label>
+              <select id="filterStrand" name="strand"><option value="">All strands</option></select>
+            </div>
+            <div class="filter-field">
+              <label for="filterSubStrand">Sub-strand</label>
+              <select id="filterSubStrand" name="sub_strand"><option value="">All sub-strands</option></select>
+            </div>
+            <button type="submit" class="btn-primary">Apply Filters</button>
+            <button type="button" class="btn-secondary" id="clearFilters">Clear Filters</button>
+          </form>
+        </aside>
+
+        <main class="resources-main">
+          <div class="resources-toolbar">
+            <input type="search" id="searchQuery" placeholder="Search title or description…" aria-label="Search resources" />
+            <span class="resources-count" id="resultsCount"></span>
+          </div>
+          <div id="resourcesStatus" class="resources-loading">Loading resources…</div>
+          <div id="resourcesGrid" class="resources-grid" hidden></div>
+          <nav id="resourcesPagination" class="resources-pagination" aria-label="Pagination" hidden></nav>
+        </main>
+      </div>
+
+      <p class="resources-footer">
+        Powered by <strong>THE IMIS ENTERPRISE LIMITED</strong>
+        <span class="resources-footer__sep" aria-hidden="true">·</span>
+        <span>0725757767</span>
+        <span class="resources-footer__sep" aria-hidden="true">·</span>
+        <a href="mailto:support@theimis.com">support@theimis.com</a>
+        <span class="resources-footer__sep" aria-hidden="true">·</span>
+        <span>&copy; 2017 THE-IMIS. All Rights Reserved.</span>
+      </p>
+    </div>
+
+    <script>
+      (function () {
+        const TYPE_LABELS = {
+          scheme_of_work: "Scheme of Work",
+          lesson_plan: "Lesson Plan",
+          lesson_notes: "Teacher Notes",
+          record_of_work: "Record of Work",
+          exam_paper: "Exam Paper",
+          revision_notes: "Revision Notes",
+          assessment_tool: "Assessment Tool",
+          other: "Other"
+        };
+
+        const FALLBACK_TYPE_GROUPS = [
+          { label: "Professional Documents", types: ["scheme_of_work", "lesson_plan", "record_of_work", "assessment_tool"] },
+          { label: "Exam Papers", types: ["exam_paper"] },
+          { label: "Teacher Notes", types: ["lesson_notes", "revision_notes"] },
+          { label: "Other", types: ["other"] }
+        ];
+
+        const SUBTYPE_TYPES = new Set(["exam_paper", "assessment_tool", "lesson_plan"]);
+
+        let currentPage = 1;
+        let totalPages = 1;
+        let filterOptions = {};
+
+        function el(id) { return document.getElementById(id); }
+
+        function populateResourceTypeSelect(groups, labels) {
+          const select = el("filterResourceType");
+          if (!select) return;
+          const current = select.value;
+          select.innerHTML = '<option value="">All types</option>';
+          const labelMap = { ...TYPE_LABELS, ...(labels || {}) };
+          (groups || FALLBACK_TYPE_GROUPS).forEach((group) => {
+            const optgroup = document.createElement("optgroup");
+            optgroup.label = group.label;
+            (group.types || []).forEach((typeKey) => {
+              const opt = document.createElement("option");
+              opt.value = typeKey;
+              opt.textContent = labelMap[typeKey] || typeKey;
+              optgroup.appendChild(opt);
+            });
+            if (optgroup.children.length) select.appendChild(optgroup);
+          });
+          if (current && [...select.options].some((o) => o.value === current)) {
+            select.value = current;
+          }
+        }
+
+        function populateSelect(selectId, values, allLabel) {
+          const select = el(selectId);
+          if (!select) return;
+          const current = select.value;
+          select.innerHTML = `<option value="">${allLabel}</option>`;
+          (values || []).forEach((v) => {
+            const opt = document.createElement("option");
+            opt.value = v;
+            opt.textContent = v;
+            select.appendChild(opt);
+          });
+          if (current && [...select.options].some((o) => o.value === current)) {
+            select.value = current;
+          }
+        }
+
+        function toggleSubtypeField() {
+          const type = el("filterResourceType")?.value || "";
+          const wrap = el("subtypeWrap");
+          if (wrap) wrap.hidden = !SUBTYPE_TYPES.has(type);
+        }
+
+        async function loadFilters() {
+          const res = await fetch("/api/public/resource-library/filters");
+          if (!res.ok) throw new Error("Could not load filters.");
+          const data = await res.json();
+          filterOptions = data.filters || {};
+          const groups = data.resource_type_groups?.length
+            ? data.resource_type_groups
+            : FALLBACK_TYPE_GROUPS;
+          populateResourceTypeSelect(groups, data.resource_type_labels);
+          populateSelect("filterGrade", filterOptions.grade, "All grades");
+          populateSelect("filterLearningArea", filterOptions.learning_area, "All areas");
+          populateSelect("filterTerm", filterOptions.term, "All terms");
+          populateSelect("filterAcademicYear", filterOptions.academic_year, "All years");
+          populateSelect("filterDocumentSubtype", filterOptions.document_subtype, "All subtypes");
+          populateSelect("filterStrand", filterOptions.strand, "All strands");
+          populateSelect("filterSubStrand", filterOptions.sub_strand, "All sub-strands");
+          toggleSubtypeField();
+        }
+
+        function buildQuery(page) {
+          const params = new URLSearchParams();
+          params.set("page", String(page));
+          params.set("limit", "12");
+          const form = el("resourceFilters");
+          if (form) {
+            new FormData(form).forEach((val, key) => {
+              if (String(val).trim()) params.set(key, val);
+            });
+          }
+          const q = el("searchQuery")?.value?.trim();
+          if (q) params.set("q", q);
+          return params.toString();
+        }
+
+        function renderCard(row) {
+          const typeLabel = TYPE_LABELS[row.resource_type] || row.resource_type || "Resource";
+          const meta = [
+            row.grade,
+            row.learning_area,
+            row.term,
+            row.academic_year
+          ].filter(Boolean).join(" · ");
+          return `
+            <article class="resource-card">
+              <span class="resource-card__type">${typeLabel}${row.document_subtype ? " — " + row.document_subtype : ""}</span>
+              <h3 class="resource-card__title">${escapeHtml(row.title || "Untitled")}</h3>
+              <p class="resource-card__meta">${escapeHtml(meta || "General")}${row.download_count ? `<br>${row.download_count} download(s)` : ""}</p>
+              <a class="resource-card__download" href="/api/public/resource-library/${row.id}/download" download>Download</a>
+            </article>`;
+        }
+
+        function escapeHtml(s) {
+          return String(s || "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+        }
+
+        function renderPagination(page, pages) {
+          const nav = el("resourcesPagination");
+          if (!nav) return;
+          if (pages <= 1) {
+            nav.hidden = true;
+            return;
+          }
+          nav.hidden = false;
+          nav.innerHTML = "";
+          const prev = document.createElement("button");
+          prev.className = "page-btn";
+          prev.textContent = "← Previous";
+          prev.disabled = page <= 1;
+          prev.addEventListener("click", () => loadResources(page - 1));
+          nav.appendChild(prev);
+
+          const info = document.createElement("span");
+          info.className = "resources-count";
+          info.textContent = `Page ${page} of ${pages}`;
+          nav.appendChild(info);
+
+          const next = document.createElement("button");
+          next.className = "page-btn";
+          next.textContent = "Next →";
+          next.disabled = page >= pages;
+          next.addEventListener("click", () => loadResources(page + 1));
+          nav.appendChild(next);
+        }
+
+        async function loadResources(page) {
+          currentPage = page || 1;
+          const status = el("resourcesStatus");
+          const grid = el("resourcesGrid");
+          const countEl = el("resultsCount");
+          if (status) {
+            status.hidden = false;
+            status.className = "resources-loading";
+            status.textContent = "Loading resources…";
+          }
+          if (grid) grid.hidden = true;
+
+          try {
+            const res = await fetch(`/api/public/resource-library?${buildQuery(currentPage)}`);
+            if (!res.ok) throw new Error("Could not load resources.");
+            const data = await res.json();
+            const rows = data.rows || [];
+            totalPages = data.pagination?.pages || 1;
+
+            if (countEl) {
+              countEl.textContent = `${data.pagination?.total || 0} resource(s) found`;
+            }
+
+            if (!rows.length) {
+              if (status) {
+                status.className = "resources-empty";
+                status.textContent = "No approved resources match your filters yet.";
+              }
+              if (grid) { grid.innerHTML = ""; grid.hidden = true; }
+              renderPagination(currentPage, totalPages);
+              return;
+            }
+
+            if (status) status.hidden = true;
+            if (grid) {
+              grid.innerHTML = rows.map(renderCard).join("");
+              grid.hidden = false;
+            }
+            renderPagination(currentPage, totalPages);
+          } catch (err) {
+            if (status) {
+              status.className = "resources-error";
+              status.textContent = err.message || "Failed to load resources.";
+            }
+          }
+        }
+
+        el("resourceFilters")?.addEventListener("submit", (e) => {
+          e.preventDefault();
+          loadResources(1);
+        });
+        el("clearFilters")?.addEventListener("click", () => {
+          el("resourceFilters")?.reset();
+          if (el("searchQuery")) el("searchQuery").value = "";
+          toggleSubtypeField();
+          loadResources(1);
+        });
+        el("filterResourceType")?.addEventListener("change", () => {
+          toggleSubtypeField();
+          loadResources(1);
+        });
+        el("searchQuery")?.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") { e.preventDefault(); loadResources(1); }
+        });
+
+        loadFilters()
+          .then(() => loadResources(1))
+          .catch((err) => {
+            populateResourceTypeSelect(FALLBACK_TYPE_GROUPS, TYPE_LABELS);
+            const status = el("resourcesStatus");
+            if (status) {
+              status.className = "resources-error";
+              status.textContent = (err.message || "Failed to initialize filters.") + " Showing default type list.";
+            }
+            loadResources(1);
+          });
+      })();
+    </script>
+  </body>
+</html>

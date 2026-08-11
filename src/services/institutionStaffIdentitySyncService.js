@@ -70,6 +70,15 @@ function profileTableForUserRole(role = "") {
   if (normalized === "NON_TEACHING_STAFF" || normalized.startsWith("NTS_")) {
     return "non_teaching_staff_profiles";
   }
+  if (normalized === "BOM" || normalized.startsWith("BOM_") || normalized === "BOARD_MEMBER") {
+    return "bom_profiles";
+  }
+  if (normalized.startsWith("PA_") || normalized === "PERSONAL_ASSISTANT") {
+    return "pa_profiles";
+  }
+  if (normalized === "SERVICE_PROVIDER" || normalized === "SUPPLIER" || normalized === "CONTRACTOR") {
+    return "service_provider_profiles";
+  }
   return "teacher_profiles";
 }
 
@@ -109,8 +118,15 @@ async function ensureBioProfileForUser(query, institutionId, user = {}) {
     if (await tableHasColumns(query, profileTable, ["category"])) {
       insertData.category = normalizeUserRole(user.role).startsWith("TP_") ? "TP/PTC/VL" : "Teacher";
     }
+    if (await tableHasColumns(query, profileTable, ["employer_entity"]) && user.bioProfile?.employer_entity) {
+      insertData.employer_entity = clean(user.bioProfile.employer_entity);
+    }
   } else if (profileTable === "non_teaching_staff_profiles") {
     insertData.staff_number = `NTS-${userId}-${Date.now()}`;
+  } else if (profileTable === "bom_profiles" || profileTable === "pa_profiles") {
+    if (await tableHasColumns(query, profileTable, ["position"]) && user.bioProfile?.position) {
+      insertData.position = clean(user.bioProfile.position);
+    }
   }
 
   const columns = Object.keys(insertData).filter((column) => insertData[column] !== undefined);
@@ -346,6 +362,33 @@ async function updateProfileIdentity(query, institutionId, profileTable, profile
     sets.push("user_id = ?");
     params.push(Number(fields.user_id));
   }
+  const bioMap = [
+    ["employer_entity", "employer_entity"],
+    ["tsc_number", "tsc_number"],
+    ["id_number", "id_number"],
+    ["gender", "gender"],
+    ["position", "position"],
+    ["organisation_name", "organisation_name"],
+    ["staff_number", "staff_number"],
+    ["company_name", "company_name"],
+    ["service_rendered", "service_rendered"],
+    ["kra_pin", "kra_pin"],
+    ["bank_name", "bank_name"],
+    ["bank_account", "bank_account"],
+    ["provider_category", "provider_category"],
+    ["postal_address", "postal_address"],
+    ["postal_code", "postal_code"],
+    ["town", "town"],
+    ["major_subject", "major_subject"],
+    ["other_subject", "other_subject"],
+    ["employment_status", "employment_status"]
+  ];
+  for (const [fieldKey, col] of bioMap) {
+    if (fields[fieldKey] != null && await tableHasColumns(query, profileTable, [col])) {
+      sets.push(`${col} = ?`);
+      params.push(clean(fields[fieldKey]) || null);
+    }
+  }
   if (!sets.length) return 0;
   sets.push("updated_at = NOW()");
   return safeUpdate(
@@ -474,42 +517,71 @@ async function syncFromUserRegistry(query, institutionId, { userId, previous = {
   const newName = clean(updates.full_name ?? user.full_name);
   const email = updates.email != null ? clean(updates.email) : clean(user.email);
   const phone = updates.phone != null ? clean(updates.phone) : clean(user.phone);
-  const mergedUser = { ...user, full_name: newName, email, phone };
+  const bioProfile = updates.bioProfile && typeof updates.bioProfile === "object" ? updates.bioProfile : {};
+  const mergedUser = { ...user, full_name: newName, email, phone, bioProfile };
 
   const ensuredProfile = await ensureBioProfileForUser(query, institutionId, mergedUser);
+  const profileTable = profileTableForUserRole(user.role);
 
   const teacherProfile =
-    (await findProfileForUser(query, institutionId, mergedUser, "teacher_profiles")) ||
-    (ensuredProfile && profileTableForUserRole(user.role) === "teacher_profiles" ? ensuredProfile : null);
+    profileTable === "teacher_profiles"
+      ? ((await findProfileForUser(query, institutionId, mergedUser, "teacher_profiles")) ||
+        (ensuredProfile && profileTable === "teacher_profiles" ? ensuredProfile : null))
+      : null;
   const supportProfile =
-    (await findProfileForUser(query, institutionId, mergedUser, "non_teaching_staff_profiles")) ||
-    (ensuredProfile && profileTableForUserRole(user.role) === "non_teaching_staff_profiles" ? ensuredProfile : null);
+    profileTable === "non_teaching_staff_profiles"
+      ? ((await findProfileForUser(query, institutionId, mergedUser, "non_teaching_staff_profiles")) ||
+        (ensuredProfile && profileTable === "non_teaching_staff_profiles" ? ensuredProfile : null))
+      : null;
+  const bomProfile =
+    profileTable === "bom_profiles"
+      ? ((await findProfileForUser(query, institutionId, mergedUser, "bom_profiles")) ||
+        (ensuredProfile && profileTable === "bom_profiles" ? ensuredProfile : null))
+      : null;
+  const paProfile =
+    profileTable === "pa_profiles"
+      ? ((await findProfileForUser(query, institutionId, mergedUser, "pa_profiles")) ||
+        (ensuredProfile && profileTable === "pa_profiles" ? ensuredProfile : null))
+      : null;
+  const spProfile =
+    profileTable === "service_provider_profiles"
+      ? ((await findProfileForUser(query, institutionId, mergedUser, "service_provider_profiles")) ||
+        (ensuredProfile && profileTable === "service_provider_profiles" ? ensuredProfile : null))
+      : null;
+
+  const bioFields = {
+    full_name: newName,
+    email,
+    phone,
+    user_id: userId,
+    category: bioProfile.category || resolveTeacherCategoryFromUser(mergedUser, teacherProfile),
+    ...bioProfile
+  };
 
   if (teacherProfile?.id) {
-    const category = resolveTeacherCategoryFromUser(mergedUser, teacherProfile);
-    await updateProfileIdentity(query, institutionId, "teacher_profiles", teacherProfile.id, {
-      full_name: newName,
-      email,
-      phone,
-      user_id: userId,
-      category
-    });
+    await updateProfileIdentity(query, institutionId, "teacher_profiles", teacherProfile.id, bioFields);
     await linkProfileToUser(query, institutionId, "teacher_profiles", teacherProfile.id, userId);
   }
-
   if (supportProfile?.id) {
-    await updateProfileIdentity(query, institutionId, "non_teaching_staff_profiles", supportProfile.id, {
-      full_name: newName,
-      email,
-      phone,
-      user_id: userId
-    });
+    await updateProfileIdentity(query, institutionId, "non_teaching_staff_profiles", supportProfile.id, bioFields);
     await linkProfileToUser(query, institutionId, "non_teaching_staff_profiles", supportProfile.id, userId);
+  }
+  if (bomProfile?.id) {
+    await updateProfileIdentity(query, institutionId, "bom_profiles", bomProfile.id, bioFields);
+    await linkProfileToUser(query, institutionId, "bom_profiles", bomProfile.id, userId);
+  }
+  if (paProfile?.id) {
+    await updateProfileIdentity(query, institutionId, "pa_profiles", paProfile.id, bioFields);
+    await linkProfileToUser(query, institutionId, "pa_profiles", paProfile.id, userId);
+  }
+  if (spProfile?.id) {
+    await updateProfileIdentity(query, institutionId, "service_provider_profiles", spProfile.id, bioFields);
+    await linkProfileToUser(query, institutionId, "service_provider_profiles", spProfile.id, userId);
   }
 
   await propagateDenormalizedStaffName(query, institutionId, {
     userId,
-    profileId: teacherProfile?.id || supportProfile?.id || null,
+    profileId: teacherProfile?.id || supportProfile?.id || bomProfile?.id || paProfile?.id || spProfile?.id || null,
     oldName,
     newName
   });
@@ -520,6 +592,9 @@ async function syncFromUserRegistry(query, institutionId, { userId, previous = {
     full_name: newName,
     teacher_profile_id: teacherProfile?.id || null,
     support_profile_id: supportProfile?.id || null,
+    bom_profile_id: bomProfile?.id || null,
+    pa_profile_id: paProfile?.id || null,
+    service_provider_profile_id: spProfile?.id || null,
     created_profile_id: ensuredProfile?.id || null,
     created_profile_table: ensuredProfile ? profileTableForUserRole(user.role) : null
   };

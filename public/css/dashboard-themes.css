@@ -71,3 +71,394 @@
   --portal-enterprise-accent: #d4af37;
   --portal-enterprise-text:   #8a9cc8;
 }
+
+/* Full-system palette — header, sidebar, main canvas follow theme cycle */
+body.imis-full-system-theme.dashboard-page .imis-header {
+  background: linear-gradient(180deg, var(--imis-system-header, #0a2645), var(--imis-system-header-end, #0f3860)) !important;
+  border-bottom-color: var(--imis-system-accent, var(--imis-gold)) !important;
+}
+body.imis-full-system-theme.dashboard-page .enterprise-sidebar,
+body.imis-full-system-theme.dashboard-page #enterpriseSidebarNav {
+  background: var(--imis-system-sidebar, var(--imis-navy-deep)) !important;
+}
+body.imis-full-system-theme.dashboard-page .main-content.imis-main {
+  background: var(--imis-system-main-bg, #f1f5f9) !important;
+}
+body.imis-full-system-theme.imis-theme-dark.dashboard-page .main-content.imis-main {
+  background: var(--imis-system-main-bg, #0a1020) !important;
+}
+body.imis-full-system-theme.dashboard-page .imis-header__toolbar-pill,
+body.imis-full-system-theme.dashboard-page .enterprise-topbar-btn {
+  border-color: color-mix(in srgb, var(--imis-system-accent, var(--imis-gold)) 55%, transparent);
+}
+body.imis-full-system-theme.dashboard-page .enterprise-sidebar .sidebar-link.active,
+body.imis-full-system-theme.dashboard-page #enterpriseSidebarNav .sidebar-link.active {
+  border-left-color: var(--imis-system-accent, var(--imis-gold)) !important;
+  background: color-mix(in srgb, var(--imis-system-accent, var(--imis-gold)) 18%, transparent) !important;
+}
+body.imis-full-system-theme.dashboard-page .submodule-section-gold,
+body.imis-full-system-theme.dashboard-page .imis-exam-context-bar {
+  border-color: color-mix(in srgb, var(--imis-system-accent, var(--imis-gold)) 45%, transparent);
+}
+body.imis-full-system-theme.dashboard-page .imis-right-panel,
+body.imis-full-system-theme.dashboard-page .imis-notifications-flyout {
+  border-color: color-mix(in srgb, var(--imis-system-accent, var(--imis-gold)) 35%, transparent);
+}
+
+/* Full-system theme — modules, submodules, workspace panels */
+body.imis-full-system-theme.dashboard-page #formArea,
+body.imis-full-system-theme.dashboard-page .form-area {
+  --imis-gold: var(--imis-system-accent, #d4af37);
+  --imis-gold-border: color-mix(in srgb, var(--imis-system-accent, #d4af37) 65%, #ffffff);
+  --imis-gold-soft: color-mix(in srgb, var(--imis-system-accent, #d4af37) 14%, #ffffff);
+}
+body.imis-full-system-theme.dashboard-page .submodule-section-gold,
+body.imis-full-system-theme.dashboard-page .module-header-card.submodule-section-gold,
+body.imis-full-system-theme.dashboard-page .hub-modern-panel,
+body.imis-full-system-theme.dashboard-page .communication-hub-panel,
+body.imis-full-system-theme.dashboard-page .imis-exam-context-bar.submodule-section-gold {
+  border-color: color-mix(in srgb, var(--imis-system-accent, var(--imis-gold)) 55%, transparent) !important;
+  border-left-color: var(--imis-system-accent, var(--imis-gold)) !important;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--imis-system-accent, var(--imis-gold)) 16%, #ffffff),
+    color-mix(in srgb, var(--imis-module-accent-soft, var(--imis-gold-soft)) 88%, #f8fafc)
+  ) !important;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--imis-system-accent, var(--imis-gold)) 22%, transparent),
+    0 4px 18px color-mix(in srgb, var(--imis-system-accent, var(--imis-gold)) 12%, transparent) !important;
+}
+body.imis-full-system-theme.dashboard-page .submodule-tab-chip.is-active,
+body.imis-full-system-theme.dashboard-page .submodule-tab-bar .is-active,
+body.imis-full-system-theme.dashboard-page .exam-nav-chip.is-active {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--imis-system-accent, var(--imis-gold)) 78%, #1a1204),
+    var(--imis-system-accent, var(--imis-gold))
+  ) !important;
+  border-color: color-mix(in srgb, var(--imis-system-accent, var(--imis-gold)) 70%, #000) !important;
+  color: #1a1204 !important;
+}
+body.imis-full-system-theme.dashboard-page .submodule-tab-chip:hover:not(.is-active),
+body.imis-full-system-theme.dashboard-page .exam-nav-chip:hover:not(.is-active) {
+  border-color: color-mix(in srgb, var(--imis-system-accent, var(--imis-gold)) 45%, transparent) !important;
+}
+body.imis-full-system-theme.dashboard-page .ax-btn--view,
+body.imis-full-system-theme.dashboard-page .ax-btn--process,
+body.imis-full-system-theme.dashboard-page .ax-btn--save {
+  border-color: color-mix(in srgb, var(--imis-system-accent, var(--imis-gold)) 55%, transparent) !important;
+}
+body.imis-full-system-theme.dashboard-page .ax-btn--view {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--imis-system-accent, var(--imis-gold)) 22%, #ffffff),
+    color-mix(in srgb, var(--imis-system-accent, var(--imis-gold)) 12%, #f1f5f9)
+  ) !important;
+}
+body.imis-full-system-theme.dashboard-page .dashboard-section,
+body.imis-full-system-theme.dashboard-page .section-card,
+body.imis-full-system-theme.dashboard-page .imis-module-table-toolbar,
+body.imis-full-system-theme.dashboard-page .imis-kpi-card,
+body.imis-full-system-theme.dashboard-page .stat-card {
+  border-color: color-mix(in srgb, var(--imis-system-accent, var(--imis-gold)) 28%, transparent);
+}
+body.imis-full-system-theme.dashboard-page .imis-kpi-card__icon,
+body.imis-full-system-theme.dashboard-page .stat-card__icon {
+  color: var(--imis-system-accent, var(--imis-gold)) !important;
+}
+body.imis-full-system-theme.dashboard-page #examMgmtSubmodulePanel.submodule-section-gold,
+body.imis-full-system-theme.dashboard-page .exam-gold-workspace.submodule-section-gold {
+  border-left-color: var(--imis-system-accent, var(--imis-gold)) !important;
+}
+body.imis-full-system-theme.dashboard-page .enterprise-sidebar .sidebar-link:hover {
+  background: color-mix(in srgb, var(--imis-system-accent, var(--imis-gold)) 10%, transparent) !important;
+}
+body.imis-full-system-theme.imis-theme-dark.dashboard-page .submodule-section-gold,
+body.imis-full-system-theme.imis-theme-dark.dashboard-page .module-header-card.submodule-section-gold {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--imis-system-accent, var(--imis-gold)) 12%, #0a1020),
+    color-mix(in srgb, var(--imis-system-sidebar, #0d1b2e) 92%, #000)
+  ) !important;
+}
+body.imis-full-system-theme.imis-theme-dark.dashboard-page .submodule-section-gold h3,
+body.imis-full-system-theme.imis-theme-dark.dashboard-page .submodule-section-gold h4 {
+  color: #e2e8f0 !important;
+}
+
+/* Interactive utility calendar — gold theme throughout */
+.imis-interactive-calendar--gold {
+  padding: 6px 0 10px;
+  border-radius: 12px;
+  background: linear-gradient(160deg, rgba(253, 230, 138, 0.28) 0%, rgba(255, 255, 255, 0.96) 38%, rgba(254, 243, 199, 0.42) 100%);
+  border: 1px solid rgba(201, 162, 39, 0.45);
+  box-shadow: 0 0 16px rgba(212, 175, 55, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+.imis-interactive-calendar--gold .imis-cal-nav-btn {
+  border-color: rgba(180, 148, 31, 0.55) !important;
+  background: linear-gradient(180deg, #fde68a 0%, #f5d77a 100%) !important;
+  color: #422006 !important;
+}
+.imis-interactive-calendar--gold .imis-cal-nav-btn--today {
+  color: #92400e !important;
+  font-size: 0.72rem;
+}
+.imis-interactive-calendar--gold .imis-cal-select {
+  border-color: rgba(180, 148, 31, 0.5);
+  background: rgba(255, 255, 255, 0.92);
+  color: #422006;
+  font-weight: 600;
+}
+.imis-interactive-calendar--gold .imis-cal-weekdays {
+  color: #92400e;
+  opacity: 1;
+}
+.imis-interactive-calendar--gold .imis-cal-cell--day {
+  border-color: rgba(180, 148, 31, 0.4) !important;
+  background: rgba(255, 255, 255, 0.88) !important;
+  color: #422006 !important;
+}
+.imis-interactive-calendar--gold .imis-cal-cell--day.is-today {
+  border-color: #b8941f !important;
+  color: #92400e !important;
+  box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.35);
+}
+.imis-interactive-calendar--gold .imis-cal-cell--day.is-selected {
+  background: linear-gradient(135deg, #fde68a 0%, #d4af37 52%, #b8941f 100%) !important;
+  color: #422006 !important;
+  border-color: #92400e !important;
+}
+.imis-interactive-calendar--gold .imis-cal-selected {
+  color: #78350f;
+  font-weight: 600;
+}
+.imis-right-list__body {
+  margin: 4px 0 0;
+  font-size: 0.74rem;
+  line-height: 1.35;
+  color: #475569;
+}
+
+.imis-interactive-calendar { padding: 4px 0 8px; }
+.imis-cal-nav { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+.imis-cal-nav-btn {
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  background: rgba(15, 23, 42, 0.06);
+  border-radius: 6px;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+.imis-cal-select {
+  flex: 1;
+  min-width: 88px;
+  padding: 4px 6px;
+  border-radius: 6px;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  font-size: 0.78rem;
+}
+.imis-cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  opacity: 0.75;
+  margin-bottom: 4px;
+  text-align: center;
+}
+.imis-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+}
+.imis-cal-cell--day {
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(255, 255, 255, 0.92) !important;
+  border-radius: 6px;
+  min-height: 28px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  color: #0f172a !important;
+  box-shadow: none !important;
+  width: auto;
+  margin-top: 0;
+  padding: 2px 0;
+}
+.imis-cal-cell--day.is-today { border-color: #2563eb; color: #1d4ed8 !important; }
+.imis-cal-cell--day.is-selected { background: #2563eb !important; color: #fff !important; border-color: #1d4ed8; }
+.imis-cal-nav-btn {
+  color: #0f172a !important;
+  box-shadow: none !important;
+  width: 28px;
+  margin-top: 0;
+}
+.imis-cal-cell--pad {
+  min-height: 28px;
+  display: block;
+}
+
+/* Header AI assistant flyout */
+.imis-ai-flyout { display: flex; flex-direction: column; gap: 8px; min-height: 220px; }
+.imis-ai-flyout__messages {
+  flex: 1 1 auto;
+  max-height: 280px;
+  overflow: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #f8fafc;
+  padding: 8px;
+  display: grid;
+  gap: 6px;
+}
+.imis-ai-flyout__msg { font-size: 0.78rem; line-height: 1.4; padding: 6px 8px; border-radius: 8px; }
+.imis-ai-flyout__msg--user { background: #dbeafe; color: #0f2f55; }
+.imis-ai-flyout__msg--ai { background: #ecfdf5; color: #065f46; }
+.imis-ai-flyout__input-row { display: flex; flex-direction: column; gap: 6px; }
+.imis-ai-flyout__input-row textarea {
+  width: 100%;
+  min-height: 72px;
+  resize: vertical;
+  margin-top: 0;
+  font-size: 0.82rem;
+}
+.imis-ai-flyout__process {
+  align-self: flex-end;
+  width: auto !important;
+  margin-top: 0 !important;
+  min-width: 96px;
+}
+.imis-cal-selected { margin: 8px 0 6px; font-size: 0.78rem; }
+.imis-cal-academic { margin-top: 6px; font-size: 0.72rem; }
+
+.imis-cal-academic-panel {
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(201, 162, 39, 0.55);
+  background: linear-gradient(135deg, rgba(253, 230, 138, 0.35) 0%, rgba(255, 255, 255, 0.95) 42%, rgba(254, 243, 199, 0.55) 100%);
+  box-shadow: 0 0 14px rgba(212, 175, 55, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+.imis-cal-academic-panel__display {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.imis-cal-academic-panel__chip {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(201, 162, 39, 0.35);
+  font-size: 0.68rem;
+}
+.imis-cal-academic-panel__chip em {
+  font-style: normal;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #92400e;
+}
+.imis-cal-academic-panel__chip strong {
+  font-size: 0.76rem;
+  color: #78350f;
+  background: linear-gradient(135deg, #b45309 0%, #d4af37 45%, #92400e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.imis-cal-academic-panel__controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.imis-cal-academic-panel__controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #92400e;
+  margin: 0;
+}
+.imis-cal-academic-panel__controls select {
+  margin-top: 0;
+  font-size: 0.72rem;
+  padding: 4px 6px;
+  border-radius: 6px;
+  border: 1px solid rgba(201, 162, 39, 0.45);
+  background: #fff;
+  color: #0f172a;
+}
+.imis-cal-academic-panel__save {
+  grid-column: 1 / -1;
+  width: auto !important;
+  margin-top: 2px !important;
+  align-self: end;
+  justify-self: end;
+  min-width: 88px;
+  padding: 6px 14px !important;
+  border-radius: 8px !important;
+  border: 1px solid #b8941f !important;
+  background: linear-gradient(135deg, #fde68a 0%, #d4af37 48%, #b8941f 100%) !important;
+  color: #422006 !important;
+  font-weight: 800 !important;
+  box-shadow: 0 4px 12px rgba(180, 148, 31, 0.35) !important;
+  cursor: pointer;
+}
+.imis-cal-academic-panel__save:hover {
+  filter: brightness(1.05);
+}
+
+.imis-sidebar__brand-text--modules-only {
+  min-height: 0;
+  padding: 0;
+  display: none;
+}
+.dashboard-page .imis-sidebar__brand--compact {
+  display: none;
+}
+.imis-sidebar__brand-text--modules-only .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.profile-details-dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 12px;
+  margin: 12px 0;
+  font-size: 0.88rem;
+}
+.profile-details-dl dt {
+  font-weight: 700;
+  color: #475569;
+}
+.profile-details-dl dd {
+  margin: 0;
+  color: #0f172a;
+}
+.profile-view-actions,
+.profile-edit-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.profile-edit-card[hidden] {
+  display: none !important;
+}

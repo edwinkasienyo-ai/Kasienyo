@@ -4,11 +4,19 @@
  * Document Templates Hub API — backs institution-templates UI (rev128 hub).
  */
 const path = require("path");
+const fs = require("fs");
 const multer = require("multer");
+const paths = require("../config/paths");
 const REV = "rev397";
 
 const docTpl = require("../src/services/documentTemplateService");
 const templateRender = require("../src/services/templateRenderService");
+
+paths.ensureEnterpriseLayout();
+const templateUploadTempDir = path.join(paths.resolveStorageRoot(), "temp", "template-uploads");
+if (!fs.existsSync(templateUploadTempDir)) {
+  fs.mkdirSync(templateUploadTempDir, { recursive: true });
+}
 
 function clean(v) {
   return String(v ?? "").trim();
@@ -18,7 +26,10 @@ function mountDocumentTemplatesHub(app, deps) {
   const { auth, asyncHandler, query } = deps;
 
   const upload = multer({
-    storage: multer.memoryStorage(),
+    storage: multer.diskStorage({
+      destination: (_, __, cb) => cb(null, templateUploadTempDir),
+      filename: (_, file, cb) => cb(null, `${Date.now()}-${String(file.originalname || "template").replace(/[^a-zA-Z0-9._-]/g, "_")}`)
+    }),
     limits: { fileSize: docTpl.MAX_TEMPLATE_BYTES }
   });
 
@@ -101,6 +112,7 @@ function mountDocumentTemplatesHub(app, deps) {
         templateType,
         userId: req.user?.id
       });
+      if (file?.path) fs.unlink(file.path, () => {});
       res.status(201).json({ row, message: "Template uploaded." });
     })
   );

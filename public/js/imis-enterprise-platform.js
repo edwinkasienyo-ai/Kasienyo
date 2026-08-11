@@ -97,6 +97,7 @@
   }
 
   function handleDashboardRefresh(event = {}) {
+    if (typeof global.isDashboardReloadBlocked === "function" && global.isDashboardReloadBlocked()) return;
     if (isIntelDashboardActive()) return;
     const scope = event.payload?.scope || global.resolveActiveDashboardScope?.() || "institution";
     if (typeof global.loadDashboard === "function") {

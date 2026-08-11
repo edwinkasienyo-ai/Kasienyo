@@ -8,7 +8,7 @@ const { parseHeadStartPdf } = require("../src/services/joelOminoPdfParser");
 const { importJoelOminoHeadStartGrade9 } = require("../src/services/joelOminoHeadStartImportService");
 
 async function main() {
-  const defaultPdf = "C:/Users/PSC-0013/Downloads/GRADE NINE HEADSTART TERM 2 2026 (1).pdf";
+  const defaultPdf = "C:/Users/PSC-0013/Downloads/GRADE NINE HEADSTART TERM 2 2026 (2).pdf";
   const pdfPath = process.argv.find((a) => a.endsWith(".pdf")) || defaultPdf;
   const reparse = process.argv.includes("--reparse");
   const jsonPath = path.join(__dirname, "data", "joel-omino-parsed", "headstart-g9-term2-2026.json");

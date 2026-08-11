@@ -27,7 +27,7 @@
     "assessment-mapping", "batch-number-database",
     "exam-timetabling", "exam-ai-auto-timetable", "timetabling-database", "room-seating", "exam-marking-authorization",
     "exam-registration", "exam-learners-registration", "exam-nominal-roll",
-    "exam-generation", "exam-malpractice", "exam-entry", "moderation",
+    "exam-generation", "exam-malpractice", "exam-entry", "moderation", "emergency-marks-entry", "generate-zonal-script", "generate-zonal-script",
     "verification", "merit-list", "final-merit-list", "subject-analysis", "stream-analysis",
     "transcripts", "report-cards", "gradebook", "ranking", "exam-results-hub", "result-database"
   ]);

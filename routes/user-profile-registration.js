@@ -205,7 +205,8 @@ function demoCandidatesForCategory(category) {
 function normalizeUsername(value) {
   const raw = String(value || "").trim();
   if (!raw) return "";
-  return raw.replace(/^TSC[-\s]*/i, "").replace(/^ID[-\s]*/i, "").trim() || raw;
+  const cleaned = raw.replace(/^TSC[-\s]*/i, "").replace(/^ID[-\s]*/i, "").trim() || raw;
+  return cleaned.toUpperCase();
 }
 
 function resolveSuggestedUsername(profile, category) {

@@ -121,7 +121,13 @@ const ENTERPRISE_DASHBOARD = {
             ${V.kpiCard({ id: 'ent-kpi-support', label: 'Total Support Staff', icon: 'fa-person-digging', border: V.BORDER.teal, bg: card })}
             ${V.kpiCard({ id: 'ent-kpi-parents', label: 'Total Parents', icon: 'fa-people-roof', border: V.BORDER.blue, bg: card })}
             ${V.kpiCard({ id: 'ent-kpi-sp', label: 'Service Providers', icon: 'fa-truck', border: V.BORDER.amber, bg: card })}
-            ${V.kpiCard({ id: 'ent-kpi-renewal', label: 'Pending Renewal', icon: 'fa-rotate', border: V.BORDER.red, bg: card })}
+            ${V.kpiCard({ id: 'ent-kpi-learners-m', label: 'Male Learners', icon: 'fa-mars', border: V.BORDER.blue, bg: card, module: 'admission' })}
+          </div>
+          <div class="imis-kpi-row">
+            ${V.kpiCard({ id: 'ent-kpi-learners-f', label: 'Female Learners', icon: 'fa-venus', border: V.BORDER.pink, bg: card, module: 'admission' })}
+            ${V.kpiCard({ id: 'ent-kpi-gpi', label: 'Gender Parity Index', icon: 'fa-scale-balanced', border: V.BORDER.purple, bg: card })}
+            ${V.kpiCard({ id: 'ent-kpi-discipline', label: 'Discipline Cases (National)', icon: 'fa-gavel', border: V.BORDER.red, bg: card, module: 'misconduct-discipline' })}
+            ${V.kpiCard({ id: 'ent-kpi-exam-batches', label: 'Active Exam Batches', icon: 'fa-file-signature', border: V.BORDER.gold, bg: card, module: 'exam-workflow-pipeline' })}
           </div>
           <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:10px;" class="imis-mid-row">
             <div class="imis-card imis-v2-card" style="background:${card};">
@@ -138,42 +144,27 @@ const ENTERPRISE_DASHBOARD = {
               <div id="ent-platform-health"><div class="imis-loading">Loading platform health</div></div>
             </div>
           </div>
-          <div class="imis-card imis-v2-card" style="background:${card};margin-top:10px;">
-            <div class="imis-card-title" style="color:${accent};"><i class="fa fa-chart-line"></i> Revenue Analytics</div>
-            <div id="ent-revenue-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px;"></div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-              <div class="imis-chart-wrap" style="height:140px;"><canvas id="chart-ent-revenue-trend" role="img" aria-label="Revenue trend last 12 months"></canvas></div>
-              <div class="imis-chart-wrap" style="height:140px;"><canvas id="chart-ent-revenue-plan" role="img" aria-label="Revenue by plan doughnut"></canvas></div>
-            </div>
-          </div>
           <div class="imis-card imis-v2-card" style="background:rgba(239,68,68,0.04);margin-top:10px;">
-            <div class="imis-card-title" style="color:#ff7070;"><i class="fa fa-shield-halved"></i> Security Analytics</div>
+            <div class="imis-card-title" style="color:#ff7070;"><i class="fa fa-shield-halved"></i> Security (Live)</div>
             <div id="ent-security-kpis" class="imis-kpi-row cols-3"></div>
             <div class="imis-chart-wrap" style="height:100px;margin-top:8px;">
               <canvas id="chart-ent-security" role="img" aria-label="Failed login trend last 7 days"></canvas>
             </div>
           </div>
           <div id="ent-national-analytics" class="imis-card imis-v2-card" style="background:${card};margin-top:10px;">
-            <div class="imis-card-title" style="color:${accent};"><i class="fa fa-map"></i> National Analytics</div>
-            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
+            <div class="imis-card-title" style="color:${accent};"><i class="fa fa-map"></i> National Analytics (Live)</div>
+            <div id="ent-national-summary" class="imis-kpi-row cols-3" style="margin-bottom:8px;"></div>
+            <div id="ent-county-table" class="moe-table-wrap" style="margin-bottom:8px;max-height:140px;overflow-y:auto;"></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
               <div class="imis-chart-wrap" style="height:200px;"><canvas id="chart-ent-county-inst" role="img" aria-label="Institutions per county"></canvas></div>
-              <div class="imis-chart-wrap" style="height:200px;"><canvas id="chart-ent-enroll-trend" role="img" aria-label="Enrollment trends"></canvas></div>
-              <div class="imis-chart-wrap" style="height:200px;"><canvas id="chart-ent-att-trend" role="img" aria-label="Attendance trends"></canvas></div>
-            </div>
-            <div class="imis-chart-wrap" style="height:180px;margin-top:10px;">
-              <canvas id="chart-ent-county-learners" role="img" aria-label="Learners per county"></canvas>
+              <div class="imis-chart-wrap" style="height:200px;"><canvas id="chart-ent-county-learners" role="img" aria-label="Learners per county"></canvas></div>
             </div>
           </div>
           <div id="ent-work-queue">${V.renderWorkQueue('Enterprise Action Center', [
             { title: 'Institution Approvals', badgeId: 'ent-wq-approvals-badge', listId: 'ent-wq-approvals' },
-            { title: 'User Approvals', badgeId: 'ent-wq-users-badge', listId: 'ent-wq-users' },
-            { title: 'Billing Actions', badgeId: 'ent-wq-billing-badge', listId: 'ent-wq-billing' },
-            { title: 'Support Tickets', badgeId: 'ent-wq-support-badge', listId: 'ent-wq-support' },
-            { title: 'Data Recovery', badgeId: 'ent-wq-recovery-badge', listId: 'ent-wq-recovery' }
+            { title: 'User Approvals', badgeId: 'ent-wq-users-badge', listId: 'ent-wq-users' }
           ])}</div>
-          ${V.renderAiPanel('ent-')}
         </div>
-        ${window.IMIS_V2_CATALOG ? IMIS_V2_CATALOG.renderExtras('enterprise', card) : ''}
         <div id="ent-drill-view" style="display:none;">
           <div class="imis-v2-breadcrumb" id="ent-breadcrumb" style="color:#8ab4cc;font-size:11px;margin-bottom:8px;">
             National View &gt; <span id="ent-drill-breadcrumb-name">—</span>
@@ -365,7 +356,7 @@ const ENTERPRISE_DASHBOARD = {
     document.getElementById('ent-drill-rows').innerHTML = `
       ${IMIS_V2.statRow('Code', inst.code || '—', '#ffffff')}
       ${IMIS_V2.statRow('County', inst.county || '—', '#ffffff')}
-      ${IMIS_V2.statRow('Level', inst.level || '—', '#ffffff')}
+      ${IMIS_V2.statRow('Level', IMIS_DATA.resolveInstitutionLevelLabel?.(inst) || inst.level || '—', '#ffffff')}
       ${IMIS_V2.statRow('Status', inst.isActive ? 'Active' : 'Inactive', inst.isActive ? 'var(--imis-green)' : 'var(--imis-red)')}
       ${IMIS_V2.statRow('Boys / Girls', `${IMIS_DATA.safe(data.learners?.boys, 0)} / ${IMIS_DATA.safe(data.learners?.girls, 0)}`, '#ffffff')}
       ${IMIS_V2.statRow('Fees Collected (Year)', `KES ${Number(data.feeCollectedYear || 0).toLocaleString('en-KE')}`, '#d4af37')}`;
@@ -381,33 +372,33 @@ const ENTERPRISE_DASHBOARD = {
       badge.style.background = ok ? 'rgba(46,204,113,0.2)' : 'rgba(231,76,60,0.2)';
       badge.style.color = ok ? 'var(--imis-green)' : 'var(--imis-red)';
     }
-    const cpu = IMIS_DATA.safe(health.cpu_pct, 0);
-    const ram = IMIS_DATA.safe(health.ram_pct, 0);
-    const storage = IMIS_DATA.safe(health.storage_pct, 0);
-    const net = IMIS_DATA.safe(health.network_mbps, 0);
-    const backupAgo = health.last_backup_time
-      ? `${Math.round((Date.now() - new Date(health.last_backup_time).getTime()) / 3600000)}h ago`
-      : '—';
+    const cpu = health.cpu_pct;
+    const ram = health.ram_pct;
+    const storage = health.storage_pct;
+    const net = health.network_mbps;
+    const onlineSessions = IMIS_DATA.safe(health.online_sessions, 0);
+    const hostMetrics = health.host_metrics_available !== false && cpu != null;
 
     el.innerHTML = `
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
         <div>
           <div class="imis-stat-row"><span class="stat-label">Server Health</span><span class="stat-value">${ok ? 'OK' : 'Degraded'}</span></div>
-          <div class="imis-stat-row"><span class="stat-label">CPU Usage</span></div>${IMIS_V2.progressBar(cpu, 100)}
+          ${hostMetrics
+            ? `<div class="imis-stat-row"><span class="stat-label">CPU Usage</span></div>${IMIS_V2.progressBar(cpu, 100)}
           <div class="imis-stat-row"><span class="stat-label">RAM Usage</span></div>${IMIS_V2.progressBar(ram, 100)}
           <div class="imis-stat-row"><span class="stat-label">Storage</span></div>${IMIS_V2.progressBar(storage, 100)}
-          <div class="imis-stat-row"><span class="stat-label">Network</span><span class="stat-value">${net} Mbps</span></div>
+          <div class="imis-stat-row"><span class="stat-label">Network</span><span class="stat-value">${net} Mbps</span></div>`
+            : `<div class="imis-stat-row"><span class="stat-label">Host metrics</span><span class="stat-value" style="font-size:10px;">Unavailable on this host</span></div>`}
         </div>
         <div>
           ${IMIS_V2.statRow('API Health', ok ? 'OK' : 'DOWN', ok ? '#6ee89a' : '#ff7070', 'fa-plug')}
-          ${IMIS_V2.statRow('SMS Gateway', health.sms_gateway_status || '—', health.sms_gateway_status === 'OK' ? '#6ee89a' : '#ff7070')}
-          ${IMIS_V2.statRow('Email Gateway', health.email_gateway_status || '—', health.email_gateway_status === 'OK' ? '#6ee89a' : '#ff7070')}
-          ${IMIS_V2.statRow('AI Services', health.ai_service_status || '—', health.ai_service_status === 'OK' ? '#6ee89a' : '#ff7070')}
-          ${IMIS_V2.statRow('Backup System', health.backup_status || '—', health.backup_status === 'OK' ? '#6ee89a' : '#ff7070')}
-          ${IMIS_V2.statRow('Last Backup', backupAgo, '#8ab4cc')}
+          ${IMIS_V2.statRow('SMS Gateway', health.sms_gateway_status || '—', /ok/i.test(String(health.sms_gateway_status)) ? '#6ee89a' : '#ff7070')}
+          ${IMIS_V2.statRow('Email Gateway', health.email_gateway_status || '—', /ok/i.test(String(health.email_gateway_status)) ? '#6ee89a' : '#ff7070')}
+          ${IMIS_V2.statRow('AI Services', health.ai_service_status || '—', /ok/i.test(String(health.ai_service_status)) ? '#6ee89a' : '#ff7070')}
+          ${IMIS_V2.statRow('Online Now', String(onlineSessions), '#40c9a2')}
         </div>
         <div>
-          <div class="imis-stat-row"><span class="stat-label">Active Sessions (24h)</span></div>
+          <div class="imis-stat-row"><span class="stat-label">Logins (24h by hour)</span></div>
           <div class="imis-chart-wrap" style="height:80px;"><canvas id="chart-ent-sessions" role="img" aria-label="Active sessions by hour"></canvas></div>
         </div>
       </div>`;
@@ -418,44 +409,17 @@ const ENTERPRISE_DASHBOARD = {
     }
   },
 
-  _renderRevenue(stats) {
-    const grid = document.getElementById('ent-revenue-grid');
-    if (!grid) return;
-    const items = [
-      ['Total Revenue (All Time)', 'KES —'],
-      ['Revenue This Month', 'KES —'],
-      ['Revenue This Year', 'KES —'],
-      ['Renewals Due (30d)', '—'],
-      ['Overdue Accounts', '—'],
-      ['Free Plan', String(IMIS_DATA.safe(stats?.institutions?.total, 0))],
-      ['Premium Plan', '—'],
-      ['Enterprise Plan', '—']
-    ];
-    grid.innerHTML = items.map(([label, val]) => `
-      <div style="background:rgba(0,0,0,0.2);border-radius:6px;padding:8px;">
-        <div style="font-size:10px;color:#8ab4cc;">${label}</div>
-        <div style="font-size:18px;font-weight:700;color:#f5d060;">${val}</div>
-      </div>`).join('');
-
-    if (window.IMIS_CHARTS?.drawSimpleLine) {
-      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-      IMIS_CHARTS.drawSimpleLine('chart-ent-revenue-trend', months, months.map((_, i) => 100000 + i * 12000), '#d4af37');
-    }
-    if (window.IMIS_CHARTS?.drawSimpleBar) {
-      IMIS_CHARTS.drawSimpleBar('chart-ent-revenue-plan', ['Free', 'Premium', 'Enterprise'], [40, 25, 10], '#d4af37');
-    }
-  },
-
-  _renderSecurity() {
+  _renderSecurityLive(security) {
     const kpis = document.getElementById('ent-security-kpis');
     if (!kpis) return;
+    if (!security) {
+      kpis.innerHTML = '<div class="small-note" style="padding:8px;color:#8ab4cc;">Security data unavailable.</div>';
+      return;
+    }
     const metrics = [
-      ['Failed Logins (24h)', '12', '#ff7070'],
-      ['Suspicious Sessions', '0', '#6ee89a'],
-      ['Locked Accounts', '3', '#ffbb45'],
-      ['Active Threat Alerts', '0', '#6ee89a'],
-      ['Intrusion Alerts', '0', '#6ee89a'],
-      ['Password Resets', '8', '#74b9ff']
+      ['Failed Logins (24h)', String(IMIS_DATA.safe(security.failed_logins_24h, 0)), '#ff7070'],
+      ['Locked Accounts', String(IMIS_DATA.safe(security.locked_accounts, 0)), '#ffbb45'],
+      ['Password Resets (7d)', String(IMIS_DATA.safe(security.password_resets_7d, 0)), '#74b9ff']
     ];
     kpis.innerHTML = metrics.map(([label, val, col]) => `
       <div class="imis-kpi" style="background:#121830;border-left:3px solid ${col};">
@@ -463,39 +427,65 @@ const ENTERPRISE_DASHBOARD = {
         <div class="imis-kpi-label">${label}</div>
       </div>`).join('');
 
-    if (window.IMIS_CHARTS?.drawSimpleBar) {
-      IMIS_CHARTS.drawSimpleBar('chart-ent-security', ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], [8, 14, 11, 19, 12, 6, 9], '#ef4444');
+    if (window.IMIS_CHARTS?.drawSimpleBar && security.trend?.values) {
+      IMIS_CHARTS.drawSimpleBar(
+        'chart-ent-security',
+        security.trend.labels || [],
+        security.trend.values || [],
+        '#ef4444'
+      );
     }
   },
 
-  _renderNationalAnalytics(items) {
-    const counties = {};
-    (items || []).forEach((i) => {
-      const c = i.county || 'Unknown';
-      counties[c] = (counties[c] || 0) + 1;
-    });
-    const sorted = Object.entries(counties).sort((a, b) => b[1] - a[1]).slice(0, 10);
-    const countyLabels = sorted.map(([c]) => c);
-    const countyCounts = sorted.map(([, n]) => n);
-    const learnerCounts = sorted.map(([, n]) => Math.round(n * 120 + 50));
-
-    if (window.IMIS_CHARTS?.drawSimpleBar) {
-      IMIS_CHARTS.drawSimpleBar('chart-ent-county-inst', countyLabels, countyCounts, '#5b8fc9');
-      IMIS_CHARTS.drawSimpleBar('chart-ent-county-learners', countyLabels.slice(0, 8), learnerCounts.slice(0, 8), '#40c9a2');
+  _renderNationalLive(national) {
+    const summary = document.getElementById('ent-national-summary');
+    if (summary) {
+      if (!national) {
+        summary.innerHTML = '<div class="small-note" style="color:#8ab4cc;">No national analytics data.</div>';
+      } else {
+        const current = IMIS_DATA.safe(national.enrollment?.current, 0);
+        const last = IMIS_DATA.safe(national.enrollment?.last_year, 0);
+        const trend = IMIS_DATA.safe(national.enrollment?.trend, 0);
+        const trendLabel = trend > 0 ? `Post. ${trend}` : trend < 0 ? `Neg. ${Math.abs(trend)}` : 'Constant';
+        summary.innerHTML = `
+          <div class="imis-kpi" style="background:#121830;border-left:3px solid #40c9a2;">
+            <div class="imis-kpi-value" style="color:#40c9a2;">${current.toLocaleString()} / ${last.toLocaleString()}</div>
+            <div class="imis-kpi-label">Enrollment This Year / Last Year</div>
+          </div>
+          <div class="imis-kpi" style="background:#121830;border-left:3px solid #d4af37;">
+            <div class="imis-kpi-value" style="color:#f5d060;">${trendLabel}</div>
+            <div class="imis-kpi-label">Enrollment Trend</div>
+          </div>
+          <div class="imis-kpi" style="background:#121830;border-left:3px solid #22c55e;">
+            <div class="imis-kpi-value" style="color:#6ee89a;">${IMIS_DATA.safe(national.attendance_rate_7d, 0).toFixed(1)}%</div>
+            <div class="imis-kpi-label">Learner Attendance (7 days)</div>
+          </div>`;
+      }
     }
-    if (window.IMIS_CHARTS?.drawSimpleLine) {
-      IMIS_CHARTS.drawSimpleLine('chart-ent-enroll-trend', ['T1', 'T2', 'T3', 'T4'], [12000, 12500, 13100, 12800], '#40c9a2');
-      IMIS_CHARTS.drawSimpleLine('chart-ent-att-trend', ['W1', 'W2', 'W3', 'W4', 'W5', 'W6', 'W7', 'W8'], [88, 87, 89, 90, 88, 91, 89, 92], '#22c55e');
+    const counties = national?.counties || [];
+    const countyTable = document.getElementById('ent-county-table');
+    if (countyTable) {
+      if (counties.length) {
+        countyTable.innerHTML = `<table class="moe-data-table"><thead><tr><th>County</th><th>Institutions</th><th>Learners</th></tr></thead><tbody>${
+          counties.slice(0, 15).map((c) => `<tr><td>${c.county || '—'}</td><td>${IMIS_DATA.safe(c.institutions, 0)}</td><td>${IMIS_DATA.safe(c.learners, 0).toLocaleString()}</td></tr>`).join('')
+        }</tbody></table>`;
+      } else {
+        countyTable.innerHTML = '<div class="small-note" style="color:#8ab4cc;">No county breakdown available.</div>';
+      }
+    }
+    const countyLabels = counties.map((c) => c.county || '—');
+    const instCounts = counties.map((c) => IMIS_DATA.safe(c.institutions, 0));
+    const learnerCounts = counties.map((c) => IMIS_DATA.safe(c.learners, 0));
+    if (window.IMIS_CHARTS?.drawSimpleBar && countyLabels.length) {
+      IMIS_CHARTS.drawSimpleBar('chart-ent-county-inst', countyLabels.slice(0, 8), instCounts.slice(0, 8), '#5b8fc9');
+      IMIS_CHARTS.drawSimpleBar('chart-ent-county-learners', countyLabels.slice(0, 8), learnerCounts.slice(0, 8), '#40c9a2');
     }
   },
 
   async _loadWorkQueues() {
-    const [approvals, users, billing, support, recovery] = await Promise.all([
+    const [approvals, users] = await Promise.all([
       IMIS_DATA.getEnterprisePendingApprovals?.(),
-      IMIS_DATA.getEnterprisePendingUsers?.(),
-      IMIS_DATA.getEnterpriseBillingActions?.(),
-      IMIS_DATA.getEnterpriseSupportTickets?.(),
-      IMIS_DATA.getEnterpriseRecoveryRequests?.()
+      IMIS_DATA.getEnterprisePendingUsers?.()
     ]);
 
     const fill = (listId, badgeId, items, renderItem) => {
@@ -513,12 +503,6 @@ const ENTERPRISE_DASHBOARD = {
       `<div class="imis-stat-row"><span class="stat-label">${r.name || '—'}</span><span class="stat-value" style="font-size:9px;">${r.date ? new Date(r.date).toLocaleDateString() : '—'}</span></div>`);
     fill('ent-wq-users', 'ent-wq-users-badge', users, (r) =>
       `<div class="imis-stat-row"><span class="stat-label">${r.full_name || r.username || '—'}</span><span class="stat-value" style="font-size:9px;">${r.role || '—'}</span></div>`);
-    fill('ent-wq-billing', 'ent-wq-billing-badge', billing, (r) =>
-      `<div class="imis-stat-row"><span class="stat-label">${r.institution || '—'}</span><span class="stat-value">${r.amount || '—'}</span></div>`);
-    fill('ent-wq-support', 'ent-wq-support-badge', support, (r) =>
-      `<div class="imis-stat-row"><span class="stat-label">#${r.id || '—'} ${r.subject || ''}</span><span class="stat-value">${r.priority || '—'}</span></div>`);
-    fill('ent-wq-recovery', 'ent-wq-recovery-badge', recovery, (r) =>
-      `<div class="imis-stat-row"><span class="stat-label">${r.institution || '—'}</span><span class="stat-value" style="font-size:9px;">${r.date || '—'}</span></div>`);
   },
 
   async loadAll() {
@@ -529,10 +513,14 @@ const ENTERPRISE_DASHBOARD = {
     const settled = await Promise.allSettled([
       IMIS_DATA.getEnterpriseStats(),
       IMIS_DATA.getSystemHealth(),
+      IMIS_DATA.getEnterpriseSecuritySummary?.(),
+      IMIS_DATA.getEnterpriseNationalAnalytics?.(),
       this._loadWorkQueues()
     ]);
     const stats = settled[0].status === 'fulfilled' ? settled[0].value : null;
     const health = settled[1].status === 'fulfilled' ? settled[1].value : null;
+    const security = settled[2].status === 'fulfilled' ? settled[2].value : null;
+    const national = settled[3].status === 'fulfilled' ? settled[3].value : null;
 
     if (stats) {
       const total = IMIS_DATA.safe(stats.institutions?.total, 0);
@@ -541,25 +529,30 @@ const ENTERPRISE_DASHBOARD = {
       V.setKPI('ent-kpi-inst-total', total.toLocaleString(), `${active} active`);
       V.setKPI('ent-kpi-inst-active', active.toLocaleString(), total ? `${Math.round((active / total) * 100)}% of total` : '—');
       V.setKPI('ent-kpi-inst-pending', pending.toLocaleString(), `${pending} pending · inactive`);
-      V.setKPI('ent-kpi-inst-new', '—', 'Registered this month');
+      V.setKPI('ent-kpi-inst-new', IMIS_DATA.safe(stats.newInstitutionsThisMonth, 0).toLocaleString(), 'Registered this month');
       V.setKPI('ent-kpi-users', IMIS_DATA.safe(stats.users?.total, 0).toLocaleString(), `Active: ${IMIS_DATA.safe(stats.users?.active, 0).toLocaleString()}`);
-      V.setKPI('ent-kpi-online', '—', 'Sessions in last 15 min');
+      V.setKPI('ent-kpi-online', IMIS_DATA.safe(stats.onlineNow, 0).toLocaleString(), 'Sessions in last 15 min');
       V.setKPI('ent-kpi-learners', IMIS_DATA.safe(stats.learners, 0).toLocaleString());
       V.setKPI('ent-kpi-teachers', IMIS_DATA.safe(stats.teachers, 0).toLocaleString());
       V.setKPI('ent-kpi-support', IMIS_DATA.safe(stats.supportStaff, 0).toLocaleString());
-      V.setKPI('ent-kpi-parents', '—');
-      V.setKPI('ent-kpi-sp', '—');
-      V.setKPI('ent-kpi-renewal', '—', 'Due within 30 days');
+      V.setKPI('ent-kpi-parents', IMIS_DATA.safe(stats.parents, 0).toLocaleString());
+      V.setKPI('ent-kpi-sp', IMIS_DATA.safe(stats.serviceProviders, 0).toLocaleString());
+      const m = IMIS_DATA.safe(stats.learnersMale, 0);
+      const f = IMIS_DATA.safe(stats.learnersFemale, 0);
+      V.setKPI('ent-kpi-learners-m', m.toLocaleString());
+      V.setKPI('ent-kpi-learners-f', f.toLocaleString());
+      V.setKPI('ent-kpi-gpi', m > 0 ? (f / m).toFixed(2) : '—', 'National learner parity');
+      V.setKPI('ent-kpi-discipline', IMIS_DATA.safe(stats.disciplineCases, 0).toLocaleString(), 'Misconduct register');
+      V.setKPI('ent-kpi-exam-batches', IMIS_DATA.safe(stats.activeExamBatches, 0).toLocaleString(), 'Exam workflow');
     } else {
       V.setKPI('ent-kpi-inst-total', '—', 'API unavailable — check MySQL / restart server');
     }
 
     this._renderPlatformHealth(health);
-    this._renderRevenue(stats);
-    this._renderSecurity();
+    this._renderSecurityLive(security);
 
     IMIS_V2.scheduleCharts(() => {
-      this._renderNationalAnalytics(this.allInstitutions);
+      this._renderNationalLive(national);
     });
 
     const scopedId = IMIS_DATA.getSsdInstitutionId?.();
@@ -570,8 +563,7 @@ const ENTERPRISE_DASHBOARD = {
       await this.showDrilldown(scopedId);
     } else {
       await this.populateInstitutionSelect('');
-      IMIS_V2.scheduleCharts(() => this._renderNationalAnalytics(this.allInstitutions));
+      IMIS_V2.scheduleCharts(() => this._renderNationalLive(national));
     }
-    if (window.IMIS_V2_CATALOG) IMIS_V2_CATALOG.hydrate('enterprise', {});
   }
 };

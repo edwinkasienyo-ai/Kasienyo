@@ -3,6 +3,8 @@
 const { query } = require("../config/db");
 const { deleteAllDemoEntities } = require("./demoDataService");
 
+const DEMO_INSTITUTION_CODES = Object.freeze(["0001", "DEFAULT"]);
+
 async function safeDelete(sql, params = []) {
   try {
     const result = await query(sql, params);
@@ -12,9 +14,25 @@ async function safeDelete(sql, params = []) {
   }
 }
 
+async function isDemoInstitutionId(institutionId) {
+  const id = Number(institutionId || 0);
+  if (!id) return false;
+  const rows = await query(
+    `SELECT id FROM institutions WHERE id = ? AND institution_code IN (?, ?) LIMIT 1`,
+    [id, ...DEMO_INSTITUTION_CODES]
+  ).catch(() => []);
+  return rows.length > 0;
+}
+
 async function purgeExamWorkflowDemo(institutionId = null) {
-  const instClause = institutionId ? " AND institution_id = ?" : "";
-  const instParams = institutionId ? [institutionId] : [];
+  if (!institutionId) {
+    throw new Error("Exam workflow purge requires a demo institution id. Production marks and learners are protected.");
+  }
+  if (!(await isDemoInstitutionId(institutionId))) {
+    throw new Error("Production institution exam data is protected and cannot be purged.");
+  }
+  const instClause = " AND institution_id = ?";
+  const instParams = [institutionId];
   const tables = [
     "exam_marks_records",
     "exam_merit_lists",
@@ -38,7 +56,6 @@ async function purgeExamWorkflowDemo(institutionId = null) {
   }
   return counts;
 }
-
 async function purgePatternDemoRows() {
   const counts = {};
 
@@ -159,12 +176,11 @@ async function purgeInstitutionExamPipeline(institutionId) {
 
 /**
  * Remove all seeded/demo records system-wide.
- * Preserves real institutions, SSD accounts, and Joel Omino (id=3) structure.
+ * Preserves real institutions, SSD accounts, and production learners/marks/users/exams.
  */
 async function purgeAllDemoData(options = {}) {
   const targetInstitutionId = Number(options.institution_id || 0) || null;
   const summary = { pattern: {}, exam_workflow: {}, total_deleted: 0 };
-
   summary.pattern = await purgePatternDemoRows();
 
   const instIds = targetInstitutionId

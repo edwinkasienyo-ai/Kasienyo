@@ -6,6 +6,13 @@ const {
   eatNowMs
 } = require("../utils/kenyaTime");
 const {
+  buildPrefixedBatchNumber,
+  fetchInstitutionCode,
+  nextInstitutionPrefixedSeq,
+  assignBatchNumber,
+  formatTermCode
+} = require("../utils/batchNumberFormat");
+const {
   computeSubjectStreamMean
 } = require("../utils/marksMeanCalculation");
 const { sqlMarkFilled, isSpecialMarkCode: isFilledSpecialCode, markRecordFilled } = require("../utils/examMarksSpecialCodes");
@@ -13,11 +20,16 @@ const curriculumSvc = require("./examPlanningCurriculumService");
 const { listSessions } = require("./examPlanningSessionService");
 const paperSvc = require("./examPaperGenerationService");
 const { learningAreasForGrade, invalidateInstitutionMeritReportCache } = require("./institutionMeritReportService");
+const { scheduleMeritReportPrewarm } = require("./assessmentAcademic/reports/provisionalMeritListService");
+const { getCached } = require("../utils/getCached");
+const redisService = require("./redisService");
+const meritListReportSvc = require("./meritListService");
 const institutionExamProfile = require("./institutionExamProfile");
 const { sendOpsAlert } = require("./opsAlertService");
 const { learnerPctFromGrandTotal } = require("./meritListCalculationService");
 const { supersedeBatchSerials } = require("./meritDocumentSerialService");
 const marksEntrySuspension = require("./marksEntrySuspensionService");
+const examBatchScope = require("./assessmentAcademic/examBatchScopeService");
 const {
   buildJoelMeritRow,
   getColumnGroups,
@@ -456,6 +468,7 @@ function compactModerationMarksJson(marksJson) {
 const moderationProcessState = new Map();
 const MODERATION_LIST_CACHE_MS = 15000;
 const MODERATION_PROCESS_DEBOUNCE_MS = 45000;
+const MARKS_ENTRY_CACHE_TTL_SECONDS = Math.max(30, Number(process.env.MARKS_ENTRY_CACHE_TTL_SECONDS || 90));
 const SKIP_MODERATION_ON_MARKS_SAVE = process.env.IMIS_SKIP_MODERATION_ON_SAVE === "1";
 
 const ENTRY_AUTH_LIST_CACHE_MS = 15000;
@@ -478,6 +491,10 @@ function invalidateEntryAuthListCache(institutionId, batchId) {
 function invalidateModerationListCache(institutionId, batchId) {
   void cacheService.del("exam_moderation", { institutionId, batchId: batchId || null });
   void cacheService.del("exam_moderation", { institutionId, batchId: "all" });
+}
+
+function invalidateMarksEntryCache() {
+  void cacheService.delPrefix("marks_entry");
 }
 
 /** One canonical moderation row per batch — duplicate grade rows caused stale 1949-learner snapshots to win over fresh data. */
@@ -506,8 +523,96 @@ async function saveModerationSnapshot(query, institutionId, batchId, batchGrade,
   return { moderation_checksum: checksum };
 }
 
-function invalidateMeritReportCache(institutionId) {
+function invalidateMeritReportCache(institutionId, batchId) {
   void invalidateInstitutionMeritReportCache(institutionId);
+  if (batchId) scheduleMeritReportPrewarm(institutionId, batchId);
+}
+
+function meritSnapshotCacheKey(institutionId, batchId) {
+  return `merit-snapshot:${Number(institutionId)}:${Number(batchId)}`;
+}
+
+async function invalidateMeritSnapshotCache(institutionId, batchId) {
+  if (!institutionId || !batchId) return;
+  await redisService.del(meritSnapshotCacheKey(institutionId, batchId)).catch(() => {});
+}
+
+/** Server-side merit snapshot — replaces client buildFromMeritListJson on tab open. */
+async function buildMeritSnapshot(query, institutionId, batchId, userId, opts = {}) {
+  const bid = Number(batchId || 0);
+  if (!bid) return { error: "batch_id required.", status: 400 };
+  const forceFresh = Boolean(opts.fresh);
+  const cacheKey = meritSnapshotCacheKey(institutionId, bid);
+
+  const compute = async () => {
+    const batch = await getBatch(query, institutionId, bid);
+    if (!batch) return { error: "Batch not found.", status: 404 };
+
+    let listJson = null;
+    let generatedAt = null;
+    const stored = await getMeritList(query, institutionId, bid);
+    if (stored?.list_json?.entries?.length) {
+      listJson = stored.list_json;
+      generatedAt = stored.generated_at || listJson.generated_at || null;
+    } else {
+      const modRows = await listModeration(query, institutionId, bid);
+      const mod = modRows.find((m) => m.marks_json?.learners?.length) || modRows[0];
+      if (mod?.marks_json?.learners?.length) {
+        listJson = {
+          batch_id: bid,
+          generated_at: mod.processed_at || new Date().toISOString(),
+          entries: mod.marks_json.learners.map((l, i) => ({
+            position: l.position || i + 1,
+            learner_id: l.learner_id || l.id,
+            learner_name: l.learner_name,
+            grade: l.grade,
+            stream: l.stream,
+            mean: l.mean,
+            total: l.total,
+            cbc_band: l.cbc_band || l.achievement_level,
+            subject_scores: l.subjects || l.subject_scores || {}
+          })),
+          learning_areas: mod.marks_json.learning_areas || []
+        };
+        generatedAt = listJson.generated_at;
+      } else if (opts.allowGenerate) {
+        const gen = await generateMeritList(query, institutionId, bid, userId);
+        if (gen?.error) return { error: gen.error, status: gen.status || 400, list_json: null, report: null };
+        listJson = gen.list_json;
+        generatedAt = listJson?.generated_at || new Date().toISOString();
+      }
+    }
+
+    let report = null;
+    if (opts.includeReport && listJson?.entries?.length) {
+      report = await meritListReportSvc.generate(query, institutionId, {
+        level: "institution",
+        grade: batch.grade && !/^all$/i.test(String(batch.grade)) ? batch.grade : null,
+        stream: null
+      }, {
+        batch_number: batch.batch_number,
+        batch_id: bid,
+        fresh: false
+      }).catch(() => null);
+      if (report?.error) report = null;
+    }
+
+    return {
+      batch_id: bid,
+      batch_number: batch.batch_number,
+      list_json: listJson,
+      report,
+      generated_at: generatedAt || new Date().toISOString(),
+      source: "snapshot",
+      entry_count: listJson?.entries?.length || 0
+    };
+  };
+
+  if (forceFresh) {
+    await invalidateMeritSnapshotCache(institutionId, bid);
+    return compute();
+  }
+  return getCached(cacheKey, compute, 300);
 }
 
 let _examMarksManualOverrideCol = null;
@@ -1098,12 +1203,6 @@ function formatYearShort(academicYear) {
   return `${String(y).slice(-2)}-${String(y + 1).slice(-2)}`;
 }
 
-function formatTermCode(term) {
-  const t = clean(term).toLowerCase();
-  if (t.includes("1")) return "01";
-  if (t.includes("3")) return "03";
-  return "02";
-}
 
 function formatGradeCode(grade) {
   const g = clean(grade);
@@ -1131,19 +1230,19 @@ function formatSessionCode(session) {
 }
 
 async function nextCompactBatchSeq(query, institutionId, prefix) {
-  const rows = await query(
-    `SELECT batch_number FROM exam_batch_numbers
-     WHERE institution_id = ? AND batch_number LIKE ?
-     ORDER BY batch_number DESC LIMIT 1`,
-    [institutionId, `${prefix}-%`]
-  ).catch(() => []);
-  let seq = 1;
-  if (rows[0]?.batch_number) {
-    const parts = String(rows[0].batch_number).split("-");
-    const last = parseInt(parts[parts.length - 1], 10);
-    if (!Number.isNaN(last)) seq = last + 1;
-  }
-  return String(seq).padStart(3, "0");
+  return nextInstitutionPrefixedSeq(query, institutionId, prefix);
+}
+
+async function assignManualBatchNumber(query, institutionId, scope = {}) {
+  const assigned = await assignBatchNumber(query, institutionId, scope, {});
+  if (assigned.error) return assigned;
+  return assigned;
+}
+
+async function finalizeBatchNumber(query, institutionId, compactPrefix, seq) {
+  const institutionCode = await fetchInstitutionCode(query, institutionId);
+  const compact = `${compactPrefix}-${seq}`;
+  return buildPrefixedBatchNumber(institutionCode, compact);
 }
 
 function buildCompactBatchNumber(mapped, enabledLas, streams, seq = "001") {
@@ -1266,7 +1365,7 @@ async function generateBatchNumber(query, institutionId, mappingId, userId, opti
         formatGradeCode(mapped.grade)
       ].join("-");
       const seq = await nextCompactBatchSeq(query, institutionId, prefix);
-      const batchNumber = buildCompactBatchNumber(mapped, subset, mapped.mapping_json?.streams || [], seq);
+      const batchNumber = await finalizeBatchNumber(query, institutionId, prefix, seq);
       const result = await query(
         `INSERT INTO exam_batch_numbers
          (institution_id, mapping_id, batch_number, grade, academic_year, term, exam_session, batch_json, status, created_by)
@@ -1306,7 +1405,7 @@ async function generateBatchNumber(query, institutionId, mappingId, userId, opti
       formatGradeCode(mapped.grade)
     ].join("-");
     const seq = await nextCompactBatchSeq(query, institutionId, prefix);
-    const batchNumber = buildCompactBatchNumber(mapped, enabledLas, streamArr, seq);
+    const batchNumber = await finalizeBatchNumber(query, institutionId, prefix, seq);
     const existingBatchRows = await query(
       `SELECT * FROM exam_batch_numbers
        WHERE institution_id = ? AND batch_number = ? AND status = 'active'
@@ -1366,6 +1465,18 @@ async function generateBatchNumber(query, institutionId, mappingId, userId, opti
   };
 }
 
+async function findScopeDuplicateBatch(query, institutionId, scope, excludeBatchId = 0) {
+  const { academicYear, term, examSession, gradeLabel } = scope;
+  const rows = await query(
+    `SELECT id, batch_number, status, grade FROM exam_batch_numbers
+     WHERE institution_id = ? AND academic_year = ? AND term = ? AND exam_session = ?
+       AND grade = ? AND status IN ('active','inactive')
+     ORDER BY id DESC`,
+    [institutionId, academicYear, term, examSession, gradeLabel]
+  ).catch(() => []);
+  return rows.filter((row) => !excludeBatchId || Number(row.id) !== Number(excludeBatchId));
+}
+
 async function generateManualBatch(query, institutionId, body, userId) {
   const academicYear = clean(body.academic_year);
   const term = clean(body.term);
@@ -1379,6 +1490,27 @@ async function generateManualBatch(query, institutionId, body, userId) {
   const isSelectedGrades = /^selected$|__selected__/i.test(grade)
     || (Array.isArray(body.selected_grades) && body.selected_grades.length > 0);
   const institutionLevel = await getInstitutionLevel(query, institutionId);
+  const editBatch = await loadBatchForManualEdit(query, institutionId, body);
+  const wantsInPlaceUpdate = Boolean(body.update_in_place || body.batch_id || clean(body.editing_batch_number));
+  const excludeBatchId = editBatch?.id || Number(body.batch_id) || 0;
+  const scopeGradeLabel = isSelectedGrades ? "Selected" : isAllGrades ? "All" : grade;
+
+  if (!wantsInPlaceUpdate) {
+    const duplicates = await findScopeDuplicateBatch(query, institutionId, {
+      academicYear,
+      term,
+      examSession,
+      gradeLabel: scopeGradeLabel
+    }, excludeBatchId);
+    if (duplicates.length) {
+      const ref = duplicates.map((row) => row.batch_number).join(", ");
+      return {
+        error: `A batch already exists for ${academicYear} · ${term} · ${examSession} · ${scopeGradeLabel} (${ref}). Edit the existing batch or archive it before creating another.`,
+        status: 409,
+        existing_batches: duplicates
+      };
+    }
+  }
 
   if (isSelectedGrades) {
     const catalogInput = Array.isArray(body.grades_catalog) ? body.grades_catalog : [];
@@ -1490,12 +1622,6 @@ async function generateManualBatch(query, institutionId, body, userId) {
       }
     };
 
-    const editBatch = await loadBatchForManualEdit(query, institutionId, body);
-    const wantsInPlaceUpdate = Boolean(
-      body.update_in_place
-      || body.batch_id
-      || clean(body.editing_batch_number)
-    );
     if (wantsInPlaceUpdate && !editBatch) {
       const ref = clean(body.editing_batch_number) || String(body.batch_id || "").trim() || "batch";
       return {
@@ -1548,8 +1674,18 @@ async function generateManualBatch(query, institutionId, body, userId) {
         [mappingId, jsonStr(batchJson), academicYear, term, examSession, "Selected", batchId, institutionId]
       );
     } else {
-      const seq = await nextCompactBatchSeq(query, institutionId, prefix);
-      batchNumber = `${prefix}-${seq}`;
+      const assigned = await assignManualBatchNumber(query, institutionId, {
+        academicYear,
+        term,
+        examSession,
+        grade: "Selected",
+        gradeCode: "SEL"
+      });
+      if (assigned.error) return assigned;
+      batchNumber = assigned.batch_number;
+      batchJson.batch_serial_letter = assigned.batch_serial_letter;
+      batchJson.compact_batch_number = assigned.compact_batch_number;
+      batchJson.institution_prefix = assigned.institution_prefix;
       batchJson.mapping_id = null;
 
       const mappingResult = await query(
@@ -1602,6 +1738,11 @@ async function generateManualBatch(query, institutionId, body, userId) {
       streams: r.streams
     }));
 
+    const scopeResult = await examBatchScope.insertBatchScope(query, batchId, gradesCatalog).catch((err) => {
+      console.warn("[IMIS] exam_batch_scope insert failed:", err?.message || err);
+      return { inserted: 0, error: err?.message };
+    });
+
     return {
       id: batchId,
       batch_number: batchNumber,
@@ -1611,6 +1752,7 @@ async function generateManualBatch(query, institutionId, body, userId) {
       grade_count: gradesCatalog.length,
       learning_area_count: unionLas.length,
       grades_learning_areas: laCountByGrade,
+      scope_rows: scopeResult.inserted || 0,
       manual: true,
       selected_grades: true,
       single_batch: true,
@@ -1667,14 +1809,15 @@ async function generateManualBatch(query, institutionId, body, userId) {
       learning_areas: unionLas
     };
 
-    const prefix = [
-      formatYearShort(academicYear),
-      formatTermCode(term),
-      formatSessionCode(examSession),
-      "ALL"
-    ].join("-");
-    const seq = await nextCompactBatchSeq(query, institutionId, prefix);
-    const batchNumber = `${prefix}-${seq}`;
+    const assignedAll = await assignManualBatchNumber(query, institutionId, {
+      academicYear,
+      term,
+      examSession,
+      grade: "All",
+      gradeCode: "ALL"
+    });
+    if (assignedAll.error) return assignedAll;
+    const batchNumber = assignedAll.batch_number;
 
     const batchJson = {
       mapping_id: null,
@@ -1685,6 +1828,9 @@ async function generateManualBatch(query, institutionId, body, userId) {
       institution_level: institutionLevel,
       batch_mode: "all_grades",
       all_grades: true,
+      batch_serial_letter: assignedAll.batch_serial_letter,
+      compact_batch_number: assignedAll.compact_batch_number,
+      institution_prefix: assignedAll.institution_prefix,
       grades_catalog: gradesCatalog,
       learning_areas: unionLas,
       streams: [],
@@ -1747,6 +1893,11 @@ async function generateManualBatch(query, institutionId, body, userId) {
       batchId = result.insertId;
     }
 
+    const scopeResult = await examBatchScope.insertBatchScope(query, batchId, gradesCatalog).catch((err) => {
+      console.warn("[IMIS] exam_batch_scope insert failed:", err?.message || err);
+      return { inserted: 0, error: err?.message };
+    });
+
     return {
       id: batchId,
       batch_number: batchNumber,
@@ -1755,6 +1906,7 @@ async function generateManualBatch(query, institutionId, body, userId) {
       grades: allGrades,
       grade_count: gradesCatalog.length,
       learning_area_count: unionLas.length,
+      scope_rows: scopeResult.inserted || 0,
       manual: true,
       all_grades: true,
       single_batch: true,
@@ -1848,10 +2000,22 @@ async function generateManualBatch(query, institutionId, body, userId) {
 
   const batchResult = await generateBatchNumber(query, institutionId, mappingId, userId, { mode: "grade" });
   if (batchResult.error) return batchResult;
+  const singleCatalog = [{
+    grade,
+    streams,
+    learning_areas: (curriculumLas.length ? curriculumLas : fallbackLas).map((la) => ({ ...la, grade }))
+  }];
+  const scopeResult = batchResult.id
+    ? await examBatchScope.insertBatchScope(query, batchResult.id, singleCatalog).catch((err) => {
+      console.warn("[IMIS] exam_batch_scope insert failed:", err?.message || err);
+      return { inserted: 0, error: err?.message };
+    })
+    : { inserted: 0 };
   return {
     ...batchResult,
     mapping_id: mappingId,
     streams,
+    scope_rows: scopeResult.inserted || 0,
     manual: true,
     message: batchResult.message || `Manual batch generated for ${grade}.`
   };
@@ -1859,29 +2023,42 @@ async function generateManualBatch(query, institutionId, body, userId) {
 
 async function listBatches(query, institutionId, filters = {}) {
   const params = [institutionId];
-  let sql = `SELECT b.*, u.full_name AS created_by_name
-             FROM exam_batch_numbers b
-             LEFT JOIN users u ON u.id = b.created_by
-             WHERE b.institution_id = ?`;
+  let where = `WHERE institution_id = ?`;
   if (filters.status) {
-    sql += ` AND b.status = ?`;
+    where += ` AND status = ?`;
     params.push(clean(filters.status));
   } else if (String(filters.include_all_status || "").toLowerCase() === "1"
     || String(filters.include_all_status || "").toLowerCase() === "true") {
-    sql += ` AND b.status != 'archived'`;
+    where += ` AND status != 'archived'`;
   } else if (String(filters.include_inactive || "").toLowerCase() === "1"
     || String(filters.include_inactive || "").toLowerCase() === "true") {
-    sql += ` AND b.status IN ('active','inactive')`;
+    where += ` AND status IN ('active','inactive')`;
   } else if (!filters.include_archived) {
-    sql += ` AND b.status = 'active'`;
+    where += ` AND status = 'active'`;
   }
   if (filters.grade) {
-    sql += ` AND b.grade = ?`;
+    where += ` AND grade = ?`;
     params.push(clean(filters.grade));
   }
-  sql += ` ORDER BY b.created_at DESC LIMIT 500`;
-  const rows = await query(sql, params).catch(() => []);
-  const mappedRows = rows.map((row) => mapRow(row));
+  /* Avoid SELECT b.* ORDER BY created_at — large batch_json rows (e.g. ~480KB on MT-ALL-002)
+     exhaust MySQL sort buffer (ERROR 1038) at Joel Omino scale. Sort ids first, then join. */
+  const sql = `SELECT b.id, b.institution_id, b.batch_number, b.grade, b.term, b.exam_session,
+                      b.academic_year, b.status, b.created_at, b.updated_at, b.created_by,
+                      u.full_name AS created_by_name
+               FROM exam_batch_numbers b
+               INNER JOIN (
+                 SELECT id FROM exam_batch_numbers
+                 ${where}
+                 ORDER BY id DESC
+                 LIMIT 500
+               ) pick ON pick.id = b.id
+               LEFT JOIN users u ON u.id = b.created_by AND u.institution_id = b.institution_id`;
+  const rows = await query(sql, params).catch((err) => {
+    console.warn("[IMIS listBatches] query failed:", err?.message || err);
+    return [];
+  });
+  rows.sort((a, b) => Number(b.id || 0) - Number(a.id || 0));
+  const mappedRows = rows.map((row) => mapRow({ ...row, batch_json: null }));
   const includeWorkflow = !["0", "false", "no"].includes(String(filters.include_workflow || "").toLowerCase());
   if (!includeWorkflow) {
     return mappedRows.map((mapped) => ({
@@ -5338,6 +5515,38 @@ async function listOpenRegistrationBanners(query, institutionId) {
     }));
 }
 
+async function ensureManualLearnerRecord(query, institutionId, row) {
+  const name = clean(row.learner_name || row.full_name);
+  const grade = clean(row.grade);
+  if (!name) return 0;
+  const existingId = Number(row.learner_id || row.id || 0);
+  if (existingId > 0) return existingId;
+  const match = await query(
+    `SELECT id FROM learners WHERE institution_id=? AND UPPER(TRIM(full_name))=? AND grade=? LIMIT 1`,
+    [institutionId, name.toUpperCase(), grade]
+  ).catch(() => []);
+  if (match[0]?.id) return Number(match[0].id);
+  const { filterRowByTableColumns } = require("../utils/tableColumns");
+  const countRows = await query(`SELECT COUNT(*) AS c FROM learners WHERE institution_id=?`, [institutionId]).catch(() => [{ c: 0 }]);
+  const seq = Number(countRows[0]?.c || 0) + 1;
+  const admission = clean(row.admission_number) || `WNY/${String(seq).padStart(5, "0")}`;
+  const base = {
+    institution_id: institutionId,
+    full_name: name.toUpperCase(),
+    admission_number: admission,
+    grade: grade || "Grade 7",
+    stream: clean(row.stream) || null,
+    status: "active"
+  };
+  const insertRow = await filterRowByTableColumns("learners", base);
+  const cols = Object.keys(insertRow);
+  const result = await query(
+    `INSERT INTO learners (${cols.join(", ")}) VALUES (${cols.map(() => "?").join(", ")})`,
+    Object.values(insertRow)
+  );
+  return Number(result.insertId || 0);
+}
+
 async function registerLearners(query, institutionId, body, userId) {
   const batchId = Number(body.batch_id || 0);
   if (!batchId) return { error: "batch_id required.", status: 400 };
@@ -5391,9 +5600,13 @@ async function registerLearners(query, institutionId, body, userId) {
   for (const row of learners) {
     let learnerId = Number(row.learner_id || row.id || 0);
     const learnerName = clean(row.learner_name || row.full_name);
-    if (!learnerId && learnerName) {
-      learnerId = -(Date.now() + seq + pending.length);
-      row.metadata = { ...(row.metadata || {}), manual_entry: true, manual_registered_at: new Date().toISOString() };
+    const wasManual = !learnerId && Boolean(learnerName);
+    if (wasManual) {
+      learnerId = await ensureManualLearnerRecord(query, institutionId, row);
+      if (learnerId) {
+        row.learner_id = learnerId;
+        row.metadata = { ...(row.metadata || {}), manual_entry: true, manual_registered_at: new Date().toISOString() };
+      }
     }
     if (!learnerId) continue;
     const assessmentNumber = row.assessment_number || `AN/${batch.batch_number}/${String(seq).padStart(4, "0")}`;
@@ -5785,7 +5998,7 @@ async function excludeLearnerFromMeritList(query, institutionId, batchId, learne
   if (userId) {
     await generateMeritList(query, institutionId, batchId, userId).catch(() => null);
   }
-  invalidateMeritReportCache(institutionId);
+  invalidateMeritReportCache(institutionId, batchId);
   invalidateModerationListCache(institutionId, batchId);
   const batch = await getBatch(query, institutionId, batchId);
   return {
@@ -5804,7 +6017,7 @@ async function includeLearnerInMeritList(query, institutionId, batchId, learnerI
   if (userId) {
     await generateMeritList(query, institutionId, batchId, userId).catch(() => null);
   }
-  invalidateMeritReportCache(institutionId);
+  invalidateMeritReportCache(institutionId, batchId);
   const batch = await getBatch(query, institutionId, batchId);
   return {
     learner_id: lid,
@@ -5849,7 +6062,7 @@ async function refreshModerationAndMeritAfterPurge(query, institutionId, batchId
   if (userId) {
     await generateMeritList(query, institutionId, batchId, userId).catch(() => null);
   }
-  invalidateMeritReportCache(institutionId);
+  invalidateMeritReportCache(institutionId, batchId);
 }
 
 async function removeLearnerFromModerationSnapshot(query, institutionId, batchId, learnerId) {
@@ -5872,10 +6085,13 @@ async function removeLearnerFromModerationSnapshot(query, institutionId, batchId
 
 async function purgeLearnerFromBatchExam(query, institutionId, batchId, learnerId) {
   if (!batchId || !learnerId) return { marks_deleted: 0, moderation_updated: false };
-  const delRes = await query(
-    `DELETE FROM exam_marks_records WHERE institution_id=? AND batch_id=? AND learner_id=?`,
-    [institutionId, batchId, learnerId]
-  ).catch(() => null);
+  const { archiveExamMarks } = require("./examRecordProtection");
+  const delRes = await archiveExamMarks(query, {
+    institutionId,
+    batchId,
+    learnerId,
+    reason: "Learner excluded from batch merit — marks archived"
+  });
   await query(
     `DELETE FROM exam_malpractice_records WHERE institution_id=? AND batch_id=? AND learner_id=?`,
     [institutionId, batchId, learnerId]
@@ -5893,7 +6109,7 @@ async function purgeLearnerFromBatchExam(query, institutionId, batchId, learnerI
   ).catch(() => null);
   const moderationUpdated = await removeLearnerFromModerationSnapshot(query, institutionId, batchId, learnerId);
   invalidateModerationListCache(institutionId, batchId);
-  invalidateMeritReportCache(institutionId);
+  invalidateMeritReportCache(institutionId, batchId);
   return {
     marks_deleted: Number(delRes?.affectedRows || 0),
     moderation_updated: moderationUpdated
@@ -5994,7 +6210,7 @@ async function updateNominalRollLearner(query, institutionId, registrationId, bo
     }
   }
 
-  invalidateMeritReportCache(institutionId);
+  invalidateMeritReportCache(institutionId, batchId);
   return {
     id: registrationId,
     learner_id: row.learner_id,
@@ -6060,7 +6276,7 @@ async function syncMarksEntryLearnerName(query, institutionId, batchId, learnerI
         grade: grade || undefined,
         stream: stream || undefined
       });
-      invalidateMeritReportCache(institutionId);
+      invalidateMeritReportCache(institutionId, batchId);
       return { skipped: true, unchanged: true, learner_id: learnerId, learner_name: learnerName };
     }
     return updateNominalRollLearner(query, institutionId, regRows[0].id, {
@@ -6096,7 +6312,7 @@ async function syncMarksEntryLearnerName(query, institutionId, batchId, learnerI
     grade: grade || undefined,
     stream: stream || undefined
   });
-  invalidateMeritReportCache(institutionId);
+  invalidateMeritReportCache(institutionId, batchId);
   return { learner_id: learnerId, learner_name: learnerName, grade, stream, batch_id: batchId };
 }
 
@@ -6431,7 +6647,7 @@ async function listMarksEntryTrail(query, institutionId, filters = {}) {
   const grade = clean(filters.grade);
   const stream = clean(filters.stream);
   const q = clean(filters.q);
-  const limit = Math.min(50000, Math.max(1, Number(filters.limit || 5000)));
+  const limit = Math.min(2000, Math.max(1, Number(filters.limit || 1000)));
   const offset = Math.max(0, Number(filters.offset || 0));
   const params = [institutionId];
   let where = ` FROM exam_marks_entry_trail WHERE institution_id=?`;
@@ -6536,7 +6752,11 @@ async function saveMarks(query, institutionId, body, userId, userRoleFallback, t
     })]
   );
   invalidateModerationListCache(institutionId, batchId);
-  invalidateMeritReportCache(institutionId);
+  invalidateMeritReportCache(institutionId, batchId);
+  try {
+    const summativeAnalytics = require("./analytics/summativeAnalytics");
+    await summativeAnalytics.invalidateSummativeCache(institutionId, batchId);
+  } catch (_) { /* optional */ }
   await supersedeBatchSerials(query, institutionId, batchId, null).catch(() => null);
   const skipModeration = Boolean(body.skip_moderation_sync);
   if (!skipModeration && !SKIP_MODERATION_ON_MARKS_SAVE) {
@@ -6643,7 +6863,7 @@ async function saveMarksBulk(query, institutionId, body, userId, userRoleFallbac
         stream: clean(body?.stream)
       }, userId);
       if (nameResult?.error) return nameResult;
-      invalidateMeritReportCache(institutionId);
+      invalidateMeritReportCache(institutionId, batchId);
       return {
         batch_id: batchId,
         saved: 0,
@@ -6874,6 +7094,7 @@ async function saveMarksBulk(query, institutionId, body, userId, userRoleFallbac
   }
 
   if (batchId && saved > 0) {
+    invalidateMarksEntryCache();
     invalidateModerationListCache(institutionId, batchId);
     const batchGrade = clean(items[0]?.grade) || "";
     const learnerIds = [...new Set(items.map((i) => Number(i.learner_id)).filter(Boolean))];
@@ -6897,7 +7118,7 @@ async function saveMarksBulk(query, institutionId, body, userId, userRoleFallbac
         }
       }
       if (!skipModeration) {
-        invalidateMeritReportCache(institutionId);
+        invalidateMeritReportCache(institutionId, batchId);
         await supersedeBatchSerials(query, institutionId, batchId, null).catch(() => null);
       }
       if (process.env.IMIS_SKIP_COMPOSITE_ON_BULK === "1") {
@@ -7127,12 +7348,23 @@ async function purgePhantomCompositeMarksFromDb(query, institutionId, batchId, m
   }
   if (deleted > 0) {
     invalidateModerationListCache(institutionId, batchId);
-    invalidateMeritReportCache(institutionId);
+    invalidateMeritReportCache(institutionId, batchId);
   }
   return deleted;
 }
 
 async function listMarksForEntry(query, institutionId, batchId, filters = {}) {
+  const skipCache = filters.fresh === "1" || filters.fresh === true || filters.fresh === "true";
+  const cacheParts = {
+    batchId: Number(batchId),
+    grade: clean(filters.grade),
+    stream: clean(filters.stream),
+    learning_area: clean(filters.learning_area)
+  };
+  if (!skipCache && batchId) {
+    const cached = await cacheService.get("marks_entry", { institutionId, ...cacheParts });
+    if (Array.isArray(cached)) return cached;
+  }
   const batch = batchId ? await getBatch(query, institutionId, batchId).catch(() => null) : null;
   // Batch isolation: marks entry shows ONLY learners registered on THIS batch's nominal roll.
   // Never fall back to the institution-wide grade enrolment — an unregistered batch must show no learners.
@@ -7159,11 +7391,21 @@ async function listMarksForEntry(query, institutionId, batchId, filters = {}) {
     marksSql += ` ${laFilter.sql}`;
     marksParams.push(...laFilter.params);
   }
-  if (learnerIds.length) {
+  let allMarksRows = [];
+  if (!learnerIds.length) {
+    allMarksRows = await query(marksSql, marksParams).catch(() => []);
+  } else if (learnerIds.length <= 400) {
     marksSql += ` AND m.learner_id IN (${learnerIds.map(() => "?").join(",")})`;
-    marksParams.push(...learnerIds);
+    allMarksRows = await query(marksSql, [...marksParams, ...learnerIds]).catch(() => []);
+  } else {
+    const chunkSize = 400;
+    for (let i = 0; i < learnerIds.length; i += chunkSize) {
+      const chunk = learnerIds.slice(i, i + chunkSize);
+      const chunkSql = `${marksSql} AND m.learner_id IN (${chunk.map(() => "?").join(",")})`;
+      const rows = await query(chunkSql, [...marksParams, ...chunk]).catch(() => []);
+      allMarksRows.push(...rows);
+    }
   }
-  const allMarksRows = await query(marksSql, marksParams).catch(() => []);
   const malRows = await query(
     `SELECT learner_id, learning_area, status FROM exam_malpractice_records
      WHERE institution_id=? AND batch_id=? AND status IN ('exam_cancelled','Exam Cancelled')`,
@@ -7210,7 +7452,7 @@ async function listMarksForEntry(query, institutionId, batchId, filters = {}) {
     if (!marksByLearner.has(lid)) marksByLearner.set(lid, []);
     marksByLearner.get(lid).push(m);
   });
-  return nominal.map((n) => {
+  const items = nominal.map((n) => {
     if (!learningArea) {
       const learnerMarks = marksByLearner.get(Number(n.learner_id || n.id)) || [];
       const primary = learnerMarks[0];
@@ -7269,6 +7511,10 @@ async function listMarksForEntry(query, institutionId, batchId, filters = {}) {
       }))
     };
   });
+  if (!skipCache && batchId && items.length) {
+    void cacheService.set("marks_entry", { institutionId, ...cacheParts }, items, MARKS_ENTRY_CACHE_TTL_SECONDS);
+  }
+  return items;
 }
 
 async function moderationNeedsRebuild(query, institutionId, batchId, mapped = []) {
@@ -7291,12 +7537,27 @@ async function moderationNeedsRebuild(query, institutionId, batchId, mapped = []
 
 async function fetchModerationRows(query, institutionId, batchId, limit = 100) {
   const params = [institutionId];
-  const lim = batchId ? 5 : Math.max(1, Number(limit) || 100);
-  let idSql = `SELECT id FROM exam_moderation_batches WHERE institution_id = ?`;
   if (batchId) {
-    idSql += ` AND batch_id = ?`;
-    params.push(batchId);
+    const idRows = await query(
+      `SELECT id FROM exam_moderation_batches
+       WHERE institution_id = ? AND batch_id = ?
+       ORDER BY id DESC LIMIT 1`,
+      [institutionId, batchId]
+    ).catch((err) => {
+      console.error("[listModeration] id query failed:", err?.message || err);
+      return [];
+    });
+    if (!idRows.length) return [];
+    return query(
+      `SELECT * FROM exam_moderation_batches WHERE id = ?`,
+      [idRows[0].id]
+    ).catch((err) => {
+      console.error("[listModeration] fetch failed:", err?.message || err);
+      return [];
+    });
   }
+  const lim = Math.max(1, Number(limit) || 100);
+  let idSql = `SELECT id FROM exam_moderation_batches WHERE institution_id = ?`;
   idSql += ` ORDER BY id DESC LIMIT ${lim}`;
   const idRows = await query(idSql, params).catch((err) => {
     console.error("[listModeration] id query failed:", err?.message || err);
@@ -7565,8 +7826,8 @@ async function processModerationIncremental(query, institutionId, batchId, userI
     };
   }
 
-  const marksRows = await query(
-    `SELECT m.*,
+  const scopeToAffected = affectedIds.size > 0 && affectedIds.size <= Math.max(500, existingLearners.length * 0.85);
+  const marksBaseSql = `SELECT m.*,
        COALESCE(c.learner_name, l.full_name) AS learner_name,
        COALESCE(c.grade, l.grade, l.form_name) AS grade,
        COALESCE(c.stream, l.stream) AS stream,
@@ -7575,9 +7836,22 @@ async function processModerationIncremental(query, institutionId, batchId, userI
      LEFT JOIN exam_candidate_registrations c
        ON c.institution_id = m.institution_id AND c.batch_id = m.batch_id AND c.learner_id = m.learner_id
      LEFT JOIN learners l ON l.id = m.learner_id AND l.institution_id = m.institution_id
-     WHERE m.institution_id=? AND m.batch_id=?`,
-    [institutionId, batchId]
-  ).catch(() => []);
+     WHERE m.institution_id=? AND m.batch_id=?`;
+  let marksRows = [];
+  if (scopeToAffected) {
+    const idList = [...affectedIds];
+    const chunkSize = 400;
+    for (let i = 0; i < idList.length; i += chunkSize) {
+      const chunk = idList.slice(i, i + chunkSize);
+      const rows = await query(
+        `${marksBaseSql} AND m.learner_id IN (${chunk.map(() => "?").join(",")})`,
+        [institutionId, batchId, ...chunk]
+      ).catch(() => []);
+      marksRows.push(...rows);
+    }
+  } else {
+    marksRows = await query(marksBaseSql, [institutionId, batchId]).catch(() => []);
+  }
   const filteredMarksRows = filterMarksRowsForActiveRoll(marksRows, activeIds, excludedIds);
 
   const batchGrade = batch.grade && !/^all$/i.test(String(batch.grade || ""))
@@ -7628,7 +7902,7 @@ async function processModerationIncremental(query, institutionId, batchId, userI
 
   invalidateModerationListCache(institutionId, batchId);
   if (process.env.IMIS_SKIP_MERIT_INVALIDATE_ON_PROCESS !== "1") {
-    invalidateMeritReportCache(institutionId);
+    invalidateMeritReportCache(institutionId, batchId);
   }
 
   await saveModerationSnapshot(
@@ -7727,7 +8001,10 @@ async function processModeration(query, institutionId, batchId, body, userId) {
   const batchLasRaw = (batch.batch_json?.grade_memory?.learning_areas || batch.batch_json?.learning_areas || [])
     .map((la) => la.learning_area || la.name)
     .filter(Boolean);
-  const midTermLas = [...new Set(levelLas)];
+  const scopeLas = await examBatchScope.listBatchScopeLearningAreas(query, batchId, batchGrade).catch(() => []);
+  const midTermLas = scopeLas.length
+    ? [...new Set(scopeLas)]
+    : [...new Set(levelLas)];
   const markLasInMidTerm = markLas.filter((la) =>
     midTermLas.some((parent) => laKeysMatch(parent, la))
     || midTermLas.some((parent) => (SUBJECT_ALIASES[parent] || []).some((a) => laKeysMatch(a, la)))
@@ -7753,6 +8030,35 @@ async function processModeration(query, institutionId, batchId, body, userId) {
       learnerRowFromMarksRows(lid, rows, { joel, batchGrade })
     )
   );
+
+  const rollDetail = await query(
+    `SELECT c.learner_id, COALESCE(c.learner_name, l.full_name) AS learner_name,
+       COALESCE(c.grade, l.grade, l.form_name) AS grade, COALESCE(c.stream, l.stream) AS stream,
+       UPPER(LEFT(COALESCE(l.gender, ''), 1)) AS gender
+     FROM exam_candidate_registrations c
+     LEFT JOIN learners l ON l.id = c.learner_id AND l.institution_id = c.institution_id
+     WHERE c.institution_id=? AND c.batch_id=? AND c.status IN ('registered','confirmed')`,
+    [institutionId, batchId]
+  ).catch(() => []);
+  const existingLearnerIds = new Set(learnerRows.map((r) => Number(r.learner_id)));
+  rollDetail.forEach((n) => {
+    const lid = Number(n.learner_id);
+    if (!lid || excludedIds.has(lid)) return;
+    if (activeIds.size && !activeIds.has(lid)) return;
+    if (existingLearnerIds.has(lid)) return;
+    const g = standardizeGradeLabel(n.grade) || n.grade || batchGrade;
+    learnerRows.push({
+      learner_id: lid,
+      learner_name: n.learner_name || "",
+      grade: g,
+      stream: n.stream || "",
+      gender: n.gender || "",
+      subjects: {},
+      total: 0,
+      count: 0
+    });
+    existingLearnerIds.add(lid);
+  });
 
   const learnerHasEnteredMark = (r) =>
     Object.values(r.subjects || {}).some((s) => {
@@ -7780,6 +8086,18 @@ async function processModeration(query, institutionId, batchId, body, userId) {
     })
     .sort(compareModerationLearners);
 
+  const unranked = learnerRows
+    .filter((r) => !learnerHasEnteredMark(r))
+    .map((r) => ({
+      ...r,
+      total: 0,
+      mean: 0,
+      percentage: 0,
+      entered_la_count: 0,
+      cbc_band: null,
+      achievement_level: null
+    }));
+
   const byGrade = new Map();
   ranked.forEach((r) => {
     const g = standardizeGradeLabel(r.grade) || r.grade || standardizeGradeLabel(batchGrade) || batchGrade || "Unknown";
@@ -7800,6 +8118,16 @@ async function processModeration(query, institutionId, batchId, body, userId) {
     });
   });
 
+  unranked.forEach((r) => {
+    const g = standardizeGradeLabel(r.grade) || r.grade || standardizeGradeLabel(batchGrade) || batchGrade || "Unknown";
+    rankedWithPos.push({
+      ...r,
+      grade: g,
+      position: null,
+      row_no: null
+    });
+  });
+
   const marksJson = compactModerationMarksJson({
     learners: rankedWithPos,
     learning_areas: uniqueLas,
@@ -7810,7 +8138,8 @@ async function processModeration(query, institutionId, batchId, body, userId) {
 
   invalidateModerationListCache(institutionId, batchId);
   if (process.env.IMIS_SKIP_MERIT_INVALIDATE_ON_PROCESS !== "1") {
-    invalidateMeritReportCache(institutionId);
+    invalidateMeritReportCache(institutionId, batchId);
+    void invalidateMeritSnapshotCache(institutionId, batchId);
   }
 
   await saveModerationSnapshot(
@@ -7822,7 +8151,7 @@ async function processModeration(query, institutionId, batchId, body, userId) {
     [institutionId, batchId]
   );
 
-  return { batch_id: batchId, status: "processed", learner_count: ranked.length, marks_json: marksJson };
+  return { batch_id: batchId, status: "processed", learner_count: rankedWithPos.length, marks_json: marksJson };
   } finally {
     const fin = moderationProcessState.get(lockKey) || {};
     fin.running = false;
@@ -7969,9 +8298,34 @@ async function amendModerationMark(query, institutionId, body, userId, userRoleF
     }
   }
 
-  const refreshed = await processModerationEnsured(query, institutionId, batchId, userId);
-  await generateMeritList(query, institutionId, batchId, userId).catch(() => null);
-  invalidateMeritReportCache(institutionId);
+  let refreshed;
+  if (body.defer_moderation) {
+    invalidateMeritReportCache(institutionId, batchId);
+    return {
+      amended: true,
+      learner_id: learnerId,
+      marks_saved: marksList.length,
+      saved_marks: marksList.map((item) => ({
+        learning_area: item.learning_area,
+        marks: item.marks,
+        special_code: item.special_code || null
+      })),
+      learner_name_updated: nameUpdated,
+      learner_name: newName || clean(nominal[0].learner_name),
+      deferred: true
+    };
+  }
+  if (meritOverride) {
+    refreshed = await processModeration(query, institutionId, batchId, { incremental: true }, userId);
+    if (refreshed?.skipped) {
+      await new Promise((resolve) => setTimeout(resolve, 350));
+      refreshed = await processModeration(query, institutionId, batchId, { incremental: true }, userId);
+    }
+  } else {
+    refreshed = await processModerationEnsured(query, institutionId, batchId, userId);
+    await generateMeritList(query, institutionId, batchId, userId).catch(() => null);
+  }
+  invalidateMeritReportCache(institutionId, batchId);
   return {
     ...refreshed,
     amended: true,
@@ -7984,6 +8338,58 @@ async function amendModerationMark(query, institutionId, body, userId, userRoleF
     })),
     learner_name_updated: nameUpdated,
     learner_name: newName || clean(nominal[0].learner_name)
+  };
+}
+
+async function bulkAmendModerationMarks(query, institutionId, body, userId, userRoleFallback) {
+  const batchId = Number(body.batch_id || 0);
+  const items = Array.isArray(body.items) ? body.items : [];
+  if (!batchId || !items.length) {
+    return { error: "batch_id and items[] required.", status: 400 };
+  }
+  const meritOverride = body.merit_list_amend !== false;
+  const saved = [];
+  const errors = [];
+  for (const item of items) {
+    const learnerId = Number(item?.learner_id || 0);
+    if (!learnerId) continue;
+    const result = await amendModerationMark(query, institutionId, {
+      batch_id: batchId,
+      learner_id: learnerId,
+      marks: item.marks,
+      learner_name: item.learner_name,
+      merit_list_amend: meritOverride,
+      defer_moderation: true
+    }, userId, userRoleFallback);
+    if (result?.error) {
+      errors.push({ learner_id: learnerId, error: result.error, status: result.status || 400 });
+    } else {
+      saved.push(result);
+    }
+  }
+  if (!saved.length) {
+    return {
+      error: errors[0]?.error || "No marks saved.",
+      status: errors[0]?.status || 400,
+      errors
+    };
+  }
+  let refreshed;
+  if (meritOverride && !body.defer_moderation) {
+    refreshed = await processModeration(query, institutionId, batchId, { incremental: true }, userId);
+    if (refreshed?.skipped) {
+      await new Promise((resolve) => setTimeout(resolve, 350));
+      refreshed = await processModeration(query, institutionId, batchId, { incremental: true }, userId);
+    }
+  }
+  invalidateMeritReportCache(institutionId, batchId);
+  return {
+    batch_id: batchId,
+    amended: true,
+    saved_learners: saved.length,
+    marks_saved: saved.reduce((n, r) => n + Number(r.marks_saved || 0), 0),
+    marks_json: refreshed?.marks_json,
+    errors: errors.length ? errors : undefined
   };
 }
 
@@ -8071,7 +8477,7 @@ async function verifyBatch(query, institutionId, batchId, userId) {
     `UPDATE exam_marks_records SET status='verified' WHERE institution_id=? AND batch_id=?`,
     [institutionId, batchId]
   );
-  invalidateMeritReportCache(institutionId);
+  invalidateMeritReportCache(institutionId, batchId);
   await syncAcademicMarksFromExamBatch(query, institutionId, batchId, userId).catch(() => null);
   return { batch_id: batchId, status: "verified" };
 }
@@ -8150,9 +8556,17 @@ async function generateMeritList(query, institutionId, batchId, userId) {
      WHERE institution_id = ? AND batch_id = ? AND status IN ('registered','confirmed')`,
     [institutionId, batchId]
   ).catch(() => []);
-  const allowedLearnerIds = new Set(
+  const rollLearnerIds = new Set(
     [...nominalRows, ...regRows].map((r) => Number(r.learner_id)).filter((id) => id > 0)
   );
+  const moderationLearnerIds = new Set(
+    learners.map((l) => Number(l.learner_id || l.id)).filter((id) => id > 0)
+  );
+  const rollLooksComplete = nominalRows.length > 0 && rollLearnerIds.size >= moderationLearnerIds.size * 0.85;
+  let allowedLearnerIds = rollLearnerIds;
+  if (moderationLearnerIds.size > 0 && !rollLooksComplete && moderationLearnerIds.size > rollLearnerIds.size) {
+    allowedLearnerIds = moderationLearnerIds;
+  }
   const excludedIds = await getExcludedLearnerIdSet(query, institutionId, batchId);
   if (allowedLearnerIds.size > 0) {
     learners = learners.filter((l) => allowedLearnerIds.has(Number(l.learner_id || l.id)));
@@ -8165,7 +8579,10 @@ async function generateMeritList(query, institutionId, batchId, userId) {
   const batchLasRaw = (batch?.batch_json?.grade_memory?.learning_areas || batch?.batch_json?.learning_areas || [])
     .map((l) => l.learning_area || l.name)
     .filter(Boolean);
-  const lasSource = resolveMeritListLearningAreas(learners, mod.grade, batch, joel);
+  const scopeLas = await examBatchScope.listBatchScopeLearningAreas(query, batchId, mod.grade || batch?.grade || "").catch(() => []);
+  const lasSource = scopeLas.length
+    ? scopeLas
+    : resolveMeritListLearningAreas(learners, mod.grade, batch, joel);
   const las = [...new Set(await filterBatchLearningAreasForInstitution(
     query,
     institutionId,
@@ -8373,7 +8790,8 @@ async function generateMeritList(query, institutionId, batchId, userId) {
   };
   if (typeof setImmediate === "function") setImmediate(deferredSync);
   else setTimeout(deferredSync, 0);
-  invalidateMeritReportCache(institutionId);
+  invalidateMeritReportCache(institutionId, batchId);
+  void invalidateMeritSnapshotCache(institutionId, batchId);
   return { batch_id: batchId, list_json: listJson, merit_list_id: meritListId };
 }
 
@@ -8483,7 +8901,7 @@ async function createMalpractice(query, institutionId, body, userId) {
       [institutionId, body.batch_id, body.learner_id, clean(body.learning_area), null, "Y", userId, "exam_cancelled", jsonStr({ malpractice_id: result.insertId })]
     ).catch(() => {});
     invalidateModerationListCache(institutionId, body.batch_id);
-    invalidateMeritReportCache(institutionId);
+    invalidateMeritReportCache(institutionId, body.batch_id);
     scheduleProcessModeration(query, institutionId, body.batch_id, { incremental: true }, userId, { immediate: true });
   }
   return { id: result.insertId };
@@ -9129,7 +9547,7 @@ async function restoreGrade1MarksVisibility(query, institutionId, batchId, userI
   }
 
   invalidateModerationListCache(institutionId, bid);
-  invalidateMeritReportCache(institutionId);
+  invalidateMeritReportCache(institutionId, bid);
 
   return {
     ...audit,
@@ -9270,7 +9688,7 @@ async function regenerateMeritFromModeration(query, institutionId, batchId, user
   }
 
   invalidateModerationListCache(institutionId, bid);
-  invalidateMeritReportCache(institutionId);
+  invalidateMeritReportCache(institutionId, bid);
 
   const audit = await auditGrade1MarksReconciliation(query, institutionId, bid, opts);
 
@@ -9348,11 +9766,14 @@ module.exports = {
   listModeration,
   processModeration,
   amendModerationMark,
+  bulkAmendModerationMarks,
   revertModerationMark,
   getBatchWorkflowStatus,
   verifyBatch,
   generateMeritList,
   getMeritList,
+  buildMeritSnapshot,
+  invalidateMeritSnapshotCache,
   listMalpractice,
   createMalpractice,
   updateMalpractice,

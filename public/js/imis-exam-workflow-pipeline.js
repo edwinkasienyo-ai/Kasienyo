@@ -2,7 +2,7 @@
  * IMIS Examination & Assessment Workflow Pipeline (Rev 323)
  */
 (function (global) {
-  const REV = "rev749-composite-sum-fix-v234";
+  const REV = "rev752-wanyama-merit-hub-fix-v252";
 
   function normalizePersonNameUpper(value) {
     const text = String(value ?? "").replace(/\s+/g, " ").trim();
@@ -16,6 +16,32 @@
       }
     } catch (_) { /* ignore */ }
     return `mes-${Date.now()}-${Math.random().toString(36).slice(2, 11)}`;
+  }
+
+  /** Profiler hooks — log durations to console; enable with ?imis_perf=1 or localStorage.imis_perf=1 */
+  function imisPerfEnabled() {
+    try {
+      if (global.localStorage?.getItem("imis_perf") === "1") return true;
+      return /(?:^|[?&])imis_perf=1(?:&|$)/.test(String(global.location?.search || ""));
+    } catch (_) { return false; }
+  }
+  function imisPerfStart(label) {
+    if (!imisPerfEnabled() || typeof performance === "undefined" || !performance.mark) return null;
+    const id = `imis:${label}:${performance.now()}`;
+    performance.mark(`${id}:start`);
+    return id;
+  }
+  function imisPerfEnd(label, startId) {
+    if (!startId || typeof performance === "undefined" || !performance.measure) return;
+    try {
+      performance.mark(`${startId}:end`);
+      performance.measure(`imis:${label}`, `${startId}:start`, `${startId}:end`);
+      const entry = performance.getEntriesByName(`imis:${label}`, "measure").pop();
+      if (entry) console.log(`[IMIS PERF] ${label}: ${entry.duration.toFixed(1)}ms`);
+      performance.clearMarks(`${startId}:start`);
+      performance.clearMarks(`${startId}:end`);
+      performance.clearMeasures(`imis:${label}`);
+    } catch (_) { /* ignore */ }
   }
 
   /** One display rule: 50 not 50.00; scores 0–9 show as 00–09; X/Y/I unchanged. */
@@ -244,6 +270,7 @@
     "ai-exam-generator",
     "marking-scheme", "exam-paper-design", "exam-paper-design-biodata",
     "exam-malpractice", "exam-entry", "moderation", "verification",
+    "emergency-marks-entry", "generate-zonal-script", "module-suspension",
     "batch-status",
     "merit-list", "final-merit-list", "subject-analysis", "stream-analysis",
     "report-cards", "ranking", "exam-results-hub", "result-database",
@@ -300,10 +327,14 @@
     miniMeritOpen: false,
     miniMeritEditActive: false,
     meritListEditActive: false,
+    emergencyMeritEditActive: false,
+    zonalScriptEditActive: false,
     miniMeritFilterGrade: "All",
     miniMeritFilterStream: "All",
     miniMeritFilterSearch: "",
-    modMeritPanel: "moderation",
+    modMeritPanel: "provisional",
+    emergencyAssessmentReportOpen: false,
+    _modMeritBatchLoadedId: 0,
     nomGradeFilter: "", nomStreamFilter: "", nomPanel: "roll", nomDbGradeFilter: "", nomDbStreamFilter: "", nomDbSearch: "",
     nomSearchFilter: "", nomEditingId: "",
     marksEntryEditLearnerId: "",
@@ -313,6 +344,97 @@
     ttInvStreamByGrade: {}, ttInvOverrideKeys: {},
     answerSheets: []
   };
+
+  /** Phase 1 perf: scoped marks API cache + deferred moderation sync flags */
+  const examMarksScopeCache = new Map();
+  const MARKS_SCOPE_CACHE_MS = 12000;
+  state._dirtyModerationBatches = state._dirtyModerationBatches || new Set();
+  let _meSearchDebounceTimer = null;
+  const _examPollState = { entryWindow: null, visibilityBound: false };
+
+  function marksScopeCacheKey(batchId, opts = {}) {
+    const bid = Number(batchId || 0);
+    const grade = opts.grade || effectiveMarksEntryGradeFilter?.() || "";
+    const stream = opts.stream || effectiveMarksEntryStreamFilter?.() || "";
+    const la = opts.learning_area || opts.learningArea || String(state.entryLA || "").trim();
+    const full = Boolean(opts.fullBatch);
+    return `marks:${bid}:${full ? "*" : (grade || "*")}:${stream || "*"}:${la || "*"}`;
+  }
+
+  function invalidateExamMarksScopeCache(batchId, learningArea = null) {
+    const prefix = `marks:${Number(batchId || 0)}:`;
+    for (const key of [...examMarksScopeCache.keys()]) {
+      if (!key.startsWith(prefix)) continue;
+      if (!learningArea || key.endsWith(`:${learningArea}`) || key.includes(`:${learningArea}:`)) {
+        examMarksScopeCache.delete(key);
+      }
+    }
+  }
+
+  function markModerationDirty(batchId) {
+    const bid = Number(batchId || state.selectedBatch?.id || 0);
+    if (bid) state._dirtyModerationBatches.add(bid);
+  }
+
+  async function flushDirtyModerationBatch(batchId, opts = {}) {
+    const bid = Number(batchId || state.selectedBatch?.id || 0);
+    if (!bid || !state._dirtyModerationBatches.has(bid)) return false;
+    state._dirtyModerationBatches.delete(bid);
+    return pushSavedMarksToModerationAndMerit(bid, { incremental: true, ...opts });
+  }
+
+  function isMeritOrModerationTabKey(key) {
+    const k = String(key || "").trim();
+    if (["merit-list", "final-merit-list", "moderation"].includes(k)) return true;
+    if (k === "moderation") return true;
+    return false;
+  }
+
+  function bindExamPollVisibility() {
+    if (_examPollState.visibilityBound || typeof document === "undefined") return;
+    _examPollState.visibilityBound = true;
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        stopMarksEntrySuspensionPoll();
+        if (_examPollState.entryWindow) {
+          clearInterval(_examPollState.entryWindow);
+          _examPollState.entryWindow = null;
+        }
+      } else {
+        void refreshMarksEntrySuspensionStatus();
+        startMarksEntrySuspensionPoll(document.querySelector(".imis-exam-phase-module[data-wf-last-tab='exam-entry']"));
+        startExamEntryWindowPollIfActive();
+      }
+    });
+  }
+
+  function startExamEntryWindowPollIfActive() {
+    if (_examPollState.entryWindow) return;
+    const host = document.querySelector(".imis-exam-phase-module[data-wf-last-tab='exam-entry']");
+    if (!host || document.hidden) return;
+    if (!global.__wfMeWindowWatchBound) return;
+    _examPollState.entryWindow = setInterval(() => {
+      if (document.hidden) {
+        clearInterval(_examPollState.entryWindow);
+        _examPollState.entryWindow = null;
+        return;
+      }
+      const h = document.querySelector(".imis-exam-phase-module[data-wf-last-tab='exam-entry']");
+      if (!h) {
+        clearInterval(_examPollState.entryWindow);
+        _examPollState.entryWindow = null;
+        return;
+      }
+      const nowClosed = isGlobalMarksEntryWindowClosed();
+      if (nowClosed === state._meWindowWasClosed) return;
+      state._meWindowWasClosed = nowClosed;
+      if (nowClosed && !isMarksEntryLeadershipBypass()) {
+        repaintMarksEntryPartial(h, "exam-entry", { forceFull: true }).catch(() => {});
+      } else if (!nowClosed) {
+        repaintMarksEntryPartial(h, "exam-entry", { refreshLa: true }).catch(() => {});
+      }
+    }, 15000);
+  }
 
   function LK() { return global.IMIS_EXAM_LAYOUT_KIT || {}; }
   function esc(t) {
@@ -1074,7 +1196,22 @@
   function wireCompositePartUserEdited(inp) {
     if (!inp || inp.dataset.wfUserEditedWired === "1") return;
     inp.dataset.wfUserEditedWired = "1";
-    const markEdited = () => { inp.dataset.wfUserEdited = "1"; };
+    const markEdited = () => {
+      inp.dataset.wfUserEdited = "1";
+      inp.classList.add("ex-wf-mark-draft");
+      const td = inp.closest("td");
+      if (td) {
+        td.classList.remove("ex-wf-cell-filled", "ex-wf-cell-saved");
+        td.classList.add("ex-wf-cell-pending");
+      }
+      const compField = inp.closest(".ex-wf-comp-field");
+      if (compField) {
+        compField.classList.remove("ex-wf-comp-field--filled", "ex-wf-comp-field--saved");
+        compField.classList.add("ex-wf-comp-field--empty");
+      }
+      const row = inp.closest("tr[data-wf-learner-row]");
+      if (row) row.classList.add("ex-wf-row-draft");
+    };
     inp.addEventListener("input", markEdited);
     inp.addEventListener("change", markEdited);
   }
@@ -1566,10 +1703,10 @@
   }
 
   function assertMarksEntryEditAllowed(entryCheck = {}, opts = {}) {
+    if (isMarksEntryLeadershipBypass() || isMarksEntryAdmin()) return { allowed: true, reason: "leadership_bypass" };
     if (state._marksEntrySuspended && !opts.allowSuspendedSave) {
       return { allowed: false, reason: "marks_entry_suspended", message: MARKS_ENTRY_SUSPENSION_MSG };
     }
-    if (isMarksEntryLeadershipBypass() || isMarksEntryAdmin()) return { allowed: true, reason: "leadership_bypass" };
     if (joelOminoOpenMarksEntry()) return { allowed: true, reason: "joel_open_entry" };
     const blocked = marksEntryInteractionBlockedMessage();
     if (blocked) {
@@ -1784,7 +1921,49 @@
   }
 
   const OFFLINE_MARKS_KEY = "imis_offline_marks_queue_v1";
-  const BATCHES_CACHE_KEY = "imis_exam_batches_cache_v2";
+  const BATCHES_CACHE_KEY = "imis_exam_batches_cache_v3";
+  const BATCHES_CACHE_VERSION = "v4";
+
+  function batchesCacheStorageKey() {
+    const inst = institutionId() || 0;
+    const uid = Number(
+      global.portalContext?.user_id
+      || global.currentUser?.id
+      || global.portalContext?.id
+      || 0
+    );
+    return `imis_exam_batches_${BATCHES_CACHE_VERSION}_${inst}_${uid}`;
+  }
+
+  function clearBatchesCacheStorage() {
+    try {
+      sessionStorage.removeItem(BATCHES_CACHE_KEY);
+      sessionStorage.removeItem(batchesCacheStorageKey());
+    } catch (_) { /* ignore */ }
+  }
+
+  function filterBatchesForCurrentTenant(items) {
+    const inst = institutionId();
+    if (!inst) return (items || []).slice();
+    return (items || []).filter((b) => {
+      const rowInst = Number(b?.institution_id || 0);
+      return !rowInst || rowInst === inst;
+    });
+  }
+
+  function assertTenantBatchScope() {
+    const inst = institutionId();
+    if (!inst) return;
+    const before = (state.batches || []).length;
+    state.batches = filterBatchesForCurrentTenant(state.batches);
+    if (state.selectedBatch?.institution_id && Number(state.selectedBatch.institution_id) !== inst) {
+      state.selectedBatch = null;
+    }
+    if (state.selectedBatch?.id && !(state.batches || []).some((b) => Number(b.id) === Number(state.selectedBatch.id))) {
+      state.selectedBatch = state.batches[0] || null;
+    }
+    if (before !== (state.batches || []).length) clearBatchesCacheStorage();
+  }
   const MARKS_DRAFT_KEY = "imis_marks_entry_drafts_v1";
   const MARKS_ENTRY_AUTO_SAVED_MSG =
     "The marks you entered have been automatically saved for you by the system.";
@@ -1827,6 +2006,21 @@
     return /failed to fetch|networkerror|network error|load failed|net::err|offline.*api unavailable|request failed \(502\)|request failed \(503\)|request failed \(504\)/i.test(msg);
   }
 
+  const MARKS_SAVE_NETWORK_MSG =
+    "Marks could not be saved — your network connection is too weak or unstable. "
+    + "Please move to a stronger Wi‑Fi or mobile data signal, then tap Save again. "
+    + "Your entries remain on screen until saved successfully.";
+
+  function rejectOfflineMarksSave() {
+    return {
+      count: 0,
+      savedItems: [],
+      offline: false,
+      networkBlocked: true,
+      message: MARKS_SAVE_NETWORK_MSG
+    };
+  }
+
   function marksEntryFastSaveEnabled() {
     return true;
   }
@@ -1846,17 +2040,25 @@
     throw lastErr;
   }
 
-  async function flushOfflineMarksQueue() {
-    if (!navigator.onLine) return 0;
+  async function flushOfflineMarksQueue(opts = {}) {
+    if (!navigator.onLine && !opts.force) {
+      return { synced: 0, failed: 0, remaining: readOfflineMarksQueue().length, details: [], message: "Device offline." };
+    }
     const q = readOfflineMarksQueue();
-    if (!q.length) return 0;
+    if (!q.length) {
+      return { synced: 0, failed: 0, remaining: 0, details: [], message: "No offline marks queued." };
+    }
     const remaining = [];
     let synced = 0;
+    let failed = 0;
+    const details = [];
     const byBatch = new Map();
     for (const item of q) {
       const bid = Number(item.batch_id || 0);
       if (!bid) {
         remaining.push(item);
+        failed += 1;
+        details.push({ ...item, status: "failed", reason: "missing batch_id" });
         continue;
       }
       if (!byBatch.has(bid)) byBatch.set(bid, []);
@@ -1871,12 +2073,38 @@
           await api(`${API}/marks/bulk${instQ()}`, {
             method: "POST",
             body: JSON.stringify({ batch_id: batchId, items: chunk, idempotency_key: newMarksIdempotencyKey() }),
-            maxAttempts: 1
+            maxAttempts: 3
           });
           synced += chunk.length;
           syncedItems.push(...chunk);
-        } catch (_) {
+          chunk.forEach((item) => {
+            details.push({
+              learner_id: item.learner_id,
+              learner_name: item.learner_name || item.full_name || "",
+              grade: item.grade || "",
+              stream: item.stream || "",
+              learning_area: item.learning_area || "",
+              marks: item.marks,
+              batch_id: batchId,
+              status: "synced"
+            });
+          });
+        } catch (err) {
           remaining.push(...chunk);
+          failed += chunk.length;
+          chunk.forEach((item) => {
+            details.push({
+              learner_id: item.learner_id,
+              learner_name: item.learner_name || item.full_name || "",
+              grade: item.grade || "",
+              stream: item.stream || "",
+              learning_area: item.learning_area || "",
+              marks: item.marks,
+              batch_id: batchId,
+              status: "failed",
+              reason: String(err?.message || err).slice(0, 120)
+            });
+          });
         }
       }
       if (syncedItems.length) {
@@ -1891,8 +2119,68 @@
       }
     }
     writeOfflineMarksQueue(remaining);
-    if (synced) notify(`Synced ${synced} mark(s) saved while offline — moderation will update shortly.`, "success");
-    return synced;
+    state._offlineSyncReport = {
+      at: new Date().toISOString(),
+      synced,
+      failed,
+      remaining: remaining.length,
+      details
+    };
+    if (synced && !opts.silent) {
+      notify(`Synced ${synced} offline mark(s) to the server.`, "success");
+    }
+    return state._offlineSyncReport;
+  }
+
+  function buildOfflineMarksSyncPanelHtml() {
+    const q = readOfflineMarksQueue();
+    const report = state._offlineSyncReport || {};
+    const pending = q.length;
+    const detailRows = (report.details || []).slice(0, 200).map((d) =>
+      `<tr><td>${esc(d.learner_name || d.learner_id || "—")}</td><td>${esc(d.grade || "—")}</td><td>${esc(d.stream || "—")}</td><td>${esc(d.learning_area || "—")}</td><td>${esc(d.marks ?? "—")}</td><td>${d.status === "synced" ? "✓ Synced" : esc(d.reason || "Pending")}</td></tr>`
+    ).join("");
+    return `<div class="ex-wf-offline-sync-panel imis-no-print" data-wf-offline-sync-panel>
+      <div class="ex-wf-offline-sync-panel__head">
+        <h4><i class="fa fa-wifi"></i> Sync Offline Marks</h4>
+        <button type="button" class="ex-btn-sm ex-btn-accent" data-wf-offline-sync-run${!navigator.onLine ? " disabled" : ""}><i class="fa fa-cloud-upload-alt"></i> Sync now</button>
+      </div>
+      <p class="small-note">Marks saved on this device while offline are queued locally. Connect to stable Wi‑Fi and click <strong>Sync now</strong>.</p>
+      <p class="small-note"><strong>Pending:</strong> ${pending} · <strong>Last sync:</strong> ${report.at ? esc(new Date(report.at).toLocaleString()) : "—"} · <strong>Synced:</strong> ${Number(report.synced || 0)} · <strong>Failed:</strong> ${Number(report.failed || 0)}</p>
+      <div class="ex-wf-offline-sync-table-wrap" data-wf-offline-sync-log${detailRows ? "" : " hidden"}>
+        <table class="ex-table ex-wf-gold-table ex-wf-offline-sync-table"><thead><tr><th>Learner</th><th>Grade</th><th>Stream</th><th>Learning area</th><th>Mark</th><th>Status</th></tr></thead>
+        <tbody data-wf-offline-sync-log-body>${detailRows || ""}</tbody></table>
+      </div>
+    </div>`;
+  }
+
+  function wireOfflineMarksSyncPanel(host) {
+    const panel = host?.querySelector?.("[data-wf-offline-sync-panel]");
+    if (!panel || panel.dataset.wired === "1") return;
+    panel.dataset.wired = "1";
+    panel.querySelector("[data-wf-offline-sync-run]")?.addEventListener("click", async () => {
+      const btn = panel.querySelector("[data-wf-offline-sync-run]");
+      if (btn) btn.disabled = true;
+      try {
+        const report = await flushOfflineMarksQueue({ silent: false });
+        const logWrap = panel.querySelector("[data-wf-offline-sync-log]");
+        const logBody = panel.querySelector("[data-wf-offline-sync-log-body]");
+        if (logBody && report.details?.length) {
+          logBody.innerHTML = report.details.slice(0, 200).map((d) =>
+            `<tr><td>${esc(d.learner_name || d.learner_id || "—")}</td><td>${esc(d.grade || "—")}</td><td>${esc(d.stream || "—")}</td><td>${esc(d.learning_area || "—")}</td><td>${esc(d.marks ?? "—")}</td><td>${d.status === "synced" ? "✓ Synced" : esc(d.reason || "Failed")}</td></tr>`
+          ).join("");
+          if (logWrap) logWrap.hidden = false;
+        }
+        const meta = panel.querySelector(".small-note:nth-of-type(2)");
+        if (meta) {
+          meta.innerHTML = `<strong>Pending:</strong> ${readOfflineMarksQueue().length} · <strong>Last sync:</strong> ${esc(new Date(report.at || Date.now()).toLocaleString())} · <strong>Synced:</strong> ${Number(report.synced || 0)} · <strong>Failed:</strong> ${Number(report.failed || 0)}`;
+        }
+        if (!report.synced && !report.failed && report.message) notify(report.message, "info");
+      } catch (e) {
+        notify(e.message || "Offline sync failed.", "error");
+      } finally {
+        if (btn) btn.disabled = !navigator.onLine;
+      }
+    });
   }
 
   function chunkItemsForLocalState(items) {
@@ -2661,6 +2949,11 @@
     if (key === "exam-entry") {
       return asyncSafeRepaint(root, key);
     }
+    if (key === "moderation" && state.modMeritPanel && state.modMeritPanel !== "moderation") {
+      host.dataset.wfEvents = "";
+      host.innerHTML = render("moderation");
+      return wire(host, "moderation", moderationHubWireOpts());
+    }
     host.dataset.wfEvents = "";
     host.innerHTML = render(key);
     return wire(host, key);
@@ -2670,11 +2963,35 @@
     const host = workflowHost(root);
     if (!host) return;
     if (key === "exam-entry") {
+      if (state._meWizardPreload) {
+        state._meWizardPreload = false;
+        const bid = state.selectedBatch?.id;
+        if (bid) {
+          await populateMarksEntryLearners(bid, state.entryLA || "", { force: true, syncMarksLoad: true }).catch(() => {});
+        }
+      }
+      const exitingWizard = Boolean(host.querySelector("[data-wf-me-wizard]"));
+      if (exitingWizard) {
+        host.dataset.wfEvents = "";
+        host.innerHTML = render(key);
+        await wire(host, key, { skipDataLoad: false });
+        await repaintMarksEntryPartial(host, key, {
+          refreshLa: true,
+          refreshToolbar: true,
+          paintToken: state._meTbodyPaintToken
+        });
+        return;
+      }
       if (marksEntryFilterBarBusy(host)) {
         scheduleDeferredMarksEntryRepaint(host, key, { refreshLa: true, refreshToolbar: true });
         return;
       }
-      return repaintMarksEntryPartial(root, key, { refreshLa: true, refreshToolbar: true });
+      return repaintMarksEntryPartial(root, key, {
+        refreshLa: true,
+        refreshToolbar: true,
+        forceFull: Boolean(repaintOpts.forceFull),
+        showLoading: Boolean(repaintOpts.showLoading)
+      });
     }
     if (key === "exam-entry-authorization" || key === "entry-auth-database") {
       return asyncSafeRepaintEntryAuth(root, key, repaintOpts);
@@ -2684,11 +3001,14 @@
     await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     try {
       host.innerHTML = render(key);
-      await wire(host, key, {
-        skipDataLoad: Boolean(repaintOpts.skipDataLoad),
-        keepMeritPanel: Boolean(repaintOpts.keepMeritPanel),
-        modMeritPanel: repaintOpts.modMeritPanel
-      });
+      const wireOpts = key === "moderation" && state.modMeritPanel && state.modMeritPanel !== "moderation"
+        ? moderationHubWireOpts(repaintOpts)
+        : {
+          skipDataLoad: Boolean(repaintOpts.skipDataLoad),
+          keepMeritPanel: Boolean(repaintOpts.keepMeritPanel),
+          modMeritPanel: repaintOpts.modMeritPanel
+        };
+      await wire(host, key, wireOpts);
     } catch (err) {
       host.innerHTML = `<p class="ex-wf-alert ex-wf-alert--closed">${esc(err.message || "Could not refresh this view.")}</p>`;
       notify(err.message || "Could not refresh view.", "error");
@@ -3747,6 +4067,20 @@
     }
   }
 
+  function stopHeavyExamBackgroundWork(reason = "") {
+    disposeMarksEntryBackgroundWork(reason);
+    stopMarksEntrySuspensionPoll();
+    stopMeritListAutoRefresh();
+    if (state._modRefreshTimer) {
+      clearTimeout(state._modRefreshTimer);
+      state._modRefreshTimer = null;
+    }
+    if (state._emergencySearchDebounce) {
+      clearTimeout(state._emergencySearchDebounce);
+      state._emergencySearchDebounce = null;
+    }
+  }
+
   function startMarksEntryAuthPoll(host) {
     stopMarksEntryAuthPoll();
     startMarksEntrySuspensionPoll(host);
@@ -3936,8 +4270,8 @@
       const result = await saveAllSavableMarks(meHost, batchId).catch(() => null);
       saved = Number(result?.learnersSaved || 0);
     }
-    const offline = await flushOfflineMarksQueue().catch(() => 0);
-    return saved + Number(offline || 0);
+    const offline = await flushOfflineMarksQueue().catch(() => ({ synced: 0 }));
+    return saved + Number(offline?.synced || offline || 0);
   }
 
   async function openMarksEntryWindow(root, key) {
@@ -4909,8 +5243,8 @@
       name,
       motto: isJoel ? "Aspire For Excellence" : (portal.institution_motto || "Excellence Through Knowledge, Character & Service"),
       address: isJoel ? "P.O. Box 4286-40100, Kisumu" : (portal.institution_address || portal.address || "—"),
-      phone: isJoel ? "0724553402" : (portal.institution_phone || portal.phone || "—"),
-      email: isJoel ? "joelominopri06@yahoo.com" : (portal.institution_email || portal.email || "—"),
+      phone: isJoel ? "0748-747-167" : (portal.institution_phone || portal.phone || "—"),
+      email: isJoel ? "JOELOMINOJUNIORSCHOOL@GMAIL.COM / joelominopri06@yahoo.com" : (portal.institution_email || portal.email || "—"),
       imis: isJoel ? "042/CS/001" : (portal.institution_code || portal.nemis_code || "—"),
       logoUrl: isJoel ? "/images/joel-omino-logo.png" : (portal.institution_logo || ""),
       isJoel
@@ -6789,20 +7123,15 @@
     }).join("");
     return `<div class="ex-wf-manual-grade-panel">
       <h5>Select grades &amp; streams</h5>
-      <p class="small-note ex-wf-single-batch-note"><i class="fa fa-link"></i> <strong>One batch number</strong> will cover every grade and learning area you select below — IMIS does <em>not</em> create separate batches per grade or stream in this mode.</p>
       <div class="ex-wf-grade-pick-scroll ex-h-scroll-row">${cells}</div>
-      <p class="small-note">Tick a <strong>grade</strong> to include it. When streams are registered, ticking a grade selects all streams; you may untick individual streams. When no streams exist, the grade covers all learners in that grade.</p>
     </div>`;
   }
 
   function renderManualBatchLearningAreas(ctx, mf) {
     const keys = manualBatchActiveGradeKeys(mf);
-    if (!keys.length) {
-      return `<p class="small-note ex-wf-la-pick-hint"><i class="fa fa-lock"></i> Learning areas — select a grade or stream above to configure exam papers for this batch.</p>`;
-    }
+    if (!keys.length) return "";
     return `<div class="ex-wf-manual-la-panel">
       <h5>Learning areas (per grade)</h5>
-      <p class="small-note">Only ticked learning areas and the structure you choose will appear in Marks Entry, Moderation, and Merit List. For Grade 1–3 Literacy and Kiswahili, pick <strong>GRM / READ</strong> or <strong>LUG / KUS (Kusoma)</strong> parts when running a single-paper exam.</p>
       ${keys.map((grade) => {
         const laNames = learningAreaNamesForManualGrade(grade, ctx);
         const rows = laNames.map((laName) => {
@@ -7028,7 +7357,7 @@
     const editCtx = resolveManualBatchEditContext(mf);
     if (editCtx.isEditing) {
       if (!editCtx.id && !editCtx.batchNumber) {
-        notify("Edit session lost — open Examination and Assessment Schedule, click Edit on the batch again, then Save.", "error");
+        notify("Edit session lost — open Batch Database, click Edit on the batch again, then Save.", "error");
         return;
       }
       body.batch_id = editCtx.id;
@@ -7057,7 +7386,7 @@
         ? ` One batch for: ${gradeSummary}.`
         : ` Grades/LAs: ${gradeSummary}.`)
       : (oneBatch ? " One batch for all selections." : "");
-    notify(`${msg}${extra} Marks Entry, Moderation and Merit List use this single batch.`, "success");
+    notify(`${msg}${extra} Opening Batch Database…`, "success");
     pinExamEntryActiveBatch(state.selectedBatch);
     await refreshWorkflowCaches([
       key,
@@ -7071,8 +7400,6 @@
       "exam-marking-authorization",
       "exam-entry-authorization",
       "marking-auth-database",
-      "entry-auth-database",
-      "moderation",
       "merit-list"
     ]);
     upsertBatchFromGenerateResponse(res, mf, examSession);
@@ -7083,11 +7410,9 @@
       mf.editingBatchId = null;
       mf.editingBatchNumber = "";
     }
-    const host = root.closest(".imis-exam-phase-module") || root;
-    host.dataset.wfEvents = "";
-    host.dataset.wfDataLoaded = "";
-    host.innerHTML = render(key);
-    await wire(host, key);
+    if (typeof global.IMIS_EXAM_ENGINE?.routeSubmodule === "function") {
+      void global.IMIS_EXAM_ENGINE.routeSubmodule("batch-number-database");
+    }
   }
 
   function countManualBatchSelections(mf, ctx) {
@@ -7102,7 +7427,7 @@
     if (!el) return;
     const { las, grades } = countManualBatchSelections(mf, ctx);
     if (!las) {
-      el.textContent = "No learning areas ticked yet — select at least one below.";
+      el.textContent = "";
       el.className = "small-note ex-wf-manual-batch-status ex-wf-manual-batch-status--empty";
     } else {
       el.textContent = `${las} learning area${las === 1 ? "" : "s"} ticked across ${grades} grade${grades === 1 ? "" : "s"} — ready to save.`;
@@ -7172,7 +7497,9 @@
     const scrollLeft = prevScroll ? prevScroll.scrollLeft : 0;
     panel.innerHTML = isSelectedGradesMode(mf.grade)
       ? `${renderManualBatchGradePicker(ctx, mf)}${renderManualBatchLearningAreas(ctx, mf)}`
-      : "";
+      : (manualBatchFiltersReady(mf) && mf.grade && !isAllGrade(mf.grade)
+        ? renderManualBatchLearningAreas(ctx, mf)
+        : "");
     const nextScroll = panel.querySelector(".ex-wf-grade-pick-scroll");
     if (nextScroll) nextScroll.scrollLeft = scrollLeft;
     const btn = root.querySelector("[data-wf-manual-generate]");
@@ -7199,12 +7526,6 @@
       : Boolean(mf.session && mf.session !== "__other__");
     const generateEnabled = gradeEnabled && Boolean(mf.grade) && sessionReady && manualBatchGenerateReady(mf, ctx);
     const isSelected = isSelectedGradesMode(mf.grade);
-    const streamList = mf.grade && !isSelected ? resolveStreams(null, ctx, mf.grade) : [];
-    const streamHint = !isSelected && streamList.length
-      ? `<p class="small-note"><i class="fa fa-stream"></i> Streams for ${esc(mf.grade)}: <strong>${streamList.map(esc).join(", ")}</strong> — all streams included when batch generates.</p>`
-      : (!isSelected && mf.grade && mf.grade !== "All"
-        ? `<p class="small-note"><i class="fa fa-info-circle"></i> No streams registered for ${esc(mf.grade)} — batch covers the whole grade.</p>`
-        : "");
     const sessionOpts = sessionPresets.map((s) =>
       `<option value="${escAttr(s)}"${mf.session === s ? " selected" : ""}>${esc(s)}</option>`
     ).join("");
@@ -7214,14 +7535,17 @@
     }).join("");
     const selectedPanel = `<div data-wf-manual-selected-panel class="ex-wf-manual-selected-panel">${isSelected
       ? `${renderManualBatchGradePicker(ctx, mf)}${renderManualBatchLearningAreas(ctx, mf)}`
-      : ""}</div>`;
+      : (manualBatchFiltersReady(mf) && mf.grade && !isAllGrade(mf.grade) && !isSelected
+        ? renderManualBatchLearningAreas(ctx, mf)
+        : "")}</div>`;
     const editCtx = resolveManualBatchEditContext(mf);
+    const editBatchLabel = displayInstitutionBatchNumber(editCtx.batchNumber || "");
     const editBanner = editCtx.isEditing
-      ? `<div class="ex-wf-alert ex-wf-alert--info ex-wf-batch-edit-banner"><i class="fa fa-pen"></i> Editing batch <code>${esc(editCtx.batchNumber || "")}</code> — changes will update this batch number only (no new serial). Adjust selections and click <strong>Save</strong>.</div>`
+      ? `<div class="ex-wf-alert ex-wf-alert--info ex-wf-batch-edit-banner"><i class="fa fa-pen"></i> Editing batch <code>${esc(editBatchLabel)}</code> — updates apply to this batch only. Adjust selections and click <strong>Save</strong>.</div>`
       : "";
 
-    return `<details class="ex-wf-section submodule-section-gold ex-wf-manual-batch" open>
-      <summary class="ex-wf-manual-batch-summary"><strong><i class="fa fa-barcode"></i> Manual Batch Generation</strong></summary>
+    return `<div class="ex-wf-section ex-wf-manual-batch">
+      <h4 class="ex-wf-section-title"><i class="fa fa-barcode"></i> Batch Generation</h4>
       ${editBanner}
       ${filterBar(`
         <label class="ex-wf-toolbar-label ex-wf-label-visible">Academic year <select data-wf-manual-year>
@@ -7246,11 +7570,9 @@
         ${iconBtnLabeled("save", "data-wf-manual-save", "fa-save", "Save", false)}
         ${iconBtnLabeled("generate", "data-wf-manual-generate", "fa-barcode", "Generate Batch", !generateEnabled)}
       `)}
-      ${streamHint}
-      <p class="small-note ex-wf-manual-batch-status" data-wf-manual-batch-status>No learning areas ticked yet — select at least one below.</p>
+      <p class="small-note ex-wf-manual-batch-status" data-wf-manual-batch-status></p>
       ${selectedPanel}
-      <p class="small-note ex-wf-manual-batch-note"><i class="fa fa-lightbulb-o"></i> <strong>Tip:</strong> Use <em>Selected grades</em> when the exam covers only some grades (e.g. Grade 7–9) or specific streams. Pick learning-area structure (Unified, Structured, Multi-section) to match how the paper was set — this fixes Merit List alignment.</p>
-    </details>`;
+    </div>`;
   }
   function institutionId() {
     const role = normalizeRoleKey(
@@ -7263,29 +7585,25 @@
       global.portalContext?.institution_id
       || global.window?.portalContext?.institution_id
       || global.currentUser?.institution_id
-      || global.dashboardSummaryInstitutionId
-      || global.window?.dashboardSummaryInstitutionId
-      || global.meta?.institution_id
       || 0
     );
-    if (["SUPER_SYSTEM_DEVELOPER", "SYSTEM_DEVELOPER"].includes(role)) {
+    if (["SUPER_SYSTEM_DEVELOPER", "SYSTEM_DEVELOPER", "MOD", "TSC"].includes(role)) {
       return scopeOverride
         || Number(global.dashboardSummaryInstitutionId || global.window?.dashboardSummaryInstitutionId || 0)
         || portalInst
         || 0;
     }
-    if (portalInst) return portalInst;
-    return Number(
-      global.dashboardSummaryInstitutionId
-      || global.window?.dashboardSummaryInstitutionId
-      || portalInst
-      || 0
-    );
+    return portalInst || 0;
   }
   function instQ(extra, opts = {}) {
-    const i = institutionId();
+    const role = normalizeRoleKey(
+      global.portalContext?.role || global.window?.portalContext?.role || ""
+    );
     const parts = [];
-    if (i) parts.push(`institution_id=${i}`);
+    if (["SUPER_SYSTEM_DEVELOPER", "SYSTEM_DEVELOPER", "MOD", "TSC"].includes(role)) {
+      const i = institutionId();
+      if (i) parts.push(`institution_id=${i}`);
+    }
     if (opts.fresh) {
       parts.push("fresh=1");
       parts.push(`_=${Date.now()}`);
@@ -7332,17 +7650,25 @@
 
   function hydrateBatchesFromCache() {
     try {
-      const raw = sessionStorage.getItem(BATCHES_CACHE_KEY);
+      const cacheKey = batchesCacheStorageKey();
+      const raw = sessionStorage.getItem(cacheKey) || sessionStorage.getItem(BATCHES_CACHE_KEY);
       if (!raw) return false;
       const parsed = JSON.parse(raw);
+      const cacheInst = Number(parsed?.institutionId || 0);
+      const curInst = institutionId();
+      if (curInst && cacheInst && cacheInst !== curInst) {
+        clearBatchesCacheStorage();
+        return false;
+      }
       if (!parsed?.items?.length || Date.now() - (parsed.ts || 0) > 30 * 60 * 1000) return false;
-      state.batches = parsed.items.map((b, i) => normalizeBatchRecord(b, i));
+      state.batches = filterBatchesForCurrentTenant(parsed.items.map((b, i) => normalizeBatchRecord(b, i)));
       if (parsed.selectedBatchId) {
         state.selectedBatch = state.batches.find((b) => Number(b.id) === Number(parsed.selectedBatchId)) || state.batches[0] || null;
       } else if (!state.selectedBatch && state.batches[0]) {
         state.selectedBatch = state.batches[0];
       }
-      return true;
+      assertTenantBatchScope();
+      return Boolean(state.batches.length);
     } catch (_) {
       return false;
     }
@@ -7351,11 +7677,13 @@
   function persistBatchesCache() {
     try {
       if (!(state.batches || []).length) return;
-      sessionStorage.setItem(BATCHES_CACHE_KEY, JSON.stringify({
+      const payload = {
         ts: Date.now(),
-        items: state.batches,
+        institutionId: institutionId() || null,
+        items: filterBatchesForCurrentTenant(state.batches),
         selectedBatchId: state.selectedBatch?.id || null
-      }));
+      };
+      sessionStorage.setItem(batchesCacheStorageKey(), JSON.stringify(payload));
     } catch (_) { /* quota */ }
   }
 
@@ -7520,6 +7848,11 @@
   }
 
   function syncMarksEntrySuspendedFromPortal() {
+    if (isMarksEntryLeadershipBypass() || isMarksEntryAdmin()) {
+      state._marksEntrySuspended = false;
+      if (global.portalContext) global.portalContext.marks_entry_suspended = 0;
+      return;
+    }
     const pc = global.portalContext || global.window?.portalContext || {};
     state._marksEntrySuspended = Number(pc.marks_entry_suspended || 0) === 1;
   }
@@ -7568,6 +7901,11 @@
 
   async function refreshMarksEntrySuspensionStatus() {
     syncMarksEntrySuspendedFromPortal();
+    if (isMarksEntryLeadershipBypass() || isMarksEntryAdmin()) {
+      state._marksEntrySuspended = false;
+      if (global.portalContext) global.portalContext.marks_entry_suspended = 0;
+      return false;
+    }
     try {
       const data = await api("/api/security/marks-entry-status", { maxAttempts: 1 });
       const wasSuspended = Boolean(state._marksEntrySuspended);
@@ -7578,7 +7916,10 @@
       if (state._marksEntrySuspended && !wasSuspended) {
         await handleMarksEntrySuspension(data || {});
       }
-      if (!state._marksEntrySuspended) state._marksEntrySuspensionHandled = false;
+      if (!state._marksEntrySuspended) {
+        state._marksEntrySuspensionHandled = false;
+        state._marksEntrySuspended = false;
+      }
     } catch (_) { /* keep cached flag */ }
     return Boolean(state._marksEntrySuspended);
   }
@@ -7601,10 +7942,10 @@
       void refreshMarksEntrySuspensionStatus();
     };
     if (global.IMIS_POLL) {
-      global.IMIS_POLL.setInterval("marks-entry-suspension", tick, 20000, { serverPoll: true, minMs: 20000 });
+      global.IMIS_POLL.setInterval("marks-entry-suspension", tick, 60000, { serverPoll: true, minMs: 60000 });
       global.__wfMeSuspensionPoll = true;
     } else {
-      global.__wfMeSuspensionPoll = setInterval(tick, 20000);
+      global.__wfMeSuspensionPoll = setInterval(tick, 60000);
     }
   }
 
@@ -7749,7 +8090,19 @@
   }
 
   /** Principal/HOI, HOI 2, Deputy, DOS, ICT, Admin — merit list load, refresh, print & export. */
+  function isEmergencyMarksMode() {
+    return Boolean(global.IMIS_EXAM_ENGINE_REGISTRY?.EMERGENCY_MARKS_MODE);
+  }
+
+  function isHeavyTabBlocked(tab) {
+    if (!isEmergencyMarksMode()) return false;
+    const key = resolveTab(tab);
+    const allow = global.IMIS_EXAM_ENGINE_REGISTRY?.EMERGENCY_VISIBLE_TABS;
+    return Boolean(allow && !allow.has(key));
+  }
+
   function canSyncMeritList() {
+    if (isEmergencyMarksMode()) return true;
     if (isSuperDeveloper()) return true;
     const role = normalizeRoleKey(global.portalContext?.role || global.window?.portalContext?.role || "");
     return [
@@ -7768,6 +8121,7 @@
   }
 
   function canEditMeritInline() {
+    if (isEmergencyMarksMode()) return true;
     return canSyncMeritList() || isMarksEntryAdmin() || canProcessExamWorkflow();
   }
 
@@ -7834,7 +8188,7 @@
     const adminWide = isMarksEntryAdmin() || isMarksEntryLeadershipBypass();
     const laAll = isAllLearningArea(state.entryLA);
     if (adminWide && laAll) {
-      if (isAllGrade(state.meGradeFilter || grade)) {
+      if (isAllGrade(grade)) {
         const grades = gradesInSelectedBatch(batch).length
           ? gradesInSelectedBatch(batch)
           : resolveGrades(state.ctx || {}).map((r) => r.grade || r).filter((g) => g && !isAllGrade(g));
@@ -7870,6 +8224,32 @@
 
   function joelJuniorParentLas(grade) {
     return joelParentLasForGrade(grade);
+  }
+
+  function resolveWizardLearningAreasList(batch, grade) {
+    const g = resolveMarksEntryGradeForLas(batch, grade) || grade;
+    if (!g || isAllGrade(g)) return [];
+    if (isJoelOminoInstitution() || isComprehensiveInstitution()) {
+      const band = comprehensiveGradeBand(g);
+      if (band === "junior-secondary") {
+        const parents = joelJuniorParentLas(g) || comprehensiveGradeLearningAreas(g);
+        const entryLas = new Set();
+        (parents || []).forEach((parent) => {
+          const cfg = joelCompositeEntryConfig(parent, g);
+          if (cfg?.components?.length) {
+            cfg.components.forEach((c) => { if (c.entryLa) entryLas.add(c.entryLa); });
+          } else if (parent) {
+            entryLas.add(parent);
+          }
+        });
+        if (entryLas.size) return [...entryLas].sort((a, b) => String(a).localeCompare(String(b)));
+      }
+      const bandLas = comprehensiveGradeLearningAreas(g);
+      if (bandLas.length) return bandLas.slice();
+    }
+    return (resolveMarksEntryLearningAreasList(batch, g) || [])
+      .map((l) => l.learning_area || l.name || l)
+      .filter(Boolean);
   }
 
   function marksRecordHasNumericMark(rec) {
@@ -8269,9 +8649,9 @@
   }
 
   function moderationClientSyncWanted() {
-    const host = document.querySelector("[data-wf-host]");
-    const tab = host?.dataset?.wfTab || "";
-    return ["moderation", "merit-list", "final-merit-list", "subject-analysis", "stream-analysis", "report-cards", "gradebook", "ranking"].includes(tab);
+    const host = document.querySelector("[data-wf-host]") || document.querySelector(".imis-exam-phase-module");
+    const tab = host?.dataset?.wfTab || host?.dataset?.wfLastTab || "";
+    return ["moderation", "merit-list", "final-merit-list", "emergency-marks-entry", "generate-zonal-script", "subject-analysis", "stream-analysis", "report-cards", "gradebook", "ranking"].includes(tab);
   }
 
   async function refreshModerationForBatch(batchId, opts = {}) {
@@ -8375,8 +8755,14 @@
   }
 
   function batchEmptyStateMessage(batch, context) {
-    const bn = batch?.batch_number || "selected batch";
-    if (context === "merit") {
+    const bn = batch?.batch_number || resolveModMeritActiveBatchNumber(batch) || "selected batch";
+    if (context === "merit" || context === "emergency" || context === "zonal") {
+      if (isEmergencyMarksMode() && state._meritListLoadComplete) {
+        return `No marks or merit data for batch <strong>${esc(bn)}</strong>. Click <strong>Refresh</strong> to reload. If empty, marks may not be entered for this batch yet.`;
+      }
+      if (isEmergencyMarksMode()) {
+        return `Loading merit data for batch <strong>${esc(bn)}</strong>… Use <strong>Refresh</strong> if this persists.`;
+      }
       return `No marks or merit data for batch <strong>${esc(bn)}</strong>. Enter marks in <strong>Exam Entry</strong> for this batch, then open <strong>Exam Moderation</strong> and use <strong>Load new</strong> or <strong>Full load</strong>.`;
     }
     if (context === "moderation") {
@@ -8815,13 +9201,7 @@
       });
     } catch (err) {
       if (isNetworkFetchError(err)) {
-        savedItems.forEach((payload) => queueOfflineMark({ ...payload, skip_moderation_sync: true }));
-        return {
-          count: savedItems.length,
-          savedItems,
-          offline: true,
-          message: "Saved on this device — will sync when network returns."
-        };
+        return { ...rejectOfflineMarksSave(), savedItems };
       }
       if (isServerTransientError(err)) {
         return {
@@ -8913,8 +9293,7 @@
       });
     } catch (err) {
       if (isNetworkFetchError(err)) {
-        queueOfflineMark(body);
-        res = { queued: true, offline: true };
+        throw new Error(MARKS_SAVE_NETWORK_MSG);
       } else if (isServerTransientError(err)) {
         throw new Error("Server is busy — please tap Save again in a few seconds. Your marks are still on screen.");
       } else if (/401|session|unauthorized|expired/i.test(String(err?.message || err))) {
@@ -9016,7 +9395,7 @@
             suspensionPayload = chunkResult;
             state._marksEntrySuspended = true;
           }
-          result.saved += Number(chunkResult?.saved || chunk.length);
+          result.saved += Number(chunkResult?.saved || 0);
           result.learners_saved = Math.max(result.learners_saved, Number(chunkResult?.learners_saved || 0));
           if (Array.isArray(chunkResult?.errors) && chunkResult.errors.length) {
             result.errors.push(...chunkResult.errors);
@@ -9024,11 +9403,12 @@
         }
       } catch (err) {
         if (isNetworkFetchError(err)) {
-          items.forEach((payload) => queueOfflineMark({ ...payload, skip_moderation_sync: true }));
           return {
-            learnersSaved: learnerIds.size,
-            message: `${learnerIds.size} learner(s) saved on this device — will sync when network returns.`,
-            offline: true
+            learnersSaved: 0,
+            skippedNoMarks,
+            authBlocked,
+            networkBlocked: true,
+            message: MARKS_SAVE_NETWORK_MSG
           };
         }
         if (isServerTransientError(err)) {
@@ -9036,7 +9416,25 @@
         }
         throw err;
       }
-      const savedPatches = items.map((payload) => ({
+      const errorKeys = new Set((result.errors || []).map((e) =>
+        `${Number(e.learner_id)}|${String(e.learning_area || "").trim()}`
+      ));
+      const confirmedItems = items.filter((payload) =>
+        !errorKeys.has(`${Number(payload.learner_id)}|${String(payload.learning_area || "").trim()}`)
+      );
+      const savedCount = Number(result.saved || 0);
+      if (savedCount === 0 && !confirmedItems.length) {
+        const firstErr = result.errors?.[0]?.error || "No marks saved — verify nominal roll, entry window, and authorization.";
+        notify(firstErr, "error");
+        return {
+          learnersSaved: 0,
+          skippedNoMarks,
+          authBlocked,
+          errors: result.errors?.length || 0,
+          message: firstErr
+        };
+      }
+      const savedPatches = confirmedItems.map((payload) => ({
         learner_id: payload.learner_id,
         learning_area: payload.learning_area,
         marks: payload.marks,
@@ -9048,16 +9446,28 @@
         entered_by_name: currentUserName(),
         updated_at: new Date().toISOString()
       }));
-      state.allMarks = mergeBatchMarkRecordsPreferFilled(state.allMarks || [], savedPatches);
-      if (!state._meritEntryMarksFlat) state._meritEntryMarksFlat = [];
-      state._meritEntryMarksFlat = mergeBatchMarkRecordsPreferFilled(state._meritEntryMarksFlat, savedPatches);
-      state._meritEntryMarksBatchId = batchId;
-      state._meritEntryMarksFetchedAt = Date.now();
+      if (savedPatches.length) {
+        state.allMarks = mergeBatchMarkRecordsPreferFilled(state.allMarks || [], savedPatches);
+        if (!state._meritEntryMarksFlat) state._meritEntryMarksFlat = [];
+        state._meritEntryMarksFlat = mergeBatchMarkRecordsPreferFilled(state._meritEntryMarksFlat, savedPatches);
+        state._meritEntryMarksBatchId = batchId;
+        state._meritEntryMarksFetchedAt = Date.now();
+      }
       invalidateMarksEntryMarksCache();
+      invalidateMarksEntryMarksLookupCache();
+      // Local patches already merged — skip full-batch GET on large rolls (Joel ~2200 learners).
+      const skipFullRefetch = savedPatches.length > 0
+        && (joelOminoOpenMarksEntry() || savedPatches.length <= 250);
+      if (!skipFullRefetch) {
+        await fetchAllBatchEntryMarksFlat(batchId, { fullBatch: true }).catch(() => []);
+      }
       // Defer full render-context invalidation — keeps Save All under ~1s on large rolls.
       deferMarksEntryHeavyWork(() => invalidateMarksEntryRenderCtxCache(), 800);
-      const learnersSaved = Number(result?.learners_saved || learnerIds.size || 0);
+      const learnersSaved = Number(result?.learners_saved || 0) || new Set(confirmedItems.map((p) => p.learner_id)).size;
       const partialErrors = Array.isArray(result?.errors) ? result.errors.length : 0;
+      if (partialErrors > 0) {
+        notify(`${learnersSaved} learner mark(s) saved to production; ${partialErrors} item(s) blocked (nominal roll, auth, or window).`, "warn");
+      }
       const codeStats = summarizeSaveAllLearnerCodes(items);
       const message = formatSaveAllOutcomeMessage({
         learnersSaved,
@@ -9423,8 +9833,49 @@
   }
 
   function safeApiPayload(data) {
-    if (data == null || typeof data !== "object") return { items: [] };
+    if (data == null) return null;
+    if (typeof data !== "object") return { items: [] };
     return data;
+  }
+
+  function resetExamWorkflowHttpCircuit() {
+    if (global.IMIS_HTTP?.resetExamWorkflow) {
+      global.IMIS_HTTP.resetExamWorkflow();
+      return;
+    }
+    if (!global.IMIS_HTTP?.reset) return;
+    [
+      "/api/exam-engine/workflow/batches",
+      "/api/exam-engine/workflow/batches/ensure-sel",
+      "/api/exam-engine/workflow/nominal-roll",
+      "/api/exam-engine/workflow/marks/entry",
+      "/api/exam-engine/workflow/marks/bulk",
+      "/api/exam-engine/workflow/registry/manifest",
+      "/api/exam-engine/workflow/moderation",
+      "/api/exam-engine/workflow/merit-list"
+    ].forEach((path) => global.IMIS_HTTP.reset(path));
+  }
+
+  async function invokeWorkflowRequest(requestFn, path, opts = {}) {
+    let data = safeApiPayload(await requestFn(path, opts));
+    if (data != null) return data;
+    const method = String(opts?.method || "GET").toUpperCase();
+    if (method !== "GET" && method !== "HEAD") {
+      throw new Error("Service temporarily unavailable — retry later.");
+    }
+    resetExamWorkflowHttpCircuit();
+    data = safeApiPayload(await requestFn(path, { ...opts, skipHttpCircuit: true }));
+    if (data != null) return data;
+    throw new Error("Could not load exam data. Please refresh the page or check your connection.");
+  }
+
+  async function apiOptional(path, opts = {}) {
+    const requestFn = (typeof global.request === "function" && global.request)
+      || (typeof global.window?.request === "function" && global.window.request);
+    if (requestFn) {
+      return requestFn(path, { ...opts, skipHttpCircuit: true }).catch(() => null);
+    }
+    return api(path, opts).catch(() => null);
   }
 
   async function api(path, opts) {
@@ -9433,7 +9884,7 @@
       || (typeof request === "function" ? request : null);
     if (requestFn) {
       try {
-        const data = safeApiPayload(await requestFn(path, opts));
+        const data = await invokeWorkflowRequest(requestFn, path, opts);
         await maybeHandleMarksEntrySuspensionResponse(data);
         return data;
       } catch (err) {
@@ -9746,6 +10197,15 @@
 
   function ensureSsdInstitutionExamDemos(tabKey) {
     if (global.IMIS_DISABLE_ALL_DEMOS || !isSuperDeveloper() || !isInstitutionWorkflow()) return;
+    const realInstId = Number(
+      global.IMIS_DASHBOARD_DATA?.getSsdInstitutionId?.()
+      || sessionStorage.getItem("imis_ssd_institution_id")
+      || global.dashboardSummaryInstitutionId
+      || global.portalContext?.institution_id
+      || state.ctx?.institution_id
+      || 0
+    );
+    if (realInstId > 0) return;
     const MR = global.IMIS_MERIT_REPORT;
     const instName = state.ctx?.institution_name || global.portalContext?.institution_name || "Institution";
     const demoStreams = ["Blue", "Orange", "Violet", "Yellow"];
@@ -9890,9 +10350,9 @@
       return Number(b.id || 0) - Number(a.id || 0);
     };
     if (isJoelOminoInstitution()) {
-      const sel = pool.find((b) => /26-27-02-ET-SEL-001/i.test(String(b.batch_number || "")));
+      const sel = pool.find((b) => isJoelEndTermSelBatch(b));
       if (sel) return sel;
-      const term2 = pool.filter((b) => /-02-ET-/i.test(String(b.batch_number || "")));
+      const term2 = pool.filter((b) => /-02-ET-/i.test(joelCompactBatchNumber(b.batch_number)));
       if (term2.length) return term2.slice().sort(byNewest)[0];
     }
     const termRank = (b) => Number((String(b.batch_number || "").match(/-(\d{2})-ET-/) || [])[1] || 0);
@@ -9904,12 +10364,142 @@
   }
 
   function modMeritEntryBatchSelect(key, selectedId) {
-    const pool = entryActiveBatchesOnly();
-    return batchSelect(key, pool, selectedId, null);
+    return modMeritHubBatchSelect(key, selectedId);
   }
 
   function modMeritReportBatchSelect(key, selectedId) {
-    return batchSelect(key, reportBatchesPool(), selectedId, null, { entryOnly: false });
+    return modMeritHubBatchSelect(key, selectedId);
+  }
+
+  /** Active + inactive Term 2 batches for Moderation/Merit hub — ET-SEL (A) prioritized. */
+  function modMeritHubBatchPool() {
+    let pool = filterJoelOminoBatches(allManageableBatches(), false).filter((b) => {
+      const st = String(b.status || "active");
+      return st === "active" || st === "inactive";
+    });
+    if (isJoelOminoInstitution()) pool = joelTerm2BatchPool(pool);
+    return pool.slice().sort((a, b) => {
+      const sa = String(a.status || "active") === "active" ? 0 : 1;
+      const sb = String(b.status || "active") === "active" ? 0 : 1;
+      if (sa !== sb) return sa - sb;
+      if (isJoelOminoInstitution()) {
+        const aSel = isJoelEndTermSelBatch(a) ? 0 : 1;
+        const bSel = isJoelEndTermSelBatch(b) ? 0 : 1;
+        if (aSel !== bSel) return aSel - bSel;
+      }
+      const ta = Date.parse(String(a.updated_at || a.created_at || "")) || 0;
+      const tb = Date.parse(String(b.updated_at || b.created_at || "")) || 0;
+      if (ta !== tb) return tb - ta;
+      return Number(b.id || 0) - Number(a.id || 0);
+    });
+  }
+
+  function modMeritHubBatchSelect(key, selectedId) {
+    const pool = modMeritHubBatchPool();
+    const preferred = resolvePreferredMarksEntryBatch(pool.filter((b) => String(b.status) === "active"))
+      || pool.find((b) => String(b.status) === "active")
+      || pool[0];
+    let sel = selectedId;
+    if (!sel && preferred) sel = preferred.id;
+    return batchSelect(key, pool, sel, null, { entryOnly: false, preservePoolOrder: true });
+  }
+
+  function isModMeritBatchLoaded(batchId) {
+    const bid = Number(batchId || state.selectedBatch?.id || 0);
+    return bid > 0 && Number(state._modMeritBatchLoadedId) === bid;
+  }
+
+  function setModMeritBatchLoaded(batchId) {
+    state._modMeritBatchLoadedId = Number(batchId || 0);
+    try {
+      if (state._modMeritBatchLoadedId) sessionStorage.setItem("imis_mod_merit_loaded_v267", String(state._modMeritBatchLoadedId));
+      else sessionStorage.removeItem("imis_mod_merit_loaded_v267");
+    } catch (_) { /* ignore */ }
+  }
+
+  function resetModMeritBatchGate() {
+    state._modMeritBatchLoadedId = 0;
+    try { sessionStorage.removeItem("imis_mod_merit_loaded_v267"); } catch (_) { /* ignore */ }
+  }
+
+  function hydrateModMeritGateFromSession() {
+    try {
+      const raw = sessionStorage.getItem("imis_mod_merit_loaded_v267");
+      const bid = Number(raw || 0);
+      if (bid && (state.batches || []).some((b) => Number(b.id) === bid)) {
+        state._modMeritBatchLoadedId = bid;
+        const batch = state.batches.find((b) => Number(b.id) === bid);
+        if (batch) state.selectedBatch = batch;
+      }
+    } catch (_) { /* ignore */ }
+  }
+
+  function renderModMeritBatchGate() {
+    const pool = modMeritHubBatchPool();
+    const activePreferred = resolvePreferredMarksEntryBatch(pool.filter((b) => String(b.status) === "active"))
+      || pool.find((b) => String(b.status) === "active")
+      || pool[0];
+    if (!state.selectedBatch?.id && activePreferred) state.selectedBatch = activePreferred;
+    const batch = state.selectedBatch || activePreferred || {};
+    const canProcess = canProcessExamWorkflow();
+    return `<div class="ex-wf-mod-merit-gate" data-wf-mod-merit-gate>
+      <h3><i class="fa fa-filter"></i> Select examination batch</h3>
+      <p class="small-note">Choose the batch to work on. Data loads only for the selected batch after you click <strong>Load &amp; Process</strong> — this prevents loading all batches at once and keeps marks isolated per batch.</p>
+      <div class="ex-wf-mod-merit-gate__row ex-wf-toolbar">
+        ${modMeritHubBatchSelect("mod-gate", batch?.id)}
+        ${canProcess
+    ? `<button type="button" class="ex-btn ex-btn-accent" data-wf-mod-merit-load-process><i class="fa fa-gears"></i> Load &amp; Process Batch</button>`
+    : `<span class="small-note ex-wf-role-hint">Load &amp; Process: Principal/HOI, Deputy Principal/HOI, or Super System Developer.</span>`}
+      </div>
+      <p class="small-note">Active batches are listed first. Inactive batches remain available for historical merit lists.</p>
+    </div>`;
+  }
+
+  async function loadModMeritHubBatch(batchId, opts = {}) {
+    const bid = Number(batchId || state.selectedBatch?.id || 0);
+    if (!bid) throw new Error("Select a batch first.");
+    const batch = (state.batches || []).find((b) => Number(b.id) === bid) || state.selectedBatch;
+    if (!batch) throw new Error("Batch not found.");
+    if (opts.background) {
+      await fetchAllBatchEntryMarksFlat(bid, { fullBatch: opts.fullBatch !== false }).catch(() => []);
+      if (opts.fullProcess) {
+        await api(`${API}/moderation/${bid}/process${instQ()}`, {
+          method: "POST",
+          body: JSON.stringify({ incremental: true }),
+          timeoutMs: 90000
+        }).catch(() => null);
+        await refreshModerationCacheNow(bid, { forceProcess: false, fresh: true, notify: false });
+      }
+      await pushSavedMarksToModerationAndMerit(bid, { incremental: true, freshNominal: false, forceUi: false }).catch(() => false);
+      await ensureMeritListData(bid, { fresh: false }).catch(() => {});
+      snapshotTabCache("moderation");
+      snapshotTabCache("merit-list");
+      return bid;
+    }
+    clearBatchScopedWorkflowState(bid);
+    state.selectedBatch = batch;
+    state._modBatchId = bid;
+    state._meritBatchId = bid;
+    state._meritBatchManualId = bid;
+    pinExamEntryActiveBatch(batch);
+    state.modGradeFilter = "";
+    state.modStreamFilter = "";
+    state.meritFilterGrade = "All";
+    state.meritFilterStream = "All";
+    await ensureNominalRollForBatch(bid, batch, { force: false }).catch(() => {});
+    await refreshModerationCacheNow(bid, {
+      forceProcess: false,
+      fresh: true,
+      incremental: true,
+      notify: false
+    });
+    setModMeritBatchLoaded(bid);
+    snapshotTabCache("moderation");
+    snapshotTabCache("merit-list");
+    deferMarksEntryHeavyWork(() => {
+      void loadModMeritHubBatch(bid, { background: true, fullProcess: opts.fullProcess !== false, fullBatch: true, incremental: true });
+    }, 80);
+    return bid;
   }
 
   /** Single source of truth: active Exam Entry batch drives Merit List. */
@@ -9927,6 +10517,10 @@
     }
     if (isJoelOminoInstitution()) {
       const preferred = resolvePreferredMarksEntryBatch(pool);
+      if (preferred) return preferred;
+    }
+    if (isComprehensiveInstitution()) {
+      const preferred = preferredEmergencyMeritBatch(pool);
       if (preferred) return preferred;
     }
     return pool.slice().sort((a, b) => Number(b.id || 0) - Number(a.id || 0))[0];
@@ -9972,6 +10566,110 @@
     );
   }
 
+  function inferTermFromBatchNumber(batchNumber) {
+    const bn = String(batchNumber || "");
+    const m = bn.match(/(?:^|\/)2[56]-27-(\d{2})-/i);
+    if (!m) return null;
+    const code = Number(m[1]);
+    if (code === 1) return "Term 1";
+    if (code === 2) return "Term 2";
+    if (code === 3) return "Term 3";
+    return null;
+  }
+
+  function normalizeExamTypeClient(exam) {
+    const s = String(exam || "").trim();
+    if (!s) return "End Term";
+    const lower = s.toLowerCase();
+    if (/head\s*start/i.test(lower)) return "Head Start";
+    if (/mid\s*[- ]?term/i.test(lower)) return "Mid Term";
+    if (/end\s*[- ]?term/i.test(lower)) return "End Term";
+    return s;
+  }
+
+  function normalizeTermClient(term) {
+    const s = String(term || "").trim();
+    if (!s) return "Term 1";
+    const key = s.toLowerCase().replace(/\s+/g, " ");
+    if (key === "term one" || key === "term 1") return "Term 1";
+    if (key === "term two" || key === "term 2") return "Term 2";
+    if (key === "term three" || key === "term 3") return "Term 3";
+    return s;
+  }
+
+  function resolveRsScriptExamMeta(batch) {
+    const bj = batch?.batch_json || {};
+    const joelSpec = (state.joelExamRecords || []).find((x) => x.batch_number === batch?.batch_number);
+    const inferredTerm = inferTermFromBatchNumber(batch?.batch_number);
+    return {
+      examType: normalizeExamTypeClient(joelSpec?.exam_type || bj.exam_type || batch?.exam_type || batch?.exam_session || "End Term"),
+      term: normalizeTermClient(joelSpec?.term || batch?.term || inferredTerm || bj.term || "Term 1"),
+      academicYear: joelSpec?.academic_year || batch?.academic_year || state.rsScriptYear || "2026/2027"
+    };
+  }
+
+  async function processRsScriptForLearner(learnerId, batch) {
+    if (!learnerId) throw new Error("Select one learner.");
+    if (!batch?.batch_number && !batch?.id) throw new Error("Select a batch first.");
+    const { examType, term, academicYear } = resolveRsScriptExamMeta(batch);
+    const q = new URLSearchParams({ exam_type: examType, term, academic_year: academicYear });
+    if (batch?.batch_number) q.set("batch_number", batch.batch_number);
+    const data = await api(`${API}/exam-script/${encodeURIComponent(learnerId)}${instQ(q.toString())}`);
+    state.rsScriptReport = { ...(data.script || {}), batch_number: batch?.batch_number, learner_id: learnerId };
+    state.rsScriptSelectedLearnerId = String(learnerId);
+    state.rsScriptPending = false;
+    state.rsScriptPendingMessage = "";
+    return state.rsScriptReport;
+  }
+
+  function batchHasPublishedAssessmentResults(batch) {
+    if (!batch?.id) return false;
+    const w = batchWorkflowFlags(batch);
+    if (w.marksSaved || w.marksCount > 0 || w.meritGenerated || w.verificationDone || w.resultsOut) return true;
+    if (batchHasEnteredMarks(batch.id)) return true;
+    if ((state.meritList?.entries || []).length && meritListMatchesBatch(state.meritList, batch.id)) return true;
+    const bn = String(batch.batch_number || "");
+    const j = (state.joelExamRecords || []).find((x) => x.batch_number === bn);
+    return Boolean(j?.results_available || j?.db_id || j?.has_marks);
+  }
+
+  function defaultRsScriptGradeForBatch(batch) {
+    if (isSingleGradeBatch(batch)) return lockedBatchGrade(batch);
+    const fromState = state.rsScriptGrade
+      || (state.meritFilterGrade && !/^all$/i.test(state.meritFilterGrade) ? state.meritFilterGrade : "")
+      || (state.modGradeFilter && !/^all$/i.test(state.modGradeFilter) ? state.modGradeFilter : "");
+    if (fromState && !isSelectedGradeFilter(fromState)) return fromState;
+    const bj = batch?.batch_json || {};
+    if (bj.grades_label && /grade 9/i.test(bj.grades_label) && !/grade 1/i.test(bj.grades_label)) return "Grade 9";
+    const grades = state.rsScriptGrades?.length
+      ? state.rsScriptGrades
+      : resolveGrades(state.ctx || {});
+    if (grades.length === 1) return grades[0];
+    return grades.find((g) => /grade 9/i.test(g)) || grades[0] || "";
+  }
+
+  function moderationHubWireOpts(overrides = {}) {
+    const panel = state.modMeritPanel || "moderation";
+    if (panel === "moderation") return overrides;
+    return {
+      skipDataLoad: true,
+      keepMeritPanel: true,
+      modMeritPanel: panel,
+      ...overrides
+    };
+  }
+
+  function hubSafeRepaint(root, key) {
+    const host = workflowHost(root);
+    if (!host) return;
+    if (key === "moderation" && state.modMeritPanel && state.modMeritPanel !== "moderation") {
+      host.dataset.wfEvents = "";
+      host.innerHTML = render("moderation");
+      return wire(host, "moderation", moderationHubWireOpts());
+    }
+    return safeRepaint(root, key);
+  }
+
   function moderationActiveBatchField() {
     syncMeritListToExamEntryBatch();
     selectEligibleBatchForTab("moderation");
@@ -10003,7 +10701,8 @@
       "learner-reports": "Learners Assessment Report",
       "result-database": "Result Database",
       "la-teachers-register": "LA Teachers Register",
-      "class-teachers-register": "Class Teachers Register"
+      "class-teachers-register": "Class Teachers Register",
+      "zonal-script": "Generate Zonal Script"
     };
     return labels[panelId] || panelId;
   }
@@ -10061,6 +10760,19 @@
     if (/creative/i.test(key)) return "CRT";
     if (/pre-technical/i.test(key)) return "PT";
     return key.split(" ")[0];
+  }
+
+  /** Whole-school export: prefix PP1/PP2/TOT with parent LA so columns are not ambiguous. */
+  function compositeExportColumnLabel(parentLa, comp) {
+    const parentShort = marksEntryLaColumnShort(parentLa) || String(parentLa || "").trim();
+    const part = String(comp?.label || "").trim().toUpperCase();
+    if (!parentShort) return part || String(comp?.label || "");
+    if (part === "TOT" || part === "TOTAL") return `${parentShort} Total`;
+    if (part === "JUM" || part === "JUMLA") return `${parentShort} Jumla`;
+    if (/^PP\d$/i.test(part) || /^GRM$|^COMP$|^LUG$|^INS$|^READ$/i.test(part)) {
+      return `${parentShort} ${part}`;
+    }
+    return `${parentShort} ${comp.label}`;
   }
 
   function laDisplayNameForSave(laKey, parentLa) {
@@ -10221,41 +10933,190 @@
 
   const JOEL_OMINO_CANONICAL_BATCHES = Object.freeze([
     "26-27-01-ET-ALL-001",
-    "26-27-02-ET-SEL-001",
     "26-27-02-HS-9-001",
-    "26-27-02-MT-ALL-001"
+    "26-27-02-HS-G9",
+    "26-27-02-MT-ALL-001",
+    "26-27-02-ET-SEL-001",
+    "042/CS/001-A-26-27-01-ET-ALL",
+    "042/CS/001-B-26-27-02-HS-9-001",
+    "042/CS/001-A-26-27-02-HS-G9",
+    "042/CS/001-C-26-27-02-MT-ALL-001",
+    "042/CS/001-A-26-27-02-MT-ALL",
+    "042/CS/001-A-26-27-02-ET-SEL",
+    "042/CS/001-D-26-27-02-ET-ALL-001"
   ]);
+
+  const JOEL_CANONICAL_SLOT_SUFFIXES = Object.freeze([
+    ["26-27-01-ET-ALL"],
+    ["26-27-02-HS-G9", "26-27-02-HS-9"],
+    ["26-27-02-MT-ALL"],
+    ["26-27-02-ET-SEL"]
+  ]);
+
+  const JOEL_CANONICAL_BATCH_IDS = Object.freeze([57, 32, 84, 56]);
+
+  const JOEL_BATCH_LETTERS = Object.freeze({
+    "26-27-02-ET-SEL-001": "A",
+    "26-27-02-HS-9-001": "B",
+    "26-27-02-MT-ALL-001": "C",
+    "26-27-02-ET-ALL-001": "D",
+    "26-27-01-ET-ALL-001": "A"
+  });
+
+  function isInstitutionCodedBatchNumber(bn) {
+    return /^042\/CS\/001-/i.test(String(bn || "").trim());
+  }
+
+  function joelBatchDedupeSignature(batchNumber) {
+    const bn = String(batchNumber || "").trim();
+    const coded = bn.match(/^042\/CS\/001-[A-Z]-(.+)$/i);
+    if (coded) return coded[1].replace(/-001$/i, "");
+    const compact = joelCompactBatchNumber(bn);
+    return compact.replace(/-001$/i, "");
+  }
+
+  function dedupeJoelMigrationBatches(batches) {
+    if (!isJoelOminoInstitution()) return batches || [];
+    const groups = new Map();
+    const scoreBatch = (batch) => {
+      let s = 0;
+      if (isInstitutionCodedBatchNumber(batch?.batch_number)) s += 100;
+      if (String(batch?.status || "").toLowerCase() === "inactive") s += 20;
+      if (Number(batch?.marks_count || batch?.mark_count || 0) > 0) s += 10;
+      if (Number(batch?.id || 0) > 0) s += Math.min(Number(batch.id) / 1000, 5);
+      return s;
+    };
+    for (const batch of batches || []) {
+      const sig = joelBatchDedupeSignature(batch?.batch_number);
+      if (!sig) continue;
+      const cur = groups.get(sig);
+      if (!cur || scoreBatch(batch) > scoreBatch(cur)) groups.set(sig, batch);
+    }
+    return groups.size ? [...groups.values()] : (batches || []);
+  }
+
+  function selectPreferredExamGenBatch(batches) {
+    const pool = dedupeJoelMigrationBatches(filterJoelOminoBatches(batches || [], false));
+    const coded = pool.filter((b) => isInstitutionCodedBatchNumber(b.batch_number));
+    return coded[0] || pool[0] || null;
+  }
+
+  const EXAM_GENERATION_TABS = Object.freeze([
+    "question-bank",
+    "question-bank-database",
+    "exam-generation",
+    "exam-database",
+    "marking-scheme",
+    "exam-paper-design",
+    "ai-exam-generator",
+    "answer-sheet-bank",
+    "exam-paper-design-biodata"
+  ]);
+
+  function joelCompactBatchNumber(batchNumber) {
+    const bn = String(batchNumber || "").trim();
+    const coded = bn.match(/^042\/CS\/001-([A-Z]{1,3})-(\d{2}-\d{2}-.+)$/i);
+    if (coded) return coded[2];
+    const slash = bn.indexOf("/");
+    if (slash >= 0 && /^\d{2}-\d{2}-/.test(bn.slice(slash + 1))) return bn.slice(slash + 1);
+    return bn;
+  }
+
+  function joelInstitutionBatchCode(batch) {
+    const bj = batch?.batch_json || {};
+    if (bj.institution_batch_code) return String(bj.institution_batch_code);
+    const compact = joelCompactBatchNumber(batch?.batch_number || "");
+    const letter = String(bj.institution_letter || JOEL_BATCH_LETTERS[compact] || "").trim();
+    if (letter && compact) return `042/CS/001-${letter}-${compact}`;
+    return String(batch?.batch_number || "—");
+  }
+
+  function isJoelEndTermSelBatch(batch) {
+    const bn = String(batch?.batch_number || "");
+    const compact = joelCompactBatchNumber(bn);
+    return /ET-SEL/i.test(compact) || /042\/CS\/001-A-.*ET-SEL/i.test(bn);
+  }
+
+  /** End Term batch for emergency marks / zonal script — Joel + comprehensive schools. */
+  function isEndTermEmergencyBatch(batch) {
+    if (isJoelEndTermSelBatch(batch)) return true;
+    const bn = String(batch?.batch_number || "");
+    const compact = joelCompactBatchNumber(bn);
+    return /ET-SEL-001/i.test(compact) || /-02-ET-/i.test(compact) || /ET-ALL-001/i.test(compact)
+      || /043\/CS\/001.*ET/i.test(bn);
+  }
+
+  function joelTerm2BatchPool(pool) {
+    if (!isJoelOminoInstitution()) return pool || [];
+    return (pool || []).filter((b) => /-02-(ET|MT|HS|MID)-/i.test(joelCompactBatchNumber(b.batch_number)));
+  }
 
   function canonicalJoelBatchNumber(rawBatchNumber) {
     return String(rawBatchNumber || "").trim();
   }
 
+  function joelBatchMatchesSlot(batch, suffixes) {
+    const bn = String(batch?.batch_number || "").trim();
+    const compact = joelCompactBatchNumber(bn);
+    return suffixes.some((s) => bn.includes(s) || compact.includes(s) || bn.endsWith(s));
+  }
+
   function filterJoelOminoBatches(batches, includeArchived) {
     if (!isJoelOminoInstitution()) return batches || [];
-    const canonical = new Set(JOEL_OMINO_CANONICAL_BATCHES);
-    return (batches || []).filter((b) => {
+    const pool = (batches || []).filter((b) => {
       const st = String(b.status || "active");
       if (st === "active" || st === "inactive") return true;
       if (!includeArchived) return false;
-      return canonical.has(String(b.batch_number || ""));
+      return JOEL_OMINO_CANONICAL_BATCHES.includes(String(b.batch_number || ""));
     });
+    const kept = [];
+    JOEL_CANONICAL_SLOT_SUFFIXES.forEach((suffixes, idx) => {
+      const preferId = JOEL_CANONICAL_BATCH_IDS[idx];
+      const slotPool = pool.filter(
+        (b) => Number(b.id) === preferId || joelBatchMatchesSlot(b, suffixes)
+      );
+      if (!slotPool.length) return;
+      const best = slotPool.slice().sort((a, b) => {
+        let sa = 0;
+        let sb = 0;
+        if (Number(a.id) === preferId) sa += 1000;
+        if (Number(b.id) === preferId) sb += 1000;
+        if (isInstitutionCodedBatchNumber(a.batch_number)) sa += 100;
+        if (isInstitutionCodedBatchNumber(b.batch_number)) sb += 100;
+        if (Number(a.marks_count || a.mark_count || 0) > 0) sa += 10;
+        if (Number(b.marks_count || b.mark_count || 0) > 0) sb += 10;
+        return sb - sa;
+      })[0];
+      if (best) kept.push(best);
+    });
+    return kept.length ? kept : dedupeJoelMigrationBatches(pool);
   }
 
   function activeBatchesOnly() {
     return entryActiveBatchesOnly();
   }
 
-  /** Batches open for Marks Entry, Moderation, and Provisional Merit List. */
+  /** Batches open for Marks Entry — Term 2 Joel batches; End Term 2 (A) first. */
   function entryActiveBatchesOnly() {
     let active = filterJoelOminoBatches((state.batches || []).filter((b) => String(b.status || "active") === "active"), false);
     if (isJoelOminoInstitution()) {
-      const term2 = active.filter((b) => /-02-(ET|MT|HS|MID)-/i.test(String(b.batch_number || "")));
-      if (term2.length) active = term2;
-      if (active.length > 1) {
-        const primary = resolvePreferredMarksEntryBatch(active)
-          || active.slice().sort((a, b) => Number(b.id || 0) - Number(a.id || 0))[0];
-        return primary ? [primary] : active;
-      }
+      active = joelTerm2BatchPool(active);
+      active.sort((a, b) => {
+        const aSel = isJoelEndTermSelBatch(a) ? 0 : 1;
+        const bSel = isJoelEndTermSelBatch(b) ? 0 : 1;
+        if (aSel !== bSel) return aSel - bSel;
+        return Number(b.id || 0) - Number(a.id || 0);
+      });
+    } else if (isComprehensiveInstitution()) {
+      active.sort((a, b) => {
+        const aSel = /ET-SEL-001/i.test(String(a.batch_number || "")) ? 0 : 1;
+        const bSel = /ET-SEL-001/i.test(String(b.batch_number || "")) ? 0 : 1;
+        if (aSel !== bSel) return aSel - bSel;
+        const aEt = isEndTermEmergencyBatch(a) ? 0 : 1;
+        const bEt = isEndTermEmergencyBatch(b) ? 0 : 1;
+        if (aEt !== bEt) return aEt - bEt;
+        return Number(b.id || 0) - Number(a.id || 0);
+      });
     }
     return active;
   }
@@ -10549,13 +11410,19 @@
   }
 
   function moderationGradesForBatchDropdown(batch, learners = []) {
-    const fromLearners = [...new Set((learners || []).map((l) => l.grade).filter(Boolean))];
+    const fromLearners = [...new Set((learners || []).map((l) => l.grade || l.form_name).filter(Boolean))];
     let fromBatch = [];
     if (isSelectedGradesBatch(batch)) {
       fromBatch = gradesInSelectedBatch(batch);
     } else {
       const bg = batchGrade(batch);
       if (bg && !/^all$/i.test(bg) && !/^selected$/i.test(bg)) fromBatch = [bg];
+    }
+    if (isComprehensiveInstitution() || isJoelOminoInstitution()) {
+      (state.nominalRoll || []).forEach((n) => { if (n.grade) fromLearners.push(n.grade); });
+      (resolveGrades(state.ctx || {}) || []).forEach((g) => {
+        if (g && !/^all$/i.test(String(g))) fromLearners.push(g);
+      });
     }
     const merged = [...new Set([...fromLearners, ...fromBatch].filter((g) => g && !/^selected$/i.test(String(g))))];
     merged.sort((a, b) => gradeSortKey(b) - gradeSortKey(a));
@@ -10758,27 +11625,11 @@
       const searchMiss = Boolean(q && !learnerMatchesSearchFilter({ learner_name: name, full_name: name, admission_number: adm }, q));
       const gradeMiss = Boolean(gradeFilter && !gradesEquivalent(gradeFilter, rowGrade));
       const streamMiss = Boolean(streamFilter && !streamsEquivalent(streamFilter, rowStream));
-      tr.hidden = searchMiss || gradeMiss || streamMiss;
+      const hidden = searchMiss || gradeMiss || streamMiss;
+      tr.hidden = hidden;
+      tr.style.display = hidden ? "none" : "";
     });
-    if (q) {
-      const tbody = rows[0]?.closest("tbody");
-      if (tbody) {
-        rows
-          .filter((tr) => !tr.hidden)
-          .sort((a, b) => sortBySearchRelevance(
-            {
-              learner_name: a.getAttribute("data-wf-learner-name") || "",
-              admission_number: a.getAttribute("data-wf-admission") || ""
-            },
-            {
-              learner_name: b.getAttribute("data-wf-learner-name") || "",
-              admission_number: b.getAttribute("data-wf-admission") || ""
-            },
-            q
-          ))
-          .forEach((tr) => tbody.appendChild(tr));
-      }
-    } else if (isAllStream(streamFilter) && rows.length > 1) {
+    if (!q && isAllStream(streamFilter) && rows.length > 1) {
       const tbody = rows[0]?.closest("tbody");
       if (tbody) {
         rows
@@ -10869,7 +11720,13 @@
 
   function batchSelect(id, batches, selected, contextTab, opts = {}) {
     let pool = (batches || []).slice();
-    if (opts.entryOnly === false) {
+    const aaEmbed = Boolean(global.IMIS_AA_LEGACY_EMBED);
+    const examGenTab = EXAM_GENERATION_TABS.includes(String(contextTab || ""))
+      || (String(id || "").length <= 4 && ["gen", "ms", "exdb", "ai", "epd", "asb"].includes(String(id || "")));
+    const entryOnly = opts.entryOnly !== undefined
+      ? opts.entryOnly
+      : !(aaEmbed || examGenTab || opts.includeInactive);
+    if (!entryOnly) {
       pool = pool.filter((b) => {
         const st = String(b.status || "active");
         return st === "active" || st === "inactive";
@@ -10877,14 +11734,16 @@
     } else {
       pool = pool.filter((b) => String(b.status || "active") === "active");
     }
-    pool = filterJoelOminoBatches(pool, false);
+    pool = dedupeJoelMigrationBatches(filterJoelOminoBatches(pool, false));
     if (contextTab) pool = filterBatchesForTab(contextTab, pool);
-    pool = pool.slice().sort((a, b) => {
-      const ta = Date.parse(String(a.updated_at || a.created_at || "")) || 0;
-      const tb = Date.parse(String(b.updated_at || b.created_at || "")) || 0;
-      if (ta !== tb) return tb - ta;
-      return Number(b.id || 0) - Number(a.id || 0);
-    });
+    if (!opts.preservePoolOrder) {
+      pool = pool.slice().sort((a, b) => {
+        const ta = Date.parse(String(a.updated_at || a.created_at || "")) || 0;
+        const tb = Date.parse(String(b.updated_at || b.created_at || "")) || 0;
+        if (ta !== tb) return tb - ta;
+        return Number(b.id || 0) - Number(a.id || 0);
+      });
+    }
     let selectedId = selected;
     if (pool.length && (!selectedId || !pool.some((b) => String(b.id) === String(selectedId)))) {
       selectedId = pool[0].id;
@@ -10892,7 +11751,8 @@
     }
     const optsHtml = pool.map((b) => {
       const session = b.exam_session || b.batch_json?.exam_session || "";
-      const label = session ? `${b.batch_number} · ${session}` : `${b.batch_number}${b.grade ? ` — ${b.grade}` : ""}`;
+      const displayBn = isJoelOminoInstitution() ? joelInstitutionBatchCode(b) : (b.batch_number || "—");
+      const label = session ? `${displayBn} · ${session}` : `${displayBn}${b.grade ? ` — ${b.grade}` : ""}`;
       return `<option value="${esc(String(b.id))}"${String(selectedId) === String(b.id) ? " selected" : ""}>${esc(label)}</option>`;
     }).join("");
     const empty = pool.length
@@ -11203,6 +12063,7 @@
     if (!bid) return Promise.resolve();
     const token = (state._meMarksLoadToken = (state._meMarksLoadToken || 0) + 1);
     const run = async () => {
+      const perfId = imisPerfStart("queueMarksEntryMarksLoad");
       try {
         if (joelOminoOpenMarksEntry()) {
           if (isAllLearningArea(activeLa) || (isMarksEntryAdmin() && isAllLearningArea(state.entryLA))) {
@@ -11244,7 +12105,12 @@
           return;
         }
         invalidateMarksEntryMarksLookupCache();
-        await fetchAllBatchEntryMarksFlat(bid);
+        await fetchAllBatchEntryMarksFlat(bid, {
+          grade: gradeFilter || effectiveMarksEntryGradeFilter(),
+          stream: streamFilter || effectiveMarksEntryStreamFilter(),
+          learning_area: activeLa || state.entryLA,
+          forceFresh: Boolean(opts.force)
+        });
         if (token !== state._meMarksLoadToken) return;
         if (joelOminoOpenMarksEntry()) {
           applyCompositeTotalsFromLookup(document.querySelector(".imis-exam-phase-module"));
@@ -11254,6 +12120,7 @@
           paintCachedMarksEntry();
         }
       } catch (_) { /* background marks load */ }
+      finally { imisPerfEnd("queueMarksEntryMarksLoad", perfId); }
     };
     if (opts.sync) return run();
     void run();
@@ -11408,6 +12275,8 @@
   }
 
   async function fastRefreshMarksEntryLearners(host, root, key = "exam-entry") {
+    const perfId = imisPerfStart("fastRefreshMarksEntryLearners");
+    try {
     state._meTbodyPaintToken = (state._meTbodyPaintToken || 0) + 1;
     const refreshToken = ++state._meRefreshToken;
     const uiRoot = root || host;
@@ -11448,7 +12317,8 @@
       const tasks = [
         api(`${API}/nominal-roll${instQ(scopeQuery.join("&"), { fresh: true })}`).catch(() => ({ items: [] }))
       ];
-      if (isMarksEntryAdmin() || joelOminoOpenMarksEntry()) {
+      const joelScoped = joelOminoOpenMarksEntry() && gradeFilter && !isAllGrade(gradeFilter);
+      if ((isMarksEntryAdmin() || joelOminoOpenMarksEntry()) && !joelScoped) {
         tasks.push(api(`${API}/nominal-roll${instQ(`batch_id=${bid}`, { fresh: true })}`).catch(() => ({ items: [] })));
       }
       if (!isMarksEntryAdmin() && !joelOminoOpenMarksEntry()) {
@@ -11489,9 +12359,12 @@
       void queueMarksEntryMarksLoad(bid, laName, gradeFilter, streamFilter);
     }
     return count;
+    } finally { imisPerfEnd("fastRefreshMarksEntryLearners", perfId); }
   }
 
   async function loadInstitutionLearnersForMarksEntry(gradeFilter = "", streamFilter = "") {
+    const perfId = imisPerfStart("loadInstitutionLearnersForMarksEntry");
+    try {
     const authGrades = resolveAuthorizedEntryGrades();
     const adminAllGrades = isMarksEntryAdmin()
       ? resolveGrades(state.ctx || {}).filter((g) => g && !/^all$/i.test(String(g)))
@@ -11505,17 +12378,43 @@
     }
     const merged = [];
     const seen = new Set();
-    for (const loadGrade of grades) {
-      if (!loadGrade || /^all$/i.test(String(loadGrade))) continue;
-      const q = [`grade=${encodeURIComponent(loadGrade)}`];
-      if (streamFilter && !/^all$/i.test(String(streamFilter))) {
-        q.push(`stream=${encodeURIComponent(streamFilter)}`);
-      }
-      try {
-        const data = await apiWithRetry(`${API}/learners${instQ(q.join("&"), { fresh: true })}`);
-        (data.items || []).forEach((item) => {
+    const loadGrades = grades.filter((g) => g && !/^all$/i.test(String(g)));
+    const results = await Promise.all(
+      loadGrades.map((loadGrade) =>
+        apiWithRetry(`${API}/learners${instQ(
+          [`grade=${encodeURIComponent(loadGrade)}`, streamFilter && !/^all$/i.test(String(streamFilter))
+            ? `stream=${encodeURIComponent(streamFilter)}` : ""].filter(Boolean).join("&"),
+          { fresh: true }
+        )}`).catch(() => ({ items: [] }))
+      )
+    );
+    loadGrades.forEach((loadGrade, idx) => {
+      (results[idx]?.items || []).forEach((item) => {
+        const id = Number(item.learner_id || item.id || 0);
+        if (!id || seen.has(id)) return;
+        seen.add(id);
+        merged.push({
+          learner_id: id,
+          id,
+          learner_name: item.learner_name || item.full_name,
+          grade: item.grade || item.form_name,
+          stream: item.stream,
+          admission_number: item.admission_number
+        });
+      });
+    });
+    if (!merged.length && loadGrades.length && streamFilter) {
+      const fallbackResults = await Promise.all(
+        loadGrades.map((loadGrade) =>
+          api(`${API}/learners${instQ(`grade=${encodeURIComponent(loadGrade)}`, { fresh: true })}`)
+            .catch(() => ({ items: [] }))
+        )
+      );
+      loadGrades.forEach((loadGrade, idx) => {
+        (fallbackResults[idx]?.items || []).forEach((item) => {
           const id = Number(item.learner_id || item.id || 0);
           if (!id || seen.has(id)) return;
+          if (!streamsMatch(streamFilter, item.stream)) return;
           seen.add(id);
           merged.push({
             learner_id: id,
@@ -11526,34 +12425,15 @@
             admission_number: item.admission_number
           });
         });
-      } catch (_) { /* optional per grade */ }
-    }
-    if (!merged.length && grades.length && streamFilter) {
-      for (const loadGrade of grades) {
-        if (!loadGrade || /^all$/i.test(String(loadGrade))) continue;
-        try {
-          const data = await api(`${API}/learners${instQ(`grade=${encodeURIComponent(loadGrade)}`, { fresh: true })}`);
-          (data.items || []).forEach((item) => {
-            const id = Number(item.learner_id || item.id || 0);
-            if (!id || seen.has(id)) return;
-            if (!streamsMatch(streamFilter, item.stream)) return;
-            seen.add(id);
-            merged.push({
-              learner_id: id,
-              id,
-              learner_name: item.learner_name || item.full_name,
-              grade: item.grade || item.form_name,
-              stream: item.stream,
-              admission_number: item.admission_number
-            });
-          });
-        } catch (_) { /* optional */ }
-      }
+      });
     }
     return filterLearnersByAuthorizedScope(merged);
+    } finally { imisPerfEnd("loadInstitutionLearnersForMarksEntry", perfId); }
   }
 
   async function populateMarksEntryLearners(batchId, laName = "", opts = {}) {
+    const perfId = imisPerfStart("populateMarksEntryLearners");
+    try {
     const bid = Number(batchId || 0);
     if (!bid) return false;
     const activeLa = laName || state.entryLA || "";
@@ -11572,7 +12452,6 @@
     }
     state._meLearnersLoading = true;
     if (!joelOminoOpenMarksEntry()) paintCachedMarksEntry();
-    try {
 
     if (!opts.force) {
       const warmed = warmMarksEntryRollFromCache(bid, gradeFilter, streamFilter);
@@ -11732,6 +12611,7 @@
     }
     return hadLearners;
     } finally {
+      imisPerfEnd("populateMarksEntryLearners", perfId);
       state._meLearnersLoading = false;
       if (!joelOminoOpenMarksEntry()) paintCachedMarksEntry();
     }
@@ -12243,6 +13123,35 @@
     return isJoelOminoInstitution(ctx);
   }
 
+  /** Joel: require wizard until batch + grade + learning area are chosen — avoids loading 2000+ learners at once. */
+  function restoreJoelMarksEntryWizardDefaults() {
+    if (!joelOminoOpenMarksEntry()) return;
+    try {
+      if (sessionStorage.getItem(global.IMIS_ME_WIZARD?.WIZARD_KEY || "imis_me_wizard_v273") !== "done") return;
+    } catch (_) { return; }
+    state._meWizardComplete = true;
+    if (!state.selectedBatch?.id) {
+      state.selectedBatch = resolvePreferredMarksEntryBatch(entryActiveBatchesOnly())
+        || state.batches.find((b) => /ET-SEL-001/i.test(String(b.batch_number || "")))
+        || state.batches[0]
+        || null;
+    }
+    if (!state.meGradeFilter && !state._meWizardGrade) state.meGradeFilter = "Grade 9";
+    if (!state.meStreamFilter && !state._meWizardStream) state.meStreamFilter = "All";
+    if (!state.entryLA) state.entryLA = state._meWizardLa || "Mathematics";
+  }
+
+  function joelMarksEntryNeedsWizard() {
+    if (!joelOminoOpenMarksEntry()) return false;
+    restoreJoelMarksEntryWizardDefaults();
+    if (global.IMIS_ME_WIZARD?.isActive?.()) return true;
+    const grade = String(state.meGradeFilter || state._meWizardGrade || "").trim();
+    const la = String(state.entryLA || "").trim();
+    const bid = Number(state.selectedBatch?.id || state._meWizardBatchId || 0);
+    if (!bid || !grade || !la || isAllGrade(grade) || isAllLearningArea(la)) return true;
+    return false;
+  }
+
   const _joelCompositeSyncTimers = new WeakMap();
 
   function scheduleJoelCompositeSyncGrid(grid, triggerInp) {
@@ -12315,6 +13224,25 @@
         if (!la) return;
         if (isPhantomCompositePartLookup(null, learnerId, la, grade)) return;
         const rec = marksLookupGetByLaStrict(lookup, learnerId, la);
+        const parentLa = inp.getAttribute("data-wf-mark-parent-la") || la;
+        const cfg = joelCompositeEntryConfig(parentLa, grade);
+        const saved = rec && markRecordIsFilled(rec);
+        const td = inp.closest("td");
+        const compField = inp.closest(".ex-wf-comp-field");
+        if (saved && !inp.classList.contains("ex-wf-mark-draft")) {
+          inp.classList.remove("ex-wf-mark-draft");
+          if (compField) {
+            compField.classList.remove("ex-wf-comp-field--empty");
+            compField.classList.add("ex-wf-comp-field--filled", "ex-wf-comp-field--saved");
+          }
+          if (td) {
+            td.classList.remove("ex-wf-cell-empty", "ex-wf-cell-pending");
+            td.classList.add("ex-wf-cell-filled", "ex-wf-cell-saved");
+          }
+        } else if (!saved && inp.value === "") {
+          if (compField) compField.classList.add("ex-wf-comp-field--empty");
+          if (td) td.classList.add("ex-wf-cell-empty", "ex-wf-cell-pending");
+        }
         if (!rec) return;
         const code = String(rec.special_code || "").trim().toUpperCase();
         if (code === "X" || code === "Y") {
@@ -13250,11 +14178,11 @@
     if (opts.inPlace) {
       syncLiveMeritViewsQuick(bid, {
         recomputeMeans: true,
-        skipHostRepaint: false,
+        skipHostRepaint: true,
         skipMeritListRepaint: Boolean(opts.skipMeritListRepaint)
       });
       state.meritLastRefreshAt = new Date().toISOString();
-      repaintModMeritHubIfVisible({ skipDataLoad: true });
+      repaintMeritSurfacesAfterAmend({ skipModeration: Boolean(opts.skipHostRepaint) });
       return true;
     }
     state._meLearnersCacheKey = "";
@@ -13481,16 +14409,54 @@
     return out;
   }
 
-  async function fetchAllBatchEntryMarksFlat(batchId) {
+  function buildBatchEntryMarksQueryParts(batchId, opts = {}) {
+    const bid = Number(batchId || state.selectedBatch?.id || 0);
+    const q = [`batch_id=${bid}`];
+    if (opts.fullBatch) return q;
+    const grade = opts.grade || effectiveMarksEntryGradeFilter();
+    const stream = opts.stream || effectiveMarksEntryStreamFilter();
+    const la = opts.learning_area || String(state.entryLA || "").trim();
+    if (grade && !isAllGrade(grade)) q.push(`grade=${encodeURIComponent(grade)}`);
+    if (stream && stream !== "All" && !/^all streams?$/i.test(stream)) {
+      q.push(`stream=${encodeURIComponent(stream)}`);
+    }
+    if (la) q.push(`learning_area=${encodeURIComponent(la)}`);
+    return q;
+  }
+
+  async function fetchAllBatchEntryMarksFlat(batchId, opts = {}) {
     const bid = Number(batchId || state.selectedBatch?.id || 0);
     if (!bid) return getMeritEntryMarksFlat();
-    invalidateMarksEntryMarksLookupCache();
+    const forceFresh = Boolean(opts.forceFresh || opts.force);
+    const scopeOpts = {
+      grade: opts.grade,
+      stream: opts.stream,
+      learning_area: opts.learning_area || opts.learningArea,
+      fullBatch: Boolean(opts.fullBatch)
+    };
+    const cacheKey = marksScopeCacheKey(bid, scopeOpts);
+    const cached = examMarksScopeCache.get(cacheKey);
+    if (!forceFresh && cached && (Date.now() - cached.ts) < MARKS_SCOPE_CACHE_MS) {
+      const loadGrade = effectiveMarksEntryGradeFilter() || state.selectedBatch?.grade || institutionGrade(state.ctx) || "";
+      const joelFast = joelOminoOpenMarksEntry();
+      const cleaned = joelFast ? cached.data : filterPhantomCompositeMarksFromFlat(cached.data, loadGrade);
+      state._meritEntryMarksFlat = cleaned;
+      state._miniMeritEntryMarks = cleaned;
+      state._meritEntryMarksBatchId = bid;
+      state._meritEntryMarksFetchedAt = Date.now();
+      return cleaned;
+    }
+    if (forceFresh) invalidateExamMarksScopeCache(bid, scopeOpts.learning_area || null);
+    else if (!scopeOpts.fullBatch) invalidateMarksEntryMarksLookupCache();
     try {
-      const data = await api(`${API}/marks/entry${instQ(`batch_id=${bid}`, { fresh: true })}`);
+      const q = buildBatchEntryMarksQueryParts(bid, { ...opts, ...scopeOpts });
+      const freshFlag = forceFresh ? { fresh: true } : {};
+      const data = await api(`${API}/marks/entry${instQ(q.join("&"), freshFlag)}`);
       const flat = flattenEntryMarksItems(data.items || [], "");
       const loadGrade = effectiveMarksEntryGradeFilter() || state.selectedBatch?.grade || institutionGrade(state.ctx) || "";
       const joelFast = joelOminoOpenMarksEntry();
       const cleaned = joelFast ? flat : filterPhantomCompositeMarksFromFlat(flat, loadGrade);
+      examMarksScopeCache.set(cacheKey, { data: cleaned, ts: Date.now() });
       if (!state.allMarks) state.allMarks = [];
       state.allMarks = mergeBatchMarkRecordsPreferFilled(
         state.allMarks,
@@ -14328,6 +15294,36 @@
     return learners.sort((a, b) => String(a.learner_name || "").localeCompare(String(b.learner_name || "")));
   }
 
+  function renderMeritAddNewLearnerPanel(kind) {
+    if (kind !== "emergency" && kind !== "provisional" && kind !== "mini") return "";
+    const batch = state.selectedBatch || {};
+    const gradeSources = [
+      ...(state.meritList?.entries || []),
+      ...(state.nominalRoll || []),
+      ...(activeModerationRecord()?.marks_json?.learners || [])
+    ];
+    const grades = moderationGradesForBatchDropdown(batch, gradeSources);
+    if (!grades.length) return "";
+    const gradeOpts = grades.map((g) => `<option value="${escAttr(g)}">${esc(g)}</option>`).join("");
+    const streamList = resolveStreams(batch, state.ctx || {}, "");
+    const useStream = !isComprehensiveInstitution() && streamList.length > 0;
+    const streamField = useStream
+      ? `<label class="ex-wf-field">Stream
+          <select data-wf-merit-new-stream><option value="">—</option>${streamList.map((s) => `<option value="${escAttr(s)}">${esc(s)}</option>`).join("")}</select></label>`
+      : `<label class="ex-wf-field">Stream
+          <input type="text" data-wf-merit-new-stream disabled value="—" title="Streams not used at this school" /></label>`;
+    return `<details class="ex-wf-merit-add-new" open>
+      <summary class="small-note"><i class="fa fa-user-plus"></i> Add learners</summary>
+      <p class="small-note">Add a learner missing from this merit list. Saved to the learners register and nominal roll for marks entry.</p>
+      <div class="ex-wf-ma-scope-grid ex-wf-merit-add-new-grid">
+        <label class="ex-wf-field">Full name <input type="text" data-wf-merit-new-name placeholder="Learner full name" maxlength="120" /></label>
+        <label class="ex-wf-field">Grade <select data-wf-merit-new-grade><option value="">Select…</option>${gradeOpts}</select></label>
+        ${streamField}
+        <button type="button" class="ex-btn-sm ex-btn-accent" data-wf-merit-new-learner-save title="Save to register and merit list"><i class="fa fa-floppy-disk"></i> Save</button>
+      </div>
+    </details>`;
+  }
+
   function renderMeritAddLearnersPanel(kind, root) {
     const excluded = getMeritExcludedLearnersForAdd(kind, root);
     if (!excluded.length) {
@@ -14389,7 +15385,7 @@
       });
     }
 
-    const order = cached === "exclude" ? [viaExclude, viaBatch] : [viaBatch, viaExclude];
+    const order = [viaExclude, viaBatch];
     let lastErr = null;
     for (const fn of order) {
       try {
@@ -14448,6 +15444,9 @@
     if (kind === "mini") {
       return repaintUpdatedMeritFrame(root);
     }
+    if (kind === "emergency") {
+      return repaintEmergencyMeritFrame(root);
+    }
     const editCtx = getMeritEditContext(kind, root);
     const frame = root.querySelector(".ex-wf-merit-report-frame");
     if (frame && editCtx && !editCtx.error) {
@@ -14458,7 +15457,7 @@
   }
 
   function queueMeritBackgroundSync(batchId, opts = {}) {
-    void refreshMeritMarksCachesAfterAmend(batchId).then(() =>
+    void refreshMeritMarksCachesAfterAmend(batchId, { skipFetch: opts.skipFetch === true }).then(() =>
       syncMeritListsAfterMarkSave(batchId, {
         inPlace: true,
         skipHostRepaint: true,
@@ -14476,26 +15475,63 @@
     const ctx = getMeritEditContext(kind, root);
     const entry = ctx?.entries?.find((e) => String(e.learner_id) === String(learnerId));
     const name = entry?.learner_name || "this learner";
-    if (!global.confirm(`Remove ${name} from the merit list?\n\nMarks stay in Moderation. Use "Add learners to the merit list" to restore.`)) return;
+    if (!global.confirm(`Remove ${name} from the merit list?\n\nMarks stay in Moderation.`)) return;
     const deleteBtn = root.querySelector(`[data-wf-merit-edit-delete="${CSS.escape(String(learnerId))}"]`);
     if (deleteBtn) deleteBtn.disabled = true;
-    notify(`Removing ${name}…`, "info");
     try {
       const result = await postMeritExcludeApi(batchId, learnerId);
       if (result?.excluded_learner_ids) {
         applyBatchExcludedLearnerIds({ excluded_learner_ids: result.excluded_learner_ids });
       }
-      state.nominalRoll = (state.nominalRoll || []).filter((n) => Number(n.learner_id) !== Number(learnerId));
-      state._nominalRollFetchedAt = 0;
-      await ensureNominalRollForMeritFilter(batchId, { force: true }).catch(() => {});
-      syncLiveMeritViewsQuick(batchId, { skipHostRepaint: true, skipMeritListRepaint: kind === "mini", recomputeMeans: true });
-      repaintMeritEditInPlace(root, kind);
-      notify(`${name} removed from merit list.`, "success");
-      queueMeritBackgroundSync(batchId);
+      const lid = Number(learnerId);
+      (state.nominalRoll || []).forEach((n) => {
+        if (Number(n.learner_id) === lid) n.included = 0;
+      });
+      if (state.meritList?.entries) {
+        state.meritList.entries = state.meritList.entries.filter((e) => Number(e.learner_id) !== lid);
+      }
+      const rowEl = root.querySelector(`tr[data-wf-merit-edit-row="${CSS.escape(String(learnerId))}"]`);
+      if (rowEl) rowEl.remove();
+      notify(`Removed ${name} successfully.`, "success");
     } catch (e) {
       notify(e.message || "Could not remove learner.", "error");
     } finally {
       if (deleteBtn) deleteBtn.disabled = false;
+    }
+  }
+
+  async function excludeMeritLearnersFromList(root, learnerIds, kind) {
+    if (!canEditMeritInline()) return notify(MERIT_SYNC_ROLE_HINT, "error");
+    const batchId = Number(state.selectedBatch?.id || 0);
+    const ids = [...new Set((learnerIds || []).map(Number).filter((id) => id > 0))];
+    if (!batchId || !ids.length) return notify("Tick learners to delete first.", "warn");
+    if (!global.confirm(`Remove ${ids.length} selected learner(s) from the merit list?\n\nMarks stay in Moderation.`)) return;
+    notify(`Removing ${ids.length} learner(s)…`, "info");
+    try {
+      const results = await Promise.allSettled(ids.map((id) => postMeritExcludeApi(batchId, id)));
+      let excluded = getExcludedMeritLearnerIdsArray();
+      results.forEach((outcome, idx) => {
+        if (outcome.status === "fulfilled" && outcome.value?.excluded_learner_ids) {
+          excluded = outcome.value.excluded_learner_ids;
+        } else if (outcome.status === "fulfilled") {
+          const lid = ids[idx];
+          if (!excluded.includes(lid)) excluded.push(lid);
+        }
+      });
+      applyBatchExcludedLearnerIds({ excluded_learner_ids: excluded });
+      ids.forEach((lid) => {
+        (state.nominalRoll || []).forEach((n) => {
+          if (Number(n.learner_id) === lid) n.included = 0;
+        });
+        root.querySelector(`tr[data-wf-merit-edit-row="${CSS.escape(String(lid))}"]`)?.remove();
+      });
+      if (state.meritList?.entries) {
+        const idSet = new Set(ids);
+        state.meritList.entries = state.meritList.entries.filter((e) => !idSet.has(Number(e.learner_id)));
+      }
+      notify(`Removed ${ids.length} learner(s) successfully.`, "success");
+    } catch (e) {
+      notify(e.message || "Bulk delete failed.", "error");
     }
   }
 
@@ -15021,7 +16057,29 @@
 
   function repaintMeritListIfVisible() {
     const host = document.querySelector(".imis-exam-phase-module");
-    if (host?.dataset?.wfTab === "merit-list") safeRepaint(host, "merit-list");
+    const tab = host?.dataset?.wfTab || host?.dataset?.wfLastTab || "";
+    if (tab === "merit-list") safeRepaint(host, "merit-list");
+    else if (tab === "moderation" && (state.modMeritPanel || "moderation") === "provisional") {
+      repaintProvisionalMeritFrame(host);
+    }
+  }
+
+  function repaintMeritSurfacesAfterAmend(opts = {}) {
+    const host = document.querySelector(".imis-exam-phase-module");
+    if (!host) return;
+    const tab = host?.dataset?.wfTab || host?.dataset?.wfLastTab || "";
+    const panel = state.modMeritPanel || "moderation";
+    if (tab === "moderation") {
+      if (panel === "provisional" && !state.meritListEditActive) {
+        repaintProvisionalMeritFrame(host);
+      } else if (panel === "moderation" && !opts.skipModeration) {
+        void asyncSafeRepaint(host, "moderation", { skipDataLoad: true, keepMeritPanel: true });
+      }
+    } else if (tab === "merit-list") {
+      safeRepaint(host, "merit-list");
+    } else if (tab === "emergency-marks-entry") {
+      repaintEmergencyMeritFrame(host);
+    }
   }
 
   function repaintModMeritHubIfVisible(opts = {}) {
@@ -15057,12 +16115,12 @@
       const ok = await hydrateGrade1MeritFromEntry(bid, opts);
       if (ok) {
         state._meritListLoadComplete = true;
-        syncLiveMeritViewsQuick(bid);
+        await syncLiveMeritViewsQuick(bid);
         return true;
       }
     }
     await refreshModerationForBatch(bid, { fresh: Boolean(opts.fresh) }).catch(() => ({}));
-    if (syncLiveMeritViewsQuick(bid, { recomputeMeans: true })) {
+    if (await syncLiveMeritViewsQuick(bid, { recomputeMeans: true })) {
       state._meritListLoadComplete = true;
       return true;
     }
@@ -15072,7 +16130,7 @@
         await api(`${API}/moderation/${bid}/process${instQ()}`, { method: "POST", body: "{}", maxAttempts: 2, timeoutMs: 120000 });
         await refreshModerationForBatch(bid, { fresh: true }).catch(() => ({}));
         await fetchAllBatchEntryMarksFlat(bid).catch(() => []);
-        if (syncLiveMeritViewsQuick(bid, { recomputeMeans: true })) {
+        if (await syncLiveMeritViewsQuick(bid, { recomputeMeans: true })) {
           state._meritListLoadComplete = true;
           return true;
         }
@@ -15112,18 +16170,35 @@
     }
 
     if (isInstitutionWorkflow()) {
-      clearTabCache("merit-list");
+      const light = Boolean(opts.light || state._workflowLight);
+      const hasLiveMerit = Number(state.meritList?.batch_id || state._meritBatchId || 0) === bid
+        && (state.meritList?.entries?.length || 0) > 0;
+      const marksCacheFresh = Number(state._meritEntryMarksBatchId) === bid
+        && (Date.now() - Number(state._meritEntryMarksFetchedAt || 0)) < 90000
+        && (state._meritEntryMarksFlat || []).length;
+
+      if (light && hasLiveMerit) {
+        if (!marksCacheFresh) await fetchAllBatchEntryMarksFlat(bid).catch(() => []);
+        await syncLiveMeritViewsQuick(bid, { skipHostRepaint: true }).catch(() => false);
+        state._meritListLoadComplete = true;
+        snapshotTabCache("merit-list");
+        return resolveMeritReportData();
+      }
+
+      if (!light && opts.fresh) clearTabCache("merit-list");
       syncMeritListToExamEntryBatch();
       if (bid) {
-        await ensureNominalRollForMeritFilter(bid, { force: true }).catch(() => {});
-        await fetchAllBatchEntryMarksFlat(bid).catch(() => []);
-        if (!opts.background) {
+        if (!light || !isNominalRollCacheFresh(bid)) {
+          await ensureNominalRollForMeritFilter(bid, { force: !light && Boolean(opts.fresh) }).catch(() => {});
+        }
+        if (!marksCacheFresh) await fetchAllBatchEntryMarksFlat(bid).catch(() => []);
+        if (!opts.background && !light) {
           await pushSavedMarksToModerationAndMerit(bid, {
-            incremental: false,
-            freshNominal: true
+            incremental: true,
+            freshNominal: false
           }).catch(() => false);
-        } else {
-          await hydrateMeritFromEnteredMarks(bid, { fresh: true, skipProcess: false }).catch(() => false);
+        } else if (!hasLiveMerit) {
+          await hydrateMeritFromEnteredMarks(bid, { fresh: Boolean(opts.fresh), skipProcess: light }).catch(() => false);
         }
         if (state.meritList?.entries?.length) {
           state.meritList = filterMeritListByNominalRoll(state.meritList);
@@ -15145,7 +16220,10 @@
         syncLiveMeritViewsQuick(bid);
       }
       if (!state.meritReportData && !(state.meritList?.entries || []).length && !opts.background) {
-        state.meritReportPendingMessage = batchEmptyStateMessage(state.selectedBatch, "merit");
+        state.meritReportPendingMessage = batchEmptyStateMessage(
+          state.selectedBatch,
+          isEmergencyMarksMode() ? "emergency" : "merit"
+        );
       }
       snapshotTabCache("merit-list");
       return resolveMeritReportData();
@@ -15475,6 +16553,52 @@
     return `${y1}-${y2}-${String(termNum).padStart(2, "0")}-${sess}-${g}-${ser}`;
   }
 
+  function displayInstitutionBatchNumber(batchNumber) {
+    const bn = String(batchNumber || "").trim();
+    if (!bn) return "";
+    if (/\d+\/[A-Za-z0-9/]+/.test(bn) && bn.includes("/")) return bn;
+    const code = String(
+      state.ctx?.institution_code
+      || global.portalContext?.institution_code
+      || ""
+    ).trim().replace(/\/+$/, "");
+    if (code && !bn.startsWith(`${code}/`)) return `${code}/${bn}`;
+    return bn;
+  }
+
+  function manualBatchExamSessionValue(mf) {
+    let examSession = mf?.session || "";
+    if (examSession === "__other__") examSession = String(mf?.sessionOther || "").trim();
+    return examSession;
+  }
+
+  function manualBatchFiltersReady(mf) {
+    return Boolean(mf?.year && mf?.term && manualBatchExamSessionValue(mf) && mf?.grade);
+  }
+
+  async function tryAutoLoadBatchGeneration(root, key) {
+    const scope = manualBatchScopeRoot(root);
+    const mf = ensureManualBatchState();
+    mf.year = scope.querySelector("[data-wf-manual-year]")?.value || mf.year;
+    mf.term = scope.querySelector("[data-wf-manual-term]")?.value || mf.term;
+    mf.session = scope.querySelector("[data-wf-manual-session]")?.value || mf.session;
+    mf.sessionOther = scope.querySelector("[data-wf-manual-session-other]")?.value || mf.sessionOther || "";
+    mf.grade = scope.querySelector("[data-wf-manual-grade]")?.value || mf.grade;
+    state.manualBatchFilters = { ...mf };
+    if (!manualBatchFiltersReady(mf)) return;
+    if (isSelectedGradesMode(mf.grade)) {
+      const grades = resolveGrades(state.ctx || {});
+      for (const g of grades) {
+        // eslint-disable-next-line no-await-in-loop
+        await loadContext(g, { allowSync: false }).catch(() => {});
+      }
+    } else if (mf.grade && !isAllGrade(mf.grade)) {
+      await loadContext(mf.grade, { allowSync: false }).catch(() => {});
+    }
+    repaintManualBatchSelectedPanel(scope);
+    updateManualBatchSelectionStatus(scope, mf, state.ctx || {});
+  }
+
   function durationToTimeRange(h, m) {
     const startH = 8;
     const startM = 0;
@@ -15541,9 +16665,11 @@
 
   function applyNominalRollNamesToLearners(learners) {
     return (learners || []).map((l) => {
+      const modName = normalizePersonNameUpper(l.learner_name || l.full_name || "");
       const rollName = nominalRollNameByLearnerId(l.learner_id || l.id);
-      if (!rollName) return l;
-      return { ...l, learner_name: rollName, full_name: rollName };
+      const name = modName || rollName;
+      if (!name) return l;
+      return { ...l, learner_name: name, full_name: name };
     });
   }
 
@@ -15737,8 +16863,10 @@
         if (modStream) state.modStreamFilter = modStream;
       }
     } else if (root) {
-      const gradeSel = root.querySelector("[data-wf-merit-grade]");
-      const streamSel = root.querySelector("[data-wf-merit-stream]");
+      const gradeSel = root.querySelector(kind === "emergency" ? "[data-wf-emergency-grade]" : "[data-wf-merit-grade]")
+        || root.querySelector("[data-wf-merit-grade]");
+      const streamSel = root.querySelector(kind === "emergency" ? "[data-wf-emergency-stream]" : "[data-wf-merit-stream]")
+        || root.querySelector("[data-wf-merit-stream]");
       if (gradeSel?.value) state.meritFilterGrade = gradeSel.value;
       else {
         const roGrade = root.querySelector(".ex-wf-merit-toolbar .ex-wf-field input[readonly]");
@@ -15775,8 +16903,11 @@
     return resolveMeritEditScopeFromDom(kind, root);
   }
 
-  function meritEditScopeValid(grade, stream) {
-    if (!grade || /^all$/i.test(String(grade))) {
+  function meritEditScopeValid(grade, stream, kind) {
+    if (!grade) {
+      return { ok: false, message: "Select a grade in the filter above, then press Edit." };
+    }
+    if (/^all$/i.test(String(grade)) && kind !== "emergency") {
       return { ok: false, message: "Select a grade in the filter above, then press Edit." };
     }
     return { ok: true, stream: stream || "All" };
@@ -15795,6 +16926,12 @@
     batch.batch_json = { ...(batch.batch_json || {}), ...batchJson };
     if (Array.isArray(batchJson.excluded_learner_ids)) {
       batch.batch_json.excluded_learner_ids = batchJson.excluded_learner_ids;
+    }
+    const bid = Number(batch.id || 0);
+    if (bid && Array.isArray(state.batches)) {
+      state.batches = state.batches.map((b) =>
+        Number(b.id) === bid ? { ...b, batch_json: { ...(b.batch_json || {}), ...batchJson } } : b
+      );
     }
   }
 
@@ -16072,9 +17209,9 @@
     else if (parsed.marks != null) inp.value = String(parsed.marks);
   }
 
-  async function refreshMeritMarksCachesAfterAmend(batchId) {
+  async function refreshMeritMarksCachesAfterAmend(batchId, opts = {}) {
     const bid = Number(batchId || 0);
-    if (!bid) return;
+    if (!bid || opts.skipFetch) return;
     state._meritEntryMarksFetchedAt = 0;
     await fetchAllBatchEntryMarksFlat(bid).catch(() => []);
   }
@@ -16091,19 +17228,37 @@
   }
 
   function getMeritEditContext(kind, root) {
-    const mod = activeModerationRecord();
     const batch = state.selectedBatch || {};
     const bid = Number(batch.id || 0);
-    if (!mod?.marks_json?.learners?.length || !bid) return { error: "Load moderation marks first (Refresh or Full load)." };
+    if (!bid) {
+      return { error: "Select a batch first." };
+    }
+    const mod = activeModerationRecord(bid);
+    if (!mod?.marks_json?.learners?.length) {
+      const rollCount = (state.nominalRoll || []).length;
+      if (rollCount && Number(state._nominalRollBatchId) === bid) {
+        return { error: "Learners are on the nominal roll but moderation is empty. Click Refresh, then Edit again." };
+      }
+      return { error: Boolean(global.IMIS_EXAM_ENGINE_REGISTRY?.EMERGENCY_MARKS_MODE)
+        ? "Merit data is still loading. Wait a moment or click Refresh."
+        : "Load moderation marks first (Refresh or Full load)." };
+    }
     const { grade, stream } = meritEditGradeStream(kind, root);
-    const scope = meritEditScopeValid(grade, stream);
+    const scope = meritEditScopeValid(grade, stream, kind);
     if (!scope.ok) return { error: scope.message, grade, stream };
     const entryFlatMarks = state._meritEntryMarksFlat
       || state._miniMeritEntryMarks
       || getMeritEntryMarksFlat();
     const allLearners = applyNominalRollNamesToLearners(learnersOnActiveNominalRoll(mod.marks_json.learners));
-    const scopedLas = resolveModerationLearningAreas(mod, batch, allLearners, grade);
-    let learners = applyMeritExcludedFilter(allLearners.filter((l) => gradesEquivalent(l.grade, grade)));
+    const gradeAll = /^all$/i.test(String(grade));
+    const laGrade = gradeAll
+      ? (resolveBatchPrimaryGrade(batch) || allLearners[0]?.grade || "Grade 9")
+      : grade;
+    const scopedLas = resolveModerationLearningAreas(mod, batch, allLearners, laGrade);
+    let learners = applyMeritExcludedFilter(allLearners);
+    if (!gradeAll) {
+      learners = learners.filter((l) => gradesEquivalent(l.grade, grade));
+    }
     if (stream && !/^all$/i.test(String(stream))) {
       learners = learners.filter((l) => streamsMatch(l.stream, stream));
     }
@@ -16116,14 +17271,18 @@
       );
     }
     learners = enrichModerationLearners(learners, scopedLas, batch);
-    const laMeta = resolveMeritEditLearningAreas(grade, mod, batch, learners);
+    const laMeta = resolveMeritEditLearningAreas(laGrade, mod, batch, learners);
     const entries = learners.map((l) => ({
       learner_id: l.learner_id || l.id,
       learner_name: l.learner_name,
       admission_number: l.admission_number,
       grade: l.grade,
       stream: l.stream,
-      subject_scores: moderationRowSubjectScores(l, { entryFlatMarks, preferModeration: false })
+      gender: l.gender,
+      subject_scores: moderationRowSubjectScores(l, {
+        entryFlatMarks,
+        preferModeration: kind === "emergency"
+      })
     })).sort((a, b) => String(a.learner_name || "").localeCompare(String(b.learner_name || ""), undefined, { sensitivity: "base" }));
     return { entries, laMeta, grade, stream, batch, batchId: bid, mod };
   }
@@ -16134,6 +17293,7 @@
     return `<td class="ex-wf-merit-edit-cell"><input type="text" class="ex-wf-merit-edit-input ex-wf-mod-edit-input"
       data-wf-merit-edit-learner="${escAttr(learnerId)}"
       data-wf-merit-edit-la="${escAttr(la)}"
+      data-wf-merit-edit-orig="${escAttr(val)}"
       value="${escAttr(val)}"
       placeholder="—"
       maxlength="5"
@@ -16142,40 +17302,83 @@
       title="Enter marks 0–100, X (not done), or Y (cancelled)" /></td>`;
   }
 
+  function meritEditGenderSelectHtml(learnerId, gender) {
+    const g = String(gender || "—").trim().toUpperCase();
+    const cur = g.startsWith("M") || g === "B" ? "B" : g.startsWith("F") || g === "G" ? "G" : "";
+    const opts = ["", "B", "G"].map((v) =>
+      `<option value="${v}"${cur === v ? " selected" : ""}>${v || "—"}</option>`
+    ).join("");
+    return `<select class="ex-wf-merit-edit-input ex-wf-zonal-gender-sel" data-wf-merit-edit-gender="${escAttr(learnerId)}" title="Boy (B) or Girl (G)">${opts}</select>`;
+  }
+
+  function getSelectedMeritEditLearnerIds(root) {
+    if (!root) return [];
+    return [...root.querySelectorAll("[data-wf-merit-select]:checked")]
+      .map((cb) => String(cb.value || "").trim())
+      .filter(Boolean);
+  }
+
   function renderMeritEditTable(ctx, kind = "provisional") {
     if (!ctx?.entries?.length) {
-      return `<p class="small-note ex-wf-merit-empty">No learners on nominal roll for ${esc(ctx?.grade || "—")} · ${esc(ctx?.stream || "—")}.</p>`;
+      const gradeLabel = ctx?.grade && !/^all$/i.test(String(ctx.grade)) ? ctx.grade : "this grade";
+      const streamNote = ctx?.stream && !/^all$/i.test(String(ctx.stream)) ? ` · ${ctx.stream}` : "";
+      return `<p class="small-note ex-wf-merit-empty">No learners for ${esc(gradeLabel)}${esc(streamNote)}. Use <strong>Add learners</strong> below or choose another grade.</p>
+        ${renderMeritAddNewLearnerPanel(kind)}`;
     }
     const cols = ctx.laMeta?.cols || [];
+    const isEmergency = kind === "emergency";
+    const genderMap = isEmergency && global.IMIS_MERIT_REPORT?.zonalRowGender
+      ? (state._zonalGenderMap || {})
+      : {};
     const head = cols.map((c) => `<th title="${escAttr(c.entryLa || c.label)}">${esc(c.label)}</th>`).join("");
-    const rows = ctx.entries.map((e) => {
+    const streamLabel = /^all$/i.test(String(ctx.stream || "")) ? "All streams" : ctx.stream;
+    const gradeLabel = /^all$/i.test(String(ctx.grade || "")) ? "All grades" : ctx.grade;
+    const rows = ctx.entries.map((e, idx) => {
       const lid = e.learner_id;
       const cells = cols.map((c) => renderMeritEditCell(lid, c, e.subject_scores, e.grade)).join("");
       const displayName = normalizePersonNameUpper(e.learner_name) || "";
+      const gender = global.IMIS_MERIT_REPORT?.zonalRowGender
+        ? global.IMIS_MERIT_REPORT.zonalRowGender({ name: e.learner_name, learner_id: lid, gender: e.gender }, genderMap)
+        : (e.gender || "—");
+      const genderCell = isEmergency
+        ? `<td class="zonal-gender-col">${meritEditGenderSelectHtml(lid, gender)}</td>`
+        : `<td>${esc(e.stream)}</td>`;
+      const checkCell = isEmergency
+        ? `<td class="zonal-check-col"><input type="checkbox" class="ex-wf-merit-select-cb" data-wf-merit-select value="${escAttr(lid)}" title="Select for bulk save/delete" /></td>`
+        : "";
+      const noCell = isEmergency ? `<td class="zonal-no-col">${idx + 1}</td>` : "";
       return `<tr data-wf-merit-edit-row="${escAttr(lid)}">
+        ${checkCell}${noCell}
         <td class="name-cell ex-wf-merit-edit-cell"><input type="text" class="ex-wf-merit-edit-input ex-wf-merit-edit-name"
           data-wf-merit-edit-name="${escAttr(lid)}"
+          data-wf-merit-edit-orig="${escAttr(displayName)}"
           value="${escAttr(displayName)}"
           placeholder="Learner name"
           title="Edit learner name — saved with marks on Save" /></td>
-        <td>${esc(e.stream)}</td>
+        ${genderCell}
         ${cells}
         <td class="ex-wf-merit-edit-save-cell">
-          <button type="button" class="ex-btn-xs" data-wf-merit-individual="${escAttr(lid)}" title="Individual performance report (teacher/parent only)"><i class="fa fa-user"></i></button>
-          <button type="button" class="ex-btn-xs ex-btn-accent" data-wf-merit-edit-save="${escAttr(lid)}" title="Save marks and recalculate positions"><i class="fa fa-floppy-disk"></i></button>
-          <button type="button" class="ex-btn-xs ex-btn-danger" data-wf-merit-edit-delete="${escAttr(lid)}" title="Remove from merit list (marks stay in Moderation)"><i class="fa fa-trash"></i></button>
+          <button type="button" class="ex-btn-xs ex-wf-icon-btn" data-wf-merit-individual="${escAttr(lid)}" title="Report"><i class="fa fa-user"></i></button>
+          <button type="button" class="ex-btn-xs ex-wf-icon-btn ex-btn-accent" data-wf-merit-edit-save="${escAttr(lid)}" title="Save row"><i class="fa fa-floppy-disk"></i></button>
+          <button type="button" class="ex-btn-xs ex-wf-icon-btn ex-btn-danger" data-wf-merit-edit-delete="${escAttr(lid)}" title="Remove from list"><i class="fa fa-trash"></i></button>
         </td>
       </tr>`;
     }).join("");
+    const tableHead = isEmergency
+      ? `<tr><th class="zonal-check-col"><input type="checkbox" data-wf-merit-select-all title="Select all" /></th><th class="zonal-no-col">No.</th><th class="name-cell">Name</th><th>Gender</th>${head}<th>Actions</th></tr>`
+      : `<tr><th>Name</th><th>Stream</th>${head}<th>Report / Save / Delete</th></tr>`;
+    const banner = isEmergency
+      ? `<i class="fa fa-pen"></i> <strong>Edit mode</strong> — ${esc(gradeLabel)} · ${esc(streamLabel)} · ${ctx.entries.length} learners. Edit names, gender (B/G), and marks. Tick rows for bulk save/delete; row save is instant.`
+      : `<i class="fa fa-pen"></i> <strong>Edit mode</strong> — ${esc(ctx.grade)} · ${esc(/^all$/i.test(String(ctx.stream || "")) ? "All streams" : ctx.stream)}. Edit <strong>name</strong> and marks. Only changed fields are saved.`;
     return `<div class="ex-wf-merit-edit-banner small-note" data-wf-merit-edit-kind="${escAttr(kind)}">
-        <i class="fa fa-pen"></i> <strong>Edit mode</strong> — ${esc(ctx.grade)} · ${esc(/^all$/i.test(String(ctx.stream || "")) ? "All streams" : ctx.stream)}.
-        Edit <strong>name</strong> and marks (numeric, <strong>X</strong>, or <strong>Y</strong>). Use row save or <strong>Save all</strong> — changes persist in merit list, Moderation, and Exam Entry until deleted or amended again.
+        ${banner}
       </div>
-      <div class="ex-wf-merit-edit-scroll"><table class="ex-wf-merit-edit-table">
-        <thead><tr><th>Name</th><th>Stream</th>${head}<th>Report / Save / Delete</th></tr></thead>
+      <div class="ex-wf-merit-edit-scroll"><table class="ex-wf-merit-edit-table${isEmergency ? " ex-wf-emergency-edit-table" : ""}">
+        <thead>${tableHead}</thead>
         <tbody>${rows}</tbody>
       </table></div>
-      ${renderMeritAddLearnersPanel(kind, null)}`;
+      ${renderMeritAddLearnersPanel(kind, null)}
+      ${renderMeritAddNewLearnerPanel(kind)}`;
   }
 
   function formatMeritSaveSuccessMessage(result, marks, fallbackName) {
@@ -16195,9 +17398,13 @@
   function collectMeritEditRowForSave(root, learnerId, grade) {
     const rowEl = root.querySelector(`tr[data-wf-merit-edit-row="${CSS.escape(String(learnerId))}"]`);
     const nameInp = rowEl?.querySelector("[data-wf-merit-edit-name]");
-    const learner_name = nameInp ? String(nameInp.value || "").trim() : "";
+    const rawName = nameInp ? String(nameInp.value || "").trim() : "";
+    const origName = nameInp ? String(nameInp.getAttribute("data-wf-merit-edit-orig") || "").trim() : "";
+    const learner_name = rawName && rawName !== origName ? rawName : "";
     const marks = collectMeritEditMarksForSave(root, learnerId, grade);
-    return { marks, learner_name };
+    const genderSel = rowEl?.querySelector("[data-wf-merit-edit-gender]");
+    const gender = genderSel?.value?.trim() || "";
+    return { marks, learner_name, gender, nameChanged: Boolean(learner_name) };
   }
 
   function collectMeritEditMarksForSave(root, learnerId, grade) {
@@ -16206,7 +17413,8 @@
     rowEl?.querySelectorAll("[data-wf-merit-edit-la]").forEach((inp) => {
       const la = inp.getAttribute("data-wf-merit-edit-la");
       const val = String(inp.value ?? "").trim();
-      if (!la || val === "") return;
+      const orig = String(inp.getAttribute("data-wf-merit-edit-orig") ?? "").trim();
+      if (!la || val === orig) return;
       const parsed = parseMeritEditMarkInput(val);
       if (!parsed.ok) {
         throw new Error(`${la}: ${parsed.error}`);
@@ -16220,6 +17428,70 @@
       marks.push({ learning_area: persistLa, marks: parsed.marks, special_code: null });
     });
     return marks;
+  }
+
+  function updateMeritEditRowOrigValues(root, learnerId, editedName, marks, grade) {
+    const rowEl = root?.querySelector(`tr[data-wf-merit-edit-row="${CSS.escape(String(learnerId))}"]`);
+    if (!rowEl) return;
+    if (editedName) {
+      const nameInp = rowEl.querySelector("[data-wf-merit-edit-name]");
+      if (nameInp) {
+        const norm = normalizePersonNameUpper(editedName);
+        nameInp.value = norm;
+        nameInp.setAttribute("data-wf-merit-edit-orig", norm);
+      }
+    }
+    (marks || []).forEach((m) => {
+      const la = resolveModerationPersistLa(m.learning_area || m.la, grade);
+      const inp = rowEl.querySelector(`[data-wf-merit-edit-la="${CSS.escape(la)}"]`);
+      if (!inp) return;
+      const display = m.special_code || (m.marks != null ? String(m.marks) : "");
+      inp.value = display;
+      inp.setAttribute("data-wf-merit-edit-orig", display);
+    });
+  }
+
+  function patchMeritListEntryLocally(learnerId, marks, grade, editedName) {
+    const lid = Number(learnerId);
+    if (!lid || !state.meritList?.entries?.length) return;
+    const entry = state.meritList.entries.find((e) => Number(e.learner_id) === lid);
+    if (!entry) return;
+    if (editedName) entry.learner_name = normalizePersonNameUpper(editedName);
+    if (!entry.subject_scores) entry.subject_scores = {};
+    (marks || []).forEach((m) => {
+      const la = resolveModerationPersistLa(m.learning_area || m.la, grade);
+      if (!la) return;
+      if (m.special_code) entry.subject_scores[la] = m.special_code;
+      else if (m.marks != null && m.marks !== "") entry.subject_scores[la] = m.marks;
+    });
+  }
+
+  function applyMeritEditSaveLocally(batchId, learnerId, marks, grade, editedName) {
+    patchLocalMarksAfterMeritAmend(batchId, learnerId, marks, grade);
+    patchMeritEditEntryAfterSave(learnerId, marks, grade, editedName || null);
+    patchMeritListEntryLocally(learnerId, marks, grade, editedName);
+    if (editedName) propagateLearnerNameInClient(learnerId, editedName);
+  }
+
+  function queueEmergencyMeritBackgroundSync(batchId) {
+    if (state._emergencyBgSyncTimer) clearTimeout(state._emergencyBgSyncTimer);
+    state._emergencyBgSyncTimer = setTimeout(() => {
+      state._emergencyBgSyncTimer = null;
+      void api(`${API}/moderation/process${instQ(`batch_id=${batchId}`)}`, { method: "POST", maxAttempts: 1, timeoutMs: 45000 })
+        .then((syncRes) => {
+          if (syncRes?.marks_json) applyModerationSyncToState(batchId, syncRes);
+        })
+        .catch(() => null);
+    }, 800);
+  }
+
+  function rowHasMeritEditChanges(root, entry) {
+    try {
+      const payload = collectMeritEditRowForSave(root, entry.learner_id, entry.grade);
+      return payload.nameChanged || (payload.marks || []).length > 0;
+    } catch (_) {
+      return false;
+    }
   }
 
   function markMeritEditRowSaved(root, learnerId) {
@@ -16247,6 +17519,56 @@
     });
   }
 
+  async function saveMeritNewLearner(root, kind) {
+    if (!canEditMeritInline()) return notify(MERIT_SYNC_ROLE_HINT, "error");
+    ensureEndTermBatchForEmergency();
+    const batchId = Number(state.selectedBatch?.id || 0);
+    if (!batchId) return notify("Select a batch first.", "error");
+    const name = root.querySelector("[data-wf-merit-new-name]")?.value?.trim();
+    const grade = root.querySelector("[data-wf-merit-new-grade]")?.value?.trim();
+    const streamEl = root.querySelector("[data-wf-merit-new-stream]");
+    const stream = streamEl?.disabled ? "" : (streamEl?.value?.trim() || "");
+    if (!name || !grade) return notify("Enter learner name and grade.", "error");
+    const saveBtn = root.querySelector("[data-wf-merit-new-learner-save]");
+    if (saveBtn) saveBtn.disabled = true;
+    try {
+      const res = await api(`${API}/registration/register${instQ()}`, {
+        method: "POST",
+        body: JSON.stringify({
+          batch_id: batchId,
+          learners: [{
+            learner_name: name,
+            full_name: name,
+            grade,
+            stream: stream || null,
+            metadata: { manual_entry: true, source: "merit_edit" }
+          }]
+        })
+      });
+      const rollData = await api(`${API}/nominal-roll${instQ(`batch_id=${batchId}`, { fresh: true })}`).catch(() => ({ items: [] }));
+      state.nominalRoll = (rollData.items || []).filter((n) => String(n.status || "").toLowerCase() !== "removed");
+      state._nominalRollBatchId = batchId;
+      state._nominalRollFetchedAt = Date.now();
+      await refreshModerationCacheNow(batchId, { fresh: true, forceProcess: true }).catch(() => {});
+      await loadEmergencyMeritLight(batchId, { fresh: true }).catch(() => false);
+      const count = res.verified_on_roll_count ?? res.registered_count ?? 1;
+      notify(`Added ${name} to learners register and merit list (${count} on roll).`, "success");
+      const nameInp = root.querySelector("[data-wf-merit-new-name]");
+      if (nameInp) nameInp.value = "";
+      if (kind === "emergency") {
+        repaintEmergencyMeritFrame(root.closest(".imis-exam-phase-module") || root);
+      } else if (kind === "mini") {
+        repaintUpdatedMeritFrame(root);
+      } else {
+        repaintProvisionalMeritFrame(root.closest(".imis-exam-phase-module") || root);
+      }
+    } catch (e) {
+      notify(e.message || "Could not add learner.", "error");
+    } finally {
+      if (saveBtn) saveBtn.disabled = false;
+    }
+  }
+
   async function saveMeritEditRow(root, learnerId, kind) {
     if (!canEditMeritInline()) return notify(MERIT_SYNC_ROLE_HINT, "error");
     const ctx = getMeritEditContext(kind, root);
@@ -16259,30 +17581,43 @@
     } catch (validationErr) {
       return notify(validationErr.message || "Invalid mark entered.", "error");
     }
-    const { marks, learner_name: editedName } = payload;
-    const nameChanged = editedName && editedName !== normalizePersonNameUpper(entry?.learner_name || "");
+    const { marks, learner_name: editedName, nameChanged } = payload;
     if (!marks.length && !nameChanged) {
-      return notify("Enter at least one mark, X, Y, or change the learner name to save.", "warn");
+      return notify("No changes on this row to save.", "warn");
     }
     const batchId = ctx.batchId;
     const saveBtn = root.querySelector(`[data-wf-merit-edit-save="${CSS.escape(String(learnerId))}"]`);
     if (saveBtn) saveBtn.disabled = true;
+    const savedName = nameChanged ? normalizePersonNameUpper(editedName) : "";
+    applyMeritEditSaveLocally(batchId, learnerId, marks, grade, savedName || null);
+    updateMeritEditRowOrigValues(root, learnerId, savedName, marks, grade);
+    markMeritEditRowSaved(root, learnerId);
+    const label = savedName || normalizePersonNameUpper(entry?.learner_name) || "Learner";
+    notify(`Saved successfully — ${label}`, "success");
+    const useFast = kind === "emergency";
+    const body = {
+      batch_id: batchId,
+      learner_id: Number(learnerId),
+      marks,
+      merit_list_amend: true,
+      defer_moderation: useFast
+    };
+    if (savedName) body.learner_name = savedName;
     try {
-      notify("Saving…", "info");
-      const body = { batch_id: batchId, learner_id: Number(learnerId), marks, merit_list_amend: true };
-      if (editedName) body.learner_name = editedName;
       const result = await api(`${API}/moderation/amend${instQ()}`, {
         method: "PUT",
-        body: JSON.stringify(body)
+        body: JSON.stringify(body),
+        maxAttempts: 2,
+        timeoutMs: useFast ? 12000 : 30000
       });
-      if (result?.marks_json) applyModerationSyncToState(batchId, result);
-      patchLocalMarksAfterMeritAmend(batchId, learnerId, marks, grade);
-      patchMeritEditEntryAfterSave(learnerId, marks, grade, editedName);
-      markMeritEditRowSaved(root, learnerId);
-      notify(formatMeritSaveSuccessMessage(result, marks, entry?.learner_name), "success");
-      queueMeritBackgroundSync(batchId);
+      if (result?.learner_name && nameChanged) propagateLearnerNameInClient(learnerId, result.learner_name);
+      if (result?.marks_json && !useFast) applyModerationSyncToState(batchId, result);
+      else if (useFast) queueEmergencyMeritBackgroundSync(batchId);
+      if (result?.saved_marks?.length) {
+        patchLocalMarksAfterMeritAmend(batchId, learnerId, result.saved_marks, grade);
+      }
     } catch (e) {
-      notify(e.message || "Save failed.", "error");
+      notify(e.message || "Save failed — retry this row.", "error");
     } finally {
       if (saveBtn) saveBtn.disabled = false;
     }
@@ -16292,16 +17627,19 @@
     if (!canEditMeritInline()) return notify(MERIT_SYNC_ROLE_HINT, "error");
     const ctx = getMeritEditContext(kind, root);
     if (!ctx || ctx.error) return notify(ctx?.error || MERIT_EDIT_SCOPE_HINT, "warn");
-    const saveAllBtn = root.querySelector(`[data-wf-merit-edit-save-all][data-wf-merit-edit-kind="${kind}"]`);
+    const saveAllBtn = root.querySelector(`[data-wf-merit-edit-save-all][data-wf-merit-edit-kind="${kind}"]`)
+      || (kind === "emergency" ? root.querySelector("[data-wf-emergency-save-all]") : null);
     if (saveAllBtn?.disabled) return;
     if (saveAllBtn) saveAllBtn.disabled = true;
     let saved = 0;
     let failed = 0;
+    const selected = getSelectedMeritEditLearnerIds(root);
+    const entryPool = selected.length
+      ? ctx.entries.filter((e) => selected.includes(String(e.learner_id)))
+      : ctx.entries;
     const pendingSaves = [];
     try {
-      notify("Saving all edited marks…", "info");
-      const savedDetails = [];
-      for (const entry of ctx.entries) {
+      for (const entry of entryPool) {
         let payload;
         try {
           payload = collectMeritEditRowForSave(root, entry.learner_id, entry.grade);
@@ -16310,53 +17648,48 @@
           notify(validationErr.message || "Invalid mark in table.", "error");
           continue;
         }
-        const { marks, learner_name: editedName } = payload;
-        const nameChanged = editedName && editedName !== normalizePersonNameUpper(entry?.learner_name || "");
+        const { marks, learner_name: editedName, nameChanged } = payload;
         if (!marks.length && !nameChanged) continue;
-        pendingSaves.push({ entry, marks, editedName, nameChanged });
+        const savedName = nameChanged ? normalizePersonNameUpper(editedName) : "";
+        pendingSaves.push({ entry, marks, savedName, nameChanged });
       }
       if (!pendingSaves.length) {
-        return notify("No changes to save — edit names or marks in the table first.", "warn");
+        return notify(selected.length
+          ? "No changes on selected rows to save."
+          : "No changes to save — edit names or marks first.", "warn");
       }
-      const results = await Promise.allSettled(pendingSaves.map(async ({ entry, marks, editedName }) => {
-        const body = {
-          batch_id: ctx.batchId,
+      pendingSaves.forEach(({ entry, marks, savedName }) => {
+        applyMeritEditSaveLocally(ctx.batchId, entry.learner_id, marks, entry.grade, savedName || null);
+        updateMeritEditRowOrigValues(root, entry.learner_id, savedName, marks, entry.grade);
+        markMeritEditRowSaved(root, entry.learner_id);
+        saved += 1;
+      });
+      notify(`Saved successfully — ${saved} learner(s).`, "success");
+      const useFast = kind === "emergency";
+      const bulkBody = {
+        batch_id: ctx.batchId,
+        merit_list_amend: true,
+        defer_moderation: useFast,
+        items: pendingSaves.map(({ entry, marks, savedName }) => ({
           learner_id: Number(entry.learner_id),
           marks,
-          merit_list_amend: true
-        };
-        if (editedName) body.learner_name = editedName;
-        const result = await api(`${API}/moderation/amend${instQ()}`, {
-          method: "PUT",
-          body: JSON.stringify(body)
-        });
-        return { entry, marks, editedName, result };
-      }));
-      results.forEach((outcome, idx) => {
-        const { entry, marks, editedName } = pendingSaves[idx];
-        if (outcome.status === "fulfilled") {
-          const { result } = outcome.value;
-          if (result?.marks_json) applyModerationSyncToState(ctx.batchId, result);
-          patchLocalMarksAfterMeritAmend(ctx.batchId, entry.learner_id, marks, entry.grade);
-          patchMeritEditEntryAfterSave(entry.learner_id, marks, entry.grade, editedName);
-          markMeritEditRowSaved(root, entry.learner_id);
-          saved += 1;
-          savedDetails.push(formatMeritSaveSuccessMessage(result, marks, entry?.learner_name));
-        } else {
-          failed += 1;
-        }
+          ...(savedName ? { learner_name: savedName } : {})
+        }))
+      };
+      const bulkResult = await api(`${API}/moderation/amend/bulk${instQ()}`, {
+        method: "POST",
+        body: JSON.stringify(bulkBody),
+        maxAttempts: 2,
+        timeoutMs: useFast ? 30000 : 60000
       });
-      if (!saved) {
-        return notify("Save all failed — check marks and try again.", "error");
-      }
-      queueMeritBackgroundSync(ctx.batchId);
-      const detailPreview = savedDetails.slice(0, 3).join(" | ");
-      notify(
-        failed
-          ? `Saved ${saved} learner(s); ${failed} failed. ${detailPreview}${savedDetails.length > 3 ? " …" : ""}`
-          : `Successfully saved ${saved} learner(s). ${detailPreview}${savedDetails.length > 3 ? " …" : ""}`,
-        failed ? "warn" : "success"
-      );
+      if (bulkResult?.marks_json && !useFast) applyModerationSyncToState(ctx.batchId, bulkResult);
+      else if (useFast) queueEmergencyMeritBackgroundSync(ctx.batchId);
+      pendingSaves.forEach(({ entry, savedName }) => {
+        if (savedName) propagateLearnerNameInClient(entry.learner_id, savedName);
+      });
+    } catch (e) {
+      if (saved) notify(`${saved} saved locally; server sync: ${e.message || "retry Save"}`, "warn");
+      else notify(e.message || "Save failed.", "error");
     } finally {
       if (saveAllBtn) saveAllBtn.disabled = false;
     }
@@ -16405,7 +17738,7 @@
     const { grade, stream } = resolveMeritEditScopeFromDom(kind, root);
     if (kind === "mini") {
       if (!state.miniMeritEditActive) {
-        const scope = meritEditScopeValid(grade, stream);
+        const scope = meritEditScopeValid(grade, stream, kind);
         if (!scope.ok) return notify(scope.message, "warn");
         state.miniMeritEditActive = true;
       } else {
@@ -16414,8 +17747,33 @@
       repaintUpdatedMeritFrame(root);
       return;
     }
+    if (kind === "emergency") {
+      if (!state.emergencyMeritEditActive) {
+        const scope = meritEditScopeValid(grade, stream, kind);
+        if (!scope.ok) return notify(scope.message, "warn");
+        void (async () => {
+          ensureEndTermBatchForEmergency();
+          const bid = Number(state.selectedBatch?.id || 0);
+          if (!bid) return notify("No active batch selected.", "error");
+          notify("Loading merit data for edit…", "info");
+          await ensureNominalRollForMeritFilter(bid).catch(() => {});
+          await loadEmergencyMeritLight(bid, { fresh: false }).catch(() => false);
+          const editCtx = getMeritEditContext("emergency", root);
+          if (editCtx?.error && !(editCtx.entries || []).length) {
+            notify(editCtx.error, "warn");
+            return;
+          }
+          state.emergencyMeritEditActive = true;
+          repaintEmergencyMeritFrame(root.closest(".imis-exam-phase-module") || root);
+        })();
+        return;
+      }
+      state.emergencyMeritEditActive = false;
+      repaintEmergencyMeritFrame(root.closest(".imis-exam-phase-module") || root);
+      return;
+    }
     if (!state.meritListEditActive) {
-      const scope = meritEditScopeValid(grade, stream);
+      const scope = meritEditScopeValid(grade, stream, "provisional");
       if (!scope.ok) return notify(scope.message, "warn");
       state.meritListEditActive = true;
     } else {
@@ -16882,14 +18240,6 @@
       const totalRec = exactMarkRecordGet(exactLookup, learnerMarks, lid, totalComp.entryLa);
       if (totalRec?.special_code === "X" || totalRec?.special_code === "Y") return totalRec.special_code;
       const totalVal = totalRec?.marks;
-      const partsHaveMarks = parentCfg.components.some((c) => {
-        if (c.total) return false;
-        const rec = exactMarkRecordGet(exactLookup, learnerMarks, lid, c.entryLa);
-        return rec?.marks != null && rec.marks !== "" && !Number.isNaN(Number(rec.marks));
-      });
-      if (totalVal != null && totalVal !== "" && !Number.isNaN(Number(totalVal)) && !partsHaveMarks) {
-        return formatDisplayMark(totalVal);
-      }
       const vals = [];
       for (const part of parentCfg.components) {
         if (part.total) continue;
@@ -16898,7 +18248,9 @@
         if (rec?.marks != null && rec.marks !== "" && !Number.isNaN(Number(rec.marks))) vals.push(Number(rec.marks));
       }
       if (vals.length) return String(joelCompositeSum(vals.map(String)));
-      if (totalVal != null && totalVal !== "") return formatDisplayMark(totalVal);
+      if (totalVal != null && totalVal !== "" && !Number.isNaN(Number(totalVal))) {
+        return formatDisplayMark(totalVal);
+      }
       return "";
     }
     return formatMarkExportValue(exactMarkRecordGet(exactLookup, learnerMarks, lid, col.key));
@@ -16996,7 +18348,7 @@
     if (compositeCfg?.components?.length && (exportScope === "learning_area" || exportScope === "la" || !exportScope)) {
       return compositeCfg.components.map((c) => ({
         key: c.entryLa,
-        label: c.label,
+        label: compositeExportColumnLabel(selectedLa, c),
         parentLa: selectedLa,
         total: Boolean(c.total)
       }));
@@ -17004,7 +18356,10 @@
     if ((isJoelOminoInstitution() || isComprehensiveInstitution()) && comprehensiveGradeBand(rowGrade)
       && exportScope && exportScope !== "learning_area" && exportScope !== "la") {
       const wideCols = [];
-      (joelJuniorParentLas(rowGrade) || [])
+      const batchLas = batchHasManualLearningAreas(batch)
+        ? resolveBatchLearningAreas(batch, rowGrade).map((l) => l.learning_area || l.name || l).filter(Boolean)
+        : (joelJuniorParentLas(rowGrade) || []);
+      batchLas
         .filter((parentLa) => !/^sstre$/i.test(String(parentLa || "").trim()))
         .forEach((parentLa) => {
         const parentCfg = joelCompositeEntryConfig(parentLa, rowGrade);
@@ -17012,7 +18367,7 @@
           parentCfg.components.forEach((c) => {
             wideCols.push({
               key: c.entryLa,
-              label: c.label,
+              label: compositeExportColumnLabel(parentLa, c),
               parentLa,
               total: Boolean(c.total)
             });
@@ -17116,7 +18471,7 @@
       if (s) return s;
       return sortByFirstName(a, b);
     });
-    const flatMarks = mergeMarksEntryExportFlatMarks(marks, selectedLa);
+    const flatMarks = flattenEntryMarksItems(marks, selectedLa);
     const marksLookup = buildMarksLookup(flatMarks.map((m) => ({ ...m, grade: gradeFilter || m.grade })));
     const columns = marksEntryExportColumns(selectedLa, gradeFilter, batch, flatMarks, { exportScope: scope });
     const scopeTitle = [
@@ -18222,10 +19577,67 @@
     return state.ctx;
   }
 
+  async function mergeJoelRegistryBatchesIntoState() {
+    if (!isJoelOminoInstitution()) return;
+    try {
+      await apiOptional(`${JOEL_API}/batches/seed${instQ()}`, { method: "POST", body: "{}" });
+      const data = await api(`${JOEL_API}/batches${instQ("", { fresh: true })}`).catch(() => null);
+      const specs = data?.batches || [];
+      if (!specs.length) return;
+      const haveId = new Set((state.batches || []).map((b) => Number(b.id)));
+      const haveNum = new Set((state.batches || []).map((b) => joelCompactBatchNumber(b.batch_number)));
+      let changed = false;
+      for (const spec of specs) {
+        const id = Number(spec.db_id || 0);
+        const compact = joelCompactBatchNumber(spec.batch_number);
+        if (!id || (haveId.has(id) && haveNum.has(compact))) continue;
+        const existing = (state.batches || []).find((b) => Number(b.id) === id)
+          || (state.batches || []).find((b) => joelCompactBatchNumber(b.batch_number) === compact);
+        if (existing) {
+          if (!existing.batch_json?.institution_batch_code && spec.institution_letter) {
+            existing.batch_json = {
+              ...(existing.batch_json || {}),
+              institution_code: spec.institution_code || "042/CS/001",
+              institution_letter: spec.institution_letter,
+              institution_batch_code: joelInstitutionBatchCode({ batch_number: spec.batch_number, batch_json: { institution_letter: spec.institution_letter } })
+            };
+            changed = true;
+          }
+          continue;
+        }
+        state.batches.push(normalizeBatchRecord({
+          id,
+          batch_number: spec.batch_number,
+          grade: spec.grade,
+          term: spec.term,
+          exam_session: spec.exam_session,
+          academic_year: spec.academic_year,
+          status: spec.db_status || spec.status || "active",
+          batch_json: {
+            institution_code: spec.institution_code || "042/CS/001",
+            institution_letter: spec.institution_letter || null,
+            institution_batch_code: joelInstitutionBatchCode({ batch_number: spec.batch_number, batch_json: { institution_letter: spec.institution_letter } }),
+            compact_batch_number: compact
+          }
+        }, state.batches.length));
+        haveId.add(id);
+        haveNum.add(compact);
+        changed = true;
+      }
+      if (changed) {
+        state.batches.sort((a, b) => Number(b.id || 0) - Number(a.id || 0));
+        if (!state.selectedBatch?.id || !isJoelEndTermSelBatch(state.selectedBatch)) {
+          state.selectedBatch = resolvePreferredMarksEntryBatch(entryActiveBatchesOnly()) || state.selectedBatch;
+        }
+        persistBatchesCache();
+      }
+    } catch (_) { /* registry merge optional */ }
+  }
+
   async function loadJoelOminoBatchFallback(includeArchived) {
     if (!isJoelOminoInstitution()) return [];
     try {
-      await api(`${JOEL_API}/batches/seed${instQ()}`, { method: "POST", body: "{}" }).catch(() => {});
+      await apiOptional(`${JOEL_API}/batches/seed${instQ()}`, { method: "POST", body: "{}" });
       const exData = await api(`${API}/batches${instQ(includeArchived ? "include_archived=1" : "include_all_status=1")}`);
       const fromWorkflow = (exData.items || exData.batches || []).map((b, i) => normalizeBatchRecord(b, i));
       if (fromWorkflow.length) return filterJoelOminoBatches(fromWorkflow, includeArchived);
@@ -18263,18 +19675,25 @@
         if (!opts.skipMappings) tasks.push(loadMappings().catch(() => []));
         const [data] = await Promise.all(tasks);
         const rawItems = data.items || data.batches || [];
-        const items = rawItems.map((b, i) => normalizeBatchRecord(b, i));
+        const items = filterBatchesForCurrentTenant(rawItems.map((b, i) => normalizeBatchRecord(b, i)));
         state.batches = items.slice().sort((a, b) => {
           const ta = new Date(a.created_at || a.updated_at || 0).getTime();
           const tb = new Date(b.created_at || b.updated_at || 0).getTime();
           return tb - ta;
         });
         if (isJoelOminoInstitution() && !opts.skipSeed) {
-          const hasJoelBatch = (state.batches || []).some((b) => String(b.batch_number || "").includes("MT-ALL"));
-          if (!hasJoelBatch && !state._joelBatchSeedDone) {
-            await api(`${JOEL_API}/batches/seed${instQ()}`, { method: "POST", body: "{}" }).catch(() => {});
+          const hasCanonical = (state.batches || []).some((b) => isInstitutionCodedBatchNumber(b.batch_number));
+          const hasMtAll = (state.batches || []).some((b) => /MT-ALL/i.test(String(b.batch_number || "")));
+          const hasEtSel = (state.batches || []).some((b) => isJoelEndTermSelBatch(b) || Number(b.id) === 56);
+          if (!hasCanonical && (!hasMtAll || !hasEtSel) && !state._joelBatchSeedDone) {
+            await apiOptional(`${JOEL_API}/batches/seed${instQ()}`, { method: "POST", body: "{}" });
             state._joelBatchSeedDone = true;
+            const retry = await api(`${API}/batches${instQ(q)}`).catch(() => null);
+            if (retry?.items?.length) {
+              state.batches = (retry.items || []).map((b, i) => normalizeBatchRecord(b, i));
+            }
           }
+          await mergeJoelRegistryBatchesIntoState();
           state.batches = filterJoelOminoBatches(state.batches, includeArchived);
         }
         loadError = null;
@@ -18302,6 +19721,8 @@
       state.batches = [demo, ...state.batches];
     }
     state.batches = state.batches.map((b, i) => normalizeBatchRecord(b, i));
+    state.batches = filterBatchesForCurrentTenant(state.batches);
+    assertTenantBatchScope();
     state.batches.forEach((b) => hydrateBatchEntryWindowFromBatch(b));
     if (state.selectedBatch?.id) {
       const refreshed = state.batches.find((b) => Number(b.id) === Number(state.selectedBatch.id));
@@ -18316,12 +19737,18 @@
   }
 
   async function warmCache(opts = {}) {
+    const perfId = imisPerfStart("warmCache");
+    try {
     if (opts.background !== false && state._batchWarmInFlight) return state._batchWarmInFlight;
     const run = async () => {
       if (!institutionId() && !isSuperDeveloper()) return state.batches || [];
       if (!(state.batches || []).length) hydrateBatchesFromCache();
       try {
-        return await loadBatches(false, { skipMappings: Boolean(opts.skipMappings ?? true) });
+        return await loadBatches(false, {
+          skipMappings: Boolean(opts.skipMappings ?? true),
+          fast: opts.fast !== false,
+          skipSeed: Boolean(opts.skipSeed)
+        });
       } catch (_) {
         return state.batches || [];
       }
@@ -18329,6 +19756,7 @@
     if (opts.background === false) return run();
     state._batchWarmInFlight = run().finally(() => { state._batchWarmInFlight = null; });
     return state._batchWarmInFlight;
+    } finally { imisPerfEnd("warmCache", perfId); }
   }
 
   function stopMeritListAutoRefresh() {
@@ -18463,6 +19891,8 @@
   function scheduleMeritListSyncRefresh(batchId, opts = {}) {
     const bid = Number(batchId || state.selectedBatch?.id || 0);
     if (!bid) return;
+    markModerationDirty(bid);
+    if (!moderationClientSyncWanted()) return;
     const waitMs = Math.max(350, Number(opts.waitMs ?? 900));
     if (state._meritPostSaveSyncTimer) clearTimeout(state._meritPostSaveSyncTimer);
     state._meritPostSaveSyncPendingBatch = bid;
@@ -18470,6 +19900,7 @@
       state._meritPostSaveSyncTimer = null;
       const targetBatch = state._meritPostSaveSyncPendingBatch;
       state._meritPostSaveSyncPendingBatch = null;
+      if (!moderationClientSyncWanted()) return;
       void pushSavedMarksToModerationAndMerit(targetBatch, { incremental: true });
     }, waitMs);
   }
@@ -18552,130 +19983,25 @@
     return state.mappings;
   }
 
-  /* ── Assessment Mapping ── */
+  /* ── Exam Batch Generation (single Batch Generation workspace) ── */
   function renderAssessmentMapping() {
     const ctx = state.ctx || {};
-    const baseGrades = resolveGrades(ctx).filter((g) => !isAllGrade(g));
-    const grades = ["All", ...baseGrades];
-    const f = state.mapFilters || { year: "", term: "", session: "", sessionOther: "", grade: "" };
-    const grade = f.grade || "";
-    const allGradeMode = isAllGrade(grade);
-    const years = buildAcademicYears(2017, 2069);
-    const terms = ["Term 1", "Term 2", "Term 3"];
-    const dbSessions = (ctx.sessions || []).map((s) => s.examination_name).filter(Boolean);
-    const sessionPresets = [...new Set([...EXAM_SESSION_PRESETS, ...dbSessions])];
-    const sessionIsOther = f.session === "__other__" || (f.session && !sessionPresets.includes(f.session));
-    const sessionVal = sessionIsOther ? (f.sessionOther || f.session || "") : (f.session || "");
-    const yearOk = Boolean(f.year);
-    const termEnabled = yearOk;
-    const sessionEnabled = yearOk && Boolean(f.term);
-    const sessionSelected = sessionEnabled && Boolean(f.session) && f.session !== "";
-    const gradeEnabled = sessionSelected && (sessionIsOther ? Boolean(f.sessionOther || sessionVal) : Boolean(sessionVal || (f.session && f.session !== "__other__")));
-    const las = gradeEnabled && grade ? learningAreasForGrade(grade, ctx) : [];
-    const sel = resolveSelectedMapping(grade, f, sessionVal);
-
-    const laLines = las.map((la) => {
-      const saved = (sel?.mapping_json?.learning_areas || []).find((x) => x.learning_area === la.learning_area) || {};
-      const isEnabled = Boolean(saved.enabled);
-      const struct = normalizeStructure(saved.structure || "structured");
-      const subStruct = saved.sub_structure || (SUB_STRUCT_OPTS[struct]?.[0]?.value || "");
-      const sectionMarks = saved.section_marks || {};
-      if (saved.total_marks != null && struct === "unified") sectionMarks.total = saved.total_marks;
-      const realStrands = strandsForSelectedGrade(la.strands || [], grade)
-        .filter((s) => String(s.strand || "").trim() && String(s.strand || "").trim() !== "—");
-      const lacksStrands = isEnabled && !realStrands.length;
-      const strandChks = realStrands
-        .map((s) => {
-          const savedStrand = (saved.strands || []).find((x) => x.strand === s.strand && (x.grade || grade) === (s.grade || grade));
-          const strandOn = Boolean(savedStrand);
-          const ssChks = (s.sub_strands || []).map((ss) => {
-            const ssOn = Boolean(savedStrand && (savedStrand.sub_strands || []).includes(ss));
-            return `<label class="ex-wf-ss-slim"><input type="checkbox" data-wf-ss data-la="${escAttr(la.learning_area)}" data-strand="${escAttr(s.strand)}" data-grade="${escAttr(s.grade || grade)}" value="${escAttr(ss)}"${ssOn ? " checked" : ""} /><span>${esc(ss)}</span></label>`;
-          }).join("");
-          return `<span class="ex-wf-strand-group"><label class="ex-wf-strand-slim"><input type="checkbox" data-wf-strand data-la="${escAttr(la.learning_area)}" data-grade="${escAttr(s.grade || grade)}" value="${escAttr(s.strand)}"${strandOn ? " checked" : ""} /><span class="ex-wf-strand-grade">${esc(gradeShort(s.grade || grade))}</span><span class="ex-wf-strand-label">${esc(s.strand)}</span></label><span class="ex-wf-ss-wrap"${strandOn ? "" : " hidden"}>${ssChks}</span></span>`;
-        }).join("");
-      const totalPreview = Object.values(sectionMarks).reduce((a, b) => a + Number(b || 0), 0) || Number(saved.total_marks || 0);
-      const dur = parseLaDuration(saved);
-      return `<div class="ex-wf-la-line${isEnabled ? " is-active" : ""}${lacksStrands ? " ex-wf-la-no-strands" : ""}" data-la="${escAttr(la.learning_area)}" data-la-grade="${escAttr(la.grade || grade)}">
-        ${lacksStrands ? `<div class="ex-wf-strand-alert"><i class="fa fa-triangle-exclamation"></i> <strong>${esc(la.learning_area)}</strong> lacks strands — add in Curriculum Database before assessment mapping.</div>` : ""}
-        <div class="ex-wf-la-main-row ex-h-scroll-row">
-          <label class="ex-wf-la-pick"><input type="checkbox" data-wf-la-enable value="${escAttr(la.learning_area)}" ${isEnabled ? "checked" : ""} /></label>
-          <span class="ex-wf-la-name" title="${escAttr(la.learning_area)}">${allGradeMode && la.grade ? `<span class="ex-wf-la-grade-chip">${esc(gradeShort(la.grade))}</span> ` : ""}${esc(la.learning_area)}</span>
-          <label class="ex-wf-mini">Duration
-            <input type="number" class="ex-wf-dur-input" data-wf-la-dur-h min="0" max="12" value="${dur.h}"${isEnabled ? "" : " disabled"} />h
-            <input type="number" class="ex-wf-dur-input" data-wf-la-dur-m min="0" max="59" step="5" value="${dur.m}"${isEnabled ? "" : " disabled"} />m
-          </label>
-          <label class="ex-wf-mini">Structure <select data-wf-la-structure${isEnabled ? "" : " disabled"}>
-            <option value="unified"${struct === "unified" ? " selected" : ""}>Unified</option>
-            <option value="structured"${struct === "structured" ? " selected" : ""}>Structured</option>
-            <option value="multi_section"${struct === "multi_section" ? " selected" : ""}>Multi-section</option>
-          </select></label>
-          <label class="ex-wf-mini ex-wf-substruct-wrap" data-wf-substruct-wrap${struct === "unified" ? " hidden" : ""}>Sub-structure <select data-wf-la-substructure${isEnabled ? "" : " disabled"}>${renderSubStructOptions(struct, subStruct)}</select></label>
-          <div class="ex-wf-mark-parts" data-wf-mark-parts>${renderMarkPartsHtml(struct, subStruct, sectionMarks)}</div>
-          <span class="ex-wf-total-display" data-wf-total-display data-total="${escAttr(String(totalPreview))}">Total: ${totalPreview}</span>
-          <span class="ex-wf-la-actions">
-            ${iconBtnSm("save", `data-wf-la-save="${escAttr(la.learning_area)}"`, "fa-save", "Save")}
-            ${iconBtnSm("edit", `data-wf-la-edit="${escAttr(la.learning_area)}"`, "fa-pen", "Edit")}
-            ${iconBtnSm("delete", `data-wf-la-del="${escAttr(la.learning_area)}"`, "fa-trash", "Remove")}
-          </span>
-        </div>
-        ${strandChks ? `<div class="ex-wf-la-strands ex-h-scroll-row"${isEnabled ? "" : " hidden"}>${strandChks}</div>` : ""}
-      </div>`;
-    }).join("");
-
-    const sessionOpts = sessionPresets.map((s) =>
-      `<option value="${escAttr(s)}"${f.session === s ? " selected" : ""}>${esc(s)}</option>`
-    ).join("");
-
+    syncManualBatchFiltersFromMap(ctx);
     const ctxErrorBanner = state.ctxLoadError
       ? `<div class="ex-wf-alert"><i class="fa fa-triangle-exclamation"></i> ${esc(state.ctxLoadError)}</div>`
       : "";
+    return shell("Exam Batch Generation", `${ctxErrorBanner}${renderManualBatchSection(ctx)}`);
+  }
 
-    const emptyLaMsg = las.length
-      ? ""
-      : state._ctxLoading
-        ? `<p class='ex-wf-empty'><i class="fa fa-spinner fa-spin"></i> Loading learning areas for this grade…</p>`
-        : `<p class='ex-wf-empty'>No learning areas in Curriculum Database for this grade.
-          <button type="button" class="ex-btn-sm" data-wf-curriculum-sync><i class="fa fa-rotate"></i> Sync curriculum</button>
-          or <a href="#" data-wf-goto-curriculum>open Curriculum Database</a>.</p>`;
-
-    const body = `
-      ${ctxErrorBanner}
-      ${filterBar(`
-        <label class="ex-wf-toolbar-label ex-wf-label-visible">Academic year <select data-wf-filter="year">
-          <option value="">Select year…</option>
-          ${years.map((y) => `<option value="${escAttr(y)}"${f.year === y ? " selected" : ""}>${esc(y)}</option>`).join("")}
-        </select></label>
-        <label class="ex-wf-toolbar-label ex-wf-label-visible">Term <select data-wf-filter="term"${termEnabled ? "" : " disabled"}>
-          <option value="">Select term…</option>
-          ${terms.map((t) => `<option value="${escAttr(t)}"${f.term === t ? " selected" : ""}>${esc(t)}</option>`).join("")}
-        </select></label>
-        <label class="ex-wf-toolbar-label ex-wf-label-visible">Exam session <select data-wf-filter="session"${sessionEnabled ? "" : " disabled"}>
-          <option value="">Select session…</option>${sessionOpts}
-          <option value="__other__"${sessionIsOther ? " selected" : ""}>Others</option>
-        </select></label>
-        <label class="ex-wf-toolbar-label ex-wf-session-other ex-wf-label-visible${sessionIsOther ? "" : " is-hidden"}" data-wf-session-other-wrap>
-          Session name <input type="text" data-wf-filter="session-other" placeholder="Enter session name" value="${escAttr(sessionIsOther ? (f.sessionOther || f.session) : "")}"${sessionEnabled ? "" : " disabled"} />
-        </label>
-        <label class="ex-wf-toolbar-label ex-wf-label-visible">Grade <select data-wf-filter="grade"${gradeEnabled ? "" : " disabled"}>
-          <option value="">Select grade…</option>
-          ${grades.map((g) => `<option value="${escAttr(g)}"${grade === g ? " selected" : ""}>${esc(g)}</option>`).join("")}
-        </select></label>
-        ${gradeEnabled ? renderAmWorkflowIcons(sel) : ""}
-      `)}
-      <div class="ex-wf-section">
-        <div class="ex-wf-la-list">${grade ? (laLines || emptyLaMsg) : ""}</div>
-      </div>
-      ${renderManualBatchSection(ctx)}
-      ${renderBatchGenModal(
-        (sel?.mapping_json?.learning_areas || []).filter((x) => x.enabled !== false),
-        validateLasStrands(
-          (sel?.mapping_json?.learning_areas || []).filter((x) => x.enabled !== false),
-          las, grade
-        ).blockers
-      )}`;
-
-    return shell("Assessment Mapping", body);
+  function syncManualBatchFiltersFromMap(ctx) {
+    const mf = ensureManualBatchState();
+    const f = state.mapFilters || {};
+    if (!mf.year && f.year) mf.year = f.year;
+    if (!mf.term && f.term) mf.term = f.term;
+    if (!mf.session && f.session) mf.session = f.session;
+    if (!mf.sessionOther && f.sessionOther) mf.sessionOther = f.sessionOther;
+    if (!mf.grade && f.grade) mf.grade = f.grade;
+    state.manualBatchFilters = { ...mf };
   }
 
   function laScheduleShortName(name, grade) {
@@ -19072,7 +20398,7 @@
       return `<tr class="ex-wf-batch-row${isActive ? "" : " ex-wf-batch-row--inactive"}">
         <td class="ex-wf-batch-row-cell">
           <div class="ex-wf-batch-row-line">
-            <code class="ex-wf-batch-code">${esc(b.batch_number)}</code>
+            <code class="ex-wf-batch-code">${esc(displayInstitutionBatchNumber(b.batch_number))}</code>
             <span class="ex-wf-batch-meta">${esc(by)} · ${esc(date)}</span>
             ${statusPill}
             <div class="ex-wf-batch-actions ex-wf-batch-actions--labeled">
@@ -19087,8 +20413,8 @@
       </tr>`;
     }).join("");
 
-    return shell("Examination and Assessment Schedule", `
-      <p class="small-note">Batch format: <code>26-27-02-MT-ALL-001</code> (year · term · session · grade · serial). Use <strong>All</strong> under Manual Batch Generation for every grade level in one batch.</p>
+    return shell("Batch Database", `
+      <p class="small-note">Batch format: <code>042/26-27-02-MT-9-001</code> (institution code · year · term · session · grade · serial). Use <strong>Batch Generation</strong> to create new batches.</p>
       <section class="ex-wf-legacy-batch-panel submodule-section-gold">
         <h4><i class="fa fa-clock-rotate-left"></i> Legacy / External Exam Registration</h4>
         <p class="small-note">Register batch numbers for examinations already sat but not generated in IMIS — then upload marks in Exam Entry.</p>
@@ -19104,7 +20430,7 @@
         <div data-wf-legacy-preview-host></div>
       </section>
       <table class="ex-table ex-wf-gold-table ex-wf-batch-table"><thead><tr><th>Batch number</th></tr></thead>
-      <tbody>${rows || "<tr><td>No batch numbers — use Manual Batch Generation under Assessment Mapping, or complete mapping (Save → Confirm → Batch), then refresh.</td></tr>"}</tbody></table>`,
+      <tbody>${rows || "<tr><td>No batch numbers yet — use <strong>Batch Generation</strong>, then refresh.</td></tr>"}</tbody></table>`,
       [{ label: "Active", value: (state.batches || []).filter((b) => b.status === "active").length, accent: "#16A34A" },
        { label: "Inactive", value: (state.batches || []).filter((b) => String(b.status || "") === "inactive").length, accent: "#B91C1C" },
        { label: "Total", value: allBatchesForDatabase(showArchived).length, accent: "#0D5E6E" }]
@@ -19751,12 +21077,10 @@
       ${filterBar(`${batchSelect("lreg", state.batches, state.selectedBatch?.id)}
         <label class="ex-wf-field ex-wf-label-visible">Grade <select data-wf-lreg-grade${batchOk ? "" : " disabled"}><option value="">Select…</option>${gradeList.map((g) => `<option value="${escAttr(g)}"${grade === g ? " selected" : ""}>${esc(g)}</option>`).join("")}</select></label>
         <label class="ex-wf-field ex-wf-label-visible">Stream <select data-wf-lreg-stream${streamOk && streams.length ? "" : " disabled"}><option value="">All</option>${streams.map((s) => `<option value="${escAttr(s)}"${state.lregStreamFilter === s ? " selected" : ""}>${esc(s)}</option>`).join("")}</select></label>
-        ${iconBtnLabeled("load", `data-wf-reg-load`, "fa-users", "Load learners", !batchOk)}
-        ${iconBtnLabeled("save", `data-wf-reg-save`, "fa-save", "Register to nominal roll", false)}`)}
-      <div class="ex-wf-learner-toolbar">
         ${iconBtnLabeled("select", "data-wf-reg-select-all", "fa-check-double", "Select all", false)}
         ${iconBtnLabeled("deselect", "data-wf-reg-deselect-all", "fa-xmark", "Deselect all", false)}
-      </div>
+        ${iconBtnLabeled("load", `data-wf-reg-load`, "fa-users", "Load learners", !batchOk)}
+        ${iconBtnLabeled("save", `data-wf-reg-save`, "fa-save", "Register to nominal roll", false)}`)}
       <div class="ex-wf-learner-grid ex-wf-learner-grid--grouped">${grids || `<p class='small-note'>${emptyPoolMsg}</p>`}</div>
       <details class="ex-wf-manual-learner-panel" open>
         <summary><strong><i class="fa fa-user-plus"></i> Manual learner registration</strong> — for learners not yet in the system</summary>
@@ -20038,7 +21362,6 @@
 
   function renderModMeritSubNav(active) {
     const tabs = [
-      { id: "moderation", label: "Moderation", short: "Mod", icon: "fa-scale-balanced" },
       { id: "provisional", label: "Provisional Merit List", short: "Prov", icon: "fa-medal" },
       { id: "final", label: "Final Merit List", short: "Final", icon: "fa-award" },
       { id: "learner-reports", label: "Learners Assessment Report", short: "Reports", icon: "fa-file-contract" },
@@ -20112,7 +21435,6 @@
       modMeritLabeledBtn("fa-square-arrow-right", "Add to Final List", "data-wf-add-to-final-list")
     ];
     const rowNav = [
-      modMeritLabeledBtn("fa-shield-halved", "Moderation", `data-wf-mod-merit-panel="moderation"`, panel === "moderation"),
       modMeritLabeledBtn("fa-medal", "Provisional Merit List", `data-wf-mod-merit-panel="provisional"`, panel === "provisional"),
       modMeritLabeledBtn("fa-trophy", "Final Merit List", `data-wf-mod-merit-panel="final"`, panel === "final"),
       modMeritLabeledBtn("fa-file-contract", "Learners Assessment Report", `data-wf-mod-merit-panel="learner-reports"`, panel === "learner-reports"),
@@ -20120,6 +21442,9 @@
       modMeritLabeledBtn("fa-chalkboard-user", "LA Teachers Register", `data-wf-mod-merit-panel="la-teachers-register"`, panel === "la-teachers-register"),
       modMeritLabeledBtn("fa-table-cells", "Class Teachers Register", `data-wf-mod-merit-panel="class-teachers-register"`, panel === "class-teachers-register")
     ];
+    if (isJoelOminoInstitution()) {
+      rowNav.push(modMeritLabeledBtn("fa-file-lines", "Generate Zonal Script", `data-wf-mod-merit-panel="zonal-script"`, panel === "zonal-script"));
+    }
     return `<div class="ex-wf-mod-merit-toolbar-photo3">
       <div class="ex-wf-mod-merit-row-photo3 ex-wf-mod-merit-row-photo3--primary">${rowPrimary.join("")}</div>
       <div class="ex-wf-mod-merit-row-photo3 ex-wf-mod-merit-row-photo3--nav">${rowNav.join("")}</div>
@@ -20443,6 +21768,15 @@
 
   function renderMeritList() {
     state.modMeritPanel = "provisional";
+    hydrateModMeritGateFromSession();
+    if (!isModMeritBatchLoaded(state.selectedBatch?.id)) {
+      return shell("Exam Moderation and Merit Lists", `
+        ${renderModMeritHubToolbar()}
+        ${renderModMeritBatchGate()}`,
+        [{ label: "Step", value: "Select batch", accent: "#F59E0B" },
+         { label: "Panel", value: "Provisional Merit", accent: "#7C3AED" }]
+      );
+    }
     syncMeritListToExamEntryBatch();
     const batch = state.selectedBatch || {};
     const MR = global.IMIS_MERIT_REPORT;
@@ -20586,6 +21920,171 @@
       [{ label: "Learners", value: assessed, accent: "#F5A623" },
        { label: "School mean", value: meanScore, accent: "#16A34A" },
        { label: "Grades", value: kpi.grades ?? reportData?.gradeSummary?.length ?? "—", accent: "#0D5E6E" }]
+    );
+  }
+
+  async function prepareEmergencyAssessmentReport() {
+    const batch = state.selectedBatch;
+    if (!batch?.id) throw new Error("No active batch.");
+    state.rsScriptBatch = batch;
+    state.rsScriptYear = batch.academic_year || state.ctx?.academic_year || "2026/2027";
+    const inferredTerm = inferTermFromBatchNumber(batch.batch_number);
+    state.rsScriptTerm = batch.term || inferredTerm || batch.batch_json?.term || "Term 1";
+    state.rsScriptReport = null;
+    state.rsScriptSelectedLearnerId = "";
+    state.rsScriptStream = state.meritFilterStream && state.meritFilterStream !== "All"
+      ? state.meritFilterStream
+      : "All";
+    const bj = batch.batch_json || {};
+    if (isSingleGradeBatch(batch)) {
+      state.rsScriptGrade = lockedBatchGrade(batch);
+      state.rsScriptGrades = [state.rsScriptGrade];
+    } else {
+      state.rsScriptGrades = resolveGrades(state.ctx || {}).length
+        ? resolveGrades(state.ctx || {})
+        : ["Grade 1", "Grade 2", "Grade 3", "Grade 4", "Grade 5", "Grade 6", "Grade 7", "Grade 8", "Grade 9"];
+      const grade = state.meritFilterGrade && !/^all$/i.test(state.meritFilterGrade)
+        ? state.meritFilterGrade
+        : defaultRsScriptGradeForBatch(batch);
+      if (grade) state.rsScriptGrade = grade;
+    }
+    state.rsScriptPending = !batchHasPublishedAssessmentResults(batch);
+    state.rsScriptPendingMessage = state.rsScriptPending
+      ? `Examination data for batch ${batch.batch_number} has not been uploaded or not yet verified in the system yet. Please upload marks, verify, or select a batch with published results.`
+      : "";
+    if (!state.rsScriptPending) {
+      const grade = state.rsScriptGrade || defaultRsScriptGradeForBatch(batch);
+      if (grade) {
+        const q = new URLSearchParams({ grade });
+        if (state.rsScriptStream && state.rsScriptStream !== "All") q.set("stream", state.rsScriptStream);
+        const data = await api(`${API}/learners${instQ(q.toString())}`);
+        state.rsScriptLearners = data.items || [];
+        state.rsScriptGrade = grade;
+      }
+    }
+  }
+
+  function buildEmergencyMeritPreviewHtml() {
+    const batch = state.selectedBatch || {};
+    const MR = global.IMIS_MERIT_REPORT;
+    const ml = filterMeritListByNominalRoll(state.meritList || {});
+    const entries = ml.entries || [];
+    if (state.emergencyMeritEditActive) {
+      const editCtx = getMeritEditContext("emergency");
+      return editCtx?.error
+        ? `<p class="small-note ex-wf-merit-empty">${esc(editCtx.error)}</p>`
+        : renderMeritEditTable(editCtx, "emergency");
+    }
+    let reportData = resolveMeritReportData();
+    if (!reportData && entries.length && MR?.buildFromMeritListJson) {
+      reportData = MR.buildFromMeritListJson(state.ctx, batch, ml, meritListReportBuildOptsFromState(ml));
+    }
+    const singleGrade = isSingleGradeBatch(batch);
+    const lockedGrade = singleGrade ? lockedBatchGrade(batch) : "";
+    const meritGrade = singleGrade ? lockedGrade : normalizeModMeritGradeFilter(batch, state.meritFilterGrade || "All") || "All";
+    const meritStream = state.meritFilterStream || "All";
+    let viewData = reportData && MR?.filterByGradeStream
+      ? MR.filterByGradeStream(reportData, meritGrade, meritStream)
+      : reportData;
+    if (viewData && state.meritFilterSearch) {
+      viewData = filterMeritReportBySearch(viewData, state.meritFilterSearch);
+    }
+    try {
+      return MR?.renderMeritPage && viewData
+        ? MR.renderMeritPage(viewData, { skipMeritListRebuild: true, ctx: state.ctx, batch, isFinal: false })
+        : (entries.length
+          ? "<p class=\"small-note ex-wf-merit-empty\">Merit preview loading…</p>"
+          : state._meritListLoadComplete
+            ? (meritGrade && !/^all$/i.test(String(meritGrade))
+              ? `<div class="ex-wf-merit-empty-state"><i class="fa fa-circle-exclamation"></i> No learners for ${esc(meritGrade)}${meritStream && meritStream !== "All" ? ` · ${esc(meritStream)}` : ""}. Choose another grade or use Edit to add learners.</div>`
+              : `<div class="ex-wf-merit-empty-state"><i class="fa fa-circle-exclamation"></i> ${batchEmptyStateMessage(batch, "emergency")}</div>`)
+            : `<p class="small-note ex-wf-loading-note"><i class="fa fa-spinner fa-spin"></i> ${batchEmptyStateMessage(batch, "emergency")}</p>`);
+    } catch (err) {
+      console.error("[IMIS emergency merit render]", err);
+      return "<p class=\"small-note ex-wf-merit-empty\">Merit report could not render.</p>";
+    }
+  }
+
+  function repaintEmergencyMeritFrame(root) {
+    if (!root) return false;
+    const frame = root.querySelector("[data-wf-emergency-merit-frame]");
+    if (!frame) return false;
+    if (state.emergencyMeritEditActive) {
+      frame.innerHTML = "<p class=\"small-note\"><i class=\"fa fa-spinner fa-spin\"></i> Loading edit table…</p>";
+      requestAnimationFrame(() => {
+        frame.innerHTML = buildEmergencyMeritPreviewHtml();
+        global.IMIS_MERIT_REPORT?.fitMarksOnlyNameColumns?.(frame);
+      });
+      return true;
+    }
+    frame.innerHTML = buildEmergencyMeritPreviewHtml();
+    requestAnimationFrame(() => {
+      global.IMIS_MERIT_REPORT?.fitMarksOnlyNameColumns?.(frame);
+    });
+    return true;
+  }
+
+  function renderEmergencyMarksEntry() {
+    ensureEndTermBatchForEmergency();
+    syncMeritListToExamEntryBatch();
+    const batch = state.selectedBatch || {};
+    const ml = filterMeritListByNominalRoll(state.meritList || {});
+    const entries = ml.entries || [];
+    const singleGrade = isSingleGradeBatch(batch);
+    const lockedGrade = singleGrade ? lockedBatchGrade(batch) : "";
+    if (isSelectedGradeFilter(state.meritFilterGrade)) state.meritFilterGrade = "All";
+    if (singleGrade) state.meritFilterGrade = lockedGrade;
+    const batchGradeOpts = moderationGradesForBatchDropdown(batch, [
+      ...entries,
+      ...(state.nominalRoll || []),
+      ...(activeModerationRecord()?.marks_json?.learners || [])
+    ]);
+    const grades = singleGrade ? [lockedGrade] : ["All", ...batchGradeOpts];
+    const meritGrade = singleGrade ? lockedGrade : normalizeModMeritGradeFilter(batch, state.meritFilterGrade || "All") || "All";
+    const meritStreams = resolveStreams(batch, state.ctx || {}, meritGrade === "All" ? "" : meritGrade);
+    const meritStream = state.meritFilterStream || "All";
+    const gradeOpts = grades.map((g) =>
+      `<option value="${escAttr(g)}"${meritGrade === g ? " selected" : ""}>${esc(g === "All" ? "All grades" : g)}</option>`
+    ).join("");
+    const gradeField = singleGrade
+      ? `<label class="ex-wf-field"><i class="fa fa-layer-group"></i> Grade
+          <input type="text" readonly value="${escAttr(lockedGrade)}" title="Locked for single-grade batch" /></label>`
+      : `<label class="ex-wf-field"><i class="fa fa-layer-group"></i> Grade
+          <select data-wf-emergency-grade>${gradeOpts}</select></label>`;
+    const streamOpts = ["All", ...meritStreams].map((s) =>
+      `<option value="${escAttr(s)}"${meritStream === s ? " selected" : ""}>${esc(s === "All" ? "All streams" : s)}</option>`
+    ).join("");
+    const editDisabled = canEditMeritInline() ? "" : " disabled title=\"Principal/HOI or authorized role required\"";
+    const editActiveCls = state.emergencyMeritEditActive ? " ex-btn-accent" : "";
+    const previewHtml = buildEmergencyMeritPreviewHtml();
+    const assessed = entries.length || "—";
+    return shell("Emergency Marks Entry", `
+      <p class="small-note"><strong><i class="fa fa-bolt"></i> Fast marks entry</strong> — active batch only. Provisional merit list with all learning areas (same as Moderation). Edit and save one or many marks at once; changes go to the database and Moderation immediately.</p>
+      ${buildModMeritBatchMetaBar(batch)}
+      <div class="ex-wf-mod-merit-filter-row ex-wf-toolbar imis-no-print">
+        ${examEntryLinkedBatchField(batch)}
+        <label class="ex-wf-field"><i class="fa fa-search"></i> Search
+          <input type="search" data-wf-emergency-search placeholder="Name or admission no." value="${escAttr(state.meritFilterSearch || "")}" /></label>
+        ${gradeField}
+        <label class="ex-wf-field"><i class="fa fa-code-branch"></i> Stream
+          <select data-wf-emergency-stream>${streamOpts}</select></label>
+        <button type="button" class="ex-btn-sm ex-wf-mod-gold-btn" data-wf-emergency-refresh><i class="fa fa-rotate"></i> Refresh</button>
+        <button type="button" class="ex-btn-sm ex-wf-mod-gold-btn${editActiveCls}" data-wf-emergency-edit-toggle${editDisabled}><i class="fa fa-pen"></i> ${state.emergencyMeritEditActive ? "Done" : "Edit"}</button>
+        <button type="button" class="ex-btn-sm ex-btn-accent" data-wf-emergency-save-all data-wf-merit-edit-kind="emergency"${state.emergencyMeritEditActive ? "" : " disabled"}><i class="fa fa-floppy-disk"></i> Save</button>
+        <button type="button" class="ex-btn-sm ex-btn-danger" data-wf-emergency-delete-selected data-wf-merit-edit-kind="emergency"${state.emergencyMeritEditActive ? "" : " disabled"}><i class="fa fa-trash"></i> Delete selected</button>
+        <button type="button" class="ex-btn-sm ex-wf-mod-gold-btn" data-wf-emergency-print><i class="fa fa-print"></i> Print</button>
+        <button type="button" class="ex-btn-sm ex-wf-mod-gold-btn" data-wf-emergency-download><i class="fa fa-file-pdf"></i> Download</button>
+        <button type="button" class="ex-btn-sm ex-wf-mod-gold-btn${state.emergencyAssessmentReportOpen ? " ex-btn-accent" : ""}" data-wf-emergency-assessment-report><i class="fa fa-file-contract"></i> Learners Assessment Report</button>
+      </div>
+      <div class="ex-wf-section ex-wf-merit-report-preview">
+        <h4><i class="fa fa-medal"></i> Provisional Merit List — ${esc(batch.batch_number || "—")}</h4>
+        <div class="ex-wf-merit-report-frame" data-wf-emergency-merit-frame>${previewHtml || "<p class='small-note ex-wf-loading-note'><i class='fa fa-spinner fa-spin'></i> Loading…</p>"}</div>
+      </div>
+      ${state.emergencyAssessmentReportOpen ? renderLearnerAssessmentReportPanel({ emergency: true }) : ""}
+      <p class="small-note">Use <strong>All grades</strong> or pick a grade, then press <strong>Edit</strong>. Use <strong>Save</strong> to persist all edited marks in one request.</p>`,
+      [{ label: "Batch", value: batch.batch_number || "—", accent: "#0D5E6E" },
+       { label: "Learners", value: assessed, accent: "#F5A623" },
+       { label: "Mode", value: state.emergencyMeritEditActive ? "Edit" : "View", accent: "#7C3AED" }]
     );
   }
 
@@ -22127,10 +23626,21 @@
   }
 
   function paintCachedMarksEntry() {
+    const perfId = imisPerfStart("paintCachedMarksEntry");
+    try {
     const host = document.querySelector(".imis-exam-phase-module");
     if (!host?.isConnected || host.dataset?.wfLastTab !== "exam-entry") return;
+    const needsShell = !host.querySelector(".ex-wf-tab-shell, [data-wf-me-wizard], .ex-wf-marks-sheet, [data-wf-me-auth-gate]");
+    if (needsShell) {
+      host.innerHTML = render("exam-entry");
+      host.dataset.wfEvents = "";
+    }
     if (joelOminoOpenMarksEntry()) {
-      patchMarksEntryInputsFromState(host);
+      if (needsShell && global.IMIS_ME_WIZARD?.wireWizard) {
+        void global.IMIS_ME_WIZARD.wireWizard(host, (opts) => asyncSafeRepaint(host, "exam-entry", opts || {}));
+      } else {
+        patchMarksEntryInputsFromState(host);
+      }
       return;
     }
     if (state._meRepaintQueued) return;
@@ -22144,6 +23654,7 @@
       }
       void repaintMarksEntryPartial(host, "exam-entry", { refreshLa: false, refreshToolbar: false }).catch(() => {});
     });
+    } finally { imisPerfEnd("paintCachedMarksEntry", perfId); }
   }
 
   function syncMarksEntryWindowControls(root) {
@@ -22550,6 +24061,8 @@
   }
 
   async function repaintMarksEntryPartial(root, key, opts = {}) {
+    const perfId = imisPerfStart("repaintMarksEntryPartial");
+    try {
     const host = workflowHost(root);
     if (!host) return;
     if (key === "exam-entry" && (shouldShowMarksEntryWindowGate() || shouldShowMarksEntryAuthGate())) {
@@ -22565,7 +24078,7 @@
     }
     const sheetBody = host.querySelector("[data-wf-hscroll-body] .ex-wf-marks-sheet")
       || host.querySelector(".ex-wf-marks-sheet");
-    if (!sheetBody || opts.forceFull) {
+    if (!sheetBody) {
       if (filterBusy) {
         scheduleDeferredMarksEntryRepaint(host, key, { ...opts, forceFull: Boolean(opts.forceFull), refreshLa: true, refreshToolbar: true });
         return;
@@ -22646,6 +24159,7 @@
       await wire(host, key);
       notify(err.message || "Could not refresh marks entry.", "error");
     }
+    } finally { imisPerfEnd("repaintMarksEntryPartial", perfId); }
   }
 
   let _meScopeReloadTimer = null;
@@ -22740,6 +24254,8 @@
   }
 
   function renderMarksEntry() {
+    const perfId = imisPerfStart("renderMarksEntry");
+    try {
     syncMarksEntrySuspendedFromPortal();
     const batch = state.selectedBatch || state.batches[0];
     ensureMarksEntryOpenDefaults(batch);
@@ -22786,6 +24302,23 @@
         [{ label: "Status", value: "Awaiting authorization", accent: "#F59E0B" },
          { label: "Batch", value: batch?.batch_number || "—", accent: "#F5A623" }]
       );
+    }
+    if (joelMarksEntryNeedsWizard()) {
+      if (global.IMIS_ME_WIZARD?.resetWizard && !global.IMIS_ME_WIZARD.isActive()) {
+        try {
+          if (sessionStorage.getItem(global.IMIS_ME_WIZARD.WIZARD_KEY) !== "done") {
+            global.IMIS_ME_WIZARD.resetWizard(state);
+          }
+        } catch (_) {
+          global.IMIS_ME_WIZARD.resetWizard(state);
+        }
+      }
+      if (global.IMIS_ME_WIZARD?.renderWizardHtml) {
+        return global.IMIS_ME_WIZARD.renderWizardHtml(state, shell);
+      }
+      return shell("Marks Entry", `<p class="small-note">Loading marks entry setup…</p>`, [
+        { label: "Step", value: "Setup", accent: "#0D5E6E" }
+      ]);
     }
     const adminUnrestricted = isMarksEntryAdmin();
     const gradeForLas = resolveMarksEntryGradeForLas(batch, effectiveMarksEntryGradeFilter() || batch?.grade || institutionGrade(state.ctx));
@@ -22855,6 +24388,7 @@
       ${filterBar(`${batchSelect("me", marksEntryBatches(), state.selectedBatch?.id, "exam-entry")}
         ${buildMarksEntryScopeFilters(batch)}
         ${buildMarksEntryStreamFilterBeforeSearch(batch, learners)}
+        <button type="button" class="ex-btn-xs ex-wf-me-labeled-btn" data-wf-me-wizard-reset title="Change batch, grade, stream, or entry mode"><i class="fa fa-sliders"></i><span class="ex-wf-me-btn-txt">Change setup</span></button>
         <label class="ex-wf-field ex-wf-label-visible">Search learner
           <input type="search" data-wf-entry-search placeholder="Name or admission no." value="${escAttr(state.meSearchFilter || "")}" /></label>
         <label class="ex-wf-field ex-wf-label-visible ex-wf-me-la-field${activeLa ? " ex-wf-me-la-field--active" : ""}">Learning area
@@ -22862,6 +24396,7 @@
         </label>
         ${buildMarksEntryFilterActionsPrimaryHtml(ctx, canEdit)}`)}
       ${buildMarksEntryFilterActionsHtml(ctx, canEdit, adminUnrestricted)}
+      ${buildOfflineMarksSyncPanelHtml()}
       ${buildMarksEntryScriptSectionHtml(ctx)}
       ${!isMarksEntryAdmin() && !joelOminoOpenMarksEntry() && resolveAuthorizedEntryGrades().length > 1 ? `<p class="small-note">Only grades and streams assigned to you are listed. Select grade first — streams update to match that grade.</p>` : ""}
       ${joelOminoOpenMarksEntry() ? `<p class="small-note">Select grade, then stream, then learning area. Saved marks lock after save — contact an administrator to edit saved marks.</p>` : ""}
@@ -22875,6 +24410,7 @@
        { label: "Learning area", value: activeLa || "—", accent: "#0D5E6E" },
        { label: "Batch", value: batch?.batch_number || "—", accent: "#F5A623" }]
     );
+    } finally { imisPerfEnd("renderMarksEntry", perfId); }
   }
 
   function paperForLa(la) {
@@ -22922,7 +24458,7 @@
       ${outputMode ? iconBtnLabeled("print", `data-wf-gen-print-all`, "fa-print", "Print", false) : ""}` : ""}` : "";
     return shell("Examination Generation", `
       <p class="small-note">Works with Assessment Mapping batch, Question Bank, AI Exam Generator, and Marking Scheme Generator. Questions are not repeated until the sub-strand pool is exhausted.</p>
-      ${filterBar(`${batchSelect("gen", state.batches, state.selectedBatch?.id)}
+      ${filterBar(`${batchSelect("gen", state.batches, state.selectedBatch?.id, "exam-generation", { entryOnly: false })}
         ${iconBtnLabeled("load", `data-wf-gen-load-batch`, "fa-download", "Load batch", !batch?.id)}
         ${methodBtns}
         ${postGen}`)}
@@ -23580,14 +25116,490 @@
     });
   }
 
+  function preferredEmergencyMeritBatch(pool) {
+    const list = (pool || state.batches || []).filter((b) => String(b.status || "active") === "active");
+    const etBatches = list.filter((b) => isEndTermEmergencyBatch(b));
+    if (!etBatches.length) return null;
+    const sel = etBatches.find((b) => /ET-SEL-001/i.test(String(b.batch_number || "")));
+    if (sel) return sel;
+    const all = etBatches.find((b) => /ET-ALL-001/i.test(String(b.batch_number || "")));
+    if (all) return all;
+    return etBatches.sort((a, b) => Number(b.id || 0) - Number(a.id || 0))[0] || null;
+  }
+
+  function ensureEndTermBatchForEmergency() {
+    if (!(state.batches || []).length) hydrateBatchesFromCache();
+    const pool = state.batches || [];
+    let etSel = preferredEmergencyMeritBatch(pool);
+    if (!etSel && isJoelOminoInstitution()) {
+      etSel = pool.find((b) => Number(b.id) === 56);
+    }
+    if (!etSel) {
+      const cachedBn = global.IMIS_DATA?.getCachedActiveBatch?.()?.batchNumber;
+      if (cachedBn) etSel = pool.find((b) => String(b.batch_number || "") === String(cachedBn));
+    }
+    if (!etSel) {
+      etSel = pool.find((b) => /26-27-02-ET-SEL-001/i.test(String(b.batch_number || "")));
+    }
+    if (!etSel && isComprehensiveInstitution()) {
+      etSel = pool.find((b) => /ET/i.test(String(b.batch_number || "")) && String(b.status || "active") === "active");
+    }
+    if (!etSel && isJoelOminoInstitution() && Number(institutionId()) === 3) {
+      etSel = {
+        id: 56,
+        batch_number: "26-27-02-ET-SEL-001",
+        status: "active",
+        exam_session: "End Term 2",
+        batch_json: { exam_session: "End Term 2", grades_label: "Grade 9" }
+      };
+    }
+    if (etSel) {
+      const inPool = pool.find((b) => Number(b.id) === Number(etSel.id))
+        || pool.find((b) => isEndTermEmergencyBatch(b) && String(b.batch_number || "") === String(etSel.batch_number || ""));
+      if (!inPool && etSel.id) state.batches = [...pool, etSel];
+      const resolved = inPool || etSel;
+      const curBn = String(state.selectedBatch?.batch_number || "");
+      const prefBn = String(resolved.batch_number || "");
+      const onWrongAll = /ET-ALL-001/i.test(curBn) && /ET-SEL-001/i.test(prefBn);
+      if (!state.selectedBatch?.id || !isEndTermEmergencyBatch(state.selectedBatch) || onWrongAll) {
+        state.selectedBatch = resolved;
+        pinExamEntryActiveBatch(resolved);
+      }
+    }
+    return state.selectedBatch;
+  }
+
+  function resolveZonalDisplayBatch() {
+    const batch = ensureEndTermBatchForEmergency() || state.selectedBatch || {};
+    const bn = batch.batch_number || resolveModMeritActiveBatchNumber(batch);
+    if (bn && bn !== "—" && !batch.batch_number) {
+      return { ...batch, batch_number: bn };
+    }
+    return batch;
+  }
+
+  async function ensureZonalMeritReady(opts = {}) {
+    ensureEndTermBatchForEmergency();
+    if (!(state.batches || []).length) {
+      hydrateBatchesFromCache();
+      await loadBatches(false, { skipMappings: true, fast: true }).catch(() => {});
+    }
+    ensureEndTermBatchForEmergency();
+    syncMeritListToExamEntryBatch();
+    const bid = Number(state.selectedBatch?.id || 0);
+    if (!bid) return false;
+    if (!state.selectedBatch?.batch_number) {
+      const fromPool = (state.batches || []).find((b) => Number(b.id) === bid);
+      if (fromPool) state.selectedBatch = fromPool;
+    }
+    pinExamEntryActiveBatch(bid);
+    state._workflowLight = true;
+    let ok = await loadEmergencyMeritLight(bid, { fresh: Boolean(opts.fresh) });
+    let data = await resolveProvisionalMeritExportDataAsync().catch(() => null);
+    if (!data?.fullMeritByGrade?.length) {
+      await pushSavedMarksToModerationAndMerit(bid, { incremental: true, freshNominal: false }).catch(() => false);
+      await ensureMeritListData(bid, { light: false, fresh: true, background: false }).catch(() => null);
+      data = await resolveProvisionalMeritExportDataAsync().catch(() => null);
+      ok = Boolean(data?.fullMeritByGrade?.length || (state.meritList?.entries || []).length);
+    }
+    if (!ok && !data?.fullMeritByGrade?.length) {
+      state.meritReportPendingMessage = batchEmptyStateMessage(state.selectedBatch, isEmergencyMarksMode() ? "emergency" : "zonal");
+    }
+    return Boolean(data?.fullMeritByGrade?.length || (state.meritList?.entries || []).length);
+  }
+
+  function ensureJoelEndTermBatchForZonal() {
+    return ensureEndTermBatchForEmergency();
+  }
+
+  function buildNominalRollGenderMap() {
+    const map = {};
+    for (const l of state.nominalRoll || []) {
+      const g = String(l.gender || "").trim().toUpperCase();
+      const mf = g.startsWith("M") || g === "BOY" ? "M" : g.startsWith("F") || g === "GIRL" ? "F" : "";
+      if (!mf) continue;
+      if (l.id != null) map[String(l.id)] = mf;
+      if (l.learner_id != null) map[String(l.learner_id)] = mf;
+      const name = String(l.full_name || l.learner_name || l.name || "").trim().toUpperCase();
+      if (name) map[name] = mf;
+    }
+    return map;
+  }
+
+  async function runZonalScriptExport(mode, host) {
+    const MR = global.IMIS_MERIT_REPORT;
+    if (!MR?.buildZonalAssessmentScriptHtml) return notify("Zonal script export unavailable.", "error");
+    ensureEndTermBatchForEmergency();
+    const batch = resolveZonalWorkflowBatch(host);
+    if (!batch?.id) {
+      const ready = await ensureZonalMeritReady({ fresh: true }).catch(() => false);
+      if (!ready) {
+        return notify(state.meritReportPendingMessage || "Could not resolve End Term batch 26-27-02-ET-SEL-001.", "warn");
+      }
+    }
+    const resolvedBatch = resolveZonalWorkflowBatch(host) || state.selectedBatch;
+    if (!resolvedBatch?.id) return notify("Select batch 26-27-02-ET-SEL-001 (End Term 2) first.", "warn");
+    const gradeSel = host?.querySelector?.("[data-wf-zonal-grade]");
+    const streamSel = host?.querySelector?.("[data-wf-zonal-stream]");
+    const zonalGrade = gradeSel?.value || state._zonalGradeFilter || "Grade 9";
+    const zonalStream = streamSel?.value || state._zonalStreamFilter || "All";
+    state._zonalGradeFilter = zonalGrade;
+    state._zonalStreamFilter = zonalStream;
+    const previewEl = host?.querySelector?.("#ex-wf-zonal-script-preview");
+    const setPreviewBusy = (msg) => {
+      if (previewEl) previewEl.innerHTML = `<p class="small-note"><i class="fa fa-spinner fa-spin"></i> ${esc(msg)}</p>`;
+    };
+    if (mode === "preview" || mode === "download") setPreviewBusy("Loading zonal script from End Term marks…");
+    notify(mode === "download" ? "Generating zonal PDF…" : "Building zonal script…", "info");
+    const withTimeout = (promise, ms, label) => Promise.race([
+      promise,
+      new Promise((_, reject) => setTimeout(() => reject(new Error(`${label || "Operation"} timed out`)), ms))
+    ]);
+    try {
+      if (Number(state.selectedBatch?.id) !== Number(resolvedBatch.id)) {
+        state.selectedBatch = resolvedBatch;
+        clearBatchScopedWorkflowState(resolvedBatch.id);
+      }
+      let data = await resolveProvisionalMeritExportDataAsync().catch(() => null);
+      if (!data?.fullMeritByGrade?.length) {
+        await withTimeout(
+          ensureNominalRollForBatch(resolvedBatch.id, resolvedBatch, { force: !isNominalRollCacheFresh(resolvedBatch.id) }),
+          5000,
+          "Nominal roll load"
+        ).catch(() => {});
+        if (meritListMatchesBatch(state.meritList, resolvedBatch.id) && (state.meritList?.entries || []).length) {
+          data = await resolveProvisionalMeritExportDataAsync().catch(() => null);
+        }
+      }
+      if (!data?.fullMeritByGrade?.length) {
+        setPreviewBusy("Syncing moderation marks for End Term batch…");
+        await withTimeout(
+          pushSavedMarksToModerationAndMerit(resolvedBatch.id, { incremental: true, freshNominal: false }),
+          12000,
+          "Marks sync"
+        ).catch(() => false);
+        await withTimeout(ensureMeritListData(resolvedBatch.id, { fresh: false, background: false }), 10000, "Merit load").catch(() => null);
+        data = await resolveProvisionalMeritExportDataAsync().catch(() => null);
+      }
+      if (!data?.fullMeritByGrade?.length) {
+        const msg = isEmergencyMarksMode()
+          ? batchEmptyStateMessage(resolvedBatch, "zonal")
+          : "Load End Term batch marks first (Moderation → Load & Process on 26-27-02-ET-SEL-001), then retry.";
+        if (previewEl && mode === "preview") {
+          previewEl.innerHTML = `<div class="ex-wf-merit-empty-state"><i class="fa fa-circle-exclamation"></i> ${msg}</div>`;
+        }
+        return notify(msg.replace(/<[^>]+>/g, ""), "warn");
+      }
+          const genderMap = buildNominalRollGenderMap();
+          const scoped = MR.filterByGradeStream ? MR.filterByGradeStream(data, zonalGrade, zonalStream) : data;
+          const section = (scoped?.fullMeritByGrade || []).find((s) => gradesEquivalent(s.grade, zonalGrade))
+            || (scoped?.fullMeritByGrade || [])[0];
+          state._zonalEditRows = (section?.rows || []).slice();
+          const instCtx = {
+            ...(state.ctx || {}),
+            isJoel: isJoelOminoInstitution(),
+            institution_code: "042/CS/001",
+            imis: "042/CS/001",
+            institution_name: state.ctx?.institution_name || "JOEL OMINO COMPREHENSIVE SCHOOL"
+          };
+          const batchDisplayCode = joelInstitutionBatchCode(resolvedBatch);
+          setPreviewBusy("Building zonal script layout…");
+          const html = MR.buildZonalAssessmentScriptHtmlAsync
+            ? await MR.buildZonalAssessmentScriptHtmlAsync(scoped, {
+              batch: resolvedBatch,
+              batchDisplayCode,
+              institution: instCtx,
+              grade: zonalGrade,
+              stream: zonalStream,
+              genderMap
+            })
+            : MR.buildZonalAssessmentScriptHtml(scoped, {
+              batch: resolvedBatch,
+              batchDisplayCode,
+              institution: instCtx,
+              grade: zonalGrade,
+              stream: zonalStream,
+              genderMap
+            });
+      if (mode === "preview") {
+        state._zonalScriptPreviewHtml = `<div class="ex-wf-zonal-preview-wrap">${html}</div>`;
+        const out = host?.querySelector?.("#ex-wf-zonal-script-preview");
+        if (out) out.innerHTML = state._zonalScriptPreviewHtml;
+        else if ((host?.dataset?.wfLastTab || "") === "generate-zonal-script") {
+          void hydrateZonalEditRows(host);
+          void asyncSafeRepaint(host, "generate-zonal-script", { skipDataLoad: true });
+        } else repaintExamTab("moderation");
+        void refreshZonalLaAnalysisPanel(host);
+        notify("Zonal script preview generated.", "success");
+        return html;
+      }
+      if (mode === "print") {
+        MR.printHtmlDocument?.(html, `Zonal Assessment Script — ${zonalGrade}`) || window.open("", "_blank")?.document.write(html);
+        notify("Zonal assessment script sent to print.", "success");
+      } else if (mode === "excel") {
+        await MR.downloadZonalScriptExcel?.(scoped, { batch, institution: instCtx, grade: zonalGrade, stream: zonalStream, genderMap });
+        notify("Zonal script Excel downloaded.", "success");
+      } else {
+        const fname = `zonal-assessment-${String(zonalGrade).replace(/\s+/g, "-").toLowerCase()}.pdf`;
+        await MR.downloadHtmlAsPdf?.(html, fname, { landscape: true, preferServerPdf: true, timeoutMs: 120000 });
+        notify("Zonal script PDF downloaded.", "success");
+      }
+      return html;
+    } catch (err) {
+      notify(err.message || "Zonal script export failed.", "error");
+      if (previewEl && mode === "preview") {
+        previewEl.innerHTML = `<p class="small-note">Zonal script failed: ${esc(err.message || "Unknown error")}</p>`;
+      }
+      return null;
+    }
+  }
+
+  function resolveZonalWorkflowBatch(host) {
+    ensureEndTermBatchForEmergency();
+    const selId = Number(host?.querySelector?.('[data-wf-batch="zonal"]')?.value || state.selectedBatch?.id || 56);
+    let batch = (state.batches || []).find((b) => Number(b.id) === selId) || state.selectedBatch;
+    if (!batch?.id) batch = resolveZonalDisplayBatch();
+    if (isJoelOminoInstitution()) {
+      const etSel = (state.batches || []).find((b) => isJoelEndTermSelBatch(b)) || resolveZonalDisplayBatch();
+      if (etSel && batch && !isJoelEndTermSelBatch(batch) && /MT-ALL/i.test(joelCompactBatchNumber(batch.batch_number))) batch = etSel;
+    }
+    return batch?.id ? batch : resolveZonalDisplayBatch();
+  }
+
+  function renderZonalScriptPanel() {
+    state.modMeritPanel = "zonal-script";
+    const batch = ensureJoelEndTermBatchForZonal() || {};
+    const bn = batch.batch_number || "—";
+    const grades = gradesInSelectedBatch(batch).length
+      ? gradesInSelectedBatch(batch)
+      : ["Grade 9", "Grade 8", "Grade 7"];
+    const gradeOpts = grades.map((g) =>
+      `<option value="${esc(g)}"${g === (state._zonalGradeFilter || "Grade 9") ? " selected" : ""}>${esc(g)}</option>`
+    ).join("");
+    const streamOpts = ["All", "Blue", "Orange", "Violet", "Yellow"].map((s) =>
+      `<option value="${esc(s)}"${s === (state._zonalStreamFilter || "All") ? " selected" : ""}>${esc(s)}</option>`
+    ).join("");
+    return shell("Exam Moderation and Merit Lists", `
+      <p class="small-note"><strong>Generate Zonal Script.</strong> Select grade and stream, then generate preview, print, or download PDF/Excel with institution letterhead. No position column — totals only.</p>
+      ${renderModMeritHubToolbar()}
+      ${filterBar(`${modMeritEntryBatchSelect("zonal", batch?.id)}
+        <label class="ex-wf-field">Grade <select data-wf-zonal-grade>${gradeOpts}</select></label>
+        <label class="ex-wf-field">Stream <select data-wf-zonal-stream>${streamOpts}</select></label>
+        <button type="button" class="ex-btn-sm ex-wf-mod-gold-btn" data-wf-zonal-generate><i class="fa fa-play"></i> Generate Preview</button>
+        <button type="button" class="ex-btn-sm ex-wf-mod-gold-btn" data-wf-zonal-print><i class="fa fa-print"></i> Print Zonal Script</button>
+        <button type="button" class="ex-btn-sm ex-wf-mod-gold-btn" data-wf-zonal-download><i class="fa fa-file-pdf"></i> Download PDF</button>
+        <button type="button" class="ex-btn-sm ex-wf-mod-gold-btn" data-wf-zonal-excel><i class="fa fa-file-excel"></i> Download Excel</button>
+      `)}
+      <div class="ex-wf-section" id="ex-wf-zonal-script-preview">${state._zonalScriptPreviewHtml || "<p class=\"small-note\">Select grade and click <strong>Generate Preview</strong> to build the zonal assessment script from moderation marks.</p>"}</div>`,
+      [{ label: "Batch", value: bn, accent: "#0D5E6E" }]
+    );
+  }
+
+  const ZONAL_EDIT_FIELDS = [
+    { key: "eng1", la: "English Grammar" },
+    { key: "eng2", la: "English Composition" },
+    { key: "kis1", la: "Kiswahili Lugha" },
+    { key: "kis2", la: "Kiswahili Insha" },
+    { key: "maths", la: "Mathematics" },
+    { key: "is1", la: "Integrated Science Paper 1" },
+    { key: "is2", la: "Integrated Science Paper 2" },
+    { key: "sst", la: "Social Studies" },
+    { key: "cre", la: "Christian Religious Education Activities" },
+    { key: "agric", la: "Agriculture and Nutrition" },
+    { key: "ca", la: "Creative Arts and Sports" },
+    { key: "pt", la: "Pre-Technical Studies" }
+  ];
+
+  function getZonalEditRows(host) {
+    return state._zonalEditRows || [];
+  }
+
+  async function hydrateZonalEditRows(host) {
+    const MR = global.IMIS_MERIT_REPORT;
+    if (!MR?.filterByGradeStream) return [];
+    const gradeSel = host?.querySelector?.("[data-wf-zonal-grade]");
+    const streamSel = host?.querySelector?.("[data-wf-zonal-stream]");
+    const zonalGrade = gradeSel?.value || state._zonalGradeFilter || "Grade 9";
+    const zonalStream = streamSel?.value || state._zonalStreamFilter || "All";
+    state._zonalGradeFilter = zonalGrade;
+    state._zonalStreamFilter = zonalStream;
+    const batch = ensureJoelEndTermBatchForZonal() || state.selectedBatch || {};
+    let data = await resolveProvisionalMeritExportDataAsync().catch(() => null);
+    if (!data?.fullMeritByGrade?.length && batch?.id) {
+      await ensureMeritListData(batch.id, { light: true, fresh: false, background: false }).catch(() => null);
+      data = await resolveProvisionalMeritExportDataAsync().catch(() => null);
+    }
+    if (!data?.fullMeritByGrade?.length) {
+      state._zonalEditRows = [];
+      return [];
+    }
+    const scoped = MR.filterByGradeStream(data, zonalGrade, zonalStream);
+    const targetGradeNum = gradeNumFromLabel(zonalGrade);
+    const section = (scoped?.fullMeritByGrade || []).find((s) => gradeNumFromLabel(s.grade) === targetGradeNum)
+      || (scoped?.fullMeritByGrade || [])[0];
+    state._zonalEditRows = section?.rows || [];
+    return state._zonalEditRows;
+  }
+
+  function gradeNumFromLabel(label) {
+    const m = String(label || "").match(/(\d+)/);
+    return m ? Number(m[1]) : 0;
+  }
+
+  async function refreshZonalLaAnalysisPanel(host) {
+    const MR = global.IMIS_MERIT_REPORT;
+    const el = host?.querySelector?.("[data-wf-zonal-la-analysis-host]");
+    if (!el || !MR?.computeZonalGradeLaAnalysis) return;
+    const grade = host.querySelector("[data-wf-zonal-grade]")?.value || state._zonalGradeFilter || "Grade 9";
+    state._zonalGradeFilter = grade;
+    el.innerHTML = "<p class=\"small-note\"><i class=\"fa fa-spinner fa-spin\"></i> Loading learning-area means…</p>";
+    let data = await resolveProvisionalMeritExportDataAsync().catch(() => null);
+    const batch = ensureJoelEndTermBatchForZonal() || state.selectedBatch;
+    if (!data?.fullMeritByGrade?.length && batch?.id) {
+      await ensureMeritListData(batch.id, { light: true, fresh: false, background: false }).catch(() => null);
+      data = await resolveProvisionalMeritExportDataAsync().catch(() => null);
+    }
+    const gNum = gradeNumFromLabel(grade);
+    const section = (data?.fullMeritByGrade || []).find((s) => gradeNumFromLabel(s.grade) === gNum);
+    const rows = section?.rows || [];
+    const pdfAuth = MR.loadG9ZonalPdfAuthority ? await MR.loadG9ZonalPdfAuthority().catch(() => null) : null;
+    const analysis = MR.computeZonalGradeLaAnalysis(rows, { pdfAuthority: pdfAuth });
+    el.innerHTML = MR.renderZonalGradeLaAnalysisHtml(analysis, grade);
+  }
+
+  function renderZonalEditTable(rows, host) {
+    const MR = global.IMIS_MERIT_REPORT;
+    if (!rows.length) return `<p class="small-note ex-wf-merit-empty">Generate preview first, then press Edit.</p>`;
+    const head = ZONAL_EDIT_FIELDS.map((c) => `<th>${esc(c.key)}</th>`).join("");
+    const body = rows.map((r) => {
+      const lid = r.learner_id || r.id;
+      const s = MR?.zonalRowScores ? MR.zonalRowScores(r) : {};
+      const gender = MR?.zonalRowGender ? MR.zonalRowGender(r, {}) : "—";
+      const cells = ZONAL_EDIT_FIELDS.map((c) => {
+        const val = s[c.key] != null && s[c.key] !== "—" ? String(s[c.key]) : "";
+        return `<td><input type="text" class="ex-wf-merit-edit-input" data-wf-zonal-edit-learner="${escAttr(lid)}" data-wf-zonal-edit-key="${escAttr(c.key)}" value="${escAttr(val)}" maxlength="5" /></td>`;
+      }).join("");
+      return `<tr data-wf-zonal-edit-row="${escAttr(lid)}"><td>${esc(normalizePersonNameUpper(r.name))}</td><td>${esc(gender)}</td>${cells}<td><button type="button" class="ex-btn-xs ex-btn-accent" data-wf-zonal-edit-save="${escAttr(lid)}"><i class="fa fa-floppy-disk"></i></button></td></tr>`;
+    }).join("");
+    return `<div class="ex-wf-merit-edit-scroll"><table class="ex-wf-merit-edit-table zonal-edit-table"><thead><tr><th>Name</th><th>Gender</th>${head}<th>Save</th></tr></thead><tbody>${body}</tbody></table></div>`;
+  }
+
+  function collectZonalRowMarks(root, learnerId) {
+    const marks = [];
+    ZONAL_EDIT_FIELDS.forEach((col) => {
+      const inp = root.querySelector(`[data-wf-zonal-edit-learner="${CSS.escape(String(learnerId))}"][data-wf-zonal-edit-key="${CSS.escape(col.key)}"]`);
+      if (!inp) return;
+      const parsed = parseMeritEditMarkInput(inp.value);
+      if (!parsed.ok) throw new Error(`Invalid mark for ${col.key}`);
+      if (parsed.empty) return;
+      if (parsed.special_code) marks.push({ learning_area: col.la, marks: null, special_code: parsed.special_code });
+      else marks.push({ learning_area: col.la, marks: parsed.marks, special_code: null });
+    });
+    return marks;
+  }
+
+  async function saveZonalEditRow(root, learnerId) {
+    const batchId = state.selectedBatch?.id;
+    if (!batchId) return notify("No active batch.", "warn");
+    let marks;
+    try { marks = collectZonalRowMarks(root, learnerId); } catch (e) { return notify(e.message, "error"); }
+    if (!marks.length) return notify("Enter at least one mark to save.", "warn");
+    const result = await api(`${API}/moderation/amend${instQ()}`, {
+      method: "PUT",
+      body: JSON.stringify({ batch_id: batchId, learner_id: Number(learnerId), marks, merit_list_amend: true })
+    });
+    if (result?.marks_json) applyModerationSyncToState(batchId, result);
+    await syncLiveMeritViewsQuick(batchId, { skipHostRepaint: true }).catch(() => false);
+    void refreshZonalLaAnalysisPanel(root.closest(".imis-exam-phase-module") || root);
+    notify("Zonal marks saved.", "success");
+  }
+
+  async function saveZonalEditAll(root) {
+    const batchId = state.selectedBatch?.id;
+    if (!batchId) return notify("No active batch.", "warn");
+    const rows = getZonalEditRows(root);
+    const items = [];
+    for (const r of rows) {
+      const lid = r.learner_id || r.id;
+      try {
+        const marks = collectZonalRowMarks(root, lid);
+        if (marks.length) items.push({ learner_id: Number(lid), marks });
+      } catch (e) { return notify(e.message, "error"); }
+    }
+    if (!items.length) return notify("No mark changes to save.", "warn");
+    const result = await api(`${API}/moderation/amend/bulk${instQ()}`, {
+      method: "POST",
+      body: JSON.stringify({ batch_id: batchId, merit_list_amend: true, items })
+    });
+    if (result?.marks_json) applyModerationSyncToState(batchId, result);
+    await syncLiveMeritViewsQuick(batchId, { skipHostRepaint: true }).catch(() => false);
+    void refreshZonalLaAnalysisPanel(root.closest(".imis-exam-phase-module") || root);
+    notify(`Saved ${result?.saved_learners || items.length} learner(s) to database.`, "success");
+  }
+
+  function renderGenerateZonalScript() {
+    const batch = resolveZonalDisplayBatch();
+    syncMeritListToExamEntryBatch();
+    const bn = batch.batch_number || resolveModMeritActiveBatchNumber(batch) || "26-27-02-ET-SEL-001";
+    const grades = gradesInSelectedBatch(batch).length ? gradesInSelectedBatch(batch) : ["Grade 9"];
+    const gradeOpts = grades.map((g) =>
+      `<option value="${esc(g)}"${g === (state._zonalGradeFilter || "Grade 9") ? " selected" : ""}>${esc(g)}</option>`
+    ).join("");
+    const streamOpts = ["All", "Blue", "Orange", "Violet", "Yellow"].map((s) =>
+      `<option value="${esc(s)}"${s === (state._zonalStreamFilter || "All") ? " selected" : ""}>${esc(s)}</option>`
+    ).join("");
+    const editCls = state.zonalScriptEditActive ? " ex-btn-accent" : "";
+    let preview = state._zonalScriptPreviewHtml;
+    if (!preview) {
+      preview = (state.meritList?.entries || []).length
+        ? "<p class=\"small-note\"><i class=\"fa fa-spinner fa-spin\"></i> Loading zonal script preview…</p>"
+        : `<div class="ex-wf-merit-empty-state"><i class="fa fa-circle-exclamation"></i> ${batchEmptyStateMessage(batch, "zonal")}</div>`;
+    }
+    if (state.zonalScriptEditActive && state._zonalEditRows?.length) {
+      preview = renderZonalEditTable(state._zonalEditRows);
+    }
+    return shell("Generate Zonal Script", `
+      <p class="small-note"><strong>Light zonal script</strong> — active End Term batch, same data as Moderation zonal panel. Gender: B (Boy) / G (Girl). Only BENITA MARTINA is G; others show — until set in authority.</p>
+      ${buildModMeritBatchMetaBar(batch)}
+      <div class="ex-wf-mod-merit-filter-row ex-wf-toolbar imis-no-print">
+        ${modMeritEntryBatchSelect("zonal", batch?.id) || examEntryLinkedBatchField({ ...batch, batch_number: bn })}
+        <label class="ex-wf-field">Grade <select data-wf-zonal-grade>${gradeOpts}</select></label>
+        <label class="ex-wf-field">Stream <select data-wf-zonal-stream>${streamOpts}</select></label>
+        <button type="button" class="ex-btn-sm ex-wf-mod-gold-btn" data-wf-zonal-refresh><i class="fa fa-rotate"></i> Refresh</button>
+        <button type="button" class="ex-btn-sm ex-wf-mod-gold-btn" data-wf-zonal-generate><i class="fa fa-play"></i> Generate Preview</button>
+        <button type="button" class="ex-btn-sm ex-wf-mod-gold-btn${editCls}" data-wf-zonal-edit-toggle><i class="fa fa-pen"></i> ${state.zonalScriptEditActive ? "Done" : "Edit"}</button>
+        <button type="button" class="ex-btn-sm ex-btn-accent" data-wf-zonal-save-all${state.zonalScriptEditActive ? "" : " disabled"}><i class="fa fa-floppy-disk"></i> Save</button>
+        <button type="button" class="ex-btn-sm ex-wf-mod-gold-btn" data-wf-zonal-print><i class="fa fa-print"></i> Print PDF</button>
+        <button type="button" class="ex-btn-sm ex-wf-mod-gold-btn" data-wf-zonal-download><i class="fa fa-file-pdf"></i> Download PDF</button>
+        <button type="button" class="ex-btn-sm ex-wf-mod-gold-btn" data-wf-zonal-excel><i class="fa fa-file-excel"></i> Download Excel</button>
+      </div>
+      <div class="ex-wf-section imis-no-print" data-wf-zonal-la-analysis-host>${state._zonalLaAnalysisHtml || "<p class=\"small-note\">Learning-area analysis loads when you select a grade.</p>"}</div>
+      <div class="ex-wf-section" id="ex-wf-zonal-script-preview" data-wf-zonal-preview-host>${preview}</div>`,
+      [{ label: "Batch", value: bn, accent: "#0D5E6E" }, { label: "Mode", value: state.zonalScriptEditActive ? "Edit" : "View", accent: "#7C3AED" }]
+    );
+  }
+
   function renderModeration() {
-    state.modMeritPanel = state.modMeritPanel || "moderation";
+    state.modMeritPanel = state.modMeritPanel || "provisional";
+    if (state.modMeritPanel === "moderation") {
+      return shell("Moderation removed", `<div class="ex-wf-section"><p class="small-note">Exam Moderation has been removed from this workflow. Use <strong>Marks Entry</strong> and <strong>Merit Lists</strong> instead.</p></div>`);
+    }
     if (state.modMeritPanel === "provisional") return renderMeritList();
     if (state.modMeritPanel === "final") return renderFinalMeritList();
     if (state.modMeritPanel === "learner-reports") return renderLearnerResultScripts();
     if (state.modMeritPanel === "result-database") return renderResultDatabase();
     if (state.modMeritPanel === "la-teachers-register") return renderLaTeachersRegister();
     if (state.modMeritPanel === "class-teachers-register") return renderClassTeachersRegister();
+    if (state.modMeritPanel === "zonal-script") return renderZonalScriptPanel();
+    hydrateModMeritGateFromSession();
+    if (!isModMeritBatchLoaded(state.selectedBatch?.id)) {
+      return shell("Exam Moderation and Merit Lists", `
+        ${renderModMeritHubToolbar()}
+        ${renderModMeritBatchGate()}`,
+        [{ label: "Step", value: "Select batch", accent: "#F59E0B" },
+         { label: "Panel", value: "Moderation", accent: "#7C3AED" }]
+      );
+    }
     const mod = activeModerationRecord();
     const batch = state.selectedBatch || {};
     const singleGrade = isSingleGradeBatch(batch);
@@ -23596,7 +25608,7 @@
     const modGradeFilter = singleGrade ? lockedGrade : normalizeModMeritGradeFilter(batch, state.modGradeFilter || "");
     if (state.modGradeFilter !== modGradeFilter && !singleGrade) state.modGradeFilter = modGradeFilter;
     const allLearners = applyMeritExcludedFilter(learnersOnActiveNominalRoll(mod?.marks_json?.learners || [])).slice();
-    let learners = filterLearnersByModMeritGrade(allLearners, batch, modGradeFilter);
+    let learners = filterLearnersByModMeritGrade(allLearners, batch, state.modGradeFilter || modGradeFilter);
     if (state.modStreamFilter && state.modStreamFilter !== "All") {
       learners = learners.filter((l) => streamsMatch(l.stream, state.modStreamFilter));
     }
@@ -24247,25 +26259,19 @@
   }
 
   function batchesWithPublishedResults() {
-    const joel = state.joelExamRecords || [];
-    return activeBatchesOnly().filter((b) => {
-      const bn = String(b.batch_number || "");
-      if (/-MT-ALL-/i.test(bn)) {
-        const j = joel.find((x) => x.batch_number === bn);
-        const w = batchWorkflowFlags(b);
-        return Boolean(j?.results_available || j?.db_id || w.marksSaved || w.marksCount > 0);
-      }
-      const j = joel.find((x) => x.batch_number === bn);
-      if (j) return Boolean(j.results_available || j.db_id || j.has_marks);
-      const w = batchWorkflowFlags(b);
-      return w.marksSaved || w.meritGenerated || w.verificationDone;
-    });
+    return activeBatchesOnly().filter((b) => batchHasPublishedAssessmentResults(b));
   }
 
-  function renderLearnerResultScripts() {
-    state.modMeritPanel = "learner-reports";
+  function batchesWithPublishedResults() {
+    return activeBatchesOnly().filter((b) => batchHasPublishedAssessmentResults(b));
+  }
+
+  function renderLearnerAssessmentReportPanel(opts = {}) {
+    const emergency = Boolean(opts.emergency);
     const batch = state.rsScriptBatch || state.selectedBatch || {};
-    const batches = batchesWithPublishedResults();
+    const batches = emergency
+      ? (batch?.id ? [batch] : [])
+      : batchesWithPublishedResults();
     const batchOpts = batches.map((b) =>
       `<option value="${esc(String(b.id))}"${String(batch.id) === String(b.id) ? " selected" : ""}>${esc(b.batch_number)} — ${esc(b.grade || "All")}</option>`
     ).join("");
@@ -24275,7 +26281,9 @@
     const gradeList = singleGrade ? [lockedGrade] : (state.rsScriptGrades?.length
       ? state.rsScriptGrades
       : (batch.grade && batch.grade !== "All" ? [batch.grade] : resolveGrades(state.ctx || {})));
-    const rsGrade = singleGrade ? lockedGrade : (state.rsScriptGrade || (gradeList.length === 1 ? gradeList[0] : ""));
+    const rsGrade = singleGrade
+      ? lockedGrade
+      : (state.rsScriptGrade || defaultRsScriptGradeForBatch(batch) || (gradeList.length === 1 ? gradeList[0] : ""));
     const gradeField = singleGrade
       ? `<label class="ex-wf-field">Grade <input type="text" readonly value="${escAttr(lockedGrade)}" /></label>`
       : `<label class="ex-wf-field">Grade <select data-rs-script-grade><option value="">Select grade…</option>${gradeList.map((g) => `<option value="${escAttr(g)}"${rsGrade === g ? " selected" : ""}>${esc(g)}</option>`).join("")}</select></label>`;
@@ -24297,11 +26305,16 @@
     const pendingNote = state.rsScriptPending
       ? `<div class="ex-wf-merit-pending-banner">${esc(state.rsScriptPendingMessage || "Examination data for this batch has not been uploaded or not yet verified in the system yet.")}</div>`
       : "";
-    return shell("Exam Moderation and Merit Lists", `
+    const batchField = emergency
+      ? `<label class="ex-wf-field"><i class="fa fa-layer-group"></i> Batch
+          <input type="text" readonly value="${escAttr(batch.batch_number || "—")}" title="Linked to Emergency Marks Entry batch" /></label>`
+      : `<label class="ex-wf-field"><i class="fa fa-layer-group"></i> Batch
+          <select data-rs-script-batch><option value="">Select batch…</option>${batchOpts}</select></label>`;
+    const reportOutId = emergency ? "ex-wf-emergency-assessment-report-out" : "ex-wf-assessment-report-out";
+    return `<div class="ex-wf-section ex-wf-assessment-report-panel${emergency ? " ex-wf-emergency-assessment-report" : ""}" data-wf-assessment-report-panel>
+      <h4><i class="fa fa-file-contract"></i> Learners Assessment Report</h4>
       <p class="small-note">School Term Summative Report — select batch, tick one learner, then <strong>Process</strong> to generate the assessment report below (Institution Copy + Learner's Copy).</p>
-      ${renderModMeritHubToolbar()}
-      ${filterBar(`<label class="ex-wf-field"><i class="fa fa-layer-group"></i> Batch
-          <select data-rs-script-batch><option value="">Select batch…</option>${batchOpts}</select></label>
+      ${filterBar(`${batchField}
         <label class="ex-wf-field">Academic year <input type="text" data-rs-script-year readonly value="${escAttr(state.rsScriptYear || batch.academic_year || "2026/2027")}" /></label>
         <label class="ex-wf-field">Term <input type="text" data-rs-script-term readonly value="${escAttr(state.rsScriptTerm || batch.term || "Term 1")}" /></label>
         ${gradeField}
@@ -24312,7 +26325,18 @@
       `)}
       ${pendingNote}
       <div class="ex-wf-section"><h4><i class="fa fa-user-check"></i> Select learner (one at a time)</h4>${learnerGrid}</div>
-      <div class="ex-wf-section" id="ex-wf-assessment-report-out">${scriptPreview ? scriptPreview : "<p class='small-note'>Generated report appears here after Process.</p>"}</div>`,
+      <div class="ex-wf-section" id="${reportOutId}">${scriptPreview ? scriptPreview : "<p class='small-note'>Generated report appears here after Process.</p>"}</div>
+    </div>`;
+  }
+
+  function renderLearnerResultScripts() {
+    state.modMeritPanel = "learner-reports";
+    const batch = state.rsScriptBatch || state.selectedBatch || {};
+    const learners = state.rsScriptLearners || [];
+    return shell("Exam Moderation and Merit Lists", `
+      <p class="small-note">School Term Summative Report — select batch, tick one learner, then <strong>Process</strong> to generate the assessment report below (Institution Copy + Learner's Copy).</p>
+      ${renderModMeritHubToolbar()}
+      ${renderLearnerAssessmentReportPanel()}`,
       [{ label: "Learners", value: learners.length, accent: "#F5A623" },
        { label: "Batch", value: batch.batch_number || "—", accent: "#0D5E6E" }]
     );
@@ -24409,6 +26433,13 @@
       </div>`);
   }
 
+  function renderModuleSuspension() {
+    return shell("Module Suspension", `
+      <div class="ex-wf-section"><p class="small-note">Module Suspension Control has moved to <strong>Access Management → Module Suspension Control</strong>.</p></div>`,
+      [{ label: "Location", value: "Access Management", accent: "#2563EB" }]
+    );
+  }
+
   const RENDERERS = {
     "assessment-mapping": renderAssessmentMapping,
     "batch-number-database": renderBatchDatabase,
@@ -24440,6 +26471,9 @@
     "exam-entry": renderMarksEntry,
     "entry-trail": renderEntryTrail,
     moderation: renderModeration,
+    "emergency-marks-entry": renderEmergencyMarksEntry,
+    "generate-zonal-script": renderGenerateZonalScript,
+    "module-suspension": renderModuleSuspension,
     verification: renderVerification,
     "merit-list": renderMeritList,
     "final-merit-list": renderFinalMeritList,
@@ -24545,6 +26579,11 @@
   }
 
   function repaintTab(host, key) {
+    if (key === "moderation" && state.modMeritPanel && state.modMeritPanel !== "moderation") {
+      host.dataset.wfEvents = "";
+      host.innerHTML = render("moderation");
+      return wire(host, "moderation", moderationHubWireOpts());
+    }
     return safeRepaint(host, key);
   }
 
@@ -24578,6 +26617,9 @@
     const tabByKey = { me: "exam-entry", mod: "moderation", ver: "verification", mer: "merit-list", fmer: "final-merit-list", ea: "exam-entry-authorization", ma: "exam-marking-authorization", gen: "exam-generation", tt: "exam-timetabling", ttdb: "timetabling-database", mal: "exam-malpractice", reg: "exam-registration" };
     const tabKey = tabByKey[key];
     let id = Number(root?.querySelector?.(`[data-wf-batch="${key}"]`)?.value || 0);
+    if (!id && key === "mod") {
+      id = Number(root?.querySelector?.('[data-wf-batch="mod-gate"]')?.value || 0);
+    }
     if (!id && tabKey) {
       ensureActiveBatchForTab(tabKey);
       syncBatchSelectFromState(root, key);
@@ -24627,6 +26669,27 @@
     return fromMap?.authorized === false ? fromMap : fromGrant;
   }
 
+  async function fetchBatchesForWizard() {
+    if (!(state.batches || []).length) hydrateBatchesFromCache();
+    if ((state.batches || []).length) return state.batches;
+    if (!institutionId() && !isSuperDeveloper()) return [];
+    try {
+      const data = await api(`${API}/batches${instQ("include_inactive=1&include_workflow=0")}`);
+      const items = filterBatchesForCurrentTenant((data.items || data.batches || []).map((b, i) => normalizeBatchRecord(b, i)));
+      if (items.length) {
+        state.batches = isJoelOminoInstitution()
+          ? filterJoelOminoBatches(items, false)
+          : items;
+        state.batches.forEach((b) => hydrateBatchEntryWindowFromBatch(b));
+        if (!state.selectedBatch?.id) {
+          state.selectedBatch = resolvePreferredMarksEntryBatch(entryActiveBatchesOnly()) || state.batches[0] || null;
+        }
+        persistBatchesCache();
+      }
+    } catch (_) { /* keep cache / prior state */ }
+    return state.batches || [];
+  }
+
   async function syncMarksEntryAuthState(opts = {}) {
     if (joelOminoOpenMarksEntry()) {
       applyMarksEntryAuthFromGrants();
@@ -24634,6 +26697,7 @@
       const bid = state.selectedBatch?.id;
       const batch = state.selectedBatch;
       if (!bid) return false;
+      const wizardSetup = joelMarksEntryNeedsWizard() || global.IMIS_ME_WIZARD?.isActive?.();
       if (!state.meGradeFilter) {
         const authGrades = resolveAuthorizedEntryGrades();
         state.meGradeFilter = batch?.grade || authGrades[0] || "";
@@ -24649,11 +26713,13 @@
       state.authCheck = { authorized: true, reason: "joel_open_entry", message: "Open marks entry — select grade, stream, and learning area." };
       state._marksEntryAuthChecked = true;
       state._marksEntryBootstrapping = false;
-      await Promise.all([
-        ensureNominalRollForBatch(bid, batch).catch(() => {}),
-        populateMarksEntryLearners(bid, state.entryLA || "", { skipMarksLoad: true }).catch(() => {})
-      ]);
-      void queueMarksEntryMarksLoad(bid, state.entryLA || "", effectiveMarksEntryGradeFilter(), effectiveMarksEntryStreamFilter());
+      if (!wizardSetup) {
+        await Promise.all([
+          ensureNominalRollForBatch(bid, batch).catch(() => {}),
+          populateMarksEntryLearners(bid, state.entryLA || "", { skipMarksLoad: true }).catch(() => {})
+        ]);
+        void queueMarksEntryMarksLoad(bid, state.entryLA || "", effectiveMarksEntryGradeFilter(), effectiveMarksEntryStreamFilter());
+      }
       if (!opts.background) {
         const hostEarly = document.querySelector(".imis-exam-phase-module");
         if (hostEarly?.dataset?.wfLastTab === "exam-entry") {
@@ -24911,28 +26977,290 @@
     await wire(host, tabKey || "timetabling-database", { fresh: true, skipDataLoad: true });
   }
 
+  async function loadEmergencyMeritLight(batchId, opts = {}) {
+    const bid = Number(batchId || state.selectedBatch?.id || 0);
+    if (!bid) return false;
+    state._workflowLight = true;
+    ensureEndTermBatchForEmergency();
+    if (!isNominalRollCacheFresh(bid)) await ensureNominalRollForMeritFilter(bid).catch(() => {});
+    await fetchAllBatchEntryMarksFlat(bid).catch(() => []);
+    await syncEntryMarksModerationPreview(bid).catch(() => false);
+    if (await applyMeritPreviewFromModerationState(bid, { force: true, skipRepaint: true })) {
+      state._meritListLoadComplete = true;
+      return true;
+    }
+    if (!activeModerationRecord()?.marks_json?.learners?.length) {
+      await hydrateMeritFromEnteredMarks(bid, {
+        fresh: Boolean(opts.fresh),
+        skipProcess: !canSyncMeritList(),
+        skipRepaint: true
+      }).catch(() => false);
+    }
+    try {
+      await ensureMeritListData(bid, { light: true, fresh: Boolean(opts.fresh), background: false });
+    } finally {
+      state._meritListLoadComplete = true;
+    }
+    let ok = Boolean((state.meritList?.entries || []).length);
+    if (!ok) {
+      await syncEntryMarksModerationPreview(bid).catch(() => false);
+      ok = await applyMeritPreviewFromModerationState(bid, { force: true, skipRepaint: true });
+    }
+    if (!ok && isEmergencyMarksMode()) {
+      await pushSavedMarksToModerationAndMerit(bid, { incremental: true, freshNominal: false, forceUi: true }).catch(() => false);
+      await ensureMeritListData(bid, { light: false, fresh: true, background: false }).catch(() => null);
+      await syncEntryMarksModerationPreview(bid).catch(() => false);
+      ok = await applyMeritPreviewFromModerationState(bid, { force: true, skipRepaint: true })
+        || Boolean((state.meritList?.entries || []).length);
+    }
+    state._meritListLoadComplete = true;
+    return ok;
+  }
+
+  /**
+   * Phase 2 — tab-specific data loaders (used by v2 router + legacy refreshTabData).
+   */
+  async function loadExamEntryTabData(ctx = {}) {
+    const opts = ctx.opts || {};
+    const bid = state.selectedBatch?.id;
+    const batch = state.selectedBatch;
+    const wizardSetupOnly = global.IMIS_ME_WIZARD?.isActive?.() || joelMarksEntryNeedsWizard();
+    if (!bid || wizardSetupOnly) return;
+
+    if (state._nominalRollBatchId !== bid) {
+      state.nominalRoll = [];
+      state.marksEntry = [];
+      state.allMarks = [];
+      state._nominalRollBatchId = bid;
+      state._learnerAutoLoadKey = null;
+      state._meLearnersCacheKey = "";
+      state._meMarksFetchCache = {};
+    }
+    if (!isNominalRollCacheFresh(bid)) {
+      const data = await api(`${API}/nominal-roll${instQ(`batch_id=${bid}`, { fresh: Boolean(opts.fresh) })}`).catch(() => ({ items: [] }));
+      state.nominalRoll = data.items || [];
+      if ((state.nominalRoll || []).length) state._nominalRollFetchedAt = Date.now();
+    }
+    if (!(state.nominalRoll || []).length) {
+      await ensureNominalRollForBatch(bid, batch);
+    }
+
+    const laName = state.entryLA || "";
+    const grade = effectiveMarksEntryGradeFilter();
+    const stream = effectiveMarksEntryStreamFilter();
+    await populateMarksEntryLearners(bid, laName, { skipMarksLoad: true, force: true }).catch(() => {});
+    await fetchAllBatchEntryMarksFlat(bid, {
+      grade,
+      stream,
+      learning_area: laName,
+      forceFresh: Boolean(opts.fresh),
+      fullBatch: false
+    }).catch(() => []);
+    void queueMarksEntryMarksLoad(bid, laName, grade, stream);
+
+    const gradeForStreams = state.nomGradeFilter || batch?.grade || "";
+    if (gradeForStreams && institutionId() && !joelOminoOpenMarksEntry()) {
+      await loadContext(gradeForStreams, { allowSync: false }).catch(() => {});
+    }
+
+    const wizardSetup = global.IMIS_ME_WIZARD?.isActive?.() || joelMarksEntryNeedsWizard();
+    state._marksEntryBootstrapping = true;
+    try {
+      if (wizardSetup) {
+        hydrateBatchesFromCache();
+        void fetchBatchesForWizard().catch(() => {});
+        applyMarksEntryAuthFromGrants();
+        state.authCheck = { authorized: true, reason: "joel_wizard", message: "Complete Marks Entry Setup to continue." };
+        state._marksEntryAuthChecked = true;
+      } else {
+        await syncMarksEntryAuthState({ retries: opts.light ? 1 : 3, waitMs: opts.light ? 800 : 2000 });
+      }
+      void flushOfflineMarksQueue().catch(() => {});
+    } finally {
+      state._marksEntryBootstrapping = false;
+    }
+  }
+
+  async function loadMeritTabData(ctx = {}) {
+    const opts = ctx.opts || {};
+    const hubPanel = ctx.hubPanel || state.modMeritPanel || "provisional";
+    syncMeritListToExamEntryBatch();
+    const meritBid = state.selectedBatch?.id;
+    if (!meritBid) return;
+
+    if (!ctx.fallback && global.IMIS_EXAM_V2 && global.IMIS_EXAM_V2_MERIT?.fetchMeritSnapshot) {
+      const snapshot = await global.IMIS_EXAM_V2_MERIT.fetchMeritSnapshot(meritBid, ctx).catch(() => null);
+      if (snapshot?.list_json?.entries?.length) {
+        global.IMIS_EXAM_V2_MERIT.applySnapshotToState(snapshot);
+        snapshotTabCache("merit-list");
+        return;
+      }
+    }
+
+    await flushDirtyModerationBatch(meritBid, { forceUi: true }).catch(() => false);
+    if (isModMeritBatchLoaded(state.selectedBatch?.id)) {
+      try {
+        await ensureMeritListData(state.selectedBatch?.id, { ...opts, light: true, background: false });
+      } finally {
+        state._meritListLoadComplete = true;
+      }
+    } else {
+      state._meritListLoadComplete = false;
+    }
+    if (hubPanel === "final" || resolveTab(ctx.tabId) === "final-merit-list") {
+      const built = buildFinalMeritListFromProvisional(state.meritList);
+      if (built?.entries?.length) {
+        state.finalMeritList = built;
+        state.finalMeritReportData = null;
+      }
+    }
+  }
+
+  async function loadModerationTabData(ctx = {}) {
+    const opts = ctx.opts || {};
+    const hubPanel = ctx.hubPanel || "moderation";
+    const bid = state.selectedBatch?.id;
+    if (!bid) return;
+
+    await flushDirtyModerationBatch(bid, { forceUi: true, incremental: true }).catch(() => false);
+
+    if (hubPanel === "moderation" && isModMeritBatchLoaded(bid)) {
+      if (isSelectedGradeFilter(state.modGradeFilter)) state.modGradeFilter = "";
+      if (!opts.light && !opts.v2) {
+        await fetchAllBatchEntryMarksFlat(bid, { fullBatch: true, forceFresh: Boolean(opts.fresh) }).catch(() => []);
+      } else if (opts.v2) {
+        await fetchAllBatchEntryMarksFlat(bid, {
+          grade: state.modGradeFilter || effectiveMarksEntryGradeFilter(),
+          stream: state.modStreamFilter || effectiveMarksEntryStreamFilter(),
+          forceFresh: false,
+          fullBatch: false
+        }).catch(() => []);
+      }
+      await ensureNominalRollForMeritFilter(bid).catch(() => {});
+      await syncEntryMarksModerationPreview(bid).catch(() => false);
+      await syncLiveMeritViewsQuick(bid, { skipHostRepaint: true }).catch(() => false);
+    } else if (hubPanel === "moderation") {
+      hydrateModMeritGateFromSession();
+    }
+
+    if (["provisional", "final"].includes(hubPanel)) {
+      await loadMeritTabData({ ...ctx, tabId: hubPanel === "final" ? "final-merit-list" : "merit-list" });
+    }
+  }
+
+  async function loadVerificationTabData(ctx = {}) {
+    const opts = ctx.opts || {};
+    const bid = state.selectedBatch?.id;
+    if (!bid) return;
+    const data = await api(`${API}/verification${instQ(`batch_id=${bid}`, { fresh: Boolean(opts.fresh) })}`).catch(() => ({}));
+    state.verification = data.items || data.verification || [];
+  }
+
+  async function runTabDataLoader(tab, ctx = {}) {
+    const key = resolveTab(tab);
+    if (key === "_batch_fast") {
+      await loadBatches(false, { fast: true, skipMappings: true }).catch(() => {});
+      return true;
+    }
+    if (key === "_nominal_roll") {
+      const bid = Number(ctx.batchId || state.selectedBatch?.id || 0);
+      if (!bid) return false;
+      if (!isNominalRollCacheFresh(bid)) {
+        const data = await api(`${API}/nominal-roll${instQ(`batch_id=${bid}`)}`).catch(() => ({ items: [] }));
+        state.nominalRoll = data.items || [];
+        if ((state.nominalRoll || []).length) state._nominalRollFetchedAt = Date.now();
+      }
+      if (!(state.nominalRoll || []).length) {
+        await ensureNominalRollForBatch(bid, state.selectedBatch);
+      }
+      return true;
+    }
+    if (key === "_merit_preamble") {
+      ensureActiveBatchForTab("merit-list");
+      const batchId = state.selectedBatch?.id;
+      if (state._meritBatchId !== batchId) {
+        state.meritFilterStream = "All";
+        state.meritFilterSearch = "";
+        clearBatchScopedWorkflowState(batchId);
+      }
+      await ensureInstitutionRegisterCached().catch(() => []);
+      return true;
+    }
+    if (key === "_moderation_preamble") {
+      selectEligibleBatchForTab("moderation");
+      ensureActiveBatchForTab("merit-list");
+      return true;
+    }
+    const loaderMap = {
+      "exam-entry": loadExamEntryTabData,
+      "merit-list": loadMeritTabData,
+      "final-merit-list": loadMeritTabData,
+      "moderation": loadModerationTabData,
+      "verification": loadVerificationTabData
+    };
+    const fn = loaderMap[key];
+    if (!fn) return false;
+    await fn(ctx);
+    return true;
+  }
+
+  /**
+   * Phase 1 perf — tab-specific loader registry.
+   * refreshTabData() is the single entry point; heavy tabs skip merit/moderation sync
+   * until their loader runs (exam-entry defers; merit/moderation flush dirty batches).
+   */
+  const TAB_DATA_LOADERS = {
+    "exam-entry": "loadExamEntryTabData",
+    "merit-list": "loadMeritTabData",
+    "final-merit-list": "loadMeritTabData",
+    "moderation": "loadModerationTabData",
+    "verification": "loadVerificationTabData"
+  };
+
   async function refreshTabData(tab, opts = {}) {
     let key = resolveTab(tab);
     if (MOD_MERIT_HUB_ROUTE[key]) {
       state.modMeritPanel = MOD_MERIT_HUB_ROUTE[key];
       key = "moderation";
     }
+    if (isHeavyTabBlocked(key) || global.IMIS_MODULE_SUSPENSION?.isTabBlocked?.(key)) return;
     const hubPanel = state.modMeritPanel || "moderation";
+    const v2HeavyDone = Boolean(opts.v2HeavyDone);
     if (key === "exam-entry") void flushOfflineMarksQueue().catch(() => {});
     state._workflowLight = Boolean(opts.light);
     const cacheFirst = Boolean(opts.cacheFirst) || (isSlowNetwork() && !opts.fresh);
     if (cacheFirst) hydrateTabFromCache(key);
-    ensureDemoData();
+    if (!isEmergencyMarksMode()) ensureDemoData();
     ensureSsdInstitutionExamDemos(key);
-    if (key === "merit-list" || key === "final-merit-list" || key === "entry-trail"
+    if (key === "merit-list" || key === "final-merit-list" || key === "emergency-marks-entry" || key === "generate-zonal-script" || key === "entry-trail"
       || (key === "moderation" && ["provisional", "final", "learner-reports"].includes(hubPanel))) {
       if (!(state.batches || []).length) hydrateBatchesFromCache();
-      await loadBatches(false, { skipMappings: true, fast: true }).catch(() => {});
-    } else {
-      await loadBatches(false, { fast: true }).catch(() => {});
+      await loadBatches(key === "moderation", { skipMappings: true, fast: true, allStatus: key === "moderation" }).catch(() => {});
+    } else if (key === "exam-entry" && (global.IMIS_ME_WIZARD?.isActive?.() || joelMarksEntryNeedsWizard())) {
+      hydrateBatchesFromCache();
+      void fetchBatchesForWizard().catch(() => {});
+    } else if (["batch-number-database", "batch-status", "assessment-mapping"].includes(key)) {
+      if (!(state.batches || []).length) hydrateBatchesFromCache();
+      await loadBatches(key === "batch-number-database" ? Boolean(state.showArchivedBatches) : false, {
+        fast: key !== "batch-number-database",
+        skipMappings: key !== "assessment-mapping",
+        allStatus: key === "batch-status"
+      }).catch(() => {});
+    } else if (["exam-timetabling", "timetabling-database",
+      "exam-marking-authorization", "marking-auth-database", "exam-entry-authorization", "entry-auth-database",
+      "exam-registration", "session-setup-database", "exam-nominal-roll"].includes(key)) {
+      if (!(state.batches || []).length) hydrateBatchesFromCache();
+      await loadBatches(false, { fast: true, skipMappings: true }).catch(() => {});
+    } else if (EXAM_GENERATION_TABS.includes(key)) {
+      hydrateBatchesFromCache();
+      await loadBatches(false, { fast: true, skipMappings: true, allStatus: true }).catch(() => {});
+      const preferred = selectPreferredExamGenBatch(state.batches);
+      if (preferred) state.selectedBatch = preferred;
     }
-    if (["exam-entry", "moderation", "verification"].includes(key)) {
-      selectEligibleBatchForTab(key);
+    if (["exam-entry", "moderation", "verification", "emergency-marks-entry", "generate-zonal-script"].includes(key)) {
+      if (key === "emergency-marks-entry" || key === "generate-zonal-script") ensureEndTermBatchForEmergency();
+      selectEligibleBatchForTab(key === "emergency-marks-entry" || key === "generate-zonal-script" ? "exam-entry" : key);
+      if (key === "emergency-marks-entry" || key === "generate-zonal-script") ensureEndTermBatchForEmergency();
     }
     if (!state.selectedBatch?.id && isInstitutionWorkflow()) {
       syncMeritListToExamEntryBatch();
@@ -24947,7 +27275,7 @@
     if (["exam-timetabling", "timetabling-database", "exam-marking-authorization", "marking-auth-database"].includes(key)) {
       ensureActiveBatchForTab(key);
     }
-    if (key === "merit-list" || key === "final-merit-list"
+    if (key === "merit-list" || key === "final-merit-list" || key === "emergency-marks-entry" || key === "generate-zonal-script"
       || (key === "moderation" && ["provisional", "final"].includes(hubPanel))) {
       ensureActiveBatchForTab("merit-list");
       const batchId = state.selectedBatch?.id;
@@ -24986,7 +27314,8 @@
     if (["exam-nominal-roll", "exam-entry", "exam-learners-registration"].includes(key)) {
       const bid = state.selectedBatch?.id;
       const batch = state.selectedBatch;
-      if (bid) {
+      const wizardSetupOnly = key === "exam-entry" && (global.IMIS_ME_WIZARD?.isActive?.() || joelMarksEntryNeedsWizard());
+      if (bid && !wizardSetupOnly && !(v2HeavyDone && key === "exam-entry")) {
         if (state._nominalRollBatchId !== bid) {
           state.nominalRoll = [];
           state.marksEntry = [];
@@ -25016,14 +27345,16 @@
           }).catch(() => {});
         }
         if (key === "exam-entry") {
+          if (global.IMIS_ME_WIZARD?.isActive?.()) {
+            /* Wizard setup — nominal roll and marks load after Continue. */
+          } else {
           const laName = state.entryLA || "";
           await populateMarksEntryLearners(bid, laName, {
             skipMarksLoad: true,
             force: true
           }).catch(() => {});
           void queueMarksEntryMarksLoad(bid, laName, effectiveMarksEntryGradeFilter(), effectiveMarksEntryStreamFilter());
-          if (!joelOminoOpenMarksEntry()) {
-            await syncLiveMeritViewsQuick(bid, { skipHostRepaint: true }).catch(() => false);
+          /* Phase 1: defer merit/moderation sync until merit or moderation tab is opened */
           }
         }
       }
@@ -25033,7 +27364,7 @@
         state.nomDbGradeFilter ||
         state.selectedBatch?.grade ||
         "";
-      if (gradeForStreams && institutionId()) {
+      if (gradeForStreams && institutionId() && !(key === "exam-entry" && joelOminoOpenMarksEntry())) {
         await loadContext(gradeForStreams, { allowSync: false }).catch(() => {});
       }
     }
@@ -25056,6 +27387,7 @@
       }
     }
     if (key === "exam-generation") {
+      if (!state.selectedBatch?.id) state.selectedBatch = selectPreferredExamGenBatch(state.batches);
       if (!state.selectedBatch && state.batches[0]) state.selectedBatch = state.batches[0];
       const bid = state.selectedBatch?.id || state.batches[0]?.id;
       if (bid) {
@@ -25067,10 +27399,10 @@
           state.selectedBatch?.batch_json?.grade_memory?.learning_areas || []
         ).filter((la) => la.enabled !== false);
         state.generatedPapers = papersData.items?.length ? papersData.items : (state.generatedPapers || []);
-        if (!state.generatedPapers.length) ensureDemoData();
+        if (!state.generatedPapers.length && !isInstitutionWorkflow()) ensureDemoData();
       } else {
         state.mappedExams = [];
-        ensureDemoData();
+        if (!isInstitutionWorkflow()) ensureDemoData();
       }
     }
     if (!state._workflowLight && ["exam-entry", "moderation", "subject-analysis", "stream-analysis", "report-cards", "gradebook", "ranking"].includes(key)) {
@@ -25087,45 +27419,70 @@
           state.modGradeFilter = "";
           state.modStreamFilter = "";
           state._modBatchId = bid;
-          clearTabCache("moderation");
-          clearTabCache("merit-list");
-          state.moderation = [];
-          state.meritReportData = null;
-          state.meritList = null;
+          if (!isModMeritBatchLoaded(bid)) {
+            resetModMeritBatchGate();
+            clearBatchScopedWorkflowState(bid);
+          }
         }
         await Promise.all(tasks);
-        if (key === "moderation") {
-          await refreshModerationCacheNow(bid, { forceProcess: true, fresh: true, incremental: true });
-          void pushSavedMarksToModerationAndMerit(bid, { incremental: true, freshNominal: true, forceUi: true }).catch(() => false);
-        } else if (key !== "exam-entry") {
+        if (key === "moderation" && isModMeritBatchLoaded(bid)) {
+          await refreshModerationCacheNow(bid, { forceProcess: false, fresh: false, incremental: true, notify: false });
+        } else if (key !== "exam-entry" && key !== "moderation") {
           const data = await api(`${API}/moderation${instQ(`batch_id=${bid}&skip_auto_process=1`, { fresh: false })}`).catch(() => ({ items: [] }));
           state.moderation = normalizeModerationItems(data.items || []);
         }
       }
     }
-    if (key === "moderation") {
+    if (key === "moderation" && hubPanel !== "zonal-script" && isModMeritBatchLoaded(state.selectedBatch?.id) && !v2HeavyDone) {
       const bid = state.selectedBatch?.id;
       if (bid) {
+        await flushDirtyModerationBatch(bid, { forceUi: true }).catch(() => false);
         if (isSelectedGradeFilter(state.modGradeFilter)) state.modGradeFilter = "";
         if (isSelectedGradeFilter(state.meritFilterGrade)) state.meritFilterGrade = "All";
-        await fetchAllBatchEntryMarksFlat(bid).catch(() => []);
-        await ensureNominalRollForMeritFilter(bid).catch(() => {});
-        await syncEntryMarksModerationPreview(bid).catch(() => false);
-        await syncLiveMeritViewsQuick(bid).catch(() => false);
-        if (!(state.moderation || []).some((r) => (r.marks_json?.learners || []).length)) {
-          void refreshModerationCacheNow(bid, { forceProcess: false, fresh: false, notify: false }).catch(() => {});
+        if (!state._workflowLight) {
+          await fetchAllBatchEntryMarksFlat(bid, { fullBatch: true, forceFresh: Boolean(opts.fresh) }).catch(() => []);
+          await ensureNominalRollForMeritFilter(bid).catch(() => {});
+          await syncEntryMarksModerationPreview(bid).catch(() => false);
+          await syncLiveMeritViewsQuick(bid, { skipHostRepaint: true }).catch(() => false);
         }
       }
+    } else if (key === "moderation") {
+      hydrateModMeritGateFromSession();
     }
-    if (key === "merit-list" || (key === "moderation" && hubPanel === "provisional")) {
+    if ((key === "merit-list" || (key === "moderation" && hubPanel === "provisional")) && !v2HeavyDone) {
       syncMeritListToExamEntryBatch();
-      try {
-        await ensureMeritListData(state.selectedBatch?.id, opts);
-      } finally {
-        state._meritListLoadComplete = true;
+      const meritBid = state.selectedBatch?.id;
+      if (meritBid) await flushDirtyModerationBatch(meritBid, { forceUi: true }).catch(() => false);
+      if (isModMeritBatchLoaded(state.selectedBatch?.id)) {
+        try {
+          await ensureMeritListData(state.selectedBatch?.id, opts);
+        } finally {
+          state._meritListLoadComplete = true;
+        }
+      } else {
+        state._meritListLoadComplete = false;
       }
     }
-    if (key === "final-merit-list" || (key === "moderation" && hubPanel === "final")) {
+    if (key === "emergency-marks-entry") {
+      state._workflowLight = true;
+      stopHeavyExamBackgroundWork("emergency-tab");
+      ensureEndTermBatchForEmergency();
+      syncMeritListToExamEntryBatch();
+      const bid = state.selectedBatch?.id;
+      if (bid) {
+        await loadEmergencyMeritLight(bid, { fresh: Boolean(opts.fresh) });
+      } else {
+        state._meritListLoadComplete = false;
+      }
+    }
+    if (key === "generate-zonal-script") {
+      state._workflowLight = true;
+      stopHeavyExamBackgroundWork("zonal-tab");
+      ensureEndTermBatchForEmergency();
+      syncMeritListToExamEntryBatch();
+      await ensureZonalMeritReady({ fresh: Boolean(opts.fresh) }).catch(() => false);
+    }
+    if ((key === "final-merit-list" || (key === "moderation" && hubPanel === "final")) && !v2HeavyDone) {
       syncMeritListToExamEntryBatch();
       try {
         if (!(state.finalMeritList?.entries || []).length) {
@@ -25145,7 +27502,7 @@
       const bid = state.selectedBatch?.id;
       const params = new URLSearchParams();
       if (bid) params.set("batch_id", String(bid));
-      params.set("limit", "5000");
+      params.set("limit", "500");
       const q = state.entryTrailFilterQ || "";
       if (q) params.set("q", q);
       const data = await api(`${API}/marks/entry-trail${instQ(params.toString())}`).catch(() => ({ items: [], total: 0 }));
@@ -25190,7 +27547,7 @@
       state.resultDatabaseInstitutionName = data.institution_name || state.resultDatabaseInstitutionName || "";
     }
     if (key === "exam-database" && isInstitutionWorkflow()) {
-      await api(`${JOEL_API}/batches/seed${instQ()}`, { method: "POST", body: "{}" }).catch(() => {});
+      await apiOptional(`${JOEL_API}/batches/seed${instQ()}`, { method: "POST", body: "{}" });
       const exData = await api(`${JOEL_API}/batches${instQ()}`).catch(() => ({ batches: [] }));
       state.joelExamRecords = Array.isArray(exData.batches) ? exData.batches : [];
       await loadBatches(false).catch(() => {});
@@ -25218,7 +27575,8 @@
         state.ctRegStream = streams[0] || "All";
       }
     }
-    if (key === "learner-result-scripts" || (key === "moderation" && hubPanel === "learner-reports")) {
+    if (key === "learner-result-scripts" || (key === "moderation" && hubPanel === "learner-reports")
+      || (key === "emergency-marks-entry" && state.emergencyAssessmentReportOpen)) {
       await loadBatches(false).catch(() => {});
       if (isInstitutionWorkflow()) {
         const exData = await api(`${JOEL_API}/batches${instQ()}`).catch(() => ({ batches: [] }));
@@ -25249,19 +27607,13 @@
           await loadContext("Grade 1", { allowSync: false }).catch(() => {});
         }
         if (isInstitutionWorkflow()) {
-          const joelBatch = (state.joelExamRecords || []).find((x) => x.batch_number === b.batch_number);
-          const w = batchWorkflowFlags(b);
-          if (joelBatch && !joelBatch.results_available && !w.marksSaved && !w.marksCount) {
-            state.rsScriptPending = true;
-            state.rsScriptPendingMessage = `Examination data for batch ${b.batch_number} has not been uploaded or not yet verified in the system yet. Please upload marks, verify, or select a batch with published results.`;
-          } else {
-            state.rsScriptPending = false;
-            state.rsScriptPendingMessage = "";
-          }
+          state.rsScriptPending = !batchHasPublishedAssessmentResults(b);
+          state.rsScriptPendingMessage = state.rsScriptPending
+            ? `Examination data for batch ${b.batch_number} has not been uploaded or not yet verified in the system yet. Please upload marks, verify, or select a batch with published results.`
+            : "";
         }
-        const loadGrade = isSingleGradeBatch(b)
-          ? lockedBatchGrade(b)
-          : (state.rsScriptGrade || (state.rsScriptGrades?.length === 1 ? state.rsScriptGrades[0] : ""));
+        const loadGrade = defaultRsScriptGradeForBatch(b);
+        if (!state.rsScriptGrade && loadGrade) state.rsScriptGrade = loadGrade;
         if (!state.rsScriptPending && loadGrade) {
           try {
             const q = new URLSearchParams({ grade: loadGrade });
@@ -25374,10 +27726,19 @@
       const g = state.rsGradeFilter || state.rsDbGradeFilter || batchGrade(batch) || "";
       if (g && institutionId()) await loadContext(g, { allowSync: false }).catch(() => {});
     }
-    if (key === "exam-entry") {
+    if (key === "exam-entry" && !v2HeavyDone) {
+      const wizardSetup = global.IMIS_ME_WIZARD?.isActive?.() || joelMarksEntryNeedsWizard();
       state._marksEntryBootstrapping = true;
       try {
-        await syncMarksEntryAuthState({ retries: 3, waitMs: 2000 });
+        if (wizardSetup) {
+          hydrateBatchesFromCache();
+          void fetchBatchesForWizard().catch(() => {});
+          applyMarksEntryAuthFromGrants();
+          state.authCheck = { authorized: true, reason: "joel_wizard", message: "Complete Marks Entry Setup to continue." };
+          state._marksEntryAuthChecked = true;
+        } else {
+          await syncMarksEntryAuthState({ retries: 3, waitMs: 2000 });
+        }
         void flushOfflineMarksQueue().catch(() => {});
       } finally {
         state._marksEntryBootstrapping = false;
@@ -25504,7 +27865,8 @@
         const host = e.target.closest(".imis-exam-phase-module");
         if (!host || (host.dataset?.wfLastTab || "exam-entry") !== "exam-entry") return;
         state.meSearchFilter = e.target.value || "";
-        filterMarksEntryTableRows(host);
+        if (_meSearchDebounceTimer) clearTimeout(_meSearchDebounceTimer);
+        _meSearchDebounceTimer = setTimeout(() => filterMarksEntryTableRows(host), 300);
       }, true);
       document.addEventListener("keydown", (e) => {
         if (e.key !== "Enter" || !e.target.matches("[data-wf-entry-search]")) return;
@@ -25646,49 +28008,62 @@
     if (!global.__wfZonalExportBound) {
       global.__wfZonalExportBound = true;
       document.addEventListener("click", (e) => {
+        const zonalGen = e.target.closest?.("[data-wf-zonal-generate]");
+        const zonalRefresh = e.target.closest?.("[data-wf-zonal-refresh]");
         const zonalPrint = e.target.closest?.("[data-wf-zonal-print]");
         const zonalDl = e.target.closest?.("[data-wf-zonal-download]");
-        if (!zonalPrint && !zonalDl) return;
-        if (!isJoelOminoInstitution()) return;
+        const zonalExcel = e.target.closest?.("[data-wf-zonal-excel]");
+        const zonalEditToggle = e.target.closest?.("[data-wf-zonal-edit-toggle]");
+        const zonalSaveAll = e.target.closest?.("[data-wf-zonal-save-all]");
+        const zonalSaveRow = e.target.closest?.("[data-wf-zonal-edit-save]");
+        if (!zonalGen && !zonalRefresh && !zonalPrint && !zonalDl && !zonalExcel && !zonalEditToggle && !zonalSaveAll && !zonalSaveRow) return;
+        if (!isJoelOminoInstitution() && !isEmergencyMarksMode()) return;
         const host = e.target.closest?.(".imis-exam-phase-module");
-        if (!host || (host.dataset?.wfLastTab || "exam-entry") !== "moderation") return;
+        const tab = host?.dataset?.wfLastTab || "";
+        if (!host || !["moderation", "generate-zonal-script"].includes(tab)) return;
         e.preventDefault();
         e.stopPropagation();
-        void (async () => {
-          const MR = global.IMIS_MERIT_REPORT;
-          if (!MR?.buildZonalAssessmentScriptHtml) return notify("Zonal script export unavailable.", "error");
-          const batch = state.selectedBatch;
-          if (!batch?.id) return notify("Select the active batch first.", "warn");
-          const grade = host.querySelector("[data-wf-mod-grade]")?.value || state.modGradeFilter || "Grade 9";
-          if (!/^grade\s*9$/i.test(String(grade))) return notify("Zonal script is for Grade 9 only.", "warn");
-          try {
-            let data = await resolveProvisionalMeritExportDataAsync();
-            if (!data?.fullMeritByGrade?.length) {
-              await pushSavedMarksToModerationAndMerit(batch.id, { incremental: true, freshNominal: true }).catch(() => false);
-              await ensureMeritListData(batch.id, { fresh: true, background: true }).catch(() => null);
-              data = await resolveProvisionalMeritExportDataAsync();
-            }
-            if (!data) return notify("Load merit marks first, then retry.", "warn");
-            const scoped = MR.filterByGradeStream ? MR.filterByGradeStream(data, "Grade 9", "All") : data;
-            const html = MR.buildZonalAssessmentScriptHtml(scoped, { batch, institution: state.ctx });
-            if (zonalPrint) {
-              MR.printHtmlDocument?.(html, "Joel Omino Zonal Assessment Script — Grade 9") || window.open("", "_blank")?.document.write(html);
-              notify("Zonal assessment script sent to print.", "success");
-            } else {
-              await MR.downloadHtmlAsPdf?.(html, "joel-omino-zonal-assessment-grade9.pdf", { landscape: true })
-                || notify("PDF download started.", "success");
-            }
-          } catch (err) {
-            notify(err.message || "Zonal script export failed.", "error");
-          }
-        })();
+        if (zonalRefresh) {
+          void (async () => {
+            notify("Refreshing zonal data…", "info");
+            const ok = await ensureZonalMeritReady({ fresh: true });
+            if (!ok) return notify(state.meritReportPendingMessage || "Could not load merit data.", "warn");
+            host.innerHTML = render(tab);
+            host.dataset.wfEvents = "";
+            await wire(host, tab, { skipDataLoad: true });
+            void runZonalScriptExport("preview", host);
+          })();
+          return;
+        }
+        if (zonalEditToggle) {
+          void (async () => {
+            if (!state._zonalEditRows?.length) await hydrateZonalEditRows(host);
+            if (!state._zonalEditRows?.length) return notify("Generate preview first, then Edit.", "warn");
+            state.zonalScriptEditActive = !state.zonalScriptEditActive;
+            host.innerHTML = render(tab);
+            await wire(host, tab, { skipDataLoad: true });
+          })();
+          return;
+        }
+        if (zonalSaveAll) {
+          void saveZonalEditAll(host);
+          return;
+        }
+        if (zonalSaveRow) {
+          void saveZonalEditRow(host, zonalSaveRow.getAttribute("data-wf-zonal-edit-save"));
+          return;
+        }
+        const mode = zonalGen ? "preview" : zonalPrint ? "print" : zonalExcel ? "excel" : "download";
+        void runZonalScriptExport(mode, host);
       }, true);
     }
     if (!global.__wfMeritExportBound) {
       global.__wfMeritExportBound = true;
       document.addEventListener("click", (e) => {
-        const meritPrint = e.target.closest?.("[data-wf-merit-print]");
-        const meritDl = e.target.closest?.("[data-wf-merit-download]");
+        const meritPrint = e.target.closest?.("[data-wf-merit-print]")
+          || e.target.closest?.("[data-wf-emergency-print]");
+        const meritDl = e.target.closest?.("[data-wf-merit-download]")
+          || e.target.closest?.("[data-wf-emergency-download]");
         const miniPrint = e.target.closest?.("[data-wf-mini-merit-print]");
         const miniDl = e.target.closest?.("[data-wf-mini-merit-download]");
         if (!meritPrint && !meritDl && !miniPrint && !miniDl) return;
@@ -25733,20 +28108,33 @@
     }
     if (!global.__wfMeritEditBound) {
       global.__wfMeritEditBound = true;
+      document.addEventListener("change", (e) => {
+        if (e.target.matches?.("[data-wf-merit-select-all]")) {
+          const table = e.target.closest("table");
+          table?.querySelectorAll("[data-wf-merit-select]").forEach((cb) => {
+            cb.checked = e.target.checked;
+          });
+        }
+      });
       document.addEventListener("click", (e) => {
-        const editToggle = e.target.closest?.("[data-wf-merit-edit-toggle]");
+        const editToggle = e.target.closest?.("[data-wf-merit-edit-toggle]")
+          || e.target.closest?.("[data-wf-emergency-edit-toggle]");
         const saveBtn = e.target.closest?.("[data-wf-merit-edit-save]");
         const deleteBtn = e.target.closest?.("[data-wf-merit-edit-delete]");
         const addBtn = e.target.closest?.("[data-wf-merit-add-learner]");
-        const saveAllBtn = e.target.closest?.("[data-wf-merit-edit-save-all]");
+        const newLearnerBtn = e.target.closest?.("[data-wf-merit-new-learner-save]");
+        const saveAllBtn = e.target.closest?.("[data-wf-merit-edit-save-all]")
+          || e.target.closest?.("[data-wf-emergency-save-all]");
+        const deleteSelectedBtn = e.target.closest?.("[data-wf-emergency-delete-selected]");
         const individualBtn = e.target.closest?.("[data-wf-merit-individual]");
-        if (!editToggle && !saveBtn && !deleteBtn && !addBtn && !saveAllBtn && !individualBtn) return;
+        if (!editToggle && !saveBtn && !deleteBtn && !addBtn && !newLearnerBtn && !saveAllBtn && !deleteSelectedBtn && !individualBtn) return;
         const host = e.target.closest?.(".imis-exam-phase-module");
         if (!host) return;
         e.preventDefault();
         e.stopPropagation();
         if (editToggle) {
-          const kind = editToggle.getAttribute("data-wf-merit-edit-kind") || "provisional";
+          const kind = editToggle.getAttribute("data-wf-merit-edit-kind")
+            || (editToggle.hasAttribute("data-wf-emergency-edit-toggle") ? "emergency" : "provisional");
           toggleMeritEditMode(kind, host);
           return;
         }
@@ -25754,13 +28142,23 @@
           if (saveAllBtn.disabled) return;
           const kind = saveAllBtn.getAttribute("data-wf-merit-edit-kind")
             || saveAllBtn.closest("[data-wf-merit-edit-kind]")?.getAttribute("data-wf-merit-edit-kind")
+            || (saveAllBtn.hasAttribute("data-wf-emergency-save-all") ? "emergency" : null)
+            || (state.emergencyMeritEditActive ? "emergency" : null)
             || (state.miniMeritEditActive ? "mini" : "provisional");
           void saveMeritEditAll(host, kind);
+          return;
+        }
+        if (deleteSelectedBtn) {
+          if (deleteSelectedBtn.disabled) return;
+          const kind = deleteSelectedBtn.getAttribute("data-wf-merit-edit-kind") || "emergency";
+          const selected = getSelectedMeritEditLearnerIds(host);
+          void excludeMeritLearnersFromList(host, selected, kind);
           return;
         }
         if (deleteBtn) {
           const learnerId = deleteBtn.getAttribute("data-wf-merit-edit-delete");
           const kind = deleteBtn.closest("[data-wf-merit-edit-kind]")?.getAttribute("data-wf-merit-edit-kind")
+            || (state.emergencyMeritEditActive ? "emergency" : null)
             || (state.miniMeritEditActive ? "mini" : "provisional");
           void excludeMeritLearnerFromList(host, learnerId, kind);
           return;
@@ -25768,6 +28166,7 @@
         if (saveBtn) {
           const learnerId = saveBtn.getAttribute("data-wf-merit-edit-save");
           const kind = saveBtn.closest("[data-wf-merit-edit-kind]")?.getAttribute("data-wf-merit-edit-kind")
+            || (state.emergencyMeritEditActive ? "emergency" : null)
             || (state.miniMeritEditActive ? "mini" : "provisional");
           void saveMeritEditRow(host, learnerId, kind);
           return;
@@ -25777,6 +28176,13 @@
           const kind = addBtn.closest("[data-wf-merit-add-kind]")?.getAttribute("data-wf-merit-add-kind")
             || (state.miniMeritEditActive ? "mini" : "provisional");
           void includeMeritLearnerInList(host, learnerId, kind);
+          return;
+        }
+        if (newLearnerBtn) {
+          const kind = newLearnerBtn.closest("[data-wf-merit-edit-kind]")?.getAttribute("data-wf-merit-edit-kind")
+            || (state.emergencyMeritEditActive ? "emergency" : null)
+            || (state.miniMeritEditActive ? "mini" : "provisional");
+          void saveMeritNewLearner(host, kind || "emergency");
           return;
         }
         if (individualBtn) {
@@ -25977,20 +28383,9 @@
     }
     if (!global.__wfMeWindowWatchBound) {
       global.__wfMeWindowWatchBound = true;
-      if (state._meWindowWatch) clearInterval(state._meWindowWatch);
+      bindExamPollVisibility();
       state._meWindowWasClosed = isGlobalMarksEntryWindowClosed();
-      state._meWindowWatch = setInterval(() => {
-        const host = document.querySelector(".imis-exam-phase-module[data-wf-last-tab='exam-entry']");
-        if (!host) return;
-        const nowClosed = isGlobalMarksEntryWindowClosed();
-        if (nowClosed === state._meWindowWasClosed) return;
-        state._meWindowWasClosed = nowClosed;
-        if (nowClosed && !isMarksEntryLeadershipBypass()) {
-          repaintMarksEntryPartial(host, "exam-entry", { forceFull: true }).catch(() => {});
-        } else if (!nowClosed) {
-          repaintMarksEntryPartial(host, "exam-entry", { refreshLa: true }).catch(() => {});
-        }
-      }, 15000);
+      startExamEntryWindowPollIfActive();
     }
     if (!global.__wfLoadMarksBound) {
       global.__wfLoadMarksBound = true;
@@ -26168,7 +28563,7 @@
             }
           });
         } else {
-          notify("Opening Assessment Mapping for edit.", "info");
+          notify("Opening Exam Batch Generation for edit.", "info");
         }
         return;
       }
@@ -26816,6 +29211,23 @@
     }
   }
 
+  function ensureWorkflowTabShell(host, key) {
+    if (!host) return false;
+    const hubPanel = state.modMeritPanel || "moderation";
+    const hasShell = host.querySelector(".ex-wf-tab-shell, [data-wf-me-wizard], .ex-wf-marks-sheet, [data-wf-me-auth-gate], [data-wf-mod-merit-gate], .ex-wf-mod-sheet-wrap, [data-wf-mod-process]");
+    if (hasShell) return false;
+    if (key === "moderation" && isJoelOminoInstitution() && state.selectedBatch?.id) {
+      if (activeModerationRecordReal(state.selectedBatch.id)) setModMeritBatchLoaded(state.selectedBatch.id);
+      else if (/ET-SEL-001/i.test(String(state.selectedBatch.batch_number || ""))) setModMeritBatchLoaded(state.selectedBatch.id);
+    }
+    host.innerHTML = render(key);
+    host.dataset.wfEvents = "";
+    if (key === "exam-entry" && joelOminoOpenMarksEntry() && global.IMIS_ME_WIZARD?.wireWizard) {
+      void global.IMIS_ME_WIZARD.wireWizard(host, (opts) => asyncSafeRepaint(host, "exam-entry", opts || {}));
+    }
+    return true;
+  }
+
   async function wire(root, tab, wireOpts = {}) {
     if (!root) return;
     const tabLoadOpts = resolveWireLoadOpts(wireOpts);
@@ -26825,9 +29237,22 @@
       key = "moderation";
       tab = "moderation";
     } else if (key === "moderation" && !wireOpts.keepMeritPanel) {
-      state.modMeritPanel = wireOpts.modMeritPanel || "moderation";
+      state.modMeritPanel = wireOpts.modMeritPanel || "provisional";
     }
-    const hubPanel = state.modMeritPanel || "moderation";
+    const hubPanel = state.modMeritPanel || "provisional";
+    const host = root.closest(".imis-exam-phase-module") || root;
+    if (key === "moderation" && hubPanel === "moderation") {
+      host.innerHTML = render("moderation");
+      host.dataset.wfEvents = "1";
+      host.dataset.wfDataLoaded = "1";
+      return;
+    }
+    if (isHeavyTabBlocked(key) || global.IMIS_MODULE_SUSPENSION?.isTabBlocked?.(key)) {
+      const msg = global.IMIS_MODULE_SUSPENSION?.moduleBlockedMessage?.(key, { examTab: key })
+        || "This module is temporarily suspended.";
+      host.innerHTML = shell("Module suspended", `<div class="ex-wf-section"><p class="small-note">${esc(msg)}</p></div>`);
+      return;
+    }
     if (key === "exam-entry") {
       tabLoadOpts.cacheFirst = true;
       if (!tabLoadOpts.fresh) tabLoadOpts.light = true;
@@ -26836,15 +29261,33 @@
       tabLoadOpts.cacheFirst = true;
     }
     bindGlobalWorkflowDelegation();
+    resetExamWorkflowHttpCircuit();
+    if (["exam-entry", "moderation", "merit-list", "final-merit-list", "verification"].includes(key)) {
+      void refreshMarksEntrySuspensionStatus().catch(() => {});
+    }
     if (typeof global.IMIS_EXAM_WORKFLOW?.mountExamSessionMarquee === "function") {
       global.IMIS_EXAM_WORKFLOW.mountExamSessionMarquee();
     }
-    ensureDemoData();
-    const host = root.closest(".imis-exam-phase-module") || root;
+    if (!isEmergencyMarksMode()) ensureDemoData();
+    if (key === "exam-entry" || key === "moderation") ensureWorkflowTabShell(host, key);
+    if (key === "emergency-marks-entry" || key === "generate-zonal-script") {
+      stopHeavyExamBackgroundWork("emergency-tab-open");
+    }
 
     if (!state._batchWarmTriggered && (institutionId() || isSuperDeveloper())) {
       state._batchWarmTriggered = true;
-      /* Batch list loads when user opens an exam tab — not on dashboard login (avoids server overload). */
+      const warmInst = institutionId();
+      if (state._batchWarmInst && warmInst && state._batchWarmInst !== warmInst) {
+        state.batches = [];
+        state.selectedBatch = null;
+        clearBatchesCacheStorage();
+      }
+      state._batchWarmInst = warmInst;
+      if (["batch-number-database", "batch-status", "exam-entry", "assessment-mapping"].includes(key)
+        || EXAM_GENERATION_TABS.includes(key)) {
+        hydrateBatchesFromCache();
+        void warmCache({ background: true, skipMappings: true });
+      }
     }
 
     if (["exam-entry-authorization", "exam-marking-authorization", "exam-timetabling", "exam-ai-auto-timetable", "room-seating"].includes(key)) {
@@ -26868,6 +29311,7 @@
       host.dataset.wfDataLoaded = "";
       host.dataset.wfLastTab = key;
       state._learnerAutoLoadKey = null;
+      if (key !== "generate-zonal-script") state._zonalAutoPreviewTriggered = false;
     }
 
     if (["merit-list", "final-merit-list"].includes(resolveTab(tab)) || (key === "moderation" && ["provisional", "final"].includes(hubPanel))) {
@@ -26878,6 +29322,7 @@
     }
     if (wireOpts.skipDataLoad) {
       host.dataset.wfDataLoaded = "1";
+      if (key === "exam-entry" || key === "moderation") ensureWorkflowTabShell(host, key);
       if (key === "merit-list" || (key === "moderation" && ["provisional", "final"].includes(hubPanel))) {
         void finishMeritPanelSkipLoad(host, key, hubPanel, wireOpts);
       }
@@ -26895,9 +29340,15 @@
           }
         }
         if (key === "moderation" && hubPanel === "moderation" && tabLoadOpts.cacheFirst) {
-          hydrateTabFromCache("moderation");
-          selectEligibleBatchForTab("moderation");
-          host.innerHTML = render("moderation");
+          hydrateModMeritGateFromSession();
+          if (!isModMeritBatchLoaded(state.selectedBatch?.id)) {
+            selectEligibleBatchForTab("moderation");
+            host.innerHTML = render("moderation");
+          } else {
+            hydrateTabFromCache("moderation");
+            selectEligibleBatchForTab("moderation");
+            host.innerHTML = render("moderation");
+          }
         }
         if (key === "merit-list" || (key === "moderation" && hubPanel === "provisional")) {
           hydrateTabFromCache("merit-list");
@@ -26919,18 +29370,41 @@
           hydrateTabFromCache("final-merit-list");
           host.innerHTML = render(key === "moderation" ? "moderation" : key);
         }
-        await refreshTabData(key, tabLoadOpts);
+        const useV2Heavy = global.IMIS_EXAM_V2 && global.IMIS_EXAM_V2_ROUTER?.isHeavyTab?.(key);
+        const v2HasLoader = Boolean(global.IMIS_EXAM_V2_ROUTER?.LOADERS?.[key]);
+        if (useV2Heavy) {
+          await global.IMIS_EXAM_V2_ROUTER.routeToTab(key, {
+            opts: tabLoadOpts,
+            hubPanel,
+            host,
+            refreshLegacy: (t, o) => refreshTabData(t, { ...o, v2HeavyDone: true })
+          });
+          if (v2HasLoader) {
+            await refreshTabData(key, { ...tabLoadOpts, v2HeavyDone: true });
+          }
+        } else {
+          await refreshTabData(key, tabLoadOpts);
+        }
         if (!(state.batches || []).length && isInstitutionWorkflow()) {
           host.dataset.wfDataLoaded = "";
           await loadBatches(false).catch(() => {});
-          await refreshTabData(key, tabLoadOpts);
+          if (useV2Heavy && v2HasLoader) {
+            await refreshTabData(key, { ...tabLoadOpts, v2HeavyDone: true });
+          } else if (!useV2Heavy) {
+            await refreshTabData(key, tabLoadOpts);
+          }
           host.dataset.wfDataLoaded = "1";
         }
         ensureDemoData();
         if (key === "exam-entry") {
+          if (!(host.querySelector(".ex-wf-tab-shell, [data-wf-me-wizard], .ex-wf-marks-sheet"))) {
+            host.innerHTML = render("exam-entry");
+          }
           const bid = state.selectedBatch?.id;
           if (bid) {
-            if (joelOminoOpenMarksEntry() && resolveMarksEntryLearners().length) {
+            if (global.IMIS_ME_WIZARD?.isActive?.() || joelMarksEntryNeedsWizard()) {
+              /* Defer learner grid until wizard Continue. */
+            } else if (joelOminoOpenMarksEntry() && resolveMarksEntryLearners().length) {
               await repaintMarksEntryPartial(host, key, { refreshLa: true, paintToken: state._meTbodyPaintToken }).catch(() => {});
               void queueMarksEntryMarksLoad(bid, state.entryLA || "", effectiveMarksEntryGradeFilter(), effectiveMarksEntryStreamFilter());
             } else {
@@ -26950,12 +29424,22 @@
       if (key === "exam-entry") {
         if (shouldShowMarksEntryAuthGate()) startMarksEntryAuthPoll(host);
         else stopMarksEntryAuthPoll();
+        const needsShell = !host.querySelector(".ex-wf-tab-shell, [data-wf-me-wizard], .ex-wf-marks-sheet, [data-wf-me-auth-gate]");
+        if (needsShell) {
+          host.innerHTML = render("exam-entry");
+          host.dataset.wfEvents = "";
+        }
       } else {
         stopMarksEntryAuthPoll();
         await repaintTab(host, key);
       }
       if (key === "exam-entry" && !isMarksEntryAdmin() && !hasCurrentBatchEntryAuthorization()) {
         void refreshMarksEntryMobile(host).catch(() => {});
+      }
+    } else if (key === "exam-entry" || key === "moderation") {
+      ensureWorkflowTabShell(host, key);
+      if (key === "exam-entry") {
+        void fastRefreshMarksEntryLearners(host, root, key).catch(() => {});
       }
     }
 
@@ -27038,27 +29522,111 @@
     if (key === "moderation") {
       root.querySelectorAll("[data-wf-mod-merit-panel]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const panel = btn.getAttribute("data-wf-mod-merit-panel");
-          if (!panel) return;
-          if (panel === (state.modMeritPanel || hubPanel)) {
-            notify(`Already viewing ${modMeritPanelLabel(panel)}.`, "info");
-            return;
-          }
-          state.modMeritPanel = panel;
-          if (panel === "provisional" && (state.meritList?.entries || []).length) {
-            applyMeritListPreview(state.meritList, {
-              force: true,
-              source: state.meritReportData?.source || "marks_sync"
-            });
-            state._meritListLoadComplete = true;
-          } else if (panel === "provisional") {
-            state._meritListLoadComplete = false;
-          }
-          notify(`Opening ${modMeritPanelLabel(panel)}…`, "info");
-          host.innerHTML = render("moderation");
-          host.dataset.wfEvents = "";
-          void wire(host, "moderation", { skipDataLoad: true, keepMeritPanel: true, modMeritPanel: panel });
+          void (async () => {
+            const panel = btn.getAttribute("data-wf-mod-merit-panel");
+            if (!panel) return;
+            if (panel === (state.modMeritPanel || "moderation")) {
+              notify(`Already viewing ${modMeritPanelLabel(panel)}.`, "info");
+              return;
+            }
+            if (["provisional", "final", "moderation"].includes(panel) && !isModMeritBatchLoaded(state.selectedBatch?.id)) {
+              state.modMeritPanel = panel;
+              notify("Select a batch and click Load & Process Batch first.", "warn");
+              host.dataset.wfEvents = "";
+              host.innerHTML = render("moderation");
+              await wire(host, "moderation", { skipDataLoad: true, keepMeritPanel: true, modMeritPanel: panel });
+              return;
+            }
+            state.modMeritPanel = panel;
+            if (panel === "provisional" && (state.meritList?.entries || []).length) {
+              applyMeritListPreview(state.meritList, {
+                force: true,
+                source: state.meritReportData?.source || "marks_sync"
+              });
+              state._meritListLoadComplete = true;
+              host.dataset.wfEvents = "";
+              host.innerHTML = render("moderation");
+              await wire(host, "moderation", { skipDataLoad: true, keepMeritPanel: true, modMeritPanel: panel });
+              return;
+            }
+            if (panel === "zonal-script") {
+              state.modMeritPanel = panel;
+              ensureJoelEndTermBatchForZonal();
+              host.dataset.wfDataLoaded = "1";
+              host.dataset.wfEvents = "";
+              host.innerHTML = render("moderation");
+              await wire(host, "moderation", { skipDataLoad: true, keepMeritPanel: true, modMeritPanel: panel });
+              void runZonalScriptExport("preview", host);
+              return;
+            }
+            notify(`Opening ${modMeritPanelLabel(panel)}…`, "info");
+            host.dataset.wfDataLoaded = "";
+            host.dataset.wfEvents = "";
+            host.innerHTML = `<p class="small-note ex-wf-loading-note">Loading ${esc(modMeritPanelLabel(panel))}…</p>`;
+            try {
+              if (isModMeritBatchLoaded(state.selectedBatch?.id)) {
+                await refreshTabData("moderation", { fresh: panel === "provisional", light: panel === "provisional" });
+              }
+            } catch (loadErr) {
+              console.warn("[IMIS] mod merit panel load:", loadErr?.message || loadErr);
+            }
+            host.innerHTML = render("moderation");
+            await wire(host, "moderation", moderationHubWireOpts({ modMeritPanel: panel }));
+          })();
         });
+      });
+      root.querySelector("[data-wf-mod-merit-load-process]")?.addEventListener("click", async () => {
+        const sel = root.querySelector("[data-wf-batch=mod-gate]") || root.querySelector("[data-wf-batch=mod]");
+        const bid = Number(sel?.value || state.selectedBatch?.id || 0);
+        if (!bid) return notify("Select a batch first.", "error");
+        if (!canProcessExamWorkflow()) return notify("Only Principal/HOI, Deputy Principal/HOI, or Super System Developer can load and process.", "error");
+        const btn = root.querySelector("[data-wf-mod-merit-load-process]");
+        if (btn) btn.disabled = true;
+        notify("Loading marks for selected batch…", "info");
+        try {
+          await loadModMeritHubBatch(bid, { fullProcess: true, incremental: true });
+          notify(`Batch loaded — ${state.selectedBatch?.batch_number || bid}. Use Grade and Stream filters above; full sync continues in background.`, "success");
+          host.dataset.wfEvents = "";
+          host.innerHTML = render("moderation");
+          await wire(host, "moderation", { skipDataLoad: true, keepMeritPanel: true });
+        } catch (e) {
+          notify(e.message || "Could not load batch.", "error");
+        } finally {
+          if (btn) btn.disabled = false;
+        }
+      });
+      root.querySelector("[data-wf-batch=mod-gate]")?.addEventListener("change", (e) => {
+        const id = Number(e.target.value || 0);
+        const batch = (state.batches || []).find((b) => Number(b.id) === id);
+        if (batch) state.selectedBatch = batch;
+        resetModMeritBatchGate();
+      });
+      root.querySelector("[data-wf-batch=mod]")?.addEventListener("change", (e) => {
+        const id = Number(e.target.value || 0);
+        if (!id) return;
+        const batch = (state.batches || []).find((b) => Number(b.id) === id);
+        if (batch) state.selectedBatch = batch;
+        if (id !== Number(state._modMeritBatchLoadedId)) {
+          resetModMeritBatchGate();
+          clearBatchScopedWorkflowState(id);
+          notify("Batch changed — click Load & Process to load marks for this batch only.", "info");
+          host.dataset.wfEvents = "";
+          host.innerHTML = render("moderation");
+          void wire(host, "moderation", { skipDataLoad: true, keepMeritPanel: true });
+        }
+      });
+      root.querySelector("[data-wf-batch=zonal]")?.addEventListener("change", (e) => {
+        const id = Number(e.target.value || 0);
+        if (!id) return;
+        const batch = (state.batches || []).find((b) => Number(b.id) === id);
+        if (!batch) return;
+        state.selectedBatch = batch;
+        state._zonalScriptPreviewHtml = "";
+        clearBatchScopedWorkflowState(id);
+        notify(`Zonal batch set to ${batch.batch_number}. Click Generate Preview.`, "info");
+        host.dataset.wfEvents = "";
+        host.innerHTML = render("moderation");
+        void wire(host, "moderation", { skipDataLoad: true, keepMeritPanel: true });
       });
     }
 
@@ -27183,33 +29751,22 @@
         sessionOther: root.querySelector("[data-wf-manual-session-other]")?.value || "",
         grade: e.target.value
       };
-      if (isSelectedGradesMode(e.target.value)) {
-        const grades = resolveGrades(state.ctx || {});
-        for (const g of grades) {
-          // eslint-disable-next-line no-await-in-loop
-          await loadContext(g, { allowSync: false }).catch(() => {});
-        }
-      } else {
-        await loadContext(e.target.value, { allowSync: false }).catch(() => {});
-      }
       if (key === "assessment-mapping") {
-        const host = root.closest(".imis-exam-phase-module") || root;
-        await repaintTab(host, key);
+        await tryAutoLoadBatchGeneration(root, key);
       }
     });
 
-    root.querySelector("[data-wf-manual-session-other]")?.addEventListener("input", async (e) => {
+    root.querySelector("[data-wf-manual-session-other]")?.addEventListener("input", async () => {
       state.manualBatchFilters = {
         ...(state.manualBatchFilters || {}),
         year: root.querySelector("[data-wf-manual-year]")?.value,
         term: root.querySelector("[data-wf-manual-term]")?.value,
         session: root.querySelector("[data-wf-manual-session]")?.value,
-        sessionOther: e.target.value || "",
+        sessionOther: root.querySelector("[data-wf-manual-session-other]")?.value || "",
         grade: root.querySelector("[data-wf-manual-grade]")?.value || ""
       };
       if (key === "assessment-mapping") {
-        const host = root.closest(".imis-exam-phase-module") || root;
-        await repaintTab(host, key);
+        await tryAutoLoadBatchGeneration(root, key);
       }
     });
 
@@ -27225,6 +29782,10 @@
     if (root.querySelector("[data-wf-manual-selected-panel]")) {
       collectManualBatchSelections(root);
       updateManualBatchSelectionStatus(root, ensureManualBatchState(), state.ctx || {});
+    }
+
+    if (key === "assessment-mapping") {
+      void tryAutoLoadBatchGeneration(root, key);
     }
 
     root.querySelector("[data-wf-manual-generate]")?.addEventListener("click", async () => {
@@ -29238,7 +31799,7 @@
         notify(`Loaded batch ${code}.`, "success");
         return;
       }
-      notify("Batch not found — generate from Assessment Mapping first.", "error");
+      notify("Batch not found — generate from Batch Generation first.", "error");
     });
 
     root.querySelector("[data-wf-gen-refresh]")?.addEventListener("click", async () => {
@@ -29652,9 +32213,9 @@
       }));
       root.querySelector("[data-wf-merit-search]")?.addEventListener("input", () => {
         state.meritFilterSearch = root.querySelector("[data-wf-merit-search]")?.value?.trim() || "";
-        if (state.meritListEditActive || state.miniMeritEditActive) {
+        if (state.meritListEditActive || state.miniMeritEditActive || state.emergencyMeritEditActive) {
           const host = root.closest(".imis-exam-phase-module") || root;
-          const kind = state.miniMeritEditActive ? "mini" : "provisional";
+          const kind = state.emergencyMeritEditActive ? "emergency" : (state.miniMeritEditActive ? "mini" : "provisional");
           repaintMeritEditInPlace(host, kind);
           return;
         }
@@ -29674,6 +32235,144 @@
           if (!/too many api requests|429/i.test(String(err?.message || err))) notify(err.message, "error");
         });
       });
+    }
+
+    if (key === "emergency-marks-entry") {
+      const reloadEmergencyPreview = () => {
+        state.meritFilterSearch = root.querySelector("[data-wf-emergency-search]")?.value?.trim() || "";
+        state.meritFilterGrade = root.querySelector("[data-wf-emergency-grade]")?.value || state.meritFilterGrade || "All";
+        state.meritFilterStream = root.querySelector("[data-wf-emergency-stream]")?.value || "All";
+        repaintEmergencyMeritFrame(root.closest(".imis-exam-phase-module") || root);
+      };
+      root.querySelector("[data-wf-emergency-refresh]")?.addEventListener("click", () => {
+        void (async () => {
+          ensureEndTermBatchForEmergency();
+          const bid = state.selectedBatch?.id;
+          if (!bid) return notify("No active batch to refresh.", "warn");
+          notify("Refreshing merit data…", "info");
+          await loadEmergencyMeritLight(bid, { fresh: true });
+          const hostEl = root.closest(".imis-exam-phase-module") || root;
+          hostEl.innerHTML = render("emergency-marks-entry");
+          hostEl.dataset.wfEvents = "";
+          await wire(hostEl, "emergency-marks-entry", { skipDataLoad: true });
+        })().catch((e) => notify(e?.message || "Refresh failed.", "error"));
+      });
+      root.querySelector("[data-wf-emergency-grade]")?.addEventListener("change", () => {
+        state.meritFilterStream = "All";
+        if (state.emergencyMeritEditActive) state.emergencyMeritEditActive = false;
+        reloadEmergencyPreview();
+      });
+      root.querySelector("[data-wf-emergency-stream]")?.addEventListener("change", reloadEmergencyPreview);
+      root.querySelector("[data-wf-emergency-search]")?.addEventListener("input", () => {
+        state.meritFilterSearch = root.querySelector("[data-wf-emergency-search]")?.value?.trim() || "";
+        if (state._emergencySearchDebounce) clearTimeout(state._emergencySearchDebounce);
+        state._emergencySearchDebounce = setTimeout(() => {
+          state._emergencySearchDebounce = null;
+          reloadEmergencyPreview();
+        }, 220);
+      });
+      root.querySelector("[data-wf-emergency-edit-toggle]")?.addEventListener("click", () => {
+        toggleMeritEditMode("emergency", root);
+      });
+      root.querySelector("[data-wf-emergency-save-all]")?.addEventListener("click", () => {
+        void saveMeritEditAll(root, "emergency");
+      });
+      root.querySelector("[data-wf-emergency-print]")?.addEventListener("click", () => {
+        const batchId = state.selectedBatch?.id;
+        if (!batchId) return notify("No active batch to print.", "warn");
+        const data = resolveMeritReportData();
+        void runMeritExportAction("print", data, state.selectedBatch, { kind: "provisional", emptyMessage: "No merit data to print." });
+      });
+      root.querySelector("[data-wf-emergency-download]")?.addEventListener("click", () => {
+        const batchId = state.selectedBatch?.id;
+        if (!batchId) return notify("No active batch to download.", "warn");
+        const data = resolveMeritReportData();
+        void runMeritExportAction("download", data, state.selectedBatch, { kind: "provisional", emptyMessage: "No merit data to download." });
+      });
+      root.querySelector("[data-wf-emergency-assessment-report]")?.addEventListener("click", () => {
+        void (async () => {
+          const hostEl = root.closest(".imis-exam-phase-module") || root;
+          if (state.emergencyAssessmentReportOpen) {
+            state.emergencyAssessmentReportOpen = false;
+            hostEl.innerHTML = render("emergency-marks-entry");
+            hostEl.dataset.wfEvents = "";
+            await wire(hostEl, "emergency-marks-entry", { skipDataLoad: true });
+            return;
+          }
+          if (!state.selectedBatch?.id) return notify("No active batch.", "warn");
+          notify("Opening Learners Assessment Report…", "info");
+          try {
+            await prepareEmergencyAssessmentReport();
+            state.emergencyAssessmentReportOpen = true;
+            hostEl.innerHTML = render("emergency-marks-entry");
+            hostEl.dataset.wfEvents = "";
+            await wire(hostEl, "emergency-marks-entry", { skipDataLoad: true });
+            const firstLearner = (state.rsScriptLearners || [])[0];
+            if (firstLearner?.id && !state.rsScriptPending) {
+              notify("Generating assessment report…", "info");
+              try {
+                await processRsScriptForLearner(firstLearner.id, state.rsScriptBatch || state.selectedBatch);
+                hostEl.innerHTML = render("emergency-marks-entry");
+                hostEl.dataset.wfEvents = "";
+                await wire(hostEl, "emergency-marks-entry", { skipDataLoad: true });
+                notify(`Assessment report ready — ${firstLearner.full_name || firstLearner.learner_name || "learner"}.`, "success");
+              } catch (procErr) {
+                notify(procErr.message || "Could not auto-generate report. Select a learner and press Process.", "warn");
+              }
+            }
+            setTimeout(() => {
+              hostEl.querySelector("[data-wf-assessment-report-panel]")?.scrollIntoView({ behavior: "smooth", block: "start" });
+            }, 120);
+          } catch (e) {
+            notify(e.message || "Could not open Learners Assessment Report.", "error");
+          }
+        })();
+      });
+    }
+
+    if (key === "module-suspension") {
+      const msHost = root.querySelector("[data-wf-module-suspension-host]") || root;
+      global.IMIS_MODULE_SUSPENSION?.renderAdminPanel?.(msHost);
+    }
+
+    if (key === "generate-zonal-script") {
+      const zonalHost = root.closest(".imis-exam-phase-module") || root;
+      const reloadZonalFilters = () => {
+        state._zonalGradeFilter = root.querySelector("[data-wf-zonal-grade]")?.value || state._zonalGradeFilter || "Grade 9";
+        state._zonalStreamFilter = root.querySelector("[data-wf-zonal-stream]")?.value || "All";
+        state._zonalEditRows = [];
+        state._zonalScriptPreviewHtml = "";
+        state._zonalLaAnalysisHtml = "";
+        if (state.zonalScriptEditActive) state.zonalScriptEditActive = false;
+        zonalHost.innerHTML = render("generate-zonal-script");
+        void wire(zonalHost, "generate-zonal-script", { skipDataLoad: true });
+      };
+      root.querySelector("[data-wf-zonal-grade]")?.addEventListener("change", reloadZonalFilters);
+      root.querySelector("[data-wf-zonal-stream]")?.addEventListener("change", reloadZonalFilters);
+      root.querySelector('[data-wf-batch="zonal"]')?.addEventListener("change", (e) => {
+        const bid = Number(e.target.value || 0);
+        const picked = (state.batches || []).find((b) => Number(b.id) === bid);
+        if (picked) {
+          state.selectedBatch = picked;
+          pinExamEntryActiveBatch(picked);
+        }
+        void (async () => {
+          await ensureZonalMeritReady({ fresh: true });
+          zonalHost.innerHTML = render("generate-zonal-script");
+          zonalHost.dataset.wfEvents = "";
+          await wire(zonalHost, "generate-zonal-script", { skipDataLoad: true });
+        })();
+      });
+      void refreshZonalLaAnalysisPanel(zonalHost);
+      if (!wireOpts.skipDataLoad && !state._zonalScriptPreviewHtml && (state.meritList?.entries || []).length) {
+        void runZonalScriptExport("preview", zonalHost);
+      } else if (!wireOpts.skipDataLoad && !state._zonalAutoPreviewTriggered) {
+        state._zonalAutoPreviewTriggered = true;
+        void (async () => {
+          const ok = await ensureZonalMeritReady({ fresh: false }).catch(() => false);
+          if (ok) void runZonalScriptExport("preview", zonalHost);
+        })();
+      }
     }
 
     if (key === "entry-trail") {
@@ -29836,7 +32535,8 @@
       });
     }
 
-    if (key === "learner-result-scripts" || (key === "moderation" && hubPanel === "learner-reports")) {
+    if (key === "learner-result-scripts" || (key === "moderation" && hubPanel === "learner-reports")
+      || (key === "emergency-marks-entry" && state.emergencyAssessmentReportOpen)) {
       const loadRsLearners = async (grade, stream) => {
         if (!grade) return;
         const q = new URLSearchParams({ grade });
@@ -29867,23 +32567,27 @@
             : ["Grade 1", "Grade 2", "Grade 3", "Grade 4", "Grade 5", "Grade 6", "Grade 7", "Grade 8", "Grade 9"];
         }
         const joel = (state.joelExamRecords || []).find((x) => x.batch_number === b.batch_number);
-        const w = batchWorkflowFlags(b);
-        if (joel && !joel.results_available && !w.marksSaved && !w.marksCount) {
-          state.rsScriptPending = true;
-          state.rsScriptPendingMessage = `Examination data for batch ${b.batch_number} has not been uploaded or not yet verified in the system yet. Please upload marks, verify, or select a batch with published results.`;
-        } else {
-          state.rsScriptPending = false;
-          state.rsScriptPendingMessage = "";
-        }
+        state.rsScriptPending = !batchHasPublishedAssessmentResults(b);
+        state.rsScriptPendingMessage = state.rsScriptPending
+          ? `Examination data for batch ${b.batch_number} has not been uploaded or not yet verified in the system yet. Please upload marks, verify, or select a batch with published results.`
+          : "";
         if (isSingleGradeBatch(b) && !state.rsScriptPending) {
           try {
             await loadRsLearners(lockedBatchGrade(b), "All");
           } catch (_) { /* optional */ }
+        } else if (!state.rsScriptPending) {
+          const grade = defaultRsScriptGradeForBatch(b);
+          if (grade) {
+            state.rsScriptGrade = grade;
+            try {
+              await loadRsLearners(grade, state.rsScriptStream || "All");
+            } catch (_) { /* optional */ }
+          }
         }
       };
       root.querySelector("[data-rs-script-batch]")?.addEventListener("change", async (e) => {
         await applyRsBatch(e.target.value);
-        safeRepaint(root, key);
+        hubSafeRepaint(root, key);
       });
       root.querySelectorAll("[data-rs-learner-id]").forEach((el) => {
         el.addEventListener("change", () => {
@@ -29897,7 +32601,7 @@
         if (!grade) return;
         try {
           await loadRsLearners(grade, e.target.value || "All");
-          safeRepaint(root, key);
+          hubSafeRepaint(root, key);
         } catch (err) { notify(err.message, "error"); }
       });
       root.querySelector("[data-rs-script-load-learners]")?.addEventListener("click", async () => {
@@ -29906,7 +32610,7 @@
         if (!grade) return notify("Select grade.", "warn");
         try {
           await loadRsLearners(grade, stream);
-          safeRepaint(root, key);
+          hubSafeRepaint(root, key);
           notify(`Loaded ${state.rsScriptLearners.length} learner(s).`, "success");
         } catch (e) { notify(e.message, "error"); }
       });
@@ -29917,25 +32621,14 @@
         const batch = state.rsScriptBatch || state.selectedBatch;
         if (!learnerId) return notify("Select one learner.", "warn");
         if (!batch?.batch_number && !batch?.id) return notify("Select a batch first.", "warn");
-        const bj = batch?.batch_json || {};
-        const joelSpec = (state.joelExamRecords || []).find((x) => x.batch_number === batch?.batch_number);
-        const examType = joelSpec?.exam_type || bj.exam_type || batch?.exam_session || "End Term";
-        const term = joelSpec?.term || batch?.term || "Term 1";
-        const academicYear = joelSpec?.academic_year || batch?.academic_year || "2026/2027";
         if (btn) btn.disabled = true;
         notify("Generating assessment report…", "info");
         try {
-          const q = new URLSearchParams({ exam_type: examType, term, academic_year: academicYear });
-          if (batch?.batch_number) q.set("batch_number", batch.batch_number);
-          const data = await api(`${API}/exam-script/${encodeURIComponent(learnerId)}${instQ(q.toString())}`);
-          state.rsScriptReport = { ...(data.script || {}), batch_number: batch?.batch_number, learner_id: learnerId };
-          state.rsScriptSelectedLearnerId = learnerId;
-          state.rsScriptPending = false;
-          state.rsScriptPendingMessage = "";
-          await safeRepaint(root, key);
+          await processRsScriptForLearner(learnerId, batch);
+          await hubSafeRepaint(root, key);
           notify("Assessment report generated.", "success");
           setTimeout(() => {
-            document.querySelector("#ex-wf-assessment-report-out")?.scrollIntoView({ behavior: "smooth", block: "start" });
+            document.querySelector("#ex-wf-assessment-report-out, #ex-wf-emergency-assessment-report-out")?.scrollIntoView({ behavior: "smooth", block: "start" });
           }, 120);
         } catch (e) {
           notify(e.message || "Could not generate assessment report.", "error");
@@ -29952,11 +32645,7 @@
         const btn = root.querySelector("[data-rs-script-bulk-print]");
         if (btn) btn.disabled = true;
         notify(`Bulk printing ${learners.length} assessment report(s)…`, "info");
-        const bj = batch?.batch_json || {};
-        const joelSpec = (state.joelExamRecords || []).find((x) => x.batch_number === batch?.batch_number);
-        const examType = joelSpec?.exam_type || bj.exam_type || batch?.exam_session || "End Term";
-        const term = joelSpec?.term || batch?.term || "Term 1";
-        const academicYear = joelSpec?.academic_year || batch?.academic_year || "2026/2027";
+        const { examType, term, academicYear } = resolveRsScriptExamMeta(batch);
         let ok = 0;
         try {
           for (const learner of learners) {
@@ -29964,7 +32653,7 @@
             if (batch?.batch_number) q.set("batch_number", batch.batch_number);
             const data = await api(`${API}/exam-script/${encodeURIComponent(learner.id)}${instQ(q.toString())}`);
             const script = { ...(data.script || {}), batch_number: batch?.batch_number, learner_id: learner.id };
-            if (global.IMIS_EXAM_SCRIPT.openPrint(script, "institution")) ok += 1;
+            if (await global.IMIS_EXAM_SCRIPT.openPrint(script, "institution")) ok += 1;
             await new Promise((r) => setTimeout(r, 400));
           }
           notify(`Opened ${ok} assessment report print job(s).`, "success");
@@ -29974,7 +32663,8 @@
           if (btn) btn.disabled = false;
         }
       });
-      root.querySelector("#ex-wf-assessment-report-out")?.addEventListener("click", (e) => {
+      root.querySelectorAll("#ex-wf-assessment-report-out, #ex-wf-emergency-assessment-report-out").forEach((reportOut) => {
+        reportOut.addEventListener("click", (e) => {
         const printBtn = e.target.closest("[data-scr-print]");
         const dlBtn = e.target.closest("[data-scr-download]");
         if (!printBtn && !dlBtn) return;
@@ -29985,9 +32675,9 @@
         }
         if (printBtn) {
           const copy = printBtn.getAttribute("data-scr-print");
-          if (global.IMIS_EXAM_SCRIPT.openPrint(state.rsScriptReport, copy)) {
-            notify(`Print dialog opened (${global.IMIS_EXAM_SCRIPT.copyLabelFor(copy)}).`, "success");
-          }
+          void global.IMIS_EXAM_SCRIPT.openPrint(state.rsScriptReport, copy).then((ok) => {
+            if (ok) notify(`Print dialog opened (${global.IMIS_EXAM_SCRIPT.copyLabelFor(copy)}).`, "success");
+          });
           return;
         }
         if (dlBtn) {
@@ -29999,6 +32689,7 @@
             .catch((err) => notify(err.message || "PDF download failed.", "error"));
         }
       });
+      });
       root.querySelector("[data-rs-script-grade]")?.addEventListener("change", async (e) => {
         state.rsScriptGrade = e.target.value || "";
         state.rsScriptLearners = [];
@@ -30007,7 +32698,7 @@
         try {
           if (state.rsScriptGrade) await loadRsLearners(state.rsScriptGrade, state.rsScriptStream || "All");
         } catch (_) { /* optional */ }
-        safeRepaint(root, key);
+        hubSafeRepaint(root, key);
       });
     }
 
@@ -30231,9 +32922,16 @@
     }
 
     if (key === "exam-entry") {
-      if (!host.querySelector("tr[data-wf-learner-row]")) {
+      if (host.querySelector("[data-wf-me-wizard]") && global.IMIS_ME_WIZARD?.wireWizard) {
+        void global.IMIS_ME_WIZARD.wireWizard(host, (opts) => asyncSafeRepaint(host, "exam-entry", opts || {}));
+      } else if (!host.querySelector("tr[data-wf-learner-row]")) {
         wireMarksEntryRows(host, key);
       }
+      host.querySelector("[data-wf-me-wizard-reset]")?.addEventListener("click", () => {
+        global.IMIS_ME_WIZARD?.resetWizard?.(state);
+        safeRepaint(host, "exam-entry");
+      });
+      wireOfflineMarksSyncPanel(host);
     }
     if (key === "merit-list" || (key === "moderation" && hubPanel === "provisional")) {
       startMeritListAutoRefresh(root, key);
@@ -30253,20 +32951,50 @@
   global.printHtmlViaIframe = printHtmlViaIframe;
   function ensureWorkflowAssetRev() {
     try {
-      // Fixed key — do not tie to ?v= cache-bust param or REV changes skip reload when v= changes.
       const storageKey = "imis_exam_wf_rev";
+      const script = document.querySelector('script[src*="imis-exam-workflow-pipeline.js"]');
+      const urlRev = (script?.getAttribute("src") || "").match(/[?&]v=([^&]+)/)?.[1] || REV;
       const prev = sessionStorage.getItem(storageKey);
-      if (prev && prev !== REV) {
-        sessionStorage.setItem(storageKey, REV);
+      if (prev && prev !== urlRev) {
+        sessionStorage.setItem(storageKey, urlRev);
         global.location.reload();
         return;
       }
-      sessionStorage.setItem(storageKey, REV);
+      sessionStorage.setItem(storageKey, urlRev);
     } catch (_) { /* optional */ }
   }
   ensureWorkflowAssetRev();
 
+  function getWizardStreamsForGrade(grade, batch) {
+    const streams = marksEntryStreamOptions(batch || state.selectedBatch, state.nominalRoll || state.marksEntry || []);
+    if (streams.length) return ["All", ...streams.filter((s) => s && !/^all$/i.test(s))];
+    return ["All", "Orange", "Violet", "Yellow", "Blue", "Red", "Green"];
+  }
+
+  function resetTenantExamWorkflowState() {
+    state.batches = [];
+    state.selectedBatch = null;
+    state.mappings = [];
+    state.nominalRoll = [];
+    state.marksEntry = [];
+    state.allMarks = [];
+    state._nominalRollBatchId = null;
+    state._batchWarmTriggered = false;
+    state._batchWarmInst = null;
+    clearBatchesCacheStorage();
+  }
+
+  if (typeof global.addEventListener === "function") {
+    global.addEventListener("imis-ssd-institution-changed", () => resetTenantExamWorkflowState());
+  }
+
   global.IMIS_EXAM_WORKFLOW = {
+    TAB_DATA_LOADERS,
+    runTabDataLoader,
+    applyMeritListPreview,
+    invalidateExamMarksScopeCache,
+    markModerationDirty,
+    flushDirtyModerationBatch,
     REV,
     TABS,
     RENDERERS,
@@ -30282,9 +33010,13 @@
     canDeleteExamRecords,
     warmCache,
     prefetch: warmCache,
+    resetTenantExamWorkflowState,
+    clearBatchesCacheStorage,
+    filterBatchesForCurrentTenant,
     auditRepairMeritListFromEntry,
     runFullLearnerMarksExport,
     disposeMarksEntryBackgroundWork,
+    stopHeavyExamBackgroundWork,
     getState: () => state,
     instQ,
     api,
@@ -30293,9 +33025,31 @@
       if (!root) return 0;
       return fastRefreshMarksEntryLearners(root, root, "exam-entry");
     },
+    preloadMarksEntryForWizard: async (batchId, laName) => {
+      const bid = Number(batchId || state.selectedBatch?.id || 0);
+      if (!bid) return false;
+      const gradeFilter = effectiveMarksEntryGradeFilter();
+      const streamFilter = effectiveMarksEntryStreamFilter();
+      await populateMarksEntryLearners(bid, laName || state.entryLA || "", { force: true, skipMarksLoad: true, light: true }).catch(() => false);
+      await queueMarksEntryMarksLoad(bid, laName || state.entryLA || "", gradeFilter, streamFilter, { sync: true, force: true });
+      return true;
+    },
+    entryActiveBatchesOnly,
+    hydrateBatchesFromCache,
+    fetchBatchesForWizard,
+    resolvePreferredMarksEntryBatch,
+    syncLiveMeritViewsQuick,
     joelCompositeEntryConfig,
     effectiveMarksEntryGradeFilter,
-    resolveMarksEntryGradeForLas
+    resolveMarksEntryGradeForLas,
+    resolveMarksEntryLearningAreasList,
+    resolveWizardLearningAreasList,
+    getWizardStreamsForGrade,
+    refreshTabData,
+    dedupeJoelMigrationBatches,
+    selectPreferredExamGenBatch,
+    EXAM_GENERATION_TABS,
+    gradesInSelectedBatch
   };
   global.IMIS_EXAM_WF = global.IMIS_EXAM_WORKFLOW;
 })(typeof window !== "undefined" ? window : globalThis);

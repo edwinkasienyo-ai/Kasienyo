@@ -62,9 +62,19 @@ const { createExamTenantGate } = require("../src/middleware/examTenantGate");
 const marksEntrySuspension = require("../src/services/marksEntrySuspensionService");
 const multer = require("multer");
 const ocrMarksSvc = require("../src/services/ocr/ocrMarksUploadService");
+const paths = require("../config/paths");
+
+paths.ensureEnterpriseLayout();
+const ocrUploadTempDir = path.join(paths.resolveStorageRoot(), "temp", "ocr-uploads");
+if (!fs.existsSync(ocrUploadTempDir)) {
+  fs.mkdirSync(ocrUploadTempDir, { recursive: true });
+}
 
 const ocrUpload = multer({
-  storage: multer.memoryStorage(),
+  storage: multer.diskStorage({
+    destination: (_, __, cb) => cb(null, ocrUploadTempDir),
+    filename: (_, file, cb) => cb(null, `${Date.now()}-${String(file.originalname || "upload").replace(/[^a-zA-Z0-9._-]/g, "_")}`)
+  }),
   limits: { fileSize: 15 * 1024 * 1024 }
 });
 
@@ -95,6 +105,7 @@ function marksTrailMetaFromReq(req) {
     userAgent: req.headers["user-agent"] || "",
     userId: req.user?.id,
     userName: req.user?.full_name || req.user?.name,
+    userEmail: req.user?.email || req.user?.user_email || "",
     userRole: req.user?.role,
     user: req.user,
     idempotencyKey: cleanValue(body.idempotency_key || body.idempotencyKey || req.headers["x-idempotency-key"] || "")
@@ -393,6 +404,24 @@ function mountExamWorkflowPipelineRoutes(app, deps = {}) {
         await auditLog(req.user, "EXAM_LEGACY_BATCH_REGISTER", "exam_batch_numbers", result.id || 0, result);
       }
       res.status(201).json({ ...result, rev: REV });
+    })
+  );
+
+  app.post(
+    `${base}/batches/ensure-sel`,
+    ...guard,
+    asyncHandler(async (req, res) => {
+      if (!requireRole(req, res, "view")) return;
+      await ensureExamPhaseTables(query);
+      const institutionId = await requireInstitutionScope(deps, req, res);
+      if (!institutionId) return;
+      const { ensureSelBatch } = require("../scripts/ensure-sel-batch-and-timetable");
+      const batchId = await ensureSelBatch();
+      const row = await wfSvc.getBatch(query, institutionId, batchId).catch(() => null);
+      if (row && String(row.status || "") !== "active") {
+        await wfSvc.activateBatch(query, institutionId, batchId, req.user?.id).catch(() => null);
+      }
+      res.json({ batch_id: batchId, batch_number: "26-27-02-ET-SEL-001", rev: REV });
     })
   );
 
@@ -1597,6 +1626,20 @@ function mountExamWorkflowPipelineRoutes(app, deps = {}) {
   );
 
   app.post(
+    `${base}/moderation/amend/bulk`,
+    ...guard,
+    asyncHandler(async (req, res) => {
+      if (!requireRole(req, res, "view")) return;
+      await ensureExamPhaseTables(query);
+      const institutionId = await resolveInstitution(deps, req);
+      const result = await wfSvc.bulkAmendModerationMarks(query, institutionId, req.body, req.user?.id, req.user?.role);
+      if (rejectServiceError(res, result)) return;
+      if (auditLog) await auditLog(req.user, "EXAM_WF_MODERATION_AMEND_BULK", "exam_marks_records", result.batch_id, result);
+      res.json({ ...result, rev: REV });
+    })
+  );
+
+  app.post(
     `${base}/secure-delete/request-otp`,
     ...guard,
     asyncHandler(async (req, res) => {
@@ -1683,6 +1726,27 @@ function mountExamWorkflowPipelineRoutes(app, deps = {}) {
       const institutionId = await resolveInstitution(deps, req);
       const result = await wfSvc.verifyBatch(query, institutionId, Number(req.params.batchId), req.user?.id);
       res.json({ ...result, rev: REV });
+    })
+  );
+
+  app.get(
+    `${base}/merit/:batchId/snapshot`,
+    ...guard,
+    asyncHandler(async (req, res) => {
+      if (!requireRole(req, res, "view")) return;
+      await ensureExamPhaseTables(query);
+      const institutionId = await resolveInstitution(deps, req);
+      const batchId = Number(req.params.batchId || 0);
+      if (!batchId) return res.status(400).json({ error: "batch_id required.", rev: REV });
+      const fresh = req.query.fresh === "1" || req.query.fresh === "true";
+      const includeReport = req.query.report === "1" || req.query.report === "true";
+      const snapshot = await wfSvc.buildMeritSnapshot(query, institutionId, batchId, req.user?.id, {
+        fresh,
+        includeReport,
+        allowGenerate: req.query.generate === "1"
+      });
+      if (rejectServiceError(res, snapshot)) return;
+      res.json({ ...snapshot, rev: REV });
     })
   );
 
@@ -2109,6 +2173,16 @@ function mountExamWorkflowPipelineRoutes(app, deps = {}) {
     })
   );
 
+  app.get(
+    `${base}/ocr/provider-info`,
+    ...guard,
+    asyncHandler(async (req, res) => {
+      if (!requireRole(req, res, "view")) return;
+      const { getOcrProviderInfo } = require("../src/services/ocr/cloudOcrProvider");
+      res.json({ ...getOcrProviderInfo(), rev: REV });
+    })
+  );
+
   app.post(
     `${base}/ocr/upload`,
     ...guard,
@@ -2120,7 +2194,12 @@ function mountExamWorkflowPipelineRoutes(app, deps = {}) {
       if (!institutionId) return;
       if (await rejectMarksEntrySuspended(req, res, query, institutionId)) return;
       if (!req.file) return res.status(400).json({ error: "file is required (PDF, JPG, PNG, DOCX, or XLSX).", rev: REV });
-      const result = await ocrMarksSvc.buildOcrUploadPreview(query, institutionId, req.file, req.body);
+      let result;
+      try {
+        result = await ocrMarksSvc.buildOcrUploadPreview(query, institutionId, req.file, req.body);
+      } finally {
+        if (req.file?.path) fs.unlink(req.file.path, () => {});
+      }
       if (result.error) return res.status(result.status || 400).json({ error: result.error, rev: REV, ...result });
       if (auditLog) {
         await auditLog(req.user, "EXAM_WF_OCR_UPLOAD_PREVIEW", "exam_marks_records", result.batchId, {

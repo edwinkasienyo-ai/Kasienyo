@@ -61,17 +61,63 @@
   }
 
   function wireOutputBar(host, prefix, title, getQuery = () => "") {
+    const downloadReport = async (format, filename) => {
+      const path = `${API}/reports/${format}?${getQuery()}`;
+      try {
+        if (typeof downloadWithAuth === "function") {
+          await downloadWithAuth(path, filename);
+          return;
+        }
+        if (typeof request === "function") {
+          const blob = await fetch(path, {
+            credentials: "same-origin",
+            headers: {
+              Authorization: `Bearer ${localStorage.getItem("token") || localStorage.getItem("imis_token") || ""}`,
+              Accept: format === "pdf" ? "application/pdf" : "text/csv"
+            }
+          }).then(async (res) => {
+            if (!res.ok) {
+              const err = await res.json().catch(() => ({}));
+              throw new Error(err.error || `Export failed (${res.status})`);
+            }
+            return res.blob();
+          });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = filename;
+          a.click();
+          URL.revokeObjectURL(url);
+          return;
+        }
+        window.open(path, "_blank");
+      } catch (err) {
+        alert(err.message || "Export failed.");
+      }
+    };
     host.querySelector(`#${prefix}Print`)?.addEventListener("click", () => window.print());
     host.querySelector(`#${prefix}View`)?.addEventListener("click", () => {
       const text = host.querySelector(".imis-lam-table-wrap")?.innerText || title;
       alert(String(text).slice(0, 4000) || "No data.");
     });
     host.querySelector(`#${prefix}Csv`)?.addEventListener("click", () => {
-      window.open(`${API}/reports/csv?${getQuery()}`, "_blank");
+      void downloadReport("csv", `${title.replace(/\s+/g, "-").toLowerCase()}.csv`);
     });
     host.querySelector(`#${prefix}Pdf`)?.addEventListener("click", () => {
-      window.open(`${API}/reports/pdf?${getQuery()}`, "_blank");
+      void downloadReport("pdf", `${title.replace(/\s+/g, "-").toLowerCase()}.pdf`);
     });
+  }
+
+  function classTeacherPortalScope() {
+    const ctx = global.portalContext || {};
+    const role = String(ctx.role || ctx.user_role || "").toUpperCase().replace(/\s+/g, "_");
+    if (role !== "CLASS_TEACHER") return null;
+    const grade = String(ctx.assigned_grade || "").trim();
+    if (!grade) return null;
+    return {
+      grade,
+      stream: String(ctx.assigned_stream || "").trim()
+    };
   }
 
   function tableHtml(columns, rows, rowFn) {
@@ -158,11 +204,13 @@
   }
 
   async function renderDailyRegister(host) {
+    const ctScope = classTeacherPortalScope();
     host.innerHTML = readableWrap(`
       ${panelHeader("Daily Register", "No, Photo, LSIN, Admission, Name, Gender, Grade, Stream, Status, Time In/Out, Method, Remarks.")}
+      ${ctScope ? `<p class="small-note">Class teacher scope: <strong>${esc(ctScope.grade)}</strong>${ctScope.stream ? ` · Stream <strong>${esc(ctScope.stream)}</strong>` : ""}</p>` : ""}
       <div class="imis-lam-filters">
         <label>Date <input type="date" id="lamDrDate" value="${todayIso()}" /></label>
-        <label>Grade <select id="lamDrGrade"><option value="">All</option>${["Grade 1","Grade 2","Grade 3","Grade 4","Grade 5","Grade 6","Grade 7","Grade 8"].map((g) => `<option value="${g}">${g}</option>`).join("")}</select></label>
+        <label>Grade <select id="lamDrGrade"><option value="">All</option>${["Grade 1","Grade 2","Grade 3","Grade 4","Grade 5","Grade 6","Grade 7","Grade 8","Grade 9"].map((g) => `<option value="${g}">${g}</option>`).join("")}</select></label>
         <label>Stream <select id="lamDrStream"><option value="">All</option><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
         <button type="button" class="ax-btn ax-btn--process ax-btn--sm" id="lamDrRefresh"><i class="fa-solid fa-rotate"></i> Refresh</button>
       </div>
@@ -185,6 +233,30 @@
       <div id="lamDrTable"><p class="small-note">Loading register…</p></div>`);
 
     const form = host.querySelector("#lamClockForm");
+    const gradeEl = host.querySelector("#lamDrGrade");
+    const streamEl = host.querySelector("#lamDrStream");
+    if (ctScope && gradeEl) {
+      gradeEl.value = ctScope.grade;
+      gradeEl.disabled = true;
+      if (ctScope.stream && streamEl) {
+        streamEl.value = ctScope.stream;
+        streamEl.disabled = true;
+      }
+    }
+    const roleKey = String(global.portalContext?.role || global.portalContext?.user_role || "")
+      .toUpperCase()
+      .replace(/\s+/g, "_");
+    const adminRoles = new Set([
+      "SYSTEM_DEVELOPER",
+      "ADMIN",
+      "HEAD_OF_INSTITUTION",
+      "DEPUTY_HEAD_OF_INSTITUTION",
+      "ICT_MANAGER",
+      "SYSTEM_ADMINISTRATOR"
+    ]);
+    const canMarkRegister = adminRoles.has(roleKey) || roleKey === "CLASS_TEACHER";
+    if (!canMarkRegister && form) form.style.display = "none";
+
     async function load() {
       const date = host.querySelector("#lamDrDate")?.value || todayIso();
       const grade = host.querySelector("#lamDrGrade")?.value || "";

@@ -398,6 +398,12 @@ async function ensureReg(institutionId, batchId, learner) {
     [institutionId, batchId, learner.id]
   ).catch(() => []);
   if (existing[0]?.id) return Number(existing[0].id);
+  const bySession = await query(
+    `SELECT id FROM exam_candidate_registrations
+     WHERE institution_id=? AND learner_id=? AND session_id=1 LIMIT 1`,
+    [institutionId, learner.id]
+  ).catch(() => []);
+  if (bySession[0]?.id) return Number(bySession[0].id);
   const res = await query(
     `INSERT INTO exam_candidate_registrations
      (institution_id, batch_id, learner_id, learner_name, admission_number, grade, stream, status, session_id)
@@ -673,7 +679,7 @@ async function main() {
     remaining_gap_learners: gapCount
   };
 
-  const outPath = path.join(__dirname, "data", `reconcile-audit-${BATCH_NO}.json`);
+  const outPath = path.join(__dirname, "data", `reconcile-audit-${String(BATCH_NO).replace(/[^\w.-]+/g, "_")}.json`);
   if (!DRY_RUN) fs.writeFileSync(outPath, JSON.stringify(audit, null, 2));
 
   console.log("\n=== RECONCILE SUMMARY ===");

@@ -1,5 +1,6 @@
 const MOE_DASHBOARD = {
   panel: null,
+  refreshTimer: null,
   pickerIds: {
     instSelect: 'moe-inst-select',
     instFilter: 'moe-inst-filter',
@@ -19,7 +20,27 @@ const MOE_DASHBOARD = {
     this.bindEvents();
     IMIS_V2.bindSections(this.panel);
     IMIS_V2.startClock('portal-clock');
+    this.startRefresh();
     await this.loadAll();
+  },
+
+  startRefresh() {
+    if (this.refreshTimer) clearInterval(this.refreshTimer);
+    this.refreshTimer = setInterval(() => {
+      if (document.getElementById('panel-moe')?.style.display === 'none') return;
+      void this.loadAll(true);
+    }, 20000);
+  },
+
+  staticSection(id, icon, title, colour) {
+    return `
+      <div class="imis-v2-section-header imis-v2-section-header--static" style="border-left-color:${colour};cursor:default;">
+        <div class="imis-v2-section-header__left">
+          <i class="fa ${icon}" style="color:${colour};" aria-hidden="true"></i>
+          <span>${title.toUpperCase()}</span>
+        </div>
+      </div>
+      <div id="section-body-${id}" class="imis-v2-section-body">`;
   },
 
   render() {
@@ -40,75 +61,148 @@ const MOE_DASHBOARD = {
       })}
       <div class="imis-dash-body">
         ${IMIS_NATIONAL_FILTERS.renderPickerBar('moe', this.pickerIds)}
-        <div id="moe-inst-detail" class="imis-card imis-v2-card" style="display:none;background:${card};margin-bottom:10px;">
-          <div class="imis-card-title" style="color:${accent};">
-            <i class="fa fa-school"></i> Institution Overview
+        <div class="imis-v2-kpi-row-8 imis-v2-kpi-row-compact">
+          ${V.kpiCard({ id: 'moe-total-learners', label: 'Total Learners', icon: 'fa-users', border: V.BORDER.gold, bg: card, module: 'admission' })}
+          ${V.kpiCard({ id: 'moe-disability-learners', label: 'Learners with Disabilities', shortLabel: 'Disability Learners', icon: 'fa-wheelchair', border: V.BORDER.purple, bg: card, module: 'admission' })}
+          ${V.kpiCard({ id: 'moe-male', label: 'Male Learners', shortLabel: 'Male Learners', icon: 'fa-mars', border: V.BORDER.blue, bg: card })}
+          ${V.kpiCard({ id: 'moe-female', label: 'Female Learners', shortLabel: 'Female Learners', icon: 'fa-venus', border: V.BORDER.pink, bg: card })}
+          ${V.kpiCard({ id: 'moe-enroll-term', label: 'Enrollment This Term', shortLabel: 'Enroll This Term', icon: 'fa-user-plus', border: V.BORDER.teal, bg: card, module: 'admissions-hub' })}
+          ${V.kpiCard({ id: 'moe-enroll-yoy', label: 'Enrollment vs Last Year', shortLabel: 'Enroll vs Last Yr', icon: 'fa-chart-line', border: V.BORDER.green, bg: card })}
+          ${V.kpiCard({ id: 'moe-enroll-trend', label: 'Enrollment Trend', shortLabel: 'Enroll Trend', icon: 'fa-arrow-trend-up', border: V.BORDER.amber, bg: card })}
+          ${V.kpiCard({ id: 'moe-gpi', label: 'Gender Parity Index', shortLabel: 'GPI', icon: 'fa-scale-balanced', border: V.BORDER.purple, bg: card })}
+        </div>
+        <div class="imis-v2-kpi-row-7 imis-v2-kpi-row-compact">
+          ${V.kpiCard({ id: 'moe-att', label: 'Attendance Rate (Today)', shortLabel: 'Attendance Today', icon: 'fa-user-check', border: V.BORDER.green, bg: card, module: 'learner-attendance-management' })}
+          ${V.kpiCard({ id: 'moe-chronic-abs', label: 'Absent Today', shortLabel: 'Absent Today', icon: 'fa-user-xmark', border: V.BORDER.red, bg: card, module: 'learner-attendance-management' })}
+          ${V.kpiCard({ id: 'moe-teacher-present', label: 'Teachers Present Today', shortLabel: 'Teachers Present', icon: 'fa-chalkboard-user', border: V.BORDER.orange, bg: card, module: 'staff-attendance' })}
+          ${V.kpiCard({ id: 'moe-teacher-awop', label: 'Teachers AWoP Today', shortLabel: 'Teachers AWoP', icon: 'fa-user-clock', border: V.BORDER.red, bg: card, module: 'staff-attendance' })}
+          ${V.kpiCard({ id: 'moe-institutions', label: 'Registered Institutions', shortLabel: 'Institutions', icon: 'fa-school', border: V.BORDER.gold, bg: card })}
+          ${V.kpiCard({ id: 'moe-not-reporting', label: 'Institutions Not Reporting', shortLabel: 'Not Reporting', icon: 'fa-triangle-exclamation', border: V.BORDER.amber, bg: card })}
+          ${V.kpiCard({ id: 'moe-dropout', label: 'Dropout Rate', icon: 'fa-person-walking-arrow-right', border: V.BORDER.red, bg: card, module: 'admission' })}
+        </div>
+
+        ${V.sectionHeader('moe-finance', 'fa-coins', 'Finance Records', accent, true)}
+        <div id="section-body-moe-finance" class="imis-v2-section-body">
+          <div class="imis-card imis-v2-card" style="background:${card};margin-bottom:10px;">
+            <div class="imis-card-title" style="color:${accent};">
+              Capitation &amp; Vote Heads
+              <span class="imis-source-tag">Source: finance_session_sync</span>
+            </div>
+            <div id="moe-finance-rows"></div>
           </div>
-          <div id="moe-inst-detail-rows"></div>
         </div>
-        <div class="imis-v2-kpi-row-6">
-          ${V.kpiCard({ id: 'moe-total-learners', label: 'Total Learners Nationally', icon: 'fa-users', border: V.BORDER.gold, bg: card, module: 'admission' })}
-          ${V.kpiCard({ id: 'moe-male', label: 'Male Learners', icon: 'fa-mars', border: V.BORDER.blue, bg: card })}
-          ${V.kpiCard({ id: 'moe-female', label: 'Female Learners', icon: 'fa-venus', border: V.BORDER.pink, bg: card })}
-          ${V.kpiCard({ id: 'moe-enroll-term', label: 'Enrollment This Term', icon: 'fa-user-plus', border: V.BORDER.teal, bg: card, module: 'admissions-hub' })}
-          ${V.kpiCard({ id: 'moe-enroll-yoy', label: 'Enrollment vs Last Year', icon: 'fa-chart-line', border: V.BORDER.green, bg: card })}
-          ${V.kpiCard({ id: 'moe-gpi', label: 'Gender Parity Index', icon: 'fa-scale-balanced', border: V.BORDER.purple, bg: card })}
+
+        ${V.sectionHeader('moe-learners-register', 'fa-id-card', 'Learners Master Register', accent, true)}
+        <div id="section-body-moe-learners-register" class="imis-v2-section-body">
+          <div class="imis-card imis-v2-card" style="background:${card};margin-bottom:10px;">
+            <div id="moe-learners-register-mount"></div>
+          </div>
         </div>
-        <div class="imis-v2-kpi-row-6">
-          ${V.kpiCard({ id: 'moe-att', label: 'National Attendance Rate', icon: 'fa-user-check', border: V.BORDER.green, bg: card, module: 'attendance-learners' })}
-          ${V.kpiCard({ id: 'moe-chronic-abs', label: 'Chronic Absenteeism', icon: 'fa-user-xmark', border: V.BORDER.red, bg: card, module: 'attendance-learners' })}
-          ${V.kpiCard({ id: 'moe-institutions', label: 'Registered Institutions', icon: 'fa-school', border: V.BORDER.gold, bg: card })}
-          ${V.kpiCard({ id: 'moe-not-reporting', label: 'Institutions Not Reporting', icon: 'fa-triangle-exclamation', border: V.BORDER.amber, bg: card })}
-          ${V.kpiCard({ id: 'moe-underperform', label: 'Underperforming Institutions', icon: 'fa-chart-line', border: V.BORDER.red, bg: card, module: 'system-cbc-editor' })}
-          ${V.kpiCard({ id: 'moe-dropout', label: 'High Dropout Institutions', icon: 'fa-person-walking-arrow-right', border: V.BORDER.red, bg: card, module: 'admission' })}
-        </div>
+
         ${V.sectionHeader('moe-enrollment', 'fa-users-rectangle', 'Enrollment Analytics', accent, true)}
         <div id="section-body-moe-enrollment" class="imis-v2-section-body">
-        <div style="display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:10px;" class="imis-mid-row">
-          <div class="imis-card imis-v2-card" style="background:${card};">
-            <div class="imis-card-title" style="color:${accent};">Enrollment by Level</div>
-            <div id="moe-enrollment-rows"></div>
-            <div class="imis-chart-wrap" style="height:110px;margin-top:8px;">
-              <canvas id="chart-moe-enrollment" role="img" aria-label="Doughnut chart: learner enrollment by CBC level"></canvas>
+          <div class="imis-card imis-v2-card" style="background:${card};margin-bottom:10px;">
+            <div class="imis-card-title" style="color:${accent};">
+              Enrollment per Grade / Stream
+              <span class="imis-source-tag" title="Source: Learner Registration (grade, stream, gender)">Source: Admission Register</span>
             </div>
-          </div>
-          <div class="imis-card imis-v2-card" style="background:${card};">
-            <div class="imis-card-title" style="color:${accent};" id="moe-perf-title">Performance by County</div>
-            <div id="moe-county-rows"></div>
+            <div id="moe-grade-stream-grid" class="moe-h-grid-wrap"></div>
           </div>
           <div class="imis-card imis-v2-card" style="background:${card};">
-            <div class="imis-card-title" style="color:${accent};">BoM Compliance &amp; Infrastructure</div>
-            <div id="moe-bom-rows"></div>
+            <div class="imis-card-title" style="color:${accent};">
+              BOM &amp; PA Members
+              <span class="imis-source-tag">Source: User Registration · bom_profiles · pa_profiles</span>
+            </div>
+            <div id="moe-bom-grid" class="moe-h-grid-wrap"></div>
           </div>
         </div>
-        </div>
-        ${V.sectionHeader('moe-attendance', 'fa-calendar-check', 'Attendance Analytics', '#6ee89a', true)}
-        <div id="section-body-moe-attendance" class="imis-v2-section-body">
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-            <div class="imis-card imis-v2-card" style="background:${card};">
-              <div class="imis-card-title" style="color:${accent};">National Attendance Gauge</div>
-              <div class="imis-chart-wrap" style="height:140px;"><canvas id="chart-moe-att-gauge" role="img" aria-label="National attendance gauge"></canvas></div>
+
+        ${this.staticSection('moe-attendance', 'fa-calendar-check', 'Learners Attendance Analysis', '#6ee89a')}
+          <div class="imis-card imis-v2-card" style="background:${card};">
+            <div class="imis-card-title" style="color:${accent};">
+              Daily Register — Today
+              <span class="imis-source-tag" title="Learner Attendance Management → Daily Register">Source: LAM → Daily Register</span>
             </div>
-            <div class="imis-card imis-v2-card" style="background:${card};">
-              <div class="imis-card-title" style="color:${accent};">Daily Attendance Trend</div>
-              <div class="imis-chart-wrap" style="height:140px;"><canvas id="chart-moe-att-trend" role="img" aria-label="Daily attendance trend"></canvas></div>
-              <div id="moe-att-pending"></div>
-            </div>
+            <div id="moe-att-source" class="moe-source-note"></div>
+            <div id="moe-att-toolbar"></div>
+            <div id="moe-att-grid" class="moe-h-grid-wrap"></div>
           </div>
         </div>
-        ${V.sectionHeader('moe-cbc', 'fa-seedling', 'CBC Analytics', '#d4a8ff', true)}
-        <div id="section-body-moe-cbc" class="imis-v2-section-body"><div id="moe-cbc-rows"></div></div>
-        ${V.sectionHeader('moe-infra', 'fa-building', 'Infrastructure Analytics', '#ffbb45', true)}
-        <div id="section-body-moe-infra" class="imis-v2-section-body"><div id="moe-infra-rows"></div></div>
-        ${V.sectionHeader('moe-alerts', 'fa-bell', 'National Alerts', '#ff7070', true)}
-        <div id="section-body-moe-alerts" class="imis-v2-section-body"><div id="moe-alerts-rows"></div></div>
-        ${window.IMIS_V2_CATALOG ? IMIS_V2_CATALOG.renderExtras('moe', card) : ''}
+
+        ${this.staticSection('moe-discipline', 'fa-gavel', 'Learners Discipline Records', '#ff7070')}
+          <div class="imis-card imis-v2-card" style="background:${card};">
+            <div class="imis-card-title" style="color:${accent};">
+              Misconduct &amp; Indiscipline
+              <span class="imis-source-tag" title="Assessment & Academic → Misconduct & Indiscipline">Source: Misconduct Register</span>
+            </div>
+            <div id="moe-discipline-rows"></div>
+          </div>
+        </div>
+
+        ${this.staticSection('moe-assets', 'fa-boxes-stacked', 'Assets Registered', '#ffbb45')}
+          <div class="imis-card imis-v2-card" style="background:${card};">
+            <div class="imis-card-title" style="color:${accent};">
+              Institution Assets &amp; Strategic Plan
+              <span class="imis-source-tag" title="Lab Resources + ICT Asset Register">Source: Asset Register</span>
+            </div>
+            <div id="moe-assets-rows"></div>
+          </div>
+        </div>
       </div>
     `);
   },
 
   bindEvents() {
     IMIS_NATIONAL_FILTERS.bindPickerEvents('moe', this.pickerIds, () => this.reload());
+    this.panel?.addEventListener('click', (e) => {
+      const dl = e.target?.closest?.('#moe-strategic-download-btn, [data-asset-download]');
+      if (dl && !dl.getAttribute('href')) {
+        e.preventDefault();
+        alert('No data uploaded — upload a strategic plan via Institution Asset Register & Records Hub.');
+      }
+      const pr = e.target?.closest?.('#moe-strategic-print-btn');
+      if (pr) {
+        e.preventDefault();
+        alert('No data uploaded — upload a strategic plan before printing.');
+      }
+    });
+    this.panel?.addEventListener('change', (e) => {
+      if (e.target?.id !== 'moe-strategic-upload') return;
+      void this.uploadStrategicPlan(e.target);
+    });
+  },
+
+  async uploadStrategicPlan(inputEl) {
+    const file = inputEl?.files?.[0];
+    if (!file) return;
+    const instId = IMIS_NATIONAL_FILTERS.getFilters('moe').institution_id
+      || IMIS_DATA.getSsdInstitutionId?.()
+      || Number(sessionStorage.getItem('imis_institution_id') || 0);
+    if (!instId) {
+      alert('Select an institution before uploading.');
+      return;
+    }
+    const statusEl = document.getElementById('moe-strategic-status');
+    if (statusEl) statusEl.textContent = 'Uploading…';
+    try {
+      const fd = new FormData();
+      fd.append('file', file);
+      fd.append('institution_id', String(instId));
+      const res = await fetch('/api/moe/dashboard/strategic-plan/upload', {
+        method: 'POST',
+        credentials: 'same-origin',
+        body: fd
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.message || data.error || 'Upload failed');
+      if (statusEl) statusEl.textContent = data.message || 'Uploaded successfully.';
+      await this.loadAll(true);
+    } catch (err) {
+      if (statusEl) statusEl.textContent = '';
+      alert(err.message || 'Upload failed');
+    } finally {
+      if (inputEl) inputEl.value = '';
+    }
   },
 
   async reload() {
@@ -119,41 +213,204 @@ const MOE_DASHBOARD = {
     await this.loadAll();
   },
 
-  _noDataMessage(filters, stats, enrollment, counties) {
-    const parts = [];
-    if (filters.institution_name) parts.push(`institution <strong>${filters.institution_name}</strong>`);
-    parts.push(`academic year <strong>${filters.academic_year}</strong>`);
-    parts.push(`<strong>${filters.term_name}</strong>`);
-    const scope = parts.join(', ');
-    const hasAny = (stats?.hasData) || (enrollment?.hasData) || (counties?.hasData);
-    if (!hasAny) {
-      return `No data available for ${scope}. Try another year, term, or institution.`;
-    }
-    if (stats && !stats.hasData && !stats.examEntries) {
-      return `No exam or finance records for ${scope}. Enrollment figures may still appear below.`;
-    }
-    return '';
+  _gradeSortKey(grade) {
+    const g = String(grade || '').trim();
+    const m = g.match(/(\d+)/);
+    return m ? Number(m[1]) : 999;
   },
 
-  async loadAll() {
+  renderGradeStreamGrid(grid) {
+    if (!grid || !grid.length) {
+      return '<div class="imis-loading">No enrollment data for selected scope</div>';
+    }
+    const byGrade = {};
+    grid.forEach((row) => {
+      const grade = row.grade || 'Unassigned';
+      if (!byGrade[grade]) byGrade[grade] = { streams: [], total: 0, male: 0, female: 0 };
+      byGrade[grade].streams.push(row);
+      byGrade[grade].total += Number(row.total || 0);
+      byGrade[grade].male += Number(row.male || 0);
+      byGrade[grade].female += Number(row.female || 0);
+    });
+    const grades = Object.keys(byGrade).sort((a, b) => this._gradeSortKey(a) - this._gradeSortKey(b) || a.localeCompare(b));
+    const cols = grades.map((grade) => {
+      const g = byGrade[grade];
+      const streamRows = g.streams
+        .sort((a, b) => String(a.stream).localeCompare(String(b.stream)))
+        .map((s) => {
+          const streamLabel = s.stream && s.stream !== '—' ? s.stream : 'Main';
+          return `<div class="moe-h-cell moe-h-stream">
+            <div class="moe-h-stream-name">${streamLabel}</div>
+            <div class="moe-h-num">${Number(s.total || 0).toLocaleString()}</div>
+            <div class="moe-h-sub">♂ ${Number(s.male || 0).toLocaleString()} · ♀ ${Number(s.female || 0).toLocaleString()}</div>
+          </div>`;
+        }).join('');
+      return `<div class="moe-h-col">
+        <div class="moe-h-grade">${grade}</div>
+        ${streamRows}
+        <div class="moe-h-total">Total: ${g.total.toLocaleString()}<br><span class="moe-h-sub">♂ ${g.male.toLocaleString()} · ♀ ${g.female.toLocaleString()}</span></div>
+      </div>`;
+    }).join('');
+    return `<div class="moe-h-grid">${cols}</div>`;
+  },
+
+  renderBomGrid(bom) {
+    return window.IMIS_NATIONAL_PANELS?.renderBomPaMembers(bom, { prefix: 'moe' })
+      || '<div class="imis-loading">Panel loader not ready</div>';
+  },
+
+  renderAttendanceGrid(data) {
+    if (!data) return '<div class="imis-loading">Loading attendance…</div>';
+    const sourceEl = document.getElementById('moe-att-source');
+    if (sourceEl) {
+      const src = data.source || 'Learner Attendance Management → Daily Register';
+      const sub = data.submodule_path || data.submodule || '';
+      const legacy = data.data_from ? ` · Legacy: ${data.data_from}` : '';
+      const skeleton = data.skeleton ? ' · Layout from enrollment (zeros until register submitted)' : '';
+      sourceEl.innerHTML = `<span class="moe-source-note">Feed: <strong>${src}</strong>${sub ? ` (${sub})` : ''}${legacy}${skeleton}</span>`;
+    }
+    const rows = data.rows || [];
+    if (!rows.length && !data.registerUpdated) {
+      return `<div class="imis-loading" style="color:#ffbb45;">${data.message || 'Daily learner register has not been updated for today. Open Learner Attendance Management → Daily Register.'}</div>`;
+    }
+    const totals = data.totals || rows.reduce((acc, r) => {
+      acc.present += Number(r.present || 0);
+      acc.absent_with_permission += Number(r.absent_with_permission || 0);
+      acc.absent_without_permission += Number(r.absent_without_permission || 0);
+      acc.recorded += Number(r.recorded || 0);
+      return acc;
+    }, { present: 0, absent_with_permission: 0, absent_without_permission: 0, recorded: 0 });
+    const totalsHtml = `<div class="moe-att-totals" style="margin-bottom:8px;padding:6px 8px;background:rgba(0,0,0,0.2);border-radius:4px;">
+      <strong style="color:#f5d060;font-size:10px;">Institution totals — </strong>
+      <span class="moe-h-sub">Present ${totals.present.toLocaleString()} · AWP ${totals.absent_with_permission.toLocaleString()} · AWoP ${totals.absent_without_permission.toLocaleString()}</span>
+    </div>`;
+    const byGrade = {};
+    rows.forEach((r) => {
+      const grade = r.grade || 'Unassigned';
+      if (!byGrade[grade]) byGrade[grade] = { streams: [], present: 0, awp: 0, awop: 0 };
+      byGrade[grade].streams.push(r);
+      byGrade[grade].present += Number(r.present || 0);
+      byGrade[grade].awp += Number(r.absent_with_permission || 0);
+      byGrade[grade].awop += Number(r.absent_without_permission || 0);
+    });
+    const grades = Object.keys(byGrade).sort((a, b) => this._gradeSortKey(a) - this._gradeSortKey(b) || a.localeCompare(b));
+    const cols = grades.map((grade) => {
+      const g = byGrade[grade];
+      const streamHtml = g.streams.sort((a, b) => String(a.stream).localeCompare(String(b.stream))).map((s) => {
+        const streamLabel = s.stream && s.stream !== '—' ? s.stream : 'Main';
+        return `<div class="moe-h-cell moe-h-stream">
+          <div class="moe-h-stream-name">${streamLabel}</div>
+          <div class="moe-h-num" style="color:#6ee89a;">P ${Number(s.present || 0).toLocaleString()}</div>
+          <div class="moe-h-sub">AWP ${Number(s.absent_with_permission || 0).toLocaleString()} · AWoP ${Number(s.absent_without_permission || 0).toLocaleString()}</div>
+        </div>`;
+      }).join('');
+      return `<div class="moe-h-col">
+        <div class="moe-h-grade">${grade}</div>
+        ${streamHtml}
+        <div class="moe-h-total">Grade total — P ${g.present.toLocaleString()} · AWP ${g.awp.toLocaleString()} · AWoP ${g.awop.toLocaleString()}</div>
+      </div>`;
+    }).join('');
+    return `${totalsHtml}<div class="moe-h-grid">${cols}</div>`;
+  },
+
+  renderDisciplineTable(data, filters) {
+    return window.IMIS_NATIONAL_PANELS?.renderDisciplineOffences(data, filters, { prefix: 'moe' })
+      || '<div class="imis-loading">Panel loader not ready</div>';
+  },
+
+  renderAssetsTable(data) {
+    const instId = IMIS_NATIONAL_FILTERS.getFilters('moe').institution_id
+      || IMIS_DATA.getSsdInstitutionId?.()
+      || Number(sessionStorage.getItem('imis_institution_id') || 0)
+      || null;
+    return window.IMIS_NATIONAL_PANELS?.renderInstitutionAssets(data, {
+      institutionId: instId,
+      showUpload: window.IMIS_NATIONAL_PANELS?.canUploadInstitutionAssets?.() && !window.IMIS_NATIONAL_PANELS?.isMinistryOversightRole?.()
+    }) || '<div class="imis-loading">Panel loader not ready</div>';
+  },
+
+  renderExamPerformance(exam, filters) {
+    const countyEl = document.getElementById('moe-county-rows');
+    if (!filters.institution_id) {
+      if (countyEl) countyEl.style.display = 'block';
+      return null;
+    }
+    if (countyEl) countyEl.style.display = 'none';
+    if (!exam || !exam.hasData) {
+      const batchEl = document.getElementById('moe-exam-batch');
+      const summaryEl = document.getElementById('moe-exam-summary');
+      if (batchEl) batchEl.innerHTML = '';
+      if (summaryEl) {
+        summaryEl.innerHTML = `<div class="imis-loading">${exam?.pendingMessage || `No exam data for ${filters.academic_year}, ${filters.term_name}`}</div>`;
+      }
+      return;
+    }
+    if (window.INSTITUTION_DASHBOARD?.renderExamPerformanceBlock) {
+      INSTITUTION_DASHBOARD.renderExamPerformanceBlock(exam, {
+        batch: 'moe-exam-batch',
+        summary: 'moe-exam-summary',
+        top3: 'moe-exam-top3'
+      }, (s) => String(s || '').replace(/</g, '&lt;'));
+      const batchEl = document.getElementById('moe-exam-batch');
+      if (batchEl && exam.batches?.length) {
+        batchEl.innerHTML = '';
+      }
+      return;
+    }
+    const summaryEl = document.getElementById('moe-exam-summary');
+    if (summaryEl) {
+      summaryEl.innerHTML = `<div class="imis-loading">School mean ${IMIS_DATA.safe(exam.schoolMean, 0).toFixed(1)}% · ${IMIS_DATA.safe(exam.learnersAssessed, 0)} learners assessed</div>`;
+    }
+  },
+
+  async loadAll(silent) {
     const V = IMIS_V2;
-    const filters = IMIS_NATIONAL_FILTERS.getFilters('moe');
-    IMIS_NATIONAL_FILTERS.syncHeaderLabels('moe', this.pickerIds);
+    const filters = { ...IMIS_NATIONAL_FILTERS.getFilters('moe'), ...window.IMIS_NATIONAL_PANELS?.getCalendarContext?.() };
+    if (!silent) IMIS_NATIONAL_FILTERS.syncHeaderLabels('moe', this.pickerIds);
 
-    await IMIS_NATIONAL_FILTERS.populateInstitutionSelect(
-      'moe', this.pickerIds.instSelect, this.pickerIds.instFilter, this.pickerIds.instCount
-    );
+    if (!silent) {
+      await IMIS_NATIONAL_FILTERS.populateInstitutionSelect(
+        'moe', this.pickerIds.instSelect, this.pickerIds.instFilter, this.pickerIds.instCount
+      );
+    }
 
-    const params = IMIS_NATIONAL_FILTERS.apiParams('moe');
-    const [stats, enrollment, counties, bom, drill] = await Promise.all([
-      IMIS_DATA.getMoEStats(params),
-      IMIS_DATA.getMoEEnrollmentByLevel(params),
-      IMIS_DATA.getMoEPerformanceByCounty(params),
-      IMIS_DATA.getMoEBomCompliance(params),
-      filters.institution_id ? IMIS_DATA.getInstitutionDrilldown(filters.institution_id) : null
-    ]);
+    const params = {
+      ...IMIS_NATIONAL_FILTERS.apiParams('moe'),
+      academic_year: filters.academic_year,
+      term_name: filters.term_name,
+      _: Date.now()
+    };
+    const isNational = !filters.institution_id;
 
-    const noDataMsg = this._noDataMessage(filters, stats, enrollment, counties);
+    let stats; let enrollment; let counties; let bom; let attGrid; let discipline; let assets; let finance;
+    if (window.IMIS_DASH_HUB?.loadNationalPanels) {
+      const snap = await IMIS_DASH_HUB.loadNationalPanels(params);
+      stats = snap.moeStats;
+      enrollment = snap.moeEnrollment;
+      if (!enrollment?.gradeStreamGrid?.length && snap.tscEnrollment?.gradeStreamGrid?.length) {
+        enrollment = snap.tscEnrollment;
+      }
+      counties = snap.counties;
+      bom = snap.bom;
+      attGrid = snap.attGrid;
+      discipline = snap.discipline;
+      assets = snap.assets;
+      finance = snap.finance;
+    } else {
+      [stats, enrollment, counties, bom, attGrid, discipline, assets, finance] = await Promise.all([
+        IMIS_DATA.getMoEStats(params),
+        IMIS_DATA.getMoEEnrollmentByLevel(params),
+        IMIS_DATA.getMoEPerformanceByCounty(params),
+        IMIS_DATA.getMoEBomCompliance(params),
+        IMIS_DATA.getMoEAttendanceGrid(params),
+        IMIS_DATA.getMoEDiscipline(params),
+        IMIS_DATA.getMoEAssets(params),
+        IMIS_DATA.getMoEFinanceRecords(params)
+      ]);
+    }
+
+    const hasAny = (stats?.hasData) || (enrollment?.hasData) || (counties?.hasData);
+    const noDataMsg = hasAny ? '' : `No data available for ${filters.academic_year}, ${filters.term_name}${filters.institution_name ? `, ${filters.institution_name}` : ''}.`;
     IMIS_NATIONAL_FILTERS.showNoData(this.pickerIds.noData, noDataMsg);
 
     const titleEl = document.getElementById('moe-title');
@@ -163,108 +420,124 @@ const MOE_DASHBOARD = {
         : 'Ministry of Education — National Overview';
     }
     const pill = document.getElementById('moe-scope-pill');
-    if (pill) pill.textContent = filters.institution_name ? 'Institution' : 'National';
+    if (pill) pill.textContent = isNational ? 'National' : 'Institution';
+
+    const totalLabel = document.querySelector('#moe-total-learners .imis-kpi-label, #moe-total-learners .imis-v2-kpi-label');
+    if (totalLabel) {
+      totalLabel.textContent = isNational ? 'Total Learners (Nationally)' : 'Total Learners';
+    }
+    const attLabel = document.querySelector('#moe-att .imis-kpi-label, #moe-att .imis-v2-kpi-label');
+    if (attLabel) {
+      attLabel.textContent = isNational ? 'National Attendance Rate (Today)' : 'Attendance Rate (Today)';
+    }
 
     const perfTitle = document.getElementById('moe-perf-title');
     if (perfTitle) {
-      perfTitle.textContent = filters.institution_name ? 'Institution Performance' : 'Performance by County';
+      perfTitle.innerHTML = `${filters.institution_name ? 'Institution Performance' : 'Performance by County'}
+        <span class="imis-source-tag" title="Merit List Report">Source: Merit List Report</span>`;
     }
+
+    this.renderExamPerformance(null, filters);
 
     if (stats) {
       const total = IMIS_DATA.safe(stats.totalLearners ?? stats.learners?.total, 0);
       const male = IMIS_DATA.safe(stats.male ?? stats.learners?.boys, 0);
       const female = IMIS_DATA.safe(stats.female ?? stats.learners?.girls, 0);
-      const gpi = male > 0 ? (female / male).toFixed(2) : '—';
+      const gpi = stats.genderParityIndex != null
+        ? Number(stats.genderParityIndex).toFixed(2)
+        : (male > 0 ? (female / male).toFixed(2) : '—');
+      const yoyCurrent = IMIS_DATA.safe(stats.enrollmentCurrentYear ?? total, 0);
+      const yoyLast = IMIS_DATA.safe(stats.enrollmentLastYear, yoyCurrent);
+      const trend = stats.enrollmentTrendLabel || 'Constant';
+
       V.setKPI('moe-total-learners', total.toLocaleString(), `♂ ${male.toLocaleString()} · ♀ ${female.toLocaleString()}`);
+      V.setKPI('moe-disability-learners', IMIS_DATA.safe(stats.learnersWithDisabilities, 0).toLocaleString(),
+        `♂ ${IMIS_DATA.safe(stats.disabilityMale, 0).toLocaleString()} · ♀ ${IMIS_DATA.safe(stats.disabilityFemale, 0).toLocaleString()}`);
       V.setKPI('moe-male', male.toLocaleString());
       V.setKPI('moe-female', female.toLocaleString());
-      V.setKPI('moe-enroll-term', IMIS_DATA.safe(stats.newThisTerm ?? stats.enrollmentThisTerm, 0).toLocaleString());
-      V.setKPI('moe-enroll-yoy', stats.enrollmentYoY != null ? `${stats.enrollmentYoY}%` : '—');
-      V.setKPI('moe-gpi', gpi, Number(gpi) >= 0.95 ? 'On target' : 'Below parity');
-      V.setKPI('moe-att', IMIS_DATA.safe(stats.attendanceRate, 0).toFixed(1) + '%');
-      V.setKPI('moe-chronic-abs', IMIS_DATA.safe(stats.chronicAbsenteeism, 0).toLocaleString());
+      V.setKPI('moe-enroll-term', IMIS_DATA.safe(stats.enrollmentThisTerm ?? stats.newThisTerm, 0).toLocaleString(),
+        `Year joined ${filters.academic_year?.split('/')[0] || '—'} · ${filters.term_name}`);
+      V.setKPI('moe-enroll-yoy', yoyCurrent.toLocaleString(), `Last year: ${yoyLast.toLocaleString()}`);
+      V.setKPI('moe-enroll-trend', trend, stats.enrollmentTrend === 0 ? 'No change vs last year' : 'Vs prior year intake');
+      V.setKPI('moe-gpi', gpi, Number(gpi) >= 0.95 && Number(gpi) <= 1.05 ? 'On target' : 'Review parity');
+      V.setKPI('moe-att', stats.registerUpdatedToday
+        ? IMIS_DATA.safe(stats.attendanceRate, 0).toFixed(1) + '%'
+        : '—', stats.registerUpdatedToday ? 'From daily register' : 'Register not updated');
+      V.setKPI('moe-chronic-abs', IMIS_DATA.safe(stats.chronicAbsenteeism, 0).toLocaleString(), 'Not present today');
+      const tAtt = stats.teacherAttendanceToday || {};
+      V.setKPI('moe-teacher-present', IMIS_DATA.safe(tAtt.present, 0).toLocaleString(), 'Teacher daily register');
+      V.setKPI('moe-teacher-awop', IMIS_DATA.safe(tAtt.absentWithoutPermission, 0).toLocaleString(),
+        `AWP ${IMIS_DATA.safe(tAtt.absentWithPermission, 0)} · Duty ${IMIS_DATA.safe(tAtt.onOfficialDuty, 0)}`);
       V.setKPI('moe-institutions', IMIS_DATA.safe(stats.institutions?.total ?? stats.institutions, 0).toLocaleString());
-      V.setKPI('moe-not-reporting', IMIS_DATA.safe(stats.institutionsNotReporting, 0).toLocaleString());
-      V.setKPI('moe-underperform', IMIS_DATA.safe(stats.underperformingInstitutions, 0).toLocaleString());
-      V.setKPI('moe-dropout', IMIS_DATA.safe(stats.highDropoutInstitutions, 0).toLocaleString());
-
-      V.scheduleCharts(() => {
-        const att = IMIS_DATA.safe(stats.attendanceRate, 0);
-        IMIS_CHARTS.drawSimpleLine('chart-moe-att-trend', ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'], [att, att - 1, att + 0.5, att, att + 0.2], '#4ecdc4');
-        if (IMIS_CHARTS.drawGenderDonut) IMIS_CHARTS.drawGenderDonut('chart-moe-att-gauge', att, 100 - att);
-      });
+      V.setKPI('moe-not-reporting', IMIS_DATA.safe(stats.institutionsNotReporting, 0).toLocaleString(), 'No register today');
+      V.setKPI('moe-dropout', IMIS_DATA.safe(stats.dropoutRatePct, 0).toFixed(1) + '%', 'From learner status');
     }
 
-    const levels = enrollment?.levels || enrollment?.byGrade?.map(g => ({ level: g.grade, count: g.total })) || [];
-    if (levels.length) {
-      document.getElementById('moe-enrollment-rows').innerHTML = levels.map(l =>
-        V.statRow(l.level, Number(l.count || 0).toLocaleString(), '#5de8d8')
-      ).join('');
-      if (window.IMIS_CHARTS?.drawEnrollmentDonut) {
-        V.scheduleCharts(() => IMIS_CHARTS.drawEnrollmentDonut('chart-moe-enrollment', levels));
-      }
-    } else {
-      document.getElementById('moe-enrollment-rows').innerHTML =
-        '<div class="imis-loading">No enrollment data for selected filters</div>';
+    const gridEl = document.getElementById('moe-grade-stream-grid');
+    if (gridEl) {
+      gridEl.innerHTML = this.renderGradeStreamGrid(enrollment?.gradeStreamGrid || []);
     }
 
     const countyItems = counties?.counties || counties?.items || [];
-    if (countyItems.length) {
-      document.getElementById('moe-county-rows').innerHTML =
-        countyItems.slice(0, 10).map(c => {
+    const countyEl = document.getElementById('moe-county-rows');
+    if (countyEl && isNational) {
+      countyEl.style.display = 'block';
+      if (countyItems.length) {
+        countyEl.innerHTML = countyItems.slice(0, 12).map((c) => {
           const mean = IMIS_DATA.safe(c.mean ?? c.meanScore, 0);
           const col = mean >= 75 ? '#6ee89a' : mean >= 65 ? '#ffbb45' : '#ff7070';
-          return V.statRow(c.county, mean.toFixed(1) + '%', col);
+          return V.statRow(c.county, mean.toFixed(1) + '% mean · ' + IMIS_DATA.safe(c.entries, 0).toLocaleString() + ' entries', col);
         }).join('');
-    } else {
-      document.getElementById('moe-county-rows').innerHTML =
-        `<div class="imis-loading">No performance data for ${filters.academic_year}, ${filters.term_name}</div>`;
+      } else {
+        countyEl.innerHTML = `<div class="imis-loading">${counties?.pendingMessage || `No exam performance data for ${filters.academic_year}, ${filters.term_name}`}</div>`;
+      }
+    } else if (countyEl) {
+      countyEl.style.display = 'none';
     }
 
-    if (bom) {
-      document.getElementById('moe-bom-rows').innerHTML = `
-        ${V.statRow('Schools with active BoM', `${IMIS_DATA.safe(bom.bomActive, 0)} (${IMIS_DATA.safe(bom.bomActivePct, 0)}%)`, '#6ee89a')}
-        ${V.statRow('PA active', `${IMIS_DATA.safe(bom.paActive, 0)} (${IMIS_DATA.safe(bom.paActivePct, 0)}%)`, '#6ee89a')}
-        ${V.statRow('Facility gaps reported', IMIS_DATA.safe(bom.facilityGaps, 0), '#ff7070')}
-        ${V.statRow('Capitation fully applied', `${IMIS_DATA.safe(bom.capitationApplied, 0)} (${IMIS_DATA.safe(bom.capitationAppliedPct, 0)}%)`, '#ffbb45')}
-        ${V.statRow('Disability-inclusive schools', IMIS_DATA.safe(bom.inclusiveSchools, 0), '#5de8d8')}
-      `;
+    const financeEl = document.getElementById('moe-finance-rows');
+    if (financeEl) {
+      financeEl.innerHTML = window.IMIS_NATIONAL_PANELS?.renderFinanceRecords(finance, filters, { prefix: 'moe' })
+        || '<div class="imis-loading">Finance data unavailable</div>';
+      window.IMIS_NATIONAL_PANELS?.bindFinanceEnter?.(financeEl);
     }
 
-    V.setHtml('moe-att-pending', V.pendingData('Attendance — Learners', 'County attendance rankings'));
-    V.setHtml('moe-cbc-rows',
-      V.pendingData('CBC Assessment', 'Learning area performance') +
-      V.pendingData('CBC Assessment', 'Strand coverage status') +
-      V.pendingData('CBC Assessment', 'Curriculum completion'));
-    V.setHtml('moe-infra-rows', bom ? `
-      ${V.statRow('Laboratories available', IMIS_DATA.safe(bom.laboratories, bom.facilityGaps), '#6ee89a')}
-      ${V.statRow('Libraries available', IMIS_DATA.safe(bom.libraries, '—'), '#6ee89a')}
-      ${V.pendingData('Infrastructure Register', 'ICT centres available')}
-      ${V.pendingData('Infrastructure Register', 'Boarding facilities')}
-    ` : V.pendingData('Infrastructure Register', 'Infrastructure analytics'));
-    V.setHtml('moe-alerts-rows',
-      V.pendingData('Quality Assurance', 'Institutions requiring inspection') +
-      V.statRow('Underperforming (mean &lt;50%)', IMIS_DATA.safe(stats?.underperformingInstitutions, 0), '#ff7070') +
-      V.pendingData('Admission & Retention', 'High dropout rate institutions'));
-
-    const detailWrap = document.getElementById('moe-inst-detail');
-    const detailRows = document.getElementById('moe-inst-detail-rows');
-    if (filters.institution_id && drill && detailWrap && detailRows) {
-      detailWrap.style.display = 'block';
-      const inst = drill.institution || {};
-      detailRows.innerHTML = `
-        ${V.statRow('Code', inst.code || '—', '#ffffff')}
-        ${V.statRow('County', inst.county || '—', '#ffffff')}
-        ${V.statRow('Level', inst.level || '—', '#ffffff')}
-        ${V.statRow('Learners', IMIS_DATA.safe(drill.learners?.total, 0).toLocaleString(), '#5de8d8')}
-        ${V.statRow('Teachers', IMIS_DATA.safe(drill.teachers, 0).toLocaleString(), '#5de8d8')}
-        ${V.statRow('Fees Collected (Year)', 'KES ' + Number(drill.feeCollectedYear || 0).toLocaleString('en-KE'), '#ffffff')}
-      `;
-    } else if (detailWrap) {
-      detailWrap.style.display = 'none';
+    const lrMount = document.getElementById('moe-learners-register-mount');
+    if (lrMount) {
+      lrMount.innerHTML = window.IMIS_NATIONAL_PANELS?.renderLearnersMasterRegister({ prefix: 'moe' }, filters) || '';
+      window.IMIS_NATIONAL_PANELS?.bindLearnersRegister?.(lrMount);
     }
-    if (window.IMIS_V2_CATALOG) IMIS_V2_CATALOG.hydrate('moe', {
-      'moe-x-by-county': countyItems.length ? `${countyItems.length} counties` : null
-    });
+
+    const bomEl = document.getElementById('moe-bom-grid');
+    if (bomEl) {
+      bomEl.innerHTML = this.renderBomGrid(bom);
+      window.IMIS_NATIONAL_PANELS?.bindBomPa?.(bomEl, { prefix: 'moe', params: { institution_id: filters.institution_id } });
+    }
+
+    const attToolbar = document.getElementById('moe-att-toolbar');
+    if (attToolbar) {
+      attToolbar.innerHTML = window.IMIS_NATIONAL_PANELS?.renderDailyRegisterToolbar?.('moe', attGrid) || '';
+      window.IMIS_NATIONAL_PANELS?.bindDailyRegister?.(attToolbar, { prefix: 'moe', params: { institution_id: filters.institution_id } });
+    }
+    const attEl = document.getElementById('moe-att-grid');
+    if (attEl) attEl.innerHTML = this.renderAttendanceGrid(attGrid);
+
+    const discEl = document.getElementById('moe-discipline-rows');
+    if (discEl) {
+      discEl.innerHTML = this.renderDisciplineTable(discipline, filters);
+      window.IMIS_NATIONAL_PANELS?.bindDiscipline?.(discEl, { prefix: 'moe', params: { institution_id: filters.institution_id } });
+    }
+
+    const assetsEl = document.getElementById('moe-assets-rows');
+    if (assetsEl) {
+      assetsEl.innerHTML = this.renderAssetsTable(assets);
+      window.IMIS_NATIONAL_PANELS?.bindAssetRowActions?.(assetsEl);
+      window.IMIS_NATIONAL_PANELS?.bindStrategicUpload?.(assetsEl, {
+        institutionId: IMIS_NATIONAL_FILTERS.getFilters('moe').institution_id
+          || IMIS_DATA.getSsdInstitutionId?.()
+          || Number(sessionStorage.getItem('imis_institution_id') || 0),
+        onUploaded: () => this.loadAll(true)
+      });
+    }
   }
 };

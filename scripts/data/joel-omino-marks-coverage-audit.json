@@ -1,0 +1,2104 @@
+{
+  "batch_id": 83,
+  "batch_number": "26-27-02-ET-SEL-001",
+  "generated_at": "2026-07-23T19:27:45.401Z",
+  "total_on_roll": 2246,
+  "total_mark_rows": 7077,
+  "grades": {
+    "Grade 9": {
+      "streams": {
+        "Blue": {
+          "learners_on_roll": 72,
+          "learning_areas_entered": 18,
+          "learning_areas": {
+            "Agriculture": {
+              "with_marks": 62,
+              "without_marks": 10,
+              "coverage_pct": 86,
+              "learners_missing_sample": [
+                "Branam Brightone",
+                "BRANNAM BRIGHTON",
+                "ERICK JUNIOR",
+                "FIDELIS OMULO",
+                "Fidellis Omullo",
+                "GRANIS NYAMBEKI",
+                "LEON HENRY",
+                "NAFTALLY OTIENO",
+                "NICOLE JACKY ATIENO",
+                "PHREZIAH AKINYI"
+              ]
+            },
+            "Agriculture and Nutrition": {
+              "with_marks": 65,
+              "without_marks": 7,
+              "coverage_pct": 90,
+              "learners_missing_sample": [
+                "Branam Brightone",
+                "ERICK JUNIOR",
+                "Fidellis Omullo",
+                "LEON HENRY",
+                "NAFTALLY OTIENO",
+                "NICOLE JACKY ATIENO",
+                "PHREZIAH AKINYI"
+              ]
+            },
+            "Creative Arts": {
+              "with_marks": 63,
+              "without_marks": 9,
+              "coverage_pct": 88,
+              "learners_missing_sample": [
+                "Branam Brightone",
+                "BRANNAM BRIGHTON",
+                "ERICK JUNIOR",
+                "Fidellis Omullo",
+                "Grannis Nyamboki",
+                "LEON HENRY",
+                "NAFTALLY OTIENO",
+                "NICOLE JACKY ATIENO",
+                "PHREZIAH AKINYI"
+              ]
+            },
+            "Creative Arts and Sports": {
+              "with_marks": 63,
+              "without_marks": 9,
+              "coverage_pct": 88,
+              "learners_missing_sample": [
+                "Branam Brightone",
+                "BRANNAM BRIGHTON",
+                "ERICK JUNIOR",
+                "Fidellis Omullo",
+                "Grannis Nyamboki",
+                "LEON HENRY",
+                "NAFTALLY OTIENO",
+                "NICOLE JACKY ATIENO",
+                "PHREZIAH AKINYI"
+              ]
+            },
+            "English Composition": {
+              "with_marks": 68,
+              "without_marks": 4,
+              "coverage_pct": 94,
+              "learners_missing_sample": [
+                "Branam Brightone",
+                "Branam Brightone",
+                "Fidellis Omullo",
+                "Grannis Nyamboki"
+              ]
+            },
+            "English Grammar": {
+              "with_marks": 68,
+              "without_marks": 4,
+              "coverage_pct": 94,
+              "learners_missing_sample": [
+                "Branam Brightone",
+                "Branam Brightone",
+                "Fidellis Omullo",
+                "Grannis Nyamboki"
+              ]
+            },
+            "English Literature": {
+              "with_marks": 68,
+              "without_marks": 4,
+              "coverage_pct": 94,
+              "learners_missing_sample": [
+                "Branam Brightone",
+                "Branam Brightone",
+                "Fidellis Omullo",
+                "Grannis Nyamboki"
+              ]
+            },
+            "English/KSL": {
+              "with_marks": 68,
+              "without_marks": 4,
+              "coverage_pct": 94,
+              "learners_missing_sample": [
+                "Branam Brightone",
+                "Branam Brightone",
+                "Fidellis Omullo",
+                "Grannis Nyamboki"
+              ]
+            },
+            "Integrated Science": {
+              "with_marks": 25,
+              "without_marks": 47,
+              "coverage_pct": 35,
+              "learners_missing_sample": [
+                "ARNOLD ODHIAMBO",
+                "ASHLEY ADHIAMBO",
+                "BABRA ATIENO",
+                "BEATRICE ANGEL",
+                "Branam Brightone",
+                "Branam Brightone",
+                "BRANNAM BRIGHTON",
+                "BRAVIN OBAMA",
+                "BRIAN OCHIENG",
+                "CHRIS OWINO",
+                "CHRISPINE OMONDI",
+                "CLYDE ANTONY",
+                "DANIEL PHILIP",
+                "DERICK OKOTH",
+                "DWAYNE JAMAL"
+              ]
+            },
+            "Integrated Science Paper 1": {
+              "with_marks": 25,
+              "without_marks": 47,
+              "coverage_pct": 35,
+              "learners_missing_sample": [
+                "ARNOLD ODHIAMBO",
+                "ASHLEY ADHIAMBO",
+                "BABRA ATIENO",
+                "BEATRICE ANGEL",
+                "Branam Brightone",
+                "Branam Brightone",
+                "BRANNAM BRIGHTON",
+                "BRAVIN OBAMA",
+                "BRIAN OCHIENG",
+                "CHRIS OWINO",
+                "CHRISPINE OMONDI",
+                "CLYDE ANTONY",
+                "DANIEL PHILIP",
+                "DERICK OKOTH",
+                "DWAYNE JAMAL"
+              ]
+            },
+            "Kiswahili Insha": {
+              "with_marks": 66,
+              "without_marks": 6,
+              "coverage_pct": 92,
+              "learners_missing_sample": [
+                "Branam Brightone",
+                "Branam Brightone",
+                "Fidellis Omullo",
+                "Grannis Nyamboki",
+                "LEON HENRY OMONDI",
+                "NICOLE JACKY ATIENO"
+              ]
+            },
+            "Kiswahili Jumla": {
+              "with_marks": 66,
+              "without_marks": 6,
+              "coverage_pct": 92,
+              "learners_missing_sample": [
+                "Branam Brightone",
+                "Branam Brightone",
+                "Fidellis Omullo",
+                "Grannis Nyamboki",
+                "LEON HENRY OMONDI",
+                "NICOLE JACKY ATIENO"
+              ]
+            },
+            "Kiswahili Lugha": {
+              "with_marks": 66,
+              "without_marks": 6,
+              "coverage_pct": 92,
+              "learners_missing_sample": [
+                "Branam Brightone",
+                "Branam Brightone",
+                "Fidellis Omullo",
+                "Grannis Nyamboki",
+                "LEON HENRY OMONDI",
+                "NICOLE JACKY ATIENO"
+              ]
+            },
+            "Kiswahili/KSL": {
+              "with_marks": 66,
+              "without_marks": 6,
+              "coverage_pct": 92,
+              "learners_missing_sample": [
+                "Branam Brightone",
+                "Branam Brightone",
+                "Fidellis Omullo",
+                "Grannis Nyamboki",
+                "LEON HENRY OMONDI",
+                "NICOLE JACKY ATIENO"
+              ]
+            },
+            "Mathematics": {
+              "with_marks": 64,
+              "without_marks": 8,
+              "coverage_pct": 89,
+              "learners_missing_sample": [
+                "Branam Brightone",
+                "Branam Brightone",
+                "ERICK JUNIOR",
+                "FIDELIS OMULO",
+                "Fidellis Omullo",
+                "Grannis Nyamboki",
+                "LEON HENRY",
+                "NICOLE ATIENO"
+              ]
+            },
+            "Pre-Technical Studies": {
+              "with_marks": 62,
+              "without_marks": 10,
+              "coverage_pct": 86,
+              "learners_missing_sample": [
+                "Branam Brightone",
+                "BRANNAM BRIGHTON",
+                "ERICK JUNIOR OBILO",
+                "Fidellis Omullo",
+                "GRANIS NYAMBEKI",
+                "LEON HENRY",
+                "NAFTALLY OTIENO",
+                "NICOLE JACKY ATIENO",
+                "PHREZIAH AKINYI",
+                "SHANTEL AKINYI"
+              ]
+            },
+            "Religious Education": {
+              "with_marks": 64,
+              "without_marks": 8,
+              "coverage_pct": 89,
+              "learners_missing_sample": [
+                "Branam Brightone",
+                "Branam Brightone",
+                "ERICK JUNIOR",
+                "FIDELIS OMULO",
+                "Fidellis Omullo",
+                "Grannis Nyamboki",
+                "LEON HENRY",
+                "NICOLE ATIENO"
+              ]
+            },
+            "Social Studies": {
+              "with_marks": 64,
+              "without_marks": 8,
+              "coverage_pct": 89,
+              "learners_missing_sample": [
+                "Branam Brightone",
+                "Branam Brightone",
+                "ERICK JUNIOR",
+                "FIDELIS OMULO",
+                "Fidellis Omullo",
+                "Grannis Nyamboki",
+                "LEON HENRY",
+                "NICOLE ATIENO"
+              ]
+            }
+          }
+        },
+        "Orange": {
+          "learners_on_roll": 69,
+          "learning_areas_entered": 18,
+          "learning_areas": {
+            "Agriculture": {
+              "with_marks": 63,
+              "without_marks": 6,
+              "coverage_pct": 91,
+              "learners_missing_sample": [
+                "Anselm Kisia",
+                "Anselm Kiziah",
+                "Evance Osano",
+                "Kevin Dindo",
+                "Kevin Gado",
+                "Leila Pavine"
+              ]
+            },
+            "Agriculture and Nutrition": {
+              "with_marks": 63,
+              "without_marks": 6,
+              "coverage_pct": 91,
+              "learners_missing_sample": [
+                "Anselm Kisia",
+                "Anselm Kiziah",
+                "Evance Osano",
+                "Kevin Dindo",
+                "Kevin Gado",
+                "Leila Pavine"
+              ]
+            },
+            "Creative Arts": {
+              "with_marks": 61,
+              "without_marks": 8,
+              "coverage_pct": 88,
+              "learners_missing_sample": [
+                "Anselm Kisia",
+                "Anselm Kiziah",
+                "Evance Osano",
+                "EVANS OMONDI",
+                "Kevin Dindo",
+                "Kevin Gado",
+                "LEILA PAVINE AKINYI",
+                "SHARLET AKINYI"
+              ]
+            },
+            "Creative Arts and Sports": {
+              "with_marks": 61,
+              "without_marks": 8,
+              "coverage_pct": 88,
+              "learners_missing_sample": [
+                "Anselm Kisia",
+                "Anselm Kiziah",
+                "Evance Osano",
+                "EVANS OMONDI",
+                "Kevin Dindo",
+                "Kevin Gado",
+                "LEILA PAVINE AKINYI",
+                "SHARLET AKINYI"
+              ]
+            },
+            "English Composition": {
+              "with_marks": 62,
+              "without_marks": 7,
+              "coverage_pct": 90,
+              "learners_missing_sample": [
+                "Anselm Kisia",
+                "Anselm Kiziah",
+                "Evance Osano",
+                "Kevin Dindo",
+                "Kevin Gado",
+                "Leila Pavine",
+                "WINNIE AKINYI"
+              ]
+            },
+            "English Grammar": {
+              "with_marks": 62,
+              "without_marks": 7,
+              "coverage_pct": 90,
+              "learners_missing_sample": [
+                "Anselm Kisia",
+                "Anselm Kiziah",
+                "Evance Osano",
+                "Kevin Dindo",
+                "Kevin Gado",
+                "Leila Pavine",
+                "WINNIE AKINYI"
+              ]
+            },
+            "English Literature": {
+              "with_marks": 62,
+              "without_marks": 7,
+              "coverage_pct": 90,
+              "learners_missing_sample": [
+                "Anselm Kisia",
+                "Anselm Kiziah",
+                "Evance Osano",
+                "Kevin Dindo",
+                "Kevin Gado",
+                "Leila Pavine",
+                "WINNIE AKINYI"
+              ]
+            },
+            "English/KSL": {
+              "with_marks": 62,
+              "without_marks": 7,
+              "coverage_pct": 90,
+              "learners_missing_sample": [
+                "Anselm Kisia",
+                "Anselm Kiziah",
+                "Evance Osano",
+                "Kevin Dindo",
+                "Kevin Gado",
+                "Leila Pavine",
+                "WINNIE AKINYI"
+              ]
+            },
+            "Integrated Science": {
+              "with_marks": 63,
+              "without_marks": 6,
+              "coverage_pct": 91,
+              "learners_missing_sample": [
+                "Anselm Kisia",
+                "Anselm Kiziah",
+                "Evance Osano",
+                "Kevin Dindo",
+                "Kevin Gado",
+                "SHARLET AKINYI"
+              ]
+            },
+            "Integrated Science Paper 1": {
+              "with_marks": 62,
+              "without_marks": 7,
+              "coverage_pct": 90,
+              "learners_missing_sample": [
+                "Anselm Kisia",
+                "Anselm Kiziah",
+                "Evance Osano",
+                "EVANS OMONDI",
+                "Kevin Dindo",
+                "Kevin Gado",
+                "SHARLET AKINYI"
+              ]
+            },
+            "Integrated Science Paper 2": {
+              "with_marks": 31,
+              "without_marks": 38,
+              "coverage_pct": 45,
+              "learners_missing_sample": [
+                "ANN LINCY",
+                "Anselm Kisia",
+                "Anselm Kiziah",
+                "Evance Osano",
+                "KELLY OGUTU",
+                "Kevin Dindo",
+                "Kevin Gado",
+                "KOFFI ANNAN",
+                "LAVENDER ATIENO",
+                "Leila Pavine",
+                "LEILA PAVINE AKINYI",
+                "LENOX BILDAD",
+                "LINCOLN SEBASTIAN",
+                "MARGARET JAEL",
+                "MARIA ACHIENG"
+              ]
+            },
+            "Kiswahili Insha": {
+              "with_marks": 61,
+              "without_marks": 8,
+              "coverage_pct": 88,
+              "learners_missing_sample": [
+                "Anselm Kisia",
+                "Anselm Kiziah",
+                "Evance Osano",
+                "Kevin Dindo",
+                "Kevin Gado",
+                "LAVENDER ATIENO",
+                "Leila Pavine",
+                "SHARLET AKINYI"
+              ]
+            },
+            "Kiswahili Jumla": {
+              "with_marks": 61,
+              "without_marks": 8,
+              "coverage_pct": 88,
+              "learners_missing_sample": [
+                "Anselm Kisia",
+                "Anselm Kiziah",
+                "Evance Osano",
+                "Kevin Dindo",
+                "Kevin Gado",
+                "LAVENDER ATIENO",
+                "Leila Pavine",
+                "SHARLET AKINYI"
+              ]
+            },
+            "Kiswahili Lugha": {
+              "with_marks": 61,
+              "without_marks": 8,
+              "coverage_pct": 88,
+              "learners_missing_sample": [
+                "Anselm Kisia",
+                "Anselm Kiziah",
+                "Evance Osano",
+                "Kevin Dindo",
+                "Kevin Gado",
+                "LAVENDER ATIENO",
+                "Leila Pavine",
+                "SHARLET AKINYI"
+              ]
+            },
+            "Mathematics": {
+              "with_marks": 63,
+              "without_marks": 6,
+              "coverage_pct": 91,
+              "learners_missing_sample": [
+                "Anselm Kisia",
+                "Anselm Kiziah",
+                "Evance Osano",
+                "Kevin Dindo",
+                "Kevin Gado",
+                "Leila Pavine"
+              ]
+            },
+            "Pre-Technical Studies": {
+              "with_marks": 63,
+              "without_marks": 6,
+              "coverage_pct": 91,
+              "learners_missing_sample": [
+                "Anselm Kisia",
+                "Anselm Kiziah",
+                "Evance Osano",
+                "Kevin Dindo",
+                "Kevin Gado",
+                "LEILA PAVINE AKINYI"
+              ]
+            },
+            "Religious Education": {
+              "with_marks": 63,
+              "without_marks": 6,
+              "coverage_pct": 91,
+              "learners_missing_sample": [
+                "Anselm Kisia",
+                "Anselm Kiziah",
+                "Evance Osano",
+                "Kevin Dindo",
+                "Kevin Gado",
+                "Leila Pavine"
+              ]
+            },
+            "Social Studies": {
+              "with_marks": 62,
+              "without_marks": 7,
+              "coverage_pct": 90,
+              "learners_missing_sample": [
+                "ANN LINCY",
+                "Anselm Kisia",
+                "Anselm Kiziah",
+                "Evance Osano",
+                "Kevin Dindo",
+                "Kevin Gado",
+                "SHARLET AKINYI"
+              ]
+            }
+          }
+        },
+        "Violet": {
+          "learners_on_roll": 78,
+          "learning_areas_entered": 13,
+          "learning_areas": {
+            "Agriculture and Nutrition": {
+              "with_marks": 31,
+              "without_marks": 47,
+              "coverage_pct": 40,
+              "learners_missing_sample": [
+                "BRAVIN ODHIAMBO",
+                "BRIANA KAGEHA",
+                "Emanuel Cloude",
+                "EVY MARION",
+                "EZEKIEL OKETCH",
+                "FABRIGAS OMONDI",
+                "Fabrigras Omandi",
+                "FAITH AWINO",
+                "HAIL RYAN",
+                "HEZZY ODHIAMBO",
+                "HILLARY OJIWA",
+                "Ivy Marian",
+                "Kach Nyok",
+                "Keishia Minagi",
+                "Keyla Anie"
+              ]
+            },
+            "English Composition": {
+              "with_marks": 63,
+              "without_marks": 15,
+              "coverage_pct": 81,
+              "learners_missing_sample": [
+                "BRAVIN ODHIAMBO",
+                "CLINTON OMONDI",
+                "Emanuel Cloude",
+                "EMMANUEL SONELA",
+                "EVY MARION",
+                "FABRIGAS OMONDI",
+                "JOHN OTIENO",
+                "Kach Nyok",
+                "Keyla Anie",
+                "KEYSHIA MINAJ",
+                "LACRISHIAN ATIENO",
+                "MAXMIRIAM ATIENO",
+                "TWAYNE VALINE",
+                "VIDAH WHITE",
+                "Vidahwhite Aswina"
+              ]
+            },
+            "English Grammar": {
+              "with_marks": 63,
+              "without_marks": 15,
+              "coverage_pct": 81,
+              "learners_missing_sample": [
+                "BRAVIN ODHIAMBO",
+                "CLINTON OMONDI",
+                "Emanuel Cloude",
+                "EMMANUEL SONELA",
+                "EVY MARION",
+                "FABRIGAS OMONDI",
+                "JOHN OTIENO",
+                "Kach Nyok",
+                "Keyla Anie",
+                "KEYSHIA MINAJ",
+                "LACRISHIAN ATIENO",
+                "MAXMIRIAM ATIENO",
+                "TWAYNE VALINE",
+                "VIDAH WHITE",
+                "Vidahwhite Aswina"
+              ]
+            },
+            "English Literature": {
+              "with_marks": 63,
+              "without_marks": 15,
+              "coverage_pct": 81,
+              "learners_missing_sample": [
+                "BRAVIN ODHIAMBO",
+                "CLINTON OMONDI",
+                "Emanuel Cloude",
+                "EMMANUEL SONELA",
+                "EVY MARION",
+                "FABRIGAS OMONDI",
+                "JOHN OTIENO",
+                "Kach Nyok",
+                "Keyla Anie",
+                "KEYSHIA MINAJ",
+                "LACRISHIAN ATIENO",
+                "MAXMIRIAM ATIENO",
+                "TWAYNE VALINE",
+                "VIDAH WHITE",
+                "Vidahwhite Aswina"
+              ]
+            },
+            "Integrated Science": {
+              "with_marks": 69,
+              "without_marks": 9,
+              "coverage_pct": 88,
+              "learners_missing_sample": [
+                "Emanuel Cloude",
+                "Fabrigras Omandi",
+                "Ivy Marian",
+                "Kach Nyok",
+                "Keishia Minagi",
+                "Keyla Anie",
+                "Tracyne Valina",
+                "Vidahwhite Aswina",
+                "Violette Awoira"
+              ]
+            },
+            "Integrated Science Paper 1": {
+              "with_marks": 69,
+              "without_marks": 9,
+              "coverage_pct": 88,
+              "learners_missing_sample": [
+                "Emanuel Cloude",
+                "Fabrigras Omandi",
+                "Ivy Marian",
+                "Kach Nyok",
+                "Keishia Minagi",
+                "Keyla Anie",
+                "Tracyne Valina",
+                "Vidahwhite Aswina",
+                "Violette Awoira"
+              ]
+            },
+            "Integrated Science Paper 2": {
+              "with_marks": 69,
+              "without_marks": 9,
+              "coverage_pct": 88,
+              "learners_missing_sample": [
+                "Emanuel Cloude",
+                "Fabrigras Omandi",
+                "Ivy Marian",
+                "Kach Nyok",
+                "Keishia Minagi",
+                "Keyla Anie",
+                "Tracyne Valina",
+                "Vidahwhite Aswina",
+                "Violette Awoira"
+              ]
+            },
+            "Kiswahili Insha": {
+              "with_marks": 68,
+              "without_marks": 10,
+              "coverage_pct": 87,
+              "learners_missing_sample": [
+                "Emanuel Cloude",
+                "EVY MARION",
+                "Fabrigras Omandi",
+                "Ivy Marian",
+                "Kach Nyok",
+                "Keishia Minagi",
+                "Keyla Anie",
+                "Tracyne Valina",
+                "Vidahwhite Aswina",
+                "Violette Awoira"
+              ]
+            },
+            "Kiswahili Jumla": {
+              "with_marks": 68,
+              "without_marks": 10,
+              "coverage_pct": 87,
+              "learners_missing_sample": [
+                "Emanuel Cloude",
+                "EVY MARION",
+                "Fabrigras Omandi",
+                "Ivy Marian",
+                "Kach Nyok",
+                "Keishia Minagi",
+                "Keyla Anie",
+                "Tracyne Valina",
+                "Vidahwhite Aswina",
+                "Violette Awoira"
+              ]
+            },
+            "Kiswahili Lugha": {
+              "with_marks": 68,
+              "without_marks": 10,
+              "coverage_pct": 87,
+              "learners_missing_sample": [
+                "Emanuel Cloude",
+                "EVY MARION",
+                "Fabrigras Omandi",
+                "Ivy Marian",
+                "Kach Nyok",
+                "Keishia Minagi",
+                "Keyla Anie",
+                "Tracyne Valina",
+                "Vidahwhite Aswina",
+                "Violette Awoira"
+              ]
+            },
+            "Mathematics": {
+              "with_marks": 69,
+              "without_marks": 9,
+              "coverage_pct": 88,
+              "learners_missing_sample": [
+                "Emanuel Cloude",
+                "Fabrigras Omandi",
+                "Ivy Marian",
+                "Kach Nyok",
+                "Keishia Minagi",
+                "Keyla Anie",
+                "Tracyne Valina",
+                "Vidahwhite Aswina",
+                "Violette Awoira"
+              ]
+            },
+            "Pre-Technical Studies": {
+              "with_marks": 68,
+              "without_marks": 10,
+              "coverage_pct": 87,
+              "learners_missing_sample": [
+                "Emanuel Cloude",
+                "EMMANUEL SONELA",
+                "EVY MARION",
+                "Fabrigras Omandi",
+                "Kach Nyok",
+                "Keishia Minagi",
+                "Keyla Anie",
+                "Tracyne Valina",
+                "Vidahwhite Aswina",
+                "Violette Awoira"
+              ]
+            },
+            "Religious Education": {
+              "with_marks": 66,
+              "without_marks": 12,
+              "coverage_pct": 85,
+              "learners_missing_sample": [
+                "BENITA MARTINA",
+                "Emanuel Cloude",
+                "Fabrigras Omandi",
+                "Ivy Marian",
+                "JOHN OTIENO",
+                "Kach Nyok",
+                "Keishia Minagi",
+                "Keyla Anie",
+                "SHANTEL SCARLET",
+                "Tracyne Valina",
+                "Vidahwhite Aswina",
+                "Violette Awoira"
+              ]
+            }
+          }
+        },
+        "Yellow": {
+          "learners_on_roll": 77,
+          "learning_areas_entered": 20,
+          "learning_areas": {
+            "Agriculture": {
+              "with_marks": 64,
+              "without_marks": 13,
+              "coverage_pct": 83,
+              "learners_missing_sample": [
+                "Agorol Ma",
+                "Avril Cate",
+                "AVRIL CATE ACHIENG",
+                "BOAZ ABIYA",
+                "BOAZ OTIENO",
+                "CLEMENT OUMA",
+                "Doreen Oketch",
+                "DORINE ATIENO OKEC",
+                "EDWIN ODHIAMBO",
+                "LIZZY ANN",
+                "Mitchelle Khendy Odhiambo",
+                "VONIA VEALER",
+                "Vonrai Velear"
+              ]
+            },
+            "Agriculture and Nutrition": {
+              "with_marks": 64,
+              "without_marks": 13,
+              "coverage_pct": 83,
+              "learners_missing_sample": [
+                "Agorol Ma",
+                "Avril Cate",
+                "AVRIL CATE ACHIENG",
+                "BOAZ ABIYA",
+                "BOAZ OTIENO",
+                "CLEMENT OUMA",
+                "Doreen Oketch",
+                "DORINE ATIENO OKEC",
+                "EDWIN ODHIAMBO",
+                "LIZZY ANN",
+                "Mitchelle Khendy Odhiambo",
+                "VONIA VEALER",
+                "Vonrai Velear"
+              ]
+            },
+            "CRE": {
+              "with_marks": 64,
+              "without_marks": 13,
+              "coverage_pct": 83,
+              "learners_missing_sample": [
+                "Agorol Ma",
+                "Avril Cate",
+                "AVRIL CATE ACHIENG",
+                "BOAZ ABIYA",
+                "BOAZ OTIENO",
+                "CLEMENT OUMA",
+                "Doreen Oketch",
+                "DORINE ATIENO OKEC",
+                "EDWIN ODHIAMBO",
+                "LIZZY ANN",
+                "Mitchelle Khendy Odhiambo",
+                "VONIA VEALER",
+                "Vonrai Velear"
+              ]
+            },
+            "Christian Religious Education Activities": {
+              "with_marks": 64,
+              "without_marks": 13,
+              "coverage_pct": 83,
+              "learners_missing_sample": [
+                "Agorol Ma",
+                "Avril Cate",
+                "AVRIL CATE ACHIENG",
+                "BOAZ ABIYA",
+                "BOAZ OTIENO",
+                "CLEMENT OUMA",
+                "Doreen Oketch",
+                "DORINE ATIENO OKEC",
+                "EDWIN ODHIAMBO",
+                "LIZZY ANN",
+                "Mitchelle Khendy Odhiambo",
+                "VONIA VEALER",
+                "Vonrai Velear"
+              ]
+            },
+            "Creative Arts": {
+              "with_marks": 63,
+              "without_marks": 14,
+              "coverage_pct": 82,
+              "learners_missing_sample": [
+                "Agorol Ma",
+                "Avril Cate",
+                "AVRIL CATE ACHIENG",
+                "BOAZ ABIYA",
+                "BOAZ OTIENO",
+                "CHRISTIAN OMUSINA",
+                "CLEMENT OUMA",
+                "Doreen Oketch",
+                "DORINE ATIENO OKEC",
+                "EDWIN ODHIAMBO",
+                "Lizi Am",
+                "Mitchelle Khendy Odhiambo",
+                "VONIA VEALER",
+                "Vonia Velear"
+              ]
+            },
+            "Creative Arts and Sports": {
+              "with_marks": 63,
+              "without_marks": 14,
+              "coverage_pct": 82,
+              "learners_missing_sample": [
+                "Agorol Ma",
+                "Avril Cate",
+                "AVRIL CATE ACHIENG",
+                "BOAZ ABIYA",
+                "BOAZ OTIENO",
+                "CHRISTIAN OMUSINA",
+                "CLEMENT OUMA",
+                "Doreen Oketch",
+                "DORINE ATIENO OKEC",
+                "EDWIN ODHIAMBO",
+                "Lizi Am",
+                "Mitchelle Khendy Odhiambo",
+                "VONIA VEALER",
+                "Vonia Velear"
+              ]
+            },
+            "English Composition": {
+              "with_marks": 63,
+              "without_marks": 14,
+              "coverage_pct": 82,
+              "learners_missing_sample": [
+                "Agorol Ma",
+                "Avril Cate",
+                "Avril Cate",
+                "BOAZ ABIYA",
+                "BOAZ OTIENO",
+                "BOB RALPH",
+                "CLEMENT OUMA",
+                "Doreen Oketch",
+                "Doreen Oketch",
+                "EDWIN ODHIAMBO",
+                "Mitchelle Khendy Odhiambo",
+                "Vonia Velear",
+                "Vonrai Velear",
+                "ZADOCK OTIENO"
+              ]
+            },
+            "English Grammar": {
+              "with_marks": 63,
+              "without_marks": 14,
+              "coverage_pct": 82,
+              "learners_missing_sample": [
+                "Agorol Ma",
+                "Avril Cate",
+                "Avril Cate",
+                "BOAZ ABIYA",
+                "BOAZ OTIENO",
+                "BOB RALPH",
+                "CLEMENT OUMA",
+                "Doreen Oketch",
+                "Doreen Oketch",
+                "EDWIN ODHIAMBO",
+                "Mitchelle Khendy Odhiambo",
+                "Vonia Velear",
+                "Vonrai Velear",
+                "ZADOCK OTIENO"
+              ]
+            },
+            "English Literature": {
+              "with_marks": 63,
+              "without_marks": 14,
+              "coverage_pct": 82,
+              "learners_missing_sample": [
+                "Agorol Ma",
+                "Avril Cate",
+                "Avril Cate",
+                "BOAZ ABIYA",
+                "BOAZ OTIENO",
+                "BOB RALPH",
+                "CLEMENT OUMA",
+                "Doreen Oketch",
+                "Doreen Oketch",
+                "EDWIN ODHIAMBO",
+                "Mitchelle Khendy Odhiambo",
+                "Vonia Velear",
+                "Vonrai Velear",
+                "ZADOCK OTIENO"
+              ]
+            },
+            "English/KSL": {
+              "with_marks": 21,
+              "without_marks": 56,
+              "coverage_pct": 27,
+              "learners_missing_sample": [
+                "Agorol Ma",
+                "Avril Cate",
+                "Avril Cate",
+                "BOAZ ABIYA",
+                "BOAZ OTIENO",
+                "BOB RALPH",
+                "CLEMENT OUMA",
+                "Doreen Oketch",
+                "Doreen Oketch",
+                "EDWIN ODHIAMBO",
+                "FAITH ACHIENG",
+                "FREDRICK BATUKE",
+                "GEORGE OTIENO",
+                "GLORY ACHIENG",
+                "HILGARD ATIENO"
+              ]
+            },
+            "Integrated Science": {
+              "with_marks": 63,
+              "without_marks": 14,
+              "coverage_pct": 82,
+              "learners_missing_sample": [
+                "Agorol Ma",
+                "Avril Cate",
+                "AVRIL CATE ACHIENG",
+                "BOAZ ABIYA",
+                "BOAZ OTIENO",
+                "CLEMENT OUMA",
+                "Doreen Oketch",
+                "DORINE ATIENO OKEC",
+                "EDWIN ODHIAMBO",
+                "Lizi Am",
+                "MITCHEL KHENDY",
+                "TOBBY RENNY",
+                "VONIA VEALER",
+                "Vonrai Velear"
+              ]
+            },
+            "Integrated Science Paper 1": {
+              "with_marks": 63,
+              "without_marks": 14,
+              "coverage_pct": 82,
+              "learners_missing_sample": [
+                "Agorol Ma",
+                "Avril Cate",
+                "AVRIL CATE ACHIENG",
+                "BOAZ ABIYA",
+                "BOAZ OTIENO",
+                "CLEMENT OUMA",
+                "Doreen Oketch",
+                "DORINE ATIENO OKEC",
+                "EDWIN ODHIAMBO",
+                "Lizi Am",
+                "MITCHEL KHENDY",
+                "TOBBY RENNY",
+                "VONIA VEALER",
+                "Vonrai Velear"
+              ]
+            },
+            "Integrated Science Paper 2": {
+              "with_marks": 62,
+              "without_marks": 15,
+              "coverage_pct": 81,
+              "learners_missing_sample": [
+                "Agorol Ma",
+                "Avril Cate",
+                "AVRIL CATE ACHIENG",
+                "BOAZ ABIYA",
+                "BOAZ OTIENO",
+                "CHRISTIAN OMUSINA",
+                "CLEMENT OUMA",
+                "Doreen Oketch",
+                "DORINE ATIENO OKEC",
+                "EDWIN ODHIAMBO",
+                "Lizi Am",
+                "MITCHEL KHENDY",
+                "TOBBY RENNY",
+                "VONIA VEALER",
+                "Vonrai Velear"
+              ]
+            },
+            "Kiswahili Insha": {
+              "with_marks": 64,
+              "without_marks": 13,
+              "coverage_pct": 83,
+              "learners_missing_sample": [
+                "Agorol Ma",
+                "Avril Cate",
+                "AVRIL CATE ACHIENG",
+                "BOAZ ABIYA",
+                "BOAZ OTIENO",
+                "CLEMENT OUMA",
+                "Doreen Oketch",
+                "DORINE ATIENO OCHU",
+                "EDWIN ODHIAMBO",
+                "LIZZY ANN",
+                "Mitchelle Khendy Odhiambo",
+                "VONIA VEALER",
+                "Vonrai Velear"
+              ]
+            },
+            "Kiswahili Jumla": {
+              "with_marks": 64,
+              "without_marks": 13,
+              "coverage_pct": 83,
+              "learners_missing_sample": [
+                "Agorol Ma",
+                "Avril Cate",
+                "AVRIL CATE ACHIENG",
+                "BOAZ ABIYA",
+                "BOAZ OTIENO",
+                "CLEMENT OUMA",
+                "Doreen Oketch",
+                "DORINE ATIENO OCHU",
+                "EDWIN ODHIAMBO",
+                "LIZZY ANN",
+                "Mitchelle Khendy Odhiambo",
+                "VONIA VEALER",
+                "Vonrai Velear"
+              ]
+            },
+            "Kiswahili Lugha": {
+              "with_marks": 64,
+              "without_marks": 13,
+              "coverage_pct": 83,
+              "learners_missing_sample": [
+                "Agorol Ma",
+                "Avril Cate",
+                "AVRIL CATE ACHIENG",
+                "BOAZ ABIYA",
+                "BOAZ OTIENO",
+                "CLEMENT OUMA",
+                "Doreen Oketch",
+                "DORINE ATIENO OCHU",
+                "EDWIN ODHIAMBO",
+                "LIZZY ANN",
+                "Mitchelle Khendy Odhiambo",
+                "VONIA VEALER",
+                "Vonrai Velear"
+              ]
+            },
+            "Mathematics": {
+              "with_marks": 68,
+              "without_marks": 9,
+              "coverage_pct": 88,
+              "learners_missing_sample": [
+                "Agorol Ma",
+                "Avril Cate",
+                "Avril Cate",
+                "Doreen Oketch",
+                "Doreen Oketch",
+                "Lizi Am",
+                "Mitchelle Khendy Odhiambo",
+                "Vonia Velear",
+                "Vonrai Velear"
+              ]
+            },
+            "Pre-Technical Studies": {
+              "with_marks": 63,
+              "without_marks": 14,
+              "coverage_pct": 82,
+              "learners_missing_sample": [
+                "Agorol Ma",
+                "Avril Cate",
+                "AVRIL CATE ACHIENG",
+                "BOAZ ABIYA",
+                "BOAZ OTIENO",
+                "CHRISTIAN OMUSINA",
+                "CLEMENT OUMA",
+                "Doreen Oketch",
+                "EDWIN ODHIAMBO",
+                "LIZZY ANN",
+                "Mitchelle Khendy Odhiambo",
+                "ROONEY OGUTU",
+                "Vonia Velear",
+                "Vonrai Velear"
+              ]
+            },
+            "Religious Education": {
+              "with_marks": 64,
+              "without_marks": 13,
+              "coverage_pct": 83,
+              "learners_missing_sample": [
+                "Agorol Ma",
+                "Avril Cate",
+                "AVRIL CATE ACHIENG",
+                "BOAZ ABIYA",
+                "BOAZ OTIENO",
+                "CLEMENT OUMA",
+                "Doreen Oketch",
+                "DORINE ATIENO OKEC",
+                "EDWIN ODHIAMBO",
+                "LIZZY ANN",
+                "Mitchelle Khendy Odhiambo",
+                "VONIA VEALER",
+                "Vonrai Velear"
+              ]
+            },
+            "Social Studies": {
+              "with_marks": 65,
+              "without_marks": 12,
+              "coverage_pct": 84,
+              "learners_missing_sample": [
+                "Agorol Ma",
+                "Avril Cate",
+                "AVRIL CATE ACHIENG",
+                "BOAZ ABIYA",
+                "BOAZ OTIENO",
+                "CLEMENT OUMA",
+                "Doreen Oketch",
+                "EDWIN ODHIAMBO",
+                "LIZZY ANN",
+                "Mitchelle Khendy Odhiambo",
+                "Vonia Velear",
+                "Vonrai Velear"
+              ]
+            }
+          }
+        }
+      },
+      "total_learners": 296
+    },
+    "Grade 8": {
+      "streams": {
+        "Blue": {
+          "learners_on_roll": 64,
+          "learning_areas_entered": 4,
+          "learning_areas": {
+            "English Composition": {
+              "with_marks": 64,
+              "without_marks": 0,
+              "coverage_pct": 100,
+              "learners_missing_sample": []
+            },
+            "English Grammar": {
+              "with_marks": 64,
+              "without_marks": 0,
+              "coverage_pct": 100,
+              "learners_missing_sample": []
+            },
+            "English Literature": {
+              "with_marks": 64,
+              "without_marks": 0,
+              "coverage_pct": 100,
+              "learners_missing_sample": []
+            },
+            "English/KSL": {
+              "with_marks": 61,
+              "without_marks": 3,
+              "coverage_pct": 95,
+              "learners_missing_sample": [
+                "MELVIN OCHIENG",
+                "QUETTY AWUOR",
+                "WHITNEY OUMA"
+              ]
+            }
+          }
+        },
+        "Orange": {
+          "learners_on_roll": 71,
+          "learning_areas_entered": 5,
+          "learning_areas": {
+            "Agriculture": {
+              "with_marks": 58,
+              "without_marks": 13,
+              "coverage_pct": 82,
+              "learners_missing_sample": [
+                "Deric Onsare",
+                "DERRICK ONSARE",
+                "Derrrick Onsaire",
+                "Derrrick Onsaire",
+                "Derrrick Onsaire",
+                "Felix Hyden",
+                "Francis Gerald",
+                "HAIDEN FELIX ODHIAMBO",
+                "JOY ANNE AKANYO",
+                "JOY MARY ATIENO",
+                "JOY RACHEAL",
+                "MICHAEL OUDA",
+                "Trevis Omondi"
+              ]
+            },
+            "Agriculture and Nutrition": {
+              "with_marks": 58,
+              "without_marks": 13,
+              "coverage_pct": 82,
+              "learners_missing_sample": [
+                "Deric Onsare",
+                "DERRICK ONSARE",
+                "Derrrick Onsaire",
+                "Derrrick Onsaire",
+                "Derrrick Onsaire",
+                "Felix Hyden",
+                "Francis Gerald",
+                "HAIDEN FELIX ODHIAMBO",
+                "JOY ANNE AKANYO",
+                "JOY MARY ATIENO",
+                "JOY RACHEAL",
+                "MICHAEL OUDA",
+                "Trevis Omondi"
+              ]
+            },
+            "English Composition": {
+              "with_marks": 62,
+              "without_marks": 9,
+              "coverage_pct": 87,
+              "learners_missing_sample": [
+                "Deric Onsare",
+                "DERRICK ONSARE",
+                "Felix Hyden",
+                "Francis Gerald",
+                "HAIDEN FELIX ODHIAMBO",
+                "JOY ANNE AKANYO",
+                "JOY MARY ATIENO",
+                "JOY RACHEAL",
+                "Trevis Omondi"
+              ]
+            },
+            "English Grammar": {
+              "with_marks": 61,
+              "without_marks": 10,
+              "coverage_pct": 86,
+              "learners_missing_sample": [
+                "Deric Onsare",
+                "DERRICK ONSARE",
+                "Felix Hyden",
+                "Francis Gerald",
+                "HAIDEN FELIX ODHIAMBO",
+                "JOY ANNE AKANYO",
+                "JOY MARY ATIENO",
+                "JOY RACHEAL",
+                "MATHIAS TREVIS",
+                "STACY AKINYI"
+              ]
+            },
+            "English Literature": {
+              "with_marks": 63,
+              "without_marks": 8,
+              "coverage_pct": 89,
+              "learners_missing_sample": [
+                "Deric Onsare",
+                "DERRICK ONSARE",
+                "Felix Hyden",
+                "Francis Gerald",
+                "HAIDEN FELIX ODHIAMBO",
+                "JOY ANNE AKANYO",
+                "JOY MARY ATIENO",
+                "JOY RACHEAL"
+              ]
+            }
+          }
+        },
+        "Violet": {
+          "learners_on_roll": 59,
+          "learning_areas_entered": 0,
+          "learning_areas": {}
+        },
+        "Yellow": {
+          "learners_on_roll": 61,
+          "learning_areas_entered": 1,
+          "learning_areas": {
+            "Pre-Technical Studies": {
+              "with_marks": 1,
+              "without_marks": 60,
+              "coverage_pct": 2,
+              "learners_missing_sample": [
+                "ADRIAN WILLIS",
+                "ALEX OPIYO",
+                "AVRIL AUMA",
+                "BERYL AKOTH",
+                "BILL CLINTON",
+                "BROOKS OTIENO",
+                "CARLOS OTIENO",
+                "CLARA ATIENO",
+                "CLINTON ODEMBA",
+                "DEZARIE ANYANGO",
+                "DICKENS CALMY",
+                "DORCAS MITCHEL",
+                "ELVIN SOPHY",
+                "EMANUEL ROMEO",
+                "EVET AKINYI"
+              ]
+            }
+          }
+        }
+      },
+      "total_learners": 255
+    },
+    "Grade 7": {
+      "streams": {
+        "Blue": {
+          "learners_on_roll": 59,
+          "learning_areas_entered": 4,
+          "learning_areas": {
+            "English Composition": {
+              "with_marks": 57,
+              "without_marks": 2,
+              "coverage_pct": 97,
+              "learners_missing_sample": [
+                "IAN OTIENO",
+                "YRON JUNIOR"
+              ]
+            },
+            "English Grammar": {
+              "with_marks": 57,
+              "without_marks": 2,
+              "coverage_pct": 97,
+              "learners_missing_sample": [
+                "IAN OTIENO",
+                "YRON JUNIOR"
+              ]
+            },
+            "English Literature": {
+              "with_marks": 57,
+              "without_marks": 2,
+              "coverage_pct": 97,
+              "learners_missing_sample": [
+                "IAN OTIENO",
+                "YRON JUNIOR"
+              ]
+            },
+            "English/KSL": {
+              "with_marks": 57,
+              "without_marks": 2,
+              "coverage_pct": 97,
+              "learners_missing_sample": [
+                "IAN OTIENO",
+                "YRON JUNIOR"
+              ]
+            }
+          }
+        },
+        "Orange": {
+          "learners_on_roll": 58,
+          "learning_areas_entered": 0,
+          "learning_areas": {}
+        },
+        "Violet": {
+          "learners_on_roll": 58,
+          "learning_areas_entered": 4,
+          "learning_areas": {
+            "English Composition": {
+              "with_marks": 55,
+              "without_marks": 3,
+              "coverage_pct": 95,
+              "learners_missing_sample": [
+                "ASHLEY NICOLE",
+                "COLBRIGHT SAMUEL",
+                "IBRAHIM RONNY"
+              ]
+            },
+            "English Grammar": {
+              "with_marks": 55,
+              "without_marks": 3,
+              "coverage_pct": 95,
+              "learners_missing_sample": [
+                "ASHLEY NICOLE",
+                "COLBRIGHT SAMUEL",
+                "IBRAHIM RONNY"
+              ]
+            },
+            "English Literature": {
+              "with_marks": 55,
+              "without_marks": 3,
+              "coverage_pct": 95,
+              "learners_missing_sample": [
+                "ASHLEY NICOLE",
+                "COLBRIGHT SAMUEL",
+                "IBRAHIM RONNY"
+              ]
+            },
+            "English/KSL": {
+              "with_marks": 55,
+              "without_marks": 3,
+              "coverage_pct": 95,
+              "learners_missing_sample": [
+                "ASHLEY NICOLE",
+                "COLBRIGHT SAMUEL",
+                "IBRAHIM RONNY"
+              ]
+            }
+          }
+        },
+        "Yellow": {
+          "learners_on_roll": 61,
+          "learning_areas_entered": 4,
+          "learning_areas": {
+            "English Composition": {
+              "with_marks": 60,
+              "without_marks": 1,
+              "coverage_pct": 98,
+              "learners_missing_sample": [
+                "WHITNEY ASHLEY"
+              ]
+            },
+            "English Grammar": {
+              "with_marks": 60,
+              "without_marks": 1,
+              "coverage_pct": 98,
+              "learners_missing_sample": [
+                "WHITNEY ASHLEY"
+              ]
+            },
+            "English Literature": {
+              "with_marks": 60,
+              "without_marks": 1,
+              "coverage_pct": 98,
+              "learners_missing_sample": [
+                "WHITNEY ASHLEY"
+              ]
+            },
+            "English/KSL": {
+              "with_marks": 60,
+              "without_marks": 1,
+              "coverage_pct": 98,
+              "learners_missing_sample": [
+                "WHITNEY ASHLEY"
+              ]
+            }
+          }
+        }
+      },
+      "total_learners": 236
+    },
+    "Grade 6": {
+      "streams": {
+        "Orange": {
+          "learners_on_roll": 77,
+          "learning_areas_entered": 0,
+          "learning_areas": {}
+        },
+        "Violet": {
+          "learners_on_roll": 77,
+          "learning_areas_entered": 1,
+          "learning_areas": {
+            "Religious Education": {
+              "with_marks": 77,
+              "without_marks": 0,
+              "coverage_pct": 100,
+              "learners_missing_sample": []
+            }
+          }
+        },
+        "Yellow": {
+          "learners_on_roll": 83,
+          "learning_areas_entered": 0,
+          "learning_areas": {}
+        }
+      },
+      "total_learners": 237
+    },
+    "Grade 5": {
+      "streams": {
+        "Orange": {
+          "learners_on_roll": 92,
+          "learning_areas_entered": 1,
+          "learning_areas": {
+            "English/KSL": {
+              "with_marks": 89,
+              "without_marks": 3,
+              "coverage_pct": 97,
+              "learners_missing_sample": [
+                "Nicholus Odhiambo",
+                "SAMWEL BRANDON",
+                "TRACY ATIENO"
+              ]
+            }
+          }
+        },
+        "Violet": {
+          "learners_on_roll": 95,
+          "learning_areas_entered": 0,
+          "learning_areas": {}
+        },
+        "Yellow": {
+          "learners_on_roll": 90,
+          "learning_areas_entered": 0,
+          "learning_areas": {}
+        }
+      },
+      "total_learners": 277
+    },
+    "Grade 4": {
+      "streams": {
+        "Orange": {
+          "learners_on_roll": 88,
+          "learning_areas_entered": 3,
+          "learning_areas": {
+            "Agriculture and Nutrition": {
+              "with_marks": 83,
+              "without_marks": 5,
+              "coverage_pct": 94,
+              "learners_missing_sample": [
+                "CLIFFORD OLOO",
+                "KALVIN KENN",
+                "MARYANN ATIENO",
+                "MEAGAN AKINYI",
+                "SHANTEL ADHIAMBO"
+              ]
+            },
+            "Creative Arts": {
+              "with_marks": 83,
+              "without_marks": 5,
+              "coverage_pct": 94,
+              "learners_missing_sample": [
+                "CLIFFORD OLOO",
+                "KALVIN KENN",
+                "MARYANN ATIENO",
+                "MEAGAN AKINYI",
+                "SHANTEL ADHIAMBO"
+              ]
+            },
+            "Mathematics": {
+              "with_marks": 85,
+              "without_marks": 3,
+              "coverage_pct": 97,
+              "learners_missing_sample": [
+                "MARYANN ATIENO",
+                "MEAGAN AKINYI",
+                "SHANTEL ADHIAMBO"
+              ]
+            }
+          }
+        },
+        "Violet": {
+          "learners_on_roll": 94,
+          "learning_areas_entered": 5,
+          "learning_areas": {
+            "Agriculture and Nutrition": {
+              "with_marks": 5,
+              "without_marks": 89,
+              "coverage_pct": 5,
+              "learners_missing_sample": [
+                "BENSON OGINGA",
+                "BRILIANT KAGEHA",
+                "CATHRINE NDUNG'E",
+                "CHAROLINE JOY",
+                "CHRISPINE MACKENZIE",
+                "CHRISTABEL REAGAN",
+                "CHRISTIAN LAWRENCE",
+                "CINDY SHERYDEL",
+                "DESARIE JANEM",
+                "DIANA ACHIENG",
+                "DICKENS FELONS",
+                "DORINE SANDRA",
+                "EMMACULATE ACHIENG",
+                "ESTHER BARAKA",
+                "EZRA JIERO"
+              ]
+            },
+            "Creative Arts": {
+              "with_marks": 92,
+              "without_marks": 2,
+              "coverage_pct": 98,
+              "learners_missing_sample": [
+                "CHRISTIAN LAWRENCE",
+                "DIANA ACHIENG"
+              ]
+            },
+            "Kiswahili/KSL": {
+              "with_marks": 58,
+              "without_marks": 36,
+              "coverage_pct": 62,
+              "learners_missing_sample": [
+                "ANVIL OCHIENG",
+                "DIANA ACHIENG",
+                "NAVIAN NELLY",
+                "NELSON OMONDI",
+                "NICOLE TIFANY",
+                "NOAH BARAKA",
+                "PATIENCE ELIZABETH",
+                "PATIENCE JOY",
+                "PRECIOUS ACHIENG",
+                "PRECIOUS NASERIAN",
+                "PRIANKAR MALLIN",
+                "ROSEMARY ACHIENG",
+                "RUNO ONZERE",
+                "RUTH ACHIENG",
+                "RYAN OSANO"
+              ]
+            },
+            "Mathematics": {
+              "with_marks": 92,
+              "without_marks": 2,
+              "coverage_pct": 98,
+              "learners_missing_sample": [
+                "ANVIL OCHIENG",
+                "DIANA ACHIENG"
+              ]
+            },
+            "Religious Education": {
+              "with_marks": 90,
+              "without_marks": 4,
+              "coverage_pct": 96,
+              "learners_missing_sample": [
+                "ANVIL OCHIENG",
+                "DIANA ACHIENG",
+                "MITCHEL AWUOR",
+                "TYLER JERMIN"
+              ]
+            }
+          }
+        },
+        "Yellow": {
+          "learners_on_roll": 90,
+          "learning_areas_entered": 4,
+          "learning_areas": {
+            "Agriculture and Nutrition": {
+              "with_marks": 4,
+              "without_marks": 86,
+              "coverage_pct": 4,
+              "learners_missing_sample": [
+                "BELLA CHRISTINE",
+                "BINNY CALVINCE",
+                "BLAINE DAMIAN",
+                "BRIAN OMONDI",
+                "BRIGIT ATIENO",
+                "BRUNO ESIBWE",
+                "CARREN AKINYI",
+                "CATHY AKINYI",
+                "CHERLENE ANYANGO",
+                "CHRISTOPHER EMMANUEL",
+                "CLEOPATRA LEVY",
+                "CONSTANCIA QUEEN",
+                "CORAZON AQUINO",
+                "DADDLY OKETCH",
+                "DAMARIS MASITSA"
+              ]
+            },
+            "Creative Arts": {
+              "with_marks": 88,
+              "without_marks": 2,
+              "coverage_pct": 98,
+              "learners_missing_sample": [
+                "EPHY AMONDI",
+                "Maryline Marble"
+              ]
+            },
+            "Mathematics": {
+              "with_marks": 88,
+              "without_marks": 2,
+              "coverage_pct": 98,
+              "learners_missing_sample": [
+                "EPHY AMONDI",
+                "Maryline Marble"
+              ]
+            },
+            "Religious Education": {
+              "with_marks": 84,
+              "without_marks": 6,
+              "coverage_pct": 93,
+              "learners_missing_sample": [
+                "BRIAN OMONDI",
+                "EPHY AMONDI",
+                "Maryline Marble",
+                "RONALD REAGAN",
+                "SHENAISHA JUWEL",
+                "VENUS MONTANA"
+              ]
+            }
+          }
+        }
+      },
+      "total_learners": 272
+    },
+    "Grade 3": {
+      "streams": {
+        "Orange": {
+          "learners_on_roll": 74,
+          "learning_areas_entered": 0,
+          "learning_areas": {}
+        },
+        "Violet": {
+          "learners_on_roll": 79,
+          "learning_areas_entered": 0,
+          "learning_areas": {}
+        },
+        "Yellow": {
+          "learners_on_roll": 81,
+          "learning_areas_entered": 1,
+          "learning_areas": {
+            "Mathematical Activities": {
+              "with_marks": 1,
+              "without_marks": 80,
+              "coverage_pct": 1,
+              "learners_missing_sample": [
+                "ALICIA SHALET",
+                "ALWEL ATEM",
+                "ANDY ASHLEY",
+                "APRIL ADHIAMBO",
+                "ASHARVIN DAVID",
+                "ASHLEY ACHIENG",
+                "ASHLEY NOELA",
+                "AUDREY ADRIANA",
+                "BARACK POLO",
+                "BENTAZIL NASI",
+                "BLESSING TIFFANY",
+                "CARLOS FERNANDEZ",
+                "CAROL HAWI",
+                "CHRISTIAN ODERO",
+                "CINDY KATE"
+              ]
+            }
+          }
+        }
+      },
+      "total_learners": 234
+    },
+    "Grade 2": {
+      "streams": {
+        "Orange": {
+          "learners_on_roll": 76,
+          "learning_areas_entered": 0,
+          "learning_areas": {}
+        },
+        "Violet": {
+          "learners_on_roll": 75,
+          "learning_areas_entered": 0,
+          "learning_areas": {}
+        },
+        "Yellow": {
+          "learners_on_roll": 75,
+          "learning_areas_entered": 0,
+          "learning_areas": {}
+        }
+      },
+      "total_learners": 226
+    },
+    "Grade 1": {
+      "streams": {
+        "Orange": {
+          "learners_on_roll": 73,
+          "learning_areas_entered": 5,
+          "learning_areas": {
+            "English Grammar": {
+              "with_marks": 41,
+              "without_marks": 32,
+              "coverage_pct": 56,
+              "learners_missing_sample": [
+                "ABIGAEL NURU",
+                "CALVIN DAVID",
+                "CHRISTIAN GOLD",
+                "DAVID GRAHAMS",
+                "ETHAN DYLAN",
+                "ETINA LORINE",
+                "FIDEL ODHIAMBO",
+                "GEORGE ODONGO",
+                "HANSTON MALCOM OTIENO",
+                "JEFFLINE BRITTA",
+                "JOYLET NALISA",
+                "MARIA SHALOM",
+                "MARY ANYANGO",
+                "MC'DONALD HAWI",
+                "MEGGAN BEVERLY"
+              ]
+            },
+            "English Literature": {
+              "with_marks": 42,
+              "without_marks": 31,
+              "coverage_pct": 58,
+              "learners_missing_sample": [
+                "ABIGAEL NURU",
+                "CALVIN DAVID",
+                "CHRISTIAN GOLD",
+                "DAVID GRAHAMS",
+                "ETHAN DYLAN",
+                "ETINA LORINE",
+                "FIDEL ODHIAMBO",
+                "GEORGE ODONGO",
+                "HANSTON MALCOM OTIENO",
+                "JOYLET NALISA",
+                "MARIA SHALOM",
+                "MARY ANYANGO",
+                "MC'DONALD HAWI",
+                "MEGGAN BEVERLY",
+                "MICHAEL ODHIAMBO"
+              ]
+            },
+            "English Reading": {
+              "with_marks": 40,
+              "without_marks": 33,
+              "coverage_pct": 55,
+              "learners_missing_sample": [
+                "ABIGAEL NURU",
+                "CALVIN DAVID",
+                "CHRISTIAN GOLD",
+                "DAVID GRAHAMS",
+                "ETHAN DYLAN",
+                "ETINA LORINE",
+                "FIDEL ODHIAMBO",
+                "GEORGE ODONGO",
+                "HANSTON MALCOM OTIENO",
+                "JACKLINE ACHIENG",
+                "JOEL OKOTH",
+                "JOYLET NALISA",
+                "MARIA SHALOM",
+                "MARY ANYANGO",
+                "MC'DONALD HAWI"
+              ]
+            },
+            "Integrated Learning Activities": {
+              "with_marks": 60,
+              "without_marks": 13,
+              "coverage_pct": 82,
+              "learners_missing_sample": [
+                "CALVIN DAVID",
+                "DALLIN FINNAH",
+                "DAVID GRAHAMS",
+                "ETINA LORINE",
+                "FAITH MOURINE",
+                "HANSTON MALCOM OTIENO",
+                "JOYLET NALISA",
+                "MICHAEL SAMUEL",
+                "MILTON AGWENGE",
+                "NIMROD ADAMS",
+                "PRECIOUS WILLIAM",
+                "PRECIOUS WILLIAMS",
+                "RADLY WESLEY"
+              ]
+            },
+            "Mathematical Activities": {
+              "with_marks": 3,
+              "without_marks": 70,
+              "coverage_pct": 4,
+              "learners_missing_sample": [
+                "ADRIAN TREVOUR",
+                "BARON NARA ODHIAMBO",
+                "BILLCLINTON OTIENO",
+                "BLESSING HAVI",
+                "BONFACE ODHIAMBO",
+                "BRINA RUTH",
+                "CALVIN DAVID",
+                "CHRISTIAN GOLD",
+                "CLALA OLIVE",
+                "CYNTHIA ADHIAMBO",
+                "DALLIN FINNAH",
+                "DAVID GRAHAMS",
+                "DAVID ODHIAMBO",
+                "DAVIL RICHARD",
+                "EMMANUEL JOHN"
+              ]
+            }
+          }
+        },
+        "Violet": {
+          "learners_on_roll": 70,
+          "learning_areas_entered": 9,
+          "learning_areas": {
+            "English Grammar": {
+              "with_marks": 5,
+              "without_marks": 65,
+              "coverage_pct": 7,
+              "learners_missing_sample": [
+                "ANDRIAN OMONDI",
+                "BLESSING PAMELLA",
+                "BLESSING RADELLA",
+                "BRIAN ONYANGO",
+                "CALEB SAM",
+                "CATHERINE AKINYI",
+                "CLARENCE GEORGE",
+                "CONSLATE JOY",
+                "CTAVIO VALARIA",
+                "DAVID HANNINGTON",
+                "DAVID ODHIAMBO",
+                "DESMOND PETER",
+                "ELOHIM AZOR",
+                "ENOCK DALVINE",
+                "EVELYNE TALIA"
+              ]
+            },
+            "English Literature": {
+              "with_marks": 5,
+              "without_marks": 65,
+              "coverage_pct": 7,
+              "learners_missing_sample": [
+                "ANDRIAN OMONDI",
+                "BLESSING PAMELLA",
+                "BLESSING RADELLA",
+                "BRIAN ONYANGO",
+                "CALEB SAM",
+                "CATHERINE AKINYI",
+                "CLARENCE GEORGE",
+                "CONSLATE JOY",
+                "CTAVIO VALARIA",
+                "DAVID HANNINGTON",
+                "DAVID ODHIAMBO",
+                "DESMOND PETER",
+                "ELOHIM AZOR",
+                "ENOCK DALVINE",
+                "EVELYNE TALIA"
+              ]
+            },
+            "English Reading": {
+              "with_marks": 5,
+              "without_marks": 65,
+              "coverage_pct": 7,
+              "learners_missing_sample": [
+                "ANDRIAN OMONDI",
+                "BLESSING PAMELLA",
+                "BLESSING RADELLA",
+                "BRIAN ONYANGO",
+                "CALEB SAM",
+                "CATHERINE AKINYI",
+                "CLARENCE GEORGE",
+                "CONSLATE JOY",
+                "CTAVIO VALARIA",
+                "DAVID HANNINGTON",
+                "DAVID ODHIAMBO",
+                "DESMOND PETER",
+                "ELOHIM AZOR",
+                "ENOCK DALVINE",
+                "EVELYNE TALIA"
+              ]
+            },
+            "Integrated Learning Activities": {
+              "with_marks": 68,
+              "without_marks": 2,
+              "coverage_pct": 97,
+              "learners_missing_sample": [
+                "ANDRIAN OMONDI",
+                "GILLION RECKY"
+              ]
+            },
+            "Kiswahili Jumla": {
+              "with_marks": 58,
+              "without_marks": 12,
+              "coverage_pct": 83,
+              "learners_missing_sample": [
+                "ANDRIAN OMONDI",
+                "DAVID HANNINGTON",
+                "DAVID ODHIAMBO",
+                "ELOHIM AZOR",
+                "GIANNA ARIEL",
+                "GILLION RECKY",
+                "JACKSON OTIENO",
+                "JANE SCOVIA",
+                "JOSEPH OMONDI",
+                "LISA HARRIET",
+                "PARTRIC JERRY",
+                "TAVLEEN JERREMY"
+              ]
+            },
+            "Kiswahili Kusoma": {
+              "with_marks": 58,
+              "without_marks": 12,
+              "coverage_pct": 83,
+              "learners_missing_sample": [
+                "ANDRIAN OMONDI",
+                "DAVID HANNINGTON",
+                "DAVID ODHIAMBO",
+                "ELOHIM AZOR",
+                "GIANNA ARIEL",
+                "GILLION RECKY",
+                "JACKSON OTIENO",
+                "JANE SCOVIA",
+                "JOSEPH OMONDI",
+                "LISA HARRIET",
+                "PARTRIC JERRY",
+                "TAVLEEN JERREMY"
+              ]
+            },
+            "Kiswahili Language Activities/KSL - Jumla (Total)": {
+              "with_marks": 58,
+              "without_marks": 12,
+              "coverage_pct": 83,
+              "learners_missing_sample": [
+                "ANDRIAN OMONDI",
+                "DAVID HANNINGTON",
+                "DAVID ODHIAMBO",
+                "ELOHIM AZOR",
+                "GIANNA ARIEL",
+                "GILLION RECKY",
+                "JACKSON OTIENO",
+                "JANE SCOVIA",
+                "JOSEPH OMONDI",
+                "LISA HARRIET",
+                "PARTRIC JERRY",
+                "TAVLEEN JERREMY"
+              ]
+            },
+            "Kiswahili Lugha": {
+              "with_marks": 58,
+              "without_marks": 12,
+              "coverage_pct": 83,
+              "learners_missing_sample": [
+                "ANDRIAN OMONDI",
+                "DAVID HANNINGTON",
+                "DAVID ODHIAMBO",
+                "ELOHIM AZOR",
+                "GIANNA ARIEL",
+                "GILLION RECKY",
+                "JACKSON OTIENO",
+                "JANE SCOVIA",
+                "JOSEPH OMONDI",
+                "LISA HARRIET",
+                "PARTRIC JERRY",
+                "TAVLEEN JERREMY"
+              ]
+            },
+            "Mathematical Activities": {
+              "with_marks": 68,
+              "without_marks": 2,
+              "coverage_pct": 97,
+              "learners_missing_sample": [
+                "ANDRIAN OMONDI",
+                "GILLION RECKY"
+              ]
+            }
+          }
+        },
+        "Yellow": {
+          "learners_on_roll": 70,
+          "learning_areas_entered": 0,
+          "learning_areas": {}
+        }
+      },
+      "total_learners": 213
+    }
+  }
+}

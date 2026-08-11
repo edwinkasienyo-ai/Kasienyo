@@ -57,17 +57,25 @@ function buildJoelLaHeaders(laColumnGroups) {
 }
 
 function renderScoreCells(row, laColumnGroups) {
-  const cells = row?.scoreCells?.length ? row.scoreCells : null;
-  if (!cells?.length) {
-    return (laColumnGroups || []).flatMap((g) => g.cols.map(() => "<td>—</td>")).join("");
+  let cells = row?.scoreCells?.length ? row.scoreCells : null;
+  if (!cells?.length && Array.isArray(row?.scores) && row.scores.length && laColumnGroups?.length) {
+    const flatCols = laColumnGroups.flatMap((g) => g.cols || []);
+    cells = row.scores.map((val, i) => ({
+      value: val,
+      label: flatCols[i]?.label || "",
+      isTotal: Boolean(flatCols[i]?.total)
+    }));
   }
-  return cells.map((c) => {
-    const val = c.value != null && c.value !== "" ? c.value : "X";
-    let cls = "";
-    if (val === "X" || val === "Y") cls = " class=\"joel-la-code\"";
-    else if (c.isTotal) cls = " class=\"joel-la-tot\"";
-    return `<td${cls}>${esc(val)}</td>`;
-  }).join("");
+  if (cells?.length) {
+    return cells.map((c) => {
+      const val = c.value != null && c.value !== "" ? c.value : "—";
+      let cls = "";
+      if (val === "X" || val === "Y") cls = " class=\"joel-la-code\"";
+      else if (c.isTotal) cls = " class=\"joel-la-tot\"";
+      return `<td${cls}>${esc(val)}</td>`;
+    }).join("");
+  }
+  return (laColumnGroups || []).flatMap((g) => g.cols.map(() => "<td>—</td>")).join("");
 }
 
 function resolveJoelColumnGroupsFromReport(d) {
@@ -391,7 +399,7 @@ ${(d.learnerRemedial.subjects || []).map((s) => `<tr><td>${esc(s.learning_area)}
   <div class="footer-center">${esc(String(inst.name || "").toUpperCase())}<br>
     <span style="font-size:8px;color:#aac;font-family:Inter,sans-serif;font-weight:400;">
       OFFICIAL ORIGINAL DOCUMENT · ${esc(reportTitle)} · ${totalAssessed.toLocaleString()} Learners · School Mean: ${esc(schoolMean)} · Band: ${esc(schoolBand)}</span></div>
-  <div class="footer-right">THE IMIS ENTERPRISE LIMITED<br>© 2017 THE-IMIS. All Rights Reserved.</div>
+  <div class="footer-right">Barrister Digital Solutions Limited<br>© 2017 THE-IMIS. All Rights Reserved.</div>
 </div>
 </div></div>`;
 }

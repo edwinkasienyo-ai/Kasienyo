@@ -18,10 +18,10 @@ require("dotenv").config();
 const fs = require("fs");
 const path = require("path");
 const { query } = require("../src/config/db");
-const wf = require("../src/services/examWorkflowPipelineService");
 const { normalizeName } = require("../src/services/joelOminoPdfParser");
 const { matchParsedLearnerToDb } = require("../src/services/joelOminoLearnerMatch");
 const { sumComponentParts } = require("../src/services/joelOminoLearningAreaGroups");
+const { purgeImportSourceFiles } = require("./utils/purgeImportSourceFile");
 
 const JOEL_INST = Number(process.env.JOEL_OMINO_INSTITUTION_ID || 3);
 const USER_ID = Number(process.env.IMIS_SYSTEM_USER_ID || 1);
@@ -32,6 +32,12 @@ const DATA_FILE_WAVE4 = path.join(__dirname, "data", "joel-handwritten-marks-bat
 const DATA_FILE_WAVE5 = path.join(__dirname, "data", "joel-handwritten-marks-batch83-wave5.json");
 const DATA_FILE_WAVE6 = path.join(__dirname, "data", "joel-handwritten-marks-batch83-wave6.json");
 const DATA_FILE_WAVE7 = path.join(__dirname, "data", "joel-handwritten-marks-batch83-wave7.json");
+const DATA_FILE_WAVE8 = path.join(__dirname, "data", "joel-handwritten-marks-batch83-wave8.json");
+const DATA_FILE_WAVE9 = path.join(__dirname, "data", "joel-handwritten-marks-batch83-wave9.json");
+const DATA_FILE_WAVE9_IMAGES = path.join(__dirname, "data", "joel-handwritten-marks-batch83-wave9-images.json");
+const DATA_FILE_WAVE10 = path.join(__dirname, "data", "joel-handwritten-marks-batch83-wave10.json");
+const DATA_FILE_WAVE11 = path.join(__dirname, "data", "joel-handwritten-marks-batch83-wave11.json");
+const DATA_FILE_EXT = path.join(__dirname, "data", "joel-handwritten-marks-batch83-ext.json");
 
 const ENGLISH_LAS = {
   pp1: "English Grammar",
@@ -53,6 +59,7 @@ const PRETECH_LA = "Pre-Technical Studies";
 const SST_LA = "Social Studies";
 const MATH_LA = "Mathematics";
 const CRE_LA = "Christian Religious Education Activities";
+const CREATIVE_ARTS_LAS = ["Creative Arts and Sports", "Creative Arts"];
 
 /** Handwritten sheet name -> official register spelling (grade|stream|sheet). */
 const SHEET_DB_ALIASES = {
@@ -88,7 +95,26 @@ const SHEET_DB_ALIASES = {
   "Grade 8|Blue|MOSES ATENGA": "MOSES ATENGA",
   "Grade 8|Blue|NATALY ATIENO": "NATALIE ATIENO",
   "Grade 8|Blue|SHALOM ACHIENG": "SHANTEL SHALOM",
-  "Grade 9|Yellow|AVRIL CARTE": "AVRIL CATE ACHIENG",
+  "Grade 9|Yellow|AVRIL CATE": "AVRIL CATE ACHIENG",
+  "Grade 9|Yellow|DOREEN OKOTCH": "DORINE ATIENO OKEC",
+  "Grade 9|Yellow|FREDERICK BARTUKO": "FREDRICK BATUKE",
+  "Grade 9|Yellow|FREDRICK BARTUKO": "FREDRICK BATUKE",
+  "Grade 9|Yellow|TERAH OMORDI": "TERRA OMONDI",
+  "Grade 9|Yellow|YODAR VOLEAR": "VONIA VEALER",
+  "Grade 9|Orange|LINCON SEBESTIAN": "LINCON SEBASTIAN",
+  "Grade 9|Orange|KEVIN OKOTH": "KEVINE OINDO",
+  "Grade 9|Orange|ALEX OTIENO": "ALEX OTIENO",
+  "Grade 9|Blue|BRANAM BRIGHTONE": "RANNAM BRIGHTON",
+  "Grade 9|Blue|CLIDE AMONY": "CLYDE ANTONY",
+  "Grade 9|Blue|GRANNIS NYAMBEKI": "GRANIS NYAMBEKI",
+  "Grade 9|Blue|PALEK MOU ATEM": "PALEK MOU",
+  "Grade 9|Blue|ERICK JUNIOR O": "ERICK JUNIOR OBILO",
+  "Grade 9|Blue|NAPHTALI OTIENO": "NAFTALLY OTIENO",
+  "Grade 9|Blue|NICOLE JACKY A": "NICOLE ATIENO",
+  "Grade 9|Violet|BRIANA KAGOHA": "RIANA KAGEHA",
+  "Grade 9|Violet|BRIANA KAGEHA": "RIANA KAGEHA",
+  "Grade 9|Violet|KOCH NYOK": "KOCH NYOK ABIEM",
+  "Grade 9|Violet|VIDAHWHITE AZWINA": "IDAH WHITE",
   "Grade 9|Yellow|AGAROT MOU": "AGOROT ATEM",
   "Grade 9|Yellow|DOREEN OCHUODHO": "DORINE ATIENO OCHU",
   "Grade 9|Yellow|DOREEN OKOTH": "DORINE ATIENO OKEC",
@@ -172,6 +198,7 @@ const SHEET_DB_ALIASES = {
   "Grade 9|Violet|BENITO MATINA": "BENITA MARTINA",
   "Grade 9|Violet|DENIS OTIENO": "DENNIS OTIENO",
   "Grade 9|Violet|EVERLINE ADHIAMBO": "EVERLYNE ADHIAMBO",
+  "Grade 9|Violet|EMMANUEL TONELA": "EMMANUEL SONELA",
   "Grade 9|Violet|EMMANUEL SONELO": "EMMANUEL SONELA",
   "Grade 9|Violet|EZEKIEL OKECH": "EZEKIEL OKETCH",
   "Grade 9|Violet|FEDINAND OTAYI": "FERDINAND OTOYI",
@@ -179,8 +206,7 @@ const SHEET_DB_ALIASES = {
   "Grade 9|Violet|HAIL RAYAN": "HAIL RYAN",
   "Grade 9|Violet|KEYLA ANGIE": "KEILA ANGIE",
   "Grade 9|Violet|KEYSHIA MINOJ": "KEYSHIA MINAJ",
-  "Grade 9|Violet|KOCH NYOK": "KOCH NYOK",
-  "Grade 9|Violet|KACH NYOK": "KOCH NYOK",
+  "Grade 9|Violet|KACH NYOK": "KOCH NYOK ABIEM",
   "Grade 9|Violet|LACRISHION ATIENO": "LACRISHIAN ATIENO",
   "Grade 9|Violet|LACHRISHIAN ATIENO": "LACRISHIAN ATIENO",
   "Grade 9|Violet|MITCHEL ATIENO": "MITCHELLE ATIENO",
@@ -195,17 +221,16 @@ const SHEET_DB_ALIASES = {
   "Grade 9|Violet|STANDLY MULUPI": "STANDLEY MULUPI",
   "Grade 9|Violet|TRIZER ACHIENG": "TRIZER ACHIENG",
   "Grade 9|Violet|TAVIA TASHLEY": "TEVIA TASHLEY",
-  "Grade 9|Violet|VIDAHWHITE AZWINA": "VIDAHWHITE AQUINA",
-  "Grade 9|Violet|VIDAHWHITE AQUINA": "VIDAHWHITE AQUINA",
-  "Grade 9|Violet|EVY MARION AKINYI": "EVY MARION AKINYI",
+  "Grade 9|Violet|VIDAHWHITE AQUINA": "IDAH WHITE",
+  "Grade 9|Violet|EVY MARION AKINYI": "EVY MARION",
   "Grade 9|Violet|FABRIGRAS OMANDI": "FABRIGAS OMONDI",
-  "Grade 9|Violet|IVY MARIAN": "EVY MARION AKINYI",
+  "Grade 9|Violet|IVY MARIAN": "EVY MARION",
   "Grade 9|Violet|KEISHIA MINAGI": "KEYSHIA MINAJ",
   "Grade 9|Violet|TRACYNE VALINA": "TWAYNE VALINE",
   "Grade 9|Violet|VIOLETTE AWOIRA": "VIOLET KAMENE",
   "Grade 9|Violet|WESLEY FRANSIS": "WESLEY FRANCIS",
   "Grade 9|Violet|KEYLA ANJIE": "KEILA ANGIE",
-  "Grade 9|Violet|EVY MARION": "EVY MARION AKINYI",
+  "Grade 9|Violet|EVY MARION": "EVY MARION",
   "Grade 8|Orange|DERRICK ONZARE": "DERRICK ONSARE",
   "Grade 8|Orange|DERRICK GIFT": "DERICK GBIFT",
   "Grade 8|Orange|FIDEL ANDY": "ANDY FIDEL",
@@ -235,11 +260,89 @@ const SHEET_DB_ALIASES = {
   "Grade 9|Yellow|LAVENDER CHRISTINE": "CHRISTINE LAVENDAR",
   "Grade 9|Yellow|ZADDOCK OTIENO": "ZADOCK OTIENO",
   "Grade 9|Yellow|JAMES TORRENCE": "JAMES TERRENCE",
-  "Grade 9|Blue|GRANNIS NYAMBEKI": "GRANNIS NYAMBOKI",
+  "Grade 9|Blue|GRANNIS NYAMBEKI": "GRANIS NYAMBEKI",
   "Grade 9|Blue|BRONINE OBAMA": "BROMINE OBAMA",
   "Grade 9|Blue|LEONHENRY OMONDI": "LEON HENRY OMONDI",
-  "Grade 9|Blue|FIDELIS OMULLO": "FIDELIS OMULLO",
-  "Grade 9|Blue|BRANAM BRIGHTONE": "BRANAM BRIGHTONE"
+  "Grade 9|Blue|FIDELIS OMULLO": "FIDELIS OMULO",
+  "Grade 9|Violet|BRARIN ODHIAMBO": "BRAVIN ODHIAMBO",
+  "Grade 9|Violet|BRIANA KAGOHA": "RIANA KAGEHA",
+  "Grade 9|Violet|BRIANA KAGEHA": "RIANA KAGEHA",
+  "Grade 9|Violet|BLESSING NANTASHA": "BLESSING NATASHA",
+  "Grade 9|Violet|BENITO MATINA": "BENITA MARTINA",
+  "Grade 9|Violet|DENIS OTIENO": "DENNIS OTIENO",
+  "Grade 9|Violet|EMMANUEL JONELA": "EMMANUEL SONELA",
+  "Grade 9|Violet|EVMARION AKINYI": "EVY MARION",
+  "Grade 9|Violet|EVYMARION AKINYI": "EVY MARION",
+  "Grade 9|Violet|FERDINAND OTOYI": "FERDINAND OTOYI",
+  "Grade 9|Violet|KEYRHIA MINAJ": "KEYSHIA MINAJ",
+  "Grade 9|Violet|KEYLA ANGIO": "KEYLA ANJIE",
+  "Grade 9|Violet|LORISHIAN ATIENO": "LACRISHIAN ATIENO",
+  "Grade 9|Violet|MARREL ATIENO": "MARVEL ATIENO",
+  "Grade 9|Violet|MAXMIRIAM ATIENO": "MAXMIRIAM ATIENO",
+  "Grade 9|Violet|NELLY DARINE": "NELLY DAVINE",
+  "Grade 9|Violet|PHANIA AKINYI": "PHEMIA AKINYI",
+  "Grade 9|Violet|RIHANA ACHIENG": "RIHANNA ACHIENG",
+  "Grade 9|Violet|STANLEY MULUPI": "STANDLEY MULUPI",
+  "Grade 9|Violet|TEVIA TARHLEY": "TEVIA TASHLEY",
+  "Grade 9|Yellow|AGORET MAU": "AGOROT ATEM",
+  "Grade 9|Yellow|AGORAL MAU": "AGOROT ATEM",
+  "Grade 9|Yellow|AGARET MARU": "AGOROT ATEM",
+  "Grade 9|Yellow|AGARAT MOU": "AGOROT ATEM",
+  "Grade 9|Yellow|AVARIL CARTE": "AVRIL CATE ACHIENG",
+  "Grade 9|Yellow|APRIL CATE": "AVRIL CATE ACHIENG",
+  "Grade 9|Yellow|BRIAN MUTUMA": "BRIAN MUCHUMA",
+  "Grade 9|Yellow|BOAZ ABLYA": "BOAZ OTIENO",
+  "Grade 9|Yellow|BOAZ ABIYA": "BOAZ OTIENO",
+  "Grade 9|Yellow|BYRON SACHI": "BYRONE DACHI",
+  "Grade 9|Yellow|DOREEN ATIENO OCHUALHO": "DORINE ATIENO OCHU",
+  "Grade 9|Yellow|DOREEN ATIENO OKETCH": "DORINE ATIENO OKEC",
+  "Grade 9|Yellow|DOREEN OCHUONTHO": "DORINE ATIENO OCHU",
+  "Grade 9|Yellow|DOREEN OKETCH": "DORINE ATIENO OKEC",
+  "Grade 9|Yellow|LIZI ANN ACHIENG": "LIZI AM",
+  "Grade 9|Yellow|MITCHELLE KHENDY ODHIAMBO": "MITCHEL KHENDY",
+  "Grade 9|Yellow|MITCHELLE KHERDY": "MITCHEL KHENDY",
+  "Grade 9|Yellow|MITCHELLE KHONDY": "MITCHEL KHENDY",
+  "Grade 9|Yellow|MITCHOLLE KHANDY": "MITCHEL KHENDY",
+  "Grade 9|Yellow|NONIA VILLEAR": "VONIA VEALER",
+  "Grade 9|Yellow|RONNY OGUTA": "ROONEY OGUTU",
+  "Grade 9|Yellow|TEDDY RONNY": "TOBBY RENNY",
+  "Grade 9|Yellow|VANIA VELEAR": "VONIA VEALER",
+  "Grade 9|Yellow|VETE VIDNEY SMITH": "VIDNEY SMITH",
+  "Grade 9|Yellow|VICTOR ADADI": "VICTORY ADIDI",
+  "Grade 9|Yellow|VONCIA VELEAR": "VONIA VEALER",
+  "Grade 9|Yellow|YODAR VOLCAR": "VONIA VEALER",
+  "Grade 9|Yellow|CHRISTIAN OMURINA": "CHRISTIAN OMUSINA",
+  "Grade 9|Yellow|ALLAN AURTHER": "ALLAN ARTHUR",
+  "Grade 9|Yellow|CEALE TABITHA": "CECIL TABITHA",
+  "Grade 9|Yellow|LIZI JAMES TERENCE": "JAMES TERRENCE",
+  "Grade 9|Orange|ACE IRREG": "ACE IRREG.",
+  "Grade 9|Orange|AGNES ANGILIA": "ANGNES ANGILA",
+  "Grade 9|Orange|ANALEM KRAIA": "ANSLEM KIZIA",
+  "Grade 9|Orange|ANCELM KIERA": "ANSLEM KIZIA",
+  "Grade 9|Orange|ANGELA VALERIAN": "ANGELA VALENCIA",
+  "Grade 9|Orange|ANDICAL OTERI": "VANDICAL OTERI",
+  "Grade 9|Orange|IVIEN ROZYL": "VIVIEN ROZYL",
+  "Grade 9|Orange|RAMMY WARREN": "BRAMMY WARREN",
+  "Grade 9|Violet|VICTOR ANATIA": "VICTOR ANGATIA",
+  "Grade 9|Violet|VIDAH AZWINA": "IDAH WHITE",
+  "Grade 9|Violet|VIDAHWHITE ARROINA": "IDAH WHITE",
+  "Grade 9|Violet|VIDAWHITE AZVINA": "IDAH WHITE",
+  "Grade 9|Violet|VINCENT DHENO": "VINCENT OTIENO",
+  "Grade 9|Violet|VIOLET KAMERE": "VIOLET KAMENE",
+  "Grade 9|Violet|BENITA MATINA": "BENITA MARTINA",
+  "Grade 9|Violet|BRIANA KAGEMA": "BRIANNA KAGEHA",
+  "Grade 9|Violet|KEYCHIA MINGI": "KEYSHIA MINAJ",
+  "Grade 9|Violet|SHERYL AKINIYI": "SHERYL AKINYI",
+  "Grade 9|Violet|ROCH NYOCK": "KOCH NYOK ABIEM",
+  "Grade 9|Blue|PALEX MOU ATEM": "PALEK MOU ATEM",
+  "Grade 9|Yellow|AGORAT MAU": "AGOROT ATEM",
+  "Grade 9|Yellow|AGORET MOU": "AGOROT ATEM",
+  "Grade 9|Yellow|LIZI AM": "LIZI AM",
+  "Grade 9|Yellow|ARRON MORE": "ARION MOSE",
+  "Grade 9|Blue|BRANAM BRIGHTONE": "RANNAM BRIGHTON",
+  "Grade 9|Blue|NICOLE JACKY A": "NICOLE ATIENO",
+  "Grade 9|Blue|ERICK JUNIOR O": "ERICK JUNIOR OBILO",
+  "Grade 9|Blue|FIDELLIS OMULLO": "FIDELIS OMULO"
 };
 
 function numOrNull(v) {
@@ -377,12 +480,26 @@ async function createMissingLearner(institutionId, name, grade, stream, dryRun) 
 }
 
 async function resolveBatch(institutionId, batchNumber) {
+  const forcedId = Number(process.env.JOEL_ET_BATCH_ID || 56);
+  if (forcedId) {
+    const byId = await query(
+      `SELECT id, batch_number, grade, term, exam_session, academic_year
+       FROM exam_batch_numbers WHERE institution_id=? AND id=? LIMIT 1`,
+      [institutionId, forcedId]
+    );
+    if (byId[0]?.id) return byId[0];
+  }
   const rows = await query(
     `SELECT id, batch_number, grade, term, exam_session, academic_year
      FROM exam_batch_numbers WHERE institution_id=? AND batch_number=? LIMIT 1`,
     [institutionId, batchNumber]
   );
-  if (!rows[0]?.id) throw new Error(`Batch not found: ${batchNumber}`);
+  if (!rows[0]?.id) {
+    const { resolveBatchRow } = require("../src/utils/batchNumberFormat");
+    const alt = await resolveBatchRow(query, institutionId, batchNumber);
+    if (alt?.id) return alt;
+    throw new Error(`Batch not found: ${batchNumber}`);
+  }
   return rows[0];
 }
 
@@ -395,22 +512,53 @@ async function loadLearners(institutionId) {
 }
 
 async function ensureRegistration(institutionId, batchId, learner, grade, stream) {
-  const existing = await query(
+  const byBatch = await query(
     `SELECT id FROM exam_candidate_registrations
      WHERE institution_id=? AND batch_id=? AND learner_id=? LIMIT 1`,
     [institutionId, batchId, learner.id]
   );
-  if (existing[0]?.id) return Number(existing[0].id);
-  const res = await query(
-    `INSERT INTO exam_candidate_registrations
-     (institution_id, batch_id, learner_id, learner_name, admission_number, grade, stream, status, session_id)
-     VALUES (?,?,?,?,?,?,?,?,?)`,
-    [
-      institutionId, batchId, learner.id, learner.full_name,
-      learner.admission_number || "", grade, stream, "registered", 1
-    ]
+  if (byBatch[0]?.id) return Number(byBatch[0].id);
+
+  const bySession = await query(
+    `SELECT id, batch_id FROM exam_candidate_registrations
+     WHERE institution_id=? AND learner_id=? AND session_id=1 LIMIT 1`,
+    [institutionId, learner.id]
   );
-  return Number(res.insertId);
+  if (bySession[0]?.id) {
+    const regId = Number(bySession[0].id);
+    if (Number(bySession[0].batch_id) !== Number(batchId)) {
+      await query(
+        `UPDATE exam_candidate_registrations
+         SET batch_id=?, grade=?, stream=?, learner_name=?, status='registered', updated_at=NOW()
+         WHERE id=? AND institution_id=?`,
+        [batchId, grade, stream, learner.full_name, regId, institutionId]
+      );
+    }
+    return regId;
+  }
+
+  try {
+    const res = await query(
+      `INSERT INTO exam_candidate_registrations
+       (institution_id, batch_id, learner_id, learner_name, admission_number, grade, stream, status, session_id)
+       VALUES (?,?,?,?,?,?,?,?,?)`,
+      [
+        institutionId, batchId, learner.id, learner.full_name,
+        learner.admission_number || "", grade, stream, "registered", 1
+      ]
+    );
+    return Number(res.insertId);
+  } catch (e) {
+    if (/duplicate/i.test(String(e?.message || e))) {
+      const again = await query(
+        `SELECT id FROM exam_candidate_registrations
+         WHERE institution_id=? AND learner_id=? AND session_id=1 LIMIT 1`,
+        [institutionId, learner.id]
+      );
+      if (again[0]?.id) return Number(again[0].id);
+    }
+    throw e;
+  }
 }
 
 async function upsertMark(institutionId, batchId, learnerId, regId, la, marks, dryRun, meta) {
@@ -552,11 +700,8 @@ async function importSection(sec, ctx) {
         summary.marks_written += 1;
       }
       const tot = intSciTotal(pp1, pp2, sec.grade);
-      if (tot != null && pp1 != null && pp2 != null) {
+      if (tot != null) {
         await upsertMark(institutionId, batchId, learner.id, regId, INT_SCI_LAS.tot, tot, dryRun, meta);
-        summary.marks_written += 1;
-      } else if (pp1 != null && pp2 == null) {
-        await upsertMark(institutionId, batchId, learner.id, regId, INT_SCI_LAS.tot, pp1, dryRun, meta);
         summary.marks_written += 1;
       }
     } else if (sec.subject === "pre_technical") {
@@ -591,6 +736,16 @@ async function importSection(sec, ctx) {
       }
       await upsertMark(institutionId, batchId, learner.id, regId, CRE_LA, mark, dryRun, meta);
       summary.marks_written += 1;
+    } else if (sec.subject === "creative_arts") {
+      const mark = numOrNull(row.mark);
+      if (mark == null) {
+        summary.skipped_blank += 1;
+        continue;
+      }
+      for (const la of CREATIVE_ARTS_LAS) {
+        await upsertMark(institutionId, batchId, learner.id, regId, la, mark, dryRun, meta);
+        summary.marks_written += 1;
+      }
     }
   }
 
@@ -600,17 +755,34 @@ async function importSection(sec, ctx) {
 async function main() {
   const dryRun = process.argv.includes("--dry-run");
   const sectionFilter = process.argv.find((a) => a.startsWith("--section="))?.split("=").slice(1).join("=") || "";
+  const gradeFilter = process.argv.find((a) => a.startsWith("--grade="))?.split("=").slice(1).join("=") || "";
   const waveOnly = process.argv.find((a) => a.startsWith("--wave="))?.split("=")[1] || "";
 
-  if (!fs.existsSync(DATA_FILE)) {
+  let data = { batch_number: "26-27-02-ET-SEL-001", sections: [] };
+  if (waveOnly === "9" && fs.existsSync(DATA_FILE_WAVE9)) {
+    data = JSON.parse(fs.readFileSync(DATA_FILE_WAVE9, "utf8"));
+  } else if (waveOnly === "10" && fs.existsSync(DATA_FILE_WAVE10)) {
+    data = JSON.parse(fs.readFileSync(DATA_FILE_WAVE10, "utf8"));
+  } else if (waveOnly === "11" && fs.existsSync(DATA_FILE_WAVE11)) {
+    data = JSON.parse(fs.readFileSync(DATA_FILE_WAVE11, "utf8"));
+  } else if (fs.existsSync(DATA_FILE)) {
+    data = JSON.parse(fs.readFileSync(DATA_FILE, "utf8"));
+  } else if (!waveOnly) {
     throw new Error(`Data file missing: ${DATA_FILE}`);
   }
-  const data = JSON.parse(fs.readFileSync(DATA_FILE, "utf8"));
   let sections = [...(data.sections || [])];
   if (waveOnly === "6" && fs.existsSync(DATA_FILE_WAVE6)) {
     sections = JSON.parse(fs.readFileSync(DATA_FILE_WAVE6, "utf8")).sections || [];
   } else if (waveOnly === "7" && fs.existsSync(DATA_FILE_WAVE7)) {
     sections = JSON.parse(fs.readFileSync(DATA_FILE_WAVE7, "utf8")).sections || [];
+  } else if (waveOnly === "8" && fs.existsSync(DATA_FILE_WAVE8)) {
+    sections = JSON.parse(fs.readFileSync(DATA_FILE_WAVE8, "utf8")).sections || [];
+  } else if (waveOnly === "9" && fs.existsSync(DATA_FILE_WAVE9)) {
+    sections = JSON.parse(fs.readFileSync(DATA_FILE_WAVE9, "utf8")).sections || [];
+  } else if (waveOnly === "10" && fs.existsSync(DATA_FILE_WAVE10)) {
+    sections = JSON.parse(fs.readFileSync(DATA_FILE_WAVE10, "utf8")).sections || [];
+  } else if (waveOnly === "11" && fs.existsSync(DATA_FILE_WAVE11)) {
+    sections = JSON.parse(fs.readFileSync(DATA_FILE_WAVE11, "utf8")).sections || [];
   } else {
   if (fs.existsSync(DATA_FILE_WAVE2)) {
     const wave2 = JSON.parse(fs.readFileSync(DATA_FILE_WAVE2, "utf8"));
@@ -636,6 +808,35 @@ async function main() {
     const wave7 = JSON.parse(fs.readFileSync(DATA_FILE_WAVE7, "utf8"));
     sections = sections.concat(wave7.sections || []);
   }
+  if (fs.existsSync(DATA_FILE_WAVE8)) {
+    const wave8 = JSON.parse(fs.readFileSync(DATA_FILE_WAVE8, "utf8"));
+    sections = sections.concat(wave8.sections || []);
+  }
+  if (fs.existsSync(DATA_FILE_WAVE9)) {
+    const wave9 = JSON.parse(fs.readFileSync(DATA_FILE_WAVE9, "utf8"));
+    sections = sections.concat(wave9.sections || []);
+  }
+  if (fs.existsSync(DATA_FILE_WAVE10)) {
+    const wave10 = JSON.parse(fs.readFileSync(DATA_FILE_WAVE10, "utf8"));
+    sections = sections.concat(wave10.sections || []);
+  }
+  if (fs.existsSync(DATA_FILE_WAVE11)) {
+    const wave11 = JSON.parse(fs.readFileSync(DATA_FILE_WAVE11, "utf8"));
+    sections = sections.concat(wave11.sections || []);
+  }
+  if (fs.existsSync(DATA_FILE_EXT)) {
+    const ext = JSON.parse(fs.readFileSync(DATA_FILE_EXT, "utf8"));
+    sections = sections.concat(ext.sections || []);
+  }
+  // Photo sheets (Jul 2026) — highest priority overrides for G9 Maths/CRE/Pre-tech/SST
+  if (fs.existsSync(DATA_FILE_WAVE9_IMAGES)) {
+    const wave9img = JSON.parse(fs.readFileSync(DATA_FILE_WAVE9_IMAGES, "utf8"));
+    sections = sections.concat(wave9img.sections || []);
+  }
+  }
+  if (gradeFilter) {
+    sections = sections.filter((s) => String(s.grade || "") === gradeFilter);
+    if (!sections.length) throw new Error(`No sections for grade: ${gradeFilter}`);
   }
   if (sectionFilter) {
     sections = sections.filter((s) => sectionKey(s).toLowerCase() === sectionFilter.toLowerCase());
@@ -684,6 +885,12 @@ async function main() {
     process.exit(0);
   }
 
+  if (waveOnly) {
+    console.log("\n[IMIS] Wave import complete (post-sync skipped for isolated wave).");
+    process.exit(0);
+  }
+
+  if (!process.argv.includes("--skip-audit")) {
   console.log("[IMIS] Running composite audit (apply totals)…");
   const { spawnSync } = require("child_process");
   const audit = spawnSync(
@@ -692,20 +899,35 @@ async function main() {
     { cwd: path.join(__dirname, ".."), stdio: "inherit", env: process.env }
   );
   if (audit.status !== 0) console.warn("[IMIS] Composite audit exited with code", audit.status);
+  } else {
+    console.log("[IMIS] Composite audit skipped (--skip-audit).");
+  }
 
   console.log("[IMIS] Incremental moderation + merit…");
   if (!process.argv.includes("--skip-moderation")) {
-    await wf.processModeration(query, JOEL_INST, batchId, { incremental: true }, USER_ID).catch((e) => {
-      console.warn("  moderation:", e?.message || e);
-    });
-    await wf.generateMeritList(query, JOEL_INST, batchId, USER_ID).catch((e) => {
-      console.warn("  merit:", e?.message || e);
-    });
+    try {
+      const wf = require("../src/services/examWorkflowPipelineService");
+      await wf.processModeration(query, JOEL_INST, batchId, { incremental: true }, USER_ID).catch((e) => {
+        console.warn("  moderation:", e?.message || e);
+      });
+      await wf.generateMeritList(query, JOEL_INST, batchId, USER_ID).catch((e) => {
+        console.warn("  merit:", e?.message || e);
+      });
+    } catch (e) {
+      console.warn("[IMIS] Skipped moderation/merit sync:", e?.message || e);
+    }
   } else {
     console.log("  (skipped — run moderation/merit from dashboard or omit --skip-moderation)");
   }
 
   console.log("\n[IMIS] DONE.");
+  const sourceFiles = process.argv
+    .filter((a) => /^(?:--pdf=|--photo=|--image=|--source=)/.test(a))
+    .map((a) => a.split("=").slice(1).join("="))
+    .filter(Boolean);
+  if (sourceFiles.length) {
+    purgeImportSourceFiles({ files: sourceFiles, dryRun: false });
+  }
   process.exit(0);
 }
 

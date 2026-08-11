@@ -204,7 +204,9 @@ async function pingProvider(query, institutionId, providerId) {
   const row = await getProviderById(query, institutionId, providerId);
   if (!row) throw new Error("Provider not found.");
   const adapter = buildAdapter(row);
-  const health = await adapter.checkHealth();
+  const health = typeof adapter.checkHealth === "function"
+    ? await adapter.checkHealth().catch(() => ({ online: false, lastSeen: new Date() }))
+    : { online: false, lastSeen: new Date() };
   await updateProviderStatus(
     query,
     providerId,

@@ -230,6 +230,53 @@
     return api(`${API}/curriculum/cascade?${qs}`);
   }
 
+  async function ensureResourceCatalogEmbed() {
+    if (global.IMIS_RESOURCE_CATALOG_EMBED) return;
+    await new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = "/js/imis-resource-catalog-embed.js?v=rev580-pd-catalog";
+      s.onload = resolve;
+      s.onerror = () => reject(new Error("Resource catalog script failed to load."));
+      document.head.appendChild(s);
+    });
+    if (!document.getElementById("imis-rc-embed-styles")) {
+      const st = document.createElement("style");
+      st.id = "imis-rc-embed-styles";
+      st.textContent = `
+        .imis-pd-resource-catalog-wrap{margin-top:18px;padding-top:14px;border-top:1px solid rgba(201,162,39,.35)}
+        .imis-rc-embed__filters{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:10px 0}
+        .imis-rc-embed__filters label{display:flex;flex-direction:column;gap:2px;font-size:.72rem;font-weight:700;color:#64748b}
+        .imis-rc-embed__filters select,.imis-rc-embed__filters input{min-width:120px;padding:4px 6px;font-size:.78rem}
+        .imis-rc-embed__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:10px}
+        .imis-rc-embed-card{border:1px solid rgba(15,56,96,.12);border-radius:10px;padding:10px;background:#fff}
+        .imis-rc-embed-card__type{font-size:.68rem;font-weight:800;color:#92710d;text-transform:uppercase}
+        .imis-rc-embed-card__title{margin:6px 0;font-size:.88rem;line-height:1.3}
+        .imis-rc-embed-card__meta,.imis-rc-embed-card__price{font-size:.72rem;color:#64748b;margin:0 0 6px}
+        .imis-rc-embed__pager{display:flex;align-items:center;gap:10px;margin-top:12px}`;
+      document.head.appendChild(st);
+    }
+  }
+
+  async function appendResourceCatalog(host, options = {}) {
+    if (!host) return;
+    await ensureResourceCatalogEmbed();
+    let wrap = host.querySelector("[data-pd-resource-catalog]");
+    if (!wrap) {
+      wrap = document.createElement("div");
+      wrap.className = "imis-pd-resource-catalog-wrap";
+      wrap.setAttribute("data-pd-resource-catalog", "1");
+      host.appendChild(wrap);
+    }
+    await global.IMIS_RESOURCE_CATALOG_EMBED.mount(wrap, options);
+  }
+
+  async function renderResourceLibrary(host) {
+    host.innerHTML = readableWrap(
+      `${panelHeader("Resource Library", "Browse and download the same approved documents as the public resource store.")}<div data-pd-resource-catalog="1"></div>`
+    );
+    await appendResourceCatalog(host, { title: "All professional resources" });
+  }
+
   async function renderDashboard(host) {
     host.innerHTML = readableWrap(`${panelHeader("Professional Documents Dashboard", "KPIs, trends, compliance, and work coverage.")}<div id="pdDashMount"><p class="small-note">Loading…</p></div>`);
     const mount = host.querySelector("#pdDashMount");
@@ -254,8 +301,10 @@
         ])}
         <section class="dashboard-section"><h4>Compliance — ${esc(compliance.status)} (${esc(compliance.compliance_score)}%)</h4></section>
         <section class="dashboard-section"><h4>7-day generation trend</h4>${trendBars(trends.trends, "generated")}</section>`;
+      await appendResourceCatalog(mount, { title: "Professional resource library" });
     } catch (e) {
       mount.innerHTML = `<p class="small-note">${esc(e.message)}</p>`;
+      await appendResourceCatalog(host, { title: "Professional resource library" });
     }
   }
 
@@ -361,6 +410,10 @@
     host.querySelector("#pdGenRun")?.addEventListener("click", () => runGenerate(null));
     host.querySelector("#pdGenBulkWeek")?.addEventListener("click", () => runGenerate("week"));
     host.querySelector("#pdGenBulkTerm")?.addEventListener("click", () => runGenerate("term"));
+    await appendResourceCatalog(host, {
+      title: "Resource library — document templates",
+      resourceTypes: ["scheme_of_work", "lesson_plan", "record_of_work", "lesson_notes", "revision_notes", "exam_paper", "assessment_tool"]
+    });
   }
 
   async function renderDatabase(host) {
@@ -397,6 +450,7 @@
     }
     host.querySelector("#pdDbRefresh")?.addEventListener("click", load);
     await load();
+    await appendResourceCatalog(host, { title: "Downloadable resource library" });
   }
 
   async function renderCurriculum(host) {
@@ -417,6 +471,7 @@
     }
     host.querySelector("#pdCurRefresh")?.addEventListener("click", load);
     await load();
+    await appendResourceCatalog(host, { title: "Curriculum-aligned resources" });
   }
 
   async function renderCommand(host) {
@@ -430,6 +485,7 @@
       ${tableHtml(["Ref", "Title", "Type", "Status", "Teacher", "Updated"], docs, (r) => `<tr><td>${esc(r.document_ref)}</td><td>${esc(r.title)}</td><td>${esc(r.output_type)}</td><td>${statusBadge(r.status)}</td><td>${esc(r.teacher_name)}</td><td>${esc(r.updated_at)}</td></tr>`)}
       <h4>Audit trail</h4>
       ${tableHtml(["When", "Action", "Ref", "Summary", "User"], audit, (r) => `<tr><td>${esc(r.created_at)}</td><td>${esc(r.action_code)}</td><td>${esc(r.entity_ref)}</td><td>${esc(r.summary)}</td><td>${esc(r.user_name)}</td></tr>`)}`;
+    await appendResourceCatalog(host, { title: "Resource library" });
   }
 
   async function renderReports(host) {
@@ -460,6 +516,7 @@
       a.click();
       URL.revokeObjectURL(a.href);
     });
+    await appendResourceCatalog(host, { title: "Resource library for reports" });
   }
 
   const RENDERERS = {
@@ -468,16 +525,17 @@
     database: renderDatabase,
     curriculum: renderCurriculum,
     command: renderCommand,
-    reports: renderReports
+    reports: renderReports,
+    catalog: renderResourceLibrary,
+    resources: renderResourceLibrary
   };
 
   function createProfessionalDocumentsHub(config) {
     const SUBMODULES = config.submodules;
 
     function resolveFocus(options = {}) {
-      const raw = String(options?.[config.focusKey] || options?.focus || "generator").toLowerCase();
-      if (raw === "dashboard") return "generator";
-      return SUBMODULES[raw] ? raw : "generator";
+      const raw = String(options?.[config.focusKey] || options?.focus || "catalog").toLowerCase();
+      return SUBMODULES[raw] ? raw : "catalog";
     }
 
     async function renderHub(options = {}) {

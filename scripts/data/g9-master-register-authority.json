@@ -1,0 +1,2156 @@
+{
+  "generated_at": "2026-07-26T18:55:44.248Z",
+  "streams": {
+    "Blue": [
+      {
+        "no": 1,
+        "name": "ARNOLD ODHIAMBO",
+        "stream": "Blue",
+        "lin": "LIN-003",
+        "bc": "BC/JOC/G9/01895",
+        "status": "Active"
+      },
+      {
+        "no": 2,
+        "name": "ASHLEY ADHIAMBO",
+        "stream": "Blue",
+        "lin": "LIN-004",
+        "bc": "BC/JOC/G9/01896",
+        "status": "Active"
+      },
+      {
+        "no": 3,
+        "name": "BABRA ATIENO",
+        "stream": "Blue",
+        "lin": "LIN-001",
+        "bc": "BC/JOC/G9/01893",
+        "status": "Active"
+      },
+      {
+        "no": 4,
+        "name": "BEATRICE ANGEL",
+        "stream": "Blue",
+        "lin": "LIN-011",
+        "bc": "BC/JOC/G9/01903",
+        "status": "Active"
+      },
+      {
+        "no": 5,
+        "name": "BRANNAM BRIGHTON",
+        "stream": "Blue",
+        "lin": "LIN-046",
+        "bc": "BC/JOC/G9/01938",
+        "status": "Active"
+      },
+      {
+        "no": 6,
+        "name": "BRAVIN OBAMA",
+        "stream": "Blue",
+        "lin": "LIN-047",
+        "bc": "BC/JOC/G9/01939",
+        "status": "Active"
+      },
+      {
+        "no": 7,
+        "name": "BRIAN OCHIENG",
+        "stream": "Blue",
+        "lin": "LIN-048",
+        "bc": "BC/JOC/G9/01940",
+        "status": "Active"
+      },
+      {
+        "no": 8,
+        "name": "CHRIS OWINO",
+        "stream": "Blue",
+        "lin": "LIN-005",
+        "bc": "BC/JOC/G9/01897",
+        "status": "Active"
+      },
+      {
+        "no": 9,
+        "name": "CHRISPINE OMONDI",
+        "stream": "Blue",
+        "lin": "LIN-006",
+        "bc": "BC/JOC/G9/01898",
+        "status": "Active"
+      },
+      {
+        "no": 10,
+        "name": "CLYDE ANTONY",
+        "stream": "Blue",
+        "lin": "LIN-007",
+        "bc": "BC/JOC/G9/01899",
+        "status": "Active"
+      },
+      {
+        "no": 11,
+        "name": "DANIEL PHILIP",
+        "stream": "Blue",
+        "lin": "LIN-008",
+        "bc": "BC/JOC/G9/01900",
+        "status": "Active"
+      },
+      {
+        "no": 12,
+        "name": "DERICK OKOTH",
+        "stream": "Blue",
+        "lin": "LIN-009",
+        "bc": "BC/JOC/G9/01901",
+        "status": "Active"
+      },
+      {
+        "no": 13,
+        "name": "DWAYNE JAMAL",
+        "stream": "Blue",
+        "lin": "LIN-010",
+        "bc": "BC/JOC/G9/01902",
+        "status": "Active"
+      },
+      {
+        "no": 14,
+        "name": "ELIZABETH AWINO",
+        "stream": "Blue",
+        "lin": "LIN-012",
+        "bc": "BC/JOC/G9/01904",
+        "status": "Active"
+      },
+      {
+        "no": 15,
+        "name": "ERICK JUNIOR",
+        "stream": "Blue",
+        "lin": "LIN-013",
+        "bc": "BC/JOC/G9/01905",
+        "status": "Active"
+      },
+      {
+        "no": 16,
+        "name": "ERICK JUNIOR OBILO",
+        "stream": "Blue",
+        "lin": "LIN-066",
+        "bc": "BC/JOC/G9/15474",
+        "status": "Active"
+      },
+      {
+        "no": 17,
+        "name": "ESAU OCHIENG",
+        "stream": "Blue",
+        "lin": "LIN-014",
+        "bc": "BC/JOC/G9/01906",
+        "status": "Active"
+      },
+      {
+        "no": 18,
+        "name": "EUGINE OTIENO",
+        "stream": "Blue",
+        "lin": "LIN-015",
+        "bc": "BC/JOC/G9/01907",
+        "status": "Active"
+      },
+      {
+        "no": 19,
+        "name": "EVANCE VALLARY",
+        "stream": "Blue",
+        "lin": "LIN-016",
+        "bc": "BC/JOC/G9/01908",
+        "status": "Active"
+      },
+      {
+        "no": 20,
+        "name": "FIDELIS OMULO",
+        "stream": "Blue",
+        "lin": "LIN-017",
+        "bc": "BC/JOC/G9/01909",
+        "status": "Active"
+      },
+      {
+        "no": 21,
+        "name": "FRANKLINE ABRAHAM",
+        "stream": "Blue",
+        "lin": "LIN-018",
+        "bc": "BC/JOC/G9/01910",
+        "status": "Active"
+      },
+      {
+        "no": 22,
+        "name": "FREZIA AKINYI",
+        "stream": "Blue",
+        "lin": "LIN-041",
+        "bc": "BC/JOC/G9/01933",
+        "status": "Active"
+      },
+      {
+        "no": 23,
+        "name": "GLORIA BRENDA",
+        "stream": "Blue",
+        "lin": "LIN-019",
+        "bc": "BC/JOC/G9/01911",
+        "status": "Active"
+      },
+      {
+        "no": 24,
+        "name": "GRANIS NYAMBEKI",
+        "stream": "Blue",
+        "lin": "LIN-020",
+        "bc": "BC/JOC/G9/01912",
+        "status": "Active"
+      },
+      {
+        "no": 25,
+        "name": "HARUN RAMSEY",
+        "stream": "Blue",
+        "lin": "LIN-021",
+        "bc": "BC/JOC/G9/01913",
+        "status": "Active"
+      },
+      {
+        "no": 26,
+        "name": "HILLARY OOKO",
+        "stream": "Blue",
+        "lin": "LIN-022",
+        "bc": "BC/JOC/G9/01914",
+        "status": "Active"
+      },
+      {
+        "no": 27,
+        "name": "JOB ODHIAMBO",
+        "stream": "Blue",
+        "lin": "LIN-025",
+        "bc": "BC/JOC/G9/01917",
+        "status": "Active"
+      },
+      {
+        "no": 28,
+        "name": "JUSTUS BARBONZA",
+        "stream": "Blue",
+        "lin": "LIN-026",
+        "bc": "BC/JOC/G9/01918",
+        "status": "Active"
+      },
+      {
+        "no": 29,
+        "name": "KENNEDY OCHIENG",
+        "stream": "Blue",
+        "lin": "LIN-027",
+        "bc": "BC/JOC/G9/01919",
+        "status": "Active"
+      },
+      {
+        "no": 30,
+        "name": "KHAN OTIENO",
+        "stream": "Blue",
+        "lin": "LIN-028",
+        "bc": "BC/JOC/G9/01920",
+        "status": "Active"
+      },
+      {
+        "no": 31,
+        "name": "KIMBERLY RHODA",
+        "stream": "Blue",
+        "lin": "LIN-029",
+        "bc": "BC/JOC/G9/01921",
+        "status": "Active"
+      },
+      {
+        "no": 32,
+        "name": "LAURA ADHIAMBO",
+        "stream": "Blue",
+        "lin": "LIN-030",
+        "bc": "BC/JOC/G9/01922",
+        "status": "Active"
+      },
+      {
+        "no": 33,
+        "name": "LEON HENRY",
+        "stream": "Blue",
+        "lin": "LIN-031",
+        "bc": "BC/JOC/G9/01923",
+        "status": "Active"
+      },
+      {
+        "no": 34,
+        "name": "LEON HENRY OMONDI",
+        "stream": "Blue",
+        "lin": "LIN-2156",
+        "bc": "BC/JOC/G9/15478",
+        "status": "Active"
+      },
+      {
+        "no": 35,
+        "name": "LIZZA CHRISTINE",
+        "stream": "Blue",
+        "lin": "LIN-032",
+        "bc": "BC/JOC/G9/01924",
+        "status": "Active"
+      },
+      {
+        "no": 36,
+        "name": "MARK MANDELA",
+        "stream": "Blue",
+        "lin": "LIN-033",
+        "bc": "BC/JOC/G9/01925",
+        "status": "Active"
+      },
+      {
+        "no": 37,
+        "name": "MARYLINE ANYANGO",
+        "stream": "Blue",
+        "lin": "LIN-034",
+        "bc": "BC/JOC/G9/01926",
+        "status": "Active"
+      },
+      {
+        "no": 38,
+        "name": "MICHAEL BENONI",
+        "stream": "Blue",
+        "lin": "LIN-035",
+        "bc": "BC/JOC/G9/01927",
+        "status": "Active"
+      },
+      {
+        "no": 39,
+        "name": "MONICA AKINYI",
+        "stream": "Blue",
+        "lin": "LIN-036",
+        "bc": "BC/JOC/G9/01928",
+        "status": "Active"
+      },
+      {
+        "no": 40,
+        "name": "NAFTALLY OTIENO",
+        "stream": "Blue",
+        "lin": "LIN-037",
+        "bc": "BC/JOC/G9/01929",
+        "status": "Active"
+      },
+      {
+        "no": 41,
+        "name": "NAOMI TANISHA",
+        "stream": "Blue",
+        "lin": "LIN-038",
+        "bc": "BC/JOC/G9/01930",
+        "status": "Active"
+      },
+      {
+        "no": 42,
+        "name": "NICOLE ATIENO",
+        "stream": "Blue",
+        "lin": "LIN-039",
+        "bc": "BC/JOC/G9/01931",
+        "status": "Active"
+      },
+      {
+        "no": 43,
+        "name": "NICOLE JACKY ATIENO",
+        "stream": "Blue",
+        "lin": "LIN-067",
+        "bc": "BC/JOC/G9/15475",
+        "status": "Active"
+      },
+      {
+        "no": 44,
+        "name": "PALEK MOU",
+        "stream": "Blue",
+        "lin": "LIN-040",
+        "bc": "BC/JOC/G9/01932",
+        "status": "Active"
+      },
+      {
+        "no": 45,
+        "name": "PRECIOUS NYADIDA",
+        "stream": "Blue",
+        "lin": "LIN-042",
+        "bc": "BC/JOC/G9/01934",
+        "status": "Active"
+      },
+      {
+        "no": 46,
+        "name": "QUEENCY WINSLET",
+        "stream": "Blue",
+        "lin": "LIN-043",
+        "bc": "BC/JOC/G9/01935",
+        "status": "Active"
+      },
+      {
+        "no": 47,
+        "name": "RACHEAL AKOTH",
+        "stream": "Blue",
+        "lin": "LIN-044",
+        "bc": "BC/JOC/G9/01936",
+        "status": "Active"
+      },
+      {
+        "no": 48,
+        "name": "RAEL ACHIENG",
+        "stream": "Blue",
+        "lin": "LIN-045",
+        "bc": "BC/JOC/G9/01937",
+        "status": "Active"
+      },
+      {
+        "no": 49,
+        "name": "RUTH AKINYI",
+        "stream": "Blue",
+        "lin": "LIN-049",
+        "bc": "BC/JOC/G9/01941",
+        "status": "Active"
+      },
+      {
+        "no": 50,
+        "name": "RUTHERFORD IMANI",
+        "stream": "Blue",
+        "lin": "LIN-050",
+        "bc": "BC/JOC/G9/01942",
+        "status": "Active"
+      },
+      {
+        "no": 51,
+        "name": "SHANEL MARTHA",
+        "stream": "Blue",
+        "lin": "LIN-051",
+        "bc": "BC/JOC/G9/01943",
+        "status": "Active"
+      },
+      {
+        "no": 52,
+        "name": "SHANTEL AKINYI",
+        "stream": "Blue",
+        "lin": "LIN-052",
+        "bc": "BC/JOC/G9/01944",
+        "status": "Active"
+      },
+      {
+        "no": 53,
+        "name": "SHARON WAVINYA",
+        "stream": "Blue",
+        "lin": "LIN-053",
+        "bc": "BC/JOC/G9/01945",
+        "status": "Active"
+      },
+      {
+        "no": 54,
+        "name": "SHEILA AKINYI",
+        "stream": "Blue",
+        "lin": "LIN-054",
+        "bc": "BC/JOC/G9/01946",
+        "status": "Active"
+      },
+      {
+        "no": 55,
+        "name": "SHELDON OKELLO",
+        "stream": "Blue",
+        "lin": "LIN-055",
+        "bc": "BC/JOC/G9/01947",
+        "status": "Active"
+      },
+      {
+        "no": 56,
+        "name": "SHENAN PORTIA",
+        "stream": "Blue",
+        "lin": "LIN-056",
+        "bc": "BC/JOC/G9/01948",
+        "status": "Active"
+      },
+      {
+        "no": 57,
+        "name": "SHERYL CHRISTINE",
+        "stream": "Blue",
+        "lin": "LIN-057",
+        "bc": "BC/JOC/G9/01949",
+        "status": "Active"
+      },
+      {
+        "no": 58,
+        "name": "STACY AKINYI",
+        "stream": "Blue",
+        "lin": "LIN-058",
+        "bc": "BC/JOC/G9/01950",
+        "status": "Active"
+      },
+      {
+        "no": 59,
+        "name": "STANLEY OCHIENG",
+        "stream": "Blue",
+        "lin": "LIN-059",
+        "bc": "BC/JOC/G9/01951",
+        "status": "Active"
+      },
+      {
+        "no": 60,
+        "name": "TAMIRA SIAMBE",
+        "stream": "Blue",
+        "lin": "LIN-060",
+        "bc": "BC/JOC/G9/01952",
+        "status": "Active"
+      },
+      {
+        "no": 61,
+        "name": "TRIZA AGUTU",
+        "stream": "Blue",
+        "lin": "LIN-061",
+        "bc": "BC/JOC/G9/01953",
+        "status": "Active"
+      },
+      {
+        "no": 62,
+        "name": "TRIZA MAKUNGU",
+        "stream": "Blue",
+        "lin": "LIN-062",
+        "bc": "BC/JOC/G9/01954",
+        "status": "Active"
+      },
+      {
+        "no": 63,
+        "name": "VALLARY ACHIENG",
+        "stream": "Blue",
+        "lin": "LIN-002",
+        "bc": "BC/JOC/G9/01894",
+        "status": "Active"
+      },
+      {
+        "no": 64,
+        "name": "VICTOR NDEGE",
+        "stream": "Blue",
+        "lin": "LIN-023",
+        "bc": "BC/JOC/G9/01915",
+        "status": "Active"
+      },
+      {
+        "no": 65,
+        "name": "VIOLET AKINYI",
+        "stream": "Blue",
+        "lin": "LIN-024",
+        "bc": "BC/JOC/G9/01916",
+        "status": "Active"
+      },
+      {
+        "no": 66,
+        "name": "WENDY ATIENO",
+        "stream": "Blue",
+        "lin": "LIN-063",
+        "bc": "BC/JOC/G9/01955",
+        "status": "Active"
+      },
+      {
+        "no": 67,
+        "name": "WESLEY OMONDI",
+        "stream": "Blue",
+        "lin": "LIN-064",
+        "bc": "BC/JOC/G9/01956",
+        "status": "Active"
+      },
+      {
+        "no": 68,
+        "name": "WILLIAM ONYANGO",
+        "stream": "Blue",
+        "lin": "LIN-065",
+        "bc": "BC/JOC/G9/01957",
+        "status": "Active"
+      }
+    ],
+    "Orange": [
+      {
+        "no": 1,
+        "name": "ALEX OTIENO",
+        "stream": "Orange",
+        "lin": "LIN-127",
+        "bc": "BC/JOC/G9/15476",
+        "status": "Active"
+      },
+      {
+        "no": 2,
+        "name": "ALEXANDER PETER",
+        "stream": "Orange",
+        "lin": "LIN-068",
+        "bc": "BC/JOC/G9/01958",
+        "status": "Active"
+      },
+      {
+        "no": 3,
+        "name": "ANGELA VALENCIA",
+        "stream": "Orange",
+        "lin": "LIN-070",
+        "bc": "BC/JOC/G9/01960",
+        "status": "Active"
+      },
+      {
+        "no": 4,
+        "name": "ANGNES ANGILA",
+        "stream": "Orange",
+        "lin": "LIN-071",
+        "bc": "BC/JOC/G9/01961",
+        "status": "Active"
+      },
+      {
+        "no": 5,
+        "name": "ANN LINCY",
+        "stream": "Orange",
+        "lin": "LIN-072",
+        "bc": "BC/JOC/G9/01962",
+        "status": "Active"
+      },
+      {
+        "no": 6,
+        "name": "ANSLEM KIZIA",
+        "stream": "Orange",
+        "lin": "LIN-073",
+        "bc": "BC/JOC/G9/01963",
+        "status": "Active"
+      },
+      {
+        "no": 7,
+        "name": "BRAMMY WARREN",
+        "stream": "Orange",
+        "lin": "LIN-108",
+        "bc": "BC/JOC/G9/01998",
+        "status": "Active"
+      },
+      {
+        "no": 8,
+        "name": "BRAVIA NICOLE",
+        "stream": "Orange",
+        "lin": "LIN-109",
+        "bc": "BC/JOC/G9/01999",
+        "status": "Active"
+      },
+      {
+        "no": 9,
+        "name": "BRENDA ADHIAMBO",
+        "stream": "Orange",
+        "lin": "LIN-110",
+        "bc": "BC/JOC/G9/02000",
+        "status": "Active"
+      },
+      {
+        "no": 10,
+        "name": "BYRON ODHIAMBO",
+        "stream": "Orange",
+        "lin": "LIN-126",
+        "bc": "BC/JOC/G9/02016",
+        "status": "Active"
+      },
+      {
+        "no": 11,
+        "name": "CHELSEA ACHIENG",
+        "stream": "Orange",
+        "lin": "LIN-074",
+        "bc": "BC/JOC/G9/01964",
+        "status": "Active"
+      },
+      {
+        "no": 12,
+        "name": "CINDY BERYL",
+        "stream": "Orange",
+        "lin": "LIN-075",
+        "bc": "BC/JOC/G9/01965",
+        "status": "Active"
+      },
+      {
+        "no": 13,
+        "name": "COLLINS OCHIENG",
+        "stream": "Orange",
+        "lin": "LIN-076",
+        "bc": "BC/JOC/G9/01966",
+        "status": "Active"
+      },
+      {
+        "no": 14,
+        "name": "DIANE PRECIOUS",
+        "stream": "Orange",
+        "lin": "LIN-077",
+        "bc": "BC/JOC/G9/01967",
+        "status": "Active"
+      },
+      {
+        "no": 15,
+        "name": "ELIZABETH ATIENO",
+        "stream": "Orange",
+        "lin": "LIN-078",
+        "bc": "BC/JOC/G9/01968",
+        "status": "Active"
+      },
+      {
+        "no": 16,
+        "name": "ELSHAMA PETER",
+        "stream": "Orange",
+        "lin": "LIN-079",
+        "bc": "BC/JOC/G9/01969",
+        "status": "Active"
+      },
+      {
+        "no": 17,
+        "name": "EMMANUEL OCHIENG",
+        "stream": "Orange",
+        "lin": "LIN-080",
+        "bc": "BC/JOC/G9/01970",
+        "status": "Active"
+      },
+      {
+        "no": 18,
+        "name": "EMMY ACHIENG",
+        "stream": "Orange",
+        "lin": "LIN-081",
+        "bc": "BC/JOC/G9/01971",
+        "status": "Active"
+      },
+      {
+        "no": 19,
+        "name": "EUPHEMIA ACHIENG",
+        "stream": "Orange",
+        "lin": "LIN-082",
+        "bc": "BC/JOC/G9/01972",
+        "status": "Active"
+      },
+      {
+        "no": 20,
+        "name": "EVANS ODHIAMBO",
+        "stream": "Orange",
+        "lin": "LIN-083",
+        "bc": "BC/JOC/G9/01973",
+        "status": "Active"
+      },
+      {
+        "no": 21,
+        "name": "EVANS OMONDI",
+        "stream": "Orange",
+        "lin": "LIN-084",
+        "bc": "BC/JOC/G9/01974",
+        "status": "Active"
+      },
+      {
+        "no": 22,
+        "name": "FLORENCE ACHIENG",
+        "stream": "Orange",
+        "lin": "LIN-2157",
+        "bc": "BC/JOC/G9/15479",
+        "status": "Active"
+      },
+      {
+        "no": 23,
+        "name": "FRANK ODHIAMBO",
+        "stream": "Orange",
+        "lin": "LIN-085",
+        "bc": "BC/JOC/G9/01975",
+        "status": "Active"
+      },
+      {
+        "no": 24,
+        "name": "GEORGE AUSTINE",
+        "stream": "Orange",
+        "lin": "LIN-086",
+        "bc": "BC/JOC/G9/01976",
+        "status": "Active"
+      },
+      {
+        "no": 25,
+        "name": "GLORINE ANYANGO",
+        "stream": "Orange",
+        "lin": "LIN-087",
+        "bc": "BC/JOC/G9/01977",
+        "status": "Active"
+      },
+      {
+        "no": 26,
+        "name": "HANNS GODWIN",
+        "stream": "Orange",
+        "lin": "LIN-088",
+        "bc": "BC/JOC/G9/01978",
+        "status": "Active"
+      },
+      {
+        "no": 27,
+        "name": "JOAN PENDO",
+        "stream": "Orange",
+        "lin": "LIN-091",
+        "bc": "BC/JOC/G9/01981",
+        "status": "Active"
+      },
+      {
+        "no": 28,
+        "name": "JOHN BROOKS",
+        "stream": "Orange",
+        "lin": "LIN-092",
+        "bc": "BC/JOC/G9/01982",
+        "status": "Active"
+      },
+      {
+        "no": 29,
+        "name": "JOSEPH KELLY",
+        "stream": "Orange",
+        "lin": "LIN-093",
+        "bc": "BC/JOC/G9/01983",
+        "status": "Active"
+      },
+      {
+        "no": 30,
+        "name": "JOYCE AMONDI",
+        "stream": "Orange",
+        "lin": "LIN-089",
+        "bc": "BC/JOC/G9/01979",
+        "status": "Active"
+      },
+      {
+        "no": 31,
+        "name": "JUDITH MORAA",
+        "stream": "Orange",
+        "lin": "LIN-094",
+        "bc": "BC/JOC/G9/01984",
+        "status": "Active"
+      },
+      {
+        "no": 32,
+        "name": "KELLY OGUTU",
+        "stream": "Orange",
+        "lin": "LIN-095",
+        "bc": "BC/JOC/G9/01985",
+        "status": "Active"
+      },
+      {
+        "no": 33,
+        "name": "KEVINE OINDO",
+        "stream": "Orange",
+        "lin": "LIN-096",
+        "bc": "BC/JOC/G9/01986",
+        "status": "Active"
+      },
+      {
+        "no": 34,
+        "name": "KOFFI ANNAN",
+        "stream": "Orange",
+        "lin": "LIN-097",
+        "bc": "BC/JOC/G9/01987",
+        "status": "Active"
+      },
+      {
+        "no": 35,
+        "name": "LAVENDER ATIENO",
+        "stream": "Orange",
+        "lin": "LIN-098",
+        "bc": "BC/JOC/G9/01988",
+        "status": "Active"
+      },
+      {
+        "no": 36,
+        "name": "LEILA PAVINE AKINYI",
+        "stream": "Orange",
+        "lin": "LIN-099",
+        "bc": "BC/JOC/G9/01989",
+        "status": "Active"
+      },
+      {
+        "no": 37,
+        "name": "LENOX BILDAD",
+        "stream": "Orange",
+        "lin": "LIN-100",
+        "bc": "BC/JOC/G9/01990",
+        "status": "Active"
+      },
+      {
+        "no": 38,
+        "name": "LINCOLN SEBASTIAN",
+        "stream": "Orange",
+        "lin": "LIN-101",
+        "bc": "BC/JOC/G9/01991",
+        "status": "Active"
+      },
+      {
+        "no": 39,
+        "name": "MARGARET JAEL",
+        "stream": "Orange",
+        "lin": "LIN-102",
+        "bc": "BC/JOC/G9/01992",
+        "status": "Active"
+      },
+      {
+        "no": 40,
+        "name": "MARIA ACHIENG",
+        "stream": "Orange",
+        "lin": "LIN-103",
+        "bc": "BC/JOC/G9/01993",
+        "status": "Active"
+      },
+      {
+        "no": 41,
+        "name": "MIGUEL OMONDI",
+        "stream": "Orange",
+        "lin": "LIN-104",
+        "bc": "BC/JOC/G9/01994",
+        "status": "Active"
+      },
+      {
+        "no": 42,
+        "name": "MIKE OMONDI",
+        "stream": "Orange",
+        "lin": "LIN-105",
+        "bc": "BC/JOC/G9/01995",
+        "status": "Active"
+      },
+      {
+        "no": 43,
+        "name": "PAUL OKINYI",
+        "stream": "Orange",
+        "lin": "LIN-106",
+        "bc": "BC/JOC/G9/01996",
+        "status": "Active"
+      },
+      {
+        "no": 44,
+        "name": "POLICUP OCHIENG",
+        "stream": "Orange",
+        "lin": "LIN-2159",
+        "bc": "BC/JOC/G9/15481",
+        "status": "Active"
+      },
+      {
+        "no": 45,
+        "name": "PRINCESS ACHIENG",
+        "stream": "Orange",
+        "lin": "LIN-107",
+        "bc": "BC/JOC/G9/01997",
+        "status": "Active"
+      },
+      {
+        "no": 46,
+        "name": "RITA ATIENO",
+        "stream": "Orange",
+        "lin": "LIN-111",
+        "bc": "BC/JOC/G9/02001",
+        "status": "Active"
+      },
+      {
+        "no": 47,
+        "name": "RONNY ODUOR",
+        "stream": "Orange",
+        "lin": "LIN-112",
+        "bc": "BC/JOC/G9/02002",
+        "status": "Active"
+      },
+      {
+        "no": 48,
+        "name": "SAMUEL BAZIBO",
+        "stream": "Orange",
+        "lin": "LIN-113",
+        "bc": "BC/JOC/G9/02003",
+        "status": "Active"
+      },
+      {
+        "no": 49,
+        "name": "SELFRY AKINYI",
+        "stream": "Orange",
+        "lin": "LIN-114",
+        "bc": "BC/JOC/G9/02004",
+        "status": "Active"
+      },
+      {
+        "no": 50,
+        "name": "SHALATE ACHIENG",
+        "stream": "Orange",
+        "lin": "LIN-115",
+        "bc": "BC/JOC/G9/02005",
+        "status": "Active"
+      },
+      {
+        "no": 51,
+        "name": "SHARLET AKINYI",
+        "stream": "Orange",
+        "lin": "LIN-116",
+        "bc": "BC/JOC/G9/02006",
+        "status": "Active"
+      },
+      {
+        "no": 52,
+        "name": "SHARON AKINYI",
+        "stream": "Orange",
+        "lin": "LIN-117",
+        "bc": "BC/JOC/G9/02007",
+        "status": "Active"
+      },
+      {
+        "no": 53,
+        "name": "SHARON ATIENO",
+        "stream": "Orange",
+        "lin": "LIN-118",
+        "bc": "BC/JOC/G9/02008",
+        "status": "Active"
+      },
+      {
+        "no": 54,
+        "name": "SHEILA AKINYI",
+        "stream": "Orange",
+        "lin": "LIN-119",
+        "bc": "BC/JOC/G9/02009",
+        "status": "Active"
+      },
+      {
+        "no": 55,
+        "name": "SYLVIA SPENSOR",
+        "stream": "Orange",
+        "lin": "LIN-120",
+        "bc": "BC/JOC/G9/02010",
+        "status": "Active"
+      },
+      {
+        "no": 56,
+        "name": "TEDDY JECKS",
+        "stream": "Orange",
+        "lin": "LIN-121",
+        "bc": "BC/JOC/G9/02011",
+        "status": "Active"
+      },
+      {
+        "no": 57,
+        "name": "TIMOTHY OWITI",
+        "stream": "Orange",
+        "lin": "LIN-122",
+        "bc": "BC/JOC/G9/02012",
+        "status": "Active"
+      },
+      {
+        "no": 58,
+        "name": "VANDICAL OTERI",
+        "stream": "Orange",
+        "lin": "LIN-069",
+        "bc": "BC/JOC/G9/01959",
+        "status": "Active"
+      },
+      {
+        "no": 59,
+        "name": "VICTORINE AMONDI",
+        "stream": "Orange",
+        "lin": "LIN-2158",
+        "bc": "BC/JOC/G9/15480",
+        "status": "Active"
+      },
+      {
+        "no": 60,
+        "name": "VIVIEN ROZYL",
+        "stream": "Orange",
+        "lin": "LIN-090",
+        "bc": "BC/JOC/G9/01980",
+        "status": "Active"
+      },
+      {
+        "no": 61,
+        "name": "WALTER OWINO",
+        "stream": "Orange",
+        "lin": "LIN-123",
+        "bc": "BC/JOC/G9/02013",
+        "status": "Active"
+      },
+      {
+        "no": 62,
+        "name": "WAYNE JUMA",
+        "stream": "Orange",
+        "lin": "LIN-124",
+        "bc": "BC/JOC/G9/02014",
+        "status": "Active"
+      },
+      {
+        "no": 63,
+        "name": "WINNIE AKINYI",
+        "stream": "Orange",
+        "lin": "LIN-125",
+        "bc": "BC/JOC/G9/02015",
+        "status": "Active"
+      }
+    ],
+    "Violet": [
+      {
+        "no": 1,
+        "name": "AGLINE ADHIAMBO",
+        "stream": "Violet",
+        "lin": "LIN-128",
+        "bc": "BC/JOC/G9/02017",
+        "status": "Active"
+      },
+      {
+        "no": 2,
+        "name": "ANGEL ATIENO",
+        "stream": "Violet",
+        "lin": "LIN-130",
+        "bc": "BC/JOC/G9/02019",
+        "status": "Active"
+      },
+      {
+        "no": 3,
+        "name": "ANNABEL ANYANGO",
+        "stream": "Violet",
+        "lin": "LIN-131",
+        "bc": "BC/JOC/G9/02020",
+        "status": "Active"
+      },
+      {
+        "no": 4,
+        "name": "BAHATI FLORENCE",
+        "stream": "Violet",
+        "lin": "LIN-129",
+        "bc": "BC/JOC/G9/02018",
+        "status": "Active"
+      },
+      {
+        "no": 5,
+        "name": "BENITA MARTINA",
+        "stream": "Violet",
+        "lin": "LIN-138",
+        "bc": "BC/JOC/G9/02027",
+        "status": "Active"
+      },
+      {
+        "no": 6,
+        "name": "BERYL AKINYI",
+        "stream": "Violet",
+        "lin": "LIN-139",
+        "bc": "BC/JOC/G9/02028",
+        "status": "Active"
+      },
+      {
+        "no": 7,
+        "name": "BLESSINGS NATASHA",
+        "stream": "Violet",
+        "lin": "LIN-170",
+        "bc": "BC/JOC/G9/02059",
+        "status": "Active"
+      },
+      {
+        "no": 8,
+        "name": "BRANDY OTIENO",
+        "stream": "Violet",
+        "lin": "LIN-183",
+        "bc": "BC/JOC/G9/02072",
+        "status": "Active"
+      },
+      {
+        "no": 9,
+        "name": "BRAVIN ODHIAMBO",
+        "stream": "Violet",
+        "lin": "LIN-184",
+        "bc": "BC/JOC/G9/02073",
+        "status": "Active"
+      },
+      {
+        "no": 10,
+        "name": "BRIANA KAGEHA",
+        "stream": "Violet",
+        "lin": "LIN-196",
+        "bc": "BC/JOC/G9/15477",
+        "status": "Active"
+      },
+      {
+        "no": 11,
+        "name": "CLINTON OCHIENG",
+        "stream": "Violet",
+        "lin": "LIN-132",
+        "bc": "BC/JOC/G9/02021",
+        "status": "Active"
+      },
+      {
+        "no": 12,
+        "name": "CLINTON OMONDI",
+        "stream": "Violet",
+        "lin": "LIN-133",
+        "bc": "BC/JOC/G9/02022",
+        "status": "Active"
+      },
+      {
+        "no": 13,
+        "name": "DANIEL OWITI",
+        "stream": "Violet",
+        "lin": "LIN-134",
+        "bc": "BC/JOC/G9/02023",
+        "status": "Active"
+      },
+      {
+        "no": 14,
+        "name": "DENIS OTIENO",
+        "stream": "Violet",
+        "lin": "LIN-135",
+        "bc": "BC/JOC/G9/02024",
+        "status": "Active"
+      },
+      {
+        "no": 15,
+        "name": "EMMANUEL CLAUDE",
+        "stream": "Violet",
+        "lin": "LIN-136",
+        "bc": "BC/JOC/G9/02025",
+        "status": "Active"
+      },
+      {
+        "no": 16,
+        "name": "EMMANUEL SONELA",
+        "stream": "Violet",
+        "lin": "LIN-137",
+        "bc": "BC/JOC/G9/02026",
+        "status": "Active"
+      },
+      {
+        "no": 17,
+        "name": "EVERLINE ADHIAMBO",
+        "stream": "Violet",
+        "lin": "LIN-140",
+        "bc": "BC/JOC/G9/02029",
+        "status": "Active"
+      },
+      {
+        "no": 18,
+        "name": "EVY MARION",
+        "stream": "Violet",
+        "lin": "LIN-141",
+        "bc": "BC/JOC/G9/02030",
+        "status": "Active"
+      },
+      {
+        "no": 19,
+        "name": "EZEKIEL OKETCH",
+        "stream": "Violet",
+        "lin": "LIN-142",
+        "bc": "BC/JOC/G9/02031",
+        "status": "Active"
+      },
+      {
+        "no": 20,
+        "name": "FABRIGAS OMONDI",
+        "stream": "Violet",
+        "lin": "LIN-143",
+        "bc": "BC/JOC/G9/02032",
+        "status": "Active"
+      },
+      {
+        "no": 21,
+        "name": "FAITH AWINO",
+        "stream": "Violet",
+        "lin": "LIN-144",
+        "bc": "BC/JOC/G9/02033",
+        "status": "Active"
+      },
+      {
+        "no": 22,
+        "name": "FERDINAND OTOYI",
+        "stream": "Violet",
+        "lin": "LIN-145",
+        "bc": "BC/JOC/G9/02034",
+        "status": "Active"
+      },
+      {
+        "no": 23,
+        "name": "FIDEL OGADA",
+        "stream": "Violet",
+        "lin": "LIN-146",
+        "bc": "BC/JOC/G9/02035",
+        "status": "Active"
+      },
+      {
+        "no": 24,
+        "name": "HAIL RYAN",
+        "stream": "Violet",
+        "lin": "LIN-147",
+        "bc": "BC/JOC/G9/02036",
+        "status": "Active"
+      },
+      {
+        "no": 25,
+        "name": "HEZZY ODHIAMBO",
+        "stream": "Violet",
+        "lin": "LIN-148",
+        "bc": "BC/JOC/G9/02037",
+        "status": "Active"
+      },
+      {
+        "no": 26,
+        "name": "HILLARY OJIWA",
+        "stream": "Violet",
+        "lin": "LIN-149",
+        "bc": "BC/JOC/G9/02038",
+        "status": "Active"
+      },
+      {
+        "no": 27,
+        "name": "JACOB OTIENO",
+        "stream": "Violet",
+        "lin": "LIN-155",
+        "bc": "BC/JOC/G9/02044",
+        "status": "Active"
+      },
+      {
+        "no": 28,
+        "name": "JAMES OMONDI",
+        "stream": "Violet",
+        "lin": "LIN-156",
+        "bc": "BC/JOC/G9/02045",
+        "status": "Active"
+      },
+      {
+        "no": 29,
+        "name": "JENIFER ATIENO",
+        "stream": "Violet",
+        "lin": "LIN-157",
+        "bc": "BC/JOC/G9/02046",
+        "status": "Active"
+      },
+      {
+        "no": 30,
+        "name": "JIMMY OWEN",
+        "stream": "Violet",
+        "lin": "LIN-158",
+        "bc": "BC/JOC/G9/02047",
+        "status": "Active"
+      },
+      {
+        "no": 31,
+        "name": "JOB OCHIENG",
+        "stream": "Violet",
+        "lin": "LIN-159",
+        "bc": "BC/JOC/G9/02048",
+        "status": "Active"
+      },
+      {
+        "no": 32,
+        "name": "JOHN OTIENO",
+        "stream": "Violet",
+        "lin": "LIN-160",
+        "bc": "BC/JOC/G9/02049",
+        "status": "Active"
+      },
+      {
+        "no": 33,
+        "name": "JOSEPH ELVIS",
+        "stream": "Violet",
+        "lin": "LIN-161",
+        "bc": "BC/JOC/G9/02050",
+        "status": "Active"
+      },
+      {
+        "no": 34,
+        "name": "JOSEPH ODUOR",
+        "stream": "Violet",
+        "lin": "LIN-162",
+        "bc": "BC/JOC/G9/02051",
+        "status": "Active"
+      },
+      {
+        "no": 35,
+        "name": "JOSEPH ONYANGO",
+        "stream": "Violet",
+        "lin": "LIN-163",
+        "bc": "BC/JOC/G9/02052",
+        "status": "Active"
+      },
+      {
+        "no": 36,
+        "name": "JULIET MONNET",
+        "stream": "Violet",
+        "lin": "LIN-164",
+        "bc": "BC/JOC/G9/02053",
+        "status": "Active"
+      },
+      {
+        "no": 37,
+        "name": "KEILA ANGIE",
+        "stream": "Violet",
+        "lin": "LIN-165",
+        "bc": "BC/JOC/G9/02054",
+        "status": "Active"
+      },
+      {
+        "no": 38,
+        "name": "KEYSHIA MINAJ",
+        "stream": "Violet",
+        "lin": "LIN-166",
+        "bc": "BC/JOC/G9/02055",
+        "status": "Active"
+      },
+      {
+        "no": 39,
+        "name": "KIMBERLY ODHIAMBO",
+        "stream": "Violet",
+        "lin": "LIN-167",
+        "bc": "BC/JOC/G9/02056",
+        "status": "Active"
+      },
+      {
+        "no": 40,
+        "name": "KOCH NYOK ABIEM",
+        "stream": "Violet",
+        "lin": "LIN-168",
+        "bc": "BC/JOC/G9/02057",
+        "status": "Active"
+      },
+      {
+        "no": 41,
+        "name": "LACRISHIAN ATIENO",
+        "stream": "Violet",
+        "lin": "LIN-169",
+        "bc": "BC/JOC/G9/02058",
+        "status": "Active"
+      },
+      {
+        "no": 42,
+        "name": "MARION SHANIZ",
+        "stream": "Violet",
+        "lin": "LIN-171",
+        "bc": "BC/JOC/G9/02060",
+        "status": "Active"
+      },
+      {
+        "no": 43,
+        "name": "MARTIN OMONDI",
+        "stream": "Violet",
+        "lin": "LIN-172",
+        "bc": "BC/JOC/G9/02061",
+        "status": "Active"
+      },
+      {
+        "no": 44,
+        "name": "MARVEL ATIENO",
+        "stream": "Violet",
+        "lin": "LIN-173",
+        "bc": "BC/JOC/G9/02062",
+        "status": "Active"
+      },
+      {
+        "no": 45,
+        "name": "MARY ACHIENG",
+        "stream": "Violet",
+        "lin": "LIN-174",
+        "bc": "BC/JOC/G9/02063",
+        "status": "Active"
+      },
+      {
+        "no": 46,
+        "name": "MARY ADHIAMBO",
+        "stream": "Violet",
+        "lin": "LIN-175",
+        "bc": "BC/JOC/G9/02064",
+        "status": "Active"
+      },
+      {
+        "no": 47,
+        "name": "MAXMIRIAM ATIENO",
+        "stream": "Violet",
+        "lin": "LIN-176",
+        "bc": "BC/JOC/G9/02065",
+        "status": "Active"
+      },
+      {
+        "no": 48,
+        "name": "MITCHEL ATIENO",
+        "stream": "Violet",
+        "lin": "LIN-177",
+        "bc": "BC/JOC/G9/02066",
+        "status": "Active"
+      },
+      {
+        "no": 49,
+        "name": "NELLY DARVINE",
+        "stream": "Violet",
+        "lin": "LIN-178",
+        "bc": "BC/JOC/G9/02067",
+        "status": "Active"
+      },
+      {
+        "no": 50,
+        "name": "NICOLE ATIENO",
+        "stream": "Violet",
+        "lin": "LIN-179",
+        "bc": "BC/JOC/G9/02068",
+        "status": "Active"
+      },
+      {
+        "no": 51,
+        "name": "PAULINE BOYANI",
+        "stream": "Violet",
+        "lin": "LIN-180",
+        "bc": "BC/JOC/G9/02069",
+        "status": "Active"
+      },
+      {
+        "no": 52,
+        "name": "PHEMIA AKINYI",
+        "stream": "Violet",
+        "lin": "LIN-181",
+        "bc": "BC/JOC/G9/02070",
+        "status": "Active"
+      },
+      {
+        "no": 53,
+        "name": "PRECIOUS AVILIA",
+        "stream": "Violet",
+        "lin": "LIN-182",
+        "bc": "BC/JOC/G9/02071",
+        "status": "Active"
+      },
+      {
+        "no": 54,
+        "name": "RIHANA ACHIENG",
+        "stream": "Violet",
+        "lin": "LIN-185",
+        "bc": "BC/JOC/G9/02074",
+        "status": "Active"
+      },
+      {
+        "no": 55,
+        "name": "ROMICK WESLEY",
+        "stream": "Violet",
+        "lin": "LIN-186",
+        "bc": "BC/JOC/G9/02075",
+        "status": "Active"
+      },
+      {
+        "no": 56,
+        "name": "ROSE AUMA",
+        "stream": "Violet",
+        "lin": "LIN-187",
+        "bc": "BC/JOC/G9/02076",
+        "status": "Active"
+      },
+      {
+        "no": 57,
+        "name": "RYAN ODHIAMBO",
+        "stream": "Violet",
+        "lin": "LIN-188",
+        "bc": "BC/JOC/G9/02077",
+        "status": "Active"
+      },
+      {
+        "no": 58,
+        "name": "SHANTEL SCARLET",
+        "stream": "Violet",
+        "lin": "LIN-189",
+        "bc": "BC/JOC/G9/02078",
+        "status": "Active"
+      },
+      {
+        "no": 59,
+        "name": "SHERIL AKINYI",
+        "stream": "Violet",
+        "lin": "LIN-190",
+        "bc": "BC/JOC/G9/02079",
+        "status": "Active"
+      },
+      {
+        "no": 60,
+        "name": "STANLEY MULUPI",
+        "stream": "Violet",
+        "lin": "LIN-191",
+        "bc": "BC/JOC/G9/02080",
+        "status": "Active"
+      },
+      {
+        "no": 61,
+        "name": "TEVIA TASHLEY",
+        "stream": "Violet",
+        "lin": "LIN-192",
+        "bc": "BC/JOC/G9/02081",
+        "status": "Active"
+      },
+      {
+        "no": 62,
+        "name": "TRIZA ACHIENG",
+        "stream": "Violet",
+        "lin": "LIN-193",
+        "bc": "BC/JOC/G9/02082",
+        "status": "Active"
+      },
+      {
+        "no": 63,
+        "name": "TWAYNE VALINE",
+        "stream": "Violet",
+        "lin": "LIN-194",
+        "bc": "BC/JOC/G9/02083",
+        "status": "Active"
+      },
+      {
+        "no": 64,
+        "name": "VICTOR ANGATIA",
+        "stream": "Violet",
+        "lin": "LIN-150",
+        "bc": "BC/JOC/G9/02039",
+        "status": "Active"
+      },
+      {
+        "no": 65,
+        "name": "VIDAH WHITE",
+        "stream": "Violet",
+        "lin": "LIN-151",
+        "bc": "BC/JOC/G9/02040",
+        "status": "Active"
+      },
+      {
+        "no": 66,
+        "name": "VINCENT OTIENO",
+        "stream": "Violet",
+        "lin": "LIN-152",
+        "bc": "BC/JOC/G9/02041",
+        "status": "Active"
+      },
+      {
+        "no": 67,
+        "name": "VIOLA AKINYI",
+        "stream": "Violet",
+        "lin": "LIN-153",
+        "bc": "BC/JOC/G9/02042",
+        "status": "Active"
+      },
+      {
+        "no": 68,
+        "name": "VIOLET KAMENE",
+        "stream": "Violet",
+        "lin": "LIN-154",
+        "bc": "BC/JOC/G9/02043",
+        "status": "Active"
+      },
+      {
+        "no": 69,
+        "name": "WESLEY FRANCIS",
+        "stream": "Violet",
+        "lin": "LIN-195",
+        "bc": "BC/JOC/G9/02084",
+        "status": "Active"
+      }
+    ],
+    "Yellow": [
+      {
+        "no": 1,
+        "name": "AGOROT ATEM",
+        "stream": "Yellow",
+        "lin": "LIN-197",
+        "bc": "BC/JOC/G9/02085",
+        "status": "Active"
+      },
+      {
+        "no": 2,
+        "name": "ALISON ADHIAMBO",
+        "stream": "Yellow",
+        "lin": "LIN-198",
+        "bc": "BC/JOC/G9/02086",
+        "status": "Active"
+      },
+      {
+        "no": 3,
+        "name": "ALLAN AURTHER",
+        "stream": "Yellow",
+        "lin": "LIN-199",
+        "bc": "BC/JOC/G9/02087",
+        "status": "Active"
+      },
+      {
+        "no": 4,
+        "name": "AMELINA ADHIAMBO",
+        "stream": "Yellow",
+        "lin": "LIN-200",
+        "bc": "BC/JOC/G9/02088",
+        "status": "Active"
+      },
+      {
+        "no": 5,
+        "name": "ARION MOSE",
+        "stream": "Yellow",
+        "lin": "LIN-201",
+        "bc": "BC/JOC/G9/02089",
+        "status": "Active"
+      },
+      {
+        "no": 6,
+        "name": "ASHLEY TIM",
+        "stream": "Yellow",
+        "lin": "LIN-202",
+        "bc": "BC/JOC/G9/02090",
+        "status": "Active"
+      },
+      {
+        "no": 7,
+        "name": "AVRIL CATE ACHIENG",
+        "stream": "Yellow",
+        "lin": "LIN-203",
+        "bc": "BC/JOC/G9/02091",
+        "status": "Active"
+      },
+      {
+        "no": 8,
+        "name": "BEN FORTUNE",
+        "stream": "Yellow",
+        "lin": "LIN-215",
+        "bc": "BC/JOC/G9/02103",
+        "status": "Active"
+      },
+      {
+        "no": 10,
+        "name": "BOAZ OTIENO",
+        "stream": "Yellow",
+        "lin": "LIN-238",
+        "bc": "BC/JOC/G9/02126",
+        "status": "Active"
+      },
+      {
+        "no": 11,
+        "name": "BOB RALPH",
+        "stream": "Yellow",
+        "lin": "LIN-239",
+        "bc": "BC/JOC/G9/02127",
+        "status": "Active"
+      },
+      {
+        "no": 12,
+        "name": "BRIAN MUCHUMA",
+        "stream": "Yellow",
+        "lin": "LIN-246",
+        "bc": "BC/JOC/G9/02134",
+        "status": "Active"
+      },
+      {
+        "no": 13,
+        "name": "BYRONE DACHI",
+        "stream": "Yellow",
+        "lin": "LIN-262",
+        "bc": "BC/JOC/G9/02150",
+        "status": "Active"
+      },
+      {
+        "no": 14,
+        "name": "CECIL JOHN",
+        "stream": "Yellow",
+        "lin": "LIN-204",
+        "bc": "BC/JOC/G9/02092",
+        "status": "Active"
+      },
+      {
+        "no": 15,
+        "name": "CECIL TABITHA",
+        "stream": "Yellow",
+        "lin": "LIN-205",
+        "bc": "BC/JOC/G9/02093",
+        "status": "Active"
+      },
+      {
+        "no": 16,
+        "name": "CHARLOTTE AKINYI",
+        "stream": "Yellow",
+        "lin": "LIN-206",
+        "bc": "BC/JOC/G9/02094",
+        "status": "Active"
+      },
+      {
+        "no": 17,
+        "name": "CHRISTIAN OMUSINA",
+        "stream": "Yellow",
+        "lin": "LIN-207",
+        "bc": "BC/JOC/G9/02095",
+        "status": "Active"
+      },
+      {
+        "no": 18,
+        "name": "CHRISTINE LAVENDER",
+        "stream": "Yellow",
+        "lin": "LIN-208",
+        "bc": "BC/JOC/G9/02096",
+        "status": "Active"
+      },
+      {
+        "no": 19,
+        "name": "CLEMENT OUMA",
+        "stream": "Yellow",
+        "lin": "LIN-209",
+        "bc": "BC/JOC/G9/02097",
+        "status": "Active"
+      },
+      {
+        "no": 20,
+        "name": "DAVID OCHIENG",
+        "stream": "Yellow",
+        "lin": "LIN-210",
+        "bc": "BC/JOC/G9/02098",
+        "status": "Active"
+      },
+      {
+        "no": 21,
+        "name": "DORINE ATIENO OCHU",
+        "stream": "Yellow",
+        "lin": "LIN-211",
+        "bc": "BC/JOC/G9/02099",
+        "status": "Active"
+      },
+      {
+        "no": 22,
+        "name": "DORINE ATIENO OKEC",
+        "stream": "Yellow",
+        "lin": "LIN-212",
+        "bc": "BC/JOC/G9/02100",
+        "status": "Active"
+      },
+      {
+        "no": 23,
+        "name": "EDWIN ODHIAMBO",
+        "stream": "Yellow",
+        "lin": "LIN-213",
+        "bc": "BC/JOC/G9/02101",
+        "status": "Active"
+      },
+      {
+        "no": 24,
+        "name": "EMMANUEL ODHIAMBO",
+        "stream": "Yellow",
+        "lin": "LIN-214",
+        "bc": "BC/JOC/G9/02102",
+        "status": "Active"
+      },
+      {
+        "no": 25,
+        "name": "FAITH ACHIENG",
+        "stream": "Yellow",
+        "lin": "LIN-216",
+        "bc": "BC/JOC/G9/02104",
+        "status": "Active"
+      },
+      {
+        "no": 26,
+        "name": "FAITH ANYANGO",
+        "stream": "Yellow",
+        "lin": "LIN-217",
+        "bc": "BC/JOC/G9/02105",
+        "status": "Active"
+      },
+      {
+        "no": 27,
+        "name": "FIDEL OTIENO",
+        "stream": "Yellow",
+        "lin": "LIN-218",
+        "bc": "BC/JOC/G9/02106",
+        "status": "Active"
+      },
+      {
+        "no": 28,
+        "name": "FREDRICK BATUKE",
+        "stream": "Yellow",
+        "lin": "LIN-219",
+        "bc": "BC/JOC/G9/02107",
+        "status": "Active"
+      },
+      {
+        "no": 29,
+        "name": "GEORGE OTIENO",
+        "stream": "Yellow",
+        "lin": "LIN-220",
+        "bc": "BC/JOC/G9/02108",
+        "status": "Active"
+      },
+      {
+        "no": 30,
+        "name": "GLORY ACHIENG",
+        "stream": "Yellow",
+        "lin": "LIN-221",
+        "bc": "BC/JOC/G9/02109",
+        "status": "Active"
+      },
+      {
+        "no": 31,
+        "name": "HILGARD ATIENO",
+        "stream": "Yellow",
+        "lin": "LIN-222",
+        "bc": "BC/JOC/G9/02110",
+        "status": "Active"
+      },
+      {
+        "no": 32,
+        "name": "HOPE GLORIA",
+        "stream": "Yellow",
+        "lin": "LIN-223",
+        "bc": "BC/JOC/G9/02111",
+        "status": "Active"
+      },
+      {
+        "no": 33,
+        "name": "IVET CRYSTAL",
+        "stream": "Yellow",
+        "lin": "LIN-226",
+        "bc": "BC/JOC/G9/02114",
+        "status": "Active"
+      },
+      {
+        "no": 34,
+        "name": "JAMES TERRENCE",
+        "stream": "Yellow",
+        "lin": "LIN-228",
+        "bc": "BC/JOC/G9/02116",
+        "status": "Active"
+      },
+      {
+        "no": 35,
+        "name": "JOHANES OTIENO",
+        "stream": "Yellow",
+        "lin": "LIN-229",
+        "bc": "BC/JOC/G9/02117",
+        "status": "Active"
+      },
+      {
+        "no": 36,
+        "name": "JOYCE AWUOR",
+        "stream": "Yellow",
+        "lin": "LIN-230",
+        "bc": "BC/JOC/G9/02118",
+        "status": "Active"
+      },
+      {
+        "no": 37,
+        "name": "JUSTINE RANDY",
+        "stream": "Yellow",
+        "lin": "LIN-231",
+        "bc": "BC/JOC/G9/02119",
+        "status": "Active"
+      },
+      {
+        "no": 38,
+        "name": "KELLY DICKSON",
+        "stream": "Yellow",
+        "lin": "LIN-232",
+        "bc": "BC/JOC/G9/02120",
+        "status": "Active"
+      },
+      {
+        "no": 39,
+        "name": "LENOX ODHIAMBO",
+        "stream": "Yellow",
+        "lin": "LIN-233",
+        "bc": "BC/JOC/G9/02121",
+        "status": "Active"
+      },
+      {
+        "no": 40,
+        "name": "LIZZY ANN",
+        "stream": "Yellow",
+        "lin": "LIN-234",
+        "bc": "BC/JOC/G9/02122",
+        "status": "Active"
+      },
+      {
+        "no": 41,
+        "name": "MAXWELL ODHIAMBO",
+        "stream": "Yellow",
+        "lin": "LIN-235",
+        "bc": "BC/JOC/G9/02123",
+        "status": "Active"
+      },
+      {
+        "no": 42,
+        "name": "MIGUEL OTIENO",
+        "stream": "Yellow",
+        "lin": "LIN-236",
+        "bc": "BC/JOC/G9/02124",
+        "status": "Active"
+      },
+      {
+        "no": 43,
+        "name": "MITCHEL KHENDY",
+        "stream": "Yellow",
+        "lin": "LIN-237",
+        "bc": "BC/JOC/G9/02125",
+        "status": "Active"
+      },
+      {
+        "no": 44,
+        "name": "PATIENCE AWINJA",
+        "stream": "Yellow",
+        "lin": "LIN-241",
+        "bc": "BC/JOC/G9/02129",
+        "status": "Active"
+      },
+      {
+        "no": 45,
+        "name": "PEACE NEVILE",
+        "stream": "Yellow",
+        "lin": "LIN-242",
+        "bc": "BC/JOC/G9/02130",
+        "status": "Active"
+      },
+      {
+        "no": 46,
+        "name": "PRECIOUS NAOMI",
+        "stream": "Yellow",
+        "lin": "LIN-243",
+        "bc": "BC/JOC/G9/02131",
+        "status": "Active"
+      },
+      {
+        "no": 47,
+        "name": "PURITY AWUOR",
+        "stream": "Yellow",
+        "lin": "LIN-244",
+        "bc": "BC/JOC/G9/02132",
+        "status": "Active"
+      },
+      {
+        "no": 48,
+        "name": "RAYMOND PETER",
+        "stream": "Yellow",
+        "lin": "LIN-245",
+        "bc": "BC/JOC/G9/02133",
+        "status": "Active"
+      },
+      {
+        "no": 49,
+        "name": "ROONEY OGUTU",
+        "stream": "Yellow",
+        "lin": "LIN-247",
+        "bc": "BC/JOC/G9/02135",
+        "status": "Active"
+      },
+      {
+        "no": 50,
+        "name": "ROSE HARIET",
+        "stream": "Yellow",
+        "lin": "LIN-248",
+        "bc": "BC/JOC/G9/02136",
+        "status": "Active"
+      },
+      {
+        "no": 51,
+        "name": "ROSEMARY ATIENO",
+        "stream": "Yellow",
+        "lin": "LIN-249",
+        "bc": "BC/JOC/G9/02137",
+        "status": "Active"
+      },
+      {
+        "no": 52,
+        "name": "SAMUEL AWUONDA",
+        "stream": "Yellow",
+        "lin": "LIN-250",
+        "bc": "BC/JOC/G9/02138",
+        "status": "Active"
+      },
+      {
+        "no": 53,
+        "name": "SARAH KWAMBOKA",
+        "stream": "Yellow",
+        "lin": "LIN-251",
+        "bc": "BC/JOC/G9/02139",
+        "status": "Active"
+      },
+      {
+        "no": 54,
+        "name": "SHARLET LOHAN",
+        "stream": "Yellow",
+        "lin": "LIN-252",
+        "bc": "BC/JOC/G9/02140",
+        "status": "Active"
+      },
+      {
+        "no": 55,
+        "name": "STANLEY DAIRUS",
+        "stream": "Yellow",
+        "lin": "LIN-253",
+        "bc": "BC/JOC/G9/02141",
+        "status": "Active"
+      },
+      {
+        "no": 56,
+        "name": "STANLEY MARK",
+        "stream": "Yellow",
+        "lin": "LIN-254",
+        "bc": "BC/JOC/G9/02142",
+        "status": "Active"
+      },
+      {
+        "no": 57,
+        "name": "TALIA BITENGO",
+        "stream": "Yellow",
+        "lin": "LIN-255",
+        "bc": "BC/JOC/G9/02143",
+        "status": "Active"
+      },
+      {
+        "no": 58,
+        "name": "TASHLEY ATIENO",
+        "stream": "Yellow",
+        "lin": "LIN-256",
+        "bc": "BC/JOC/G9/02144",
+        "status": "Active"
+      },
+      {
+        "no": 59,
+        "name": "TELMA ADHIAMBO",
+        "stream": "Yellow",
+        "lin": "LIN-257",
+        "bc": "BC/JOC/G9/02145",
+        "status": "Active"
+      },
+      {
+        "no": 60,
+        "name": "TERRA OMONDI",
+        "stream": "Yellow",
+        "lin": "LIN-258",
+        "bc": "BC/JOC/G9/02146",
+        "status": "Active"
+      },
+      {
+        "no": 61,
+        "name": "TOBBY RENNY",
+        "stream": "Yellow",
+        "lin": "LIN-259",
+        "bc": "BC/JOC/G9/02147",
+        "status": "Active"
+      },
+      {
+        "no": 62,
+        "name": "VICTORY ADIDI",
+        "stream": "Yellow",
+        "lin": "LIN-224",
+        "bc": "BC/JOC/G9/02112",
+        "status": "Active"
+      },
+      {
+        "no": 63,
+        "name": "VIDNEY SMITH",
+        "stream": "Yellow",
+        "lin": "LIN-225",
+        "bc": "BC/JOC/G9/02113",
+        "status": "Active"
+      },
+      {
+        "no": 64,
+        "name": "VIVIAN ATIENO",
+        "stream": "Yellow",
+        "lin": "LIN-227",
+        "bc": "BC/JOC/G9/02115",
+        "status": "Active"
+      },
+      {
+        "no": 65,
+        "name": "VONIA VEALER",
+        "stream": "Yellow",
+        "lin": "LIN-240",
+        "bc": "BC/JOC/G9/02128",
+        "status": "Active"
+      },
+      {
+        "no": 66,
+        "name": "WAYNE ROONEY",
+        "stream": "Yellow",
+        "lin": "LIN-260",
+        "bc": "BC/JOC/G9/02148",
+        "status": "Active"
+      },
+      {
+        "no": 67,
+        "name": "WENDY ACHIENG",
+        "stream": "Yellow",
+        "lin": "LIN-261",
+        "bc": "BC/JOC/G9/02149",
+        "status": "Active"
+      },
+      {
+        "no": 68,
+        "name": "ZADOCK OTIENO",
+        "stream": "Yellow",
+        "lin": "LIN-263",
+        "bc": "BC/JOC/G9/02151",
+        "status": "Active"
+      }
+    ]
+  },
+  "totals": {
+    "Blue": 68,
+    "Orange": 63,
+    "Violet": 69,
+    "Yellow": 67,
+    "all": 267
+  }
+}

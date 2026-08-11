@@ -48,11 +48,21 @@ const TEACHER_DASHBOARD = {
         rightExtra: '<span class="imis-pill" id="t-duty-pill" style="background:#5de8d8;color:#082030;">On Duty</span>'
       })}
       <div class="imis-dash-body">
-        <div class="imis-kpi-row">
+        <div class="imis-v2-kpi-row-6">
           ${V.kpiCard({ id: 't-kpi-lessons', label: 'Lessons Today', icon: 'fa-calendar-day', border: V.BORDER.teal, bg: card, module: 'timetable-hub' })}
           ${V.kpiCard({ id: 't-kpi-classes', label: 'Classes Taught (Total)', icon: 'fa-school', border: V.BORDER.blue, bg: card, module: 'timetable-hub' })}
           ${V.kpiCard({ id: 't-kpi-coverage', label: 'Lesson Coverage (Term)', icon: 'fa-chart-gantt', border: V.BORDER.gold, bg: card, module: 'timetable-hub' })}
           ${V.kpiCard({ id: 't-kpi-marks-due', label: 'Marks Entry Due', icon: 'fa-pen-to-square', border: V.BORDER.red, bg: card, module: 'system-cbc-editor' })}
+          ${V.kpiCard({ id: 't-kpi-lessons-total', label: 'Total Lessons (Term)', icon: 'fa-list-ol', border: V.BORDER.blue, bg: card, module: 'timetable-hub' })}
+          ${V.kpiCard({ id: 't-kpi-lessons-taught', label: 'Taught So Far', icon: 'fa-check', border: V.BORDER.teal, bg: card, module: 'timetable-hub' })}
+        </div>
+        <div class="imis-v2-kpi-row-6">
+          ${V.kpiCard({ id: 't-kpi-lessons-remaining', label: 'Remaining Lessons', icon: 'fa-hourglass-half', border: V.BORDER.gold, bg: card, module: 'timetable-hub' })}
+          ${V.kpiCard({ id: 't-kpi-att', label: 'My Attendance (Term)', icon: 'fa-user-check', border: V.BORDER.green, bg: card, module: 'staff-workforce-management' })}
+          ${V.kpiCard({ id: 't-kpi-schemes', label: 'Schemes of Work', icon: 'fa-book', border: V.BORDER.purple, bg: card, module: 'teacher-professional' })}
+          ${V.kpiCard({ id: 't-kpi-lesson-plans', label: 'Lesson Plans', icon: 'fa-file-lines', border: V.BORDER.orange, bg: card, module: 'teacher-professional' })}
+          ${V.kpiCard({ id: 't-kpi-prodocs', label: 'Professional Docs', icon: 'fa-folder-open', border: V.BORDER.amber, bg: card, module: 'teacher-professional' })}
+          ${V.kpiCard({ id: 't-kpi-discipline', label: 'Discipline Cases', icon: 'fa-gavel', border: V.BORDER.red, bg: card, module: 'misconduct-track' })}
         </div>
         <div style="display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:10px;" class="imis-mid-row">
           <div class="imis-card imis-v2-card" style="background:${card};">
@@ -90,15 +100,10 @@ const TEACHER_DASHBOARD = {
             <div id="t-prodocs-rows"></div>
           </div>
         </div>
-        <div class="imis-card imis-v2-card" style="background:${card};">
-          <div class="imis-card-title" style="color:${accent};">
-            <i class="fa fa-chart-gantt"></i> Lesson Coverage by Class (This Term)
-          </div>
-          <div class="imis-kpi-row" style="margin-bottom:8px;">
-            ${V.kpiCard({ id: 't-kpi-lessons-total', label: 'Total Lessons (Term)', icon: 'fa-list-ol', border: V.BORDER.blue, bg: card, module: 'timetable-hub' })}
-            ${V.kpiCard({ id: 't-kpi-lessons-taught', label: 'Taught So Far', icon: 'fa-check', border: V.BORDER.teal, bg: card, module: 'timetable-hub' })}
-            ${V.kpiCard({ id: 't-kpi-lessons-remaining', label: 'Remaining', icon: 'fa-hourglass-half', border: V.BORDER.gold, bg: card, module: 'timetable-hub' })}
-          </div>
+          <div class="imis-card imis-v2-card" style="background:${card};">
+            <div class="imis-card-title" style="color:${accent};">
+              <i class="fa fa-chart-gantt"></i> Lesson Coverage by Class (This Term)
+            </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
             <div>
               <div class="imis-card-title" style="color:${accent};font-size:11px;margin-bottom:6px;">
@@ -176,7 +181,6 @@ const TEACHER_DASHBOARD = {
             <div id="t-marks-trend-detail" style="margin-top:8px;font-size:10px;color:#8ab4cc;"></div>
           </div>
         </div>
-        ${window.IMIS_V2_CATALOG ? IMIS_V2_CATALOG.renderExtras('teacher', card) : ''}
       </div>
     `);
   },
@@ -270,7 +274,15 @@ const TEACHER_DASHBOARD = {
       if (tscNumber && tscNumber !== '—') sessionStorage.setItem('imis_tsc_number', tscNumber);
     } catch (_) { /* ignore */ }
 
-    const lessons = timetable?.lessons || [];
+    const lessons = timetable?.lessons || overview?.timetable?.map((r) => ({
+      startTime: r.start_time,
+      endTime: r.end_time,
+      grade: r.grade,
+      stream: r.stream,
+      la: r.learning_area,
+      room: '',
+      current: false
+    })) || [];
     const lessonsCount = overview?.lessonsToday ?? lessons.length;
     const classesCount = overview?.classesTaught ?? timetable?.classesTaught ?? 0;
 
@@ -370,10 +382,18 @@ const TEACHER_DASHBOARD = {
     }
 
     if (teacherExtras?.prodocs?.length) {
+      const esc = (t) => String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
       document.getElementById('t-prodocs-rows').innerHTML =
-        teacherExtras.prodocs.map((p) =>
-          V.statRow(p.title, p.status || 'Draft', p.status === 'approved' ? '#6ee89a' : '#f5d060')
-        ).join('');
+        teacherExtras.prodocs.map((p) => {
+          const icons = p.downloadUrl
+            ? `<a href="${esc(p.downloadUrl)}" target="_blank" rel="noopener" title="Download" style="margin-left:6px;color:#6ee89a;"><i class="fa fa-download"></i></a>
+               <a href="${esc(p.printUrl || p.downloadUrl)}" target="_blank" rel="noopener" title="Print" style="margin-left:4px;color:#74b9ff;"><i class="fa fa-print"></i></a>`
+            : '';
+          return `<div class="imis-stat-row" style="align-items:center;">
+            <span class="stat-label">${esc(p.title)}</span>
+            <span class="stat-value" style="color:#d4a8ff;">${esc(p.status || 'Draft')}${icons}</span>
+          </div>`;
+        }).join('');
     } else {
       clearLoading('t-prodocs-rows', V.pendingData('Professional Documents', 'Document compliance'));
     }
@@ -472,12 +492,6 @@ const TEACHER_DASHBOARD = {
       }
     });
 
-    if (window.IMIS_V2_CATALOG) IMIS_V2_CATALOG.hydrate('teacher', {
-      't-x-current': lessons.find(l => l.current)?.la || null,
-      't-x-next': lessons[1]?.la || null,
-      't-x-remaining': lessons.length ? String(Math.max(0, lessons.length - 1)) : null,
-      't-x-marks-pending': String(marksDue || 0)
-    });
     if (window.IMIS_V2?.hydrateExamEntryAlert) {
       await window.IMIS_V2.hydrateExamEntryAlert('teacher');
     }

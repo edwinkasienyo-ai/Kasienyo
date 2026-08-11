@@ -104,10 +104,13 @@
     if (isJoelOmino(merged)) {
       const defaults = (ctx.exam_profile || {}).letterhead_defaults || {};
       merged.postal_address = defaults.postal_address || "P.O. Box 4286-40100, Kisumu";
-      merged.phones = [defaults.phone || "0724553402"];
-      merged.emails = [defaults.email || "joelominopri06@yahoo.com"];
+      merged.phones = [defaults.phone || "0748-747-167"];
+      merged.emails = [
+        defaults.primary_email || "joelominojuniorschool@gmail.com",
+        defaults.email || "joelominopri06@yahoo.com"
+      ];
       merged.phone = merged.phones[0];
-      merged.email = merged.emails[0];
+      merged.email = "JOELOMINOJUNIORSCHOOL@GMAIL.COM / joelominopri06@yahoo.com";
       merged.institution_code = merged.institution_code || "042/CS/001";
       merged.town = "KISUMU";
       merged.institution_motto = merged.institution_motto || "Aspire For Excellence";
@@ -186,6 +189,7 @@
   function buildPremiumLetterheadHtml(options = {}) {
     const ctx = resolveCtx(options);
     const documentTitle = String(options.documentTitle || "LEARNERS MASTER REGISTER").trim().toUpperCase();
+    const showDocTitle = options.includeDocumentTitle !== false && documentTitle;
     const academicYear = String(options.academicYear || getCurrentAcademicYear()).trim();
     const term = String(options.term || getCurrentAcademicTerm()).trim();
     const total = Math.max(Number(options.totalCount || options.total || 0), 0);
@@ -214,7 +218,7 @@
         <div class="lh-school">${esc(ctx.institution_name.toUpperCase())}</div>
         ${motto}
         <div class="lh-contacts"><span>${esc(contactLine)}</span></div>
-        <div class="lh-doc-title"><div class="title-main">${esc(documentTitle)}</div></div>
+        ${showDocTitle ? `<div class="lh-doc-title"><div class="title-main">${esc(documentTitle)}</div></div>` : ""}
       </div>
       ${qrBlock}
     </div>

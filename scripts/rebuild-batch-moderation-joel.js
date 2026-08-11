@@ -28,7 +28,7 @@ async function invalidateCache(institutionId) {
 }
 
 async function ensureRegistrations(institutionId, batchId) {
-  const { standardizeGradeLabel } = require("../utils/gradeLabels");
+  const { standardizeGradeLabel } = require("../src/utils/gradeLabels");
   const rows = await query(
     `SELECT DISTINCT m.learner_id,
             COALESCE(l.full_name, l.form_name) AS full_name,

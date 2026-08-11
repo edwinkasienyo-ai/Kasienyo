@@ -140,9 +140,7 @@
     { key: "dashboard", label: "Dashboard" },
     { key: "exam-planning", label: "Examination Planning" },
     { key: "session-reporting", label: "In-session Management" },
-    { key: "exam-generation", label: "Exam Generation" },
-    { key: "marking-entry", label: "Marking & Entry" },
-    { key: "results-processing", label: "Results Processing" }
+    { key: "exam-generation", label: "Exam Generation" }
   ];
 
   const ACADEMIC_FOCUS_ORDER = [
@@ -176,14 +174,7 @@
       "exam-registration",
       "exam-nominal-roll"
     ],
-    "exam-generation": ["question-bank", "ai-exam-generator", "exam-generation", "marking-scheme"],
-    "marking-entry": ["exam-malpractice", "exam-entry", "moderation", "verification"],
-    "results-processing": [
-      "merit-list",
-      "final-merit-list",
-      "transcripts",
-      "result-database"
-    ]
+    "exam-generation": ["question-bank", "ai-exam-generator", "exam-generation", "marking-scheme"]
   };
 
   const ACADEMIC_FOCUS_MAP = {

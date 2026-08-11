@@ -195,8 +195,11 @@
       bindListControls("ipPhones");
       bindListControls("ipEmails");
       const logo = profile.logo_file_path || payload.letterhead_file_path || "";
+      const logoPreviewUrl = logo && /institution-profile\//i.test(logo) && !/-(thumb|medium|full)\.webp$/i.test(logo.split("?")[0])
+        ? logo.replace(/\.[^./?]+$/, "-thumb.webp")
+        : logo.replace(/-(medium|full)\.webp/i, "-thumb.webp");
       logoPreview.innerHTML = logo
-        ? `<img src="${escAttr(logo)}" alt="Logo" style="max-width:100%;max-height:120px;object-fit:contain;" />`
+        ? `<img src="${escAttr(logoPreviewUrl)}" data-full-src="${escAttr(logo)}" alt="Logo" style="max-width:100%;max-height:120px;object-fit:contain;" />`
         : `<p class="small-note">No logo uploaded.</p>`;
     };
 

@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script src="/js/imis-dashboard-asset-rev.js?v=300-zonal-la-analysis-v1"></script>
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, private" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IMIS Dashboard | Institutional Operations Console</title>
+    <meta name="description" content="Operational dashboard for IMIS basic learning institutions." />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="theme-color" content="#0f3860" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="IMIS" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="apple-touch-icon" href="/icon.svg" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css?v=547-v1" />
+    <link rel="stylesheet" href="/styles.css?v=547-v1" />
+    <link rel="stylesheet" href="/enterprise-shell.css?v=551-v1" />
+    <link rel="stylesheet" href="/css/imis-dashboard-intel-rev270.css?v=628-nav-access" />
+    <link rel="stylesheet" href="/css/imis-header-toolbar-rev396.css?v=547-v1" />
+    <link rel="stylesheet" href="/css/imis-module-compact-rev344.css?v=752-ea-type-master-v152" />
+    <link rel="stylesheet" href="/css/imis-amendments-rev414.css?v=239-mod-merit-load-fix-v1" />
+    <link rel="stylesheet" href="/css/imis-amendments-rev489.css?v=752-ea-type-master-v152" />
+    <link rel="stylesheet" href="/css/imis-attendance-register-rev158.css?v=547-v1" />
+    <link rel="stylesheet" href="/css/imis-compact-toolbar-rev159.css?v=550-me-auth-refresh" />
+    <link rel="stylesheet" href="/css/imis-amendments-rev550.css?v=193-entry-window-persist" />
+    <link rel="stylesheet" href="/css/imis-biometric.css?v=547-v1" />
+    <link rel="stylesheet" href="/css/imis-admission-learners-rev431.css?v=547-v1" />
+    <link rel="stylesheet" href="/css/imis-admission-amendments-rev449.css?v=547-v1" />
+    <link rel="stylesheet" href="/css/imis-users-profile-gold.css?v=547-v1" />
+    <link rel="stylesheet" href="/css/imis-uph-biodata-rev357.css?v=547-v1" />
+    <link rel="stylesheet" href="/css/imis-uph-biodata-rev358.css?v=547-v1" />
+    <link rel="stylesheet" href="/css/imis-parent-management-rev453.css?v=547-v1" />
+    <link rel="stylesheet" href="/css/imis-timetable-rev454.css?v=547-v1" />
+    <link rel="stylesheet" href="/css/imis-leave-recovery-gold.css?v=547-v1" />
+    <link rel="stylesheet" href="/css/imis-scroll-restore-rev504.css?v=752-ea-type-master-v152" />
+    <link rel="stylesheet" href="/css/imis-desktop-parity.css?v=547-v1" />
+    <link rel="stylesheet" href="/css/imis-mobile-responsive-rev432.css?v=547-v1" />
+    <link rel="stylesheet" href="/css/imis-institution-command-center.css?v=547-v1" />
+    <link rel="stylesheet" href="/css/dashboard-themes.css?v=547-v1" />
+    <link rel="stylesheet" href="/css/dashboard-widgets.css?v=681-exam-entry" />
+    <link rel="stylesheet" href="/css/dashboard-v2.css?v=547-v1" />
+    <link rel="stylesheet" href="/css/imis-phase-next-rev292.css?v=547-v1" />
+    <link rel="stylesheet" href="/modules/shared/enterprise-actions.css?v=547-v1" />
+    <link rel="stylesheet" href="/css/imis-exam-workflow-gold-rev340.css?v=311-emergency-name-width" />
+    <link rel="stylesheet" href="/css/imis-exam-context-rev296.css?v=547-v1" />
+    <link rel="stylesheet" href="/css/imis-exam-sidebar-rev299.css?v=752-ea-type-master-v152" />
+    <link rel="stylesheet" href="/css/imis-exam-workflow-rev323.css?v=627-merit-entry-auth-fix" />
+    <link rel="stylesheet" href="/css/imis-merit-list-report.css?v=256-wanyama-thick-borders" />
+    <link rel="stylesheet" href="/css/imis-exam-ocr-upload.css?v=270-wizard-batch-fix" />
+    <link rel="stylesheet" href="/css/imis-merit-grade-analytics.css?v=683-analytics-v46-merit-enrollment-serial-audit" />
+    <link rel="stylesheet" href="/css/imis-comms-center.css?v=comms-center-phase1-v8" />
+    <link rel="stylesheet" href="/css/imis-enterprise-communication.css?v=rev-ec-v1" />
+    <link rel="stylesheet" href="/css/imis-assessment-intelligence-centre.css?v=rev-aic-v2" />
+    <link rel="stylesheet" href="/css/imis-exam-script-report.css?v=552-assessment-print-fix" />
+    <link rel="stylesheet" href="/css/imis-exam-workspace-rev296.css?v=547-v1" />
+    <link rel="stylesheet" href="/css/imis-exam-horizontal-rev300.css?v=547-v1" />
+    <link rel="stylesheet" href="/css/imis-exam-registration-rev306.css?v=547-v1" />
+    <link rel="stylesheet" href="/css/imis-exam-planning-curriculum-rev307.css?v=547-v1" />
+    <link rel="stylesheet" href="/css/imis-exam-command-center-rev305.css?v=547-v1" />
+    <link rel="stylesheet" href="/modules/examinations/styles/examinations.css?v=547-v1" />
+    <link rel="stylesheet" href="/css/imis-display-stability-rev455.css?v=547-v1" />
+    <link rel="stylesheet" href="/css/imis-lesson-reminder.css?v=547-v1" />
+    <link rel="stylesheet" href="/css/imis-security-rev527.css?v=547-v1" />
+    <script src="/imis-browser-polyfill.js?v=547-v1"></script>
+    <script src="/imis-frontend-guard.js?v=230-marks-fast-v1"></script>
+    <script src="/js/imis-lesson-attendance-shared.js?v=547-v1" defer></script>
+    <script src="/js/imis-lesson-attendance-hub.js?v=547-v1" defer></script>
+    <script src="/js/imis-staff-workforce-shared.js?v=547-v1" defer></script>
+    <script src="/js/imis-staff-workforce-hub.js?v=547-v1" defer></script>
+    <script src="/js/imis-learner-attendance-shared.js?v=547-v1" defer></script>
+    <script src="/js/imis-learner-attendance-hub.js?v=547-v1" defer></script>
+    <script src="/js/imis-staff-appraisal.js?v=547-v1" defer></script>
+    <script src="/js/imis-attendance-ecosystem-shared.js?v=547-v1" defer></script>
+    <script src="/js/imis-attendance-ecosystem-hub.js?v=547-v1" defer></script>
+    <script src="/js/imis-desktop-parity.js?v=547-v1"></script>
+    <script src="/js/imis-offline-sync.js?v=683-analytics-v31-g1-composite" defer></script>
+  </head>
+  <body class="dashboard-page imis-phase1 imis-theme-light">
+    <div id="imis-fit-shell">
+    <header class="imis-header" role="banner">
+      <div class="imis-header__row imis-header__row--primary imis-header__row--toolbar">
+        <button id="sidebarMenuToggle" type="button" class="imis-header__icon-btn enterprise-sidebar-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="enterpriseSidebarNav">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+        <div class="imis-header__brand imis-header__brand--compact">
+          <img src="/icon.svg" alt="" class="imis-header__logo" width="24" height="24" />
+          <strong id="enterpriseBrandTitle">IMIS</strong>
+          <span id="imisHeaderInstitutionName" class="imis-header__institution" hidden></span>
+        </div>
+        <div class="imis-header__context" id="imisHeaderContextMount" aria-label="Academic context"></div>
+        <div class="imis-header__search-stack">
+          <div class="imis-header__toolbar-inline">
+          <label class="imis-header__search imis-header__search--inline" for="globalSearch">
+            <select id="imisSearchScope" class="imis-header__search-scope" aria-label="Search scope">
+              <option value="all">All</option>
+              <option value="learners">Learners</option>
+              <option value="staff">Staff</option>
+                <option value="parents">Parents</option>
+              <option value="institutions">Institutions</option>
+              <option value="exams">Exams</option>
+              <option value="finance">Finance</option>
+              <option value="reports">Reports</option>
+            </select>
+              <input id="globalSearch" type="search" placeholder="Search learners, staff, parents…" aria-label="Universal search" />
+          </label>
+            <button id="searchButton" type="button" class="imis-header__toolbar-pill imis-header__toolbar-pill--search enterprise-topbar-btn--search">Search</button>
+            <button type="button" id="imisHeaderInstallAppChip" class="imis-header__toolbar-pill imis-header__toolbar-pill--install" hidden>Install IMIS</button>
+            <button type="button" id="imisHeaderDashRefresh" class="imis-header__toolbar-pill imis-header__toolbar-pill--refresh">Refresh</button>
+          </div>
+        </div>
+      </div>
+      <div class="imis-header__row imis-header__row--secondary imis-header__row--nav">
+        <div class="imis-header__welcome-slot imis-header__welcome-slot--stacked" aria-live="polite">
+          <span id="dashboardWelcomeLine" class="imis-header__welcome">WELCOME</span>
+          <div id="dashboardWelcomeMeta" class="dashboard-hero-meta imis-header__welcome-meta" hidden aria-hidden="true"></div>
+        </div>
+        <div class="imis-header__right imis-header__right--unified imis-header__right--labeled">
+          <span id="dashboardPortalRole" class="imis-header__portal-role" hidden aria-hidden="true"></span>
+          <button id="imisHeaderNotifications" type="button" class="imis-header__icon-btn" data-header-label="Notifications" title="Notifications" aria-label="Notifications"><i class="fa-solid fa-bell" aria-hidden="true"></i></button>
+          <button id="imisHeaderMessages" type="button" class="imis-header__icon-btn" data-header-label="Messages" title="Messages" aria-label="Messages"><i class="fa-solid fa-envelope" aria-hidden="true"></i></button>
+          <button id="imisHeaderTasks" type="button" class="imis-header__icon-btn" data-header-label="Tasks" title="Tasks" aria-label="Tasks"><i class="fa-solid fa-list-check" aria-hidden="true"></i></button>
+          <button id="imisHeaderCalendar" type="button" class="imis-header__icon-btn" data-header-label="Calendar" title="Calendar" aria-label="Calendar"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i></button>
+          <button id="imisHeaderAiButton" type="button" class="imis-header__icon-btn" data-header-label="AI Assistant" title="AI Assistant" aria-label="AI Assistant"><i class="fa-solid fa-robot" aria-hidden="true"></i></button>
+          <button id="changeCredentialsButton" type="button" class="imis-header__icon-btn imis-header__icon-btn--profile enterprise-topbar-btn--profile" data-header-label="Profile" title="Profile" aria-label="Profile"><span id="imisHeaderProfileAvatar" class="imis-header__profile-avatar" aria-hidden="true"><i class="fa-solid fa-user"></i></span></button>
+          <button id="imisThemeToggle" type="button" class="imis-header__icon-btn" data-header-label="Theme" title="Theme" aria-label="Toggle theme" aria-pressed="false"><i class="fa-solid fa-sun" aria-hidden="true"></i></button>
+          <button id="imisHeaderSettings" type="button" class="imis-header__icon-btn" data-header-label="Settings" title="Settings" aria-label="Settings" hidden><i class="fa-solid fa-gear" aria-hidden="true"></i></button>
+          <button id="logoutButton" type="button" class="imis-header__pill-btn imis-header__pill-btn--logout enterprise-topbar-btn--logout">Logout</button>
+        </div>
+      </div>
+      <div class="imis-header__row imis-header__row--meta imis-header__row--meta-inline dashboard-header-meta" aria-live="polite" hidden>
+        <span id="dashboardRuntimeClock" class="imis-header__clock imis-header__clock--inline runtime-clock">--/--/---- --:--:--:---</span>
+        <span id="imisHeaderWelcomeCompact" class="imis-header__welcome-compact" hidden aria-hidden="true"></span>
+        <span id="dashLiveBuildChip" class="live-build-chip imis-header__live" hidden>✓ LIVE</span>
+        <span id="portalLabel" class="portal-chip portal-chip--hidden imis-header__portal" hidden aria-hidden="true">Portal</span>
+      </div>
+    </header>
+
+    <div id="imisNotificationsFlyout" class="imis-notifications-flyout" hidden aria-label="Notifications panel">
+      <div class="imis-notifications-flyout__head">
+        <strong>Alerts &amp; notifications</strong>
+        <button type="button" id="imisNotificationsFlyoutClose" class="imis-header__icon-btn" title="Close" aria-label="Close notifications"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      </div>
+      <div id="imisNotificationsFlyoutBody" class="imis-notifications-flyout__body">
+        <p class="imis-right-pane__empty">Loading notifications…</p>
+      </div>
+    </div>
+
+    <div id="imisHeaderUtilityFlyout" class="imis-notifications-flyout" hidden aria-label="Header utility panel">
+      <div class="imis-notifications-flyout__head">
+        <strong id="imisHeaderUtilityFlyoutTitle">Panel</strong>
+        <button type="button" id="imisHeaderUtilityFlyoutClose" class="imis-header__icon-btn" title="Close" aria-label="Close panel"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      </div>
+      <div id="imisHeaderUtilityFlyoutBody" class="imis-notifications-flyout__body">
+        <p class="imis-right-pane__empty">Loading…</p>
+      </div>
+    </div>
+
+    <div id="sidebarBackdrop" class="sidebar-backdrop" hidden aria-hidden="true"></div>
+
+    <div class="app-shell imis-workspace">
+      <aside class="sidebar imis-sidebar" aria-label="Module navigation">
+        <div class="imis-sidebar__brand imis-sidebar__brand--compact" aria-label="IMIS platform">
+          <div class="imis-sidebar__brand-top">
+            <div class="imis-sidebar__brand-text">
+              <strong class="imis-sidebar__brand-title">IMIS</strong>
+              <span class="imis-sidebar__brand-sub">Integrated Management Information System for Basic Learning Institutions</span>
+            </div>
+          </div>
+        </div>
+        <div id="enterpriseSidebarNav" class="sidebar-scroll imis-sidebar__nav"></div>
+        <footer class="imis-sidebar__footer" aria-label="IMIS support contact">
+          <p class="imis-sidebar__footer-line">
+            <span>Powered by <strong>THE IMIS ENTERPRISE LIMITED</strong></span>
+            <span class="imis-sidebar__footer-sep" aria-hidden="true">·</span>
+            <span>0725757767</span>
+            <span class="imis-sidebar__footer-sep" aria-hidden="true">·</span>
+            <a href="mailto:support@theimis.com">support@theimis.com</a>
+            <span class="imis-sidebar__footer-sep" aria-hidden="true">·</span>
+            <span>&copy; 2017 THE-IMIS. All Rights Reserved.</span>
+          </p>
+        </footer>
+      </aside>
+
+      <main class="main-content imis-main">
+        <div id="dashboardFixedHeader" class="dashboard-module-header imis-module-header">
+          <h1 id="moduleTitle">Enterprise Dashboard</h1>
+          <p id="passwordExpiryNotice" class="small-note"></p>
+        </div>
+
+        <button id="admissionAlertRibbon" type="button" class="admission-alert-ribbon" hidden>
+          <span class="admission-alert-ribbon__dot" aria-hidden="true"></span>
+          <span class="admission-alert-ribbon__text">No pending admission requests.</span>
+        </button>
+
+        <section id="dashboardAnalyticsPanel" class="dashboard-analytics-panel" hidden aria-label="Dashboard analytics"></section>
+        <section id="dashboardTopArea">
+          <div id="panel-institution"    class="imis-dashboard-panel" style="display:none;"></div>
+          <div id="panel-teacher"        class="imis-dashboard-panel" style="display:none;"></div>
+          <div id="panel-tsc"            class="imis-dashboard-panel" style="display:none;"></div>
+          <div id="panel-moe"            class="imis-dashboard-panel" style="display:none;"></div>
+          <div id="panel-finance"        class="imis-dashboard-panel" style="display:none;"></div>
+          <div id="panel-hr"             class="imis-dashboard-panel" style="display:none;"></div>
+          <div id="panel-bom"            class="imis-dashboard-panel" style="display:none;"></div>
+          <div id="panel-parent"         class="imis-dashboard-panel" style="display:none;"></div>
+          <div id="panel-learner"        class="imis-dashboard-panel" style="display:none;"></div>
+          <div id="panel-enterprise"     class="imis-dashboard-panel" style="display:none;"></div>
+          <div id="panel-sp"             class="imis-dashboard-panel" style="display:none;"></div>
+          <div id="panel-support-staff"  class="imis-dashboard-panel" style="display:none;"></div>
+        </section>
+        <section id="cards" class="cards cards--dashboard-hidden"></section>
+        <section id="formArea" class="form-area"></section>
+        <section class="table-area">
+          <table id="dataTable">
+            <thead id="tableHead"></thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </section>
+        <aside id="dashboardAiAssistant" class="dashboard-ai-assistant" data-collapsed="1" aria-label="Dashboard AI assistant" hidden>
+          <div class="assistant-header">
+            <h4>AI Assistant</h4>
+            <button id="assistantToggleButton" type="button" class="ax-btn ax-btn--view ax-btn--sm">Toggle</button>
+          </div>
+          <div id="assistantMessages" class="assistant-messages"></div>
+          <div class="assistant-input-row">
+            <input id="assistantInput" placeholder="Ask where to find a module or feature..." />
+            <button id="assistantSendButton" type="button" class="ax-btn ax-btn--generate ax-btn--sm">Send</button>
+          </div>
+        </aside>
+      </main>
+
+      <aside id="imisRightPanel" class="imis-right-panel" aria-label="Utility panel" aria-hidden="false">
+        <header class="imis-right-panel__head">
+          <span class="imis-right-panel__title">Utilities</span>
+          <button id="imisRightPanelClose" type="button" class="imis-right-panel__close" aria-label="Close panel"><i class="fa-solid fa-xmark"></i></button>
+        </header>
+        <nav class="imis-right-panel__tabs" role="tablist" aria-label="Utility tabs">
+          <button type="button" class="imis-right-panel__tab is-active" data-imis-right-tab="ai" role="tab" aria-selected="true" title="AI Copilot"><i class="fa-solid fa-robot"></i></button>
+          <button type="button" class="imis-right-panel__tab" data-imis-right-tab="chat" role="tab" title="Chat"><i class="fa-solid fa-comments"></i></button>
+          <button type="button" class="imis-right-panel__tab" data-imis-right-tab="help" role="tab" title="Help"><i class="fa-solid fa-life-ring"></i></button>
+          <button type="button" class="imis-right-panel__tab" data-imis-right-tab="notifications" role="tab" title="Alerts"><i class="fa-solid fa-bell"></i></button>
+          <button type="button" class="imis-right-panel__tab" data-imis-right-tab="tasks" role="tab" title="Tasks"><i class="fa-solid fa-list-check"></i></button>
+          <button type="button" class="imis-right-panel__tab" data-imis-right-tab="approvals" role="tab" title="Approvals"><i class="fa-solid fa-stamp"></i></button>
+          <button type="button" class="imis-right-panel__tab" data-imis-right-tab="calendar" role="tab" title="Calendar"><i class="fa-solid fa-calendar"></i></button>
+          <button type="button" class="imis-right-panel__tab" data-imis-right-tab="activity" role="tab" title="Activity"><i class="fa-solid fa-clock-rotate-left"></i></button>
+          <button type="button" class="imis-right-panel__tab" data-imis-right-tab="emergency" role="tab" title="Emergency"><i class="fa-solid fa-triangle-exclamation"></i></button>
+        </nav>
+        <div id="imisRightPanelBody" class="imis-right-panel__body"></div>
+      </aside>
+    </div>
+
+    <button id="imisRightPanelToggle" type="button" class="imis-right-panel__fab" aria-label="Toggle utility panel" aria-expanded="true">
+      <i class="fa-solid fa-bars-staggered"></i>
+    </button>
+
+    <footer class="dashboard-footer-rev" role="contentinfo">
+      <span id="dashboardFooterBuildChip" class="dashboard-footer-build-chip" aria-live="polite" hidden>rev549-v1</span>
+    </footer>
+
+    </div>
+
+    <script src="/js/imis-sw-unregister.js?v=229-presentation-demo-full"></script>
+    <script src="/vendor/jsQR.js" defer></script>
+    <script src="/vendor/chart.umd.js?v=547-v1"></script>
+    <script src="/modules/teacher-professional/workspace.js?v=547-v1" defer></script>
+    <script src="/modules/shared/enterprise-actions.js?v=547-v1" defer></script>
+    <script src="/modules/template-engine/document-security.js?v=547-v1" defer></script>
+    <script src="/modules/template-engine/template-preview.js?v=547-v1" defer></script>
+    <script src="/modules/template-engine/template-generator.js?v=547-v1" defer></script>
+    <script src="/modules/template-engine/template-engine.js?v=547-v1" defer></script>
+    <script src="/js/imis-nav-compact.js?v=547-v1" defer></script>
+    <script src="/js/imis-dashboard-themes.js?v=547-v1" defer></script>
+    <script src="/js/imis-phase1-shell.js?v=752-ea-type-master-v152" defer></script>
+    <script src="/js/imis-phase2-monitor.js?v=547-v1" defer></script>
+    <script src="/js/imis-phase2-shell.js?v=547-v1" defer></script>
+    <script src="/js/imis-phase6-platform-services.js?v=547-v1" defer></script>
+    <script src="/js/imis-extensions.js?v=547-v1" defer></script>
+    <!-- Examination & Academic Engine (rev404 production restore) -->
+    <script src="/js/imis-exam-engine-boundary.js?v=547-v1" defer></script>
+    <script src="/js/imis-exam-academic-context.js?v=547-v1" defer></script>
+    <script src="/js/imis-exam-module-foundation.js?v=547-v1" defer></script>
+    <script src="/js/imis-exam-event-bus.js?v=547-v1" defer></script>
+    <script src="/js/imis-exam-layout-kit.js?v=547-v1" defer></script>
+    <script src="/js/imis-exam-charts.js?v=547-v1" defer></script>
+    <script src="/js/imis-exam-curriculum-meta.js?v=547-v1" defer></script>
+    <script src="/js/imis-exam-foundation-workspaces.js?v=547-v1" defer></script>
+    <script src="/js/imis-exam-workspace-loader.js?v=547-v1" defer></script>
+    <script src="/js/imis-exam-workspace-registry.js?v=547-v1" defer></script>
+    <script src="/js/imis-exam-enterprise-layer.js?v=547-v1" defer></script>
+    <script src="/js/imis-exam-dedicated-renderers.js?v=547-v1" defer></script>
+    <script src="/js/imis-exam-workspace-catalog.js?v=547-v1" defer></script>
+    <script src="/js/imis-exam-workspace-shell.js?v=547-v1" defer></script>
+    <script src="/js/imis-exam-engine-registry.js?v=rev-aic-full-restore" defer></script>
+    <script src="/js/imis-exam-academic-engine-registry.js?v=547-v1" defer></script>
+    <script src="/js/imis-exam-domain-primary.js?v=300-zonal-la-analysis-v1" defer></script>
+    <script src="/js/imis-exam-module-specs.js?v=547-v1" defer></script>
+    <script src="/js/imis-exam-universal-workspace.js?v=547-v1" defer></script>
+    <script src="/js/imis-exam-functional-forms.js?v=547-v1" defer></script>
+    <script src="/js/imis-merit-grade-analytics.js?v=683-analytics-v46-merit-enrollment-serial-audit" defer></script>
+    <script src="/js/vendor/html2pdf.bundle.min.js?v=683-analytics-v31-g1-composite"></script>
+    <script src="/js/imis-exam-script-report.js?v=552-assessment-print-fix" defer></script>
+    <script src="/js/imis-module-suspension.js?v=310-emergency-restore" defer></script>
+    <script>
+      window.IMIS_EXAM_V2 = (function () {
+        try {
+          if (/[?&]exam_v2=0/i.test(location.search)) return false;
+          if (/[?&]exam_v2=1/i.test(location.search)) return true;
+          return localStorage.getItem("imis_exam_v2") !== "0";
+        } catch (_) {
+          return true;
+        }
+      })();
+    </script>
+    <script src="/js/exam-v2/exam-workflow-state.js?v=phase2-v1" defer></script>
+    <script src="/js/exam-v2/exam-batch-loader.js?v=phase2-v1" defer></script>
+    <script src="/js/exam-v2/exam-marks-entry.js?v=phase2-v1" defer></script>
+    <script src="/js/exam-v2/exam-merit-moderation.js?v=phase2-v1" defer></script>
+    <script src="/js/exam-v2/exam-tab-router.js?v=phase2-v1" defer></script>
+    <script src="/js/imis-exam-workflow-pipeline.js?v=phase2-exam-perf" defer></script>
+    <script src="/js/imis-marks-entry-wizard.js?v=282-ensure-sel-fix" defer></script>
+    <script src="/js/imis-exam-ocr-upload.js?v=280-comprehensive-fix" defer></script>
+    <script src="/js/imis-merit-list-report.js?v=304-wanyama-name-fit" defer></script>
+    <script src="/js/imis-exam-planning-curriculum.js?v=547-v1" defer></script>
+    <script src="/js/imis-exam-planning-curriculum-database.js?v=547-v1" defer></script>
+    <script src="/js/imis-exam-planning.js?v=547-v1" defer></script>
+    <script src="/js/imis-exam-registration.js?v=547-v1" defer></script>
+    <script src="/js/imis-exam-creation-hub.js?v=547-v1" defer></script>
+    <script src="/js/imis-exam-creation-extended.js?v=547-v1" defer></script>
+    <script src="/js/imis-exam-marking.js?v=547-v1" defer></script>
+    <script src="/js/imis-exam-results.js?v=619-final-merit-flow" defer></script>
+    <script src="/js/imis-exam-cbc.js?v=547-v1" defer></script>
+    <script src="/js/imis-exam-analytics.js?v=547-v1" defer></script>
+    <script src="/js/imis-exam-ai.js?v=547-v1" defer></script>
+    <script src="/js/imis-exam-comm.js?v=547-v1" defer></script>
+    <script src="/js/imis-exam-archives.js?v=547-v1" defer></script>
+    <script src="/js/imis-exam-dashboards.js?v=547-v1" defer></script>
+    <script src="/js/imis-exam-command-center.js?v=547-v1" defer></script>
+    <script src="/js/imis-exam-dashboard-achievement.js?v=547-v1" defer></script>
+    <script src="/js/imis-exam-dashboard-cbc.js?v=547-v1" defer></script>
+    <script src="/js/imis-exam-dashboard-exam-analytics.js?v=547-v1" defer></script>
+    <script src="/js/imis-exam-dashboard-assessment-analytics.js?v=547-v1" defer></script>
+    <script src="/js/imis-exam-nav.js?v=310-emergency-restore" defer></script>
+    <script src="/js/imis-exam-module-renderer.js?v=547-v1" defer></script>
+    <script src="/js/imis-exam-workspace-hub.js?v=300-zonal-la-analysis-v1" defer></script>
+    <script src="/js/imis-exam-engine.js?v=619-final-merit-flow" defer></script>
+    <script src="/js/imis-biometric-camera.js?v=547-v1" defer></script>
+    <script src="/js/imis-biometric-enrollment.js?v=547-v1" defer></script>
+    <script src="/js/imis-biometric-attendance.js?v=547-v1" defer></script>
+    <script src="/imis-biometric.js?v=547-v1" defer></script>
+    <script src="/js/imis-admission-documents.js?v=169-wanyama-letterhead" defer></script>
+    <script src="/js/imis-admission-ext.js?v=163-admission-docs" defer></script>
+    <script src="/js/imis-admission-application-process-hub.js?v=547-v1" defer></script>
+    <script src="/js/imis-global-search.js?v=547-v1" defer></script>
+    <script src="/js/imis-module-gap-hub.js?v=547-v1" defer></script>
+    <script src="/js/imis-standalone-hub-shared.js?v=547-v1" defer></script>
+    <script src="/js/imis-vacancies-hub.js?v=547-v1" defer></script>
+    <script src="/js/imis-institution-letterhead.js?v=170-assessment-no-doctitle" defer></script>
+    <script src="/js/imis-institution-profile.js?v=169-institution-profile" defer></script>
+    <script src="/js/imis-leave-recovery-hub.js?v=547-v1" defer></script>
+    <script src="/js/imis-library-hub.js?v=547-v1" defer></script>
+    <script src="/js/imis-laboratory-shared.js?v=547-v1" defer></script>
+    <script src="/js/imis-laboratory-hub.js?v=547-v1" defer></script>
+    <script src="/js/imis-duty-devotion-panel.js?v=547-v1" defer></script>
+    <script src="/js/imis-ict-hub.js?v=547-v1" defer></script>
+    <script src="/js/imis-hostel-hub.js?v=547-v1" defer></script>
+    <script src="/js/imis-transport-hub.js?v=547-v1" defer></script>
+    <script src="/js/imis-users-profile-hub.js?v=547-v1" defer></script>
+    <script src="/js/imis-parent-management-hub.js?v=547-v1" defer></script>
+    <script src="/js/imis-professional-documents-shared.js?v=547-v1" defer></script>
+    <script src="/js/imis-professional-documents-hub.js?v=547-v1" defer></script>
+    <script src="/js/imis-assignments-hub.js?v=547-v1" defer></script>
+    <script src="/js/imis-lesson-reminder-panel.js?v=547-v1" defer></script>
+    <script src="/js/dashboard-data.js?v=238-marks-script-fix-v1" defer></script>
+    <script src="/js/imis-marks-entry-window-comms.js?v=167" defer></script>
+    <script src="/js/dashboard-national-filters.js?v=564-dashboard-live" defer></script>
+    <script src="/js/dashboard-charts.js?v=564-dashboard-live" defer></script>
+    <script src="/js/dashboard-v2-shared.js?v=644-ea-v160" defer></script>
+    <script src="/js/dashboard-v2-catalog.js?v=564-dashboard-live" defer></script>
+    <script src="/js/dashboard-institution.js?v=684-exam-status-et-sel" defer></script>
+    <script src="/js/dashboard-teacher.js?v=229-presentation-demo-full" defer></script>
+    <script src="/js/dashboard-tsc.js?v=550-v1" defer></script>
+    <script src="/js/imis-national-communication-shared.js?v=551-v1" defer></script>
+    <script src="/js/imis-moe-communication-hub.js?v=551-v1" defer></script>
+    <script src="/js/imis-tsc-communication-hub.js?v=551-v1" defer></script>
+    <script src="/js/dashboard-moe.js?v=547-v1" defer></script>
+    <script src="/js/dashboard-finance.js?v=547-v1" defer></script>
+    <script src="/js/dashboard-hr.js?v=547-v1" defer></script>
+    <script src="/js/dashboard-bom.js?v=547-v1" defer></script>
+    <script src="/js/dashboard-parent.js?v=547-v1" defer></script>
+    <script src="/js/dashboard-learner.js?v=547-v1" defer></script>
+    <script src="/js/dashboard-enterprise.js?v=547-v1" defer></script>
+    <script src="/js/dashboard-service-provider.js?v=547-v1" defer></script>
+    <script src="/js/dashboard-support-staff.js?v=547-v1" defer></script>
+    <script src="/js/imis-http-circuit.js?v=301-marks-entry-circuit-fix"></script>
+    <script src="/js/imis-polling-guard.js?v=229-presentation-demo-full" defer></script>
+    <script src="/js/dashboard-loader.js?v=238-marks-script-fix-v1" defer></script>
+    <script src="/dashboard.js?v=rev-ec-comprehensive" defer></script>
+    <script src="/js/imis-enterprise-modules-restore.js?v=547-v1" defer></script>
+    <script src="/js/imis-security-module.js?v=547-v1" defer></script>
+    <script src="/js/imis-pre-cleanup-module-restore.js?v=547-v1" defer></script>
+    <script src="/js/imis-sidebar-rev521.js?v=547-v1" defer></script>
+    <script src="/js/imis-header-amendments-rev414.js?v=547-v1" defer></script>
+    <script src="/dashboard-photo-layout.js?v=547-v1" defer></script>
+    <script src="/modules/template-management/hub.js?v=547-v1" defer></script>
+    <script src="/modules/content-management/hub.js?v=547-v1" defer></script>
+    <script src="/modules/misconduct/hub.js?v=547-v1" defer></script>
+    <script src="/modules/control-centre/requests-hub.js?v=547-v1" defer></script>
+    <script src="/pwa-register.js?v=547-v1" defer></script>
+    <script src="/js/imis-install-app.js?v=547-v1" defer></script>
+    <script src="/js/imis-no-demo.js?v=547-v1" defer></script>
+    <script src="/js/imis-institution-command-center.js?v=547-v1" defer></script>
+    <script src="/js/imis-comms-center.js?v=comms-center-phase1-v8" defer></script>
+    <script src="/js/imis-enterprise-communication.js?v=rev-ec-v1" defer></script>
+    <script src="/js/imis-assessment-intelligence-centre.js?v=rev-aic-v2" defer></script>
+  </body>
+</html>

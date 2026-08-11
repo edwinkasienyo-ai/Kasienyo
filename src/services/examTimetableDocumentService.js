@@ -50,8 +50,8 @@ function buildInstitutionBlock(row) {
       : (row?.postal_address
         ? `P.O. Box ${row.postal_address}, ${row?.village || row?.county || "Kenya"}`
         : `${row?.location || ""}, ${row?.county || "Kenya"}`.replace(/^,\s*/, "")),
-    phone: isJoel ? "0724553402" : (row?.phone || "—"),
-    email: isJoel ? "joelominopri06@yahoo.com" : (row?.email || "info@school.sc.ke"),
+    phone: isJoel ? "0748-747-167" : (row?.phone || "—"),
+    email: isJoel ? "JOELOMINOJUNIORSCHOOL@GMAIL.COM / joelominopri06@yahoo.com" : (row?.email || "info@school.sc.ke"),
     imis: row?.institution_code || "—",
     logoPath: isJoel && fs.existsSync(LOGO_PATH) ? LOGO_PATH : null,
     isJoel

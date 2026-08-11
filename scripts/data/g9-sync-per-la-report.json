@@ -1,0 +1,304 @@
+{
+  "generated_at": "2026-07-26T19:41:39.676Z",
+  "register": 267,
+  "matched": 256,
+  "totalUpdates": 0,
+  "report": {
+    "Blue|Integrated Science Paper 2": {
+      "stream": "Blue",
+      "la": "Integrated Science Paper 2",
+      "updated": 0,
+      "filled": 0,
+      "missing": 51,
+      "skipped": 0
+    },
+    "Blue|Integrated Science Paper 1": {
+      "stream": "Blue",
+      "la": "Integrated Science Paper 1",
+      "updated": 0,
+      "filled": 0,
+      "missing": 12,
+      "skipped": 0
+    },
+    "Blue|Christian Religious Education": {
+      "stream": "Blue",
+      "la": "Christian Religious Education",
+      "updated": 0,
+      "filled": 0,
+      "missing": 14,
+      "skipped": 0
+    },
+    "Blue|English Grammar": {
+      "stream": "Blue",
+      "la": "English Grammar",
+      "updated": 0,
+      "filled": 0,
+      "missing": 4,
+      "skipped": 0
+    },
+    "Blue|English Composition": {
+      "stream": "Blue",
+      "la": "English Composition",
+      "updated": 0,
+      "filled": 0,
+      "missing": 4,
+      "skipped": 0
+    },
+    "Blue|English Literature": {
+      "stream": "Blue",
+      "la": "English Literature",
+      "updated": 0,
+      "filled": 0,
+      "missing": 2,
+      "skipped": 0
+    },
+    "Blue|Kiswahili Lugha": {
+      "stream": "Blue",
+      "la": "Kiswahili Lugha",
+      "updated": 0,
+      "filled": 0,
+      "missing": 1,
+      "skipped": 0
+    },
+    "Blue|Kiswahili Insha": {
+      "stream": "Blue",
+      "la": "Kiswahili Insha",
+      "updated": 0,
+      "filled": 0,
+      "missing": 1,
+      "skipped": 0
+    },
+    "Blue|Kiswahili Jumla": {
+      "stream": "Blue",
+      "la": "Kiswahili Jumla",
+      "updated": 0,
+      "filled": 0,
+      "missing": 1,
+      "skipped": 0
+    },
+    "Blue|Integrated Science": {
+      "stream": "Blue",
+      "la": "Integrated Science",
+      "updated": 0,
+      "filled": 0,
+      "missing": 2,
+      "skipped": 0
+    },
+    "Blue|Social Studies": {
+      "stream": "Blue",
+      "la": "Social Studies",
+      "updated": 0,
+      "filled": 0,
+      "missing": 6,
+      "skipped": 0
+    },
+    "Blue|Mathematics": {
+      "stream": "Blue",
+      "la": "Mathematics",
+      "updated": 0,
+      "filled": 0,
+      "missing": 1,
+      "skipped": 0
+    },
+    "Blue|Agriculture and Nutrition": {
+      "stream": "Blue",
+      "la": "Agriculture and Nutrition",
+      "updated": 0,
+      "filled": 0,
+      "missing": 1,
+      "skipped": 0
+    },
+    "Blue|Creative Arts and Sports": {
+      "stream": "Blue",
+      "la": "Creative Arts and Sports",
+      "updated": 0,
+      "filled": 0,
+      "missing": 1,
+      "skipped": 0
+    },
+    "Blue|Pre-Technical Studies": {
+      "stream": "Blue",
+      "la": "Pre-Technical Studies",
+      "updated": 0,
+      "filled": 0,
+      "missing": 1,
+      "skipped": 0
+    },
+    "Orange|English Grammar": {
+      "stream": "Orange",
+      "la": "English Grammar",
+      "updated": 0,
+      "filled": 0,
+      "missing": 14,
+      "skipped": 0
+    },
+    "Orange|English Composition": {
+      "stream": "Orange",
+      "la": "English Composition",
+      "updated": 0,
+      "filled": 0,
+      "missing": 14,
+      "skipped": 0
+    },
+    "Orange|Christian Religious Education": {
+      "stream": "Orange",
+      "la": "Christian Religious Education",
+      "updated": 0,
+      "filled": 0,
+      "missing": 8,
+      "skipped": 0
+    },
+    "Orange|Integrated Science Paper 2": {
+      "stream": "Orange",
+      "la": "Integrated Science Paper 2",
+      "updated": 0,
+      "filled": 0,
+      "missing": 2,
+      "skipped": 0
+    },
+    "Orange|Pre-Technical Studies": {
+      "stream": "Orange",
+      "la": "Pre-Technical Studies",
+      "updated": 0,
+      "filled": 0,
+      "missing": 1,
+      "skipped": 0
+    },
+    "Violet|Christian Religious Education": {
+      "stream": "Violet",
+      "la": "Christian Religious Education",
+      "updated": 0,
+      "filled": 0,
+      "missing": 11,
+      "skipped": 0
+    },
+    "Violet|Mathematics": {
+      "stream": "Violet",
+      "la": "Mathematics",
+      "updated": 0,
+      "filled": 0,
+      "missing": 1,
+      "skipped": 0
+    },
+    "Yellow|English Grammar": {
+      "stream": "Yellow",
+      "la": "English Grammar",
+      "updated": 0,
+      "filled": 0,
+      "missing": 4,
+      "skipped": 0
+    },
+    "Yellow|English Composition": {
+      "stream": "Yellow",
+      "la": "English Composition",
+      "updated": 0,
+      "filled": 0,
+      "missing": 4,
+      "skipped": 0
+    },
+    "Yellow|English Literature": {
+      "stream": "Yellow",
+      "la": "English Literature",
+      "updated": 0,
+      "filled": 0,
+      "missing": 3,
+      "skipped": 0
+    },
+    "Yellow|Kiswahili Lugha": {
+      "stream": "Yellow",
+      "la": "Kiswahili Lugha",
+      "updated": 0,
+      "filled": 0,
+      "missing": 3,
+      "skipped": 0
+    },
+    "Yellow|Kiswahili Insha": {
+      "stream": "Yellow",
+      "la": "Kiswahili Insha",
+      "updated": 0,
+      "filled": 0,
+      "missing": 3,
+      "skipped": 0
+    },
+    "Yellow|Kiswahili Jumla": {
+      "stream": "Yellow",
+      "la": "Kiswahili Jumla",
+      "updated": 0,
+      "filled": 0,
+      "missing": 3,
+      "skipped": 0
+    },
+    "Yellow|Mathematics": {
+      "stream": "Yellow",
+      "la": "Mathematics",
+      "updated": 0,
+      "filled": 0,
+      "missing": 3,
+      "skipped": 0
+    },
+    "Yellow|Integrated Science Paper 1": {
+      "stream": "Yellow",
+      "la": "Integrated Science Paper 1",
+      "updated": 0,
+      "filled": 0,
+      "missing": 3,
+      "skipped": 0
+    },
+    "Yellow|Integrated Science Paper 2": {
+      "stream": "Yellow",
+      "la": "Integrated Science Paper 2",
+      "updated": 0,
+      "filled": 0,
+      "missing": 3,
+      "skipped": 0
+    },
+    "Yellow|Integrated Science": {
+      "stream": "Yellow",
+      "la": "Integrated Science",
+      "updated": 0,
+      "filled": 0,
+      "missing": 3,
+      "skipped": 0
+    },
+    "Yellow|Agriculture and Nutrition": {
+      "stream": "Yellow",
+      "la": "Agriculture and Nutrition",
+      "updated": 0,
+      "filled": 0,
+      "missing": 3,
+      "skipped": 0
+    },
+    "Yellow|Creative Arts and Sports": {
+      "stream": "Yellow",
+      "la": "Creative Arts and Sports",
+      "updated": 0,
+      "filled": 0,
+      "missing": 3,
+      "skipped": 0
+    },
+    "Yellow|Christian Religious Education": {
+      "stream": "Yellow",
+      "la": "Christian Religious Education",
+      "updated": 0,
+      "filled": 0,
+      "missing": 6,
+      "skipped": 0
+    },
+    "Yellow|Pre-Technical Studies": {
+      "stream": "Yellow",
+      "la": "Pre-Technical Studies",
+      "updated": 0,
+      "filled": 0,
+      "missing": 4,
+      "skipped": 0
+    },
+    "Yellow|Social Studies": {
+      "stream": "Yellow",
+      "la": "Social Studies",
+      "updated": 0,
+      "filled": 0,
+      "missing": 6,
+      "skipped": 0
+    }
+  }
+}

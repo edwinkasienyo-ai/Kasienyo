@@ -1,0 +1,936 @@
+{
+  "grade": "Grade 9",
+  "subject": "english",
+  "batch_number": "26-27-02-ET-SEL-001",
+  "streams": [
+    "Orange",
+    "Violet",
+    "Yellow"
+  ],
+  "learners": [
+    {
+      "stream": "Orange",
+      "name": "Glorine Anyango",
+      "pp1": 29,
+      "pp2": 20,
+      "tot": 49
+    },
+    {
+      "stream": "Orange",
+      "name": "Lavenda Atieno Otieno",
+      "pp1": 31,
+      "pp2": 23,
+      "tot": 54
+    },
+    {
+      "stream": "Orange",
+      "name": "Leila Pervine",
+      "pp1": 37,
+      "pp2": 26,
+      "tot": 63
+    },
+    {
+      "stream": "Orange",
+      "name": "Lenox Bildad Okoth",
+      "pp1": 33,
+      "pp2": 35,
+      "tot": 68
+    },
+    {
+      "stream": "Orange",
+      "name": "Lincoln Sebastian",
+      "pp1": 37,
+      "pp2": 40,
+      "tot": 77
+    },
+    {
+      "stream": "Orange",
+      "name": "Magaret Joel Arwa",
+      "pp1": 30,
+      "pp2": 27,
+      "tot": 57
+    },
+    {
+      "stream": "Orange",
+      "name": "Maria Acheing",
+      "pp1": 26,
+      "pp2": 22,
+      "tot": 48
+    },
+    {
+      "stream": "Orange",
+      "name": "Migel Omondi",
+      "pp1": 33,
+      "pp2": 36,
+      "tot": 69
+    },
+    {
+      "stream": "Orange",
+      "name": "Mike Omondi",
+      "pp1": 32,
+      "pp2": 33,
+      "tot": 65
+    },
+    {
+      "stream": "Orange",
+      "name": "Paul Okinyi",
+      "pp1": 25,
+      "pp2": 21,
+      "tot": 46
+    },
+    {
+      "stream": "Orange",
+      "name": "Policap Ochieng",
+      "pp1": 29,
+      "pp2": 25,
+      "tot": 54
+    },
+    {
+      "stream": "Orange",
+      "name": "Precious Diana Saoke",
+      "pp1": 39,
+      "pp2": 29,
+      "tot": 68
+    },
+    {
+      "stream": "Orange",
+      "name": "Priness Acheing",
+      "pp1": 29,
+      "pp2": 18,
+      "tot": 47
+    },
+    {
+      "stream": "Orange",
+      "name": "Rita Atieno",
+      "pp1": 37,
+      "pp2": 23,
+      "tot": 60
+    },
+    {
+      "stream": "Orange",
+      "name": "Rooney Oduor",
+      "pp1": 35,
+      "pp2": 40,
+      "tot": 75
+    },
+    {
+      "stream": "Orange",
+      "name": "Samuel Bazibo",
+      "pp1": 25,
+      "pp2": 22,
+      "tot": 47
+    },
+    {
+      "stream": "Orange",
+      "name": "Selfry Akinyi",
+      "pp1": 29,
+      "pp2": 20,
+      "tot": 49
+    },
+    {
+      "stream": "Orange",
+      "name": "Shalate Akinyi",
+      "pp1": 31,
+      "pp2": 23,
+      "tot": 54
+    },
+    {
+      "stream": "Orange",
+      "name": "Sharlet Achieng",
+      "pp1": 38,
+      "pp2": 36,
+      "tot": 74
+    },
+    {
+      "stream": "Orange",
+      "name": "Sharon Akinyi",
+      "pp1": 24,
+      "pp2": 19,
+      "tot": 43
+    },
+    {
+      "stream": "Orange",
+      "name": "Sharon Atieno",
+      "pp1": 20,
+      "pp2": 21,
+      "tot": 41
+    },
+    {
+      "stream": "Orange",
+      "name": "Sheila Akinyi",
+      "pp1": 33,
+      "pp2": 32,
+      "tot": 65
+    },
+    {
+      "stream": "Orange",
+      "name": "Sylivia Spensei",
+      "pp1": 22,
+      "pp2": 31,
+      "tot": 53
+    },
+    {
+      "stream": "Orange",
+      "name": "Teddy Jacks",
+      "pp1": 33,
+      "pp2": 22,
+      "tot": 55
+    },
+    {
+      "stream": "Orange",
+      "name": "Timothy Owiti",
+      "pp1": 28,
+      "pp2": 18,
+      "tot": 46
+    },
+    {
+      "stream": "Orange",
+      "name": "Vandical Oteri",
+      "pp1": 26,
+      "pp2": 25,
+      "tot": 51
+    },
+    {
+      "stream": "Orange",
+      "name": "Victorine Amondi",
+      "pp1": 43,
+      "pp2": 28,
+      "tot": 71
+    },
+    {
+      "stream": "Orange",
+      "name": "Vivien Rozyl Odhiambo",
+      "pp1": 30,
+      "pp2": 23,
+      "tot": 53
+    },
+    {
+      "stream": "Orange",
+      "name": "Walter Owino",
+      "pp1": 29,
+      "pp2": 24,
+      "tot": 53
+    },
+    {
+      "stream": "Orange",
+      "name": "Wayne Juma",
+      "pp1": 30,
+      "pp2": 25,
+      "tot": 55
+    },
+    {
+      "stream": "Orange",
+      "name": "Winnie Akinyi",
+      "pp1": 32,
+      "pp2": 17,
+      "tot": 49
+    },
+    {
+      "stream": "Violet",
+      "name": "Amabel Anyango",
+      "pp1": 32,
+      "pp2": 32,
+      "tot": 64
+    },
+    {
+      "stream": "Violet",
+      "name": "Angel Atieno",
+      "pp1": 25,
+      "pp2": 29,
+      "tot": 54
+    },
+    {
+      "stream": "Violet",
+      "name": "Angline Adhiambo",
+      "pp1": 17,
+      "pp2": 22,
+      "tot": 39
+    },
+    {
+      "stream": "Violet",
+      "name": "Bahati Florence",
+      "pp1": 31,
+      "pp2": 34,
+      "tot": 65
+    },
+    {
+      "stream": "Violet",
+      "name": "Benita Martina",
+      "pp1": 39,
+      "pp2": 39,
+      "tot": 78
+    },
+    {
+      "stream": "Violet",
+      "name": "Beryl Akinyi",
+      "pp1": 23,
+      "pp2": 23,
+      "tot": 46
+    },
+    {
+      "stream": "Violet",
+      "name": "Blessing Natasha",
+      "pp1": 22,
+      "pp2": 20,
+      "tot": 42
+    },
+    {
+      "stream": "Violet",
+      "name": "Brandy Otieno",
+      "pp1": 35,
+      "pp2": 25,
+      "tot": 60
+    },
+    {
+      "stream": "Violet",
+      "name": "Bravin Odhiambo",
+      "pp1": 29,
+      "pp2": 24,
+      "tot": 53
+    },
+    {
+      "stream": "Violet",
+      "name": "Briana Kageha",
+      "pp1": 32,
+      "pp2": 28,
+      "tot": 60
+    },
+    {
+      "stream": "Violet",
+      "name": "Clinton Ochieng",
+      "pp1": 29,
+      "pp2": 22,
+      "tot": 51
+    },
+    {
+      "stream": "Violet",
+      "name": "Clinton Omondi",
+      "pp1": 27,
+      "pp2": 18,
+      "tot": 45
+    },
+    {
+      "stream": "Violet",
+      "name": "Daniel Owiti",
+      "pp1": 34,
+      "pp2": 29,
+      "tot": 63
+    },
+    {
+      "stream": "Violet",
+      "name": "Dennis Otieno",
+      "pp1": 23,
+      "pp2": 12,
+      "tot": 35
+    },
+    {
+      "stream": "Violet",
+      "name": "Emmanuel Claude",
+      "pp1": 37,
+      "pp2": 33,
+      "tot": 70
+    },
+    {
+      "stream": "Violet",
+      "name": "Emmanuel Sonela",
+      "pp1": 30,
+      "pp2": 30,
+      "tot": 60
+    },
+    {
+      "stream": "Violet",
+      "name": "Everline Adhiambo",
+      "pp1": 27,
+      "pp2": 29,
+      "tot": 56
+    },
+    {
+      "stream": "Violet",
+      "name": "Ezekiel Oketch",
+      "pp1": 25,
+      "pp2": 23,
+      "tot": 48
+    },
+    {
+      "stream": "Violet",
+      "name": "Fabricius Omondi",
+      "pp1": 38,
+      "pp2": 20,
+      "tot": 58
+    },
+    {
+      "stream": "Violet",
+      "name": "Faith Awino",
+      "pp1": 30,
+      "pp2": 24,
+      "tot": 54
+    },
+    {
+      "stream": "Violet",
+      "name": "Ferdinand Ojoyi",
+      "pp1": 28,
+      "pp2": 21,
+      "tot": 49
+    },
+    {
+      "stream": "Violet",
+      "name": "Fidel Ogada",
+      "pp1": 25,
+      "pp2": 18,
+      "tot": 43
+    },
+    {
+      "stream": "Orange",
+      "name": "Frank Odhiambo",
+      "pp1": 43,
+      "pp2": 37,
+      "tot": 80
+    },
+    {
+      "stream": "Violet",
+      "name": "Hail Ryan",
+      "pp1": 22,
+      "pp2": 23,
+      "tot": 45
+    },
+    {
+      "stream": "Violet",
+      "name": "Hezzy Odhiambo",
+      "pp1": 40,
+      "pp2": 37,
+      "tot": 77
+    },
+    {
+      "stream": "Violet",
+      "name": "Hillary Ojiwa",
+      "pp1": 26,
+      "pp2": 23,
+      "tot": 49
+    },
+    {
+      "stream": "Violet",
+      "name": "Ivy Marion",
+      "pp1": 35,
+      "pp2": 32,
+      "tot": 67
+    },
+    {
+      "stream": "Violet",
+      "name": "Jacob Otieno",
+      "pp1": 29,
+      "pp2": 27,
+      "tot": 56
+    },
+    {
+      "stream": "Violet",
+      "name": "James Omondi",
+      "pp1": 22,
+      "pp2": 22,
+      "tot": 44
+    },
+    {
+      "stream": "Violet",
+      "name": "Jenifer Atieno",
+      "pp1": 33,
+      "pp2": 26,
+      "tot": 59
+    },
+    {
+      "stream": "Violet",
+      "name": "Jimmy Owen",
+      "pp1": 30,
+      "pp2": 26,
+      "tot": 56
+    },
+    {
+      "stream": "Violet",
+      "name": "Job Ochieng",
+      "pp1": 40,
+      "pp2": 42,
+      "tot": 82
+    },
+    {
+      "stream": "Violet",
+      "name": "Joseph Elvis",
+      "pp1": 22,
+      "pp2": 28,
+      "tot": 50
+    },
+    {
+      "stream": "Violet",
+      "name": "Joseph Oduor",
+      "pp1": 24,
+      "pp2": 26,
+      "tot": 50
+    },
+    {
+      "stream": "Violet",
+      "name": "Joseph Onyango",
+      "pp1": 24,
+      "pp2": 15,
+      "tot": 39
+    },
+    {
+      "stream": "Violet",
+      "name": "Juliet Monet",
+      "pp1": 31,
+      "pp2": 23,
+      "tot": 54
+    },
+    {
+      "stream": "Violet",
+      "name": "Keyla Angie",
+      "pp1": 40,
+      "pp2": 35,
+      "tot": 75
+    },
+    {
+      "stream": "Violet",
+      "name": "Keyshia Minage",
+      "pp1": 32,
+      "pp2": 40,
+      "tot": 72
+    },
+    {
+      "stream": "Violet",
+      "name": "Kimberly Odhiambo",
+      "pp1": 32,
+      "pp2": 21,
+      "tot": 53
+    },
+    {
+      "stream": "Violet",
+      "name": "Koch Nyok",
+      "pp1": 15,
+      "pp2": 5,
+      "tot": 20
+    },
+    {
+      "stream": "Violet",
+      "name": "Lacrishian Atieno",
+      "pp1": 32,
+      "pp2": 34,
+      "tot": 66
+    },
+    {
+      "stream": "Violet",
+      "name": "Marion Shanix",
+      "pp1": 28,
+      "pp2": 23,
+      "tot": 51
+    },
+    {
+      "stream": "Violet",
+      "name": "Martin Omondi",
+      "pp1": 31,
+      "pp2": 36,
+      "tot": 67
+    },
+    {
+      "stream": "Violet",
+      "name": "Marvel Atieno",
+      "pp1": 20,
+      "pp2": 18,
+      "tot": 38
+    },
+    {
+      "stream": "Violet",
+      "name": "Mary Achieng",
+      "pp1": 29,
+      "pp2": 27,
+      "tot": 56
+    },
+    {
+      "stream": "Violet",
+      "name": "Mary Adhiambo",
+      "pp1": 24,
+      "pp2": 21,
+      "tot": 45
+    },
+    {
+      "stream": "Violet",
+      "name": "Maximillium Atieno",
+      "pp1": 24,
+      "pp2": 30,
+      "tot": 54
+    },
+    {
+      "stream": "Violet",
+      "name": "Mitchelle Atieno",
+      "pp1": 34,
+      "pp2": 30,
+      "tot": 64
+    },
+    {
+      "stream": "Violet",
+      "name": "Nelly Davine",
+      "pp1": 39,
+      "pp2": 35,
+      "tot": 74
+    },
+    {
+      "stream": "Violet",
+      "name": "Nicole Atieno",
+      "pp1": 37,
+      "pp2": 42,
+      "tot": 79
+    },
+    {
+      "stream": "Violet",
+      "name": "Pauline Boyani",
+      "pp1": 23,
+      "pp2": 27,
+      "tot": 50
+    },
+    {
+      "stream": "Violet",
+      "name": "Phemia Akinyi",
+      "pp1": 35,
+      "pp2": 35,
+      "tot": 70
+    },
+    {
+      "stream": "Violet",
+      "name": "Precious Avilia",
+      "pp1": 28,
+      "pp2": 22,
+      "tot": 50
+    },
+    {
+      "stream": "Violet",
+      "name": "Rihana Achieng",
+      "pp1": 33,
+      "pp2": 20,
+      "tot": 53
+    },
+    {
+      "stream": "Violet",
+      "name": "Romick Kerley",
+      "pp1": 28,
+      "pp2": 27,
+      "tot": 55
+    },
+    {
+      "stream": "Violet",
+      "name": "Rose Auma",
+      "pp1": 38,
+      "pp2": 43,
+      "tot": 81
+    },
+    {
+      "stream": "Violet",
+      "name": "Ryan Odhiambo",
+      "pp1": 32,
+      "pp2": 30,
+      "tot": 62
+    },
+    {
+      "stream": "Violet",
+      "name": "Shantel Scarlet",
+      "pp1": 39,
+      "pp2": 40,
+      "tot": 79
+    },
+    {
+      "stream": "Violet",
+      "name": "Sheryl Akinyi",
+      "pp1": 39,
+      "pp2": 38,
+      "tot": 77
+    },
+    {
+      "stream": "Violet",
+      "name": "Stanley Mulupi",
+      "pp1": 25,
+      "pp2": 19,
+      "tot": 44
+    },
+    {
+      "stream": "Violet",
+      "name": "Tevia Tashley",
+      "pp1": 18,
+      "pp2": 17,
+      "tot": 35
+    },
+    {
+      "stream": "Violet",
+      "name": "Trixer Achieng",
+      "pp1": 27,
+      "pp2": 22,
+      "tot": 49
+    },
+    {
+      "stream": "Violet",
+      "name": "Twayne Valino",
+      "pp1": 33,
+      "pp2": 35,
+      "tot": 68
+    },
+    {
+      "stream": "Violet",
+      "name": "Victor Angatia",
+      "pp1": 35,
+      "pp2": 24,
+      "tot": 59
+    },
+    {
+      "stream": "Violet",
+      "name": "Vidawhite Azvina",
+      "pp1": 38,
+      "pp2": 36,
+      "tot": 74
+    },
+    {
+      "stream": "Violet",
+      "name": "Vincent Otieno",
+      "pp1": 33,
+      "pp2": 28,
+      "tot": 61
+    },
+    {
+      "stream": "Violet",
+      "name": "Viola Akinyi",
+      "pp1": 25,
+      "pp2": 24,
+      "tot": 49
+    },
+    {
+      "stream": "Violet",
+      "name": "Violet Kamene",
+      "pp1": 11,
+      "pp2": 7,
+      "tot": 18
+    },
+    {
+      "stream": "Violet",
+      "name": "Wesley Francis",
+      "pp1": 28,
+      "pp2": 23,
+      "tot": 51
+    },
+    {
+      "stream": "Yellow",
+      "name": "Ashley Tim",
+      "pp1": 33,
+      "pp2": 36,
+      "tot": 69
+    },
+    {
+      "stream": "Yellow",
+      "name": "Johnna Otieno",
+      "pp1": 40,
+      "pp2": 43,
+      "tot": 83
+    },
+    {
+      "stream": "Yellow",
+      "name": "Kelly Dickson",
+      "pp1": 32,
+      "pp2": 25,
+      "tot": 57
+    },
+    {
+      "stream": "Yellow",
+      "name": "Lenox Odhiambo",
+      "pp1": 37,
+      "pp2": 33,
+      "tot": 70
+    },
+    {
+      "stream": "Yellow",
+      "name": "Lizi Am",
+      "pp1": 32,
+      "pp2": 21,
+      "tot": 53
+    },
+    {
+      "stream": "Yellow",
+      "name": "Maxwell Odhiambo",
+      "pp1": 26,
+      "pp2": 18,
+      "tot": 44
+    },
+    {
+      "stream": "Yellow",
+      "name": "Miguel Beth Otieno",
+      "pp1": 37,
+      "pp2": 40,
+      "tot": 77
+    },
+    {
+      "stream": "Yellow",
+      "name": "Mitchelle Khondy",
+      "pp1": 32,
+      "pp2": 29,
+      "tot": 61
+    },
+    {
+      "stream": "Yellow",
+      "name": "Patience Awinja",
+      "pp1": 32,
+      "pp2": 13,
+      "tot": 45
+    },
+    {
+      "stream": "Yellow",
+      "name": "Peace Neville",
+      "pp1": 34,
+      "pp2": 35,
+      "tot": 69
+    },
+    {
+      "stream": "Yellow",
+      "name": "Precious Naomi",
+      "pp1": 34,
+      "pp2": 34,
+      "tot": 68
+    },
+    {
+      "stream": "Yellow",
+      "name": "Purity Awuor",
+      "pp1": 34,
+      "pp2": 24,
+      "tot": 58
+    },
+    {
+      "stream": "Yellow",
+      "name": "Raymond Peter",
+      "pp1": 27,
+      "pp2": 22,
+      "tot": 49
+    },
+    {
+      "stream": "Yellow",
+      "name": "Roony Ogutu",
+      "pp1": 19,
+      "pp2": 4,
+      "tot": 23
+    },
+    {
+      "stream": "Yellow",
+      "name": "Rose Harriet",
+      "pp1": 32,
+      "pp2": 32,
+      "tot": 64
+    },
+    {
+      "stream": "Yellow",
+      "name": "Rosemary Atieno",
+      "pp1": 24,
+      "pp2": 28,
+      "tot": 52
+    },
+    {
+      "stream": "Yellow",
+      "name": "Samuel Awuonda",
+      "pp1": 37,
+      "pp2": 39,
+      "tot": 76
+    },
+    {
+      "stream": "Yellow",
+      "name": "Sarah Kwamboka",
+      "pp1": 27,
+      "pp2": 12,
+      "tot": 39
+    },
+    {
+      "stream": "Yellow",
+      "name": "Sharlet Lohan",
+      "pp1": 34,
+      "pp2": 30,
+      "tot": 64
+    },
+    {
+      "stream": "Yellow",
+      "name": "Stanley Darius",
+      "pp1": 30,
+      "pp2": 24,
+      "tot": 54
+    },
+    {
+      "stream": "Yellow",
+      "name": "Stanley Mark",
+      "pp1": 36,
+      "pp2": 21,
+      "tot": 57
+    },
+    {
+      "stream": "Yellow",
+      "name": "Talia Britengo",
+      "pp1": 33,
+      "pp2": 31,
+      "tot": 64
+    },
+    {
+      "stream": "Yellow",
+      "name": "Tashley Atieno",
+      "pp1": 27,
+      "pp2": 23,
+      "tot": 50
+    },
+    {
+      "stream": "Yellow",
+      "name": "Telma Adhiambo",
+      "pp1": 26,
+      "pp2": 18,
+      "tot": 44
+    },
+    {
+      "stream": "Yellow",
+      "name": "Terah Omondi",
+      "pp1": 29,
+      "pp2": 21,
+      "tot": 50
+    },
+    {
+      "stream": "Yellow",
+      "name": "Tobby Ronny",
+      "pp1": 35,
+      "pp2": 33,
+      "tot": 68
+    },
+    {
+      "stream": "Yellow",
+      "name": "Vete Vidney Smith",
+      "pp1": 38,
+      "pp2": 34,
+      "tot": 72
+    },
+    {
+      "stream": "Yellow",
+      "name": "Victor Adidi",
+      "pp1": 31,
+      "pp2": 35,
+      "tot": 66
+    },
+    {
+      "stream": "Yellow",
+      "name": "Vivian Atieno",
+      "pp1": 32,
+      "pp2": 32,
+      "tot": 64
+    },
+    {
+      "stream": "Yellow",
+      "name": "Vonia Velear",
+      "pp1": 27,
+      "pp2": 13,
+      "tot": 40
+    },
+    {
+      "stream": "Yellow",
+      "name": "Wayne Rooney",
+      "pp1": 37,
+      "pp2": 37,
+      "tot": 74
+    },
+    {
+      "stream": "Yellow",
+      "name": "Wendy Achieng",
+      "pp1": 27,
+      "pp2": 21,
+      "tot": 48
+    }
+  ]
+}

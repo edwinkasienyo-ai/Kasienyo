@@ -1,0 +1,33 @@
+{
+  "institution_code": "043/CS/001",
+  "staff": [
+    {
+      "full_name": "EDWIN ONYANGO",
+      "portal_role": "Principal/HOI",
+      "username": "edwinonyango",
+      "email": "edwinonyango@wanyama.ac.ke",
+      "phone": "254712345678"
+    },
+    {
+      "full_name": "PRINCIPAL HOI 2",
+      "portal_role": "Principal/HOI2",
+      "username": "principalhoi2",
+      "email": "principalhoi2@wanyama.ac.ke",
+      "phone": "254712345679"
+    },
+    {
+      "full_name": "DIRECTOR OF STUDIES 1",
+      "portal_role": "Director of Studies",
+      "username": "dos1",
+      "email": "dos1@wanyama.ac.ke",
+      "phone": "254712345680"
+    },
+    {
+      "full_name": "DIRECTOR OF STUDIES 2",
+      "portal_role": "Director of Studies",
+      "username": "dos2",
+      "email": "dos2@wanyama.ac.ke",
+      "phone": "254712345681"
+    }
+  ]
+}

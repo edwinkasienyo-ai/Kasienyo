@@ -94,10 +94,10 @@ async function upsertPortalUser(institutionId, fullName, role, usernameHint, hoi
     }
   }
 
-  const username = String(usernameHint || deriveUsername(fullName, Date.now(), institutionId)).trim();
+  const username = String(usernameHint || deriveUsername(fullName, Date.now(), institutionId)).trim().toUpperCase();
   const existing = await query(
     `SELECT id, username, role, full_name FROM users
-     WHERE institution_id = ? AND (username = ? OR UPPER(full_name) = ?)
+     WHERE institution_id = ? AND (UPPER(username) = ? OR UPPER(full_name) = ?)
      LIMIT 1`,
     [institutionId, username, fullName]
   );

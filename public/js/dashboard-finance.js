@@ -31,7 +31,7 @@ const FINANCE_DASHBOARD = {
           ${V.kpiCard({ id: 'fin-kpi-today', label: 'Collected Today', icon: 'fa-sun', border: V.BORDER.blue, bg: card, module: 'finance-fee-payments' })}
           ${V.kpiCard({ id: 'fin-kpi-month', label: 'Collected (MTD)', icon: 'fa-calendar', border: V.BORDER.orange, bg: card, module: 'finance-fee-payments' })}
           ${V.kpiCard({ id: 'fin-kpi-defaulters', label: 'Defaulters', icon: 'fa-user-xmark', border: V.BORDER.red, bg: card, module: 'finance-fee-status' })}
-          ${V.kpiCard({ id: 'fin-kpi-budget', label: 'Budget Balance', icon: 'fa-scale-balanced', border: V.BORDER.gold, bg: card, module: 'finance-fee-status' })}
+          ${V.kpiCard({ id: 'fin-kpi-capitation', label: 'Capitation Received', icon: 'fa-landmark', border: V.BORDER.purple, bg: card, module: 'finance-session-sync' })}
         </div>
         <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:10px;" class="imis-mid-row">
           <div class="imis-card imis-v2-card" style="background:${card};">
@@ -53,7 +53,6 @@ const FINANCE_DASHBOARD = {
             <div id="fin-summary-rows"></div>
           </div>
         </div>
-        ${window.IMIS_V2_CATALOG ? IMIS_V2_CATALOG.renderExtras('finance', card) : ''}
       </div>
     `);
   },
@@ -69,7 +68,8 @@ const FINANCE_DASHBOARD = {
       collectedMonth: IMIS_DATA.safe(raw.collectedMonth, 0),
       paymentsToday: IMIS_DATA.safe(raw.paymentsToday, 0),
       defaulterCount: IMIS_DATA.safe(raw.defaulters ?? raw.defaulterCount, 0),
-      pendingProcurement: IMIS_DATA.safe(raw.pendingProcurement, 0)
+      pendingProcurement: IMIS_DATA.safe(raw.pendingProcurement, 0),
+      capitationReceived: IMIS_DATA.safe(raw.capitationReceived ?? raw.capitationDisbursed, 0)
     };
   },
 
@@ -98,13 +98,13 @@ const FINANCE_DASHBOARD = {
       V.setKPI('fin-kpi-today', this._fmt(finance.collectedToday), `${finance.paymentsToday} payment${finance.paymentsToday === 1 ? '' : 's'}`);
       V.setKPI('fin-kpi-month', this._fmt(finance.collectedMonth));
       V.setKPI('fin-kpi-defaulters', finance.defaulterCount.toLocaleString());
-      const budgetBalance = Math.max(0, finance.feeExpected - finance.feeCollected);
-      V.setKPI('fin-kpi-budget', this._fmt(budgetBalance));
+      V.setKPI('fin-kpi-capitation', this._fmt(finance.capitationReceived));
 
       document.getElementById('fin-summary-rows').innerHTML = `
         ${V.statRow('Expected (Year)', this._fmt(finance.feeExpected), '#ffffff')}
         ${V.statRow('Collected (Year)', this._fmt(finance.feeCollected), '#6ee89a')}
         ${V.statRow('Outstanding', this._fmt(finance.feeOutstanding), '#ff7070')}
+        ${V.statRow('Capitation', this._fmt(finance.capitationReceived), '#d4a8ff')}
         ${V.statRow('Defaulters', finance.defaulterCount, '#ffbb45')}
       `;
 
@@ -127,8 +127,5 @@ const FINANCE_DASHBOARD = {
       document.getElementById('fin-trend-rows').innerHTML =
         '<div style="font-size:10px;color:#8bc99a;opacity:0.6;padding:8px 0;">No collection trend data</div>';
     }
-    if (window.IMIS_V2_CATALOG) IMIS_V2_CATALOG.hydrate('finance', {
-      'fin-x-week': finance ? this._fmt(finance.collectedMonth) : null
-    });
   }
 };

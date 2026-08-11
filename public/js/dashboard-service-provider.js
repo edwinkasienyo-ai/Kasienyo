@@ -53,7 +53,6 @@ const SP_DASHBOARD = {
           </div>
           <div id="sp-summary-rows"></div>
         </div>
-        ${window.IMIS_V2_CATALOG ? IMIS_V2_CATALOG.renderExtras('sp', card) : ''}
       </div>
     `);
   },
@@ -96,6 +95,5 @@ const SP_DASHBOARD = {
       ${V.statRow('Open Tenders', IMIS_DATA.safe(data.activeTenders, 0), '#ffbb45')}
       ${V.statRow('Applications Pending', IMIS_DATA.safe(apps.pending, 0), '#ffbb45')}
     `;
-    if (window.IMIS_V2_CATALOG) IMIS_V2_CATALOG.hydrate('sp', {});
   }
 };

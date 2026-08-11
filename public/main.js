@@ -94,6 +94,7 @@ function resetOtpGateState() {
   passwordValidatedForMfa = false;
   faceLoginAvailable = false;
   localStorage.removeItem("pendingUsername");
+  sessionStorage.removeItem("imis_login_otp_step");
   const otpSection = document.getElementById("otpSection");
   const otpEl = document.getElementById("otp");
   if (otpSection) {
@@ -140,78 +141,104 @@ async function ensureCsrfTokenPublic() {
 }
 
 async function request(path, options = {}) {
-  const controller = new AbortController();
-  const timeoutMs = options.timeoutMs || (path.includes("/api/auth/") ? 45000 : 25000);
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  const method = String(options?.method || "GET").toUpperCase();
-  const headers = {
-    "Content-Type": "application/json",
-    ...(options.headers || {})
-  };
-  if (!SAFE_METHODS.has(method)) {
-    const csrf = await ensureCsrfTokenPublic();
-    if (csrf) headers["X-CSRF-Token"] = csrf;
-  }
-  const authToken = getAuthToken();
-  if (authToken) {
-    headers.Authorization = `Bearer ${authToken}`;
-  }
-  let response;
-  try {
-    response = await fetch(`${API_BASE}${path}`, {
-      credentials: "same-origin",
-      ...options,
-      headers,
-      signal: controller.signal
-    });
-    if (response.status === 419) {
-      try { await fetch(`${API_BASE}/api/csrf-token`, { credentials: "same-origin", cache: "no-store" }); } catch (_) {}
-      const retryCsrf = readCsrfCookieValue();
-      if (retryCsrf) headers["X-CSRF-Token"] = retryCsrf;
+  const isAuthPath = path.includes("/api/auth/");
+  const defaultTimeout = isAuthPath ? 90000 : 25000;
+  const maxAttempts = Number(options.maxAttempts || (isAuthPath ? 3 : 1));
+  let lastErr = null;
+  for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
+    const controller = new AbortController();
+    const timeoutMs = options.timeoutMs || defaultTimeout;
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    const method = String(options?.method || "GET").toUpperCase();
+    const headers = {
+      "Content-Type": "application/json",
+      ...(options.headers || {})
+    };
+    if (!SAFE_METHODS.has(method)) {
+      const csrf = await ensureCsrfTokenPublic();
+      if (csrf) headers["X-CSRF-Token"] = csrf;
+    }
+    const authToken = getAuthToken();
+    if (authToken) {
+      headers.Authorization = `Bearer ${authToken}`;
+    }
+    let response;
+    try {
       response = await fetch(`${API_BASE}${path}`, {
         credentials: "same-origin",
         ...options,
         headers,
         signal: controller.signal
       });
+      if (response.status === 419) {
+        try { await fetch(`${API_BASE}/api/csrf-token`, { credentials: "same-origin", cache: "no-store" }); } catch (_) {}
+        const retryCsrf = readCsrfCookieValue();
+        if (retryCsrf) headers["X-CSRF-Token"] = retryCsrf;
+        response = await fetch(`${API_BASE}${path}`, {
+          credentials: "same-origin",
+          ...options,
+          headers,
+          signal: controller.signal
+        });
+      }
+    } catch (err) {
+      clearTimeout(timer);
+      lastErr = err;
+      const retryable =
+        isAuthPath &&
+        attempt < maxAttempts - 1 &&
+        (err?.name === "AbortError" || /network|fetch|failed|timeout/i.test(String(err?.message || err)));
+      if (retryable) {
+        await new Promise((resolve) => setTimeout(resolve, Math.min(4000, 800 * (attempt + 1))));
+        continue;
+      }
+      if (err && err.name === "AbortError") {
+        throw new Error(
+          isAuthPath
+            ? "Login timed out on your network. Check connection and try again (Starlink/fibre may need a few seconds)."
+            : "Network timeout. Server slow or unreachable. Check the dev terminal for errors."
+        );
+      }
+      throw new Error(
+        `Network error: ${err?.message || "failed to fetch"}. Is the server running at ${window.location.origin}?`
+      );
     }
-  } catch (err) {
     clearTimeout(timer);
-    if (err && err.name === "AbortError") {
-      throw new Error("Network timeout. Server slow or unreachable. Check the dev terminal for errors.");
+    const rawText = await response.text();
+    let data = null;
+    try {
+      data = rawText ? JSON.parse(rawText) : null;
+    } catch (_) {
+      data = null;
     }
-    throw new Error(
-      `Network error: ${err?.message || "failed to fetch"}. Is the server running at ${window.location.origin}?`
-    );
-  }
-  clearTimeout(timer);
-  const rawText = await response.text();
-  let data = null;
-  try {
-    data = rawText ? JSON.parse(rawText) : null;
-  } catch (_) {
-    data = null;
-  }
-  if (!response.ok) {
-    let message =
-      (data && typeof data === "object" && data.error) ||
-      (rawText && rawText.length < 400 ? rawText.trim() : "") ||
-      `Request failed (${response.status})`;
-    if (
-      data &&
-      typeof data === "object" &&
-      data.details &&
-      !String(message).includes(String(data.details))
-    ) {
-      message += `: ${data.details}`;
+    if (!response.ok) {
+      let message =
+        (data && typeof data === "object" && data.error) ||
+        (rawText && rawText.length < 400 ? rawText.trim() : "") ||
+        `Request failed (${response.status})`;
+      if (
+        data &&
+        typeof data === "object" &&
+        data.details &&
+        !String(message).includes(String(data.details))
+      ) {
+        message += `: ${data.details}`;
+      }
+      const err = new Error(message);
+      if (data && typeof data === "object" && data.error_code) {
+        err.error_code = data.error_code;
+      }
+      if (data && typeof data === "object" && data.field) {
+        err.field = data.field;
+      }
+      throw err;
     }
-    const err = new Error(message);
-    if (data && typeof data === "object" && data.error_code) {
-      err.error_code = data.error_code;
-    }
-    throw err;
+    return data;
   }
-  return data;
+  if (lastErr && lastErr.name === "AbortError") {
+    throw new Error("Login timed out on your network. Check connection and try again.");
+  }
+  throw lastErr || new Error("Request failed.");
 }
 
 async function loadBuildStampLogin() {
@@ -229,7 +256,7 @@ async function loadBuildStampLogin() {
       return;
     }
     const stamp = data?.build_stamp || "unknown";
-    el.textContent = `Release: ${stamp} · UI bundle rev45 — Twilio Verify + Gmail SMTP wired, HR Management renamed.`;
+    el.textContent = `Release: ${stamp} · Login UI rev632-dash-gov-security`;
   } catch (err) {
     const origin = window.location.origin || "this URL";
     el.textContent = `Server unreachable at ${origin}. Start IMIS with npm start (PORT=5080 in .env) and hard-refresh this page.`;
@@ -412,7 +439,9 @@ function normalizeRoleValue(role) {
   if (normalized === "MOE" || normalized === "MINISTRY_OF_EDUCATION_MOE") {
     return "MOD";
   }
-  if (normalized === "SYSTEMDEVELOPER" || normalized === "SYSTEM_DEVELOPER") return "SUPER_SYSTEM_DEVELOPER";
+  if (normalized === "SYSTEMDEVELOPER" || normalized === "SYSTEM_DEVELOPER" || normalized === "SYTEM_DEVELOPER") {
+    return "SYSTEM_DEVELOPER";
+  }
   if (normalized === "SUPER_SYSTEMDEVELOPER") {
     return "SUPER_SYSTEM_DEVELOPER";
   }
@@ -427,6 +456,10 @@ function normalizeRoleValue(role) {
 }
 
 /** Treat Principal/HOI and legacy ADMIN as interchangeable at login (same account, two portal labels). */
+function isReservedSsdUsername(value = "") {
+  return String(value || "").trim() === "952252";
+}
+
 function portalRoleMatchesSelection(selectedRole, accountRole, loginData = null) {
   const s = normalizeRoleValue(selectedRole);
   const a = normalizeRoleValue(accountRole);
@@ -460,7 +493,7 @@ function formatPortalRoleMismatchError(accountRole, selectedRole) {
   if (accountNorm === "SUPER_SYSTEM_DEVELOPER") {
     return (
       `Portal role does not match your account (${accountLabel}). ` +
-      "Super System Developer accounts must use the Developer Portal tab. " +
+      "SSD accounts must use the SSD portal tab. " +
       'To access an institution as ICT Manager, sign in with the username issued at registration, choose "ICT Manager", and enter your institution code.'
     );
   }
@@ -496,7 +529,7 @@ function isServiceProviderPortalRole(role) {
 }
 
 function validateUsernameValue(username, fieldLabel = "Username", portalRole = "") {
-  const value = String(username || "").trim();
+  const value = String(username || "").trim().toUpperCase();
   const role = normalizeRoleValue(portalRole);
   if (["PARENT", "LEARNER", "SERVICE_PROVIDER"].includes(role)) {
     if (!value) return `${fieldLabel} is required.`;
@@ -507,14 +540,15 @@ function validateUsernameValue(username, fieldLabel = "Username", portalRole = "
   }
   if (!value) return `${fieldLabel} is required.`;
   if (value.length < 5) return `${fieldLabel} must be at least 5 characters.`;
-  if (!/^[A-Za-z0-9._-]+$/.test(value)) {
+  if (!/^[A-Z0-9._-]+$/.test(value)) {
     return `${fieldLabel} can only contain letters, numbers, dot, underscore, or dash.`;
   }
   return null;
 }
 
 const FIXED_PORTAL_ROLE_TABS = {
-  developer: { value: "SUPER_SYSTEM_DEVELOPER", label: "Super System Developer" },
+  developer: { value: "SUPER_SYSTEM_DEVELOPER", label: "SSD" },
+  "system-developer": { value: "SYSTEM_DEVELOPER", label: "SD" },
   learner: { value: "LEARNER", label: "Learner" },
   parent: { value: "PARENT", label: "Parent / Guardian" },
   "service-provider": { value: "SERVICE_PROVIDER", label: "Service Provider" },
@@ -686,6 +720,13 @@ function setActivePortalTab(tab) {
   document.querySelectorAll(".portal-tab[data-portal-tab]").forEach((el) => {
     el.classList.toggle("is-active", el.getAttribute("data-portal-tab") === tab);
   });
+  document.querySelectorAll(".portal-external-section__btn[data-portal-tab], .portal-quick-link[data-portal-tab]").forEach((el) => {
+    el.classList.toggle("is-active", el.getAttribute("data-portal-tab") === tab);
+  });
+  const portalCategory = document.getElementById("loginPortalCategory");
+  if (portalCategory && portalCategory.value !== tab && [...portalCategory.options].some((o) => o.value === tab)) {
+    portalCategory.value = tab;
+  }
 }
 
 function isFixedPortalRoleTab(tab = getActivePortalTab()) {
@@ -704,8 +745,9 @@ function resolveSelectedPortalRole(tab = getActivePortalTab()) {
 function populatePortalRoleOptions(tab) {
   const select = document.getElementById("loginPortalRole");
   if (!select) return;
+  const normalizedTab = String(tab || getActivePortalTab() || "teaching-staff").trim();
   const previous = select.value;
-  const fixed = FIXED_PORTAL_ROLE_TABS[tab];
+  const fixed = FIXED_PORTAL_ROLE_TABS[normalizedTab];
   if (fixed) {
     select.innerHTML = "";
     const node = document.createElement("option");
@@ -714,11 +756,14 @@ function populatePortalRoleOptions(tab) {
     select.appendChild(node);
     select.value = fixed.value;
     select.disabled = true;
+    updateLoginFieldState();
     return;
   }
   select.disabled = false;
   select.innerHTML = '<option value="">Choose portal role</option>';
-  const options = PORTAL_ROLE_OPTIONS[tab] || [];
+  const options = [...(PORTAL_ROLE_OPTIONS[normalizedTab] || [])].sort((a, b) =>
+    String(a.label || "").localeCompare(String(b.label || ""), undefined, { sensitivity: "base" })
+  );
   options.forEach((opt) => {
     const node = document.createElement("option");
     node.value = opt.value;
@@ -730,6 +775,7 @@ function populatePortalRoleOptions(tab) {
   } else {
     select.value = "";
   }
+  updateLoginFieldState();
 }
 
 function isRedirectPortalTab(tab = getActivePortalTab()) {
@@ -750,6 +796,7 @@ function isBomPortalRole(role) {
 }
 
 function isDirectLoginPortal(tab = getActivePortalTab(), role = "") {
+  if (tab === "developer" || tab === "system-developer") return true;
   if (["parent", "learner"].includes(tab)) return true;
   if (tab === "bom-pa" && isBomPortalRole(role)) return true;
   return isLearnerPortalRole(role) || isParentPortalRole(role) || isBomPortalRole(role);
@@ -757,7 +804,7 @@ function isDirectLoginPortal(tab = getActivePortalTab(), role = "") {
 
 function portalRequiresInstitutionCode(tab = getActivePortalTab(), role = "") {
   const normalized = normalizeRoleValue(role);
-  if (tab === "developer") return false;
+  if (tab === "developer" || tab === "system-developer") return false;
   if (tab === "tsc" || tab === "moe") return false;
   if (tab === "service-provider") return false;
   if (["teaching-staff", "support-staff", "bom-pa", "tp-ptc-vl-at", "parent", "learner"].includes(tab)) return true;
@@ -937,8 +984,8 @@ function showPortalEmbedPanel(tab) {
   const frame = document.getElementById("portalEmbedFrame");
   const loginBox = document.getElementById("loginBox");
   const loginFormCard = document.querySelector(".login-form-card");
-  const portalGrid = document.querySelector(".right-portal-grid");
-  const rightFooter = document.querySelector(".right-footer");
+  const portalExternalRow = document.getElementById("portalExternalRow");
+  const rightFooter = document.querySelector(".right-footer, .login-footer");
   const rightFit = document.querySelector(".right-fit");
   const rightInner = document.querySelector(".right-inner");
   if (!config || !embedSection || !frame) return;
@@ -950,8 +997,8 @@ function showPortalEmbedPanel(tab) {
   loginFormCard?.classList.add("login-form-card--embed-mode");
   rightFit?.classList.add("right-fit--embed-mode");
   rightInner?.classList.add("right-inner--embed-mode");
-  if (portalGrid) portalGrid.hidden = true;
-  if (rightFooter) rightFooter.hidden = true;
+  if (portalExternalRow) portalExternalRow.hidden = true;
+  if (rightFooter) rightFooter.hidden = false;
   hidePortalEmbedFallback();
   const baseSrc = getPortalEmbedUrl(config.href);
   const absoluteBase = `${window.location.origin}${baseSrc.startsWith("/") ? baseSrc : `/${baseSrc}`}`;
@@ -1003,11 +1050,11 @@ function showLoginFormPanel(tab) {
   const redirectSection = document.getElementById("portalRedirectSection");
   const embedSection = document.getElementById("portalEmbedSection");
   const frame = document.getElementById("portalEmbedFrame");
-  const metaRow = document.getElementById("portalMetaRow");
+  const credentialRow = document.getElementById("credentialRow");
   const loginBox = document.getElementById("loginBox");
   const loginFormCard = document.querySelector(".login-form-card");
-  const portalGrid = document.querySelector(".right-portal-grid");
-  const rightFooter = document.querySelector(".right-footer");
+  const portalExternalRow = document.getElementById("portalExternalRow");
+  const rightFooter = document.querySelector(".right-footer, .login-footer");
   const rightFit = document.querySelector(".right-fit");
   const rightInner = document.querySelector(".right-inner");
   if (loginSection) loginSection.hidden = false;
@@ -1018,7 +1065,10 @@ function showLoginFormPanel(tab) {
   loginFormCard?.classList.remove("login-form-card--embed-mode");
   rightFit?.classList.remove("right-fit--embed-mode");
   rightInner?.classList.remove("right-inner--embed-mode");
-  if (portalGrid) portalGrid.hidden = false;
+  if (portalExternalRow) {
+    portalExternalRow.hidden = false;
+    portalExternalRow.removeAttribute("aria-hidden");
+  }
   if (rightFooter) rightFooter.hidden = false;
   if (frame) {
     if (frame._portalEmbedTimer) clearTimeout(frame._portalEmbedTimer);
@@ -1026,8 +1076,7 @@ function showLoginFormPanel(tab) {
     frame.onload = null;
   }
   hidePortalEmbedFallback();
-  populatePortalRoleOptions(tab);
-  if (metaRow) metaRow.hidden = false;
+  if (credentialRow) credentialRow.hidden = false;
   setAuthNotice("", "info");
   configureOtpMethodButtons(tab, resolveSelectedPortalRole(tab));
 }
@@ -1045,14 +1094,25 @@ function switchPortalTab(tab) {
 }
 
 function bindPortalTabs() {
-  document.querySelectorAll(".portal-tab[data-portal-tab]").forEach((tabBtn) => {
-    const handler = () => switchPortalTab(tabBtn.getAttribute("data-portal-tab") || "teaching-staff");
-    bindImisTap(tabBtn, handler);
-  });
+  const bindPortalSwitch = (el) => {
+    const handler = () => switchPortalTab(el.getAttribute("data-portal-tab") || "teaching-staff");
+    bindImisTap(el, handler);
+  };
+  document.querySelectorAll(".portal-tab[data-portal-tab]").forEach(bindPortalSwitch);
+  document.querySelectorAll(".portal-external-section__btn[data-portal-tab], .portal-quick-link[data-portal-tab]").forEach(bindPortalSwitch);
+  const portalCategory = document.getElementById("loginPortalCategory");
+  if (portalCategory && portalCategory.dataset.bound !== "1" && !portalCategory.hidden) {
+    portalCategory.dataset.bound = "1";
+    portalCategory.addEventListener("change", () => {
+      const tab = portalCategory.value || "teaching-staff";
+      switchPortalTab(tab);
+      populatePortalRoleOptions(tab);
+    });
+  }
 }
 
 function bindPortalsDropdown() {
-  /* Portals dropdown removed — all portals are on the right-panel grid. */
+  /* Portal selection is via #loginPortalCategory (see bindPortalTabs). */
 }
 
 function bindPersonaTiles() {
@@ -1135,26 +1195,28 @@ function otpChannelDestinationLabel(channel) {
   return "your registered email";
 }
 
+function resolveOtpAutofillCode(data) {
+  const host = String(window.location.hostname || "").toLowerCase();
+  const isLocalDev = host === "localhost" || host === "127.0.0.1";
+  if (!isLocalDev) return null;
+  return data?.dev_otp || null;
+}
+
 function formatOtpGeneratedNotice(data, opts = {}) {
   const channel = String(data?.otp_channel_used || data?.otp_channel || getSelectedOtpChannel() || "email").toLowerCase();
   const mins = Math.max(1, Math.round(Number(data?.otp_expires_in_seconds || 300) / 60));
-  const loginOtp = data?.login_otp || data?.dev_otp;
-  const autofilled = Boolean(opts.autofilled ?? loginOtp);
+  const autofillCode = resolveOtpAutofillCode(data);
+  const autofilled = Boolean(opts.autofilled && autofillCode);
   const dest = otpChannelDestinationLabel(channel);
 
   if (channel === "face" || channel === "biometric") {
     return "Password verified. Tap Verify Face & Start Session, or choose Email/SMS/Both for OTP.";
   }
-  if (loginOtp && autofilled) {
-    return `OTP generated${data?.login_otp && !data?.dev_otp ? " (shown below because SMS/email delivery failed)" : ""}. It has been filled in below but is hidden — tap View OTP to reveal it. Valid for ${mins} minutes.`;
+  if (autofillCode && autofilled) {
+    return `OTP generated for local development only. It has been filled in below but is hidden — tap View OTP to reveal it. Valid for ${mins} minutes.`;
   }
   if (channel === "console") {
-    return autofilled
-      ? `OTP successfully generated. It has been filled in below but is hidden — tap View OTP to reveal it. Valid for ${mins} minutes.`
-      : `OTP successfully generated. Check your registered email or SMS and enter the code manually within ${mins} minutes.`;
-  }
-  if (autofilled) {
-    return `OTP successfully generated and sent to ${dest}. It has been filled in below but is hidden — tap View OTP to reveal it. Valid for ${mins} minutes.`;
+    return `OTP successfully generated. Check your registered email or SMS and enter the code manually within ${mins} minutes.`;
   }
   const checkHint =
     channel === "sms"
@@ -1268,6 +1330,10 @@ function normalizeInstitutionCodeForCompare(code = "") {
   return String(code || "").trim().toUpperCase();
 }
 
+function normalizeLoginUsername(value = "") {
+  return String(value || "").trim().toUpperCase();
+}
+
 let institutionRegistryCache = [];
 let institutionRegistryPromise = null;
 let institutionRegistryFetchedAt = 0;
@@ -1347,214 +1413,328 @@ function bindPasswordToggle() {
   });
 }
 
-function updateLoginFieldState() {
-  const tab = getActivePortalTab();
-  if (isRedirectPortalTab(tab)) return;
-
-  const selectedPortalRole = resolveSelectedPortalRole(tab);
-  syncOtpConsoleOption();
-  configureOtpMethodButtons(tab, selectedPortalRole);
-  updateMfaMethodLabel(getSelectedOtpChannel());
-
-  const metaRow = document.getElementById("portalMetaRow");
-  const roleWrap = document.getElementById("portalRoleWrap");
-  const institutionCodeWrap = document.getElementById("institutionCodeWrap");
-  const institutionCodeInput = document.getElementById("institutionCode");
-  const institutionCodeLabel = document.getElementById("institutionCodeLabel");
-  const otpSection = document.getElementById("otpSection");
-  const usernameEl = document.getElementById("username");
-  const passwordEl = document.getElementById("password");
-  const passwordToggle = document.getElementById("passwordToggle");
-  const otpEl = document.getElementById("otp");
-  const otpButtons = document.querySelectorAll(".otp-btn[data-otp-channel]");
-  const generateBtn = document.getElementById("generateOtpButton");
-  const verifyBtn = document.getElementById("verifyButton");
-  const resendBtn = document.getElementById("resendOtpButton");
-  const loginButton = document.getElementById("loginButton");
-  const usernameLabel = document.getElementById("usernameLabel");
-  const passwordLabel = document.getElementById("passwordLabel");
-
-  const directLogin = isDirectLoginPortal(tab, selectedPortalRole);
-  const needsInstitution = portalRequiresInstitutionCode(tab, selectedPortalRole);
-  const usesOtp = portalUsesOtp(tab, selectedPortalRole);
-  const showInstitution = needsInstitution;
-
-  if (metaRow) metaRow.hidden = false;
-  if (roleWrap) roleWrap.hidden = false;
-  if (institutionCodeWrap) institutionCodeWrap.hidden = !showInstitution;
-  if (metaRow) {
-    metaRow.classList.toggle("portal-meta-row--role-only", !showInstitution);
-  }
-  if (usernameLabel) {
-    usernameLabel.textContent = isParentPortalRole(selectedPortalRole)
-      ? "Username (Assessment No / Birth Cert / UPI)"
-      : isLearnerPortalRole(selectedPortalRole)
-        ? "Username (UPI / Assessment No / Birth Cert)"
-        : "Username";
-  }
-  if (passwordLabel) {
-    passwordLabel.textContent = isParentPortalRole(selectedPortalRole)
-      ? "Password (Parent ID)"
-      : isLearnerPortalRole(selectedPortalRole)
-        ? "Password (same as username)"
-        : "Password";
-  }
-
-  if (otpSection) {
-    otpSection.hidden = !usesOtp;
-    otpSection.classList.toggle("section-muted", !usesOtp);
-    if (tab === "developer" && usesOtp) {
-      otpSection.removeAttribute("hidden");
-    }
-  }
-
-  if (!selectedPortalRole && tab !== "developer") {
-    if (institutionCodeInput) {
-      if (showInstitution) {
-        setInstitutionFieldState(institutionCodeInput, "Select portal role first", true);
-        institutionCodeLabel?.classList.remove("section-muted");
-      } else {
-        setInstitutionFieldState(institutionCodeInput, "Enter institution code", true);
-        institutionCodeInput.value = "";
-        institutionCodeLabel?.classList.add("section-muted");
-      }
-    }
-    usernameEl && (usernameEl.disabled = true);
-    passwordEl && (passwordEl.disabled = true);
-    passwordToggle && (passwordToggle.disabled = true);
-    otpEl && (otpEl.disabled = true);
-    otpButtons.forEach((btn) => { btn.disabled = true; });
-    if (generateBtn) generateBtn.disabled = true;
-    if (verifyBtn) verifyBtn.disabled = true;
-    if (resendBtn) resendBtn.disabled = true;
-    if (loginButton) {
-      loginButton.disabled = true;
-      loginButton.textContent = "Start Your Session";
-    }
-    setAuthNotice("", "info");
-    return;
-  }
-
-  const institutionState = evaluateInstitutionLoginFields(showInstitution, selectedPortalRole);
-
-  if (institutionCodeInput) {
-    if (!showInstitution) {
-      setInstitutionFieldState(institutionCodeInput, "Not required for this portal", true);
-      institutionCodeInput.value = "";
-      institutionCodeLabel?.classList.add("section-muted");
-    } else {
-      setInstitutionFieldState(
-        institutionCodeInput,
-        "Enter your institution code",
-        false
-      );
-      institutionCodeLabel?.classList.remove("section-muted");
-    }
-  }
-
-  const instOk = institutionState.instOk;
-  const roleGateOk = tab === "developer" || Boolean(selectedPortalRole);
-  const oversightTab = tab === "tsc" || tab === "moe";
-  const credsGateOk = oversightTab
-    ? roleGateOk
-    : tab === "developer"
-      ? true
-      : roleGateOk && instOk;
-
-  usernameEl && (usernameEl.disabled = !credsGateOk);
-  passwordEl && (passwordEl.disabled = !credsGateOk);
-  passwordToggle && (passwordToggle.disabled = !credsGateOk);
-
-  if (isLearnerPortalRole(selectedPortalRole) && credsGateOk) {
-    syncLearnerPasswordMirror();
-    passwordEl && (passwordEl.readOnly = true);
-  } else if (passwordEl) {
-    passwordEl.readOnly = false;
-  }
-
-  const usernameValue = String(usernameEl?.value || "").trim();
-  const passwordValue = String(passwordEl?.value || "");
-  const credsOk = credsGateOk && Boolean(usernameValue) && Boolean(passwordValue);
-  const otpGateOk =
-    credsOk && usesOtp && credentialsVerifiedForOtp && (!oversightTab || Boolean(selectedPortalRole));
-  const otpValue = String(otpEl?.value || "").trim();
-
-  otpEl && (otpEl.disabled = !otpGateOk);
-  otpButtons.forEach((btn) => {
-    const channel = btn.getAttribute("data-otp-channel") || "";
-    if (channel === "biometric") {
-      const showBioPortal =
-        ["teaching-staff", "support-staff", "bom-pa", "tsc", "moe"].includes(tab) &&
-        !isDirectLoginPortal(tab, selectedPortalRole);
-      btn.hidden = !showBioPortal;
-      if (showBioPortal) {
-        btn.removeAttribute("hidden");
-        btn.style.display = "";
-      } else {
-        btn.style.display = "none";
-      }
-      btn.disabled = !(passwordValidatedForMfa && faceLoginAvailable);
-    } else {
-      btn.disabled = !otpGateOk;
-    }
+function clearLoginCredentialFieldsOnPageLoad() {
+  if (sessionStorage.getItem("imis_login_otp_step") === "1") return;
+  localStorage.removeItem("pendingUsername");
+  ["institutionCode", "username", "password"].forEach((fieldId) => {
+    const el = document.getElementById(fieldId);
+    if (el) el.value = "";
   });
-  if (generateBtn) generateBtn.disabled = !credsOk || directLogin;
-  if (verifyBtn) verifyBtn.disabled = !otpGateOk;
-  if (resendBtn) resendBtn.disabled = !otpGateOk;
+}
 
-  const selectedChannel = getSelectedOtpChannel();
-  const faceChannelSelected = selectedChannel === "face" || selectedChannel === "biometric";
+function bindLoginAntiAutofill() {
+  ["institutionCode", "username", "password"].forEach((fieldId) => {
+    const el = document.getElementById(fieldId);
+    if (!el || el.dataset.antiAutofillBound === "1") return;
+    el.dataset.antiAutofillBound = "1";
+    el.setAttribute("readonly", "readonly");
+    el.addEventListener("focus", () => el.removeAttribute("readonly"), { once: true });
+  });
+}
 
-  if (loginButton) {
-    if (directLogin) {
-      loginButton.disabled = !credsOk;
-      loginButton.textContent = "Start Your Session";
-    } else if (!usesOtp) {
-      loginButton.disabled = !credsOk;
-      loginButton.textContent = "Start Your Session";
-    } else if (faceChannelSelected && passwordValidatedForMfa && faceLoginAvailable) {
-      loginButton.disabled = !otpGateOk;
-      loginButton.textContent = "Verify Face & Start Session";
-    } else {
-      loginButton.disabled = !(otpGateOk && Boolean(otpValue));
-      loginButton.textContent = "Start Your Session";
+function bindCredentialUppercaseFields() {
+  ["institutionCode", "username", "forgotPasswordInstitutionCode", "forgotPasswordUsername"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (!el || el.dataset.upperBound === "1") return;
+    el.dataset.upperBound = "1";
+    el.addEventListener("input", () => {
+      const start = el.selectionStart;
+      const end = el.selectionEnd;
+      el.value = String(el.value || "").toUpperCase();
+      if (typeof start === "number" && typeof end === "number") {
+        el.setSelectionRange(start, end);
+      }
+    });
+    el.addEventListener("blur", () => {
+      el.value = String(el.value || "").trim().toUpperCase();
+    });
+  });
+}
+
+let credentialVerifyInFlight = false;
+let autoVerifyDebounceTimer = null;
+let loginGeoHint = null;
+
+const INCORRECT_CREDENTIALS_MESSAGE =
+  "Incorrect credentials. Kindly enter the correct details, or consult the Head of Institution or the Software Developer.";
+
+async function probeLoginGeoHint() {
+  if (loginGeoHint !== null) return loginGeoHint;
+  loginGeoHint = {};
+  try {
+    if (navigator.geolocation) {
+      const pos = await new Promise((resolve, reject) => {
+        navigator.geolocation.getCurrentPosition(resolve, reject, {
+          timeout: 8000,
+          maximumAge: 600000,
+          enableHighAccuracy: false
+        });
+      });
+      const lat = Number(pos.coords.latitude).toFixed(5);
+      const lng = Number(pos.coords.longitude).toFixed(5);
+      loginGeoHint = {
+        geo_city: `${lat}, ${lng}`,
+        geo_country: "GPS",
+        location: `${lat}, ${lng}`
+      };
     }
+  } catch (_) {
+    loginGeoHint = {};
   }
+  return loginGeoHint;
+}
 
-  if (tab === "developer" && usesOtp && credsOk && !localStorage.getItem("pendingUsername")) {
-    setAuthNotice("", "info");
+function collectLoginCredentialPayload() {
+  const geo = loginGeoHint && typeof loginGeoHint === "object" ? loginGeoHint : {};
+  return {
+    institution_code: String(document.getElementById("institutionCode")?.value || "").trim().toUpperCase(),
+    username: String(document.getElementById("username")?.value || "").trim().toUpperCase(),
+    password: String(document.getElementById("password")?.value || "").trim(),
+    geo_country: geo.geo_country || undefined,
+    geo_city: geo.geo_city || undefined,
+    location: geo.location || undefined
+  };
+}
+
+async function postAuthRequest(path, payload, options = {}) {
+  try {
+    return await request(path, {
+      method: "POST",
+      body: JSON.stringify(payload),
+      ...options
+    });
+  } catch (err) {
+    const missingEndpoint = /endpoint not found|404/i.test(String(err?.message || ""));
+    if (!missingEndpoint) throw err;
+    if (path === "/api/auth/verify-credentials") {
+      return request("/api/auth/login", {
+        method: "POST",
+        body: JSON.stringify({ ...payload, credentials_only: true }),
+        timeoutMs: options.timeoutMs || 2000,
+        maxAttempts: 1
+      });
+    }
+    if (path === "/api/auth/request-login-otp") {
+      return request("/api/auth/login", {
+        method: "POST",
+        body: JSON.stringify({ ...payload, request_otp_only: true }),
+        timeoutMs: options.timeoutMs || 45000,
+        maxAttempts: options.maxAttempts || 2
+      });
+    }
+    throw err;
   }
 }
 
-async function submitLogin() {
-  const tab = getActivePortalTab();
-  const selectedPortalRole = resolveSelectedPortalRole(tab);
-  const pendingUsername = localStorage.getItem("pendingUsername");
-  const otpValue = String(document.getElementById("otp")?.value || "").trim();
-  const selectedChannel = getSelectedOtpChannel();
-  const faceChannelSelected = selectedChannel === "face" || selectedChannel === "biometric";
+function credentialsFormComplete(payload = collectLoginCredentialPayload()) {
+  return Boolean(payload.institution_code && payload.username && payload.password);
+}
 
-  if (faceChannelSelected && passwordValidatedForMfa && faceLoginAvailable) {
-    await verifyFaceLogin();
+function activateOtpUiAfterCredentialVerify(data = {}, { autofilledOtp = false } = {}) {
+  applyFaceLoginFlags(data);
+  credentialsVerifiedForOtp = true;
+  passwordValidatedForMfa = true;
+  const otpSection = document.getElementById("otpSection");
+  const otpEl = document.getElementById("otp");
+  if (otpSection) {
+    otpSection.hidden = false;
+    otpSection.classList.remove("section-muted");
+  }
+  document.querySelectorAll("#otpMethodButtons .otp-btn[data-otp-channel]").forEach((btn) => {
+    if (btn.hidden || btn.style.display === "none") return;
+    btn.disabled = false;
+  });
+  const generateBtn = document.getElementById("generateOtpButton");
+  const resendBtn = document.getElementById("resendOtpButton");
+  if (generateBtn) generateBtn.disabled = false;
+  if (resendBtn) resendBtn.disabled = true;
+  if (otpEl) {
+    otpEl.disabled = true;
+    if (!autofilledOtp) {
+      otpEl.value = "";
+      resetOtpFieldMask();
+    }
+  }
+  updateLoginFieldState();
+}
+
+function applyOtpDeliveryResponse(data = {}) {
+  const otpEl = document.getElementById("otp");
+  const resendBtn = document.getElementById("resendOtpButton");
+  const loginOtp = resolveOtpAutofillCode(data);
+  if (otpEl) {
+    otpEl.disabled = false;
+    const didAutofill = Boolean(loginOtp) && applyOtpAutofill(loginOtp);
+    if (!didAutofill) {
+      resetOtpFieldMask();
+      otpEl.value = "";
+    }
+    if (!data?.face_login_ready) otpEl.focus();
+  }
+  if (resendBtn) resendBtn.disabled = false;
+  setAuthNotice(formatOtpGeneratedNotice(data, { autofilled: Boolean(loginOtp) }), "success");
+  updateLoginFieldState();
+}
+
+async function verifyCredentials(options = {}) {
+  const auto = Boolean(options.auto);
+  if (credentialVerifyInFlight) return false;
+  const payload = collectLoginCredentialPayload();
+  if (!credentialsFormComplete(payload)) {
+    if (!auto) setAuthNotice("Institution code, username, and password are required.", "error");
+    return false;
+  }
+  const usernameValidationError = validateUsernameValue(payload.username, "Username", "");
+  if (usernameValidationError) {
+    if (!auto) setAuthNotice(usernameValidationError, "error");
+    return false;
+  }
+
+  credentialVerifyInFlight = true;
+  const verifyBtn = document.getElementById("verifyCredentialButton");
+  if (verifyBtn) verifyBtn.disabled = true;
+  setAuthNotice("Verifying credentials…", "info");
+  try {
+    resetOtpGateState();
+    const data = await postAuthRequest("/api/auth/verify-credentials", payload, {
+      timeoutMs: 2000,
+      maxAttempts: 1
+    });
+    if (data?.token) {
+      finalizeLoginFromAuthResponse(data, payload.password);
+      return true;
+    }
+    localStorage.setItem("pendingUsername", payload.username);
+    sessionStorage.setItem("imis_login_otp_step", "1");
+    activateOtpUiAfterCredentialVerify(data);
+    setAuthNotice(data?.message || "Correct login credentials.", "success");
+    if (options.autoGenerateOtp !== false && (auto || options.autoGenerateOtp)) {
+      await requestLoginOtp({ silent: true });
+    }
+    return true;
+  } catch (error) {
+    resetOtpGateState();
+    const incorrect =
+      String(error?.error_code || "").toUpperCase() === "INCORRECT_CREDENTIALS" ||
+      /incorrect credentials/i.test(String(error?.message || ""));
+    const message = incorrect ? INCORRECT_CREDENTIALS_MESSAGE : mapLoginErrorMessage(error);
+    setAuthNotice(message, "error");
+    return false;
+  } finally {
+    credentialVerifyInFlight = false;
+    updateLoginFieldState();
+  }
+}
+
+async function requestLoginOtp(options = {}) {
+  const payload = collectLoginCredentialPayload();
+  if (!credentialsVerifiedForOtp && !options.force) {
+    const verified = await verifyCredentials({ auto: false, autoGenerateOtp: false });
+    if (!verified) return;
+  }
+  if (!credentialsFormComplete(payload)) {
+    setAuthNotice("Institution code, username, and password are required.", "error");
     return;
   }
-  if (pendingUsername && otpValue) {
-    await verifyOtp();
+  const generateBtn = document.getElementById("generateOtpButton");
+  const resendBtn = document.getElementById("resendOtpButton");
+  if (generateBtn) generateBtn.disabled = true;
+  if (resendBtn) resendBtn.disabled = true;
+  if (!options.silent) setAuthNotice("Sending OTP…", "info");
+  try {
+    const data = await postAuthRequest(
+      "/api/auth/request-login-otp",
+      {
+        ...payload,
+        otpChannel: getSelectedOtpChannel()
+      },
+      {
+        timeoutMs: 45000,
+        maxAttempts: 2
+      }
+    );
+    if (data?.token) {
+      finalizeLoginFromAuthResponse(data, payload.password);
+      return;
+    }
+    localStorage.setItem("pendingUsername", payload.username);
+    sessionStorage.setItem("imis_login_otp_step", "1");
+    activateOtpUiAfterCredentialVerify(data);
+    applyOtpDeliveryResponse(data);
+    if (data?.face_login_ready) {
+      await verifyFaceLogin();
+    }
+  } catch (error) {
+    setAuthNotice(mapLoginErrorMessage(error), "error");
+  } finally {
+    updateLoginFieldState();
+  }
+}
+
+function scheduleAutoCredentialVerify() {
+  if (autoVerifyDebounceTimer) clearTimeout(autoVerifyDebounceTimer);
+  if (credentialsVerifiedForOtp || credentialVerifyInFlight) return;
+  if (!credentialsFormComplete()) return;
+  autoVerifyDebounceTimer = setTimeout(() => {
+    autoVerifyDebounceTimer = null;
+    void verifyCredentials({ auto: true, autoGenerateOtp: true });
+  }, 700);
+}
+
+function updateLoginFieldState() {
+  const institutionCodeInput = document.getElementById("institutionCode");
+  const usernameEl = document.getElementById("username");
+  const passwordEl = document.getElementById("password");
+  const passwordToggle = document.getElementById("passwordToggle");
+  const loginButton = document.getElementById("loginButton");
+  const verifyBtn = document.getElementById("verifyCredentialButton");
+  const generateBtn = document.getElementById("generateOtpButton");
+  const resendBtn = document.getElementById("resendOtpButton");
+  const otpSection = document.getElementById("otpSection");
+  const otpEl = document.getElementById("otp");
+  const usesOtp = loginOtpRequired;
+  const payload = collectLoginCredentialPayload();
+  const formReady = credentialsFormComplete(payload);
+  const otpValue = String(otpEl?.value || "").trim();
+
+  if (institutionCodeInput) {
+    institutionCodeInput.disabled = false;
+    institutionCodeInput.placeholder = "INSTITUTION CODE";
+  }
+  if (usernameEl) {
+    usernameEl.disabled = false;
+    usernameEl.placeholder = "USERNAME";
+  }
+  if (passwordEl) passwordEl.disabled = false;
+  if (passwordToggle) passwordToggle.disabled = false;
+  if (verifyBtn) verifyBtn.disabled = !formReady || credentialVerifyInFlight;
+  if (otpSection) {
+    otpSection.hidden = !usesOtp;
+    otpSection.classList.toggle("section-muted", !usesOtp || !credentialsVerifiedForOtp);
+  }
+  if (generateBtn) generateBtn.disabled = !credentialsVerifiedForOtp || credentialVerifyInFlight;
+  if (resendBtn) resendBtn.disabled = !credentialsVerifiedForOtp;
+  if (loginButton) loginButton.disabled = !credentialsVerifiedForOtp || !otpValue;
+  if (otpEl && !credentialsVerifiedForOtp) otpEl.disabled = true;
+  document.querySelectorAll("#otpMethodButtons .otp-btn[data-otp-channel]").forEach((btn) => {
+    if (btn.hidden || btn.style.display === "none") return;
+    btn.disabled = !credentialsVerifiedForOtp;
+  });
+  configureOtpMethodButtons("teaching-staff", "");
+  updateMfaMethodLabel(getSelectedOtpChannel());
+}
+
+async function submitLogin() {
+  const otpValue = String(document.getElementById("otp")?.value || "").trim();
+  if (!credentialsVerifiedForOtp) {
+    await verifyCredentials({ auto: false, autoGenerateOtp: false });
     return;
   }
-  if (otpValue && portalUsesOtp(tab, selectedPortalRole)) {
-    await verifyOtp();
+  if (!otpValue) {
+    setAuthNotice("Enter the OTP code, then tap Start Session.", "error");
     return;
   }
-  if (isDirectLoginPortal(tab, selectedPortalRole) || !portalUsesOtp(tab, selectedPortalRole)) {
-    await login();
-    return;
-  }
-  if (portalUsesOtp(tab, selectedPortalRole)) {
-    setAuthNotice("Choose Email, SMS, Both, or Face Biometric (when available), tap Generate OTP, then complete verification.", "error");
-    return;
-  }
-  setAuthNotice("Generate OTP first, then enter the code before starting your session.", "error");
+  await verifyOtp();
 }
 
 function showSessionMessageFromQuery() {
@@ -1575,6 +1755,7 @@ function mapLoginErrorMessage(error) {
       ? ` You have ${remaining} attempt(s) remaining before the account is blocked.`
       : "";
   const map = {
+    INCORRECT_CREDENTIALS: INCORRECT_CREDENTIALS_MESSAGE,
     WRONG_PORTAL_ROLE: "Wrong portal role for this account. Choose the correct portal tab and portal role.",
     WRONG_USERNAME:
       `Wrong username. Contact your institution ICT Manager or class teacher for registration and username reset.${attemptsHint}`,
@@ -1895,80 +2076,36 @@ async function submitRequiredPasswordChange() {
 }
 
 async function login() {
-  const tab = getActivePortalTab();
-  const selectedPortalRole = resolveSelectedPortalRole(tab);
-  const username = document.getElementById("username").value.trim();
-  const password = document.getElementById("password").value.trim();
+  const institutionCode = String(document.getElementById("institutionCode")?.value || "").trim().toUpperCase();
+  const username = String(document.getElementById("username")?.value || "").trim().toUpperCase();
+  const password = String(document.getElementById("password")?.value || "").trim();
   if (password) sessionStorage.setItem("imis-first-login-password", password);
-  let otpChannel = getSelectedOtpChannel();
-  if (otpChannel === "biometric") otpChannel = "face";
+  const otpChannel = getSelectedOtpChannel();
 
-  if (!selectedPortalRole && tab !== "developer") {
-    setAuthNotice("Choose portal role first.", "error");
+  if (!institutionCode || !username || !password) {
+    setAuthNotice("Institution code, username, and password are required.", "error");
     return;
   }
-  if (portalRequiresInstitutionCode(tab, selectedPortalRole)) {
-    const codeValue = getInstitutionCodeValue();
-    if (!codeValue) {
-      setAuthNotice("Institution code is required for this portal role.", "error");
-      return;
-    }
-    await fetchInstitutionRegistry(true);
-    const check = evaluateInstitutionLoginFields(true, selectedPortalRole);
-    if (!check.instOk) {
-      setAuthNotice(
-        check.matched
-          ? "Enter your institution code."
-          : "Institution code is not registered. Use the exact uppercase code (e.g. 044/CS/001).",
-        "error"
-      );
-      return;
-    }
-  }
-  const usernameValidationError = validateUsernameValue(username, "Username", selectedPortalRole);
+  const usernameValidationError = validateUsernameValue(username, "Username", "");
   if (usernameValidationError) {
     setAuthNotice(usernameValidationError, "error");
-    return;
-  }
-  if (!username || !password) {
-    alert("Username and password are required.");
-    return;
-  }
-  if (isLearnerPortalRole(selectedPortalRole) && password.trim() !== username) {
-    setAuthNotice("Learner password must match the username identifier.", "error");
-    return;
-  }
-  if (isServiceProviderPortalRole(selectedPortalRole) && password.trim() !== username) {
-    setAuthNotice("Service Provider password must match the provider ID number.", "error");
     return;
   }
 
   try {
     resetOtpGateState();
-    if (portalUsesOtp(tab, selectedPortalRole)) {
-      setAuthNotice("Verifying username and password…", "info");
-    }
-    const loginBody = {
-      username,
-      password,
-      otpChannel,
-      portal_role: selectedPortalRole,
-      institution_code: normalizeInstitutionCodeForCompare(getInstitutionCodeValue()),
-      portal_tab: tab
-    };
-    if (isDirectLoginPortal(tab, selectedPortalRole)) {
-      loginBody.otpChannel = "none";
-    }
+    setAuthNotice("Verifying credentials…", "info");
     const data = await request("/api/auth/login", {
       method: "POST",
-      body: JSON.stringify(loginBody),
-      timeoutMs: 15000
+      body: JSON.stringify({
+        username,
+        password,
+        otpChannel,
+        institution_code: institutionCode
+      }),
+      timeoutMs: 90000,
+      maxAttempts: 3
     });
-    const accountRole = normalizeRoleValue(data?.role);
-    if (accountRole && !portalRoleMatchesSelection(selectedPortalRole, data.role, data)) {
-      setAuthNotice(formatPortalRoleMismatchError(data.role, selectedPortalRole), "error");
-      return;
-    }
     if (data?.token) {
       const requiresPasswordChange = Boolean(
         data.requires_password_change || data.user?.must_change_password
@@ -1988,12 +2125,13 @@ async function login() {
     }
     if (data?.credentials_verified && (data?.otp_sent || data?.otp_channel_used || data?.otp_expires_in_seconds)) {
       localStorage.setItem("pendingUsername", username);
+      sessionStorage.setItem("imis_login_otp_step", "1");
       applyFaceLoginFlags(data);
       const otpSection = document.getElementById("otpSection");
       const otpEl = document.getElementById("otp");
       const verifyBtn = document.getElementById("verifyButton");
       const resendBtn = document.getElementById("resendOtpButton");
-      const loginOtp = data?.login_otp || data?.dev_otp;
+      const loginOtp = resolveOtpAutofillCode(data);
       if (otpSection) otpSection.hidden = false;
       otpSection?.classList.remove("section-muted");
       if (otpEl) {
@@ -2042,20 +2180,18 @@ function finalizeLoginFromAuthResponse(data, password = "") {
     return;
   }
   const goDashboard = () => {
+    if (window.IMIS_INSTALL_APP?.showLoginInstallPrompt && sessionStorage.getItem("imisInstallPromptDismissed") !== "1") {
+      sessionStorage.setItem("imisShowInstallAfterLogin", "1");
+    }
     window.location.href = "/dashboard.html";
   };
-  if (window.IMIS_INSTALL_APP?.showLoginInstallPrompt && sessionStorage.getItem("imisInstallPromptDismissed") !== "1") {
-    window.IMIS_INSTALL_APP.showLoginInstallPrompt().finally(() => {
-      window.setTimeout(goDashboard, 1200);
-    });
-    return;
-  }
   goDashboard();
 }
 
 async function verifyFaceLogin() {
-  const username =
-    localStorage.getItem("pendingUsername") || document.getElementById("username")?.value?.trim() || "";
+  const username = normalizeLoginUsername(
+    localStorage.getItem("pendingUsername") || document.getElementById("username")?.value || ""
+  );
   if (!username) {
     setAuthNotice("Enter username and password, then tap Generate OTP first.", "error");
     return;
@@ -2103,7 +2239,9 @@ async function verifyFaceLogin() {
 
 async function verifyOtp() {
   const otp = document.getElementById("otp").value.trim();
-  const username = localStorage.getItem("pendingUsername") || document.getElementById("username").value.trim();
+  const username = normalizeLoginUsername(
+    localStorage.getItem("pendingUsername") || document.getElementById("username")?.value || ""
+  );
 
   if (!username || !otp) {
     alert("Username and OTP are required.");
@@ -2113,7 +2251,9 @@ async function verifyOtp() {
   try {
     const data = await request("/api/auth/verify-otp", {
       method: "POST",
-      body: JSON.stringify({ username, otp })
+      body: JSON.stringify({ username, otp }),
+      timeoutMs: 90000,
+      maxAttempts: 3
     });
     finalizeLoginFromAuthResponse(data, document.getElementById("password")?.value || "");
     const resendCtrl = document.getElementById("resendOtpButton");
@@ -2124,8 +2264,10 @@ async function verifyOtp() {
 }
 
 function collectForgotPasswordInputs() {
-  const institution_code = document.getElementById("forgotPasswordInstitutionCode")?.value.trim();
-  const username = document.getElementById("forgotPasswordUsername")?.value.trim();
+  const institution_code = normalizeInstitutionCodeForCompare(
+    document.getElementById("forgotPasswordInstitutionCode")?.value || ""
+  );
+  const username = normalizeLoginUsername(document.getElementById("forgotPasswordUsername")?.value || "");
   const email = document.getElementById("forgotPasswordEmail")?.value.trim();
   const phone = document.getElementById("forgotPasswordPhone")?.value.trim();
   const otp = document.getElementById("forgotPasswordOtp")?.value.trim();
@@ -2155,13 +2297,10 @@ function getForgotPasswordOtpChannel() {
 }
 
 function syncForgotPasswordContactFields() {
-  const channel = getForgotPasswordOtpChannel();
   const emailWrap = document.getElementById("forgotPasswordEmailWrap");
   const phoneWrap = document.getElementById("forgotPasswordPhoneWrap");
-  const showEmail = channel === "email" || channel === "sms_email";
-  const showPhone = channel === "sms" || channel === "sms_email";
-  if (emailWrap) emailWrap.hidden = !showEmail;
-  if (phoneWrap) phoneWrap.hidden = !showPhone;
+  if (emailWrap) emailWrap.hidden = false;
+  if (phoneWrap) phoneWrap.hidden = false;
 }
 
 function setForgotPasswordFieldError(message) {
@@ -2226,24 +2365,25 @@ function resetAuthRecoveryState() {
 
 async function requestForgotPasswordOtp() {
   const { institution_code, username, email, phone, otp_channel, contact_method } = collectForgotPasswordInputs();
+  setForgotPasswordFieldError("");
   if (!institution_code) {
+    setForgotPasswordFieldError("Institution code is required.");
     setAuthNotice("Institution code is required.", "error");
     return;
   }
   if (!username) {
+    setForgotPasswordFieldError("Username is required.");
     setAuthNotice("Username is required.", "error");
     return;
   }
-  if (otp_channel === "email" && !email) {
+  if (!email) {
+    setForgotPasswordFieldError("Enter your registered email address.");
     setAuthNotice("Enter your registered email address.", "error");
     return;
   }
-  if (otp_channel === "sms" && !phone) {
+  if (!phone) {
+    setForgotPasswordFieldError("Enter your registered mobile number.");
     setAuthNotice("Enter your registered mobile number.", "error");
-    return;
-  }
-  if (otp_channel === "sms_email" && (!email || !phone)) {
-    setAuthNotice("Enter both registered email and mobile for Both delivery.", "error");
     return;
   }
 
@@ -2253,15 +2393,24 @@ async function requestForgotPasswordOtp() {
       body: JSON.stringify({
         institution_code,
         username,
-        email: email || undefined,
-        phone: phone || undefined,
+        email,
+        phone,
         contact_method,
         otp_channel
       })
     });
-    setAuthNotice(`OTP sent successfully to your ${forgotPasswordDeliveryLabel(otp_channel)}.`, "success");
+    setAuthNotice(data.message || "OTP successfully generated.", "success");
   } catch (error) {
+    setForgotPasswordFieldError(error.message || "Could not generate OTP.");
     setAuthNotice(error.message, "error");
+    const fieldIdMap = {
+      institution_code: "forgotPasswordInstitutionCode",
+      username: "forgotPasswordUsername",
+      email: "forgotPasswordEmail",
+      phone: "forgotPasswordPhone"
+    };
+    const fieldId = fieldIdMap[error.field];
+    if (fieldId) document.getElementById(fieldId)?.focus();
   }
 }
 
@@ -2510,7 +2659,7 @@ const INDEX_PAGE_DETAILS = {
         <li>Configurable branding (hero imagery, stamps) suited to rollout on Hostinger VPS with SSL and managed OTP providers.</li>
       </ul>
       <h3>Developed by</h3>
-      <p><strong>THE IMIS ENTERPRISE LIMITED</strong> — contact: +254725757767 · mwendeguenterpriseltd@gmail.com</p>
+      <p><strong>Barrister Digital Solutions Limited</strong> — contact: +254725757767 · support@theimis.com</p>
     `
   },
   contact: {
@@ -2617,7 +2766,7 @@ const INDEX_PAGE_DETAILS = {
     html: `
       <p>A plain-text index of the team and technology stack powering IMIS.</p>
       <pre style="white-space:pre-wrap;font-size:12px;background:#fff;border-radius:8px;padding:12px;border:1px solid #dce6ef;">/* TEAM */
-Organization: THE IMIS ENTERPRISE LIMITED
+Organization: Barrister Digital Solutions Limited
 Product: INTEGRATED MANAGEMENT INFORMATION SYSTEM (IMIS)
 Contact: mwendeguenterpriseltd@gmail.com
 Phone: +254725757767
@@ -2742,6 +2891,7 @@ function handleCredentialFieldChange() {
     resetOtpGateState();
   }
   void fetchInstitutionRegistry();
+  scheduleAutoCredentialVerify();
   updateLoginFieldState();
 }
 
@@ -2750,7 +2900,15 @@ document.getElementById("institutionCode")?.addEventListener("change", handleCre
 document.getElementById("institutionCode")?.addEventListener("input", handleCredentialFieldChange);
 document.getElementById("username")?.addEventListener("input", handleCredentialFieldChange);
 document.getElementById("password")?.addEventListener("input", handleCredentialFieldChange);
-document.getElementById("otp")?.addEventListener("input", updateLoginFieldState);
+document.getElementById("otp")?.addEventListener("input", () => {
+  updateLoginFieldState();
+});
+document.getElementById("password")?.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    void verifyCredentials({ auto: false, autoGenerateOtp: true });
+  }
+});
 bindPortalTabs();
 bindPortalsDropdown();
 document.getElementById("portalEmbedBackBtn")?.addEventListener("click", () => {
@@ -2779,11 +2937,16 @@ bindOtpChannelButtons();
   });
 });
 bindPasswordToggle();
-bindOtpViewToggle();
+clearLoginCredentialFieldsOnPageLoad();
+bindLoginAntiAutofill();
+bindCredentialUppercaseFields();
+updateLoginFieldState();
 bindFeatureCards();
 bindIndexLegalFooters();
 loadPublicHeroImage();
 loadBuildStampLogin();
+void probeLoginGeoHint();
+void ensureCsrfTokenPublic().catch(() => {});
 loadPasswordPolicyConfig();
 void loadLoginAuthConfig().then(() => updateLoginFieldState());
 enforceInstitutionCodeUppercaseInput();
@@ -2823,14 +2986,20 @@ showSessionMessageFromQuery();
   }
 })();
 
-document.getElementById("generateOtpButton")?.addEventListener("click", login);
+document.getElementById("generateOtpButton")?.addEventListener("click", () => requestLoginOtp());
 document.getElementById("verifyButton")?.addEventListener("click", verifyOtp);
-document.getElementById("resendOtpButton")?.addEventListener("click", login);
+document.getElementById("resendOtpButton")?.addEventListener("click", () => requestLoginOtp());
+document.getElementById("verifyCredentialButton")?.addEventListener("click", () =>
+  verifyCredentials({ auto: false, autoGenerateOtp: true })
+);
 
 (function bindLoginTouchTargets() {
   bindImisTap(document.getElementById("loginButton"), submitLogin);
-  bindImisTap(document.getElementById("generateOtpButton"), login);
-  bindImisTap(document.getElementById("resendOtpButton"), login);
+  bindImisTap(document.getElementById("generateOtpButton"), () => requestLoginOtp());
+  bindImisTap(document.getElementById("resendOtpButton"), () => requestLoginOtp());
+  bindImisTap(document.getElementById("verifyCredentialButton"), () =>
+    verifyCredentials({ auto: false, autoGenerateOtp: true })
+  );
 })();
 document.getElementById("forgotPasswordSendOtpButton")?.addEventListener("click", requestForgotPasswordOtp);
 document.getElementById("forgotPasswordButton")?.addEventListener("click", resetPassword);

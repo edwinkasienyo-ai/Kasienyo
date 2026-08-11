@@ -1,0 +1,104 @@
+IMIS — Local development workflow (localhost first, deploy once)
+================================================================
+
+GOAL
+----
+Work on your PC with the SAME data as www.theimis.com, then deploy all changes
+in one go (not one file at a time).
+
+STEP 1 — Pull live data to your PC (run when website has newer data)
+--------------------------------------------------------------------
+  cd "C:\Users\PSC-0013\Desktop\BASIC EDUCATION"
+  powershell -ExecutionPolicy Bypass -File .\RUN-PULL-PRODUCTION-TO-LOCAL.ps1
+
+  Optional: also copy institution logos/files:
+  powershell -ExecutionPolicy Bypass -File .\RUN-PULL-PRODUCTION-TO-LOCAL.ps1 -IncludeUploads
+
+  This downloads the full MySQL database and imports it locally.
+  Your CODE files stay as they are on your PC.
+
+STEP 2 — Local .env (first time only)
+-------------------------------------
+  copy .env.local.example .env
+
+  Recommended for easy login testing:
+    OTP_CHANNEL=console
+    IMIS_LOGIN_REQUIRE_OTP=true
+    PORT=5002
+    HOST=0.0.0.0
+    DB_HOST=127.0.0.1
+    DB_PORT=3306          (Laragon/XAMPP)  OR  3307 (Docker MySQL)
+    DB_USER=root
+    DB_PASS=              (empty for Laragon, or your Docker password)
+
+STEP 3 — Start MySQL + app
+--------------------------
+  Laragon: Start All (MySQL on port 3306)
+  OR Docker: npm run docker:up   (MySQL on port 3307 — set DB_PORT=3307 in .env)
+
+  Then:
+    npm install
+    npm start
+
+STEP 4 — URLs to open (Laragon uses port 5080)
+------------------------------------------------
+  On this PC:
+    http://localhost:5080
+
+  From phone/tablet on same Wi-Fi (optional):
+    http://192.168.100.24:5080
+    (your IP may differ — run: ipconfig and use the 192.168.x.x address)
+
+  NOTE: Laragon on this PC runs IMIS on port 5080 (not 5002).
+  Ensure .env has: PORT=5080  FRONTEND_ORIGIN=http://localhost:5080
+
+STEP 5 — How to log in
+----------------------
+
+A) SUPER SYSTEM DEVELOPER (SSD) — sees ALL institutions
+   Username: 952252
+   Password: (same as production — from your .env SYSTEM_DEVELOPER_PASSWORD
+             or the password you use on www.theimis.com)
+
+   OTP: With OTP_CHANNEL=console, click "Get OTP" on login, then read the
+        6-digit code in the Node terminal window where npm start is running.
+
+   After login:
+   - Use the institution picker (top bar) to switch to any school
+   - Joel Omino: code 042/CS/001
+   - Wanyama: code 043/CS/001
+
+B) Institution users (teacher, HOI, etc.)
+   Use the same username/password as on www.theimis.com for that school.
+   Examples documented in HOSTINGER-FULL-REPLACE-DEPLOY.md:
+     Joel Omino teacher: John2026
+   OTP works the same (console in dev, email/SMS on production).
+
+C) Portal role at login
+   - SSD: choose "Super System Developer" (no institution code needed)
+   - School staff: choose Teacher / HOI / etc. and enter institution code
+
+STEP 6 — Make your changes locally
+----------------------------------
+  Edit files in this folder. Test at http://localhost:5002.
+  Data you enter locally stays in your local MySQL until you deploy.
+
+STEP 7 — Deploy ONCE when everything is ready
+---------------------------------------------
+  Full replace (code + database + uploads):
+    powershell -ExecutionPolicy Bypass -File .\PASTE-WINDOWS-DEPLOY-NOW.ps1
+    Then SSH to VPS and run: bash PASTE-VPS-DEPLOY-NOW.sh
+
+  Code-only patch (keeps production DB):
+    powershell -ExecutionPolicy Bypass -File .\UPLOAD-AND-DEPLOY.ps1 -UseNativeSsh
+
+  See HOSTINGER-FULL-REPLACE-DEPLOY.md for the complete checklist.
+
+SYNC AGAIN BEFORE BIG DEPLOYS
+-----------------------------
+  If someone changed data on www.theimis.com while you were developing:
+    .\RUN-PULL-PRODUCTION-TO-LOCAL.ps1
+  Then merge any conflicts manually before deploying.
+
+Per-institution only (faster, one school):
+  .\RUN-SYNC-PRODUCTION-TO-LOCAL.ps1 -InstitutionCode "043/CS/001"

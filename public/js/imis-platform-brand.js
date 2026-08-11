@@ -1,6 +1,6 @@
 (function (global) {
   "use strict";
-  const PLATFORM_COMPANY_NAME = "THE IMIS ENTERPRISE LIMITED";
+  const PLATFORM_COMPANY_NAME = "Barrister Digital Solutions Limited";
   global.IMIS_PLATFORM_COMPANY_NAME = PLATFORM_COMPANY_NAME;
   global.isImisPlatformOperatorName = function isImisPlatformOperatorName(name) {
     const n = String(name || "").trim().toLowerCase();

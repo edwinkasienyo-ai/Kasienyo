@@ -60,11 +60,13 @@ const INSTITUTION_DASHBOARD = {
 
     IMIS_V2.startClock('portal-clock');
     void Promise.allSettled([
-      IMIS_V2.loadRiskPanel('inst-'),
       IMIS_V2.loadAiPanel('inst-', 'institution')
     ]);
     this._paintCachedKpis();
-    await this.loadAll({ deferHeavy: true });
+    await Promise.race([
+      this.loadAll({ deferHeavy: true }),
+      new Promise((resolve) => setTimeout(resolve, 10000))
+    ]);
     if (this._refreshTimer) {
       if (window.IMIS_POLL) window.IMIS_POLL.clear("dashboard-institution");
       else clearInterval(this._refreshTimer);
@@ -112,6 +114,11 @@ const INSTITUTION_DASHBOARD = {
         this.loadMarksEntryTrend().catch(() => {});
       }, 300000);
     }
+    if (this._laRatioTimer) clearInterval(this._laRatioTimer);
+    this._laRatioTimer = setInterval(() => {
+      if (document.getElementById('panel-institution')?.style.display === 'none') return;
+      void this.refreshInstLaRatio();
+    }, 2000);
   },
 
   async loadMarksEntryTrend(opts = {}) {
@@ -389,6 +396,9 @@ const INSTITUTION_DASHBOARD = {
     // 5. Mid-section (3 columns): Attendance Trend chart | Learner Gender Donut | Exam Status card
     // 6. Bottom row (2 columns): Finance Summary card | Quick Actions & Alerts card
 
+    const card = IMIS_V2.PORTALS.institution.card;
+    const accent = IMIS_V2.PORTALS.institution.accent;
+
     this.panel.innerHTML = IMIS_V2.shell('institution', `
       ${IMIS_V2.renderHeader({
         portal: 'institution',
@@ -403,77 +413,192 @@ const INSTITUTION_DASHBOARD = {
           <span id="inst-alert-text">Loading alerts...</span>
         </div>
 
-        ${IMIS_V2.sectionHeader('school-overview', 'fa-chart-pie', 'School Overview', '#f5d060', true)}
+        ${IMIS_V2.sectionHeader('inst-moe-kpis', 'fa-chart-pie', 'Institution Overview', '#f5d060', true)}
+        <div id="section-body-inst-moe-kpis" class="imis-v2-section-body">
+        <div class="imis-v2-kpi-row-8 imis-v2-kpi-row-compact">
+          ${IMIS_V2.kpiCard({ id: 'inst-moe-total-learners', label: 'Total Learners', icon: 'fa-users', border: IMIS_V2.BORDER.gold, bg: card, module: 'admission' })}
+          ${IMIS_V2.kpiCard({ id: 'inst-moe-disability', label: 'Learners with Disabilities', shortLabel: 'Disability Learners', icon: 'fa-wheelchair', border: IMIS_V2.BORDER.purple, bg: card, module: 'admission' })}
+          ${IMIS_V2.kpiCard({ id: 'inst-moe-male', label: 'Male Learners', shortLabel: 'Male Learners', icon: 'fa-mars', border: IMIS_V2.BORDER.blue, bg: card })}
+          ${IMIS_V2.kpiCard({ id: 'inst-moe-female', label: 'Female Learners', shortLabel: 'Female Learners', icon: 'fa-venus', border: IMIS_V2.BORDER.pink, bg: card })}
+          ${IMIS_V2.kpiCard({ id: 'inst-moe-enroll-term', label: 'Enrollment This Term', shortLabel: 'Enroll This Term', icon: 'fa-user-plus', border: IMIS_V2.BORDER.teal, bg: card })}
+          ${IMIS_V2.kpiCard({ id: 'inst-moe-enroll-yoy', label: 'Enrollment vs Last Year', shortLabel: 'Enroll vs Last Yr', icon: 'fa-chart-line', border: IMIS_V2.BORDER.green, bg: card })}
+          ${IMIS_V2.kpiCard({ id: 'inst-moe-enroll-trend', label: 'Enrollment Trend', shortLabel: 'Enroll Trend', icon: 'fa-arrow-trend-up', border: IMIS_V2.BORDER.amber, bg: card })}
+          ${IMIS_V2.kpiCard({ id: 'inst-moe-gpi', label: 'Gender Parity Index', shortLabel: 'GPI', icon: 'fa-scale-balanced', border: IMIS_V2.BORDER.purple, bg: card })}
+        </div>
+        <div class="imis-v2-kpi-row-7 imis-v2-kpi-row-compact">
+          ${IMIS_V2.kpiCard({ id: 'inst-moe-att', label: 'Attendance Rate (Today)', shortLabel: 'Attendance Today', icon: 'fa-user-check', border: IMIS_V2.BORDER.green, bg: card, module: 'learner-attendance-management' })}
+          ${IMIS_V2.kpiCard({ id: 'inst-moe-absent', label: 'Absent Today', shortLabel: 'Absent Today', icon: 'fa-user-xmark', border: IMIS_V2.BORDER.red, bg: card })}
+          ${IMIS_V2.kpiCard({ id: 'inst-teacher-present', label: 'Teachers Present Today', shortLabel: 'Teachers Present', icon: 'fa-chalkboard-user', border: IMIS_V2.BORDER.orange, bg: card, module: 'staff-attendance' })}
+          ${IMIS_V2.kpiCard({ id: 'inst-teacher-awop', label: 'Teachers AWoP Today', shortLabel: 'Teachers AWoP', icon: 'fa-user-clock', border: IMIS_V2.BORDER.red, bg: card, module: 'staff-attendance' })}
+          ${IMIS_V2.kpiCard({ id: 'inst-moe-institutions', label: 'Registered Institutions', shortLabel: 'Institutions', icon: 'fa-school', border: IMIS_V2.BORDER.gold, bg: card })}
+          ${IMIS_V2.kpiCard({ id: 'inst-moe-not-reporting', label: 'Institutions Not Reporting', shortLabel: 'Not Reporting', icon: 'fa-triangle-exclamation', border: IMIS_V2.BORDER.amber, bg: card })}
+          ${IMIS_V2.kpiCard({ id: 'inst-moe-dropout', label: 'Dropout Rate', shortLabel: 'Dropout Rate', icon: 'fa-person-walking-arrow-right', border: IMIS_V2.BORDER.red, bg: card, module: 'admission' })}
+        </div>
+        <div class="imis-v2-kpi-row-7 imis-v2-kpi-row-compact">
+          ${IMIS_V2.kpiCard({ id: 'kpi-total-teachers', label: 'TSC Teachers', shortLabel: 'TSC Teachers', icon: 'fa-chalkboard-user', border: IMIS_V2.BORDER.orange, bg: card, module: 'management-staff-service' })}
+          ${IMIS_V2.kpiCard({ id: 'inst-tsc-male', label: 'Male Teachers', shortLabel: 'Male Teachers', icon: 'fa-mars', border: IMIS_V2.BORDER.blue, bg: card })}
+          ${IMIS_V2.kpiCard({ id: 'inst-tsc-female', label: 'Female Teachers', shortLabel: 'Female Teachers', icon: 'fa-venus', border: IMIS_V2.BORDER.pink, bg: card })}
+          ${IMIS_V2.kpiCard({ id: 'inst-tsc-on-leave', label: 'On Leave (HR)', shortLabel: 'On Leave', icon: 'fa-plane-departure', border: IMIS_V2.BORDER.orange, bg: card, module: 'hr-leave' })}
+          ${IMIS_V2.kpiCard({ id: 'inst-tsc-tlr', label: 'Teacher–Learner Ratio', shortLabel: 'TLR', icon: 'fa-scale-balanced', border: IMIS_V2.BORDER.gold, bg: card })}
+          ${IMIS_V2.kpiCard({ id: 'inst-tsc-missing-tsc', label: 'Missing TSC Numbers', shortLabel: 'Missing TSC #', icon: 'fa-id-card', border: IMIS_V2.BORDER.red, bg: card, module: 'management-staff-service' })}
+          ${IMIS_V2.kpiCard({ id: 'inst-tsc-vacancies', label: 'Vacancies Open', icon: 'fa-briefcase', border: IMIS_V2.BORDER.green, bg: card })}
+        </div>
+        </div>
+
+        ${IMIS_V2.sectionHeader('inst-finance', 'fa-coins', 'Finance Records', '#6ee89a', true)}
+        <div id="section-body-inst-finance" class="imis-v2-section-body">
+          <div class="imis-card imis-v2-card" style="background:${card};margin-bottom:10px;">
+            <div class="imis-card-title" style="color:${accent};">Capitation &amp; Vote Heads</div>
+            <div id="inst-capitation-finance-rows"></div>
+          </div>
+        </div>
+
+        ${IMIS_V2.sectionHeader('inst-learners-register', 'fa-id-card', 'Learners Master Register', '#6ee89a', true)}
+        <div id="section-body-inst-learners-register" class="imis-v2-section-body">
+          <div class="imis-card imis-v2-card" style="background:${card};margin-bottom:10px;">
+            <div id="inst-learners-register-mount"></div>
+          </div>
+        </div>
+
+        ${IMIS_V2.sectionHeader('inst-enrollment-grid', 'fa-users-rectangle', 'Learner Enrollment Analytics', '#5de8d8', true)}
+        <div id="section-body-inst-enrollment-grid" class="imis-v2-section-body">
+          <div class="imis-card imis-v2-card" style="background:${card};margin-bottom:10px;">
+            <div class="imis-card-title" style="color:${accent};">Enrollment per Grade / Stream <span class="imis-source-tag">Source: Admission Register</span></div>
+            <div id="inst-grade-stream-grid" class="moe-h-grid-wrap"></div>
+          </div>
+          <div class="moe-la-bom-split">
+            <div class="imis-card imis-v2-card" style="background:${card};">
+              <div class="imis-card-title" style="color:${accent};">Teacher Learning Area Ratio <span class="imis-source-tag">Teacher Profiles</span></div>
+              <div id="inst-la-ratio-grid" class="moe-h-grid-wrap"></div>
+            </div>
+            <div class="imis-card imis-v2-card" style="background:${card};">
+              <div class="imis-card-title" style="color:${accent};">BOM &amp; PA Members</div>
+              <div id="inst-bom-grid" class="moe-h-grid-wrap"></div>
+            </div>
+          </div>
+          <div class="imis-card imis-v2-card moe-establishment-block" style="background:${card};">
+            <div class="imis-card-title" style="color:${accent};">Teacher Establishment by Level &amp; Gender</div>
+            <div id="inst-establishment-rows"></div>
+          </div>
+        </div>
+
+        ${IMIS_V2.sectionHeader('inst-attendance', 'fa-calendar-check', 'Learners Attendance Analysis', '#6ee89a', true)}
+        <div id="section-body-inst-attendance" class="imis-v2-section-body">
+          <div class="imis-card imis-v2-card" style="background:${card};">
+            <div class="imis-card-title" style="color:${accent};">Daily Register — Today</div>
+            <div id="inst-att-source" class="moe-source-note"></div>
+            <div id="inst-att-toolbar"></div>
+            <div id="inst-att-grid" class="moe-h-grid-wrap"></div>
+          </div>
+        </div>
+
+        ${IMIS_V2.sectionHeader('inst-discipline', 'fa-gavel', 'Learners Discipline Records', '#ff7070', true)}
+        <div id="section-body-inst-discipline" class="imis-v2-section-body">
+          <div class="imis-card imis-v2-card" style="background:${card};">
+            <div class="imis-card-title" style="color:${accent};">Misconduct &amp; Indiscipline</div>
+            <div id="inst-discipline-rows"></div>
+          </div>
+        </div>
+
+        ${IMIS_V2.sectionHeader('inst-assets', 'fa-boxes-stacked', 'Assets Registered', '#ffbb45', true)}
+        <div id="section-body-inst-assets" class="imis-v2-section-body">
+          <div class="imis-card imis-v2-card" style="background:${card};">
+            <div class="imis-card-title" style="color:${accent};">Institution Assets &amp; Strategic Plan</div>
+            <div id="inst-assets-rows"></div>
+          </div>
+        </div>
+
+        ${IMIS_V2.sectionHeader('inst-lesson-coverage', 'fa-chalkboard', 'Teacher Lesson Coverage', '#ffbb45', true)}
+        <div id="section-body-inst-lesson-coverage" class="imis-v2-section-body">
+          <div class="imis-card imis-v2-card" style="background:${card};margin-bottom:8px;">
+            <div class="imis-card-title" style="color:${accent};">Select TSC Teacher (TSC Number Required)</div>
+            <select id="inst-teacher-select" class="imis-select" style="max-width:480px;"><option value="">— Select teacher with TSC number —</option></select>
+            <div id="inst-teacher-select-note" class="moe-source-note"></div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;" class="imis-mid-row">
+            <div class="imis-card imis-v2-card" style="background:${card};">
+              <div class="imis-card-title" style="color:${accent};">Weekly Timetable</div>
+              <div id="inst-teacher-timetable"><div class="imis-muted-note">Select a teacher</div></div>
+            </div>
+            <div class="imis-card imis-v2-card" style="background:${card};">
+              <div class="imis-card-title" style="color:${accent};">Attendance Trend (14 days)</div>
+              <div class="imis-chart-wrap" style="height:120px;"><canvas id="chart-inst-teacher-att" role="img"></canvas></div>
+            </div>
+            <div class="imis-card imis-v2-card" style="background:${card};">
+              <div class="imis-card-title" style="color:${accent};">Professional Documents</div>
+              <div id="inst-teacher-pd"><div class="imis-muted-note">Select a teacher</div></div>
+            </div>
+          </div>
+        </div>
+
+        ${IMIS_V2.sectionHeader('inst-leave', 'fa-plane-departure', 'Teachers on Leave (Leave Management)', '#74b9ff', true)}
+        <div id="section-body-inst-leave" class="imis-v2-section-body">
+          <div id="inst-leave-rows" class="imis-card imis-v2-card" style="background:${card};padding:10px;"></div>
+        </div>
+
+        ${IMIS_V2.sectionHeader('inst-bom-governance', 'fa-landmark', 'BoM &amp; Financial Governance', '#74b9ff', true)}
+        <div id="section-body-inst-bom-governance" class="imis-v2-section-body">
+          <div class="imis-v2-kpi-row-7 imis-v2-kpi-row-compact" style="margin-bottom:8px;">
+            ${IMIS_V2.kpiCard({ id: 'inst-bom-mean', label: 'Institution Mean Score', shortLabel: 'Mean Score', icon: 'fa-chart-line', border: IMIS_V2.BORDER.blue, bg: card })}
+            ${IMIS_V2.kpiCard({ id: 'inst-bom-enrollment', label: 'Enrollment Total', shortLabel: 'Enrollment', icon: 'fa-users', border: IMIS_V2.BORDER.teal, bg: card })}
+            ${IMIS_V2.kpiCard({ id: 'inst-bom-fee-pct', label: 'Fee Collection %', shortLabel: 'Fee %', icon: 'fa-percent', border: IMIS_V2.BORDER.green, bg: card })}
+            ${IMIS_V2.kpiCard({ id: 'inst-bom-collected', label: 'Fees Collected (Year)', shortLabel: 'Collected', icon: 'fa-coins', border: IMIS_V2.BORDER.gold, bg: card })}
+            ${IMIS_V2.kpiCard({ id: 'inst-bom-expected', label: 'Expected Fees (Year)', shortLabel: 'Expected', icon: 'fa-file-invoice', border: IMIS_V2.BORDER.orange, bg: card })}
+            ${IMIS_V2.kpiCard({ id: 'inst-bom-outstanding', label: 'Outstanding Balance', shortLabel: 'Outstanding', icon: 'fa-circle-exclamation', border: IMIS_V2.BORDER.red, bg: card })}
+            ${IMIS_V2.kpiCard({ id: 'inst-bom-level', label: 'Institution Level', shortLabel: 'Level', icon: 'fa-school', border: IMIS_V2.BORDER.blue, bg: card })}
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;" class="imis-mid-row">
+            <div class="imis-card imis-v2-card" style="background:${card};">
+              <div class="imis-card-title" style="color:${accent};">Performance by Subject</div>
+              <div class="imis-chart-wrap" style="height:130px;"><canvas id="chart-inst-bom-perf" role="img"></canvas></div>
+              <div id="inst-bom-perf-rows"></div>
+            </div>
+            <div class="imis-card imis-v2-card" style="background:${card};">
+              <div class="imis-card-title" style="color:${accent};">Financial Oversight</div>
+              <div id="inst-bom-finance-rows"></div>
+              <div class="imis-chart-wrap" style="height:90px;margin-top:8px;"><canvas id="chart-inst-bom-fees" role="img"></canvas></div>
+            </div>
+          </div>
+        </div>
+
+        ${IMIS_V2.sectionHeader('academic-performance', 'fa-chart-bar', 'Academic Performance', '#f5d060', true)}
+        <div id="section-body-academic-performance" class="imis-v2-section-body">
+        <div class="imis-card" style="background:var(--portal-institution-card);">
+          <div class="imis-card-title" style="color:var(--imis-gold);">
+            <i class="fa fa-chart-line"></i> Current Exam Performance
+            <span id="inst-current-exam-batch" class="small-note" style="margin-left:8px;color:#8ab4cc;"></span>
+          </div>
+          <div id="inst-current-exam-summary" class="imis-current-exam-strip"></div>
+          <div id="inst-current-exam-top3" class="imis-current-exam-top3"></div>
+        </div>
+        </div>
+
+        <div style="display:none;" id="inst-legacy-sections">
+        ${IMIS_V2.sectionHeader('school-overview', 'fa-chart-pie', 'Operations Snapshot', '#f5d060', true)}
         <div id="section-body-school-overview" class="imis-v2-section-body">
-        <div class="imis-kpi-row">
-          <div class="imis-kpi accent-gold" style="background:var(--portal-institution-card);">
-            <div class="imis-kpi-value" id="kpi-total-learners">—</div>
-            <div class="imis-kpi-label">Total Learners</div>
-            <div class="imis-kpi-sub" id="kpi-learner-gender" style="color:var(--portal-institution-text);">♂ — &nbsp; ♀ —</div>
-          </div>
-          <div class="imis-kpi accent-green" style="background:var(--portal-institution-card);">
-            <div class="imis-kpi-value" id="kpi-total-teachers">—</div>
-            <div class="imis-kpi-label">Teaching Staff</div>
-            <div class="imis-kpi-sub" id="kpi-teacher-gender" style="color:var(--imis-green);">♂ — &nbsp; ♀ —</div>
-          </div>
-          <div class="imis-kpi accent-blue" style="background:var(--portal-institution-card);">
-            <div class="imis-kpi-value" id="kpi-total-support">—</div>
-            <div class="imis-kpi-label">Support Staff</div>
-            <div class="imis-kpi-sub" id="kpi-support-gender" style="color:var(--imis-blue);">♂ — &nbsp; ♀ —</div>
-          </div>
-          <div class="imis-kpi accent-orange" style="background:var(--portal-institution-card);">
-            <div class="imis-kpi-value" id="kpi-total-staff">—</div>
-            <div class="imis-kpi-label">Total Staff</div>
-            <div class="imis-kpi-sub" id="kpi-staff-leave" style="color:var(--imis-amber);">— on leave today</div>
-          </div>
+        <div class="imis-v2-kpi-row-6">
+          ${IMIS_V2.kpiCard({ id: 'kpi-total-learners', label: 'Learners (Register)', icon: 'fa-users', border: IMIS_V2.BORDER.gold, bg: card })}
+          ${IMIS_V2.kpiCard({ id: 'kpi-learner-att', label: 'Learner Attendance Today', icon: 'fa-user-check', border: IMIS_V2.BORDER.green, bg: card })}
+          ${IMIS_V2.kpiCard({ id: 'kpi-staff-att', label: 'Staff Attendance Today', icon: 'fa-user-check', border: IMIS_V2.BORDER.blue, bg: card })}
+          ${IMIS_V2.kpiCard({ id: 'kpi-total-support', label: 'Support Staff', icon: 'fa-people-group', border: IMIS_V2.BORDER.teal, bg: card })}
+          ${IMIS_V2.kpiCard({ id: 'kpi-total-staff', label: 'Total Staff', icon: 'fa-users-gear', border: IMIS_V2.BORDER.orange, bg: card })}
+          ${IMIS_V2.kpiCard({ id: 'kpi-school-mean', label: 'School Mean (Exam)', icon: 'fa-chart-line', border: IMIS_V2.BORDER.purple, bg: card })}
         </div>
-
-        <!-- KPI ROW 2: Operations -->
-        <div class="imis-kpi-row">
-          <div class="imis-kpi accent-green" style="background:var(--portal-institution-card);">
-            <div class="imis-kpi-value" id="kpi-learner-att">—</div>
-            <div class="imis-kpi-label">Learner Attendance Today</div>
-            <div class="imis-kpi-sub" id="kpi-learner-att-trend" style="color:var(--imis-green);">vs last week</div>
-          </div>
-          <div class="imis-kpi accent-blue" style="background:var(--portal-institution-card);">
-            <div class="imis-kpi-value" id="kpi-staff-att">—</div>
-            <div class="imis-kpi-label">Staff Attendance Today</div>
-            <div class="imis-kpi-sub" id="kpi-staff-att-sub" style="color:var(--imis-blue);">— clocked in</div>
-          </div>
-          <div class="imis-kpi accent-gold" style="background:var(--portal-institution-card);">
-            <div class="imis-kpi-value" id="kpi-fees-collected">—</div>
-            <div class="imis-kpi-label">Fees Collected (Term)</div>
-            <div class="imis-kpi-sub" id="kpi-fees-pct" style="color:var(--imis-gold);">— of expected</div>
-          </div>
-          <div class="imis-kpi accent-red" style="background:var(--portal-institution-card);">
-            <div class="imis-kpi-value" id="kpi-fees-outstanding">—</div>
-            <div class="imis-kpi-label">Outstanding Fee Balance</div>
-            <div class="imis-kpi-sub" id="kpi-defaulters" style="color:var(--imis-red);">— learners</div>
-          </div>
-        </div>
-
-        <!-- KPI ROW 3: Admissions & Performance -->
-        <div class="imis-kpi-row">
-          <div class="imis-kpi accent-orange" style="background:var(--portal-institution-card);">
-            <div class="imis-kpi-value" id="kpi-pending-admissions">—</div>
-            <div class="imis-kpi-label">Pending Admissions</div>
-            <div class="imis-kpi-sub" style="color:var(--imis-amber);">Awaiting review</div>
-          </div>
-          <div class="imis-kpi accent-teal" style="background:var(--portal-institution-card);">
-            <div class="imis-kpi-value" id="kpi-school-mean">—</div>
-            <div class="imis-kpi-label">School Mean (Previous Exam)</div>
-            <div class="imis-kpi-sub" id="kpi-mean-grade" style="color:var(--imis-teal-light);">— top grade</div>
-          </div>
-          <div class="imis-kpi accent-gold" style="background:var(--portal-institution-card);">
-            <div class="imis-kpi-value" id="kpi-nominal-roll-pct">—</div>
-            <div class="imis-kpi-label">Nominal Roll (Current Batch)</div>
-            <div class="imis-kpi-sub" id="kpi-nominal-roll-nums" style="color:var(--imis-gold);">— / — registered</div>
-          </div>
-          <div class="imis-kpi accent-red" style="background:var(--portal-institution-card);">
-            <div class="imis-kpi-value" id="kpi-discipline-cases">—</div>
-            <div class="imis-kpi-label">Discipline Cases (Term)</div>
-            <div class="imis-kpi-sub" id="kpi-discipline-pending" style="color:var(--imis-red);">— pending resolution</div>
-          </div>
+        <div class="imis-v2-kpi-row-6" style="display:none;">
+          <span id="kpi-learner-gender" style="display:none;"></span>
+          <span id="kpi-teacher-gender" style="display:none;"></span>
+          <span id="kpi-support-gender" style="display:none;"></span>
+          <span id="kpi-staff-leave" style="display:none;"></span>
+          <span id="kpi-learner-att-trend" style="display:none;"></span>
+          <span id="kpi-staff-att-sub" style="display:none;"></span>
+          <span id="kpi-fees-pct" style="display:none;"></span>
+          <span id="kpi-defaulters" style="display:none;"></span>
+          <span id="kpi-pending-admissions" style="display:none;"></span>
+          <span id="kpi-mean-grade" style="display:none;"></span>
+          <span id="kpi-nominal-roll-pct" style="display:none;"></span>
+          <span id="kpi-nominal-roll-nums" style="display:none;"></span>
+          <span id="kpi-discipline-cases" style="display:none;"></span>
+          <span id="kpi-discipline-pending" style="display:none;"></span>
         </div>
         </div>
 
@@ -538,50 +663,6 @@ const INSTITUTION_DASHBOARD = {
         </div>
         </div>
 
-        ${IMIS_V2.sectionHeader('academic-performance', 'fa-chart-bar', 'Academic Performance', '#f5d060', true)}
-        <div id="section-body-academic-performance" class="imis-v2-section-body">
-
-        <!-- PERFORMANCE: current exam first, then previous -->
-        <div class="imis-card" style="background:var(--portal-institution-card);">
-          <div class="imis-card-title" style="color:var(--imis-gold);">
-            <i class="fa fa-chart-line"></i> Current Exam Performance
-            <span id="inst-current-exam-batch" class="small-note" style="margin-left:8px;color:#8ab4cc;"></span>
-          </div>
-          <div id="inst-current-exam-summary" class="imis-current-exam-strip"></div>
-          <div id="inst-current-exam-top3" class="imis-current-exam-top3"></div>
-        </div>
-        <div class="imis-card imis-previous-exam-card" style="background:var(--portal-institution-card);margin-top:10px;">
-          <div class="imis-card-title" style="color:var(--imis-gold);">
-            <i class="fa fa-chart-bar"></i> Previous Exam Performance
-            <span id="inst-previous-exam-batch" class="small-note" style="margin-left:8px;color:#8ab4cc;"></span>
-          </div>
-          <div class="imis-chart-wrap imis-previous-exam-chart" style="height:110px;">
-            <canvas id="chart-inst-performance"
-              role="img"
-              aria-label="Bar chart showing previous exam mean scores by grade">
-            </canvas>
-          </div>
-          <div id="inst-previous-exam-summary" class="imis-current-exam-strip"></div>
-          <div id="inst-previous-exam-top3" class="imis-current-exam-top3"></div>
-        </div>
-        <div class="imis-card" style="background:var(--portal-institution-card);margin-top:10px;" id="inst-marks-entry-trend-card">
-          <div class="imis-card-title" style="color:var(--imis-gold);">
-            <i class="fa fa-pen-to-square"></i> Marks Entry Trend
-            <span id="inst-marks-entry-batch" class="small-note" style="margin-left:8px;color:#8ab4cc;"></span>
-          </div>
-          <div id="inst-marks-entry-summary" class="imis-stat-row" style="margin-bottom:6px;">
-            <span class="stat-label">Progress</span>
-            <span class="stat-value" id="inst-marks-entry-pct" style="color:var(--imis-amber);">—</span>
-          </div>
-          <div class="imis-progress-wrap">
-            <div class="imis-progress-outer">
-              <div class="imis-progress-inner" id="inst-marks-entry-bar" style="width:0%"></div>
-            </div>
-          </div>
-          <div id="inst-marks-entry-teachers" class="imis-current-exam-row imis-exam-chip-grid" style="margin-top:8px;"></div>
-        </div>
-        </div>
-
         ${IMIS_V2.sectionHeader('finance-governance', 'fa-building-columns', 'Finance &amp; Quick Actions', '#6ee89a', true)}
         <div id="section-body-finance-governance" class="imis-v2-section-body">
 
@@ -593,7 +674,7 @@ const INSTITUTION_DASHBOARD = {
             <div class="imis-card-title" style="color:var(--imis-gold);">
               <i class="fa fa-building-columns"></i> Finance Summary
             </div>
-            <div id="inst-finance-rows">
+            <div id="inst-fee-summary-rows">
               <!-- Fee Structure, Collected, Defaulters, Capitation, Pending Procurement -->
             </div>
             <div class="imis-chart-wrap" style="height:80px;margin-top:8px;">
@@ -665,9 +746,7 @@ const INSTITUTION_DASHBOARD = {
           </div>
         </div>
 
-        ${IMIS_V2.renderRiskPanel('inst-')}
-        ${IMIS_V2.renderAiPanel('inst-')}
-        ${window.IMIS_V2_CATALOG ? IMIS_V2_CATALOG.renderExtras('institution', IMIS_V2.PORTALS.institution.card) : ''}
+        </div><!-- /inst-legacy-sections -->
 
       </div>
     `);
@@ -713,6 +792,326 @@ const INSTITUTION_DASHBOARD = {
     this._heavyInflight = this.loadAll({ fresh, heavyOnly: true, deferHeavy: false })
       .finally(() => { this._heavyInflight = null; });
     return this._heavyInflight;
+  },
+
+  async loadMoEPanels() {
+    const V = IMIS_V2;
+    const instId = IMIS_DATA.getDashboardInstitutionId?.()
+      || IMIS_DATA.getSsdInstitutionId?.()
+      || Number(sessionStorage.getItem('imis_institution_id') || 0)
+      || Number(window.portalContext?.institution_id || 0)
+      || null;
+    if (!instId) return;
+    const cal = window.IMIS_NATIONAL_PANELS?.getCalendarContext?.() || {};
+    const params = {
+      institution_id: instId,
+      academic_year: cal.academic_year,
+      term_name: cal.term_name,
+      _: Date.now()
+    };
+    let moeStats; let enrollment; let bom; let tscStats; let laRatio; let leave; let teachers; let establishment; let attGrid; let discipline; let assets; let finance;
+    if (window.IMIS_DASH_HUB?.loadNationalPanels) {
+      const snap = await IMIS_DASH_HUB.loadNationalPanels(params);
+      moeStats = snap.moeStats;
+      enrollment = snap.moeEnrollment;
+      if (!enrollment?.gradeStreamGrid?.length && snap.tscEnrollment?.gradeStreamGrid?.length) {
+        enrollment = snap.tscEnrollment;
+      }
+      bom = snap.bom;
+      tscStats = snap.tscStats;
+      laRatio = snap.laRatio;
+      leave = snap.leave;
+      teachers = snap.teachers;
+      establishment = snap.establishment;
+      attGrid = snap.attGrid;
+      discipline = snap.discipline;
+      assets = snap.assets;
+      finance = snap.finance;
+    } else {
+      const settled = await Promise.allSettled([
+        IMIS_DATA.getMoEStats(params),
+        IMIS_DATA.getMoEEnrollmentByLevel(params),
+        IMIS_DATA.getMoEBomCompliance(params),
+        IMIS_DATA.getTSCStats(params),
+        IMIS_DATA.getTSCLaRatio(params),
+        IMIS_DATA.getTSCLeave(params),
+        IMIS_DATA.getTSCTeachers(params),
+        IMIS_DATA.getTSCEstablishment(params),
+        IMIS_DATA.getMoEAttendanceGrid(params),
+        IMIS_DATA.getMoEDiscipline(params),
+        IMIS_DATA.getMoEAssets(params),
+        IMIS_DATA.getMoEFinanceRecords(params)
+      ]);
+      const val = (i) => (settled[i]?.status === 'fulfilled' ? settled[i].value : null);
+      moeStats = val(0);
+      enrollment = val(1);
+      bom = val(2);
+      tscStats = val(3);
+      laRatio = val(4);
+      leave = val(5);
+      teachers = val(6);
+      establishment = val(7);
+      attGrid = val(8);
+      discipline = val(9);
+      assets = val(10);
+      finance = val(11);
+    }
+
+    if (moeStats) {
+      const total = IMIS_DATA.safe(moeStats.totalLearners ?? moeStats.learners?.total, 0);
+      const male = IMIS_DATA.safe(moeStats.male ?? moeStats.learners?.boys, 0);
+      const female = IMIS_DATA.safe(moeStats.female ?? moeStats.learners?.girls, 0);
+      V.setKPI('inst-moe-total-learners', total.toLocaleString(), `♂ ${male.toLocaleString()} · ♀ ${female.toLocaleString()}`);
+      V.setKPI('inst-moe-disability', IMIS_DATA.safe(moeStats.learnersWithDisabilities, 0).toLocaleString(),
+        `♂ ${IMIS_DATA.safe(moeStats.disabilityMale, 0).toLocaleString()} · ♀ ${IMIS_DATA.safe(moeStats.disabilityFemale, 0).toLocaleString()}`);
+      V.setKPI('inst-moe-male', male.toLocaleString());
+      V.setKPI('inst-moe-female', female.toLocaleString());
+      V.setKPI('inst-moe-enroll-term', IMIS_DATA.safe(moeStats.enrollmentThisTerm, 0).toLocaleString(),
+        `Year joined ${String(moeStats.enrollmentThisTermYear || '').slice(0, 4) || '—'}`);
+      V.setKPI('inst-moe-enroll-yoy', IMIS_DATA.safe(moeStats.enrollmentCurrentYear ?? total, 0).toLocaleString(),
+        `Last year: ${IMIS_DATA.safe(moeStats.enrollmentLastYear, total).toLocaleString()}`);
+      V.setKPI('inst-moe-enroll-trend', moeStats.enrollmentTrendLabel || 'Constant');
+      V.setKPI('inst-moe-gpi', moeStats.genderParityIndex != null ? Number(moeStats.genderParityIndex).toFixed(2) : '—');
+      V.setKPI('inst-moe-att', moeStats.registerUpdatedToday ? `${IMIS_DATA.safe(moeStats.attendanceRate, 0).toFixed(1)}%` : '—');
+      V.setKPI('inst-moe-absent', IMIS_DATA.safe(moeStats.chronicAbsenteeism, 0).toLocaleString());
+      const tAtt = moeStats.teacherAttendanceToday || {};
+      V.setKPI('inst-teacher-present', IMIS_DATA.safe(tAtt.present, 0).toLocaleString());
+      V.setKPI('inst-teacher-awop', IMIS_DATA.safe(tAtt.absentWithoutPermission, 0).toLocaleString(),
+        `AWP ${IMIS_DATA.safe(tAtt.absentWithPermission, 0)} · Duty ${IMIS_DATA.safe(tAtt.onOfficialDuty, 0)}`);
+      V.setKPI('inst-moe-institutions', IMIS_DATA.safe(moeStats.institutions?.total ?? moeStats.institutions, 1).toLocaleString());
+      V.setKPI('inst-moe-not-reporting', IMIS_DATA.safe(moeStats.institutionsNotReporting, 0).toLocaleString());
+      V.setKPI('inst-moe-dropout', IMIS_DATA.safe(moeStats.dropoutRatePct, 0).toFixed(1) + '%');
+    }
+
+    if (tscStats) {
+      V.setKPI('kpi-total-teachers', IMIS_DATA.safe(tscStats.totalTeachers, 0).toLocaleString());
+      V.setKPI('inst-tsc-male', IMIS_DATA.safe(tscStats.male, 0).toLocaleString());
+      V.setKPI('inst-tsc-female', IMIS_DATA.safe(tscStats.female, 0).toLocaleString());
+      V.setKPI('inst-tsc-on-leave', IMIS_DATA.safe(tscStats.onLeave, 0).toLocaleString());
+      V.setKPI('inst-tsc-tlr', String(IMIS_DATA.safe(tscStats.teacherLearnerRatio, '—')));
+      V.setKPI('inst-tsc-missing-tsc', IMIS_DATA.safe(tscStats.missingTsc, 0).toLocaleString());
+      V.setKPI('inst-tsc-vacancies', IMIS_DATA.safe(tscStats.vacanciesOpen, 0).toLocaleString());
+    }
+
+    const financeEl = document.getElementById('inst-capitation-finance-rows');
+    if (financeEl) {
+      const filters = { institution_id: instId, academic_year: finance?.academic_year_label || cal.academic_year, term_name: finance?.term_name || cal.term_name };
+      financeEl.innerHTML = window.IMIS_NATIONAL_PANELS?.renderFinanceRecords(finance, filters, { prefix: 'inst' })
+        || '<div class="imis-loading">Finance data unavailable</div>';
+      window.IMIS_NATIONAL_PANELS?.bindFinanceEnter?.(financeEl);
+    }
+    const lrMount = document.getElementById('inst-learners-register-mount');
+    if (lrMount) {
+      lrMount.innerHTML = window.IMIS_NATIONAL_PANELS?.renderLearnersMasterRegister({ prefix: 'inst' }, { institution_id: instId, academic_year: cal.academic_year, term_name: cal.term_name }) || '';
+      window.IMIS_NATIONAL_PANELS?.bindLearnersRegister?.(lrMount);
+    }
+    const gridEl = document.getElementById('inst-grade-stream-grid');
+    if (gridEl) {
+      let gridRows = Array.isArray(enrollment?.gradeStreamGrid) ? enrollment.gradeStreamGrid : [];
+      if (!gridRows.length && instId) {
+        const tscEnroll = await IMIS_DATA.getTSCEnrollment({ institution_id: instId, _: Date.now() }).catch(() => null);
+        if (tscEnroll?.gradeStreamGrid?.length) {
+          gridRows = tscEnroll.gradeStreamGrid;
+          enrollment = tscEnroll;
+        }
+      }
+      if (gridRows.length && window.TSC_DASHBOARD?.renderGradeStreamGrid) {
+        gridEl.innerHTML = TSC_DASHBOARD.renderGradeStreamGrid(gridRows);
+      } else if (moeStats?.totalLearners > 0) {
+        gridEl.innerHTML = `<div class="imis-loading" style="color:#ffbb45;">Enrollment breakdown unavailable — ${Number(moeStats.totalLearners).toLocaleString()} learners registered. Check grade/stream in Admission Register.</div>`;
+      } else {
+        gridEl.innerHTML = '<div class="imis-loading">No enrollment data — register learners in Admission Register</div>';
+      }
+    }
+    const bomEl = document.getElementById('inst-bom-grid');
+    if (bomEl) {
+      bomEl.innerHTML = window.IMIS_NATIONAL_PANELS?.renderBomPaMembers(bom, { prefix: 'inst' })
+        || '<div class="imis-loading">No BoM / PA data</div>';
+      window.IMIS_NATIONAL_PANELS?.bindBomPa?.(bomEl, { prefix: 'inst', params: { institution_id: instId } });
+    }
+    const laEl = document.getElementById('inst-la-ratio-grid');
+    if (laEl && window.IMIS_DASH_SHARED?.renderLaRatioGrid) {
+      laEl.innerHTML = IMIS_DASH_SHARED.renderLaRatioGrid(laRatio, { prefix: 'inst' });
+      IMIS_DASH_SHARED.bindPanelExports?.(laEl, { prefix: 'inst', kind: 'la-ratio', params: { institution_id: instId } });
+    }
+    const estEl = document.getElementById('inst-establishment-rows');
+    if (estEl && window.IMIS_DASH_SHARED?.renderEstablishmentRows) {
+      estEl.innerHTML = IMIS_DASH_SHARED.renderEstablishmentRows(establishment, V, { prefix: 'inst' });
+      IMIS_DASH_SHARED.bindPanelExports?.(estEl, { prefix: 'inst', kind: 'establishment', params: { institution_id: instId } });
+    }
+    const attToolbar = document.getElementById('inst-att-toolbar');
+    if (attToolbar) {
+      attToolbar.innerHTML = window.IMIS_NATIONAL_PANELS?.renderDailyRegisterToolbar?.('inst', attGrid) || '';
+      window.IMIS_NATIONAL_PANELS?.bindDailyRegister?.(attToolbar, { prefix: 'inst', params: { institution_id: instId } });
+    }
+    const attEl = document.getElementById('inst-att-grid');
+    if (attEl && window.MOE_DASHBOARD?.renderAttendanceGrid) {
+      attEl.innerHTML = MOE_DASHBOARD.renderAttendanceGrid(attGrid);
+      const srcEl = document.getElementById('inst-att-source');
+      if (srcEl && attGrid?.source) {
+        srcEl.innerHTML = `<span class="moe-source-note">Feed: <strong>${attGrid.source}</strong></span>`;
+      }
+    }
+    const discEl = document.getElementById('inst-discipline-rows');
+    if (discEl) {
+      discEl.innerHTML = window.IMIS_NATIONAL_PANELS?.renderDisciplineOffences(discipline, { institution_id: instId }, { prefix: 'inst' })
+        || '<div class="imis-loading">Discipline data unavailable</div>';
+      window.IMIS_NATIONAL_PANELS?.bindDiscipline?.(discEl, { prefix: 'inst', params: { institution_id: instId } });
+    }
+    const assetsEl = document.getElementById('inst-assets-rows');
+    if (assetsEl) {
+      assetsEl.innerHTML = window.IMIS_NATIONAL_PANELS?.renderInstitutionAssets(assets, {
+        institutionId: instId,
+        prefix: 'inst',
+        showUpload: window.IMIS_NATIONAL_PANELS?.canUploadInstitutionAssets?.()
+      }) || '<div class="imis-loading">Assets unavailable</div>';
+      window.IMIS_NATIONAL_PANELS?.bindAssetRowActions?.(assetsEl);
+      window.IMIS_NATIONAL_PANELS?.bindStrategicUpload?.(assetsEl, {
+        institutionId: instId,
+        onUploaded: () => this.loadMoEPanels()
+      });
+    }
+    const leaveEl = document.getElementById('inst-leave-rows');
+    if (leaveEl && window.IMIS_DASH_SHARED?.renderLeaveRegister) {
+      leaveEl.innerHTML = IMIS_DASH_SHARED.renderLeaveRegister(leave, V, { prefix: 'inst' });
+      IMIS_DASH_SHARED.bindPanelExports?.(leaveEl, { prefix: 'inst', kind: 'leave', params: { institution_id: instId } });
+    }
+    const sel = document.getElementById('inst-teacher-select');
+    if (sel && teachers?.teachers && window.IMIS_DASH_SHARED?.populateTeacherSelect) {
+      IMIS_DASH_SHARED.populateTeacherSelect(teachers.teachers, {
+        selectId: 'inst-teacher-select',
+        noteId: 'inst-teacher-select-note',
+        selectedId: TSC_DASHBOARD?.selectedTeacherId,
+        institutionScoped: true
+      });
+      if (!sel._instBound) {
+        sel._instBound = true;
+        sel.addEventListener('change', () => {
+          const tid = Number(sel.value || 0) || null;
+          if (window.TSC_DASHBOARD) TSC_DASHBOARD.selectedTeacherId = tid;
+          void this.loadInstTeacherDetail(tid);
+        });
+      }
+    }
+
+    const [bomSummary, financeRaw, performance] = await Promise.all([
+      IMIS_DATA.getBomSummary().catch(() => null),
+      IMIS_DATA.getFinanceSummary().catch(() => null),
+      IMIS_DATA.getExamPerformance().catch(() => null)
+    ]);
+    this.paintBomGovernance(bomSummary, financeRaw, performance, V);
+  },
+
+  _fmtKes(v) {
+    return 'KES ' + Number(v || 0).toLocaleString('en-KE', { minimumFractionDigits: 0 });
+  },
+
+  paintBomGovernance(bom, financeRaw, performance, V) {
+    const finance = financeRaw ? {
+      feeExpected: IMIS_DATA.safe(financeRaw.expectedYear ?? financeRaw.feeExpected, 0),
+      feeCollected: IMIS_DATA.safe(financeRaw.collectedYear ?? financeRaw.feeCollected, 0),
+      feeOutstanding: IMIS_DATA.safe(financeRaw.outstanding ?? financeRaw.feeOutstanding, 0),
+      collectionPct: IMIS_DATA.safe(financeRaw.collectionRatePct ?? financeRaw.collectionPct, 0),
+      defaulterCount: IMIS_DATA.safe(financeRaw.defaulters ?? financeRaw.defaulterCount, 0)
+    } : null;
+
+    if (bom) {
+      V.setKPI('inst-bom-enrollment', IMIS_DATA.safe(bom.enrollment, 0).toLocaleString());
+      V.setKPI('inst-bom-fee-pct', IMIS_DATA.safe(bom.feeCollectionPct, 0).toFixed(1) + '%');
+      V.setKPI('inst-bom-collected', this._fmtKes(bom.collectedYear));
+      V.setKPI('inst-bom-expected', this._fmtKes(bom.expectedYear));
+      V.setKPI('inst-bom-level', bom.level || '—');
+    }
+    if (performance) {
+      const mean = IMIS_DATA.safe(performance.schoolMean ?? performance.examMean ?? performance.academicMean, 0);
+      V.setKPI('inst-bom-mean', mean ? mean.toFixed(1) + '%' : '—');
+      const subjects = performance.bySubject || performance.byGrade || [];
+      if (subjects.length && window.IMIS_CHARTS?.drawGradePerformance) {
+        IMIS_CHARTS.drawGradePerformance('chart-inst-bom-perf', subjects.map((s) => s.label || s.grade || '—'),
+          subjects.map((s) => IMIS_DATA.safe(s.value ?? s.mean, 0)), '#74b9ff');
+        const perfEl = document.getElementById('inst-bom-perf-rows');
+        if (perfEl) {
+          perfEl.innerHTML = subjects.slice(0, 6).map((s) =>
+            V.statRow(s.label || s.grade || '—', `${IMIS_DATA.safe(s.value ?? s.mean, 0).toFixed(1)}%`, '#ffffff')
+          ).join('');
+        }
+      }
+    }
+    if (finance) {
+      V.setKPI('inst-bom-outstanding', this._fmtKes(finance.feeOutstanding));
+      if (!bom) {
+        V.setKPI('inst-bom-fee-pct', finance.collectionPct.toFixed(1) + '%');
+        V.setKPI('inst-bom-collected', this._fmtKes(finance.feeCollected));
+        V.setKPI('inst-bom-expected', this._fmtKes(finance.feeExpected));
+      }
+      const finEl = document.getElementById('inst-bom-finance-rows');
+      if (finEl) {
+        finEl.innerHTML = `
+          ${V.statRow('Expected (Year)', this._fmtKes(finance.feeExpected), '#ffffff')}
+          ${V.statRow('Collected (Year)', `${this._fmtKes(finance.feeCollected)} (${finance.collectionPct.toFixed(1)}%)`, '#6ee89a')}
+          ${V.statRow('Outstanding', this._fmtKes(finance.feeOutstanding), '#ff7070')}
+          ${V.statRow('Defaulters', finance.defaulterCount, '#ffbb45')}`;
+      }
+      if (window.IMIS_CHARTS?.drawFeeDonut) {
+        IMIS_CHARTS.drawFeeDonut('chart-inst-bom-fees', finance.feeCollected, finance.feeOutstanding);
+      }
+    }
+  },
+
+  async refreshInstLaRatio() {
+    const instId = IMIS_DATA.getDashboardInstitutionId?.() || null;
+    if (!instId) return;
+    let laRatio;
+    if (window.IMIS_DASH_HUB?.loadNationalPanels) {
+      const snap = await IMIS_DASH_HUB.loadNationalPanels({ institution_id: instId, _: Date.now() });
+      laRatio = snap?.laRatio;
+    } else {
+      laRatio = await IMIS_DATA.getTSCLaRatio({ institution_id: instId, _: Date.now() });
+    }
+    const laEl = document.getElementById('inst-la-ratio-grid');
+    if (laEl && window.TSC_DASHBOARD?.renderLaRatioGrid) {
+      laEl.innerHTML = TSC_DASHBOARD.renderLaRatioGrid(laRatio);
+    }
+  },
+
+  async loadInstTeacherDetail(teacherId) {
+    const V = IMIS_V2;
+    const ttEl = document.getElementById('inst-teacher-timetable');
+    const pdEl = document.getElementById('inst-teacher-pd');
+    if (!teacherId) {
+      if (ttEl) ttEl.innerHTML = '<div class="imis-loading">Select a teacher</div>';
+      if (pdEl) pdEl.innerHTML = '<div class="imis-loading">Select a teacher</div>';
+      return;
+    }
+    const detail = await IMIS_DATA.getTSCTeacherDetail(teacherId);
+    if (!detail?.teacher) {
+      if (ttEl) ttEl.innerHTML = '<div class="imis-loading">Teacher not found</div>';
+      return;
+    }
+    if (ttEl) {
+      const slots = detail.timetable || [];
+      ttEl.innerHTML = slots.length
+        ? slots.map((s) => V.statRow(`${s.day} P${s.period}`, `${s.la || '—'} · ${s.grade || ''} ${s.stream || ''}`.trim(), '#5de8d8')).join('')
+        : '<div class="imis-loading">No timetable slots registered</div>';
+    }
+    if (pdEl) {
+      const docs = detail.professionalDocs || [];
+      const esc = (t) => String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
+      pdEl.innerHTML = docs.length
+        ? docs.map((d) => {
+          const status = d.status === 'uploaded' || d.downloadUrl ? 'Uploaded' : (d.status || 'Pending');
+          return `<div class="imis-stat-row"><span class="stat-label">${esc(d.title || d.type)}</span><span class="stat-value" style="color:#d4a8ff;">${esc(status)}</span></div>`;
+        }).join('')
+        : '<div class="imis-loading">No professional documents uploaded</div>';
+    }
+    const trend = detail.attendanceTrend || [];
+    if (trend.length && window.IMIS_CHARTS?.drawAttendanceTrend) {
+      V.scheduleCharts(() => IMIS_CHARTS.drawAttendanceTrend(
+        'chart-inst-teacher-att',
+        trend.map((r) => r.day),
+        trend.map((r) => r.pct)
+      ));
+    }
   },
 
   async loadAll(opts = {}) {
@@ -866,7 +1265,7 @@ const INSTITUTION_DASHBOARD = {
       setText('kpi-fees-pct', `${pct}% of expected`);
       setText('kpi-fees-outstanding', fmt(finance.feeOutstanding));
       setText('kpi-defaulters', `${IMIS_DATA.safe(finance.defaulterCount,0)} learners`);
-      setHtml('inst-finance-rows', `
+      setHtml('inst-fee-summary-rows', `
         <div class="imis-stat-row"><span class="stat-label">Fee Structure</span><span class="stat-value" style="color:#fff;">${fmt(finance.feeExpected / (learners?.total||1))} / learner</span></div>
         <div class="imis-stat-row"><span class="stat-label">Collected</span><span class="stat-value" style="color:var(--imis-green);">${fmt(finance.feeCollected)} (${pct}%)</span></div>
         <div class="imis-stat-row"><span class="stat-label">Defaulters</span><span class="stat-value" style="color:var(--imis-red);">${IMIS_DATA.safe(finance.defaulterCount,0)} learners</span></div>
@@ -1105,6 +1504,11 @@ const INSTITUTION_DASHBOARD = {
         const msg = IMIS_DATA.formatMarksEntryAlert?.(examStatus.entryWindow);
         if (msg) parts.push(msg);
       }
+      if (examStatus?.marksEntryProgress?.pct > 0 && examStatus?.activeBatch?.batchNumber) {
+        parts.push(`Marks entry ${Math.round(examStatus.marksEntryProgress.pct * 10) / 10}% — ${examStatus.activeBatch.batchNumber}`);
+      } else if (examStatus?.marksEntryProgress?.entered > 0 && examStatus?.activeBatch?.batchNumber) {
+        parts.push(`${examStatus.marksEntryProgress.entered} learners with marks — ${examStatus.activeBatch.batchNumber}`);
+      }
       if (staffStats?.onLeaveToday > 0)
         parts.push(`${staffStats.onLeaveToday} staff on leave today`);
       if (alertTextEl) {
@@ -1221,18 +1625,7 @@ const INSTITUTION_DASHBOARD = {
     if (IMIS_DATA.isSsdUser?.() && IMIS_DATA.isDemoMode?.()) {
       IMIS_DATA.showDemoBanner?.(this.panel);
     }
-    if (window.IMIS_V2_CATALOG) {
-      IMIS_V2_CATALOG.hydrate('institution', {
-        'inst-x-parents': null,
-        'inst-x-streams': null,
-        'inst-x-la': null,
-        'inst-x-moderation': examStatus?.moderationLabel || null,
-        'inst-x-mean': performance ? `${IMIS_DATA.safe(performance.schoolMean, 0).toFixed(1)}%` : null,
-        'inst-x-fee-today': null,
-        'inst-x-fee-month': null,
-        'inst-x-collection-rate': finance?.feeExpected ? `${Math.round((finance.feeCollected / finance.feeExpected) * 100)}%` : null
-      });
-    }
+    void this.loadMoEPanels();
     const endpointFailures = [];
     if (settled[5]?.status === 'rejected') endpointFailures.push('/api/dashboard/exam/performance');
     if (IMIS_DATA.isEndpointCircuitOpen?.('/api/dashboard/exam/performance')
