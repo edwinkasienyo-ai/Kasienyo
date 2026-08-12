@@ -32,10 +32,13 @@ docker compose -f docker-compose.prod.yml up -d --no-deps --force-recreate app
 sleep 6
 
 if [[ -f package.json ]]; then
-  log "Ensure npm deps (geoip-lite etc.)"
-  docker compose -f docker-compose.prod.yml run --rm --no-deps -u root app sh -c \
-    "npm ci --omit=dev --no-audit --no-fund 2>/dev/null || npm install --omit=dev --no-audit --no-fund; chown -R imis:imis /app/node_modules" \
-    || log "WARN npm install skipped — rebuild image if MODULE_NOT_FOUND"
+  log "Copy package.json + npm ci inside running container"
+  docker cp package.json "${CONTAINER}:/app/package.json"
+  [[ -f package-lock.json ]] && docker cp package-lock.json "${CONTAINER}:/app/package-lock.json"
+  docker exec -u root "$CONTAINER" sh -c \
+    "npm ci --omit=dev --no-audit --no-fund 2>/dev/null || npm install --omit=dev --no-audit --no-fund" \
+    || log "WARN npm install in container failed"
+  docker exec -u root "$CONTAINER" chown -R imis:imis /app/node_modules 2>/dev/null || true
 fi
 
 for dir in src routes jobs modules config services sql; do
