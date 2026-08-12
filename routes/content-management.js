@@ -3,6 +3,9 @@
 const path = require("path");
 const fs = require("fs");
 const multer = require("multer");
+const { validateUploadedFiles } = require("../src/middleware/validateUploadedFiles");
+const { DOCUMENT_MIME } = require("../src/services/uploadValidationService");
+const { registerUploadRecord } = require("../src/services/uploadRegistryService");
 
 function cleanValue(v) {
   return v == null ? "" : String(v).trim();
@@ -86,6 +89,11 @@ function mountContentManagementRoutes(app, deps) {
         return next();
       });
     },
+    validateUploadedFiles({
+      allowedMime: DOCUMENT_MIME,
+      undetectedMime: "text/plain",
+      maxBytes: Number(process.env.CMS_UPLOAD_MAX_BYTES || 10 * 1024 * 1024)
+    }),
     asyncHandler(async (req, res) => {
       const institutionId = Number(req.user?.institution_id || 0);
       const grade = cleanValue(req.body?.grade);

@@ -10,15 +10,36 @@ const IMIS_NATIONAL_FILTERS = (() => {
   const ACADEMIC_YEAR_START = 2017;
   const ACADEMIC_YEAR_END = 2069;
   const TERM_OPTIONS = ['Term One', 'Term Two', 'Term Three'];
+  /** Dashboard operational data exists from 2026/2027 onward only. */
+  const DASHBOARD_DATA_MIN_START_YEAR = 2026;
+
+  const academicYearStartYear = (label = '') => {
+    const m = String(label || '').trim().match(/^(\d{4})/);
+    return m ? Number(m[1]) : null;
+  };
+
+  const academicYearHasDashboardData = (academicYear = '') => {
+    const start = academicYearStartYear(academicYear);
+    if (!start) return true;
+    return start >= DASHBOARD_DATA_MIN_START_YEAR;
+  };
+
+  const emptyYearMessage = (academicYear, termName, institutionName = '') =>
+    `No data available for ${academicYear || 'selected year'}${termName ? `, ${termName}` : ''}${institutionName ? `, ${institutionName}` : ''}. Records in this system begin from 2026/2027.`;
 
   const getDefaultAcademicYear = () => {
     const ctx = window.IMIS_EXAM_ACADEMIC_CONTEXT_MODULE?.getContext?.()
       || window.IMIS_EXAM_ACADEMIC_CONTEXT
       || window.portalContext || {};
     const fromCtx = String(ctx.academic_year || ctx.academicYear || '').trim();
-    if (fromCtx.includes('/')) return fromCtx;
-    const y = new Date().getFullYear();
-    return `${y}/${y + 1}`;
+    if (fromCtx.includes('/') && academicYearHasDashboardData(fromCtx)) return fromCtx;
+    return `${DASHBOARD_DATA_MIN_START_YEAR}/${DASHBOARD_DATA_MIN_START_YEAR + 1}`;
+  };
+
+  const sanitizeAcademicYear = (year = '') => {
+    const label = String(year || '').trim();
+    if (label && academicYearHasDashboardData(label)) return label;
+    return `${DASHBOARD_DATA_MIN_START_YEAR}/${DASHBOARD_DATA_MIN_START_YEAR + 1}`;
   };
 
   const normalizeTermLabel = (term) => {
@@ -50,12 +71,13 @@ const IMIS_NATIONAL_FILTERS = (() => {
   };
 
   const buildAcademicYearOptions = (selected = '') => {
+    const safeSelected = sanitizeAcademicYear(selected);
     const years = [];
-    for (let start = ACADEMIC_YEAR_START; start <= ACADEMIC_YEAR_END; start += 1) {
+    for (let start = Math.max(ACADEMIC_YEAR_START, DASHBOARD_DATA_MIN_START_YEAR); start <= ACADEMIC_YEAR_END; start += 1) {
       years.push(`${start}/${start + 1}`);
     }
     return years.map((y) => {
-      const sel = y === selected ? ' selected' : '';
+      const sel = y === safeSelected ? ' selected' : '';
       return `<option value="${y}"${sel}>${y}</option>`;
     }).join('');
   };
@@ -70,10 +92,15 @@ const IMIS_NATIONAL_FILTERS = (() => {
   const getFilters = (moduleKey) => {
     const p = PREFIX[moduleKey] || PREFIX.moe;
     const instId = Number(sessionStorage.getItem(`${p}_institution_id`) || 0);
+    const storedYear = sessionStorage.getItem(`${p}_academic_year`) || '';
+    const academicYear = sanitizeAcademicYear(storedYear || getDefaultAcademicYear());
+    if (storedYear && storedYear !== academicYear) {
+      sessionStorage.setItem(`${p}_academic_year`, academicYear);
+    }
     return {
       institution_id: instId > 0 ? instId : '',
       institution_name: sessionStorage.getItem(`${p}_institution_name`) || '',
-      academic_year: sessionStorage.getItem(`${p}_academic_year`) || getDefaultAcademicYear(),
+      academic_year: academicYear,
       term_name: sessionStorage.getItem(`${p}_term_name`) || getDefaultTerm()
     };
   };
@@ -92,7 +119,9 @@ const IMIS_NATIONAL_FILTERS = (() => {
         sessionStorage.removeItem(`${p}_institution_name`);
       }
     }
-    if (partial.academic_year) sessionStorage.setItem(`${p}_academic_year`, partial.academic_year);
+    if (partial.academic_year) {
+      sessionStorage.setItem(`${p}_academic_year`, sanitizeAcademicYear(partial.academic_year));
+    }
     if (partial.term_name) sessionStorage.setItem(`${p}_term_name`, partial.term_name);
   };
 
@@ -208,8 +237,20 @@ const IMIS_NATIONAL_FILTERS = (() => {
     if (termEl) termEl.textContent = f.term_name || '—';
   };
 
+  const reloadAllDashboardPanels = () => {
+    window.IMIS_DASH_HUB?.invalidate?.();
+    if (window.MOE_DASHBOARD?.loadPanels) void MOE_DASHBOARD.loadPanels();
+    if (window.TSC_DASHBOARD?.loadPanels) void TSC_DASHBOARD.loadPanels();
+    if (window.INSTITUTION_DASHBOARD?.loadMoEPanels) void INSTITUTION_DASHBOARD.loadMoEPanels();
+  };
+
   return {
     TERM_OPTIONS,
+    DASHBOARD_DATA_MIN_START_YEAR,
+    academicYearStartYear,
+    academicYearHasDashboardData,
+    emptyYearMessage,
+    reloadAllDashboardPanels,
     getFilters,
     setFilters,
     apiParams,
@@ -221,6 +262,7 @@ const IMIS_NATIONAL_FILTERS = (() => {
     getDefaultAcademicYear,
     getDefaultTerm,
     normalizeTermLabel,
+    sanitizeAcademicYear,
     syncFromCalendarContext
   };
 })();
@@ -229,8 +271,10 @@ if (typeof window !== 'undefined') {
   IMIS_NATIONAL_FILTERS.syncFromCalendarContext?.();
   window.IMIS_EXAM_EVENT_BUS?.subscribe?.('EXAM_CONTEXT_CHANGED', () => {
     IMIS_NATIONAL_FILTERS.syncFromCalendarContext?.();
+    IMIS_NATIONAL_FILTERS.reloadAllDashboardPanels?.();
   });
   window.addEventListener('imis-calendar-saved', () => {
     IMIS_NATIONAL_FILTERS.syncFromCalendarContext?.();
+    IMIS_NATIONAL_FILTERS.reloadAllDashboardPanels?.();
   });
 }

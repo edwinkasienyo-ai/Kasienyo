@@ -38,6 +38,8 @@ const {
 } = require("../src/services/resourcePdfProtectService");
 const paymentSvc = require("../src/services/resourceStorePaymentService");
 const storeSession = require("../src/services/resourceStoreSessionService");
+const { validateUploadedFiles } = require("../src/middleware/validateUploadedFiles");
+const { DOCUMENT_MIME } = require("../src/services/uploadValidationService");
 const { logResourceLibraryAccess } = require("../src/services/resourceStoreAccessLogService");
 
 const REV = "rev009-paid-only-ssd-gate";
@@ -827,6 +829,7 @@ router.post(
   "/api/resource-library/upload",
   auth,
   upload.single("file"),
+  validateUploadedFiles({ allowedMime: DOCUMENT_MIME, maxBytes: MAX_UPLOAD_BYTES }),
   asyncHandler(async (req, res) => {
     await ensurePublicResourceTable();
     if (!req.file) return res.status(400).json({ error: "File is required." });
@@ -875,6 +878,7 @@ router.post(
   "/api/resource-library/ssd-publish",
   auth,
   upload.single("file"),
+  validateUploadedFiles({ allowedMime: DOCUMENT_MIME, maxBytes: MAX_UPLOAD_BYTES }),
   asyncHandler(async (req, res) => {
     await ensureStoreSchema();
     if (!isSuperSystemDeveloper(req.user)) {

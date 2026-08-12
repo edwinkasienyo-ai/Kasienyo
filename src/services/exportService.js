@@ -140,6 +140,24 @@ function formatPrintTimestamp(date = new Date()) {
   return formatEatPrintTimestamp(date);
 }
 
+function resolveMeritLogoPath(headerMeta = {}) {
+  const primary = headerMeta?.letterhead_file_path
+    ? resolveLetterheadAbsolutePath(headerMeta.letterhead_file_path, headerMeta.institution_id || 0, false)
+    : null;
+  if (primary) return primary;
+  const code = String(headerMeta.institution_code || "").trim();
+  const name = String(headerMeta.institution_name || "").toLowerCase();
+  if (code === "042/CS/001" || /joel\s*omino/.test(name)) {
+    const joel = path.join(process.cwd(), "public", "images", "joel-omino-logo.png");
+    if (fs.existsSync(joel)) return joel;
+  }
+  if (code === "043/CS/001" || /wanyama/.test(name)) {
+    const wan = path.join(process.cwd(), "public", "images", "wanyama-school-logo.png");
+    if (fs.existsSync(wan)) return wan;
+  }
+  return null;
+}
+
 /** Subtle microprint — degrades on photocopy; does not rotate or cover table content. */
 function drawPhotocopySecurityLayer(doc) {
   try {
@@ -166,28 +184,109 @@ function drawPhotocopySecurityLayer(doc) {
   }
 }
 
-const ADMISSION_REGISTER_FOOTER_RESERVE = 24;
+const ADMISSION_REGISTER_FOOTER_RESERVE = 58;
 
-function drawPrintAuditFooter(doc, printMeta = {}, startX, pageWidth) {
-  const printedBy = String(printMeta.printed_by || printMeta.printedBy || "System User").trim();
+function drawPrintTimestampFooter(doc, printMeta = {}, startX, pageWidth) {
   const printedAt = String(printMeta.printed_at || printMeta.printedAt || formatPrintTimestamp()).trim();
-  const footerY = doc.page.height - doc.page.margins.bottom - 16;
+  const footerY = doc.page.height - doc.page.margins.bottom - 14;
   const savedX = doc.x;
   const savedY = doc.y;
   doc.font("Courier").fontSize(7).fillColor("#334155");
-  doc.text(`Printed by: ${printedBy} | ${printedAt}`, startX, footerY, {
-    width: pageWidth,
-    align: "right",
-    lineBreak: false
-  });
+  doc.text(`Printed: ${printedAt}`, startX, footerY - 8, { width: pageWidth, align: "right", lineBreak: false });
   doc.font("Courier").fontSize(6).fillColor("#64748b");
-  doc.text("Official IMIS document — reproduction indicates COPY", startX, footerY + 9, {
+  doc.text("Official IMIS document — reproduction indicates COPY", startX, footerY, {
     width: pageWidth,
     align: "right",
     lineBreak: false
   });
   doc.x = savedX;
   doc.y = savedY;
+}
+
+/** Legacy audit footer — signature lines use printed-by (avoid when signatoryFooter is set). */
+function drawPrintAuditFooter(doc, printMeta = {}, startX, pageWidth, options = {}) {
+  if (options.timestampOnly) {
+    drawPrintTimestampFooter(doc, printMeta, startX, pageWidth);
+    return;
+  }
+  const printedBy = String(printMeta.printed_by || printMeta.printedBy || "System User").trim();
+  const printedTitle = String(printMeta.printed_by_title || printMeta.printedByTitle || "").trim();
+  const printedRole = String(printMeta.printed_by_role || printMeta.printedByRole || "").trim();
+  const printedAt = String(printMeta.printed_at || printMeta.printedAt || formatPrintTimestamp()).trim();
+  const footerY = doc.page.height - doc.page.margins.bottom - 52;
+  const savedX = doc.x;
+  const savedY = doc.y;
+  doc.font("Helvetica-Bold").fontSize(8).fillColor("#0f172a");
+  doc.text("___________________________", startX, footerY, { width: pageWidth * 0.42, lineBreak: false });
+  doc.text("___________________________", startX + pageWidth * 0.55, footerY, { width: pageWidth * 0.42, lineBreak: false, align: "right" });
+  doc.font("Helvetica").fontSize(8).fillColor("#334155");
+  doc.text(printedBy, startX, footerY + 12, { width: pageWidth * 0.42 });
+  doc.text("Institution Stamp", startX + pageWidth * 0.55, footerY + 12, { width: pageWidth * 0.42, align: "right" });
+  const subtitle = [printedTitle, printedRole].filter(Boolean).join(" · ");
+  if (subtitle) {
+    doc.font("Helvetica").fontSize(7).fillColor("#64748b");
+    doc.text(subtitle, startX, footerY + 24, { width: pageWidth * 0.55 });
+  }
+  doc.font("Courier").fontSize(7).fillColor("#334155");
+  doc.text(`Printed: ${printedAt}`, startX, footerY + 36, { width: pageWidth, align: "right", lineBreak: false });
+  doc.font("Courier").fontSize(6).fillColor("#64748b");
+  doc.text("Official IMIS document — reproduction indicates COPY", startX, footerY + 44, {
+    width: pageWidth,
+    align: "right",
+    lineBreak: false
+  });
+  doc.x = savedX;
+  doc.y = savedY;
+}
+
+function drawSignatoryFooter(doc, signatory = {}, startX, pageWidth) {
+  const layout = String(signatory.layout || "hoi-stamp").toLowerCase();
+  const footerY = doc.page.height - doc.page.margins.bottom - 52;
+  const third = pageWidth / 3;
+  const savedX = doc.x;
+  const savedY = doc.y;
+
+  const drawSigBlock = (x, w, name, role, align = "center") => {
+    doc.font("Helvetica").fontSize(9).fillColor("#0f172a");
+    doc.text("___________________________", x, footerY, { width: w, align });
+    doc.font("Helvetica-Bold").fontSize(9).text(String(name || ""), x, footerY + 14, { width: w, align });
+    doc.font("Helvetica").fontSize(8).fillColor("#475569").text(String(role || ""), x, footerY + 26, { width: w, align });
+  };
+
+  const drawStampBlock = (x, w) => {
+    doc.font("Helvetica").fontSize(9).fillColor("#0f172a");
+    doc.text("___________________________", x, footerY, { width: w, align: "center" });
+    doc.font("Helvetica").fontSize(8).fillColor("#475569").text(String(signatory.rightLabel || "Institution Stamp"), x, footerY + 20, { width: w, align: "center" });
+  };
+
+  if (layout === "triple") {
+    drawSigBlock(startX, third - 10, signatory.leftName, signatory.leftRole);
+    drawSigBlock(startX + third + 5, third - 10, signatory.centerName, signatory.centerRole);
+    drawStampBlock(startX + third * 2 + 10, third - 10);
+  } else if (layout === "class-register") {
+    drawSigBlock(startX, third - 8, signatory.leftName, signatory.leftRole);
+    drawSigBlock(startX + third + 4, third - 8, signatory.centerName, signatory.centerRole);
+    drawStampBlock(startX + third * 2 + 8, third - 8);
+  } else if (layout === "center-stamp") {
+    const blockW = pageWidth * 0.42;
+    const centerX = startX + (pageWidth - blockW) / 2 - 24;
+    drawSigBlock(centerX, blockW, signatory.centerName || signatory.leftName, signatory.centerRole || signatory.leftRole);
+    drawStampBlock(startX + pageWidth - third + 6, third - 10);
+  } else {
+    const half = pageWidth / 2 - 8;
+    drawSigBlock(startX, half, signatory.leftName, signatory.leftRole);
+    drawStampBlock(startX + half + 16, half);
+  }
+
+  doc.x = savedX;
+  doc.y = savedY;
+}
+
+function attachPageWatermark(doc, logoPath) {
+  if (!logoPath) return;
+  const paint = () => drawAdmissionRegisterWatermark(doc, logoPath);
+  paint();
+  doc.on("pageAdded", paint);
 }
 
 function embedImageDataUrl(doc, dataUrl, x, y, size) {
@@ -219,101 +318,95 @@ function drawAdmissionRegisterWatermark(doc, logoPath) {
   }
 }
 
-function drawAdmissionRegisterHeader(doc, headerMeta, startX, pageWidth) {
+function drawMeritLetterheadHeader(doc, headerMeta, startX, pageWidth) {
   const topY = doc.page.margins.top;
-  const sideW = 72;
-  const centerX = startX + sideW;
-  const centerW = Math.max(pageWidth - sideW * 2, 200);
-  const qrX = startX + pageWidth - sideW + 6;
+  const headerH = 92;
+  const sideW = 68;
+  const qrSize = 52;
+  const centerX = startX + sideW + 4;
+  const centerW = Math.max(pageWidth - sideW * 2 - 8, 180);
+  const qrX = startX + pageWidth - sideW + 2;
 
-  const logoPath = headerMeta?.letterhead_file_path
-    ? resolveLetterheadAbsolutePath(headerMeta.letterhead_file_path, headerMeta.institution_id || 0, false)
-    : null;
+  doc.save();
+  doc.rect(startX, topY, pageWidth, headerH).fill("#0d1b2e");
+  doc.restore();
 
+  const logoPath = resolveMeritLogoPath(headerMeta);
   if (logoPath) {
     try {
-      const instId = Number(headerMeta?.institution_id || 0);
-      const allowedLogo =
-        !instId ||
-        !String(logoPath).includes("institution-templates") ||
-        String(logoPath).includes(`institution-templates${path.sep}${instId}`) ||
-        String(logoPath).includes(`institution-templates/${instId}`);
-      if (allowedLogo) {
-        doc.image(logoPath, startX, topY, { fit: [sideW - 8, 52], align: "center", valign: "top" });
-      }
-    } catch (_) {
-      /* optional */
-    }
+      doc.save();
+      doc.rect(startX + 2, topY + 8, sideW - 6, sideW - 6).fill("#ffffff");
+      doc.restore();
+      doc.rect(startX + 2, topY + 8, sideW - 6, sideW - 6).lineWidth(1.5).stroke("#ffa500");
+      doc.image(logoPath, startX + 5, topY + 11, { fit: [sideW - 12, sideW - 12], align: "center", valign: "center" });
+    } catch (_) { /* optional logo */ }
   }
 
-  const qrSize = 52;
+  const printDate = formatEatPrintDate(new Date());
+  const printTime = formatEatPrintTime(new Date());
+
   if (headerMeta?.qr_data_url) {
-    embedImageDataUrl(doc, headerMeta.qr_data_url, qrX, topY, qrSize);
-    doc.font("Helvetica-Bold").fontSize(5.5).fillColor("#0f172a");
-    doc.text("Scan to Verify", qrX, topY + qrSize + 2, { width: sideW - 4, align: "center", lineBreak: false });
+    embedImageDataUrl(doc, headerMeta.qr_data_url, qrX, topY + 8, qrSize);
+    doc.font("Helvetica-Bold").fontSize(5).fillColor("#ffa500");
+    doc.text("OFFICIAL VERIFICATION", qrX, topY + qrSize + 10, { width: sideW, align: "center", lineBreak: false });
     if (headerMeta.serial_no) {
-      doc.font("Helvetica").fontSize(5).fillColor("#334155");
-      doc.text(String(headerMeta.serial_no), qrX, topY + qrSize + 10, { width: sideW - 4, align: "center", lineBreak: false });
+      doc.font("Helvetica").fontSize(4.5).fillColor("#aac");
+      doc.text(String(headerMeta.serial_no), qrX, topY + qrSize + 16, { width: sideW, align: "center", lineBreak: false });
     }
+    doc.font("Helvetica").fontSize(4.5).fillColor("#aac");
+    doc.text("Scan to Verify — Original", qrX, topY + qrSize + 22, { width: sideW, align: "center", lineBreak: false });
   }
 
-  let y = topY;
+  let y = topY + 10;
   const instName = String(headerMeta.institution_name || "").trim().toUpperCase();
-  const poBox = String(headerMeta.po_box || "").trim().toUpperCase();
-  const town = String(headerMeta.town || "KISUMU").trim().toUpperCase();
-  const docTitle = String(headerMeta.document_title || "LEARNERS MASTER REGISTER").trim().toUpperCase();
+  const motto = String(headerMeta.institution_motto || headerMeta.motto || "").trim();
+  const docTitle = String(headerMeta.document_title || "INSTITUTION DOCUMENT").trim().toUpperCase();
   const contacts = [
-    poBox,
-    town && !poBox.includes(town) ? town : "",
+    headerMeta.po_box || headerMeta.postal_address || "",
+    headerMeta.town || "",
     headerMeta.phone ? `Tel: ${headerMeta.phone}` : "",
     headerMeta.email ? `Email: ${headerMeta.email}` : "",
     headerMeta.institution_code ? `IMIS: ${headerMeta.institution_code}` : ""
-  ].filter(Boolean).join(" ");
+  ].filter(Boolean).join("  ");
 
   if (instName) {
-    doc.font("Helvetica-Bold").fontSize(13).fillColor("#b45309").text(instName, centerX, y, { width: centerW, align: "center", lineBreak: false });
-    y += 15;
+    doc.font("Helvetica-Bold").fontSize(14).fillColor("#ffa500").text(instName, centerX, y, { width: centerW, align: "center", lineBreak: false });
+    y += 16;
+  }
+  if (motto) {
+    doc.font("Helvetica-Oblique").fontSize(7).fillColor("#aac").text(`"${motto}"`, centerX, y, { width: centerW, align: "center", lineBreak: false });
+    y += 10;
   }
   if (contacts) {
-    doc.font("Helvetica").fontSize(7).fillColor("#334155").text(contacts, centerX, y, { width: centerW, align: "center", lineBreak: false });
-    y += 11;
+    doc.font("Helvetica").fontSize(6.5).fillColor("#ccc").text(contacts, centerX, y, { width: centerW, align: "center", lineBreak: false });
+    y += 10;
   }
+  doc.font("Helvetica").fontSize(6.5).fillColor("#aac");
+  doc.text(`Date: ${printDate}    Time: ${printTime}`, centerX, y, { width: centerW, align: "center", lineBreak: false });
+  y += 10;
   if (docTitle) {
-    doc.font("Helvetica-Bold").fontSize(10).fillColor("#0f172a").text(docTitle, centerX, y, { width: centerW, align: "center", lineBreak: false });
-    y += 14;
+    const titleBoxY = y + 2;
+    const boxX = centerX + centerW * 0.05;
+    const boxW = centerW * 0.9;
+    doc.save();
+    doc.fillColor("#ffa500", 0.12);
+    doc.rect(boxX, titleBoxY, boxW, 16).fill();
+    doc.restore();
+    doc.rect(boxX, titleBoxY, boxW, 16).lineWidth(0.8).stroke("#ffa500");
+    doc.font("Helvetica-Bold").fontSize(9).fillColor("#ffa500").text(docTitle, centerX, titleBoxY + 4, { width: centerW, align: "center", lineBreak: false });
+    y = titleBoxY + 18;
   }
 
-  const metaCellW = 108;
-  const metaH = 13;
-  const metaLabels = ["ACADEMIC YEAR", "TERM", "TOTAL NO."];
-  const metaValues = [
-    String(headerMeta.academic_year || "—"),
-    String(headerMeta.term || "—"),
-    String(headerMeta.total_count ?? 0)
-  ];
-  const metaStartX = centerX + Math.floor((centerW - metaCellW * 3) / 2);
-
-  doc.font("Helvetica-Bold").fontSize(7).fillColor("#0f172a");
-  metaLabels.forEach((label, i) => {
-    const x = metaStartX + metaCellW * i;
-    doc.rect(x, y, metaCellW, metaH).stroke("#64748b");
-    doc.text(label, x, y + 2, { width: metaCellW, align: "center", lineBreak: false });
-  });
-  y += metaH;
-  doc.font("Helvetica").fontSize(7);
-  metaValues.forEach((val, i) => {
-    const x = metaStartX + metaCellW * i;
-    doc.rect(x, y, metaCellW, metaH).stroke("#64748b");
-    doc.text(val, x, y + 2, { width: metaCellW, align: "center", lineBreak: false });
-  });
-  y += metaH + 6;
-
-  const headerBottom = Math.max(y, topY + qrSize + 22);
+  const headerBottom = Math.max(y + 4, topY + headerH);
   doc.save();
-  doc.moveTo(startX, headerBottom).lineTo(startX + pageWidth, headerBottom).lineWidth(1.5).stroke("#f59e0b");
+  doc.moveTo(startX, headerBottom).lineTo(startX + pageWidth, headerBottom).lineWidth(2).stroke("#ffa500");
   doc.restore();
 
-  return { y: headerBottom + 4, logoPath };
+  return { y: headerBottom + 6, logoPath };
+}
+
+function drawAdmissionRegisterHeader(doc, headerMeta, startX, pageWidth) {
+  return drawMeritLetterheadHeader(doc, headerMeta, startX, pageWidth);
 }
 
 function sendAdmissionRegisterPdf(res, title, sections = [], headerMeta = null, printMeta = null, options = {}) {
@@ -350,8 +443,10 @@ function sendAdmissionRegisterPdf(res, title, sections = [], headerMeta = null, 
   let y = doc.page.margins.top;
   const auditMeta = printMeta || {};
   const showAuditFooter = options.showAuditFooter !== false;
+  let watermarkPath = null;
 
   const paintPageSecurity = () => {
+    if (watermarkPath) drawAdmissionRegisterWatermark(doc, watermarkPath);
     if (showAuditFooter) {
       drawPrintAuditFooter(doc, auditMeta, startX, pageWidth);
     }
@@ -360,7 +455,8 @@ function sendAdmissionRegisterPdf(res, title, sections = [], headerMeta = null, 
   if (headerMeta) {
     const headerLayout = drawAdmissionRegisterHeader(doc, headerMeta, startX, pageWidth);
     y = headerLayout.y;
-    if (headerLayout.logoPath) drawAdmissionRegisterWatermark(doc, headerLayout.logoPath);
+    watermarkPath = headerLayout.logoPath || null;
+    if (watermarkPath) attachPageWatermark(doc, watermarkPath);
     paintPageSecurity();
     doc.x = startX;
     doc.y = y;
@@ -484,14 +580,18 @@ function sendInstitutionBioDataPdf(res, options = {}) {
   const auditMeta = printMeta || {};
   const cols = headers.length ? headers : ["Field", "Value"];
   const colWidth = Math.floor(pageWidth / cols.length);
+  let watermarkPath = null;
 
   const paintPageSecurity = () => {
+    if (watermarkPath) drawAdmissionRegisterWatermark(doc, watermarkPath);
     drawPrintAuditFooter(doc, auditMeta, startX, pageWidth);
   };
 
   if (headerMeta?.institution_name) {
     const headerLayout = drawAdmissionRegisterHeader(doc, headerMeta, startX, pageWidth);
     y = headerLayout.y;
+    watermarkPath = headerLayout.logoPath || null;
+    if (watermarkPath) attachPageWatermark(doc, watermarkPath);
     paintPageSecurity();
     doc.x = startX;
     doc.y = y;
@@ -614,8 +714,157 @@ async function sendAdmissionRegisterExcel(res, sheetName, sections = []) {
   res.end();
 }
 
+function sendLetterheadDocumentPdf(res, options = {}) {
+  const fileBase = String(options.fileBaseName || "document").replace(/[^\w.-]+/g, "-");
+  const inline = Boolean(options.inline);
+  const headerMeta = options.headerMeta || null;
+  const printMeta = options.printMeta || null;
+  const sections = Array.isArray(options.sections) ? options.sections : [];
+  const lines = Array.isArray(options.lines) ? options.lines : [];
+  const layout = options.layout === "landscape" ? "landscape" : "portrait";
+
+  const doc = new PDFDocument({
+    size: "A4",
+    layout,
+    margin: 40,
+    info: {
+      Title: String(headerMeta?.document_title || fileBase),
+      Author: "IMIS",
+      Creator: "IMIS Platform",
+      Producer: "IMIS PDF Engine",
+      CreationDate: new Date()
+    }
+  });
+
+  res.setHeader("Content-Type", "application/pdf");
+  res.setHeader(
+    "Content-Disposition",
+    `${inline ? "inline" : "attachment"}; filename="${fileBase}.pdf"`
+  );
+  doc.pipe(res);
+
+  const pageWidth = doc.page.width - doc.page.margins.left - doc.page.margins.right;
+  const startX = doc.page.margins.left;
+  let y = doc.page.margins.top;
+  const auditMeta = printMeta || {};
+  const showAuditFooter = options.showAuditFooter !== false;
+  let watermarkPath = null;
+
+  const paintPageSecurity = () => {
+    if (watermarkPath) drawAdmissionRegisterWatermark(doc, watermarkPath);
+    if (showAuditFooter && printMeta) drawPrintTimestampFooter(doc, auditMeta, startX, pageWidth);
+  };
+
+  if (headerMeta) {
+    const headerLayout = drawAdmissionRegisterHeader(doc, headerMeta, startX, pageWidth);
+    y = headerLayout.y;
+    watermarkPath = headerLayout.logoPath || null;
+    if (watermarkPath) attachPageWatermark(doc, watermarkPath);
+  } else if (options.title) {
+    doc.font("Helvetica-Bold").fontSize(14).fillColor("#0f172a").text(String(options.title), startX, y, {
+      width: pageWidth,
+      align: "center"
+    });
+    y += 22;
+  }
+
+  const bottomLimit = () => doc.page.height - doc.page.margins.bottom - (printMeta ? 58 : 36);
+
+  const ensureSpace = (need) => {
+    if (y + need <= bottomLimit()) return;
+    doc.addPage({ size: "A4", layout, margin: 40 });
+    y = doc.page.margins.top;
+    doc.x = startX;
+    doc.y = y;
+  };
+
+  const drawTable = (headers, rows) => {
+    if (!headers.length) return;
+    const colW = pageWidth / headers.length;
+    ensureSpace(20);
+    let x = startX;
+    headers.forEach((label) => {
+      doc.save();
+      doc.rect(x, y, colW, 14).fill("#0d1b2e");
+      doc.fillColor("#ffa500").font("Helvetica-Bold").fontSize(8).text(String(label), x + 2, y + 3, {
+        width: colW - 4,
+        lineBreak: false
+      });
+      doc.restore();
+      doc.rect(x, y, colW, 14).stroke("#ffa500");
+      x += colW;
+    });
+    y += 14;
+    doc.font("Helvetica").fontSize(8).fillColor("#0f172a");
+    rows.forEach((row) => {
+      const cells = headers.map((_, i) => String(Array.isArray(row) ? (row[i] ?? "") : ""));
+      const rowH = Math.max(
+        14,
+        ...cells.map((cell) => doc.heightOfString(cell, { width: colW - 4, align: "left" }) + 6)
+      );
+      ensureSpace(rowH + 2);
+      x = startX;
+      cells.forEach((cell) => {
+        doc.rect(x, y, colW, rowH).stroke("#cbd5e1");
+        doc.text(cell, x + 2, y + 3, { width: colW - 4, align: "left" });
+        x += colW;
+      });
+      y += rowH;
+    });
+    y += 8;
+  };
+
+  sections.forEach((section) => {
+    if (section.signatoryFooter) return;
+    ensureSpace(24);
+    if (section.title) {
+      doc.font("Helvetica-Bold").fontSize(11).fillColor("#b45309").text(String(section.title), startX, y, {
+        width: pageWidth
+      });
+      y += 16;
+      doc.fillColor("#0f172a");
+    }
+    if (section.subtitle) {
+      doc.font("Helvetica").fontSize(8).fillColor("#475569").text(String(section.subtitle), startX, y, {
+        width: pageWidth
+      });
+      y += 12;
+      doc.fillColor("#0f172a");
+    }
+    if (Array.isArray(section.headers) && section.headers.length) {
+      drawTable(section.headers, section.rows || []);
+    } else if (Array.isArray(section.lines)) {
+      section.lines.forEach((line) => {
+        ensureSpace(14);
+        doc.font("Helvetica").fontSize(9).text(String(line), startX, y, { width: pageWidth });
+        y += 12;
+      });
+    }
+  });
+
+  if (!sections.length && lines.length) {
+    lines.forEach((line) => {
+      ensureSpace(14);
+      doc.font("Helvetica").fontSize(9).fillColor("#0f172a").text(String(line), startX, y, { width: pageWidth });
+      y += 12;
+    });
+  }
+
+  const signatory = [...sections].reverse().find((s) => s?.signatoryFooter)?.signatoryFooter
+    || options.signatoryFooter;
+  if (signatory) {
+    if (printMeta) drawPrintTimestampFooter(doc, printMeta, startX, pageWidth);
+    drawSignatoryFooter(doc, signatory, startX, pageWidth);
+  } else if (printMeta) {
+    drawPrintAuditFooter(doc, printMeta, startX, pageWidth);
+  }
+
+  doc.end();
+}
+
 module.exports = {
   sendSimplePdf,
+  sendLetterheadDocumentPdf,
   sendSimpleExcel,
   sendAdmissionRegisterPdf,
   sendInstitutionBioDataPdf,

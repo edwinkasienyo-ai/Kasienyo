@@ -62,6 +62,8 @@ const { createExamTenantGate } = require("../src/middleware/examTenantGate");
 const marksEntrySuspension = require("../src/services/marksEntrySuspensionService");
 const multer = require("multer");
 const ocrMarksSvc = require("../src/services/ocr/ocrMarksUploadService");
+const { validateUploadedFiles } = require("../src/middleware/validateUploadedFiles");
+const { OCR_UPLOAD_MIME } = require("../src/services/uploadValidationService");
 const paths = require("../config/paths");
 
 paths.ensureEnterpriseLayout();
@@ -2187,6 +2189,7 @@ function mountExamWorkflowPipelineRoutes(app, deps = {}) {
     `${base}/ocr/upload`,
     ...guard,
     ocrUpload.single("file"),
+    validateUploadedFiles({ allowedMime: OCR_UPLOAD_MIME, maxBytes: 15 * 1024 * 1024 }),
     asyncHandler(async (req, res) => {
       if (!requireRole(req, res, "view")) return;
       await ensureExamPhaseTables(query);

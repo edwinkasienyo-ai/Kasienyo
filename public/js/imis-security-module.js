@@ -152,6 +152,7 @@
     "sec-session": "session-guardian",
     "sec-audit": "audit-ledger",
     "sec-compliance": "compliance-engine",
+    "sec-content-review": "content-review-queue",
     "sec-backup": "backup-vault"
   };
 
@@ -163,6 +164,7 @@
     "session-guardian": "Session Guardian",
     "audit-ledger": "Audit Ledger",
     "compliance-engine": "Compliance Engine",
+    "content-review-queue": "Content Review Queue",
     "backup-vault": "Backup Vault"
   };
 
@@ -478,6 +480,61 @@
     });
   }
 
+  async function renderContentReviewQueue(host) {
+    const d = await api("/api/compliance/content-reports");
+    const reports = d.reports || [];
+    const openCount = reports.filter((r) => !r.status || r.status === "open" || r.status === "reviewing").length;
+    host.innerHTML = `
+      <div class="imis-sec527">
+        <div class="imis-sec527__head">
+          <h3 class="imis-sec527__title">Content Review Queue</h3>
+          <span class="imis-sec527__meta">${openCount} open · ${reports.length} total</span>
+          <button type="button" class="imis-sec527__btn" id="imisRefreshContentQueue">Refresh</button>
+        </div>
+        <p class="imis-sec527__meta">User-reported uploads and flagged content. Illegal-content reports are escalated per CHILD_SAFETY_ESCALATION policy.</p>
+        <div class="imis-sec527__table-wrap">
+          <table class="imis-sec527__table">
+            <thead><tr><th>ID</th><th>File / path</th><th>Reason</th><th>Status</th><th>Reported</th><th>Action</th></tr></thead>
+            <tbody>${reports.length
+              ? reports.map((r) => {
+                  const urgent = String(r.reason || "").toLowerCase() === "illegal_content";
+                  return `<tr>
+                    <td>${esc(r.id)}</td>
+                    <td>${esc(r.reported_file_path || "—")}</td>
+                    <td>${urgent ? "🔴 " : ""}${esc(r.reason || "—")}</td>
+                    <td>${esc(r.status || "open")}</td>
+                    <td>${esc(r.created_at || "—")}</td>
+                    <td>
+                      <select class="imis-sec527__select" data-content-status="${esc(r.id)}">
+                        <option value="open"${r.status === "open" || !r.status ? " selected" : ""}>Open</option>
+                        <option value="reviewing"${r.status === "reviewing" ? " selected" : ""}>Reviewing</option>
+                        <option value="removed"${r.status === "removed" ? " selected" : ""}>Removed</option>
+                        <option value="dismissed"${r.status === "dismissed" ? " selected" : ""}>Dismissed</option>
+                      </select>
+                    </td>
+                  </tr>`;
+                }).join("")
+              : "<tr><td colspan=\"6\">No content reports yet.</td></tr>"}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+    host.querySelector("#imisRefreshContentQueue")?.addEventListener("click", () => renderContentReviewQueue(host));
+    host.querySelectorAll("[data-content-status]").forEach((sel) => {
+      sel.addEventListener("change", async () => {
+        const id = sel.getAttribute("data-content-status");
+        const status = sel.value;
+        try {
+          await api(`/api/compliance/content-reports/${id}`, { method: "PATCH", body: JSON.stringify({ status }) });
+          notify(`Report #${id} → ${status}`, "success");
+        } catch (err) {
+          notify(err.message || "Update failed.", "error");
+          renderContentReviewQueue(host);
+        }
+      });
+    });
+  }
+
   async function renderBackupVault(host) {
     const d = await api(`${API}/backup`);
     const age = d.last_backup_age_hours;
@@ -514,6 +571,7 @@
     "session-guardian": renderSessionGuardian,
     "audit-ledger": renderAuditLedger,
     "compliance-engine": renderComplianceEngine,
+    "content-review-queue": renderContentReviewQueue,
     "backup-vault": renderBackupVault
   };
 
@@ -586,6 +644,7 @@
       { id: "sec-session", label: "Session Guardian", tier: "live", icon: "users" },
       { id: "sec-audit", label: "Audit Ledger", tier: "live", icon: "list" },
       { id: "sec-compliance", label: "Compliance Engine", tier: "live", icon: "check-circle" },
+      { id: "sec-content-review", label: "Content Review Queue", tier: "live", icon: "flag" },
       { id: "sec-backup", label: "Backup Vault", tier: "live", icon: "database" }
     ],
     FOCUS_MAP,

@@ -11,6 +11,8 @@ const REV = "rev397";
 
 const docTpl = require("../src/services/documentTemplateService");
 const templateRender = require("../src/services/templateRenderService");
+const { validateUploadedFiles } = require("../src/middleware/validateUploadedFiles");
+const { TEMPLATE_UPLOAD_MIME } = require("../src/services/uploadValidationService");
 
 paths.ensureEnterpriseLayout();
 const templateUploadTempDir = path.join(paths.resolveStorageRoot(), "temp", "template-uploads");
@@ -96,6 +98,11 @@ function mountDocumentTemplatesHub(app, deps) {
     "/api/templates/upload",
     auth,
     upload.single("file"),
+    validateUploadedFiles({
+      allowedMime: TEMPLATE_UPLOAD_MIME,
+      undetectedMime: "text/html",
+      maxBytes: docTpl.MAX_TEMPLATE_BYTES
+    }),
     asyncHandler(async (req, res) => {
       const file = req.file;
       if (!file) return res.status(400).json({ error: "file is required." });

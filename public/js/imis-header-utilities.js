@@ -335,7 +335,8 @@
       await apiPost(apiPath, patch);
       sessionStorage.setItem("imis_calendar_saved", "1");
       sessionStorage.setItem("imis_calendar_saved_at", new Date().toISOString());
-      global.imisNotify?.("Saved successfully", "success");
+      if (global.imisNotify) global.imisNotify("Saved successfully.", "success");
+      else alert("Saved successfully.");
       window.dispatchEvent(new CustomEvent("imis-calendar-saved", { detail: patch }));
     } catch (err) {
       global.imisNotify?.(err?.message || "Could not save calendar to server — saved on this device only.", "warn");

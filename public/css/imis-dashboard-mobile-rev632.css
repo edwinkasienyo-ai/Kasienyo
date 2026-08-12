@@ -1,16 +1,23 @@
 /* Dashboard-only mobile fixes (rev632) — scoped to body.dashboard-page; login page unaffected */
 
+/* ============================================================
+   MOBILE DASHBOARD LAYOUT — collapse flex sidebar column,
+   not just hide children. Loaded only from dashboard.html.
+   ============================================================ */
 @media (max-width: 768px) {
-  html.imis-mobile-stack body.dashboard-page {
+  html.imis-mobile-stack body.dashboard-page,
+  body.dashboard-page {
     overflow-x: hidden;
     overflow-y: auto;
     min-height: 100dvh;
     height: auto;
+    max-width: 100vw;
     background: #001428 !important;
     background-image: none !important;
   }
 
-  html.imis-mobile-stack body.dashboard-page #imis-fit-shell {
+  html.imis-mobile-stack body.dashboard-page #imis-fit-shell,
+  body.dashboard-page #imis-fit-shell {
     position: static !important;
     width: 100% !important;
     max-width: 100vw !important;
@@ -20,14 +27,212 @@
     overflow: visible !important;
   }
 
-  html.imis-mobile-stack body.dashboard-page .imis-main,
-  html.imis-mobile-stack body.dashboard-page .main-content {
-    min-height: calc(100dvh - 120px);
-    flex: 1 1 auto;
+  /* THE KEY FIX: single-column shell — sidebar leaves flex flow entirely */
+  html.imis-mobile-stack body.dashboard-page .app-shell.imis-workspace,
+  body.dashboard-page .app-shell.imis-workspace {
+    display: flex !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    width: 100% !important;
+    max-width: 100vw !important;
+    min-height: calc(100dvh - var(--imis-header-h, 52px));
+    height: auto !important;
+    overflow: visible !important;
   }
 
+  /* Sidebar: off-canvas drawer, NOT a flex column */
+  html.imis-mobile-stack body.dashboard-page .sidebar.imis-sidebar,
+  body.dashboard-page .sidebar.imis-sidebar {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    flex: none !important;
+    width: min(280px, 80vw) !important;
+    max-width: 300px !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding-top: calc(var(--imis-header-h, 52px) + 4px) !important;
+    z-index: 1000 !important;
+    transform: translateX(-100%) !important;
+    transition: transform 0.25s ease !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.4) !important;
+    box-sizing: border-box !important;
+  }
+
+  html.imis-mobile-stack body.dashboard-page.sidebar-open .sidebar.imis-sidebar,
+  body.dashboard-page.sidebar-open .sidebar.imis-sidebar {
+    transform: translateX(0) !important;
+  }
+
+  /* Backdrop behind open drawer */
+  html.imis-mobile-stack body.dashboard-page .sidebar-backdrop,
+  body.dashboard-page .sidebar-backdrop {
+    display: block !important;
+    position: fixed !important;
+    inset: 0 !important;
+    background: rgba(0, 0, 0, 0.5) !important;
+    z-index: 999 !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: opacity 0.2s ease !important;
+  }
+
+  html.imis-mobile-stack body.dashboard-page.sidebar-open .sidebar-backdrop:not([hidden]),
+  body.dashboard-page.sidebar-open .sidebar-backdrop:not([hidden]) {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+
+  /* Main content takes FULL width — removes the squeezed column */
+  html.imis-mobile-stack body.dashboard-page .main-content.imis-main,
+  html.imis-mobile-stack body.dashboard-page .main-content,
+  body.dashboard-page .main-content.imis-main,
+  body.dashboard-page .main-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 1 1 auto !important;
+    margin-left: 0 !important;
+    padding: 12px !important;
+    box-sizing: border-box !important;
+    min-height: calc(100dvh - 120px);
+    overflow-x: hidden !important;
+  }
+
+  /* Remove desktop left-offset decorative layer that mimics an empty sidebar */
+  html.imis-mobile-stack body.dashboard-page .main-content::before,
+  body.dashboard-page .main-content::before {
+    display: none !important;
+  }
+
+  /* Hamburger — visible on mobile (wired via #sidebarMenuToggle in dashboard.js) */
+  html.imis-mobile-stack body.dashboard-page .enterprise-sidebar-toggle,
+  html.imis-mobile-stack body.dashboard-page #sidebarMenuToggle,
+  body.dashboard-page .enterprise-sidebar-toggle,
+  body.dashboard-page #sidebarMenuToggle {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 8px;
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+  }
+
+  /* ── Top filter bar: Year / Period / Term / Week / Day / Apply ── */
+  html.imis-mobile-stack body.dashboard-page .imis-header__context,
+  body.dashboard-page .imis-header__context {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    width: 100%;
+    padding: 4px 0;
+    box-sizing: border-box;
+    flex-wrap: unset !important;
+  }
+
+  html.imis-mobile-stack body.dashboard-page .imis-header__ctx-field,
+  body.dashboard-page .imis-header__ctx-field {
+    display: flex !important;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0 !important;
+    width: 100%;
+    margin: 0 !important;
+  }
+
+  html.imis-mobile-stack body.dashboard-page .imis-header__ctx-select,
+  body.dashboard-page .imis-header__ctx-select {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    box-sizing: border-box;
+    font-size: 13px;
+    padding: 8px;
+    height: auto;
+  }
+
+  html.imis-mobile-stack body.dashboard-page .imis-header__ctx-apply,
+  html.imis-mobile-stack body.dashboard-page .imis-header__ctx-apply--standalone,
+  html.imis-mobile-stack body.dashboard-page .imis-header__ctx-apply--inline,
+  body.dashboard-page .imis-header__ctx-apply,
+  body.dashboard-page .imis-header__ctx-apply--standalone,
+  body.dashboard-page .imis-header__ctx-apply--inline {
+    grid-column: 1 / -1;
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 13px;
+    padding: 10px;
+    height: auto;
+  }
+
+  /* ── Tab bar: horizontal scroll, no mid-word clipping ── */
+  html.imis-mobile-stack body.dashboard-page .submodule-tab-bar,
+  html.imis-mobile-stack body.dashboard-page .exam-top-nav.submodule-tab-bar,
+  body.dashboard-page .submodule-tab-bar,
+  body.dashboard-page .exam-top-nav.submodule-tab-bar {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    gap: 6px !important;
+    padding: 8px 4px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  html.imis-mobile-stack body.dashboard-page .submodule-tab-chip,
+  body.dashboard-page .submodule-tab-chip {
+    flex: 0 0 auto !important;
+    scroll-snap-align: start;
+    white-space: nowrap !important;
+    min-width: max-content !important;
+    font-size: 13px !important;
+    padding: 8px 12px !important;
+  }
+
+  html.imis-mobile-stack body.dashboard-page .submodule-tab-label,
+  body.dashboard-page .submodule-tab-label {
+    white-space: nowrap !important;
+    overflow: visible !important;
+    text-overflow: unset !important;
+    max-width: none !important;
+  }
+
+  /* KPI cards: single column on narrow phones */
   html.imis-mobile-stack body.dashboard-page .cards,
-  html.imis-mobile-stack body.dashboard-page #cards {
+  html.imis-mobile-stack body.dashboard-page #cards,
+  body.dashboard-page .cards,
+  body.dashboard-page #cards {
     grid-template-columns: 1fr !important;
+  }
+
+  /* Safety net: prevent page-level horizontal overflow */
+  html.imis-mobile-stack body.dashboard-page .app-shell,
+  html.imis-mobile-stack body.dashboard-page .form-area,
+  body.dashboard-page .app-shell,
+  body.dashboard-page .form-area {
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+}
+
+@media (min-width: 769px) {
+  body.dashboard-page .mobile-sidebar-toggle {
+    display: none !important;
   }
 }

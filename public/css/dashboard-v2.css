@@ -336,8 +336,56 @@
   color: #c8e6ff; cursor: pointer; font-size: 11px; line-height: 1;
   display: inline-flex; align-items: center; justify-content: center;
 }
-.moe-icon-btn:hover { background: rgba(110,232,154,0.15); border-color: rgba(110,232,154,0.4); color: #fff; }
+.moe-icon-btn--sm { padding: 2px 6px; font-size: 10px; min-width: 24px; min-height: 24px; }
+.moe-icon-bar--sm { gap: 4px; }
+.moe-process-btn { display: inline-flex; align-items: center; gap: 4px; font-size: 10px; padding: 3px 10px; margin-left: 6px; flex-shrink: 0; white-space: nowrap; }
+.imis-source-tag--inline { display: block; margin-top: 2px; font-size: 9px; opacity: 0.85; }
+.moe-leave-type-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; margin-top: 8px; }
+.moe-leave-type-block { border: 1px solid rgba(116,185,255,.25); border-radius: 6px; padding: 8px; background: rgba(0,0,0,.15); }
+.moe-leave-type-head { display: flex; justify-content: space-between; margin-bottom: 4px; color: #74b9ff; }
+.moe-leave-count { background: rgba(116,185,255,.2); border-radius: 10px; padding: 0 8px; font-size: 11px; }
+.moe-leave-name { font-size: 10px; color: #ccc; padding: 1px 0; }
+.moe-leave-name--empty { opacity: 0.65; font-style: italic; }
+.moe-clock-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 12px; }
+.moe-clock-toolbar__filters { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; flex: 1 1 420px; min-width: 0; }
+.moe-clock-toolbar__actions { display: inline-flex; align-items: center; gap: 4px; flex: 0 0 auto; margin-left: auto; }
+.moe-clock-toolbar .imis-select--compact[type="date"],
+.moe-clock-toolbar input[type="date"].imis-select--compact { min-width: 132px; max-width: 150px; }
+.moe-clock-toolbar .moe-process-btn { margin-left: 0; }
+.moe-card-title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.moe-teacher-select-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+.moe-teacher-select-input { flex: 1 1 280px; max-width: 520px; min-width: 200px; }
+.moe-clock-period-banner { margin: 6px 0 10px; color: #ffbb45; font-size: 11px; }
+.moe-clock-day-head { color: #ffbb45; margin: 10px 0 6px; border-bottom: 1px solid rgba(255,187,69,.35); padding-bottom: 4px; }
+.moe-clock-footer--sign { display: flex; justify-content: space-between; gap: 16px; margin-top: 14px; padding-top: 10px; border-top: 1px solid rgba(255,187,69,.25); }
+.moe-clock-sign-left, .moe-clock-sign-right { flex: 1; max-width: 48%; }
+.moe-clock-sign-line { margin-bottom: 6px; letter-spacing: 1px; }
+.moe-clock-sign-name { font-weight: 600; margin-top: 4px; }
+.moe-clock-sign-role { font-size: 10px; opacity: 0.85; margin-top: 2px; }
 .moe-icon-btn--disabled { cursor: not-allowed; opacity: 0.4; pointer-events: none; }
+.moe-inline-toolbar {
+  display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin-bottom: 8px;
+}
+.moe-inline-toolbar .stat-label { font-size: 10px; margin: 0; white-space: nowrap; }
+.moe-inline-toolbar .imis-select--compact { max-width: 118px; min-height: 26px; font-size: 11px; padding: 2px 6px; }
+.moe-inline-kpi { font-size: 12px; white-space: nowrap; }
+.moe-bom-pa-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; flex-wrap: wrap; }
+.moe-asset-list--3col { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.moe-discipline-full { font-size: 10px; }
+.moe-discipline-full th, .moe-discipline-full td { white-space: nowrap; }
+.moe-daily-remarks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+.moe-daily-remarks__box { padding: 8px 10px; border: 1px solid rgba(255,255,255,0.12); border-radius: 6px; background: rgba(0,0,0,0.15); }
+.moe-daily-remarks__box strong { display: block; color: #f5d060; font-size: 10px; margin-bottom: 4px; }
+.moe-daily-remarks__box p { margin: 0; font-size: 11px; color: #e8f0f8; min-height: 32px; }
+.moe-leave-inline { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.moe-leave-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+@media (max-width: 992px) {
+  .moe-asset-list--3col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .moe-daily-remarks { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .moe-asset-list--3col { grid-template-columns: 1fr; }
+}
 .moe-panel-toolbar { margin-bottom: 6px; }
 .moe-daily-register-toolbar {
   display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px;

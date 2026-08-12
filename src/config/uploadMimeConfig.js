@@ -1,5 +1,9 @@
 "use strict";
 
+/**
+ * Multer fileFilter helpers (client-declared MIME / extension pre-check).
+ * Magic-byte validation is enforced by src/services/uploadValidationService.js on every upload route.
+ */
 const path = require("path");
 
 /** All common photo/image MIME types — no format restrictions for photos. */

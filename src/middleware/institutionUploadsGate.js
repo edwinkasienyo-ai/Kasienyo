@@ -4,6 +4,7 @@ const path = require("path");
 const fs = require("fs");
 const jwt = require("jsonwebtoken");
 const { query } = require("../config/db");
+const { ROLES } = require("../config/constants");
 
 const PUBLIC_PREFIXES = [
   "index-hero-default",
@@ -48,8 +49,9 @@ function isPublicUpload(fileName) {
   return PUBLIC_PREFIXES.some((prefix) => base.startsWith(prefix));
 }
 
-async function fileOwnedByInstitution(fileName, institutionId) {
-  const rel = `/uploads/${fileName}`;
+async function fileOwnedByInstitution(relPath, institutionId) {
+  const rel = relPath.startsWith("/uploads/") ? relPath : `/uploads/${relPath.replace(/^\/+/, "")}`;
+  const fileName = path.basename(relPath);
   const like = `%${fileName}%`;
   const instRows = await query(
     `SELECT id FROM institutions
@@ -77,7 +79,79 @@ async function fileOwnedByInstitution(fileName, institutionId) {
      LIMIT 1`,
     [institutionId, rel, like]
   ).catch(() => []);
-  return tplRows.length > 0;
+  if (tplRows.length) return true;
+
+  const admRows = await query(
+    `SELECT id FROM admission_documents
+     WHERE institution_id = ? AND (stored_path = ? OR stored_path LIKE ?)
+     LIMIT 1`,
+    [institutionId, rel, like]
+  ).catch(() => []);
+  return admRows.length > 0;
+}
+
+async function lookupUploadReview(storedPath) {
+  const rows = await query(
+    `SELECT review_status, institution_id, uploaded_by_user_id, uploaded_by_ip
+     FROM uploads
+     WHERE stored_path = ?
+     ORDER BY id DESC
+     LIMIT 1`,
+    [storedPath]
+  ).catch(() => []);
+  if (rows.length) return rows[0];
+
+  const docRows = await query(
+    `SELECT review_status, institution_id, uploaded_by_user_id, uploaded_by_ip
+     FROM admission_documents
+     WHERE stored_path = ?
+     ORDER BY id DESC
+     LIMIT 1`,
+    [storedPath]
+  ).catch(() => []);
+  return docRows[0] || null;
+}
+
+function isInstitutionAdminRole(role = "") {
+  const normalized = String(role || "").toUpperCase();
+  return [
+    ROLES.ADMIN,
+    ROLES.HEAD_OF_INSTITUTION,
+    ROLES.HEAD_OF_INSTITUTION_2,
+    ROLES.DEPUTY_HEAD_OF_INSTITUTION,
+    ROLES.SYSTEM_ADMINISTRATOR
+  ].includes(normalized);
+}
+
+function isSystemDeveloperRole(role = "") {
+  const normalized = String(role || "").toUpperCase();
+  return normalized === ROLES.SUPER_SYSTEM_DEVELOPER || normalized === ROLES.SYSTEM_DEVELOPER;
+}
+
+async function canAccessPendingUpload(user, reviewRow, clientIp) {
+  if (!reviewRow || reviewRow.review_status !== "pending") return true;
+  if (isSystemDeveloperRole(user?.role)) return true;
+  if (
+    user?.institution_id &&
+    Number(user.institution_id) === Number(reviewRow.institution_id) &&
+    isInstitutionAdminRole(user.role)
+  ) {
+    return true;
+  }
+  if (reviewRow.uploaded_by_user_id && user?.id && Number(user.id) === Number(reviewRow.uploaded_by_user_id)) {
+    return true;
+  }
+  const ip = String(clientIp || "").trim();
+  if (ip && reviewRow.uploaded_by_ip && ip === reviewRow.uploaded_by_ip) {
+    return true;
+  }
+  return false;
+}
+
+function getClientIp(req) {
+  return String(req.headers["x-forwarded-for"] || req.socket?.remoteAddress || "")
+    .split(",")[0]
+    .trim();
 }
 
 function institutionUploadsGate(req, res, next) {
@@ -89,19 +163,46 @@ function institutionUploadsGate(req, res, next) {
   const fileName = path.basename(relPath);
   if (isPublicUpload(fileName)) return next();
 
+  const storedPath = `/uploads/${relPath.replace(/^\/+/, "")}`;
+  const clientIp = getClientIp(req);
   const user = decodeAuthUser(req);
-  if (!user?.institution_id) {
-    return res.status(401).json({ error: "Authentication required for institution uploads." });
-  }
 
-  const devRoles = new Set(["SUPER_SYSTEM_DEVELOPER", "SYSTEM_DEVELOPER", "SYSTEM_ADMINISTRATOR"]);
-  if (devRoles.has(String(user.role || "").toUpperCase())) {
-    return next();
-  }
+  lookupUploadReview(storedPath)
+    .then(async (reviewRow) => {
+      if (reviewRow?.review_status === "removed" || reviewRow?.review_status === "flagged") {
+        return res.status(403).json({ error: "Upload is not available." });
+      }
 
-  fileOwnedByInstitution(fileName, user.institution_id)
-    .then((ok) => {
-      if (!ok) return res.status(403).json({ error: "Upload not in your institution scope." });
+      const uploaderIpAllowed =
+        reviewRow?.review_status === "pending" &&
+        clientIp &&
+        reviewRow.uploaded_by_ip &&
+        clientIp === reviewRow.uploaded_by_ip;
+
+      if (!user?.institution_id) {
+        if (uploaderIpAllowed) {
+          const full = path.join(req.uploadsRoot || path.join(process.cwd(), "uploads"), relPath);
+          if (!fs.existsSync(full)) return res.status(404).json({ error: "File not found." });
+          return next();
+        }
+        return res.status(401).json({ error: "Authentication required for institution uploads." });
+      }
+
+      const devRoles = new Set(["SUPER_SYSTEM_DEVELOPER", "SYSTEM_DEVELOPER", "SYSTEM_ADMINISTRATOR"]);
+      if (devRoles.has(String(user.role || "").toUpperCase())) {
+        return next();
+      }
+
+      const owned = await fileOwnedByInstitution(relPath, user.institution_id);
+      if (!owned && !(reviewRow && Number(reviewRow.institution_id) === Number(user.institution_id))) {
+        return res.status(403).json({ error: "Upload not in your institution scope." });
+      }
+
+      const allowed = uploaderIpAllowed || (await canAccessPendingUpload(user, reviewRow, clientIp));
+      if (!allowed) {
+        return res.status(403).json({ error: "Upload pending review — not available yet." });
+      }
+
       const full = path.join(req.uploadsRoot || path.join(process.cwd(), "uploads"), relPath);
       if (!fs.existsSync(full)) return res.status(404).json({ error: "File not found." });
       return next();

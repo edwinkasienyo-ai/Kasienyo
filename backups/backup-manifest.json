@@ -1,6 +1,72 @@
 {
   "history": [
     {
+      "started_at": "2026-08-12T11:42:21.618Z",
+      "completed_at": "2026-08-12T11:42:32.791Z",
+      "results": [
+        {
+          "type": "database",
+          "file": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\backups\\imis-db-2026-08-12T11-42-21-618Z.sql",
+          "bytes": 110954960,
+          "tool": "C:\\laragon\\bin\\mysql\\mysql-8.4.3-winx64\\bin\\mysqldump.exe"
+        },
+        {
+          "type": "uploads",
+          "file": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\backups\\imis-uploads-2026-08-12T11-42-32-784Z.json",
+          "bytes": 120,
+          "fileCount": 1
+        }
+      ],
+      "errors": [],
+      "ok": true,
+      "partial": false,
+      "mysqldump_available": true
+    },
+    {
+      "started_at": "2026-08-12T05:36:20.373Z",
+      "completed_at": "2026-08-12T05:36:31.443Z",
+      "results": [
+        {
+          "type": "database",
+          "file": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\backups\\imis-db-2026-08-12T05-36-20-373Z.sql",
+          "bytes": 110879630,
+          "tool": "C:\\laragon\\bin\\mysql\\mysql-8.4.3-winx64\\bin\\mysqldump.exe"
+        },
+        {
+          "type": "uploads",
+          "file": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\backups\\imis-uploads-2026-08-12T05-36-31-432Z.json",
+          "bytes": 120,
+          "fileCount": 1
+        }
+      ],
+      "errors": [],
+      "ok": true,
+      "partial": false,
+      "mysqldump_available": true
+    },
+    {
+      "started_at": "2026-08-11T12:24:51.810Z",
+      "completed_at": "2026-08-11T12:25:10.163Z",
+      "results": [
+        {
+          "type": "database",
+          "file": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\backups\\imis-db-2026-08-11T12-24-51-810Z.sql",
+          "bytes": 110879630,
+          "tool": "C:\\laragon\\bin\\mysql\\mysql-8.4.3-winx64\\bin\\mysqldump.exe"
+        },
+        {
+          "type": "uploads",
+          "file": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\backups\\imis-uploads-2026-08-11T12-25-10-095Z.json",
+          "bytes": 120,
+          "fileCount": 1
+        }
+      ],
+      "errors": [],
+      "ok": true,
+      "partial": false,
+      "mysqldump_available": true
+    },
+    {
       "started_at": "2026-08-11T05:46:20.310Z",
       "completed_at": "2026-08-11T05:46:29.308Z",
       "results": [
@@ -1033,87 +1099,21 @@
       "ok": true,
       "partial": false,
       "mysqldump_available": true
-    },
-    {
-      "started_at": "2026-06-18T19:51:18.640Z",
-      "completed_at": "2026-06-18T19:51:27.520Z",
-      "results": [
-        {
-          "type": "database",
-          "file": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\backups\\imis-db-2026-06-18T19-51-18-640Z.sql",
-          "bytes": 26832629,
-          "tool": "C:\\laragon\\bin\\mysql\\mysql-8.4.3-winx64\\bin\\mysqldump.exe"
-        },
-        {
-          "type": "uploads",
-          "file": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\backups\\imis-uploads-2026-06-18T19-51-27-437Z.json",
-          "bytes": 120,
-          "fileCount": 1
-        }
-      ],
-      "errors": [],
-      "ok": true,
-      "partial": false,
-      "mysqldump_available": true
-    },
-    {
-      "started_at": "2026-06-18T19:44:04.529Z",
-      "completed_at": "2026-06-18T19:44:13.474Z",
-      "results": [
-        {
-          "type": "database",
-          "file": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\backups\\imis-db-2026-06-18T19-44-04-531Z.sql",
-          "bytes": 26255870,
-          "tool": "C:\\laragon\\bin\\mysql\\mysql-8.4.3-winx64\\bin\\mysqldump.exe"
-        },
-        {
-          "type": "uploads",
-          "file": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\backups\\imis-uploads-2026-06-18T19-44-13-390Z.json",
-          "bytes": 120,
-          "fileCount": 1
-        }
-      ],
-      "errors": [],
-      "ok": true,
-      "partial": false,
-      "mysqldump_available": true
-    },
-    {
-      "started_at": "2026-06-18T19:32:40.588Z",
-      "completed_at": "2026-06-18T19:32:46.510Z",
-      "results": [
-        {
-          "type": "database",
-          "file": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\backups\\imis-db-2026-06-18T19-32-40-588Z.sql",
-          "bytes": 26253632,
-          "tool": "C:\\laragon\\bin\\mysql\\mysql-8.4.3-winx64\\bin\\mysqldump.exe"
-        },
-        {
-          "type": "uploads",
-          "file": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\backups\\imis-uploads-2026-06-18T19-32-46-472Z.json",
-          "bytes": 120,
-          "fileCount": 1
-        }
-      ],
-      "errors": [],
-      "ok": true,
-      "partial": false,
-      "mysqldump_available": true
     }
   ],
   "last_backup": {
-    "started_at": "2026-08-11T05:46:20.310Z",
-    "completed_at": "2026-08-11T05:46:29.308Z",
+    "started_at": "2026-08-12T11:42:21.618Z",
+    "completed_at": "2026-08-12T11:42:32.791Z",
     "results": [
       {
         "type": "database",
-        "file": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\backups\\imis-db-2026-08-11T05-46-20-311Z.sql",
-        "bytes": 110868212,
+        "file": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\backups\\imis-db-2026-08-12T11-42-21-618Z.sql",
+        "bytes": 110954960,
         "tool": "C:\\laragon\\bin\\mysql\\mysql-8.4.3-winx64\\bin\\mysqldump.exe"
       },
       {
         "type": "uploads",
-        "file": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\backups\\imis-uploads-2026-08-11T05-46-29-288Z.json",
+        "file": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\backups\\imis-uploads-2026-08-12T11-42-32-784Z.json",
         "bytes": 120,
         "fileCount": 1
       }
@@ -1150,27 +1150,27 @@
     },
     "hourly": {
       "tier": "hourly",
-      "started_at": "2026-08-11T10:22:21.298Z",
-      "completed_at": "2026-08-11T10:22:21.298Z",
+      "started_at": "2026-08-12T14:06:47.747Z",
+      "completed_at": "2026-08-12T14:06:47.747Z",
       "immutable": true,
       "worm": true,
       "results": [
         {
           "type": "database",
-          "file": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\backups\\imis-db-2026-08-11T10-22-11-699Z.sql",
-          "bytes": 110879630,
-          "checksum_sha256": "67e37fa9e96cc1da155f95219203cc43944f0114c000243561b206ce7e79516e"
+          "file": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\backups\\imis-db-2026-08-12T14-04-59-480Z.sql",
+          "bytes": 110973728,
+          "checksum_sha256": "766e47fc54b96801a31ceea01d194408ab3d94f32bdbdf93d48f43c911ce52d4"
         },
         {
           "type": "uploads",
-          "file": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\backups\\imis-uploads-2026-08-11T10-22-21-295Z.json",
+          "file": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\backups\\imis-uploads-2026-08-12T14-06-47-735Z.json",
           "bytes": 120,
-          "checksum_sha256": "7b4700b60e62d3e9df315e3bc2573c1d57f718384e1454ece53e4b3ab71c326a"
+          "checksum_sha256": "15fa1be13d0a59278d948ffc261f076317bbc7394810c84b8442167a2c0e715a"
         }
       ],
       "errors": [],
       "ok": true,
-      "checksum_sha256": "4d850bf0faa5293da560b27ff12d291023bf3e423f9220cb8fd7a8c28be1d5d0"
+      "checksum_sha256": "d76d3e10b6243f1974d1c000a7b5b907168130ef855bcb85d397b6eda8b38fa8"
     },
     "daily": {
       "tier": "daily",
@@ -1513,6 +1513,126 @@
       }
     ],
     "hourly": [
+      {
+        "tier": "hourly",
+        "started_at": "2026-08-12T14:06:47.747Z",
+        "completed_at": "2026-08-12T14:06:47.747Z",
+        "immutable": true,
+        "worm": true,
+        "results": [
+          {
+            "type": "database",
+            "file": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\backups\\imis-db-2026-08-12T14-04-59-480Z.sql",
+            "bytes": 110973728,
+            "checksum_sha256": "766e47fc54b96801a31ceea01d194408ab3d94f32bdbdf93d48f43c911ce52d4"
+          },
+          {
+            "type": "uploads",
+            "file": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\backups\\imis-uploads-2026-08-12T14-06-47-735Z.json",
+            "bytes": 120,
+            "checksum_sha256": "15fa1be13d0a59278d948ffc261f076317bbc7394810c84b8442167a2c0e715a"
+          }
+        ],
+        "errors": [],
+        "ok": true,
+        "checksum_sha256": "d76d3e10b6243f1974d1c000a7b5b907168130ef855bcb85d397b6eda8b38fa8"
+      },
+      {
+        "tier": "hourly",
+        "started_at": "2026-08-12T09:01:10.332Z",
+        "completed_at": "2026-08-12T09:01:10.332Z",
+        "immutable": true,
+        "worm": true,
+        "results": [
+          {
+            "type": "database",
+            "file": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\backups\\imis-db-2026-08-12T09-00-54-027Z.sql",
+            "bytes": 110883870,
+            "checksum_sha256": "d5d94335d13ad00e7341ad846f1579a7ef2acb25ac086138fbce64d31f5119da"
+          },
+          {
+            "type": "uploads",
+            "file": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\backups\\imis-uploads-2026-08-12T09-01-10-326Z.json",
+            "bytes": 120,
+            "checksum_sha256": "3a2dbb4662fffe03687278922cc085deba0c59b5d7a8a828b37c72b791d443a0"
+          }
+        ],
+        "errors": [],
+        "ok": true,
+        "checksum_sha256": "ef2e62fbd597b356445ba63dc15f084caaee31a7172a993e854dbb231a0a5089"
+      },
+      {
+        "tier": "hourly",
+        "started_at": "2026-08-12T06:47:47.809Z",
+        "completed_at": "2026-08-12T06:47:47.809Z",
+        "immutable": true,
+        "worm": true,
+        "results": [
+          {
+            "type": "database",
+            "file": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\backups\\imis-db-2026-08-12T06-47-34-303Z.sql",
+            "bytes": 110881294,
+            "checksum_sha256": "c590bbc950debd22749b34b7d34fe1185412a2373450e4c9620a94a5eb849676"
+          },
+          {
+            "type": "uploads",
+            "file": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\backups\\imis-uploads-2026-08-12T06-47-47-804Z.json",
+            "bytes": 120,
+            "checksum_sha256": "67a97643c892a897f6c9ce397702cb11910c6d6acea5c892de575a20c685a471"
+          }
+        ],
+        "errors": [],
+        "ok": true,
+        "checksum_sha256": "7dd90a22e52f2d698c4dbf05a27cb2aa1b5d56720eb5bd654ceef241a1df34b8"
+      },
+      {
+        "tier": "hourly",
+        "started_at": "2026-08-11T13:24:54.725Z",
+        "completed_at": "2026-08-11T13:24:54.725Z",
+        "immutable": true,
+        "worm": true,
+        "results": [
+          {
+            "type": "database",
+            "file": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\backups\\imis-db-2026-08-11T13-24-36-816Z.sql",
+            "bytes": 110879630,
+            "checksum_sha256": "721c8afd36a4375733f7bf808f965ce3822773031a16de72bcacd5a11737daf6"
+          },
+          {
+            "type": "uploads",
+            "file": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\backups\\imis-uploads-2026-08-11T13-24-54-718Z.json",
+            "bytes": 120,
+            "checksum_sha256": "07ea900042c7cb4c5f2865f8ddd63d0061cc6f26b09b52c8f8244d10801f2406"
+          }
+        ],
+        "errors": [],
+        "ok": true,
+        "checksum_sha256": "3222401e10932adf85a3ba145ec49760c442a127bee0610831e2e2cbf365e561"
+      },
+      {
+        "tier": "hourly",
+        "started_at": "2026-08-11T12:16:00.495Z",
+        "completed_at": "2026-08-11T12:16:00.495Z",
+        "immutable": true,
+        "worm": true,
+        "results": [
+          {
+            "type": "database",
+            "file": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\backups\\imis-db-2026-08-11T12-15-40-635Z.sql",
+            "bytes": 110879630,
+            "checksum_sha256": "d99c460f740bb86d98ad7e1812d91e50bb6f101bf0ce67e537cf632bcf2d8697"
+          },
+          {
+            "type": "uploads",
+            "file": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\backups\\imis-uploads-2026-08-11T12-16-00-482Z.json",
+            "bytes": 120,
+            "checksum_sha256": "e1d9cd17e84b6a8fc71485657056908a1ddff0fcfb873f6a3b9be529a1733b01"
+          }
+        ],
+        "errors": [],
+        "ok": true,
+        "checksum_sha256": "a8368c88ed519736f77267a3134d263c645ed30919e157a0187dabb75bf20c14"
+      },
       {
         "tier": "hourly",
         "started_at": "2026-08-11T10:22:21.298Z",
@@ -1960,126 +2080,6 @@
         "errors": [],
         "ok": true,
         "checksum_sha256": "95524264382781deab4dcd71ae586f8eb23c74d640d4352dfb559cbd54f78fe8"
-      },
-      {
-        "tier": "hourly",
-        "started_at": "2026-08-07T06:35:28.229Z",
-        "completed_at": "2026-08-07T06:35:28.229Z",
-        "immutable": true,
-        "worm": true,
-        "results": [
-          {
-            "type": "database",
-            "file": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\backups\\imis-db-2026-08-07T06-35-13-322Z.sql",
-            "bytes": 121826242,
-            "checksum_sha256": "d51e5d4104937f16158becd5f48a3233405188399cd3acb8bf5f523a587a4b03"
-          },
-          {
-            "type": "uploads",
-            "file": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\backups\\imis-uploads-2026-08-07T06-35-28-221Z.json",
-            "bytes": 120,
-            "checksum_sha256": "8751a51562c820a7f94ba3f14a72fa4e44c49a2d14676c9a17b3cba06c06a449"
-          }
-        ],
-        "errors": [],
-        "ok": true,
-        "checksum_sha256": "0d1abfd24f9e430a3df3c4496585666209291c7c1d77b7776fcfea938aee231e"
-      },
-      {
-        "tier": "hourly",
-        "started_at": "2026-08-06T20:27:38.830Z",
-        "completed_at": "2026-08-06T20:27:38.830Z",
-        "immutable": true,
-        "worm": true,
-        "results": [
-          {
-            "type": "database",
-            "file": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\backups\\imis-db-2026-08-06T20-27-32-629Z.sql",
-            "bytes": 121825346,
-            "checksum_sha256": "d84bf3a0306e1425b52504c4b0d3ce705c903689623b0445bbe14a95b294d3e5"
-          },
-          {
-            "type": "uploads",
-            "file": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\backups\\imis-uploads-2026-08-06T20-27-38-826Z.json",
-            "bytes": 120,
-            "checksum_sha256": "b8cdc865264764e2e0e0d72214c4f40db24212916d3c13299926babf950053e2"
-          }
-        ],
-        "errors": [],
-        "ok": true,
-        "checksum_sha256": "d911156c7a8eb3f9f2e24ab3754c5c55a75d8bdd91a2c62931b162a81c2d4b03"
-      },
-      {
-        "tier": "hourly",
-        "started_at": "2026-08-06T15:53:07.560Z",
-        "completed_at": "2026-08-06T15:53:07.560Z",
-        "immutable": true,
-        "worm": true,
-        "results": [
-          {
-            "type": "database",
-            "file": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\backups\\imis-db-2026-08-06T15-52-57-195Z.sql",
-            "bytes": 121814832,
-            "checksum_sha256": "5618abdc0e7172118e997d77e5584dc51feb72bf08d94638f4a39cf5eb0ebeaf"
-          },
-          {
-            "type": "uploads",
-            "file": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\backups\\imis-uploads-2026-08-06T15-53-07-556Z.json",
-            "bytes": 120,
-            "checksum_sha256": "e670ae4e11c9e1ad99a8a6a0d354d9a717b877a009f3b1aeffe7bbad3a2122e8"
-          }
-        ],
-        "errors": [],
-        "ok": true,
-        "checksum_sha256": "624fd70641fb80eab59d59b53cc01947e2574cb25a69645a2e38ee8a9692d1bc"
-      },
-      {
-        "tier": "hourly",
-        "started_at": "2026-06-27T18:42:06.749Z",
-        "completed_at": "2026-06-27T18:42:06.749Z",
-        "immutable": true,
-        "worm": true,
-        "results": [
-          {
-            "type": "database",
-            "file": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\backups\\imis-db-2026-06-27T18-41-59-484Z.sql",
-            "bytes": 41373000,
-            "checksum_sha256": "5e730a2d690bcd87bee1d2cb25bd7b8600f858884c1a3af2d3ae8adbcc16c28b"
-          },
-          {
-            "type": "uploads",
-            "file": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\backups\\imis-uploads-2026-06-27T18-42-06-745Z.json",
-            "bytes": 120,
-            "checksum_sha256": "a93a76e5c78e640c3261fa38961a9be1588166483399d27902146d44b7bfa7c0"
-          }
-        ],
-        "errors": [],
-        "ok": true,
-        "checksum_sha256": "3b42a53d4ac08a2f77833a73f88b998b6c455e55b67587bc2a84ccf66595e506"
-      },
-      {
-        "tier": "hourly",
-        "started_at": "2026-06-27T17:42:04.655Z",
-        "completed_at": "2026-06-27T17:42:04.655Z",
-        "immutable": true,
-        "worm": true,
-        "results": [
-          {
-            "type": "database",
-            "file": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\backups\\imis-db-2026-06-27T17-41-59-479Z.sql",
-            "bytes": 41373000,
-            "checksum_sha256": "f1ad49bcfb2ac0f08a4ee4336d28c7635387fd1e1e6027ac644ad023bb265911"
-          },
-          {
-            "type": "uploads",
-            "file": "C:\\Users\\PSC-0013\\Desktop\\BASIC EDUCATION\\backups\\imis-uploads-2026-06-27T17-42-04-653Z.json",
-            "bytes": 120,
-            "checksum_sha256": "d8cce7be731a1946b75a82a95899737f81ff728b37a445dabe5f3ece5e7a0513"
-          }
-        ],
-        "errors": [],
-        "ok": true,
-        "checksum_sha256": "0c77b5906b704ddf274bde875b3844a03d8cfee6d44e1177f2052192c5950307"
       }
     ],
     "daily": [

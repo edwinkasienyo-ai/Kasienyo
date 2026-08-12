@@ -227,4 +227,9 @@ CREATE TABLE IF NOT EXISTS exam_report_print_jobs (
   return examEnterpriseDepthTablesEnsured;
 }
 
-module.exports = { ensureAuditLogsTable, ensureExamWorkflowTables, ensureExamEnterpriseDepthTables };
+module.exports = {
+  ensureAuditLogsTable,
+  ensureExamWorkflowTables,
+  ensureExamEnterpriseDepthTables,
+  ensureColumn
+};

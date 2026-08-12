@@ -13,6 +13,7 @@ const {
   FORMS,
   GENDER_OPTIONS,
   GRADES,
+  HERO_IMAGE_MAX_BYTES,
   IIMS_BUILD_STAMP,
   INSTITUTION_CATEGORIES,
   JWT_SECRET,
@@ -50,6 +51,7 @@ const {
   augmentAuthAuditDetailsWithInstitution,
   auth,
   authLoginRateLimit,
+  loginIpLimiter,
   buildAuthAuditDetails,
   buildAuthTokenPayload,
   buildInstitutionDashboardExtras,
@@ -99,6 +101,7 @@ const {
   getActiveUserSecurityState,
   getAssignableRolesForActor,
   getCacheStats,
+  getClientIp,
   getClientPolicySnapshot,
   getFormsForInstitutionLevelCode,
   getGradesForInstitutionLevelCode,
@@ -196,6 +199,9 @@ const {
   logLoginAttemptFromReq,
   mapAuditReasonToFailureReason
 } = require("../../services/loginAttemptLogger");
+const { validateUploadedFiles } = require("../../middleware/validateUploadedFiles");
+const { DOCUMENT_MIME, IMAGE_MIME } = require("../../services/uploadValidationService");
+const { registerUploadRecord } = require("../../services/uploadRegistryService");
 
 function registerMiscLegacyRoutes(app) {
   const { answerDashboardQuestion } = require("../../services/dashboardAssistantService");
@@ -1801,7 +1807,7 @@ function registerMiscLegacyRoutes(app) {
     return deliverLoginOtp(req, res, authResult);
   }));
 
-  app.post("/api/auth/login", authLoginRateLimit, asyncHandler(async (req, res) => {
+  app.post("/api/auth/login", loginIpLimiter, authLoginRateLimit, asyncHandler(async (req, res) => {
     if (parseTruthy(req.body?.credentials_only)) {
       const authResult = await authenticateLoginCredentials(req, res, { genericError: true });
       if (!authResult.ok) {
@@ -2884,6 +2890,33 @@ function registerMiscLegacyRoutes(app) {
       if (!learnerName) {
         return res.status(400).json({ error: "learner_full_name is required." });
       }
+      const consentGiven =
+        req.body?.guardian_consent_given === true ||
+        extras?.guardian_consent_given === true ||
+        String(extras?.guardian_consent_given || "").toLowerCase() === "true";
+      if (!consentGiven) {
+        return res.status(400).json({ error: "Parent/guardian consent is required before submitting." });
+      }
+      extras.guardian_consent_given = true;
+      extras.guardian_consent_date = extras.guardian_consent_date || new Date().toISOString();
+      extras.guardian_consent_method = extras.guardian_consent_method || "online_admission_portal";
+
+      const { checkText } = require("../../services/contentModerationService");
+      const commentText = cleanValue(req.body?.comment || extras?.comment || extras?.remarks || "");
+      if (commentText) {
+        const mod = checkText(commentText);
+        if (mod.flagged) {
+          await query(
+            `INSERT INTO content_reports (reported_file_path, reason, details, status, institution_id, source)
+             VALUES (?, 'other', ?, 'open', ?, 'auto_filter')`,
+            [
+              `admission_comment:pending:${institutionId}`,
+              `Auto-flagged text: ${mod.original.slice(0, 200)}`,
+              institutionId
+            ]
+          ).catch(() => {});
+        }
+      }
 
       const instRows = await query(
         `SELECT id, institution_name, institution_code, is_active, is_suspended
@@ -3022,9 +3055,14 @@ function registerMiscLegacyRoutes(app) {
         });
       });
 
+      const { issueUploadToken } = require("../../services/uploadTokenService");
+      const uploadToken = await issueUploadToken(result.insertId, institutionId);
+
       res.json({
         message: "REQUEST SENT SUCCESSFULLY. PLEASE WAIT FOR INSTITUTION RESPONSE.",
-        request_id: result.insertId
+        request_id: result.insertId,
+        upload_token: uploadToken.token,
+        upload_token_expires_at: uploadToken.expires_at
       });
     })
   );
@@ -3683,14 +3721,30 @@ function registerMiscLegacyRoutes(app) {
     auth,
     enforcePermission(PERMISSIONS.CREATE),
     upload.single("file"),
+    validateUploadedFiles({
+      allowedMime: DOCUMENT_MIME,
+      undetectedMime: "text/plain",
+      maxBytes: Number(process.env.GENERAL_UPLOAD_MAX_BYTES || 10 * 1024 * 1024)
+    }),
     asyncHandler(async (req, res) => {
       if (!req.file) {
         return res.status(400).json({ error: "File upload failed." });
       }
+      const storedPath = `/uploads/${req.file.filename}`;
+      await registerUploadRecord({
+        storedPath,
+        institutionId: Number(req.user?.institution_id || 0) || null,
+        uploadedByUserId: Number(req.user?.id || 0) || null,
+        uploadedByIp: getClientIp(req),
+        mimeType: req.file.mimetype,
+        originalFilename: req.file.originalname,
+        sizeBytes: req.file.size,
+        sourceTable: "general_upload"
+      });
       await auditLog(req.user, "UPLOAD_FILE", "upload", null, { file: req.file.filename });
       res.json({
         fileName: req.file.filename,
-        filePath: `/uploads/${req.file.filename}`,
+        filePath: storedPath,
         mimeType: req.file.mimetype
       });
     })
@@ -3752,6 +3806,7 @@ function registerMiscLegacyRoutes(app) {
     enforceRole([ROLES.SYSTEM_DEVELOPER, ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION]),
     enforcePermission(PERMISSIONS.UPDATE),
     heroImageUploadMiddleware,
+    validateUploadedFiles({ allowedMime: IMAGE_MIME, maxBytes: HERO_IMAGE_MAX_BYTES }),
     asyncHandler(async (req, res) => {
       if (!req.file) {
         return res.status(400).json({ error: "Hero image file is required." });
@@ -5005,7 +5060,7 @@ function registerMiscLegacyRoutes(app) {
       if (isSuperSystemDeveloperUsername(username)) {
         if (normalizedRole !== ROLES.SUPER_SYSTEM_DEVELOPER) {
           return res.status(409).json({
-            error: "Username 952252 is reserved for Super System Developer (SSD) platform registration only.",
+            error: "Username ANYAMA254 is reserved for Super System Developer (SSD) platform registration only.",
             field: "username"
           });
         }
@@ -5178,6 +5233,12 @@ function registerMiscLegacyRoutes(app) {
         assigned_stream: assignedStream,
         is_class_teacher: Boolean(isClassTeacherFlag || effectiveRole === ROLES.CLASS_TEACHER)
       });
+      try {
+        const { grantDefaultModulesForUser } = require("../../services/leadershipModuleGrantService");
+        await grantDefaultModulesForUser(result.insertId, targetInstitutionId, effectiveRole, {
+          createdBy: req.user.id
+        });
+      } catch (_) { /* non-blocking */ }
       const welcomeDispatchMode = cleanValue(req.body?.send_welcome_via).toUpperCase() || "BOTH";
       const welcomeDestination = {
         email: cleanedEmail,

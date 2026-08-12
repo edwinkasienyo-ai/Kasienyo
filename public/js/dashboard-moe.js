@@ -259,9 +259,10 @@ const MOE_DASHBOARD = {
       || '<div class="imis-loading">Panel loader not ready</div>';
   },
 
-  renderAttendanceGrid(data) {
+  renderAttendanceGrid(data, opts = {}) {
     if (!data) return '<div class="imis-loading">Loading attendance…</div>';
-    const sourceEl = document.getElementById('moe-att-source');
+    const sourceId = opts.sourceId || 'moe-att-source';
+    const sourceEl = document.getElementById(sourceId);
     if (sourceEl) {
       const src = data.source || 'Learner Attendance Management → Daily Register';
       const sub = data.submodule_path || data.submodule || '';
@@ -284,6 +285,16 @@ const MOE_DASHBOARD = {
       <strong style="color:#f5d060;font-size:10px;">Institution totals — </strong>
       <span class="moe-h-sub">Present ${totals.present.toLocaleString()} · AWP ${totals.absent_with_permission.toLocaleString()} · AWoP ${totals.absent_without_permission.toLocaleString()}</span>
     </div>`;
+    const remarksHtml = `<div class="moe-daily-remarks">
+      <div class="moe-daily-remarks__box">
+        <strong>Class Teacher Remarks</strong>
+        <p>${data.classTeacherRemarks || '—'}</p>
+      </div>
+      <div class="moe-daily-remarks__box">
+        <strong>Principal / HOI Remarks</strong>
+        <p>${data.principalRemarks || '—'}</p>
+      </div>
+    </div>`;
     const byGrade = {};
     rows.forEach((r) => {
       const grade = r.grade || 'Unassigned';
@@ -298,10 +309,15 @@ const MOE_DASHBOARD = {
       const g = byGrade[grade];
       const streamHtml = g.streams.sort((a, b) => String(a.stream).localeCompare(String(b.stream))).map((s) => {
         const streamLabel = s.stream && s.stream !== '—' ? s.stream : 'Main';
+        const enrolled = Number(s.enrolled || 0);
+        const totalLabel = enrolled > 0
+          ? `TOTAL NO: ${enrolled.toLocaleString()} registered`
+          : 'TOTAL NO: No learner registered';
         return `<div class="moe-h-cell moe-h-stream">
           <div class="moe-h-stream-name">${streamLabel}</div>
           <div class="moe-h-num" style="color:#6ee89a;">P ${Number(s.present || 0).toLocaleString()}</div>
           <div class="moe-h-sub">AWP ${Number(s.absent_with_permission || 0).toLocaleString()} · AWoP ${Number(s.absent_without_permission || 0).toLocaleString()}</div>
+          <div class="moe-h-sub" style="color:#ffbb45;">${totalLabel}</div>
         </div>`;
       }).join('');
       return `<div class="moe-h-col">
@@ -310,7 +326,7 @@ const MOE_DASHBOARD = {
         <div class="moe-h-total">Grade total — P ${g.present.toLocaleString()} · AWP ${g.awp.toLocaleString()} · AWoP ${g.awop.toLocaleString()}</div>
       </div>`;
     }).join('');
-    return `${totalsHtml}<div class="moe-h-grid">${cols}</div>`;
+    return `${totalsHtml}${remarksHtml}<div class="moe-h-grid">${cols}</div>`;
   },
 
   renderDisciplineTable(data, filters) {
@@ -325,7 +341,7 @@ const MOE_DASHBOARD = {
       || null;
     return window.IMIS_NATIONAL_PANELS?.renderInstitutionAssets(data, {
       institutionId: instId,
-      showUpload: window.IMIS_NATIONAL_PANELS?.canUploadInstitutionAssets?.() && !window.IMIS_NATIONAL_PANELS?.isMinistryOversightRole?.()
+      showUpload: false
     }) || '<div class="imis-loading">Panel loader not ready</div>';
   },
 
@@ -409,9 +425,11 @@ const MOE_DASHBOARD = {
       ]);
     }
 
-    const hasAny = (stats?.hasData) || (enrollment?.hasData) || (counties?.hasData);
-    const noDataMsg = hasAny ? '' : `No data available for ${filters.academic_year}, ${filters.term_name}${filters.institution_name ? `, ${filters.institution_name}` : ''}.`;
-    IMIS_NATIONAL_FILTERS.showNoData(this.pickerIds.noData, noDataMsg);
+    const yearOk = IMIS_NATIONAL_FILTERS.academicYearHasDashboardData(filters.academic_year);
+    const emptyMsg = IMIS_NATIONAL_FILTERS.emptyYearMessage(
+      filters.academic_year, filters.term_name, filters.institution_name
+    );
+    IMIS_NATIONAL_FILTERS.showNoData(this.pickerIds.noData, yearOk ? '' : emptyMsg);
 
     const titleEl = document.getElementById('moe-title');
     if (titleEl) {
@@ -438,6 +456,35 @@ const MOE_DASHBOARD = {
     }
 
     this.renderExamPerformance(null, filters);
+
+    const emptyPanel = window.IMIS_NATIONAL_PANELS?.renderEmptyYearState?.(emptyMsg)
+      || `<div class="imis-loading">${emptyMsg}</div>`;
+
+    if (!yearOk) {
+      ['moe-total-learners', 'moe-disability-learners', 'moe-male', 'moe-female', 'moe-enroll-term',
+        'moe-enroll-yoy', 'moe-enroll-trend', 'moe-gpi', 'moe-att', 'moe-chronic-abs',
+        'moe-teacher-present', 'moe-teacher-awop', 'moe-institutions', 'moe-not-reporting', 'moe-dropout'
+      ].forEach((id) => V.setKPI(id, '—', 'No data for selected academic year'));
+      const gridEl0 = document.getElementById('moe-grade-stream-grid');
+      if (gridEl0) gridEl0.innerHTML = emptyPanel;
+      const countyEl0 = document.getElementById('moe-county-rows');
+      if (countyEl0) countyEl0.innerHTML = emptyPanel;
+      const financeEl0 = document.getElementById('moe-finance-rows');
+      if (financeEl0) financeEl0.innerHTML = emptyPanel;
+      const lr0 = document.getElementById('moe-learners-register-mount');
+      if (lr0) lr0.innerHTML = emptyPanel;
+      const bom0 = document.getElementById('moe-bom-grid');
+      if (bom0) bom0.innerHTML = emptyPanel;
+      const attT0 = document.getElementById('moe-att-toolbar');
+      if (attT0) attT0.innerHTML = '';
+      const att0 = document.getElementById('moe-att-grid');
+      if (att0) att0.innerHTML = emptyPanel;
+      const disc0 = document.getElementById('moe-discipline-rows');
+      if (disc0) disc0.innerHTML = emptyPanel;
+      const assets0 = document.getElementById('moe-assets-rows');
+      if (assets0) assets0.innerHTML = emptyPanel;
+      return;
+    }
 
     if (stats) {
       const total = IMIS_DATA.safe(stats.totalLearners ?? stats.learners?.total, 0);
@@ -499,7 +546,7 @@ const MOE_DASHBOARD = {
     if (financeEl) {
       financeEl.innerHTML = window.IMIS_NATIONAL_PANELS?.renderFinanceRecords(finance, filters, { prefix: 'moe' })
         || '<div class="imis-loading">Finance data unavailable</div>';
-      window.IMIS_NATIONAL_PANELS?.bindFinanceEnter?.(financeEl);
+      window.IMIS_NATIONAL_PANELS?.bindFinancePanel?.(financeEl, { prefix: 'moe', params: { institution_id: filters.institution_id } });
     }
 
     const lrMount = document.getElementById('moe-learners-register-mount');

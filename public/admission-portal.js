@@ -115,6 +115,12 @@
     if (!document.getElementById("learnerName").value.trim()) return show("Learner name is required.", "error");
     if (learner_type === "NEW" && !grade_or_form) return show("Select a grade.", "error");
     if (!applicant_email) return show("Email is required for tracking.", "error");
+    const consentEl = document.getElementById("guardianConsentGiven");
+    if (consentEl && !consentEl.checked) {
+      return show("Parent/guardian consent is required before submitting.", "error");
+    }
+    payload_json.guardian_consent_given = true;
+    payload_json.guardian_consent_method = "online_admission_portal";
     const data = await PortalApi.postJson("/api/public/online-admission-requests", {
       applicant_email,
       applicant_mobile: document.getElementById("applicantPhone").value.trim(),
@@ -131,6 +137,10 @@
     if (data.request_id) {
       document.getElementById("trackRequestId").value = String(data.request_id);
       document.getElementById("trackApplicantEmail").value = applicant_email;
+    }
+    if (data.upload_token) {
+      window.__imisAdmissionUploadToken = data.upload_token;
+      window.__imisAdmissionUploadTokenExpiresAt = data.upload_token_expires_at || null;
     }
   }, {
     onError: (msg) => {

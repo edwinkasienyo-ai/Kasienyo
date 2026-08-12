@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Data Protection &amp; Compliance — THE-IMIS</title>
+    <link rel="stylesheet" href="/css/portal.css" />
+  </head>
+  <body class="portal-body">
+    <main class="portal-shell">
+      <article class="portal-card">
+        <h1>Data Protection &amp; Compliance</h1>
+        <div id="cert-status">Loading certificate status…</div>
+        <p class="small-note"><a href="/privacy-policy.html">Privacy Policy</a></p>
+      </article>
+    </main>
+    <script>
+      fetch("/api/public/compliance/certificates")
+        .then((r) => r.json())
+        .then((data) => {
+          const el = document.getElementById("cert-status");
+          const certs = data.certificates || [];
+          const odpc = certs.find((c) => c.cert_type === "odpc_controller");
+          if (odpc) {
+            el.innerHTML = `<p><strong>ODPC Registration:</strong> ${odpc.cert_number || "Registered"}</p>
+              <p>Issued: ${odpc.issued_date || "—"} · Expires: ${odpc.expires_date || "—"}</p>`;
+          } else {
+            el.innerHTML = "<p>ODPC controller registration certificate pending upload by the Super System Developer.</p>";
+          }
+        })
+        .catch(() => {
+          document.getElementById("cert-status").textContent = "Unable to load compliance status.";
+        });
+    </script>
+  </body>
+</html>

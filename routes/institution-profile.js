@@ -5,6 +5,9 @@ const fs = require("fs");
 const multer = require("multer");
 const { ROLES, PERMISSIONS } = require("../src/config/constants");
 const profileSvc = require("../src/services/institutionProfileService");
+const { validateUploadedFiles } = require("../src/middleware/validateUploadedFiles");
+const { IMAGE_MIME, DOCUMENT_MIME } = require("../src/services/uploadValidationService");
+const { registerUploadRecord } = require("../src/services/uploadRegistryService");
 
 const REV = "rev168-v1";
 
@@ -97,6 +100,7 @@ function mountInstitutionProfileRoutes(app, deps = {}) {
     `${base}/logo`,
     auth,
     upload.single("logo"),
+    validateUploadedFiles({ allowedMime: IMAGE_MIME, maxBytes: 12 * 1024 * 1024 }),
     asyncHandler(async (req, res) => {
       if (!profileRoles(req, res)) return;
       const institutionId = await resolveInstitutionId(req);
@@ -121,6 +125,11 @@ function mountInstitutionProfileRoutes(app, deps = {}) {
     `${base}/learners/parse-document`,
     auth,
     upload.single("document"),
+    validateUploadedFiles({
+      allowedMime: DOCUMENT_MIME,
+      undetectedMime: "text/plain",
+      maxBytes: 12 * 1024 * 1024
+    }),
     asyncHandler(async (req, res) => {
       if (!profileRoles(req, res)) return;
       const institutionId = await resolveInstitutionId(req);

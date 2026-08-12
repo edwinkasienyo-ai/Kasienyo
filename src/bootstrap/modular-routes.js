@@ -28,6 +28,7 @@ const {
   normalizeDateTime,
   normalizeRole,
   parseStoredJson,
+  publicWriteRateLimit,
   query,
   requireStrongPassword,
   resolveTenantInstitutionId,
@@ -38,6 +39,13 @@ const {
 
 function registerModularRoutes(app) {
   // === Modular route registrations (restored after disk cleanup) ===
+  try {
+    const { registerRouteModuleGuards } = require("../middleware/routeModuleGuard");
+    registerRouteModuleGuards(app, auth, enforceModuleAccess);
+  } catch (guardErr) {
+    console.warn("Route module guards not registered:", guardErr.message);
+  }
+
   function resolvePlatformServiceInstitutionScope(user, requestedInstitutionId) {
     const requested = Number(requestedInstitutionId || 0);
     if (canManageAcrossInstitutions(user) && requested) return requested;
@@ -596,6 +604,8 @@ function registerModularRoutes(app) {
       auth,
       asyncHandler,
       query,
+      enforceModuleAccess,
+      MODULE_KEYS,
       resolvePlatformServiceInstitutionScope
     });
   } catch (dashApiErr) {
@@ -1049,6 +1059,22 @@ function registerModularRoutes(app) {
     });
   } catch (csgErr) {
     console.warn("Central SMS Gateway routes not mounted:", csgErr.message);
+  }
+
+  try {
+    const { mountComplianceRoutes } = require("../../routes/compliance");
+    mountComplianceRoutes(app, {
+      auth,
+      asyncHandler,
+      query,
+      auditLog,
+      enforceModuleAccess,
+      MODULE_KEYS,
+      publicWriteRateLimit
+    });
+    console.log("[IIMS] Compliance routes mounted at /api/compliance and /api/public/data-subject-requests");
+  } catch (complianceErr) {
+    console.warn("Compliance routes not mounted:", complianceErr.message);
   }
 
   try {

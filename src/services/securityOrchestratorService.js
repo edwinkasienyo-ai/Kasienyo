@@ -191,13 +191,18 @@ async function buildThreatFeedFromDb() {
   try {
     await ensureLoginAttemptsTable().catch(() => {});
     const fails = await query(
-      `SELECT JSON_UNQUOTE(JSON_EXTRACT(details_json, '$.ip_address')) AS ip_address,
-              COUNT(*) AS n, MAX(created_at) AS last_at
-       FROM activity_logs
-       WHERE action = 'LOGIN_FAILED' AND created_at >= DATE_SUB(NOW(), INTERVAL 1 HOUR)
-         AND JSON_EXTRACT(details_json, '$.ip_address') IS NOT NULL
-       GROUP BY ip_address HAVING n >= 3
-       ORDER BY n DESC LIMIT 10`
+      `SELECT ip_address,
+              COUNT(*) AS n,
+              MAX(created_at) AS last_at,
+              GROUP_CONCAT(DISTINCT username ORDER BY created_at DESC SEPARATOR ', ') AS usernames
+       FROM login_attempts
+       WHERE success = 0
+         AND created_at >= DATE_SUB(NOW(), INTERVAL 1 HOUR)
+         AND ip_address IS NOT NULL AND ip_address <> ''
+       GROUP BY ip_address
+       HAVING n >= 3
+       ORDER BY n DESC
+       LIMIT 10`
     );
     fails.forEach((f) => {
       items.push({
@@ -207,8 +212,9 @@ async function buildThreatFeedFromDb() {
         severity: f.n >= 5 ? "HIGH" : "LOW",
         message: `Failed login ×${f.n}`,
         ip: f.ip_address,
+        username: String(f.usernames || "").split(",")[0] || null,
         timestamp: f.last_at,
-        source: "activity_logs",
+        source: "login_attempts",
         expandable: false
       });
     });

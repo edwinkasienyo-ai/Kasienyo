@@ -147,6 +147,28 @@ const TSC_DASHBOARD = {
           </div>
         </div>
 
+        ${this.staticSection('tsc-attendance', 'fa-calendar-check', 'Learners Attendance Analysis', '#6ee89a')}
+          <div class="imis-card imis-v2-card" style="background:${card};">
+            <div class="imis-card-title" style="color:${accent};">
+              Daily Register — Today
+              <span class="imis-source-tag">Source: LAM → Daily Register</span>
+            </div>
+            <div id="tsc-att-source" class="moe-source-note"></div>
+            <div id="tsc-att-toolbar"></div>
+            <div id="tsc-att-grid" class="moe-h-grid-wrap"></div>
+          </div>
+        </div>
+
+        ${this.staticSection('tsc-staff-clock', 'fa-clock', 'Teaching Staff Clock-In / Clock-Out', '#ffbb45')}
+          <div class="imis-card imis-v2-card" style="background:${card};">
+            <div class="imis-card-title" style="color:${accent};">
+              Teachers Daily Clock-In / Clock-Out Register
+              <span class="imis-source-tag">Source: Staff Attendance → attendance_records</span>
+            </div>
+            <div id="tsc-staff-clock-rows"></div>
+          </div>
+        </div>
+
         ${this.staticSection('tsc-discipline', 'fa-gavel', 'Learners Discipline Records', '#ff7070')}
           <div class="imis-card imis-v2-card" style="background:${card};">
             <div class="imis-card-title" style="color:${accent};">
@@ -170,9 +192,12 @@ const TSC_DASHBOARD = {
         ${this.staticSection('tsc-lesson', 'fa-chalkboard', 'Teacher Lesson Coverage', '#ffbb45')}
           <div class="imis-card imis-v2-card" style="background:${card};margin-bottom:8px;">
             <div class="imis-card-title" style="color:${accent};">Select TSC Teacher (TSC Number Required)</div>
-            <select id="tsc-teacher-select" class="imis-select" style="max-width:480px;">
-              <option value="">— Select teacher with TSC number —</option>
-            </select>
+            <div class="moe-teacher-select-row">
+              <select id="tsc-teacher-select" class="imis-select moe-teacher-select-input">
+                <option value="">— Select teacher with TSC number —</option>
+              </select>
+              <button type="button" class="moe-icon-btn moe-icon-btn--sm moe-process-btn" id="tsc-teacher-process" title="Load teacher timetable and records"><i class="fa fa-gears"></i> Process</button>
+            </div>
             <div id="tsc-teacher-select-note" class="moe-source-note"></div>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;" class="imis-mid-row">
@@ -206,10 +231,17 @@ const TSC_DASHBOARD = {
 
   bindEvents() {
     IMIS_NATIONAL_FILTERS.bindPickerEvents('tsc', this.pickerIds, () => this.reload());
-    this.panel?.addEventListener('change', (e) => {
-      if (e.target?.id === 'tsc-teacher-select') {
-        this.selectedTeacherId = Number(e.target.value || 0) || null;
-        void this.loadTeacherDetail(this.selectedTeacherId);
+    this.panel?.addEventListener('click', (e) => {
+      if (e.target?.closest('#tsc-teacher-process')) {
+        const sel = document.getElementById('tsc-teacher-select');
+        const note = document.getElementById('tsc-teacher-select-note');
+        const tid = sel?.value || null;
+        if (!tid) {
+          if (note) note.textContent = 'Select a teacher with a TSC number, then click Process.';
+          return;
+        }
+        this.selectedTeacherId = tid;
+        void this.loadTeacherDetail(tid);
       }
     });
   },
@@ -273,6 +305,13 @@ const TSC_DASHBOARD = {
       || '<div class="imis-loading">Panel loader not ready</div>';
   },
 
+  renderStaffClockRegister(data, stats) {
+    if (window.IMIS_NATIONAL_PANELS?.renderStaffClockRegister) {
+      return IMIS_NATIONAL_PANELS.renderStaffClockRegister({ ...data, totals: data?.totals || stats?.teacherAttendanceToday }, 'tsc');
+    }
+    return '<div class="imis-loading">Clock register panel not ready</div>';
+  },
+
   renderAssetsTable(data, filters) {
     const instId = filters?.institution_id
       || IMIS_NATIONAL_FILTERS.getFilters('tsc').institution_id
@@ -281,7 +320,7 @@ const TSC_DASHBOARD = {
     return window.IMIS_NATIONAL_PANELS?.renderInstitutionAssets(data, {
       institutionId: instId,
       prefix: 'tsc',
-      showUpload: window.IMIS_NATIONAL_PANELS?.canUploadInstitutionAssets?.() && !window.IMIS_NATIONAL_PANELS?.isMinistryOversightRole?.()
+      showUpload: false
     }) || '<div class="imis-loading">Panel loader not ready</div>';
   },
 
@@ -418,7 +457,8 @@ const TSC_DASHBOARD = {
         selectId: 'tsc-teacher-select',
         noteId: 'tsc-teacher-select-note',
         selectedId: this.selectedTeacherId,
-        institutionScoped: Boolean(IMIS_NATIONAL_FILTERS.getFilters('tsc').institution_id)
+        institutionScoped: Boolean(IMIS_NATIONAL_FILTERS.getFilters('tsc').institution_id),
+        relaxTsc: Boolean(IMIS_NATIONAL_FILTERS.getFilters('tsc').institution_id)
       });
     }
     const sel = document.getElementById('tsc-teacher-select');
@@ -435,7 +475,7 @@ const TSC_DASHBOARD = {
         ? `${list.length} TSC-registered teacher(s) with valid TSC numbers`
         : 'No teachers with TSC numbers in this scope — register TSC numbers in Teacher Bio Data';
     }
-    if (current && [...sel.options].some((o) => Number(o.value) === current)) {
+    if (current && [...sel.options].some((o) => String(o.value) === String(current))) {
       sel.value = String(current);
     }
   },
@@ -494,7 +534,7 @@ const TSC_DASHBOARD = {
       _: Date.now()
     };
 
-    let moeStats; let stats; let enrollment; let bom; let establishment; let laRatio; let leave; let teachers; let discipline; let assets; let finance;
+    let moeStats; let stats; let enrollment; let bom; let establishment; let laRatio; let leave; let teachers; let discipline; let assets; let finance; let attGrid; let staffClock;
     if (window.IMIS_DASH_HUB?.loadNationalPanels) {
       const snap = await IMIS_DASH_HUB.loadNationalPanels(params);
       moeStats = snap.moeStats;
@@ -508,8 +548,9 @@ const TSC_DASHBOARD = {
       discipline = snap.discipline;
       assets = snap.assets;
       finance = snap.finance;
+      attGrid = snap.attGrid;
     } else {
-      [moeStats, stats, enrollment, bom, establishment, laRatio, leave, teachers, discipline, assets, finance] = await Promise.all([
+      [moeStats, stats, enrollment, bom, establishment, laRatio, leave, teachers, attGrid, discipline, assets, finance] = await Promise.all([
         IMIS_DATA.getMoEStats(params),
         IMIS_DATA.getTSCStats(params),
         IMIS_DATA.getTSCEnrollment(params),
@@ -518,15 +559,31 @@ const TSC_DASHBOARD = {
         IMIS_DATA.getTSCLaRatio(params),
         IMIS_DATA.getTSCLeave(params),
         IMIS_DATA.getTSCTeachers(params),
+        IMIS_DATA.getMoEAttendanceGrid(params),
         IMIS_DATA.getMoEDiscipline(params),
         IMIS_DATA.getMoEAssets(params),
         IMIS_DATA.getMoEFinanceRecords(params)
       ]);
     }
+    try {
+      const savedClock = window.IMIS_NATIONAL_PANELS?.readClockToolbarValues?.('tsc')
+        || window.IMIS_CLOCK_PANEL_STATE?.tsc
+        || {};
+      staffClock = await IMIS_DATA.getTSCStaffClockRegister?.({
+        ...params,
+        period_type: savedClock.periodType || 'day',
+        start_date: savedClock.startDate || new Date().toISOString().slice(0, 10),
+        end_date: savedClock.endDate || savedClock.startDate || new Date().toISOString().slice(0, 10)
+      });
+    } catch (_) {
+      staffClock = null;
+    }
 
-    const hasAny = moeStats?.hasData || stats?.hasData || enrollment?.hasData || (teachers?.teachers?.length > 0);
-    IMIS_NATIONAL_FILTERS.showNoData(this.pickerIds.noData, hasAny ? '' :
-      `No TSC teacher data for ${filters.academic_year}, ${filters.term_name}${filters.institution_name ? `, ${filters.institution_name}` : ''}.`);
+    const yearOk = IMIS_NATIONAL_FILTERS.academicYearHasDashboardData(filters.academic_year);
+    const emptyMsg = IMIS_NATIONAL_FILTERS.emptyYearMessage(
+      filters.academic_year, filters.term_name, filters.institution_name
+    );
+    IMIS_NATIONAL_FILTERS.showNoData(this.pickerIds.noData, yearOk ? '' : emptyMsg);
 
     const titleEl = document.getElementById('tsc-title');
     if (titleEl) {
@@ -536,6 +593,28 @@ const TSC_DASHBOARD = {
     }
     const pill = document.getElementById('tsc-scope-pill');
     if (pill) pill.textContent = filters.institution_name ? 'Institution' : 'National';
+
+    const emptyPanel = window.IMIS_NATIONAL_PANELS?.renderEmptyYearState?.(emptyMsg)
+      || `<div class="imis-loading">${emptyMsg}</div>`;
+
+    if (!yearOk) {
+      ['tsc-total-learners', 'tsc-disability-learners', 'tsc-male-learners', 'tsc-female-learners',
+        'tsc-enroll-term', 'tsc-enroll-yoy', 'tsc-enroll-trend', 'tsc-gpi', 'tsc-att', 'tsc-chronic-abs',
+        'tsc-teacher-present', 'tsc-teacher-awop', 'tsc-institutions', 'tsc-not-reporting', 'tsc-dropout',
+        'tsc-total-teachers', 'tsc-male', 'tsc-female', 'tsc-on-leave', 'tsc-tlr', 'tsc-missing-tsc', 'tsc-vacancies'
+      ].forEach((id) => V.setKPI(id, '—', 'No data for selected academic year'));
+      const emptyIds = ['tsc-grade-stream-grid', 'tsc-finance-rows', 'tsc-learners-register-mount', 'tsc-bom-grid',
+        'tsc-att-grid', 'tsc-staff-clock-rows', 'tsc-discipline-rows', 'tsc-assets-rows', 'tsc-establishment-rows',
+        'tsc-la-ratio-grid', 'tsc-leave-rows'];
+      emptyIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = emptyPanel;
+      });
+      const attT = document.getElementById('tsc-att-toolbar');
+      if (attT) attT.innerHTML = '';
+      this.populateTeacherSelect([]);
+      return;
+    }
 
     this.paintMoEStats(moeStats, filters);
 
@@ -550,13 +629,16 @@ const TSC_DASHBOARD = {
     }
 
     const gridEl = document.getElementById('tsc-grade-stream-grid');
-    if (gridEl) gridEl.innerHTML = this.renderGradeStreamGrid(enrollment?.gradeStreamGrid);
+    if (gridEl) {
+      gridEl.innerHTML = window.IMIS_DASH_SHARED?.renderGradeStreamGrid?.(enrollment?.gradeStreamGrid)
+        || this.renderGradeStreamGrid(enrollment?.gradeStreamGrid);
+    }
 
     const financeEl = document.getElementById('tsc-finance-rows');
     if (financeEl) {
       financeEl.innerHTML = window.IMIS_NATIONAL_PANELS?.renderFinanceRecords(finance, filters, { prefix: 'tsc' })
         || '<div class="imis-loading">Finance data unavailable</div>';
-      window.IMIS_NATIONAL_PANELS?.bindFinanceEnter?.(financeEl);
+      window.IMIS_NATIONAL_PANELS?.bindFinancePanel?.(financeEl, { prefix: 'tsc', params: { institution_id: filters.institution_id } });
     }
 
     const lrMount = document.getElementById('tsc-learners-register-mount');
@@ -569,6 +651,27 @@ const TSC_DASHBOARD = {
     if (bomEl) {
       bomEl.innerHTML = this.renderBomGrid(bom);
       window.IMIS_NATIONAL_PANELS?.bindBomPa?.(bomEl, { prefix: 'tsc', params: { institution_id: filters.institution_id } });
+    }
+
+    const attToolbar = document.getElementById('tsc-att-toolbar');
+    if (attToolbar) {
+      attToolbar.innerHTML = window.IMIS_NATIONAL_PANELS?.renderDailyRegisterToolbar?.('tsc', attGrid) || '';
+      window.IMIS_NATIONAL_PANELS?.bindDailyRegister?.(attToolbar, { prefix: 'tsc', params: { institution_id: filters.institution_id } });
+    }
+    const attEl = document.getElementById('tsc-att-grid');
+    if (attEl && window.MOE_DASHBOARD?.renderAttendanceGrid) {
+      attEl.innerHTML = MOE_DASHBOARD.renderAttendanceGrid(attGrid, { sourceId: 'tsc-att-source' });
+    }
+
+    const clockEl = document.getElementById('tsc-staff-clock-rows');
+    if (clockEl && window.IMIS_NATIONAL_PANELS?.mountStaffClockPanel) {
+      void IMIS_NATIONAL_PANELS.mountStaffClockPanel('tsc', { institution_id: filters.institution_id }, staffClock);
+    } else if (clockEl) {
+      clockEl.innerHTML = this.renderStaffClockRegister(staffClock, moeStats);
+      window.IMIS_NATIONAL_PANELS?.bindStaffClock?.(clockEl, {
+        prefix: 'tsc',
+        params: { institution_id: filters.institution_id }
+      });
     }
 
     const discEl = document.getElementById('tsc-discipline-rows');

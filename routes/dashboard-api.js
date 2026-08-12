@@ -1,7 +1,7 @@
 /**
  * IMIS Dashboard API routes — institution & national aggregate endpoints (Rev 281).
  */
-const REV = "rev632-dash-gov-security";
+const REV = "rev639-dash-cache-unblock";
 const DEFAULT_DISCIPLINE_OFFENCES_FALLBACK = [
   { code: "physical-fights", name: "Physical fights", severity: "major" },
   { code: "bullying", name: "Bullying of other learners", severity: "major" },
@@ -23,9 +23,12 @@ const DEFAULT_DISCIPLINE_OFFENCES_FALLBACK = [
 const fs = require("fs");
 const path = require("path");
 const multer = require("multer");
+const { validateUploadedFiles } = require("../src/middleware/validateUploadedFiles");
+const { DOCUMENT_MIME } = require("../src/services/uploadValidationService");
+const { registerUploadRecord } = require("../src/services/uploadRegistryService");
 const { formatEatDatetimeLocal, parseEatMs, eatNowMs } = require("../src/utils/kenyaTime");
-const { sendSimplePdf } = require("../src/services/exportService");
-const { loadInstitutionRegisterHeaderMeta } = require("../src/bootstrap/shared");
+const { sendSimplePdf, sendLetterheadDocumentPdf, formatPrintTimestamp } = require("../src/services/exportService");
+const { loadInstitutionRegisterHeaderMeta, isSuperSystemDeveloperRole, normalizeRole } = require("../src/bootstrap/shared");
 const { buildJoelMeritRow } = require("../src/services/joelOminoLearningAreaGroups");
 const { standardizeGradeLabel } = require("../src/utils/gradeLabels");
 const { isSpecialMarkCode, sqlMarkFilled, sqlMarkFilledNonEmpty } = require("../src/utils/examMarksSpecialCodes");
@@ -108,6 +111,28 @@ function pickPrimaryActiveBatch(batches = []) {
   if (etT2.length) return etT2[0];
   const et = sorted.find((b) => /-ET-/i.test(String(b.batch_number || "")) || /end/i.test(String(b.exam_session || "")));
   return et || sorted[0];
+}
+
+/** Prefer ET-SEL / ET batches, but fall back to the active batch with the most marks entered. */
+async function pickPrimaryActiveBatchWithMarks(query, institutionId, batches = []) {
+  const sorted = sortActiveExamBatches(batches);
+  if (!sorted.length) return null;
+  const preferred = pickPrimaryActiveBatch(sorted);
+  const tryOrder = preferred
+    ? [preferred, ...sorted.filter((b) => Number(b.id) !== Number(preferred.id))]
+    : sorted;
+  for (const batch of tryOrder) {
+    const row = await safeRow(
+      query,
+      `SELECT COUNT(DISTINCT learner_id) AS learners
+       FROM exam_marks_records
+       WHERE institution_id = ? AND batch_id = ?
+         AND ${sqlMarkFilledNonEmpty("exam_marks_records")}`,
+      [institutionId, batch.id]
+    );
+    if (toNum(row.learners) > 0) return batch;
+  }
+  return preferred || sorted[0] || null;
 }
 
 async function resolveBatchRosterRows(query, institutionId, batchRow) {
@@ -1113,7 +1138,9 @@ async function buildCurrentExamPerformance(query, institutionId, opts = {}) {
   }
   const activeOnly = batches.filter((b) => String(b.status || "").toLowerCase() === "active");
   const sorted = sortActiveExamBatches(activeOnly.length ? activeOnly : batches);
-  const currentBatch = opts.batchId ? sorted[0] : pickPrimaryActiveBatch(sorted);
+  const currentBatch = opts.batchId
+    ? sorted[0]
+    : await pickPrimaryActiveBatchWithMarks(query, institutionId, sorted);
   if (!currentBatch) return null;
 
   let learners = [];
@@ -1777,6 +1804,49 @@ function academicYearStartYear(academicYear = "") {
   return m ? Number(m[1]) : null;
 }
 
+const DASHBOARD_DATA_MIN_START_YEAR = 2026;
+
+function dashboardYearHasData(academicYear = "") {
+  const start = academicYearStartYear(academicYear);
+  if (!start) return true;
+  return start >= DASHBOARD_DATA_MIN_START_YEAR;
+}
+
+function buildExportPrintMeta(req) {
+  const user = req.user || {};
+  return {
+    printed_by: clean(user.full_name || user.username || "System User"),
+    printed_by_title: clean(user.job_title || user.designation || ""),
+    printed_by_role: clean(user.role || ""),
+    printed_at: formatPrintTimestamp(new Date())
+  };
+}
+
+function clockPeriodLabel(period = {}) {
+  const type = String(period.periodType || "day").toLowerCase();
+  const start = period.startDate || "";
+  const end = period.endDate || start;
+  if (type === "day") return `Day · ${start}`;
+  if (type === "week") return `Week · ${start} — ${end}`;
+  if (type === "month") return `Month · ${start} — ${end}`;
+  if (type === "term") return `Term · ${start} — ${end}`;
+  if (type === "year") return `Year · ${start} — ${end}`;
+  return `${start}${end !== start ? ` — ${end}` : ""}`;
+}
+
+function enumerateClockDays(startDate, endDate) {
+  const days = [];
+  const start = new Date(startDate);
+  const end = new Date(endDate);
+  if (Number.isNaN(start.getTime()) || Number.isNaN(end.getTime())) return days;
+  const cursor = new Date(start);
+  while (cursor <= end) {
+    days.push(formatIsoDateOnly(cursor));
+    cursor.setDate(cursor.getDate() + 1);
+  }
+  return days;
+}
+
 function sqlLearnerTermJoinedMatch(term, params) {
   if (!term) return "";
   const num = termNumberFromLabel(term);
@@ -1797,6 +1867,182 @@ function sqlLearnerTermJoinedMatch(term, params) {
 function sqlActiveLearnersClause(alias = "l") {
   return ` AND LOWER(COALESCE(${alias}.status,'active')) IN ('active','in session','continuing')
            AND LOWER(COALESCE(${alias}.conduct_status,'')) NOT IN ('transferred','expelled','suspended') `;
+}
+
+function sqlLearnerGradeExpr(alias = "l") {
+  return `COALESCE(NULLIF(TRIM(${alias}.grade), ''), NULLIF(TRIM(${alias}.form_name), ''), 'Unassigned')`;
+}
+
+function sqlLearnerStreamExpr(alias = "l") {
+  return `COALESCE(NULLIF(TRIM(${alias}.stream), ''), '—')`;
+}
+
+function sqlTeacherCategoryExpr(alias = "tp") {
+  return `COALESCE(NULLIF(TRIM(${alias}.category), ''), 'General')`;
+}
+
+function sqlTeacherLaExpr(alias = "tp") {
+  return `COALESCE(NULLIF(TRIM(${alias}.major_subject), ''), NULLIF(TRIM(${alias}.other_subject), ''), 'Unassigned')`;
+}
+
+function formatIsoDateOnly(value) {
+  const d = value instanceof Date ? value : new Date(value);
+  if (Number.isNaN(d.getTime())) return "";
+  return d.toISOString().slice(0, 10);
+}
+
+function parseClockPeriodRange(periodType = "day", startRaw = "", endRaw = "") {
+  const type = String(periodType || "day").toLowerCase();
+  let start = clean(startRaw);
+  let end = clean(endRaw);
+  if (type === "day") {
+    if (!start) start = formatIsoDateOnly(new Date());
+    end = start;
+  } else if (type === "week") {
+    if (!start) start = formatIsoDateOnly(new Date());
+    const anchor = new Date(start);
+    const dow = anchor.getDay();
+    const mondayOffset = dow === 0 ? -6 : 1 - dow;
+    const monday = new Date(anchor);
+    monday.setDate(anchor.getDate() + mondayOffset);
+    const sunday = new Date(monday);
+    sunday.setDate(monday.getDate() + 6);
+    start = formatIsoDateOnly(monday);
+    end = formatIsoDateOnly(sunday);
+  } else {
+    if (!start) start = formatIsoDateOnly(new Date());
+    if (!end) end = start;
+    if (start > end) {
+      const tmp = start;
+      start = end;
+      end = tmp;
+    }
+  }
+  return { periodType: type, startDate: start, endDate: end };
+}
+
+async function resolvePrincipalHoiName(query, institutionId) {
+  if (!institutionId) return "Principal / HOI";
+  const row = await safeRow(
+    query,
+    `SELECT full_name FROM users
+     WHERE institution_id = ? AND is_active = 1
+       AND (
+         UPPER(COALESCE(role,'')) LIKE '%HEAD%'
+         OR UPPER(COALESCE(role,'')) LIKE '%PRINCIPAL%'
+         OR UPPER(COALESCE(role,'')) LIKE '%HOI%'
+       )
+     ORDER BY
+       CASE WHEN UPPER(COALESCE(role,'')) LIKE '%HEAD_OF_INSTITUTION%' THEN 0 ELSE 1 END,
+       id ASC
+     LIMIT 1`,
+    [institutionId]
+  ).catch(() => null);
+  return clean(row?.full_name) || "Principal / HOI";
+}
+
+async function resolveClassTeacherName(query, institutionId, grade, stream) {
+  if (!institutionId || !grade) return "Class Teacher";
+  const params = [institutionId, grade];
+  let sql = `SELECT teacher_name FROM teacher_timetable
+             WHERE institution_id = ? AND grade = ?`;
+  if (stream) {
+    sql += " AND (stream = ? OR stream IS NULL OR TRIM(stream) = '' OR stream = 'Main')";
+    params.push(stream);
+  }
+  sql += " GROUP BY teacher_name ORDER BY COUNT(*) DESC LIMIT 1";
+  const row = await safeRow(query, sql, params).catch(() => null);
+  return clean(row?.teacher_name) || "Class Teacher";
+}
+
+function resolveNationalPrinterMeta(user = {}) {
+  const role = normalizeRole(user.role || "");
+  const name = clean(user.full_name || user.username || "System User");
+  if (isSuperSystemDeveloperRole(role) || /SYSTEM_DEVELOPER|SUPER_SYSTEM/i.test(role)) {
+    return { name, role: "Super System Developer" };
+  }
+  if (/MINISTRY|MOE|FDJSE/i.test(role)) {
+    return { name, role: "Ministry of Education" };
+  }
+  if (/TSC|TEACHERS_SERVICE/i.test(role)) {
+    return { name, role: "Teachers Service Commission" };
+  }
+  return null;
+}
+
+async function buildExportSignatory(req, query, institutionId, kind = "institution") {
+  const principalName = await resolvePrincipalHoiName(query, institutionId);
+  const national = resolveNationalPrinterMeta(req.user || {});
+  const grade = clean(req.query?.grade || "");
+  const stream = clean(req.query?.stream || "");
+
+  if (kind === "misconduct") {
+    if (national) {
+      return {
+        layout: "triple",
+        leftName: principalName,
+        leftRole: "Principal / Head of Institution",
+        centerName: national.name,
+        centerRole: national.role,
+        rightLabel: "Institution Stamp"
+      };
+    }
+    return {
+      layout: "center-stamp",
+      centerName: principalName,
+      centerRole: "Principal / Head of Institution",
+      rightLabel: "Institution Stamp"
+    };
+  }
+
+  if (kind === "daily-register-class") {
+    const classTeacher = await resolveClassTeacherName(query, institutionId, grade, stream);
+    return {
+      layout: "class-register",
+      leftName: classTeacher,
+      leftRole: "Class Teacher",
+      centerName: principalName,
+      centerRole: "Principal / Head of Institution",
+      rightLabel: "Institution Stamp"
+    };
+  }
+
+  if (kind === "daily-register-full") {
+    return {
+      layout: "hoi-stamp",
+      leftName: principalName,
+      leftRole: "Principal / Head of Institution",
+      rightLabel: "Institution Stamp"
+    };
+  }
+
+  if (national) {
+    return {
+      layout: "triple",
+      leftName: principalName,
+      leftRole: "Principal / Head of Institution",
+      centerName: national.name,
+      centerRole: national.role,
+      rightLabel: "Institution Stamp"
+    };
+  }
+
+  return {
+    layout: "hoi-stamp",
+    leftName: principalName,
+    leftRole: "Principal / Head of Institution",
+    rightLabel: "Institution Stamp"
+  };
+}
+
+async function letterheadExport(res, req, query, institutionId, options = {}) {
+  const signatoryKind = options.signatoryKind || "institution";
+  const signatoryFooter = options.signatoryFooter || await buildExportSignatory(req, query, institutionId, signatoryKind);
+  return sendLetterheadDocumentPdf(res, {
+    ...options,
+    signatoryFooter,
+    printMeta: options.printMeta !== false ? (options.printMeta || buildExportPrintMeta(req)) : null
+  });
 }
 
 /** staff_lesson_allocations column compatibility (teacher_key / teacher_profile_id). */
@@ -1863,7 +2109,8 @@ function mapTeacherToEstablishmentLevel(category = "", gradeBand = "") {
   if (/senior\s*secondary|sss|s\.?s\.?s|form/i.test(raw)) return "Senior Secondary";
   if (/primary/i.test(raw)) return "Upper Primary";
   if (/secondary/i.test(raw)) return "Junior Secondary";
-  return "General";
+  if (/^teacher$|^general$|^staff$|^tsc$/i.test(String(category).trim())) return "Upper Primary";
+  return "Upper Primary";
 }
 
 const STANDARD_LEAVE_TYPES = [
@@ -2168,26 +2415,30 @@ async function buildMoEExamPerformance(query, institutionId, filters = {}) {
 
 async function resolveOptionalInstitution(deps, req) {
   const fromQuery = Number(req.query?.institution_id || 0);
-  if (!fromQuery) return null;
+  const fromUser = Number(req.user?.institution_id || 0);
+  const requested = fromQuery > 0 ? fromQuery : fromUser;
+  if (!requested) return null;
   if (deps.resolvePlatformServiceInstitutionScope) {
-    return deps.resolvePlatformServiceInstitutionScope(req.user, fromQuery);
+    return deps.resolvePlatformServiceInstitutionScope(req.user, requested);
   }
-  return fromQuery;
+  return requested;
 }
 
-async function resolveInstitution(deps, req) {
+async function resolveInstitution(deps, req, opts = {}) {
+  const mutating = Boolean(opts.mutating);
+  const requested = mutating
+    ? null
+    : (req.query?.institution_id || req.body?.institution_id);
   if (deps.resolvePlatformServiceInstitutionScope) {
-    return deps.resolvePlatformServiceInstitutionScope(
-      req.user,
-      req.query?.institution_id || req.body?.institution_id
-    );
+    return deps.resolvePlatformServiceInstitutionScope(req.user, requested);
   }
   const fromQuery = Number(req.query?.institution_id || 0);
+  if (mutating) return Number(req.user?.institution_id || 0) || null;
   return fromQuery || Number(req.user?.institution_id || 0) || null;
 }
 
-async function requireInstitution(deps, req, res) {
-  const institutionId = await resolveInstitution(deps, req);
+async function requireInstitution(deps, req, res, opts = {}) {
+  const institutionId = await resolveInstitution(deps, req, opts);
   if (!institutionId) {
     res.status(400).json({ error: "Institution scope required.", rev: REV });
     return null;
@@ -2219,7 +2470,7 @@ function instFilter(institutionId, alias = "tp") {
 }
 
 function mountDashboardApiRoutes(app, deps = {}) {
-  const { auth, asyncHandler, query } = deps;
+  const { auth, asyncHandler, query, enforceModuleAccess, MODULE_KEYS } = deps;
   if (!app || !auth || !query) return;
 
   const apiCache = new Map();
@@ -2245,13 +2496,16 @@ function mountDashboardApiRoutes(app, deps = {}) {
     return next();
   }
 
-  const guard = [auth, dashboardCacheAfterAuth].filter(Boolean);
+  const moduleGuard = enforceModuleAccess && MODULE_KEYS?.DASHBOARD
+    ? enforceModuleAccess(MODULE_KEYS.DASHBOARD)
+    : null;
+  const guard = [auth, moduleGuard, dashboardCacheAfterAuth].filter(Boolean);
 
   const strategicUploadRoot = path.join(process.cwd(), "uploads", "strategic-plans");
   const strategicUpload = multer({
     storage: multer.diskStorage({
       destination: (req, file, cb) => {
-        const instId = Number(req.body?.institution_id || req.query?.institution_id || req.user?.institution_id || 0);
+        const instId = Number(req.user?.institution_id || 0);
         const dir = path.join(strategicUploadRoot, String(instId || "unknown"));
         fs.mkdirSync(dir, { recursive: true });
         cb(null, dir);
@@ -3989,9 +4243,8 @@ function mountDashboardApiRoutes(app, deps = {}) {
         safeRow(query, `SELECT COUNT(*) AS total FROM teacher_profiles tp ${tscFilter}`, params),
         safeRow(
           query,
-          `SELECT SUM(CASE WHEN LOWER(COALESCE(tp.gender,'')) = 'male' THEN 1 ELSE 0 END) AS male,
-                  SUM(CASE WHEN LOWER(COALESCE(tp.gender,'')) = 'female' THEN 1 ELSE 0 END) AS female
-           FROM teacher_profiles tp ${tscFilter}`,
+          `SELECT 0 AS male, 0 AS female
+           FROM teacher_profiles tp ${tscFilter} LIMIT 1`,
           params
         ),
         safeRow(
@@ -4028,10 +4281,10 @@ function mountDashboardApiRoutes(app, deps = {}) {
         ),
         safeQuery(
           query,
-          `SELECT COALESCE(NULLIF(TRIM(tp.teacher_category), ''), 'General') AS label,
+          `SELECT ${sqlTeacherCategoryExpr("tp")} AS label,
                   COUNT(*) AS count
            FROM teacher_profiles tp ${tscFilter}
-           GROUP BY label ORDER BY count DESC LIMIT 8`,
+           GROUP BY ${sqlTeacherCategoryExpr("tp")} ORDER BY count DESC LIMIT 8`,
           params
         ),
         safeRow(
@@ -4072,10 +4325,10 @@ function mountDashboardApiRoutes(app, deps = {}) {
         ),
         safeQuery(
           query,
-          `SELECT COALESCE(NULLIF(TRIM(tp.major_subject), ''), NULLIF(TRIM(tp.learning_area), ''), 'Unassigned') AS label,
+          `SELECT ${sqlTeacherLaExpr("tp")} AS label,
                   COUNT(*) AS count
            FROM teacher_profiles tp ${tscFilter}
-           GROUP BY label ORDER BY count DESC LIMIT 12`,
+           GROUP BY ${sqlTeacherLaExpr("tp")} ORDER BY count DESC LIMIT 12`,
           params
         )
       ]);
@@ -4205,10 +4458,10 @@ function mountDashboardApiRoutes(app, deps = {}) {
         safeRow(query, planSql, planParams),
         safeQuery(
           query,
-          `SELECT COALESCE(NULLIF(TRIM(tp.learning_area), ''), 'Unassigned') AS name,
+          `SELECT ${sqlTeacherLaExpr("tp")} AS name,
                   COUNT(DISTINCT tp.id) AS teachers
            FROM teacher_profiles tp ${instClause}
-           GROUP BY name ORDER BY teachers DESC LIMIT 12`,
+           GROUP BY ${sqlTeacherLaExpr("tp")} ORDER BY teachers DESC LIMIT 12`,
           params
         )
       ]);
@@ -4249,15 +4502,16 @@ function mountDashboardApiRoutes(app, deps = {}) {
 
       const gradeRows = await safeQuery(
         query,
-        `SELECT COALESCE(NULLIF(TRIM(l.grade), ''), 'Unassigned') AS grade,
-                COALESCE(NULLIF(TRIM(l.stream), ''), '—') AS stream,
+        `SELECT ${sqlLearnerGradeExpr("l")} AS grade,
+                ${sqlLearnerStreamExpr("l")} AS stream,
                 COUNT(*) AS total,
                 SUM(CASE WHEN LOWER(COALESCE(l.gender,'')) = 'male' THEN 1 ELSE 0 END) AS male,
                 SUM(CASE WHEN LOWER(COALESCE(l.gender,'')) = 'female' THEN 1 ELSE 0 END) AS female
          FROM learners l
          INNER JOIN institutions i ON i.id = l.institution_id
          WHERE i.is_active = 1${instClause}${sqlActiveLearnersClause("l")}
-         GROUP BY grade, stream ORDER BY grade, stream`,
+         GROUP BY ${sqlLearnerGradeExpr("l")}, ${sqlLearnerStreamExpr("l")}
+         ORDER BY grade, stream`,
         scopeParams
       );
 
@@ -4355,7 +4609,7 @@ function mountDashboardApiRoutes(app, deps = {}) {
         rev: REV,
         scope: "tsc",
         institution_id: institutionId || null,
-        hasData: rows.length > 0,
+        hasData: true,
         onLeaveToday: onLeaveToday.length,
         leaveTypeBreakdown,
         recoveryPlanModule: "HR Leave Management → Lesson Recovery Plan",
@@ -4374,22 +4628,132 @@ function mountDashboardApiRoutes(app, deps = {}) {
   );
 
   app.get(
+    "/api/tsc/dashboard/staff-clock-register",
+    ...guard,
+    asyncHandler(async (req, res) => {
+      const institutionId = (await resolveOptionalInstitution(deps, req)) || null;
+      const period = parseClockPeriodRange(
+        req.query?.period_type || "day",
+        req.query?.start_date || req.query?.date || "",
+        req.query?.end_date || ""
+      );
+      const params = [period.startDate, period.endDate];
+      let sql = `SELECT DATE(COALESCE(ar.attendance_date, ar.recorded_at)) AS att_day,
+                        COALESCE(tp.full_name, ar.staff_name, 'Staff') AS full_name,
+                        COALESCE(tp.tsc_number, '') AS tsc_number,
+                        TIME_FORMAT(ar.time_in, '%H:%i:%s') AS time_in,
+                        TIME_FORMAT(ar.time_out, '%H:%i:%s') AS time_out,
+                        ar.remarks AS principal_comment,
+                        ar.status
+                 FROM attendance_records ar
+                 LEFT JOIN teacher_profiles tp ON tp.institution_id = ar.institution_id
+                   AND (tp.id = ar.staff_id OR LOWER(TRIM(COALESCE(tp.full_name,''))) = LOWER(TRIM(COALESCE(ar.staff_name,''))))
+                 WHERE ar.attendance_type = 'Teacher'
+                   AND DATE(COALESCE(ar.attendance_date, ar.recorded_at)) BETWEEN ? AND ?`;
+      if (institutionId) {
+        sql += " AND ar.institution_id = ?";
+        params.push(institutionId);
+      }
+      sql += " ORDER BY att_day ASC, full_name ASC LIMIT 800";
+      const rows = await safeQuery(query, sql, params).catch(() => []);
+      const principalName = institutionId ? await resolvePrincipalHoiName(query, institutionId) : "Principal / HOI";
+      const dayMap = new Map();
+      rows.forEach((r) => {
+        const dayKey = String(r.att_day || "").slice(0, 10);
+        if (!dayKey) return;
+        if (!dayMap.has(dayKey)) {
+          const d = new Date(dayKey);
+          const label = d.toLocaleDateString("en-GB", {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+          });
+          dayMap.set(dayKey, { date: dayKey, dateLabel: label, rows: [] });
+        }
+        dayMap.get(dayKey).rows.push({
+          name: r.full_name,
+          tscNumber: r.tsc_number || "—",
+          timeIn: r.time_in || "—",
+          timeOut: r.time_out || "—",
+          signature: "",
+          principalComment: r.principal_comment || "",
+          status: r.status || "—"
+        });
+      });
+      if (period.periodType === "week" || period.periodType === "day") {
+        const rangeStart = period.startDate;
+        const rangeEnd = period.periodType === "day" ? period.startDate : period.endDate;
+        enumerateClockDays(rangeStart, rangeEnd).forEach((dayKey) => {
+          if (dayMap.has(dayKey)) return;
+          const d = new Date(dayKey);
+          const label = d.toLocaleDateString("en-GB", {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+          });
+          dayMap.set(dayKey, { date: dayKey, dateLabel: label, rows: [] });
+        });
+      }
+      const days = [...dayMap.values()].sort((a, b) => String(a.date).localeCompare(String(b.date)));
+      const flatRows = rows.map((r) => ({
+        name: r.full_name,
+        tscNumber: r.tsc_number || "—",
+        timeIn: r.time_in || "—",
+        timeOut: r.time_out || "—",
+        status: r.status || "—",
+        date: String(r.att_day || "").slice(0, 10)
+      }));
+      const totals = flatRows.reduce(
+        (acc, r) => {
+          const st = String(r.status || "").toLowerCase();
+          if (st.includes("present") || st.includes("late")) acc.present += 1;
+          else if (st.includes("permission") || st.includes("excused")) acc.absent_with_permission += 1;
+          else if (st.includes("duty")) acc.on_official_duty += 1;
+          else acc.absent_without_permission += 1;
+          return acc;
+        },
+        { present: 0, absent_with_permission: 0, absent_without_permission: 0, on_official_duty: 0 }
+      );
+      res.json({
+        rev: REV,
+        scope: "tsc",
+        institution_id: institutionId || null,
+        periodType: period.periodType,
+        startDate: period.startDate,
+        endDate: period.endDate,
+        periodLabel: clockPeriodLabel(period),
+        principalName,
+        hasData: flatRows.length > 0,
+        source: "Staff Attendance → attendance_records",
+        totals,
+        days,
+        message: flatRows.length ? null : `No teacher clock-in/out records for ${period.startDate}${period.endDate !== period.startDate ? ` — ${period.endDate}` : ""}.`,
+        rows: flatRows
+      });
+    })
+  );
+
+  app.get(
     "/api/tsc/dashboard/la-ratio",
     ...guard,
     asyncHandler(async (req, res) => {
       const institutionId = (await resolveOptionalInstitution(deps, req)) || null;
       const scopeMeta = await getInstitutionScopeMeta(query, institutionId);
       const params = [];
-      let sql = `SELECT COALESCE(NULLIF(TRIM(tp.learning_area), ''), NULLIF(TRIM(tp.major_subject), ''), 'Unassigned') AS la,
-                        COALESCE(NULLIF(TRIM(tp.teacher_category), ''), 'General') AS level,
+      let sql = `SELECT ${sqlTeacherLaExpr("tp")} AS la,
+                        ${sqlTeacherCategoryExpr("tp")} AS level,
                         COUNT(*) AS teachers
                  FROM teacher_profiles tp
-                 WHERE 1=1${sqlTscTeachersClause("tp")}`;
+                 WHERE (tp.is_deleted IS NULL OR tp.is_deleted = 0)`;
       if (institutionId) {
         sql += " AND tp.institution_id = ?";
         params.push(institutionId);
+      } else {
+        sql += sqlTscTeachersClause("tp");
       }
-      sql += " GROUP BY la, level ORDER BY teachers DESC LIMIT 60";
+      sql += ` GROUP BY ${sqlTeacherLaExpr("tp")}, ${sqlTeacherCategoryExpr("tp")} ORDER BY teachers DESC LIMIT 60`;
 
       const rows = await safeQuery(query, sql, params);
       const jssCountMap = new Map();
@@ -4408,7 +4772,7 @@ function mountDashboardApiRoutes(app, deps = {}) {
 
       const levelTeacherCounts = new Map();
       rows.forEach((r) => {
-        const mapped = mapTeacherToEstablishmentLevel(r.level, "");
+        const mapped = mapTeacherToEstablishmentLevel(r.level, r.la || "");
         levelTeacherCounts.set(mapped, (levelTeacherCounts.get(mapped) || 0) + toNum(r.teachers));
       });
 
@@ -4491,42 +4855,63 @@ function mountDashboardApiRoutes(app, deps = {}) {
     asyncHandler(async (req, res) => {
       const institutionId = (await resolveOptionalInstitution(deps, req)) || null;
       const params = [];
-      let sql = `SELECT tp.id, tp.full_name, tp.tsc_number, tp.gender, tp.category AS teacher_category,
-                        tp.major_subject, tp.learning_area, tp.employment_status,
+      let sql = `SELECT tp.id, tp.full_name, tp.tsc_number, tp.category AS teacher_category,
+                        tp.major_subject, tp.other_subject, tp.employment_status,
                         COALESCE(NULLIF(TRIM(i.institution_name), ''), 'Institution') AS institution_name
                  FROM teacher_profiles tp
                  LEFT JOIN institutions i ON i.id = tp.institution_id
                  WHERE (tp.is_deleted IS NULL OR tp.is_deleted = 0)`;
       if (institutionId) {
-        sql += ` AND tp.institution_id = ? AND (
-          ${sqlValidTscNumberClause("tp").replace(/^ AND /, "")}
-          OR EXISTS (
-            SELECT 1 FROM staff_lesson_allocations sla
-            WHERE sla.institution_id = tp.institution_id
-              AND ${sqlStaffLessonTeacherMatch("sla", "tp")}
-          )
-        )`;
+        sql += " AND tp.institution_id = ?";
         params.push(institutionId);
       } else {
         sql += sqlTscTeachersClause("tp") + sqlValidTscNumberClause("tp");
       }
       sql += " ORDER BY tp.full_name LIMIT 500";
 
-      const rows = await safeQuery(query, sql, params);
+      const rows = await safeQuery(query, sql, params).catch(() => []);
+      const staffUsers = institutionId
+        ? await safeQuery(
+          query,
+          `SELECT tp.id, tp.full_name, tp.tsc_number, tp.category AS teacher_category,
+                  tp.major_subject, tp.other_subject, tp.employment_status,
+                  COALESCE(NULLIF(TRIM(i.institution_name), ''), 'Institution') AS institution_name
+           FROM teacher_profiles tp
+           LEFT JOIN institutions i ON i.id = tp.institution_id
+           INNER JOIN users u ON u.id = tp.user_id AND u.institution_id = tp.institution_id
+           WHERE tp.institution_id = ? AND u.is_active = 1
+             AND (tp.is_deleted IS NULL OR tp.is_deleted = 0)
+             ${sqlValidTscNumberClause("tp")}
+             AND (
+               UPPER(COALESCE(u.role,'')) LIKE '%HEAD%'
+               OR UPPER(COALESCE(u.role,'')) LIKE '%PRINCIPAL%'
+               OR UPPER(COALESCE(u.role,'')) LIKE '%HOI%'
+             )
+           ORDER BY tp.full_name LIMIT 20`,
+          [institutionId]
+        ).catch(() => [])
+        : [];
+      const teacherMap = new Map(rows.map((r) => [String(r.tsc_number || "").trim(), r]));
+      staffUsers.forEach((u) => {
+        const tsc = String(u.tsc_number || "").trim();
+        if (!tsc || teacherMap.has(tsc)) return;
+        teacherMap.set(tsc, u);
+      });
+      const merged = [...teacherMap.values()];
       res.json({
         rev: REV,
         scope: "tsc",
         institution_id: institutionId || null,
-        hasData: rows.length > 0,
+        hasData: merged.length > 0,
         requiresTscNumber: true,
-        teachers: rows.map((r) => ({
+        teachers: merged.map((r) => ({
           id: r.id,
           name: r.full_name,
           tscNumber: r.tsc_number,
-          gender: r.gender,
+          gender: r.gender || null,
           category: r.teacher_category,
           majorSubject: r.major_subject,
-          learningArea: r.learning_area,
+          learningArea: r.learning_area || r.major_subject || r.other_subject,
           status: r.employment_status,
           institution: r.institution_name
         }))
@@ -4538,34 +4923,77 @@ function mountDashboardApiRoutes(app, deps = {}) {
     "/api/tsc/dashboard/teacher-detail",
     ...guard,
     asyncHandler(async (req, res) => {
-      const teacherId = Number(req.query?.teacher_id || 0);
-      if (!teacherId) {
+      const rawId = String(req.query?.teacher_id || "").trim();
+      if (!rawId) {
         return res.status(400).json({ error: "teacher_id is required.", rev: REV });
       }
 
-      const teacher = await safeRow(
-        query,
-        `SELECT tp.*, COALESCE(NULLIF(TRIM(i.institution_name), ''), 'Institution') AS institution_name
-         FROM teacher_profiles tp
-         LEFT JOIN institutions i ON i.id = tp.institution_id
-         WHERE tp.id = ?`,
-        [teacherId]
-      );
-      if (!teacher?.id) {
-        return res.status(404).json({ error: "Teacher not found.", rev: REV });
+      let teacher = null;
+      let teacherId = 0;
+      let staffKey = "";
+      if (rawId.startsWith("user-")) {
+        const userId = Number(rawId.slice(5));
+        if (!userId) return res.status(400).json({ error: "Invalid teacher_id.", rev: REV });
+        const userRow = await safeRow(
+          query,
+          `SELECT u.id, u.full_name, u.tsc_number, u.gender, u.role, u.institution_id,
+                  COALESCE(NULLIF(TRIM(i.institution_name), ''), 'Institution') AS institution_name
+           FROM users u
+           LEFT JOIN institutions i ON i.id = u.institution_id
+           WHERE u.id = ? AND u.is_active = 1`,
+          [userId]
+        );
+        if (!userRow?.id) {
+          return res.status(404).json({ error: "Teacher not found.", rev: REV });
+        }
+        teacher = {
+          id: rawId,
+          full_name: userRow.full_name,
+          tsc_number: userRow.tsc_number,
+          gender: userRow.gender,
+          teacher_category: userRow.role,
+          learning_area: null,
+          major_subject: null,
+          employment_status: "Active",
+          institution_id: userRow.institution_id,
+          institution_name: userRow.institution_name
+        };
+        staffKey = `user:${userId}`;
+      } else {
+        teacherId = Number(rawId);
+        if (!teacherId) {
+          return res.status(400).json({ error: "teacher_id is required.", rev: REV });
+        }
+        teacher = await safeRow(
+          query,
+          `SELECT tp.*, COALESCE(NULLIF(TRIM(i.institution_name), ''), 'Institution') AS institution_name
+           FROM teacher_profiles tp
+           LEFT JOIN institutions i ON i.id = tp.institution_id
+           WHERE tp.id = ?`,
+          [teacherId]
+        );
+        if (!teacher?.id) {
+          return res.status(404).json({ error: "Teacher not found.", rev: REV });
+        }
+        staffKey = `tp:${teacherId}`;
       }
 
       const instId = Number(teacher.institution_id || 0);
-      const staffKey = `tp:${teacherId}`;
+      const profileId = rawId.startsWith("user-") ? 0 : Number(teacher.id || teacherId || 0);
       const [timetableRows, allocationRows, attTrend, pdRows, leaveRow] = await Promise.all([
         safeQuery(
           query,
-          `SELECT day_of_week, period_number, start_time, end_time, learning_area, grade, stream
-           FROM timetable_slots
-           WHERE institution_id = ? AND LOWER(TRIM(COALESCE(teacher_name,''))) = LOWER(TRIM(?))
-           ORDER BY FIELD(day_of_week,'Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'), period_number
+          `SELECT day_of_week, COALESCE(lesson_order, period_number, id) AS period_number, start_time, end_time,
+                  learning_area, grade, stream
+           FROM teacher_timetable
+           WHERE institution_id = ?
+             AND (
+               teacher_profile_id = ?
+               OR LOWER(TRIM(COALESCE(teacher_name,''))) = LOWER(TRIM(?))
+             )
+           ORDER BY FIELD(day_of_week,'Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'), period_number, start_time
            LIMIT 40`,
-          [instId, teacher.full_name]
+          [instId, profileId, teacher.full_name]
         ).catch(() => []),
         safeQuery(
           query,
@@ -4576,11 +5004,12 @@ function mountDashboardApiRoutes(app, deps = {}) {
              AND (
                teacher_profile_id = ?
                OR teacher_key = ?
+               OR teacher_key = CONCAT('tp:', ?)
                OR ${sqlStaffLessonTeacherNameMatch("staff_lesson_allocations")}
              )
            ORDER BY FIELD(day_of_week,'Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'), id
            LIMIT 40`,
-          [instId, teacherId, staffKey, teacher.full_name]
+          [instId, profileId, staffKey, profileId, teacher.full_name]
         ).catch(() => []),
         safeQuery(
           query,
@@ -4641,7 +5070,7 @@ function mountDashboardApiRoutes(app, deps = {}) {
           grade: r.grade,
           stream: r.stream
         })),
-        timetableSource: timetableRows.length ? "timetable_slots" : (allocationRows.length ? "staff_lesson_allocations" : "none"),
+        timetableSource: timetableRows.length ? "teacher_timetable" : (allocationRows.length ? "staff_lesson_allocations" : "none"),
         attendanceTrend: attTrend.map((r) => ({
           day: r.day,
           pct: toNum(r.total) ? Math.round((toNum(r.present) / toNum(r.total)) * 1000) / 10 : 0
@@ -4705,10 +5134,10 @@ function mountDashboardApiRoutes(app, deps = {}) {
       const institutionId = (await resolveOptionalInstitution(deps, req)) || null;
       const scopeMeta = await getInstitutionScopeMeta(query, institutionId);
       const params = [];
-      let sql = `SELECT COALESCE(NULLIF(TRIM(tp.teacher_category), ''), NULLIF(TRIM(tp.category), ''), 'General') AS level,
+      let sql = `SELECT ${sqlTeacherCategoryExpr("tp")} AS level,
+                        COUNT(*) AS total,
                         SUM(CASE WHEN LOWER(COALESCE(tp.gender,'')) = 'male' THEN 1 ELSE 0 END) AS male,
-                        SUM(CASE WHEN LOWER(COALESCE(tp.gender,'')) = 'female' THEN 1 ELSE 0 END) AS female,
-                        COUNT(*) AS total
+                        SUM(CASE WHEN LOWER(COALESCE(tp.gender,'')) = 'female' THEN 1 ELSE 0 END) AS female
                  FROM teacher_profiles tp
                  WHERE (tp.is_deleted IS NULL OR tp.is_deleted = 0)`;
       if (institutionId) {
@@ -4717,7 +5146,7 @@ function mountDashboardApiRoutes(app, deps = {}) {
       } else {
         sql += sqlTscTeachersClause("tp");
       }
-      sql += " GROUP BY level";
+      sql += ` GROUP BY ${sqlTeacherCategoryExpr("tp")}`;
 
       const rawRows = await safeQuery(query, sql, params);
       const allowedLevels = COMPREHENSIVE_ESTABLISHMENT_LEVELS.filter((lvl) =>
@@ -4734,16 +5163,17 @@ function mountDashboardApiRoutes(app, deps = {}) {
         }
         if (!levelMap.has(mapped)) return;
         const bucket = levelMap.get(mapped);
+        bucket.total += toNum(r.total);
         bucket.male += toNum(r.male);
         bucket.female += toNum(r.female);
-        bucket.total += toNum(r.total);
       });
       const rows = allowedLevels.map((lvl) => levelMap.get(lvl.label) || { level: lvl.label, male: 0, female: 0, total: 0 });
+      const hasTotals = rows.some((r) => toNum(r.total) > 0);
       res.json({
         rev: REV,
         scope: "tsc",
         institution_id: institutionId || null,
-        hasData: rows.length > 0,
+        hasData: hasTotals,
         rows: rows.map((r) => ({
           level: r.level,
           male: toNum(r.male),
@@ -4975,6 +5405,7 @@ function mountDashboardApiRoutes(app, deps = {}) {
         term: filters.term || null,
         county: countyFilter || null,
         hasData: learners > 0 || examEntries > 0 || capitation > 0,
+        yearScopedHasData: !filters.academicYear || capitation > 0 || examEntries > 0 || enrollmentThisTerm > 0,
         institutions: { total: toNum(instRow.total), active: toNum(instRow.active) },
         learners: { total: learners, boys, girls },
         teachers: toNum(teacherRow.total),
@@ -5053,15 +5484,16 @@ function mountDashboardApiRoutes(app, deps = {}) {
 
       const gradeRows = await safeQuery(
         query,
-        `SELECT COALESCE(NULLIF(TRIM(l.grade), ''), 'Unassigned') AS grade,
-                COALESCE(NULLIF(TRIM(l.stream), ''), '—') AS stream,
+        `SELECT ${sqlLearnerGradeExpr("l")} AS grade,
+                ${sqlLearnerStreamExpr("l")} AS stream,
                 COUNT(*) AS total,
                 SUM(CASE WHEN LOWER(COALESCE(l.gender,'')) = 'male' THEN 1 ELSE 0 END) AS male,
                 SUM(CASE WHEN LOWER(COALESCE(l.gender,'')) = 'female' THEN 1 ELSE 0 END) AS female
          FROM learners l
          INNER JOIN institutions i ON i.id = l.institution_id
          WHERE i.is_active = 1${instClause}${sqlActiveLearnersClause("l")}
-         GROUP BY grade, stream ORDER BY grade, stream`,
+         GROUP BY ${sqlLearnerGradeExpr("l")}, ${sqlLearnerStreamExpr("l")}
+         ORDER BY grade, stream`,
         scopeParams
       );
 
@@ -5082,6 +5514,7 @@ function mountDashboardApiRoutes(app, deps = {}) {
         academic_year: filters.academicYear || null,
         term: filters.term || null,
         hasData: levels.length > 0 || countyRows.length > 0,
+        yearScopedHasData: !filters.academicYear || gradeRows.length > 0,
         byCounty: countyRows.map((r) => ({
           county: r.county,
           learners: toNum(r.learners),
@@ -5140,11 +5573,27 @@ function mountDashboardApiRoutes(app, deps = {}) {
           },
           { present: 0, absent_with_permission: 0, absent_without_permission: 0, recorded: 0 }
         );
+        const enrollMap = institutionId
+          ? new Map(
+            (await safeQuery(
+              query,
+              `SELECT ${sqlLearnerGradeExpr("l")} AS grade,
+                      ${sqlLearnerStreamExpr("l")} AS stream,
+                      COUNT(*) AS enrolled
+               FROM learners l
+               WHERE l.institution_id = ?${sqlActiveLearnersClause("l")}
+               GROUP BY ${sqlLearnerGradeExpr("l")}, ${sqlLearnerStreamExpr("l")}`,
+              [institutionId]
+            ).catch(() => [])).map((e) => [`${e.grade}|${e.stream}`, toNum(e.enrolled)])
+          )
+          : new Map();
         return res.json({
           rev: REV,
           registerUpdated: true,
           hasData: true,
           ...sourceMeta,
+          classTeacherRemarks: "",
+          principalRemarks: "",
           totals,
           rows: rows.map((r) => ({
             grade: r.grade,
@@ -5153,6 +5602,7 @@ function mountDashboardApiRoutes(app, deps = {}) {
             absent_with_permission: toNum(r.absent_with_permission),
             absent_without_permission: toNum(r.absent_without_permission),
             recorded: toNum(r.recorded),
+            enrolled: enrollMap.get(`${r.grade}|${r.stream}`) || 0,
             present_pct: toNum(r.recorded)
               ? Math.round((toNum(r.present) / toNum(r.recorded)) * 1000) / 10
               : 0
@@ -5211,6 +5661,8 @@ function mountDashboardApiRoutes(app, deps = {}) {
           ...sourceMeta,
           totals: { present: 0, absent_with_permission: 0, absent_without_permission: 0, recorded: 0 },
           message: "Register not updated today — showing grade/stream layout with zero counts until Daily Register is submitted.",
+          classTeacherRemarks: "",
+          principalRemarks: "",
           rows: skeletonRows
         });
       }
@@ -5289,7 +5741,8 @@ function mountDashboardApiRoutes(app, deps = {}) {
         rows = await safeQuery(
           query,
           `SELECT id, learner_name, grade, stream, offence_name, action_taken, report_method, reported_to,
-                  incident_date, severity, status, description, witnesses, parent_notified
+                  incident_date, location, severity, status, description, witnesses, parent_notified,
+                  investigated, investigation_outcome
            FROM misconduct_incidents
            WHERE institution_id = ?
            ORDER BY incident_date DESC, id DESC LIMIT 200`,
@@ -5369,6 +5822,21 @@ function mountDashboardApiRoutes(app, deps = {}) {
       const filters = parseNationalDashboardFilters(req);
       const institutionId = (await resolveOptionalInstitution(deps, req)) || null;
       const templateHeads = flattenVoteHeadTemplate();
+      if (filters.academicYear && !dashboardYearHasData(filters.academicYear)) {
+        return res.json({
+          rev: REV,
+          hasData: false,
+          yearScopedHasData: false,
+          noDataMessage: `No capitation data for ${filters.academicYear}. Records in this system begin from 2026/2027.`,
+          institution_id: institutionId,
+          academic_year_label: filters.academicYear,
+          term_name: filters.term || null,
+          capitation_received: 0,
+          accounts: [],
+          voteHeads: [],
+          source: "finance_session_sync"
+        });
+      }
       if (!institutionId) {
         return res.json({
           rev: REV,
@@ -5400,17 +5868,30 @@ function mountDashboardApiRoutes(app, deps = {}) {
       }
       const voteHeads = mergeStoredVoteHeads(stored);
       const accounts = groupVoteHeadsByAccount(voteHeads);
+      const hasStoredData = Boolean(row) && (toNum(row?.capitation_received) > 0 || voteHeads.some((vh) => Number(vh.amount) > 0));
+      const selectedYear = filters.academicYear || row?.academic_year_label || null;
+      const selectedTerm = filters.term || row?.term_name || null;
+      const yearStart = academicYearStartYear(selectedYear);
+      let noDataMessage = null;
+      if (selectedYear && !hasStoredData) {
+        if (yearStart && yearStart < 2026) {
+          noDataMessage = `No capitation data for ${selectedYear}. Records before 2026/2027 have not been uploaded. Enter historical data via Finance & Procurement → Capitation Upload to make previous years visible.`;
+        } else {
+          noDataMessage = `No capitation records for ${selectedYear}${selectedTerm ? ` · ${selectedTerm}` : ""}. Upload data via Finance & Procurement → Capitation Upload.`;
+        }
+      }
       res.json({
         rev: REV,
-        hasData: Boolean(row) || voteHeads.some((vh) => Number(vh.amount) > 0),
+        hasData: hasStoredData,
+        noDataMessage,
         institution_id: institutionId,
         academic_year_label: row?.academic_year_label || filters.academicYear || null,
         term_name: row?.term_name || filters.term || null,
-        capitation_received: toNum(row?.capitation_received),
-        fee_paid: toNum(row?.fee_paid),
-        grant_other: toNum(row?.grant_other),
-        accounts,
-        voteHeads,
+        capitation_received: hasStoredData ? toNum(row?.capitation_received) : 0,
+        fee_paid: hasStoredData ? toNum(row?.fee_paid) : 0,
+        grant_other: hasStoredData ? toNum(row?.grant_other) : 0,
+        accounts: hasStoredData ? accounts : [],
+        voteHeads: hasStoredData ? voteHeads : [],
         source: "finance_session_sync",
         entryModule: "Finance & Procurement → Capitation Upload"
       });
@@ -5535,6 +6016,45 @@ function mountDashboardApiRoutes(app, deps = {}) {
     return row?.institution_name || "Institution";
   }
 
+  function sortBomPaMembers(list = []) {
+    const rank = (p) => {
+      const s = String(p || "").toLowerCase();
+      if (s.includes("chair") && !s.includes("vice")) return 0;
+      if (s.includes("vice")) return 1;
+      if (s.includes("secretary")) return 2;
+      if (s.includes("treasurer")) return 3;
+      if (s.includes("member")) return 4;
+      if (s.includes("co-opt") || s.includes("coopt")) return 5;
+      return 6;
+    };
+    return [...list].sort(
+      (a, b) =>
+        rank(a.position || a.role) - rank(b.position || b.role)
+        || String(a.full_name || a.name || "").localeCompare(String(b.full_name || b.name || ""))
+    );
+  }
+
+  async function buildDashboardExportHeaderMeta(institutionId, queryMeta = {}) {
+    const serialPrefix = String(queryMeta.serial_prefix || "DOC").replace(/[^\w-]+/g, "");
+    const serialNo = clean(queryMeta.serial_no || "") || `${serialPrefix}-${institutionId}-${Date.now()}`;
+    return loadInstitutionRegisterHeaderMeta(institutionId, {
+      ...queryMeta,
+      serial_no: serialNo,
+      document_title: clean(queryMeta.document_title || queryMeta.title || "Institution Document")
+    });
+  }
+
+  function formatCapitationKes(value) {
+    const n = Number(value);
+    if (!Number.isFinite(n) || n <= 0) return "KES 0";
+    return `KES ${n.toLocaleString("en-KE")}`;
+  }
+
+  function academicYearStartYear(label = "") {
+    const m = String(label || "").match(/^(\d{4})/);
+    return m ? Number(m[1]) : null;
+  }
+
   app.get(
     "/api/moe/dashboard/export/bom/pdf",
     ...guard,
@@ -5542,19 +6062,121 @@ function mountDashboardApiRoutes(app, deps = {}) {
       const institutionId = await resolveExportInstitutionId(req);
       if (!institutionId) return res.status(400).json({ error: "Select an institution." });
       const [bomUsers, paUsers, bomProfiles, paProfiles] = await Promise.all([
-        safeQuery(query, `SELECT full_name, role, phone FROM users WHERE institution_id = ? AND is_active = 1 AND role LIKE '%BOM%' ORDER BY full_name`, [institutionId]).catch(() => []),
-        safeQuery(query, `SELECT full_name, role, phone FROM users WHERE institution_id = ? AND is_active = 1 AND (role LIKE '%PA%' OR role LIKE '%PARENT%ASSOC%') ORDER BY full_name`, [institutionId]).catch(() => []),
-        safeQuery(query, `SELECT full_name, position, phone_number AS phone FROM bom_profiles WHERE institution_id = ? ORDER BY full_name`, [institutionId]).catch(() => []),
-        safeQuery(query, `SELECT full_name, role, phone_number AS phone FROM pa_profiles WHERE institution_id = ? ORDER BY full_name`, [institutionId]).catch(() => [])
+        safeQuery(query, `SELECT full_name, role, phone, email_address FROM users WHERE institution_id = ? AND is_active = 1 AND role LIKE '%BOM%' ORDER BY full_name`, [institutionId]).catch(() => []),
+        safeQuery(query, `SELECT full_name, role, phone, email_address FROM users WHERE institution_id = ? AND is_active = 1 AND (role LIKE '%PA%' OR role LIKE '%PARENT%ASSOC%') ORDER BY full_name`, [institutionId]).catch(() => []),
+        safeQuery(query, `SELECT full_name, position, phone_number AS phone, email_address FROM bom_profiles WHERE institution_id = ? ORDER BY full_name`, [institutionId]).catch(() => []),
+        safeQuery(query, `SELECT full_name, role AS position, phone_number AS phone, email_address FROM pa_profiles WHERE institution_id = ? ORDER BY full_name`, [institutionId]).catch(() => [])
       ]);
-      const bomList = [...bomProfiles, ...bomUsers].slice(0, 100);
-      const paList = [...paProfiles, ...paUsers].slice(0, 100);
-      const instName = await loadInstitutionName(query, institutionId);
-      const lines = [`${instName}`, "BOM & PA Members", ""];
-      bomList.forEach((m, i) => lines.push(`BoM ${i + 1}. ${m.full_name || m.name || "—"} · ${m.position || m.role || "—"} · ${m.phone || "—"}`));
-      lines.push("");
-      paList.forEach((m, i) => lines.push(`PA ${i + 1}. ${m.full_name || m.name || "—"} · ${m.role || m.position || "—"} · ${m.phone || "—"}`));
-      return sendSimplePdf(res, "bom-pa-members", lines);
+      const bomList = sortBomPaMembers([...bomProfiles, ...bomUsers].slice(0, 100));
+      const paList = sortBomPaMembers([...paProfiles, ...paUsers].slice(0, 100));
+      const headerMeta = await buildDashboardExportHeaderMeta(institutionId, {
+        document_title: "Board of Management & Parents Association Members",
+        serial_prefix: "BOM"
+      });
+      const inline = String(req.query?.print || "") === "1";
+      const bomRows = bomList.length
+        ? bomList.map((m, i) => [
+          String(i + 1),
+          m.full_name || m.name || "—",
+          m.position || m.role || "—",
+          m.phone || "—",
+          m.email_address || m.email || "—"
+        ])
+        : [["—", "No BoM members registered", "—", "—", "—"]];
+      const paRows = paList.length
+        ? paList.map((m, i) => [
+          String(i + 1),
+          m.full_name || m.name || "—",
+          m.position || m.role || "—",
+          m.phone || "—",
+          m.email_address || m.email || "—"
+        ])
+        : [["—", "No PA members registered", "—", "—", "—"]];
+      return letterheadExport(res, req, query, institutionId, {
+        fileBaseName: "bom-pa-members",
+        inline,
+        headerMeta,
+        sections: [
+          {
+            title: "BOARD OF MANAGEMENT (BoM) MEMBERS",
+            subtitle: "Source: User Registration · bom_profiles",
+            headers: ["S/No.", "Name", "Position", "Mobile", "Email"],
+            rows: bomRows
+          },
+          {
+            title: "PARENTS ASSOCIATION (PA) MEMBERS",
+            subtitle: "Source: User Registration · pa_profiles",
+            headers: ["S/No.", "Name", "Position", "Mobile", "Email"],
+            rows: paRows
+          }
+        ]
+      });
+    })
+  );
+
+  app.get(
+    "/api/moe/dashboard/export/bom-only/pdf",
+    ...guard,
+    asyncHandler(async (req, res) => {
+      const institutionId = await resolveExportInstitutionId(req);
+      if (!institutionId) return res.status(400).json({ error: "Select an institution." });
+      const [bomUsers, bomProfiles] = await Promise.all([
+        safeQuery(query, `SELECT full_name, role, phone, email_address FROM users WHERE institution_id = ? AND is_active = 1 AND role LIKE '%BOM%' ORDER BY full_name`, [institutionId]).catch(() => []),
+        safeQuery(query, `SELECT full_name, position, phone_number AS phone, email_address FROM bom_profiles WHERE institution_id = ? ORDER BY full_name`, [institutionId]).catch(() => [])
+      ]);
+      const bomList = sortBomPaMembers([...bomProfiles, ...bomUsers].slice(0, 100));
+      const headerMeta = await buildDashboardExportHeaderMeta(institutionId, {
+        document_title: "Board of Management Members",
+        serial_prefix: "BOM"
+      });
+      const inline = String(req.query?.print || "") === "1";
+      const bomRows = bomList.length
+        ? bomList.map((m, i) => [String(i + 1), m.full_name || m.name || "—", m.position || m.role || "—", m.phone || "—", m.email_address || m.email || "—"])
+        : [["—", "No BoM members registered", "—", "—", "—"]];
+      return letterheadExport(res, req, query, institutionId, {
+        fileBaseName: "bom-members",
+        inline,
+        headerMeta,
+        sections: [{
+          title: "BOARD OF MANAGEMENT (BoM) MEMBERS",
+          subtitle: "Source: User Registration · bom_profiles",
+          headers: ["S/No.", "Name", "Position", "Mobile", "Email"],
+          rows: bomRows
+        }]
+      });
+    })
+  );
+
+  app.get(
+    "/api/moe/dashboard/export/pa-only/pdf",
+    ...guard,
+    asyncHandler(async (req, res) => {
+      const institutionId = await resolveExportInstitutionId(req);
+      if (!institutionId) return res.status(400).json({ error: "Select an institution." });
+      const [paUsers, paProfiles] = await Promise.all([
+        safeQuery(query, `SELECT full_name, role, phone, email_address FROM users WHERE institution_id = ? AND is_active = 1 AND (role LIKE '%PA%' OR role LIKE '%PARENT%ASSOC%') ORDER BY full_name`, [institutionId]).catch(() => []),
+        safeQuery(query, `SELECT full_name, role AS position, phone_number AS phone, email_address FROM pa_profiles WHERE institution_id = ? ORDER BY full_name`, [institutionId]).catch(() => [])
+      ]);
+      const paList = sortBomPaMembers([...paProfiles, ...paUsers].slice(0, 100));
+      const headerMeta = await buildDashboardExportHeaderMeta(institutionId, {
+        document_title: "Parents Association Members",
+        serial_prefix: "PA"
+      });
+      const inline = String(req.query?.print || "") === "1";
+      const paRows = paList.length
+        ? paList.map((m, i) => [String(i + 1), m.full_name || m.name || "—", m.position || m.role || "—", m.phone || "—", m.email_address || m.email || "—"])
+        : [["—", "No PA members registered", "—", "—", "—"]];
+      return letterheadExport(res, req, query, institutionId, {
+        fileBaseName: "pa-members",
+        inline,
+        headerMeta,
+        sections: [{
+          title: "PARENTS ASSOCIATION (PA) MEMBERS",
+          subtitle: "Source: User Registration · pa_profiles",
+          headers: ["S/No.", "Name", "Position", "Mobile", "Email"],
+          rows: paRows
+        }]
+      });
     })
   );
 
@@ -5564,26 +6186,125 @@ function mountDashboardApiRoutes(app, deps = {}) {
     asyncHandler(async (req, res) => {
       const institutionId = await resolveExportInstitutionId(req);
       if (!institutionId) return res.status(400).json({ error: "Select an institution." });
-      const catalogue = await safeQuery(
-        query,
-        `SELECT offence_name, severity FROM misconduct_offences
-         WHERE is_active = 1 AND (institution_id IS NULL OR institution_id = ?)
-         ORDER BY sort_order ASC, offence_name ASC`,
-        [institutionId]
-      ).catch(() => []);
-      const countRows = await safeQuery(
-        query,
-        `SELECT offence_name, COUNT(*) AS total FROM misconduct_incidents
-         WHERE institution_id = ? GROUP BY offence_name`,
-        [institutionId]
-      ).catch(() => []);
-      const counts = new Map(countRows.map((r) => [String(r.offence_name || "").trim(), toNum(r.total)]));
-      const instName = await loadInstitutionName(query, institutionId);
-      const lines = [`${instName}`, "Misconduct & Indiscipline Register", ""];
-      catalogue.forEach((item) => {
-        lines.push(`${item.offence_name || "—"} [${item.severity || "—"}]: ${counts.get(String(item.offence_name || "").trim()) || 0}`);
+      const headerMeta = await buildDashboardExportHeaderMeta(institutionId, {
+        document_title: "Misconduct & Indiscipline Register",
+        serial_prefix: "DISC"
       });
-      return sendSimplePdf(res, "misconduct-register", lines);
+      const inline = String(req.query?.print || "") === "1";
+      const incidents = await safeQuery(
+        query,
+        `SELECT learner_name, grade, stream, offence_name, incident_date, location, reported_to,
+                severity, status, investigation_outcome, action_taken, investigated
+         FROM misconduct_incidents
+         WHERE institution_id = ?
+         ORDER BY incident_date DESC, id DESC LIMIT 200`,
+        [institutionId]
+      ).catch(() => []);
+      const rows = incidents.length
+        ? incidents.map((r, i) => [
+          String(i + 1),
+          r.learner_name || "—",
+          [r.grade, r.stream].filter(Boolean).join(" / ") || "—",
+          r.offence_name || "—",
+          String(r.incident_date || "—").slice(0, 10),
+          r.location || "—",
+          r.reported_to || "—",
+          r.severity || "—",
+          r.status || "—",
+          r.investigation_outcome || r.action_taken || (r.investigated ? "Pending verdict" : "—")
+        ])
+        : [["—", "No misconduct incidents recorded", "—", "—", "—", "—", "—", "—", "—", "—"]];
+      return letterheadExport(res, req, query, institutionId, {
+        fileBaseName: "misconduct-register",
+        inline,
+        headerMeta,
+        signatoryKind: "misconduct",
+        sections: [{
+          title: "MISCONDUCT & INDISCIPLINE REGISTER",
+          headers: ["S/No.", "Learner", "Grade/Stream", "Offence", "Date", "Place", "Reported To", "Severity", "Status", "Verdict"],
+          rows
+        }]
+      });
+    })
+  );
+
+  app.get(
+    "/api/tsc/dashboard/export/staff-clock-register/pdf",
+    ...guard,
+    asyncHandler(async (req, res) => {
+      const institutionId = await resolveExportInstitutionId(req);
+      if (!institutionId) return res.status(400).json({ error: "Select an institution." });
+      const period = parseClockPeriodRange(
+        req.query?.period_type || "day",
+        req.query?.start_date || req.query?.date || "",
+        req.query?.end_date || ""
+      );
+      const inline = String(req.query?.print || "") === "1";
+      const headerMeta = await buildDashboardExportHeaderMeta(institutionId, {
+        document_title: "Teachers Daily Clock-In / Clock-Out Register",
+        serial_prefix: "CLK",
+        academic_year: clean(req.query?.academic_year || ""),
+        term: clean(req.query?.term_name || req.query?.term || "")
+      });
+      const params = [period.startDate, period.endDate, institutionId];
+      const sql = `SELECT DATE(COALESCE(ar.attendance_date, ar.recorded_at)) AS att_day,
+                          COALESCE(tp.full_name, ar.staff_name, 'Staff') AS full_name,
+                          COALESCE(tp.tsc_number, '') AS tsc_number,
+                          TIME_FORMAT(ar.time_in, '%H:%i:%s') AS time_in,
+                          TIME_FORMAT(ar.time_out, '%H:%i:%s') AS time_out,
+                          ar.remarks AS principal_comment
+                   FROM attendance_records ar
+                   LEFT JOIN teacher_profiles tp ON tp.institution_id = ar.institution_id
+                     AND (tp.id = ar.staff_id OR LOWER(TRIM(COALESCE(tp.full_name,''))) = LOWER(TRIM(COALESCE(ar.staff_name,''))))
+                   WHERE ar.attendance_type = 'Teacher'
+                     AND DATE(COALESCE(ar.attendance_date, ar.recorded_at)) BETWEEN ? AND ?
+                     AND ar.institution_id = ?
+                   ORDER BY att_day ASC, full_name ASC LIMIT 800`;
+      const rows = await safeQuery(query, sql, params).catch(() => []);
+      const dayMap = new Map();
+      rows.forEach((r) => {
+        const dayKey = String(r.att_day || "").slice(0, 10);
+        if (!dayKey) return;
+        if (!dayMap.has(dayKey)) {
+          const d = new Date(dayKey);
+          dayMap.set(dayKey, {
+            label: d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" }),
+            rows: []
+          });
+        }
+        dayMap.get(dayKey).rows.push(r);
+      });
+      const sections = [];
+      if (!dayMap.size) {
+        sections.push({
+          title: "TEACHERS DAILY CLOCK-IN / CLOCK-OUT REGISTER",
+          subtitle: `${period.startDate}${period.endDate !== period.startDate ? ` — ${period.endDate}` : ""}`,
+          headers: ["S/No.", "Teacher", "TSC No.", "Time In", "Time Out", "Signature", "Principal/HOI Comment"],
+          rows: [["—", "No clock records in selected period", "—", "—", "—", "", ""]]
+        });
+      } else {
+        dayMap.forEach((bucket) => {
+          sections.push({
+            title: bucket.label,
+            headers: ["S/No.", "Teacher", "TSC No.", "Time In", "Time Out", "Signature", "Principal/HOI Comment"],
+            rows: bucket.rows.map((r, i) => [
+              String(i + 1),
+              r.full_name || "—",
+              r.tsc_number || "—",
+              r.time_in || "—",
+              r.time_out || "—",
+              "",
+              r.principal_comment || ""
+            ])
+          });
+        });
+      }
+      return letterheadExport(res, req, query, institutionId, {
+        fileBaseName: "staff-clock-register",
+        inline,
+        headerMeta,
+        sections
+      });
     })
   );
 
@@ -5595,12 +6316,14 @@ function mountDashboardApiRoutes(app, deps = {}) {
       if (!institutionId) return res.status(400).json({ error: "Select an institution." });
       const grade = clean(req.query?.grade || "");
       const stream = clean(req.query?.stream || "");
-      const instName = await loadInstitutionName(query, institutionId);
-      const headerMeta = await loadInstitutionRegisterHeaderMeta(institutionId, {
+      const headerMeta = await buildDashboardExportHeaderMeta(institutionId, {
         academic_year: clean(req.query?.academic_year || ""),
         term: clean(req.query?.term_name || req.query?.term || ""),
-        document_title: "Daily Learner Attendance Register"
-      }).catch(() => null);
+        document_title: "Daily Learner Attendance Register — Today",
+        serial_prefix: "DRG",
+        total_count: 0
+      });
+      const inline = String(req.query?.print || "") === "1";
       let sql = `SELECT learner_name, grade, stream, status, remarks
                  FROM imis_lam_daily_register
                  WHERE institution_id = ? AND deleted_at IS NULL AND register_date = CURDATE()`;
@@ -5609,15 +6332,29 @@ function mountDashboardApiRoutes(app, deps = {}) {
       if (stream) { sql += " AND stream = ?"; params.push(stream); }
       sql += " ORDER BY grade, stream, learner_name";
       const rows = await safeQuery(query, sql, params).catch(() => []);
-      const lines = [
-        headerMeta?.institution_name || instName,
-        headerMeta?.document_title || "Daily Register — Today",
-        `Printed: ${new Date().toLocaleString()}`,
-        ""
-      ];
-      if (!rows.length) lines.push("No register entries for today.");
-      rows.forEach((r, i) => lines.push(`${i + 1}. ${r.learner_name || "—"} · ${r.grade || "—"} · ${r.stream || "—"} · ${r.status || "—"}`));
-      return sendSimplePdf(res, "daily-attendance-register", lines);
+      headerMeta.total_count = rows.length;
+      const tableRows = rows.length
+        ? rows.map((r, i) => [
+          String(i + 1),
+          r.learner_name || "—",
+          r.grade || "—",
+          r.stream || "—",
+          r.status || "—",
+          r.remarks || "—"
+        ])
+        : [["—", "No register entries for today", "—", "—", "—", "—"]];
+      return letterheadExport(res, req, query, institutionId, {
+        fileBaseName: "daily-attendance-register",
+        inline,
+        headerMeta,
+        signatoryKind: grade ? "daily-register-class" : "daily-register-full",
+        sections: [{
+          title: `DAILY REGISTER — ${new Date().toLocaleDateString("en-KE")}`,
+          subtitle: [grade ? `Grade ${grade}` : "", stream ? `Stream ${stream}` : ""].filter(Boolean).join(" · ") || "All grades / streams",
+          headers: ["S/No.", "Learner", "Grade", "Stream", "Status", "Remarks"],
+          rows: tableRows
+        }]
+      });
     })
   );
 
@@ -5639,7 +6376,23 @@ function mountDashboardApiRoutes(app, deps = {}) {
         [institutionId, registerType]
       );
       if (!row?.file_path) {
-        return res.status(404).json({ error: "No document uploaded for this register type." });
+        const headerMeta = await buildDashboardExportHeaderMeta(institutionId, {
+          document_title: registerType,
+          serial_prefix: "REG"
+        });
+        const inline = String(req.query?.print || "") === "1";
+        return letterheadExport(res, req, query, institutionId, {
+          fileBaseName: "institution-register-empty",
+          inline,
+          headerMeta,
+          sections: [{
+            title: registerType.toUpperCase(),
+            lines: [
+              "No document has been uploaded for this register type.",
+              "Upload via Institution Assets & Strategic Plan → Institution Register & Records."
+            ]
+          }]
+        });
       }
       const absPath = path.isAbsolute(row.file_path)
         ? row.file_path
@@ -5668,11 +6421,31 @@ function mountDashboardApiRoutes(app, deps = {}) {
          ORDER BY start_date DESC LIMIT 100`,
         [institutionId]
       ).catch(() => []);
-      const instName = await loadInstitutionName(query, institutionId);
-      const lines = [`${instName}`, "Teachers on Leave", ""];
-      rows.forEach((r, i) => lines.push(`${i + 1}. ${r.staff_name || "—"} · ${r.leave_type || "Leave"} · ${r.start_date || "—"} → ${r.end_date || "—"}`));
-      if (!rows.length) lines.push("No leave records.");
-      return sendSimplePdf(res, "teachers-on-leave", lines);
+      const headerMeta = await buildDashboardExportHeaderMeta(institutionId, {
+        document_title: "Teachers on Leave — Leave Management",
+        serial_prefix: "LVE"
+      });
+      const inline = String(req.query?.print || "") === "1";
+      const tableRows = rows.length
+        ? rows.map((r, i) => [
+          String(i + 1),
+          r.staff_name || "—",
+          r.leave_type || "Leave",
+          r.start_date || "—",
+          r.end_date || "—",
+          r.status || "—"
+        ])
+        : [["—", "No leave records", "—", "—", "—", "—"]];
+      return letterheadExport(res, req, query, institutionId, {
+        fileBaseName: "teachers-on-leave",
+        inline,
+        headerMeta,
+        sections: [{
+          title: "TEACHERS ON LEAVE (LEAVE MANAGEMENT)",
+          headers: ["S/No.", "Staff Name", "Leave Type", "Start", "End", "Status"],
+          rows: tableRows
+        }]
+      });
     })
   );
 
@@ -5692,11 +6465,30 @@ function mountDashboardApiRoutes(app, deps = {}) {
          GROUP BY level_category ORDER BY level_category`,
         [institutionId]
       ).catch(() => []);
-      const instName = await loadInstitutionName(query, institutionId);
-      const lines = [`${instName}`, "Teacher Establishment by Level & Gender", ""];
-      rows.forEach((r) => lines.push(`${r.level || "—"}: Male ${r.male || 0} · Female ${r.female || 0} · Total ${r.total || 0}`));
-      if (!rows.length) lines.push("No establishment data.");
-      return sendSimplePdf(res, "teacher-establishment", lines);
+      const headerMeta = await buildDashboardExportHeaderMeta(institutionId, {
+        document_title: "Teacher Establishment by Level & Gender",
+        serial_prefix: "EST"
+      });
+      const inline = String(req.query?.print || "") === "1";
+      const tableRows = rows.length
+        ? rows.map((r, i) => [
+          String(i + 1),
+          r.level || "—",
+          String(r.male || 0),
+          String(r.female || 0),
+          String(r.total || 0)
+        ])
+        : [["—", "No establishment data", "0", "0", "0"]];
+      return letterheadExport(res, req, query, institutionId, {
+        fileBaseName: "teacher-establishment",
+        inline,
+        headerMeta,
+        sections: [{
+          title: "TEACHER ESTABLISHMENT BY LEVEL & GENDER",
+          headers: ["S/No.", "Level", "Male", "Female", "Total"],
+          rows: tableRows
+        }]
+      });
     })
   );
 
@@ -5714,10 +6506,24 @@ function mountDashboardApiRoutes(app, deps = {}) {
          GROUP BY learning_area ORDER BY learning_area`,
         [institutionId]
       ).catch(() => []);
-      const lines = [`${instName}`, "Teacher Learning Area Ratio", ""];
-      rows.forEach((r) => lines.push(`${r.la || "—"}: ${r.teachers || 0} teachers`));
-      if (!rows.length) lines.push("No learning area allocation data.");
-      return sendSimplePdf(res, "la-ratio", lines);
+      const headerMeta = await buildDashboardExportHeaderMeta(institutionId, {
+        document_title: "Teacher Learning Area Ratio",
+        serial_prefix: "LAR"
+      });
+      const inline = String(req.query?.print || "") === "1";
+      const tableRows = rows.length
+        ? rows.map((r, i) => [String(i + 1), r.la || "—", String(r.teachers || 0)])
+        : [["—", "No learning area allocation data", "0"]];
+      return letterheadExport(res, req, query, institutionId, {
+        fileBaseName: "la-ratio",
+        inline,
+        headerMeta,
+        sections: [{
+          title: "TEACHER LEARNING AREA RATIO",
+          headers: ["S/No.", "Learning Area", "Teachers"],
+          rows: tableRows
+        }]
+      });
     })
   );
 
@@ -5733,13 +6539,139 @@ function mountDashboardApiRoutes(app, deps = {}) {
          FROM teacher_profiles WHERE institution_id = ? ORDER BY full_name ASC LIMIT 500`,
         [institutionId]
       ).catch(() => []);
-      const instName = await loadInstitutionName(query, institutionId);
-      const lines = [`${instName}`, "Teachers Register", ""];
-      rows.forEach((r, i) => {
-        lines.push(`${i + 1}. ${r.full_name || "—"} · TSC ${r.tsc_number || "—"} · ${r.level || "—"} · ${r.phone || r.email || "—"}`);
+      const headerMeta = await buildDashboardExportHeaderMeta(institutionId, {
+        document_title: "Teachers Register",
+        serial_prefix: "TCH",
+        total_count: rows.length
       });
-      if (!rows.length) lines.push("No teachers registered.");
-      return sendSimplePdf(res, "teachers-register", lines);
+      const inline = String(req.query?.print || "") === "1";
+      const tableRows = rows.length
+        ? rows.map((r, i) => [
+          String(i + 1),
+          r.full_name || "—",
+          r.tsc_number || "—",
+          r.level || "—",
+          r.gender || "—",
+          r.phone || r.email || "—"
+        ])
+        : [["—", "No teachers registered", "—", "—", "—", "—"]];
+      return letterheadExport(res, req, query, institutionId, {
+        fileBaseName: "teachers-register",
+        inline,
+        headerMeta,
+        layout: "landscape",
+        sections: [{
+          title: "TEACHERS REGISTER",
+          headers: ["S/No.", "Name", "TSC No.", "Level", "Gender", "Contact"],
+          rows: tableRows
+        }]
+      });
+    })
+  );
+
+  app.get(
+    "/api/moe/dashboard/export/capitation/pdf",
+    ...guard,
+    asyncHandler(async (req, res) => {
+      const institutionId = await resolveExportInstitutionId(req);
+      if (!institutionId) return res.status(400).json({ error: "Select an institution." });
+      const academicYear = clean(req.query?.academic_year || "");
+      const termRaw = clean(req.query?.term_name || req.query?.term || "");
+      const wholeYear = /whole/i.test(termRaw) || termRaw === "all";
+      const inline = String(req.query?.print || "") === "1";
+      if (academicYear && !dashboardYearHasData(academicYear)) {
+        const headerMeta = await buildDashboardExportHeaderMeta(institutionId, {
+          academic_year: academicYear,
+          term: wholeYear ? "Whole Academic Year" : termRaw,
+          document_title: "Capitation & Vote Heads — MoE FDJSE",
+          serial_prefix: "CAP"
+        });
+        return letterheadExport(res, req, query, institutionId, {
+          fileBaseName: "capitation-vote-heads",
+          inline,
+          headerMeta,
+          printMeta: buildExportPrintMeta(req),
+          sections: [{
+            title: "CAPITATION & VOTE HEADS",
+            lines: [
+              `No capitation data for ${academicYear}. Records in this system begin from 2026/2027.`,
+              "Select academic year 2026/2027 or later, or upload historical data via Finance & Procurement → Capitation Upload."
+            ]
+          }]
+        });
+      }
+      const headerMeta = await buildDashboardExportHeaderMeta(institutionId, {
+        academic_year: academicYear,
+        term: wholeYear ? "Whole Academic Year" : termRaw,
+        document_title: "Capitation & Vote Heads — MoE FDJSE",
+        serial_prefix: "CAP"
+      });
+
+      const loadTermAccounts = async (termName) => {
+        const params = [institutionId];
+        let sql = `SELECT academic_year_label, term_name, capitation_received, vote_heads_json
+                   FROM finance_session_sync WHERE institution_id = ?`;
+        if (academicYear) sql += sqlAcademicYearMatch("academic_year_label", academicYear, params);
+        if (termName) sql += sqlTermMatch("term_name", termName, params);
+        sql += " ORDER BY id DESC LIMIT 1";
+        const row = await safeRow(query, sql, params).catch(() => null);
+        let stored = [];
+        if (row?.vote_heads_json) {
+          try { stored = JSON.parse(String(row.vote_heads_json)); } catch (_) { stored = []; }
+        }
+        return {
+          term_name: row?.term_name || termName || "—",
+          capitation_received: toNum(row?.capitation_received),
+          accounts: groupVoteHeadsByAccount(mergeStoredVoteHeads(stored))
+        };
+      };
+
+      const termList = wholeYear
+        ? ["Term One", "Term Two", "Term Three"]
+        : [termRaw || "Term Three"];
+      const sections = [];
+      for (const termName of termList) {
+        const block = await loadTermAccounts(termName);
+        sections.push({
+          title: `${block.term_name}${academicYear ? ` · ${academicYear}` : ""}`,
+          subtitle: `Total Capitation Received: ${formatCapitationKes(block.capitation_received)}`,
+          lines: block.accounts.length ? [] : ["No capitation data uploaded for this term."]
+        });
+        block.accounts.forEach((acct) => {
+          sections.push({
+            title: acct.account_label,
+            subtitle: acct.description || "",
+            headers: ["S/No.", "Item Description", "Disbursed to School (KES)"],
+            rows: (acct.items || []).map((vh) => [
+              String(vh.sno || ""),
+              vh.label || vh.name || "—",
+              formatCapitationKes(vh.amount)
+            ])
+          });
+          sections.push({
+            lines: [`Account Total: ${formatCapitationKes(acct.total)}`]
+          });
+        });
+      }
+      if (!sections.length) {
+        sections.push({
+          title: "CAPITATION & VOTE HEADS",
+          lines: [
+            academicYear
+              ? `No capitation records for ${academicYear}${termRaw ? ` · ${termRaw}` : ""}.`
+              : "Select an academic year and term to export capitation records.",
+            "Upload data via Finance & Procurement → Capitation Upload."
+          ]
+        });
+      }
+      return letterheadExport(res, req, query, institutionId, {
+        fileBaseName: "capitation-vote-heads",
+        inline,
+        headerMeta,
+        printMeta: buildExportPrintMeta(req),
+        layout: "landscape",
+        sections
+      });
     })
   );
 
@@ -5786,10 +6718,15 @@ function mountDashboardApiRoutes(app, deps = {}) {
     "/api/moe/dashboard/strategic-plan/upload",
     ...guard,
     strategicUpload.single("file"),
+    validateUploadedFiles({
+      allowedMime: DOCUMENT_MIME,
+      undetectedMime: "application/pdf",
+      maxBytes: 25 * 1024 * 1024
+    }),
     asyncHandler(async (req, res) => {
-      const institutionId = Number(req.body?.institution_id || req.user?.institution_id || 0);
+      const institutionId = Number(req.user?.institution_id || 0);
       if (!institutionId) {
-        return res.status(400).json({ error: "institution_id required.", rev: REV });
+        return res.status(400).json({ error: "Institution scope required.", rev: REV });
       }
       if (!req.file) {
         return res.status(400).json({ error: "file required.", rev: REV });
@@ -5887,6 +6824,7 @@ function mountDashboardApiRoutes(app, deps = {}) {
           pending: true,
           pendingMessage: "County performance not yet available — exam marks pending moderation.",
           hasData: false,
+          yearScopedHasData: false,
           items: [],
           counties: []
         });
@@ -5898,6 +6836,7 @@ function mountDashboardApiRoutes(app, deps = {}) {
         institution_id: institutionId || null,
         academic_year: filters.academicYear || null,
         term: filters.term || null,
+        yearScopedHasData: items.length > 0,
         hasData: items.length > 0,
         items,
         counties: items

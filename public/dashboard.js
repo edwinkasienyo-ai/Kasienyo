@@ -81,7 +81,7 @@ let dashboardAutoRefreshHandle = null;
 let dashboardAutoRefreshInFlight = false;
 let dashboardRuntimeClockHandle = null;
 let currentSidebarSubmoduleId = null;
-const CLIENT_UI_BUNDLE_ID = "rev632-dash-gov-security";
+const CLIENT_UI_BUNDLE_ID = "rev639-dash-cache-unblock";
 if (typeof window !== "undefined") window.CLIENT_UI_BUNDLE_ID = CLIENT_UI_BUNDLE_ID;
 
 function dispatchStaffIdentityUpdated(detail = {}) {
@@ -606,7 +606,8 @@ const SIDEBAR_SUBMODULES = {
     { id: "sec-threat", label: "Threat Detection", targetModule: "system-incident-response", options: { securityFocus: "threat" } },
     { id: "sec-session", label: "Session Monitoring", targetModule: "system-ops-center", options: { securityFocus: "session" } },
     { id: "sec-intrusion", label: "Intrusion Detection", targetModule: "system-incident-response", options: { securityFocus: "intrusion" } },
-    { id: "sec-login-logs", label: "Logs Audit & Account Reset", targetModule: "system-audit", options: { securityFocus: "logs-audit" } }
+    { id: "sec-login-logs", label: "Logs Audit & Account Reset", targetModule: "system-audit", options: { securityFocus: "logs-audit" } },
+    { id: "sec-content-review", label: "Content Review Queue", targetModule: "enterprise-security", options: { securitySubId: "sec-content-review", securityFocus: "content-review-queue" } }
   ],
   "enterprise-access-management": [
     { id: "access-users-institution", label: "Institution Users Directory", targetModule: "system-users-directory", options: { usersScope: "institution" } },
@@ -1348,7 +1349,7 @@ function isLockedDashboardOnlyPortal() {
 
 function isPrimarySuperSystemDeveloperAccount(row = {}) {
   const username = String(row?.username || "").trim();
-  if (username !== "952252") return false;
+  if (username !== "ANYAMA254") return false;
   const role = normalizeRoleKey(row?.role || "");
   return role === "SUPER_SYSTEM_DEVELOPER";
 }
@@ -5336,15 +5337,7 @@ function isInstitutionAccessManagementTargetModule(moduleId = "") {
 }
 
 function ensureInstitutionAccessManagementModulesForLeader() {
-  if (!isInstitutionAccessManagementLeader()) return;
-  const keys = [
-    "access-control",
-    "security-audit",
-    "security-login-audit",
-    "control-requests"
-  ];
-  allowedModules = Array.from(new Set([...(allowedModules || []), ...keys]));
-  visibleModules = Array.from(new Set([...(visibleModules || []), ...keys]));
+  /* Access-management modules require explicit server-side grants — no client inflation. */
 }
 
 function ensureInstitutionGovernanceModulesForLeader() {
@@ -5434,7 +5427,7 @@ const PLATFORM_PRIVILEGED_ROLES = new Set([
 
 function isPlatformPrivilegedUsername(username = "") {
   const u = String(username || "").trim().toLowerCase();
-  return u === "demo001" || u === "952252" || u === "29645654";
+  return u === "demo001" || u === "anyama254" || u === "29645654";
 }
 
 function isPlatformPrivilegedAuditRow(row = {}) {
@@ -17335,7 +17328,9 @@ const moduleConfigs = {
     fields: [
       { name: "full_name", label: "BoM Member Full Name *" },
       { name: "id_number", label: "ID Number" },
-      { name: "position", label: "Position" },
+      { name: "position", label: "Position", type: "select", options: [
+        "Chairperson", "Vice Chairperson", "Secretary", "Treasurer", "Member", "Co-opted Member", "Other"
+      ] },
       { name: "postal_address", label: "Postal Address" },
       { name: "postal_code", label: "Postal Code" },
       { name: "town", label: "Town" },
@@ -17350,7 +17345,9 @@ const moduleConfigs = {
     fields: [
       { name: "full_name", label: "Full Name *" },
       { name: "id_number", label: "ID Number" },
-      { name: "position", label: "Position" },
+      { name: "position", label: "Position", type: "select", options: [
+        "Chairperson", "Vice Chairperson", "Secretary", "Treasurer", "Member", "Co-opted Member", "Other"
+      ] },
       { name: "postal_address", label: "Postal Address" },
       { name: "postal_code", label: "Postal Code (Kenya)" },
       { name: "town", label: "Town" },
@@ -32109,11 +32106,14 @@ async function renderCapitationUploadHub() {
   document.getElementById("cards").innerHTML = "";
   const ctx = window.IMIS_EXAM_ACADEMIC_CONTEXT_MODULE?.getContext?.() || window.IMIS_EXAM_ACADEMIC_CONTEXT || {};
   const capTerm = window.IMIS_NATIONAL_PANELS?.normalizeTermForCapitation?.(ctx.term) || ctx.term || "Term 3";
+  const yearOptions = [];
+  for (let y = 2017; y <= 2069; y += 1) yearOptions.push(`${y}/${y + 1}`);
+  const yearSelect = yearOptions.map((y) => `<option value="${escapeHtmlAttribute(y)}"${y === (ctx.academic_year || "") ? " selected" : ""}>${escapeHtml(y)}</option>`).join("");
   container.innerHTML = `
-    <div class="module-header-card submodule-section-gold"><h3>Capitation & Vote Heads — MoE FDJSE</h3><p class="small-note">Tuition, Operations &amp; Infrastructure accounts · Disbursed to schools only · Amounts entered by institution.</p></div>
+    <div class="module-header-card submodule-section-gold"><h3>Capitation & Vote Heads — MoE FDJSE</h3><p class="small-note">Tuition, Operations &amp; Infrastructure accounts · Disbursed to schools only · Amounts entered by institution per academic year and term.</p></div>
     <div class="form-grid">
       <label for="capUploadYear">Academic Year</label>
-      <input id="capUploadYear" type="text" placeholder="2026/2027" value="${escapeHtmlAttribute(ctx.academic_year || "")}" />
+      <select id="capUploadYear" class="imis-select">${yearSelect}</select>
       <label for="capUploadTerm">Term</label>
       <select id="capUploadTerm">
         <option value="Term 1"${capTerm === "Term 1" ? " selected" : ""}>Term 1</option>
@@ -32141,12 +32141,11 @@ async function renderCapitationUploadHub() {
       const accounts = Array.isArray(data?.accounts) ? data.accounts : [];
       host.innerHTML = accounts.map((acct) => {
         const rows = (acct.items || []).map((vh) => `<tr data-vh-key="${escapeHtmlAttribute(vh.key)}">
-          <td>${escapeHtml(acct.account_label)}</td>
-          <td>${escapeHtml(String(vh.sno || ""))}</td>
+          <td style="text-align:center;">${escapeHtml(String(vh.sno || ""))}</td>
           <td>${escapeHtml(vh.label)}</td>
-          <td><input type="number" min="0" step="0.01" class="cap-vh-amount" data-key="${escapeHtmlAttribute(vh.key)}" data-account="${escapeHtmlAttribute(acct.account_key)}" data-label="${escapeHtmlAttribute(vh.label)}" value="${vh.amount != null ? Number(vh.amount) : ""}" placeholder="Enter amount" style="width:120px;" /></td>
+          <td><input type="number" min="0" step="0.01" class="cap-vh-amount" data-key="${escapeHtmlAttribute(vh.key)}" data-account="${escapeHtmlAttribute(acct.account_key)}" data-label="${escapeHtmlAttribute(vh.label)}" value="${vh.amount != null && Number(vh.amount) > 0 ? Number(vh.amount) : ""}" placeholder="0" style="width:120px;" /></td>
         </tr>`).join("");
-        return `<div class="moe-cap-account-block"><h4>${escapeHtml(acct.account_label)}</h4><table class="sec-users-table"><thead><tr><th>Account</th><th>S/No.</th><th>Item Description</th><th>Disbursed to School (KES)</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+        return `<div class="moe-cap-account-block"><h4>${escapeHtml(acct.account_label)}</h4>${acct.description ? `<p class="small-note">${escapeHtml(acct.description)}</p>` : ""}<table class="sec-users-table"><thead><tr><th>S/No.</th><th>Item Description</th><th>Disbursed to School (KES)</th></tr></thead><tbody>${rows}</tbody></table></div>`;
       }).join("");
     } catch (err) {
       if (host) host.innerHTML = `<p class="small-note">${escapeHtml(err.message || "Could not load template.")}</p>`;
@@ -32171,7 +32170,7 @@ async function renderCapitationUploadHub() {
     const host = document.querySelector("#capVoteHeadsHost .moe-cap-account-block tbody") || document.querySelector("#capVoteHeadsHost tbody");
     if (!host) return;
     const key = `custom-${Date.now()}`;
-    host.insertAdjacentHTML("beforeend", `<tr><td>${escapeHtml(account)}</td><td>+</td><td>${escapeHtml(label)}</td><td><input type="number" min="0" step="0.01" class="cap-vh-amount" data-key="${escapeHtmlAttribute(key)}" data-account="${escapeHtmlAttribute(account)}" data-label="${escapeHtmlAttribute(label)}" placeholder="Enter amount" style="width:120px;" /></td></tr>`);
+    host.insertAdjacentHTML("beforeend", `<tr><td style="text-align:center;">+</td><td>${escapeHtml(label)}</td><td><input type="number" min="0" step="0.01" class="cap-vh-amount" data-key="${escapeHtmlAttribute(key)}" data-account="${escapeHtmlAttribute(account)}" data-label="${escapeHtmlAttribute(label)}" placeholder="0" style="width:120px;" /></td></tr>`);
   });
   document.getElementById("capSaveBtn")?.addEventListener("click", async () => {
     const status = document.getElementById("capUploadStatus");

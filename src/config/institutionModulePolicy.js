@@ -58,7 +58,10 @@ const INSTITUTION_ACCESS_MANAGEMENT_ROLES = new Set([
 const INSTITUTION_ACCESS_MANAGEMENT_MODULE_KEYS = new Set([
   "access-control",
   "security-audit",
-  "security-login-audit"
+  "security-login-audit",
+  "control-requests",
+  "register-center",
+  "institutions-users-registry"
 ]);
 
 /** Roles that are not subject to institution module hiding (platform / national portals). */

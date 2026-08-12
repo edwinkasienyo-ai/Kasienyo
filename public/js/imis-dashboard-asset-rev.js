@@ -5,7 +5,7 @@
   } catch (_) {
     if (typeof window !== "undefined") window.global = window;
   }
-  var expected = global.IMIS_DASHBOARD_BUNDLE_REV || "rev632-dash-gov-security";
+  var expected = global.IMIS_DASHBOARD_BUNDLE_REV || "rev639-dash-cache-unblock";
   var k = "imis_dashboard_asset_rev";
   try {
     var prev = g.sessionStorage.getItem(k);

@@ -45,6 +45,8 @@ const {
 
 const { getCatalogSummary, paginateCatalogEntries } = require("../../services/cbcCurriculumCatalogService");
 const strandsEditorSvc = require("../../services/assessmentAcademic/strandsCurriculumEditorService");
+const { validateUploadedFiles } = require("../../middleware/validateUploadedFiles");
+const { DOCUMENT_MIME } = require("../../services/uploadValidationService");
 
 function registerExamLegacyRoutes(app) {
 
@@ -526,6 +528,11 @@ function registerExamLegacyRoutes(app) {
     enforceRole([ROLES.SUPER_SYSTEM_DEVELOPER, ROLES.SYSTEM_DEVELOPER]),
     enforcePermission(PERMISSIONS.CREATE),
     upload.single("file"),
+    validateUploadedFiles({
+      allowedMime: DOCUMENT_MIME,
+      undetectedMime: "text/plain",
+      maxBytes: Number(process.env.GENERAL_UPLOAD_MAX_BYTES || 10 * 1024 * 1024)
+    }),
     asyncHandler(async (req, res) => {
       const payload = pickFields(req.body, [
         "resource_type",
@@ -1025,6 +1032,11 @@ function registerExamLegacyRoutes(app) {
     enforceRole([ROLES.SUPER_SYSTEM_DEVELOPER, ROLES.SYSTEM_DEVELOPER]),
     enforcePermission(PERMISSIONS.CREATE),
     upload.single("file"),
+    validateUploadedFiles({
+      allowedMime: { "text/csv": true, "text/plain": true, "application/csv": true },
+      undetectedMime: "text/plain",
+      maxBytes: Number(process.env.CSV_IMPORT_MAX_BYTES || 5 * 1024 * 1024)
+    }),
     asyncHandler(async (req, res) => {
       if (!req.file) {
         return res.status(400).json({ error: "CSV file is required." });

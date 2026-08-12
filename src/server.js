@@ -1582,7 +1582,8 @@ async function ensureUserPasswordPolicyColumns() {
     ["town", "VARCHAR(120) NULL"],
     ["postal_code", "VARCHAR(20) NULL"],
     ["email_address", "VARCHAR(255) NULL"],
-    ["passport_photo_path", "VARCHAR(255) NULL"]
+    ["passport_photo_path", "VARCHAR(255) NULL"],
+    ["gender", "VARCHAR(16) NULL"]
   ];
   for (const [colName, ddl] of teacherPostalCols) {
     // eslint-disable-next-line no-await-in-loop
@@ -2387,6 +2388,102 @@ CREATE TABLE IF NOT EXISTS admission_documents (
   INDEX idx_admission_docs_applicant (applicant_user_id)
 )`);
 
+  await query(`
+CREATE TABLE IF NOT EXISTS upload_tokens (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  token VARCHAR(64) NOT NULL,
+  admission_request_id BIGINT NOT NULL,
+  institution_id BIGINT NOT NULL,
+  expires_at DATETIME NOT NULL,
+  used TINYINT(1) NOT NULL DEFAULT 0,
+  used_at DATETIME NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_upload_token (token),
+  INDEX idx_upload_token_lookup (token, used, expires_at),
+  INDEX idx_upload_token_request (admission_request_id)
+)`);
+
+  await query(`
+CREATE TABLE IF NOT EXISTS uploads (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  stored_path VARCHAR(500) NOT NULL,
+  institution_id BIGINT NULL,
+  uploaded_by_user_id BIGINT NULL,
+  uploaded_by_ip VARCHAR(45) NULL,
+  mime_type VARCHAR(120) NULL,
+  original_filename VARCHAR(255) NULL,
+  size_bytes INT NULL,
+  review_status ENUM('pending','approved','flagged','removed') NOT NULL DEFAULT 'pending',
+  source_table VARCHAR(80) NULL,
+  source_id BIGINT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  reviewed_at DATETIME NULL,
+  reviewed_by_user_id BIGINT NULL,
+  INDEX idx_uploads_path (stored_path(191)),
+  INDEX idx_uploads_inst_review (institution_id, review_status),
+  INDEX idx_uploads_uploader (uploaded_by_user_id)
+)`);
+
+  const { ensureColumn } = require("./db/schemaGuards");
+  await ensureColumn("admission_documents", "review_status", "ENUM('pending','approved','flagged','removed') NOT NULL DEFAULT 'pending'");
+  await ensureColumn("admission_documents", "uploaded_by_ip", "VARCHAR(45) NULL");
+  await ensureColumn("admission_documents", "uploaded_by_user_id", "BIGINT NULL");
+  await ensureColumn("learners", "guardian_consent_given", "TINYINT(1) NOT NULL DEFAULT 0");
+  await ensureColumn("learners", "guardian_consent_date", "DATETIME NULL");
+  await ensureColumn("learners", "guardian_consent_method", "VARCHAR(50) NULL");
+
+  await query(`
+CREATE TABLE IF NOT EXISTS data_subject_requests (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  request_type ENUM('access','correction','deletion','portability','objection') NOT NULL,
+  requester_name VARCHAR(255) NOT NULL,
+  requester_email VARCHAR(150) NOT NULL,
+  requester_relationship ENUM('self','parent_guardian','legal_representative') NOT NULL,
+  subject_learner_id BIGINT NULL,
+  subject_user_id BIGINT NULL,
+  institution_id BIGINT NOT NULL,
+  status ENUM('received','in_review','fulfilled','rejected') NOT NULL DEFAULT 'received',
+  response_notes TEXT NULL,
+  received_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  due_by DATE NULL,
+  due_by_pending TINYINT(1) NOT NULL DEFAULT 1,
+  fulfilled_at DATETIME NULL,
+  INDEX idx_dsr_institution (institution_id),
+  INDEX idx_dsr_status (status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`);
+
+  await query(`
+CREATE TABLE IF NOT EXISTS content_reports (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  reported_file_path VARCHAR(500) NOT NULL,
+  reported_by_user_id BIGINT NULL,
+  reporter_ip VARCHAR(45) NULL,
+  reason ENUM('illegal_content','harassment','spam','other') NOT NULL,
+  details TEXT NULL,
+  status ENUM('new','under_review','escalated','resolved','dismissed') NOT NULL DEFAULT 'new',
+  institution_id BIGINT NULL,
+  source VARCHAR(40) NULL DEFAULT 'user',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  resolved_at DATETIME NULL,
+  resolved_by BIGINT NULL,
+  INDEX idx_content_reports_status (status),
+  INDEX idx_content_reports_inst (institution_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`);
+
+  await query(`
+CREATE TABLE IF NOT EXISTS compliance_certificates (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  cert_type VARCHAR(50) NOT NULL,
+  cert_number VARCHAR(100) NULL,
+  issued_date DATE NULL,
+  expires_date DATE NULL,
+  file_path VARCHAR(500) NULL,
+  uploaded_by BIGINT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_compliance_cert_type (cert_type),
+  INDEX idx_compliance_cert_expires (expires_date)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`);
+
   // rev46 (item 29): applicant authentication accounts (separate from staff users).
   await query(`
 CREATE TABLE IF NOT EXISTS admission_applicants (
@@ -3024,6 +3121,19 @@ async function start() {
   await purgeLegacyAdministratorAccounts();
   await normalizePrincipalHoi2UserRoles();
   await seedLegacyAdministratorModuleRightsIfRequested();
+  try {
+    const { seedExistingLeadershipModuleGrants } = require("./services/leadershipModuleGrantService");
+    const leadershipSeed = await seedExistingLeadershipModuleGrants();
+    if (leadershipSeed.grants_inserted > 0) {
+      // eslint-disable-next-line no-console
+      console.log(
+        `[IIMS] Leadership default module grants: ${leadershipSeed.grants_inserted} row(s) for ${leadershipSeed.users} user(s).`
+      );
+    }
+  } catch (err) {
+    // eslint-disable-next-line no-console
+    console.warn("[IIMS] Leadership module grant seed skipped:", err.message);
+  }
   await seedInstitutionExaminationStackIfRequested();
   await seedTeacherExaminationStackIfRequested();
   try {

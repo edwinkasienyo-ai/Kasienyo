@@ -50,6 +50,17 @@ const TENANT_SCOPED_API_PREFIXES = [
   "/api/merit-verify"
 ];
 
+/** Additional tenant-scoped prefixes (Step 4 expansion). */
+const TENANT_SCOPED_API_PREFIXES_EXTRA = [
+  "/api/moe/dashboard",
+  "/api/templates",
+  "/api/resource-library",
+  "/api/content-management",
+  "/api/tsc/dashboard"
+];
+
+const ALL_TENANT_SCOPED_PREFIXES = [...TENANT_SCOPED_API_PREFIXES, ...TENANT_SCOPED_API_PREFIXES_EXTRA];
+
 /** Paths exempt from tenant gate (public, auth bootstrap, national public). */
 const TENANT_GATE_EXEMPT_PREFIXES = [
   "/api/auth",
@@ -99,7 +110,7 @@ function isTenantGateExemptPath(path) {
 function isTenantScopedPath(path) {
   const p = String(path || "").split("?")[0];
   if (isTenantGateExemptPath(p)) return false;
-  return TENANT_SCOPED_API_PREFIXES.some((prefix) => p === prefix || p.startsWith(`${prefix}/`));
+  return ALL_TENANT_SCOPED_PREFIXES.some((prefix) => p === prefix || p.startsWith(`${prefix}/`));
 }
 
 function createTenantGate(options = {}) {
@@ -134,7 +145,7 @@ const createExamTenantGate = createTenantGate;
 function registerPlatformTenantGate(app, auth, options = {}) {
   if (!app || typeof auth !== "function") return null;
   const gate = createTenantGate(options);
-  TENANT_SCOPED_API_PREFIXES.forEach((prefix) => {
+  ALL_TENANT_SCOPED_PREFIXES.forEach((prefix) => {
     app.use(prefix, auth, gate);
   });
   return gate;
@@ -142,6 +153,7 @@ function registerPlatformTenantGate(app, auth, options = {}) {
 
 module.exports = {
   TENANT_SCOPED_API_PREFIXES,
+  ALL_TENANT_SCOPED_PREFIXES,
   TENANT_GATE_EXEMPT_PREFIXES,
   createTenantGate,
   createExamTenantGate,

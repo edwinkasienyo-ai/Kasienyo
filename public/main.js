@@ -457,7 +457,7 @@ function normalizeRoleValue(role) {
 
 /** Treat Principal/HOI and legacy ADMIN as interchangeable at login (same account, two portal labels). */
 function isReservedSsdUsername(value = "") {
-  return String(value || "").trim() === "952252";
+  return String(value || "").trim().toUpperCase() === "ANYAMA254";
 }
 
 function portalRoleMatchesSelection(selectedRole, accountRole, loginData = null) {

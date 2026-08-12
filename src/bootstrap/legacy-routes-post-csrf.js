@@ -10,8 +10,10 @@ const {
   crypto,
   dayjs,
   emailChannelReady,
+  enforceRateLimit,
   enforceRole,
   fs,
+  getClientIp,
   hashPassword,
   invalidateInstitutionModuleKeyCache,
   isAnySystemDeveloperRole,
@@ -27,6 +29,11 @@ const {
   uploadsPath,
   verifyPassword
 } = require("./shared");
+
+const { requireUploadToken, markUploadTokenUsed } = require("../services/uploadTokenService");
+const { validateUploadedFiles } = require("../middleware/validateUploadedFiles");
+const { ADMISSION_DOC_MIME, TEMPLATE_UPLOAD_MIME } = require("../services/uploadValidationService");
+const { registerUploadRecord } = require("../services/uploadRegistryService");
 
 function registerLegacyRoutesPostCsrf(app) {
   // =====================================================================
@@ -314,6 +321,11 @@ function registerLegacyRoutesPostCsrf(app) {
     "/api/institution-templates",
     auth,
     rev52TemplateUpload.single("file"),
+    validateUploadedFiles({
+      allowedMime: TEMPLATE_UPLOAD_MIME,
+      undetectedMime: "text/html",
+      maxBytes: Number(process.env.REV52_TEMPLATE_MAX_BYTES || 8 * 1024 * 1024)
+    }),
     enforceRole([ROLES.SUPER_SYSTEM_DEVELOPER, ROLES.SYSTEM_DEVELOPER, ROLES.ADMIN, ROLES.HEAD_OF_INSTITUTION]),
     asyncHandler(async (req, res) => {
       const { rejectGlobalScopeBody } = require("../utils/globalTemplateGuard");
@@ -432,6 +444,12 @@ function registerLegacyRoutesPostCsrf(app) {
       }
       cb(null, true);
     }
+  });
+
+  const admissionDocUploadRateLimit = enforceRateLimit({
+    bucket: "public-admission-doc-upload",
+    maxRequests: Number(process.env.RATE_LIMIT_ADMISSION_DOC_UPLOAD_MAX || 10),
+    windowMs: 15 * 60 * 1000
   });
 
   async function logAdmissionNotification({ requestId, institutionId, channel, destination, subject, body, status, error }) {
@@ -725,31 +743,68 @@ function registerLegacyRoutesPostCsrf(app) {
     })
   );
 
-  // === Item 40: applicant document upload ===
+  // === Item 40: applicant document upload (scoped upload token required) ===
   app.post(
     "/api/public/admission-documents/upload",
+    admissionDocUploadRateLimit,
+    requireUploadToken,
     rev46AdmissionDocUpload.array("files", 6),
+    validateUploadedFiles({
+      allowedMime: ADMISSION_DOC_MIME,
+      maxBytes: Number(process.env.REV46_DOC_MAX_BYTES || 10 * 1024 * 1024)
+    }),
     asyncHandler(async (req, res) => {
-      const requestId = Number(req.body?.request_id || 0) || null;
+      const uploadCtx = req.uploadContext || {};
+      const requestId = Number(uploadCtx.admission_request_id || req.body?.request_id || 0) || null;
+      const institutionId = Number(uploadCtx.institution_id || 0) || null;
       const documentType = cleanValue(req.body?.document_type || "OTHER").toUpperCase().slice(0, 60);
       const files = Array.isArray(req.files) ? req.files : [];
+      const clientIp = getClientIp(req);
       if (!files.length) return res.status(400).json({ error: "No files were uploaded." });
+      if (!requestId || !institutionId) {
+        return res.status(400).json({ error: "Upload context is invalid." });
+      }
       const stored = [];
       for (const f of files) {
+        const storedPath = `/uploads/admission-documents/${f.filename}`;
+        const reviewStatus = String(f.mimetype || "").toLowerCase().startsWith("image/") ? "pending" : "approved";
         const insert = await query(
           `INSERT INTO admission_documents
-            (request_id, institution_id, applicant_user_id, document_type, original_filename, stored_path, mime_type, size_bytes)
-           VALUES (?, NULL, NULL, ?, ?, ?, ?, ?)`,
-          [requestId, documentType, cleanValue(f.originalname || ""), `/uploads/admission-documents/${f.filename}`, cleanValue(f.mimetype || ""), Number(f.size || 0)]
+            (request_id, institution_id, applicant_user_id, document_type, original_filename, stored_path,
+             mime_type, size_bytes, review_status, uploaded_by_ip, uploaded_by_user_id)
+           VALUES (?, ?, NULL, ?, ?, ?, ?, ?, ?, ?, NULL)`,
+          [
+            requestId,
+            institutionId,
+            documentType,
+            cleanValue(f.originalname || ""),
+            storedPath,
+            cleanValue(f.mimetype || ""),
+            Number(f.size || 0),
+            reviewStatus,
+            clientIp || null
+          ]
         );
+        await registerUploadRecord({
+          storedPath,
+          institutionId,
+          uploadedByIp: clientIp,
+          mimeType: f.mimetype,
+          originalFilename: f.originalname,
+          sizeBytes: f.size,
+          sourceTable: "admission_documents",
+          sourceId: insert.insertId
+        });
         stored.push({
           id: insert.insertId,
-          url: `/uploads/admission-documents/${f.filename}`,
+          url: storedPath,
           original_filename: f.originalname,
           mime_type: f.mimetype,
-          size_bytes: f.size
+          size_bytes: f.size,
+          review_status: reviewStatus
         });
       }
+      await markUploadTokenUsed(uploadCtx.id);
       res.status(201).json({ uploaded: stored.length, files: stored });
     })
   );

@@ -145,11 +145,107 @@ const IMIS_NATIONAL_PANELS = (() => {
     URL.revokeObjectURL(url);
   }
 
+  function buildAcademicYearOptions(selected = '') {
+    const years = [];
+    for (let y = 2017; y <= 2069; y += 1) years.push(`${y}/${y + 1}`);
+    const sel = String(selected || '').trim();
+    return years.map((y) => `<option value="${esc(y)}"${y === sel ? ' selected' : ''}>${esc(y)}</option>`).join('');
+  }
+
+  function formatCapitationAmount(value) {
+    const n = Number(value);
+    if (!Number.isFinite(n) || n <= 0) return 'KES 0';
+    return `KES ${n.toLocaleString()}`;
+  }
+
+  async function ensureLetterheadScript() {
+    if (window.IMIS_INSTITUTION_LETTERHEAD) return window.IMIS_INSTITUTION_LETTERHEAD;
+    await new Promise((resolve, reject) => {
+      const existing = document.querySelector('script[data-imis-letterhead="1"]');
+      if (existing) {
+        existing.addEventListener('load', resolve, { once: true });
+        existing.addEventListener('error', reject, { once: true });
+        return;
+      }
+      const s = document.createElement('script');
+      s.src = '/js/imis-institution-letterhead.js?v=634-dash-governance-parity';
+      s.dataset.imisLetterhead = '1';
+      s.onload = resolve;
+      s.onerror = reject;
+      document.head.appendChild(s);
+    });
+    return window.IMIS_INSTITUTION_LETTERHEAD;
+  }
+
+  async function openClientLetterheadDocument(options = {}) {
+    const lh = await ensureLetterheadScript();
+    const portal = window.portalContext || {};
+    const instId = options.institutionId || resolveInstitutionId(options.prefix || 'inst');
+    let qrDataUrl = '';
+    try {
+      const ref = `DOC-${instId || 0}-${Date.now()}`;
+      const token = authToken();
+      const resp = await fetch('/api/admission/documents/qr-dataurl', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(token ? { Authorization: `Bearer ${token}` } : {})
+        },
+        body: JSON.stringify({ reference: ref })
+      });
+      const data = await resp.json().catch(() => ({}));
+      qrDataUrl = data.dataUrl || data.qrDataUrl || '';
+    } catch (_) { /* optional QR */ }
+    const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(options.documentTitle || 'Document')}</title>
+      <style>${lh.letterheadPrintStyles()}</style></head><body>
+      <div class="iml-page"><div class="page">
+        ${lh.buildLetterheadHtml({
+          ...portal,
+          institution_id: instId,
+          documentTitle: options.documentTitle || 'Institution Document',
+          qrDataUrl,
+          serialNo: options.serialNo || `DOC-${instId || 0}-${Date.now()}`
+        })}
+        <div style="padding:12px 0;font-family:Arial,sans-serif;font-size:12px;color:#0f172a;">${options.bodyHtml || ''}</div>
+      </div></div></body></html>`;
+    const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const w = window.open(url, '_blank', 'noopener,noreferrer,width=860,height=720');
+    if (!w) {
+      URL.revokeObjectURL(url);
+      throw new Error('Allow pop-ups to view this document.');
+    }
+    setTimeout(() => URL.revokeObjectURL(url), 120000);
+    return w;
+  }
+
+  function bomPositionRank(position = '') {
+    const s = String(position || '').toLowerCase();
+    if (s.includes('chair') && !s.includes('vice')) return 0;
+    if (s.includes('vice')) return 1;
+    if (s.includes('secretary')) return 2;
+    if (s.includes('treasurer')) return 3;
+    if (s.includes('member')) return 4;
+    if (s.includes('co-opt') || s.includes('coopt')) return 5;
+    return 6;
+  }
+
+  function sortMemberList(list = []) {
+    return [...list].sort(
+      (a, b) =>
+        bomPositionRank(a.position || a.role) - bomPositionRank(b.position || b.role)
+        || String(a.name || '').localeCompare(String(b.name || ''))
+    );
+  }
+
   function renderIconBar(prefix, kind, extra = '') {
-    return `<div class="moe-icon-bar" data-export-prefix="${esc(prefix)}" data-export-kind="${esc(kind)}" ${extra}>
-      <button type="button" class="moe-icon-btn" data-panel-action="view" title="View"><i class="fa fa-eye"></i></button>
-      <button type="button" class="moe-icon-btn" data-panel-action="print" title="Print"><i class="fa fa-print"></i></button>
-      <button type="button" class="moe-icon-btn" data-panel-action="download" title="Download"><i class="fa fa-download"></i></button>
+    const extraAttr = extra && !String(extra).includes('=') ? extra : '';
+    const extraHtml = String(extra).includes('=') ? extra : '';
+    return `<div class="moe-icon-bar moe-icon-bar--sm" data-export-prefix="${esc(prefix)}" data-export-kind="${esc(kind)}" ${extraAttr}${extraHtml ? ` ${extraHtml}` : ''}>
+      <button type="button" class="moe-icon-btn moe-icon-btn--sm" data-panel-action="view" title="View"><i class="fa fa-eye"></i></button>
+      <button type="button" class="moe-icon-btn moe-icon-btn--sm" data-panel-action="print" title="Print"><i class="fa fa-print"></i></button>
+      <button type="button" class="moe-icon-btn moe-icon-btn--sm" data-panel-action="download" title="Download"><i class="fa fa-download"></i></button>
     </div>`;
   }
 
@@ -170,6 +266,8 @@ const IMIS_NATIONAL_PANELS = (() => {
     if (params.format) qs.set('format', params.format);
     const map = {
       bom: '/api/moe/dashboard/export/bom/pdf',
+      'bom-only': '/api/moe/dashboard/export/bom-only/pdf',
+      'pa-only': '/api/moe/dashboard/export/pa-only/pdf',
       discipline: '/api/moe/dashboard/export/discipline/pdf',
       'daily-register': '/api/moe/dashboard/export/daily-register/pdf',
       'learners-register': params.format === 'excel'
@@ -179,7 +277,9 @@ const IMIS_NATIONAL_PANELS = (() => {
       leave: '/api/moe/dashboard/export/leave/pdf',
       establishment: '/api/moe/dashboard/export/establishment/pdf',
       'la-ratio': '/api/moe/dashboard/export/la-ratio/pdf',
-      teachers: '/api/moe/dashboard/export/teachers/pdf'
+      capitation: '/api/moe/dashboard/export/capitation/pdf',
+      teachers: '/api/moe/dashboard/export/teachers/pdf',
+      'staff-clock': '/api/tsc/dashboard/export/staff-clock-register/pdf'
     };
     const base = map[kind] || `/api/moe/dashboard/export/${kind}/pdf`;
     return `${base}?${qs.toString()}`;
@@ -211,6 +311,15 @@ const IMIS_NATIONAL_PANELS = (() => {
           if (exportKind === 'daily-register') {
             params.grade = document.getElementById(`${exportPrefix}-dr-grade`)?.value?.trim() || '';
             params.stream = document.getElementById(`${exportPrefix}-dr-stream`)?.value?.trim() || '';
+          }
+          if (exportKind === 'capitation') {
+            params.academic_year = document.getElementById(`${exportPrefix}-fin-year`)?.value?.trim() || params.academic_year;
+            params.term_name = document.getElementById(`${exportPrefix}-fin-term`)?.value?.trim() || params.term_name;
+          }
+          if (exportKind === 'staff-clock') {
+            params.period_type = document.getElementById(`${exportPrefix}-clk-period`)?.value || 'day';
+            params.start_date = document.getElementById(`${exportPrefix}-clk-start`)?.value || '';
+            params.end_date = document.getElementById(`${exportPrefix}-clk-end`)?.value || '';
           }
           const pdfPath = buildExportPath(exportKind, exportPrefix, params);
           if (action === 'view') {
@@ -255,24 +364,29 @@ const IMIS_NATIONAL_PANELS = (() => {
   function renderBomPaMembers(bom, ids = {}) {
     if (!bom) return '<div class="imis-loading">No BoM / PA data</div>';
     const prefix = ids.prefix || 'moe';
-    const bomList = (bom.bomMemberList || []).slice(0, 100).map((m) => ({
+    const bomList = sortMemberList((bom.bomMemberList || []).slice(0, 100).map((m) => ({
       name: m.name,
       position: m.role || m.position,
       phone: m.phone
-    }));
-    const paList = (bom.paMemberList || []).slice(0, 100).map((m) => ({
+    })));
+    const paList = sortMemberList((bom.paMemberList || []).slice(0, 100).map((m) => ({
       name: m.name,
       position: m.role || m.position,
       phone: m.phone
-    }));
-    return `<div class="moe-panel-toolbar">${renderIconBar(prefix, 'bom')}</div>
-    <div class="moe-bom-pa-split">
+    })));
+    return `<div class="moe-bom-pa-split">
       <div class="moe-bom-pa-box">
-        <div class="moe-member-head" style="color:#f5d060;">BoM Members (${bomList.length})</div>
+        <div class="moe-bom-pa-head">
+          <div class="moe-member-head" style="color:#f5d060;">BoM Members (${bomList.length})</div>
+          ${renderIconBar(prefix, 'bom-only')}
+        </div>
         ${memberTable(bomList, 'No BoM members registered')}
       </div>
       <div class="moe-bom-pa-box">
-        <div class="moe-member-head" style="color:#6ee89a;">PA Members (${paList.length})</div>
+        <div class="moe-bom-pa-head">
+          <div class="moe-member-head" style="color:#6ee89a;">PA Members (${paList.length})</div>
+          ${renderIconBar(prefix, 'pa-only')}
+        </div>
         ${memberTable(paList, 'No PA members registered')}
       </div>
     </div>`;
@@ -294,71 +408,146 @@ const IMIS_NATIONAL_PANELS = (() => {
   /** Source: GET /api/moe/dashboard/discipline */
   function renderDisciplineOffences(data, filters = {}, ids = {}) {
     const prefix = ids.prefix || 'moe';
-    const summary = Array.isArray(data?.offenceSummary) ? data.offenceSummary : [];
-    if (!summary.length) {
-      const msg = filters.institution_id
-        ? 'No offence catalogue loaded for this institution.'
-        : 'Select an institution to view misconduct offences.';
-      return `<div class="imis-loading">${esc(msg)}</div>`;
+    const incidents = Array.isArray(data?.rows) ? data.rows : [];
+    const iconBar = renderIconBar(prefix, 'discipline');
+    const head = `<thead><tr>
+      <th>S/No.</th><th>Learner Name</th><th>Grade/Stream</th><th>Offence</th><th>Date Committed</th>
+      <th>Place</th><th>Reported To</th><th>Severity</th><th>Status</th><th>Verdict</th>
+    </tr></thead>`;
+    if (!filters.institution_id) {
+      return `<div class="moe-panel-toolbar moe-inline-toolbar">${iconBar}</div>
+        <div class="imis-loading">Select an institution to view misconduct incident records.</div>`;
     }
-    const rows = summary.map((item) => {
-      const color = offenceSeverityColor(item.severity, item.count);
-      return `<tr>
-        <td>${esc(item.offence_name)}</td>
-        <td style="text-align:center;color:${color};font-size:9px;">${esc(item.severity || '—')}</td>
-        <td style="text-align:right;font-weight:700;color:${color};">${Number(item.count || 0).toLocaleString()}</td>
-      </tr>`;
+    const body = incidents.length
+      ? incidents.slice(0, 150).map((item, i) => {
+        const status = item.status || (item.investigated ? 'Under investigation' : 'Open');
+        const verdict = item.investigation_outcome || item.action_taken
+          || (String(status).toLowerCase().includes('invest') ? 'Pending — investigation in progress' : '—');
+        return `<tr>
+          <td>${i + 1}</td>
+          <td>${esc(item.learner_name || '—')}</td>
+          <td>${esc([item.grade, item.stream].filter(Boolean).join(' / ') || '—')}</td>
+          <td>${esc(item.offence_name || '—')}</td>
+          <td>${esc(String(item.incident_date || '—').slice(0, 10))}</td>
+          <td>${esc(item.location || '—')}</td>
+          <td>${esc(item.reported_to || '—')}</td>
+          <td style="text-align:center;">${esc(item.severity || '—')}</td>
+          <td>${esc(status)}</td>
+          <td>${esc(verdict)}</td>
+        </tr>`;
+      }).join('')
+      : `<tr><td colspan="10" class="moe-empty-cell">No misconduct incidents recorded yet. Offences entered in Misconduct Register will appear here with learner name, date, place, status and verdict.</td></tr>`;
+    return `<div class="moe-panel-toolbar moe-inline-toolbar">${iconBar}</div>
+      <div class="moe-table-wrap"><table class="moe-data-table moe-offence-table moe-discipline-full">${head}<tbody>${body}</tbody></table></div>
+      <p class="moe-source-note">Source: Misconduct Register — ${incidents.length ? `${incidents.length} incident(s)` : 'no incidents yet'}.</p>`;
+  }
+
+  function renderEmptyYearState(message) {
+    return `<div class="imis-loading" style="color:#ffbb45;padding:12px 0;">${esc(message || 'No data available for the selected academic year.')}</div>`;
+  }
+
+  function renderFinanceAccountBlocks(data) {
+    const accounts = Array.isArray(data?.accounts) ? data.accounts : [];
+    if (!accounts.length) {
+      return '<p class="moe-empty-cell">Capitation vote head template not loaded.</p>';
+    }
+    return accounts.map((acct) => {
+      const rows = (acct.items || []).map((vh) => `<tr>
+        <td style="text-align:center;">${esc(String(vh.sno || ''))}</td>
+        <td>${esc(vh.label || vh.name)}</td>
+        <td style="text-align:right;">${formatCapitationAmount(vh.amount)}</td>
+      </tr>`).join('');
+      const total = Number(acct.total || 0);
+      return `<div class="moe-cap-account-block">
+        <h5>${esc(acct.account_label)}</h5>
+        ${acct.description ? `<p class="moe-source-note">${esc(acct.description)}</p>` : ''}
+        <div class="moe-table-wrap"><table class="moe-data-table moe-data-table--dark">
+          <thead><tr><th>S/No.</th><th>Item Description</th><th style="text-align:right;">Disbursed to School (KES)</th></tr></thead>
+          <tbody>${rows || '<tr><td colspan="3" class="moe-empty-cell">No vote heads configured.</td></tr>'}</tbody>
+          <tfoot><tr><th colspan="2" style="text-align:right;">Account Total</th><th style="text-align:right;">${formatCapitationAmount(total)}</th></tr></tfoot>
+        </table></div>
+      </div>`;
     }).join('');
-    return `<div class="moe-panel-toolbar">${renderIconBar(prefix, 'discipline')}</div>
-    <div class="moe-table-wrap"><table class="moe-data-table moe-offence-table">
-      <thead><tr><th>Offence</th><th style="text-align:center;">Severity</th><th style="text-align:right;">Cases</th></tr></thead>
-      <tbody>${rows}</tbody>
-    </table></div>
-    <p class="moe-source-note">Source: Misconduct Register — counts update when offences are recorded.</p>`;
   }
 
   /** Source: GET /api/moe/dashboard/finance-records (finance_session_sync) */
   function renderFinanceRecords(data, filters = {}, ids = {}) {
     const prefix = ids.prefix || 'moe';
     const cal = getCalendarContext();
-    const year = esc(data?.academic_year_label || filters.academic_year || cal.academic_year || '—');
-    const term = esc(data?.term_name || filters.term_name || cal.term_name || '—');
+    const year = data?.academic_year_label || filters.academic_year || cal.academic_year || '';
+    const term = data?.term_name || filters.term_name || cal.term_name || '';
+    const yearOk = window.IMIS_NATIONAL_FILTERS?.academicYearHasDashboardData?.(year) !== false;
     const capitation = Number(data?.capitation_received || 0);
-    const accounts = Array.isArray(data?.accounts) ? data.accounts : [];
-    const accountBlocks = accounts.length
-      ? accounts.map((acct) => {
-          const rows = (acct.items || []).map((vh) => `<tr>
-            <td>${esc(acct.account_label)}</td>
-            <td style="text-align:center;">${esc(String(vh.sno || ''))}</td>
-            <td>${esc(vh.label || vh.name)}</td>
-            <td style="text-align:right;">${vh.amount != null && Number(vh.amount) ? `KES ${Number(vh.amount).toLocaleString()}` : '—'}</td>
-          </tr>`).join('');
-          const total = Number(acct.total || 0);
-          return `<div class="moe-cap-account-block">
-            <h5>${esc(acct.account_label)}</h5>
-            ${acct.description ? `<p class="moe-source-note">${esc(acct.description)}</p>` : ''}
-            <div class="moe-table-wrap"><table class="moe-data-table moe-data-table--dark">
-              <thead><tr><th>Account</th><th>S/No.</th><th>Item Description</th><th style="text-align:right;">Disbursed to School (KES)</th></tr></thead>
-              <tbody>${rows || '<tr><td colspan="4" class="moe-empty-cell">No vote heads configured.</td></tr>'}</tbody>
-              <tfoot><tr><th colspan="3" style="text-align:right;">Account Total</th><th style="text-align:right;">${total ? `KES ${total.toLocaleString()}` : '—'}</th></tr></tfoot>
-            </table></div>
-          </div>`;
-        }).join('')
-      : '<p class="moe-empty-cell">Capitation vote head template not loaded.</p>';
+    const noDataMessage = !yearOk
+      ? (window.IMIS_NATIONAL_FILTERS?.emptyYearMessage?.(year, term) || `No data for ${year}. Records begin from 2026/2027.`)
+      : (data?.noDataMessage || (!data?.hasData ? `No capitation records for ${year}${term ? ` · ${term}` : ''}. Upload via Finance → Capitation Upload.` : ''));
     const enterNote = canUploadInstitutionAssets()
       ? `<button type="button" class="moe-asset-btn" data-finance-enter="1" title="Open Capitation Upload"><i class="fa fa-pen"></i> Enter / Upload Capitation</button>`
       : `<span class="moe-source-note">Read-only — institutions enter capitation via Finance &amp; Procurement → Capitation Upload.</span>`;
-    return `<div class="moe-finance-panel">
+    return `<div class="moe-finance-panel" id="${prefix}-finance-panel">
       ${savedCalendarBanner(prefix)}
-      <div class="moe-finance-summary">
-        <div><span class="stat-label">Academic Year</span><strong>${year}</strong></div>
-        <div><span class="stat-label">Term</span><strong>${term}</strong></div>
-        <div><span class="stat-label">Total Capitation Received</span><strong style="color:#6ee89a;">KES ${capitation.toLocaleString()}</strong></div>
+      <div class="moe-finance-toolbar moe-inline-toolbar">
+        <label class="stat-label" for="${prefix}-fin-year">Academic Year</label>
+        <select id="${prefix}-fin-year" class="imis-select imis-select--compact">${buildAcademicYearOptions(year)}</select>
+        <label class="stat-label" for="${prefix}-fin-term">Term</label>
+        <select id="${prefix}-fin-term" class="imis-select imis-select--compact">
+          <option value="Term One"${termSelected(term, 'Term One')}>Term One</option>
+          <option value="Term Two"${termSelected(term, 'Term Two')}>Term Two</option>
+          <option value="Term Three"${termSelected(term, 'Term Three')}>Term Three</option>
+          <option value="Whole Academic Year"${/whole/i.test(term) ? ' selected' : ''}>Whole Academic Year</option>
+        </select>
+        <span class="stat-label">Total Capitation</span>
+        <strong class="moe-inline-kpi" style="color:#6ee89a;">${formatCapitationAmount(capitation)}</strong>
+        ${renderIconBar(prefix, 'capitation')}
       </div>
-      ${accountBlocks}
+      ${noDataMessage ? `<div class="imis-loading" style="margin:8px 0;color:#ffbb45;">${esc(noDataMessage)}</div>` : ''}
+      <div id="${prefix}-fin-body">${yearOk && data?.hasData ? renderFinanceAccountBlocks(data) : ''}</div>
       <div class="moe-asset-actions">${enterNote}</div>
       <p class="moe-source-note">MoE FDJSE capitation — Tuition, Operations &amp; Infrastructure accounts · Disbursed to schools only.</p>
     </div>`;
+  }
+
+  async function reloadFinancePanel(panel, config = {}) {
+    const prefix = config.prefix || panel?.id?.replace('-finance-panel', '') || 'moe';
+    const year = panel.querySelector(`#${prefix}-fin-year`)?.value?.trim() || '';
+    const term = panel.querySelector(`#${prefix}-fin-term`)?.value?.trim() || '';
+    const instId = resolveInstitutionId(prefix);
+    const body = panel.querySelector(`#${prefix}-fin-body`);
+    if (!body || !window.IMIS_DATA?.getMoEFinanceRecords) return;
+    body.innerHTML = '<div class="imis-loading">Loading capitation records…</div>';
+    try {
+      const params = { institution_id: instId, academic_year: year, term_name: /whole/i.test(term) ? '' : term };
+      const data = await IMIS_DATA.getMoEFinanceRecords(params);
+      body.innerHTML = renderFinanceAccountBlocks(data);
+      const summary = panel.querySelector('.moe-finance-toolbar .moe-inline-kpi');
+      if (summary) {
+        summary.textContent = formatCapitationAmount(data?.capitation_received);
+      }
+      let note = panel.querySelector(`#${prefix}-fin-nodata`);
+      const msg = data?.noDataMessage || (!data?.hasData ? `No capitation records for ${year}${term ? ` · ${term}` : ''}.` : '');
+      if (msg) {
+        if (!note) {
+          note = document.createElement('div');
+          note.id = `${prefix}-fin-nodata`;
+          note.className = 'imis-loading';
+          note.style.cssText = 'margin:8px 0;color:#ffbb45;';
+          body.parentNode.insertBefore(note, body);
+        }
+        note.textContent = msg;
+      } else if (note) {
+        note.remove();
+      }
+    } catch (err) {
+      body.innerHTML = `<p class="moe-empty-cell">${esc(err.message || 'Could not load capitation records.')}</p>`;
+    }
+  }
+
+  function bindFinancePanel(panel, config = {}) {
+    const prefix = config.prefix || 'moe';
+    bindFinanceEnter(panel);
+    bindPanelExports(panel, { prefix, kind: 'capitation', params: config.params || {} });
+    panel.querySelector(`#${prefix}-fin-year`)?.addEventListener('change', () => void reloadFinancePanel(panel, config));
+    panel.querySelector(`#${prefix}-fin-term`)?.addEventListener('change', () => void reloadFinancePanel(panel, config));
   }
 
   function bindFinanceEnter(panel) {
@@ -377,33 +566,34 @@ const IMIS_NATIONAL_PANELS = (() => {
   function renderLearnersMasterRegister(ids = {}, filters = {}) {
     const prefix = ids.prefix || 'moe';
     const cal = getCalendarContext();
-    const year = esc(filters.academic_year || cal.academic_year || '');
+    const rawYear = String(filters.academic_year || cal.academic_year || '').trim();
+    const year = esc(rawYear);
     const term = normalizeTermLabel(filters.term_name || filters.term || cal.term_name);
     const grades = ['Full Register', 'Grade 1', 'Grade 2', 'Grade 3', 'Grade 4', 'Grade 5', 'Grade 6', 'Grade 7', 'Grade 8', 'Grade 9'];
     const gradeOptions = grades.map((g) => `<option value="${esc(g === 'Full Register' ? '' : g)}">${esc(g)}</option>`).join('');
     return `<div class="moe-learners-register-panel" id="${prefix}-learners-register-panel">
-      <div class="moe-finance-summary">
+      <div class="moe-inline-toolbar moe-lr-toolbar">
         <label class="stat-label" for="${prefix}-lr-year">Academic Year</label>
-        <input id="${prefix}-lr-year" class="imis-select" style="max-width:140px;" value="${year}" placeholder="2026/2027" />
+        <select id="${prefix}-lr-year" class="imis-select imis-select--compact">${buildAcademicYearOptions(rawYear)}</select>
         <label class="stat-label" for="${prefix}-lr-term">Term</label>
-        <select id="${prefix}-lr-term" class="imis-select" style="max-width:140px;">
+        <select id="${prefix}-lr-term" class="imis-select imis-select--compact">
           <option ${termSelected(term, 'Term One')}>Term One</option>
           <option ${termSelected(term, 'Term Two')}>Term Two</option>
           <option ${termSelected(term, 'Term Three')}>Term Three</option>
         </select>
         <label class="stat-label" for="${prefix}-lr-grade">Grade</label>
-        <select id="${prefix}-lr-grade" class="imis-select" style="max-width:160px;">${gradeOptions}</select>
+        <select id="${prefix}-lr-grade" class="imis-select imis-select--compact">${gradeOptions}</select>
         <label class="stat-label" for="${prefix}-lr-stream">Stream</label>
-        <select id="${prefix}-lr-stream" class="imis-select" style="max-width:140px;"><option value="">All</option></select>
+        <select id="${prefix}-lr-stream" class="imis-select imis-select--compact" style="max-width:110px;"><option value="">All</option></select>
+        <div class="moe-icon-bar" data-export-prefix="${prefix}" data-export-kind="learners-register">
+          <button type="button" class="moe-icon-btn" data-panel-action="view" title="View"><i class="fa fa-eye"></i></button>
+          <button type="button" class="moe-icon-btn" data-panel-action="print" title="Print"><i class="fa fa-print"></i></button>
+          <button type="button" class="moe-icon-btn" data-lr-dl="pdf" title="Download PDF"><i class="fa fa-file-pdf"></i></button>
+          <button type="button" class="moe-icon-btn" data-lr-dl="excel" title="Download Excel"><i class="fa fa-file-excel"></i></button>
+        </div>
       </div>
-      <div id="${prefix}-lr-status" class="moe-source-note" style="margin:6px 0;">Select filters then View, Print or Download.</div>
-      <div class="moe-icon-bar" style="margin-top:8px;" data-export-prefix="${prefix}" data-export-kind="learners-register">
-        <button type="button" class="moe-icon-btn" data-panel-action="view" title="View"><i class="fa fa-eye"></i></button>
-        <button type="button" class="moe-icon-btn" data-panel-action="print" title="Print"><i class="fa fa-print"></i></button>
-        <button type="button" class="moe-icon-btn" data-lr-dl="pdf" title="Download PDF"><i class="fa fa-file-pdf"></i></button>
-        <button type="button" class="moe-icon-btn" data-lr-dl="excel" title="Download Excel"><i class="fa fa-file-excel"></i></button>
-      </div>
-      <p class="moe-source-note">Exports show selected grade/stream in the document header. Empty filters return the full institution register.</p>
+      <div id="${prefix}-lr-status" class="moe-source-note" style="margin:4px 0;">Select filters then View, Print or Download.</div>
+      <p class="moe-source-note">Exports use standard merit-list letterhead · logo · QR code.</p>
     </div>`;
   }
 
@@ -503,17 +693,10 @@ const IMIS_NATIONAL_PANELS = (() => {
 
   function renderRegisterDocActions(prefix, registerType, doc) {
     const hasDoc = doc && doc.id;
-    if (!hasDoc) {
-      return `<div class="moe-icon-bar moe-icon-bar--muted" title="No upload yet">
-        <span class="moe-icon-btn moe-icon-btn--disabled"><i class="fa fa-eye"></i></span>
-        <span class="moe-icon-btn moe-icon-btn--disabled"><i class="fa fa-print"></i></span>
-        <span class="moe-icon-btn moe-icon-btn--disabled"><i class="fa fa-download"></i></span>
-      </div>`;
-    }
-    return `<div class="moe-icon-bar" data-export-prefix="${esc(prefix)}" data-export-kind="inst-register" data-register-type="${esc(registerType)}">
-      <button type="button" class="moe-icon-btn" data-reg-action="view" data-reg-id="${doc.id}" title="View"><i class="fa fa-eye"></i></button>
-      <button type="button" class="moe-icon-btn" data-reg-action="print" data-reg-id="${doc.id}" title="Print"><i class="fa fa-print"></i></button>
-      <button type="button" class="moe-icon-btn" data-reg-action="download" data-reg-id="${doc.id}" title="Download"><i class="fa fa-download"></i></button>
+    return `<div class="moe-icon-bar" data-export-prefix="${esc(prefix)}" data-export-kind="inst-register" data-register-type="${esc(registerType)}" data-has-doc="${hasDoc ? '1' : '0'}">
+      <button type="button" class="moe-icon-btn" data-reg-action="view" data-reg-id="${doc?.id || ''}" title="View"><i class="fa fa-eye"></i></button>
+      <button type="button" class="moe-icon-btn" data-reg-action="print" data-reg-id="${doc?.id || ''}" title="Print"><i class="fa fa-print"></i></button>
+      <button type="button" class="moe-icon-btn" data-reg-action="download" data-reg-id="${doc?.id || ''}" title="Download"><i class="fa fa-download"></i></button>
     </div>`;
   }
 
@@ -532,7 +715,11 @@ const IMIS_NATIONAL_PANELS = (() => {
            <button type="button" class="moe-icon-btn" data-plan-action="print" title="Print"><i class="fa fa-print"></i></button>
            <button type="button" class="moe-icon-btn" data-plan-action="download" title="Download"><i class="fa fa-download"></i></button>
          </div>`
-      : `<div class="moe-icon-bar moe-icon-bar--muted"><span class="moe-icon-btn moe-icon-btn--disabled"><i class="fa fa-eye"></i></span><span class="moe-icon-btn moe-icon-btn--disabled"><i class="fa fa-print"></i></span><span class="moe-icon-btn moe-icon-btn--disabled"><i class="fa fa-download"></i></span></div>`;
+      : `<div class="moe-icon-bar" data-export-prefix="${prefix}" data-export-kind="strategic-plan" data-plan-empty="1">
+           <button type="button" class="moe-icon-btn" data-plan-empty-action="view" title="View"><i class="fa fa-eye"></i></button>
+           <button type="button" class="moe-icon-btn" data-plan-empty-action="print" title="Print"><i class="fa fa-print"></i></button>
+           <button type="button" class="moe-icon-btn" data-plan-empty-action="download" title="Download"><i class="fa fa-download"></i></button>
+         </div>`;
     const uploadInput = showUpload && instId
       ? `<label class="moe-asset-btn" style="cursor:pointer;margin:0;">
            <i class="fa fa-upload"></i> Upload
@@ -572,8 +759,8 @@ const IMIS_NATIONAL_PANELS = (() => {
     }
 
     return `${planHtml}
-      ${registerBlocks ? `<div class="moe-member-head" style="color:#ffbb45;margin:8px 0 4px;">Institution Register &amp; Records</div><div class="moe-asset-list">${registerBlocks}</div>` : ''}
-      ${assetBlocks ? `<div class="moe-member-head" style="color:#ffbb45;margin:8px 0 4px;">Lab &amp; ICT Assets</div><div class="moe-asset-list">${assetBlocks}</div>` : ''}`;
+      ${registerBlocks ? `<div class="moe-member-head" style="color:#ffbb45;margin:8px 0 4px;">Institution Register &amp; Records</div><div class="moe-asset-list moe-asset-list--3col">${registerBlocks}</div>` : ''}
+      ${assetBlocks ? `<div class="moe-member-head" style="color:#ffbb45;margin:8px 0 4px;">Lab &amp; ICT Assets</div><div class="moe-asset-list moe-asset-list--3col">${assetBlocks}</div>` : ''}`;
   }
 
   function renderDailyRegisterToolbar(prefix, attData = {}) {
@@ -653,11 +840,29 @@ const IMIS_NATIONAL_PANELS = (() => {
         }
       });
     });
+    panel?.querySelectorAll('[data-plan-empty-action]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const action = btn.getAttribute('data-plan-empty-action');
+        try {
+          const w = await openClientLetterheadDocument({
+            prefix: panel?.querySelector('[data-export-prefix]')?.getAttribute('data-export-prefix') || 'moe',
+            documentTitle: 'Institution Strategic Plan',
+            bodyHtml: `<div style="padding:16px;border:1px dashed #f59e0b;border-radius:8px;background:#fffbeb;color:#92400e;">
+              <strong>No strategic plan uploaded.</strong><br>
+              Upload via Institution Assets &amp; Strategic Plan → Strategic Plan Upload.</div>`
+          });
+          if (action === 'print') w.print();
+        } catch (err) {
+          alert(err.message || 'Action failed.');
+        }
+      });
+    });
     panel?.querySelectorAll('[data-reg-action]').forEach((btn) => {
       btn.addEventListener('click', async () => {
         const bar = btn.closest('[data-register-type]');
         const regType = bar?.getAttribute('data-register-type') || '';
-        const instId = resolveInstitutionId(bar?.getAttribute('data-export-prefix') || 'moe');
+        const prefix = bar?.getAttribute('data-export-prefix') || 'moe';
+        const instId = resolveInstitutionId(prefix);
         const action = btn.getAttribute('data-reg-action');
         const path = `/api/moe/dashboard/export/inst-register/pdf?institution_id=${instId}&register_type=${encodeURIComponent(regType)}`;
         try {
@@ -670,48 +875,53 @@ const IMIS_NATIONAL_PANELS = (() => {
       });
     });
     panel?.querySelectorAll('[data-asset-view]').forEach((btn) => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', async () => {
         try {
           const row = JSON.parse(decodeURIComponent(btn.closest('[data-asset-detail]')?.getAttribute('data-asset-detail') || '{}'));
-          const w = window.open('', '_blank', 'noopener,noreferrer,width=720,height=640');
-          if (!w) return;
-          w.document.write(`<html><head><title>Asset</title><style>body{font-family:sans-serif;padding:16px;background:#1a1a2e;color:#eee;}</style></head><body><pre>${esc(JSON.stringify(row, null, 2))}</pre></body></html>`);
-          w.document.close();
-        } catch (_) {
-          alert('Asset details unavailable.');
+          const prefix = resolveInstitutionId('inst') ? 'inst' : 'moe';
+          await openClientLetterheadDocument({
+            prefix,
+            documentTitle: row.name || 'Institution Asset',
+            bodyHtml: `<h3 style="margin:0 0 8px;color:#b45309;">${esc(row.name || 'Asset')}</h3>
+              <table style="width:100%;border-collapse:collapse;font-size:12px;">
+                <tr><td style="padding:4px;border:1px solid #cbd5e1;"><strong>Category</strong></td><td style="padding:4px;border:1px solid #cbd5e1;">${esc(row.category || '—')}</td></tr>
+                <tr><td style="padding:4px;border:1px solid #cbd5e1;"><strong>Location</strong></td><td style="padding:4px;border:1px solid #cbd5e1;">${esc(row.location || '—')}</td></tr>
+                <tr><td style="padding:4px;border:1px solid #cbd5e1;"><strong>Quantity</strong></td><td style="padding:4px;border:1px solid #cbd5e1;">${esc(String(row.qty_available ?? '—'))}</td></tr>
+                <tr><td style="padding:4px;border:1px solid #cbd5e1;"><strong>Condition</strong></td><td style="padding:4px;border:1px solid #cbd5e1;">${esc(row.condition || row.status || '—')}</td></tr>
+              </table>`
+          });
+        } catch (err) {
+          alert(err.message || 'Asset details unavailable.');
         }
       });
     });
     panel?.querySelectorAll('[data-asset-print]').forEach((btn) => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', async () => {
         try {
-          const row = JSON.parse(decodeURIComponent(btn.closest('[data-asset-detail]')?.getAttribute('data-asset-detail') || '{}'));
-          const w = window.open('', '_blank', 'noopener,noreferrer,width=720,height=640');
-          if (!w) return;
-          w.document.write(`<html><head><title>Asset</title></head><body><pre>${esc(JSON.stringify(row, null, 2))}</pre></body></html>`);
-          w.document.close();
+          const w = await openClientLetterheadDocument({
+            documentTitle: 'Institution Asset Record',
+            bodyHtml: '<p>Preparing asset record for print…</p>'
+          });
           w.print();
         } catch (_) { /* ignore */ }
       });
     });
     panel?.querySelectorAll('[data-asset-download-row]').forEach((btn) => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', async () => {
         try {
           const row = JSON.parse(decodeURIComponent(btn.closest('[data-asset-detail]')?.getAttribute('data-asset-detail') || '{}'));
-          const blob = new Blob([JSON.stringify(row, null, 2)], { type: 'application/json' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = `asset-${row.code || 'record'}.json`;
-          a.click();
-          URL.revokeObjectURL(url);
+          const w = await openClientLetterheadDocument({
+            documentTitle: row.name || 'Institution Asset',
+            bodyHtml: `<pre style="white-space:pre-wrap;font-family:Consolas,monospace;">${esc(JSON.stringify(row, null, 2))}</pre>`
+          });
+          w.print();
         } catch (_) { /* ignore */ }
       });
     });
   }
 
   function bindBomPa(panel, config = {}) {
-    bindPanelExports(panel, { prefix: config.prefix || 'moe', kind: 'bom', params: config.params || {} });
+    bindPanelExports(panel, { prefix: config.prefix || 'moe', params: config.params || {} });
   }
 
   function bindDiscipline(panel, config = {}) {
@@ -720,6 +930,206 @@ const IMIS_NATIONAL_PANELS = (() => {
 
   function bindDailyRegister(panel, config = {}) {
     bindPanelExports(panel, { prefix: config.prefix || 'moe', kind: 'daily-register', params: config.params || {} });
+  }
+
+  function getClockPanelState(prefix) {
+    window.IMIS_CLOCK_PANEL_STATE = window.IMIS_CLOCK_PANEL_STATE || {};
+    return window.IMIS_CLOCK_PANEL_STATE[prefix] || {};
+  }
+
+  function saveClockPanelState(prefix, state = {}) {
+    window.IMIS_CLOCK_PANEL_STATE = window.IMIS_CLOCK_PANEL_STATE || {};
+    window.IMIS_CLOCK_PANEL_STATE[prefix] = {
+      ...window.IMIS_CLOCK_PANEL_STATE[prefix],
+      ...state
+    };
+  }
+
+  function readClockToolbarValues(prefix) {
+    const periodEl = document.getElementById(`${prefix}-clk-period`);
+    const startEl = document.getElementById(`${prefix}-clk-start`);
+    const endEl = document.getElementById(`${prefix}-clk-end`);
+    const today = new Date().toISOString().slice(0, 10);
+    const periodType = periodEl?.value || getClockPanelState(prefix).periodType || 'day';
+    const startDate = startEl?.value || getClockPanelState(prefix).startDate || today;
+    const endDate = endEl?.value || getClockPanelState(prefix).endDate || startDate;
+    return { periodType, startDate, endDate };
+  }
+
+  function renderStaffClockBody(data) {
+    const days = Array.isArray(data?.days) ? data.days : [];
+    const principalName = data?.principalName || 'Principal / HOI';
+    const periodLabel = data?.periodLabel || '';
+    if (!days.length) {
+      const fallbackDay = String(data?.startDate || new Date().toISOString().slice(0, 10)).slice(0, 10);
+      const d = new Date(fallbackDay);
+      const dateLabel = Number.isNaN(d.getTime())
+        ? fallbackDay
+        : d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      days.push({ date: fallbackDay, dateLabel, rows: [] });
+    }
+    const periodBanner = periodLabel
+      ? `<div class="moe-clock-period-banner"><strong>${esc(periodLabel)}</strong></div>`
+      : '';
+    return periodBanner + days.map((day) => {
+      const body = (day.rows || []).map((r, i) => `<tr>
+        <td>${i + 1}</td>
+        <td>${esc(r.name || '—')}</td>
+        <td>${esc(r.tscNumber || '—')}</td>
+        <td>${esc(r.timeIn || '—')}</td>
+        <td>${esc(r.timeOut || '—')}</td>
+        <td></td>
+        <td>${esc(r.principalComment || '')}</td>
+      </tr>`).join('');
+      return `<div class="moe-clock-day-block">
+        <h5 class="moe-member-head moe-clock-day-head">${esc(day.dateLabel || day.date || '—')}</h5>
+        <div class="moe-table-wrap"><table class="moe-data-table">
+          <thead><tr><th>S/No.</th><th>Teacher</th><th>TSC No.</th><th>Time In</th><th>Time Out</th><th>Signature</th><th>Principal/HOI Comment</th></tr></thead>
+          <tbody>${body || '<tr><td colspan="7" class="moe-empty-cell">No records</td></tr>'}</tbody>
+        </table></div>
+      </div>`;
+    }).join('') + `<div class="moe-clock-footer moe-clock-footer--sign">
+      <div class="moe-clock-sign-left">
+        <div class="moe-clock-sign-line">___________________________</div>
+        <div class="moe-clock-sign-name">${esc(principalName)}</div>
+        <div class="moe-clock-sign-role">Principal / Head of Institution</div>
+      </div>
+      <div class="moe-clock-sign-right">
+        <div class="moe-clock-sign-line">___________________________</div>
+        <div class="moe-clock-sign-role">Institution Stamp</div>
+      </div>
+    </div>`;
+  }
+
+  function renderStaffClockRegister(data, prefix = 'tsc') {
+    const tAtt = data?.totals || {};
+    const today = new Date().toISOString().slice(0, 10);
+    const state = getClockPanelState(prefix);
+    const processed = Boolean(state.processed || data?.days?.length);
+    const iconBar = processed ? renderIconBar(prefix, 'staff-clock') : '';
+    const summary = `<div class="moe-inline-toolbar" style="margin-bottom:8px;">
+      <span class="stat-label">Present</span><strong>${Number(tAtt.present || 0).toLocaleString()}</strong>
+      <span class="stat-label">AWoP</span><strong>${Number(tAtt.absentWithoutPermission || 0).toLocaleString()}</strong>
+      <span class="stat-label">AWP</span><strong>${Number(tAtt.absentWithPermission || 0).toLocaleString()}</strong>
+      <span class="stat-label">On Duty</span><strong>${Number(tAtt.onOfficialDuty || 0).toLocaleString()}</strong>
+    </div>`;
+    const toolbar = `<div class="moe-inline-toolbar moe-clock-toolbar" id="${prefix}-clock-toolbar">
+      <div class="moe-clock-toolbar__filters">
+        <label class="stat-label" for="${prefix}-clk-period">Type</label>
+        <select id="${prefix}-clk-period" class="imis-select imis-select--compact">
+          <option value="day"${data?.periodType === 'day' ? ' selected' : ''}>Day</option>
+          <option value="week"${data?.periodType === 'week' ? ' selected' : ''}>Week</option>
+          <option value="term"${data?.periodType === 'term' ? ' selected' : ''}>Term</option>
+          <option value="year"${data?.periodType === 'year' ? ' selected' : ''}>Year</option>
+        </select>
+        <label class="stat-label" for="${prefix}-clk-start">Date</label>
+        <input type="date" id="${prefix}-clk-start" class="imis-select imis-select--compact" value="${esc(data?.startDate || today)}" />
+        <label class="stat-label moe-clk-end-label" for="${prefix}-clk-end">End</label>
+        <input type="date" id="${prefix}-clk-end" class="imis-select imis-select--compact" value="${esc(data?.endDate || today)}" />
+        <button type="button" class="moe-icon-btn moe-icon-btn--sm moe-process-btn" data-clk-apply="1" title="Process register for selected period"><i class="fa fa-gears"></i> Process</button>
+      </div>
+      <span id="${prefix}-clock-export-bar" class="moe-clock-toolbar__actions">${iconBar}</span>
+    </div>`;
+    return `${summary}${toolbar}<div id="${prefix}-clock-body">${renderStaffClockBody(data)}</div>`;
+  }
+
+  async function reloadStaffClockPanel(prefix, params = {}) {
+    const periodEl = document.getElementById(`${prefix}-clk-period`);
+    const startEl = document.getElementById(`${prefix}-clk-start`);
+    const endEl = document.getElementById(`${prefix}-clk-end`);
+    const bodyEl = document.getElementById(`${prefix}-clock-body`);
+    if (!periodEl || !startEl || !bodyEl || !window.IMIS_DATA?.getTSCStaffClockRegister) return;
+    const { periodType, startDate, endDate } = readClockToolbarValues(prefix);
+    saveClockPanelState(prefix, { periodType, startDate, endDate });
+    bodyEl.innerHTML = '<div class="imis-loading">Loading clock register…</div>';
+    try {
+      const data = await IMIS_DATA.getTSCStaffClockRegister({
+        ...params,
+        period_type: periodType,
+        start_date: startDate,
+        end_date: endDate,
+        _: Date.now()
+      });
+      saveClockPanelState(prefix, {
+        periodType: data?.periodType || periodType,
+        startDate: data?.startDate || startDate,
+        endDate: data?.endDate || endDate,
+        processed: true
+      });
+      if (periodEl && data?.periodType) periodEl.value = data.periodType;
+      if (startEl && data?.startDate) startEl.value = data.startDate;
+      if (endEl && data?.endDate) endEl.value = data.endDate;
+      bodyEl.innerHTML = renderStaffClockBody(data);
+      const exportBar = document.getElementById(`${prefix}-clock-export-bar`);
+      if (exportBar) {
+        exportBar.innerHTML = renderIconBar(prefix, 'staff-clock');
+        bindPanelExports(exportBar.closest(`#${prefix}-clock-toolbar`) || exportBar.parentElement, {
+          prefix,
+          kind: 'staff-clock',
+          params: params || {}
+        });
+      }
+    } catch (err) {
+      bodyEl.innerHTML = `<div class="imis-loading">${esc(err.message || 'Could not load clock register.')}</div>`;
+    }
+  }
+
+  async function mountStaffClockPanel(prefix, params = {}, initialData = null) {
+    const mountId = `${prefix}-staff-clock-rows`;
+    const clockEl = document.getElementById(mountId);
+    if (!clockEl || !window.IMIS_DATA?.getTSCStaffClockRegister) return;
+    if (document.getElementById(`${prefix}-clk-period`)) {
+      await reloadStaffClockPanel(prefix, params);
+      return;
+    }
+    const saved = getClockPanelState(prefix);
+    const today = new Date().toISOString().slice(0, 10);
+    let data = initialData;
+    if (!data?.periodType) {
+      data = await IMIS_DATA.getTSCStaffClockRegister({
+        ...params,
+        period_type: saved.periodType || 'day',
+        start_date: saved.startDate || today,
+        end_date: saved.endDate || saved.startDate || today,
+        _: Date.now()
+      }).catch(() => ({
+        periodType: saved.periodType || 'day',
+        startDate: saved.startDate || today,
+        endDate: saved.endDate || saved.startDate || today,
+        days: []
+      }));
+    }
+    saveClockPanelState(prefix, {
+      periodType: data?.periodType || saved.periodType || 'day',
+      startDate: data?.startDate || saved.startDate || today,
+      endDate: data?.endDate || saved.endDate || today
+    });
+    clockEl.innerHTML = renderStaffClockRegister(data, prefix);
+    bindStaffClock(clockEl, { prefix, params });
+  }
+
+  function bindStaffClock(panel, config = {}) {
+    const prefix = config.prefix || 'tsc';
+    const periodEl = panel?.querySelector(`#${prefix}-clk-period`) || document.getElementById(`${prefix}-clk-period`);
+    const startEl = panel?.querySelector(`#${prefix}-clk-start`) || document.getElementById(`${prefix}-clk-start`);
+    const endEl = panel?.querySelector(`#${prefix}-clk-end`) || document.getElementById(`${prefix}-clk-end`);
+    const syncEndVisibility = () => {
+      const type = periodEl?.value || 'day';
+      const showEnd = type === 'term' || type === 'year';
+      const endLabel = panel?.querySelector('.moe-clk-end-label') || document.querySelector(`#${prefix}-clock-toolbar .moe-clk-end-label`);
+      if (endEl) endEl.style.display = showEnd ? '' : 'none';
+      if (endLabel) endLabel.style.display = showEnd ? '' : 'none';
+    };
+    syncEndVisibility();
+    periodEl?.addEventListener('change', syncEndVisibility);
+    panel?.querySelector('[data-clk-apply]')?.addEventListener('click', () => {
+      void reloadStaffClockPanel(prefix, config.params || {});
+    });
+    bindPanelExports(panel || document.getElementById(`${prefix}-clock-toolbar`), {
+      prefix,
+      kind: 'staff-clock',
+      params: config.params || {}
+    });
   }
 
   return {
@@ -731,12 +1141,16 @@ const IMIS_NATIONAL_PANELS = (() => {
     normalizeTermForCapitation,
     renderBomPaMembers,
     renderDisciplineOffences,
+    renderEmptyYearState,
     renderFinanceRecords,
+    renderFinanceAccountBlocks,
     renderLearnersMasterRegister,
     renderInstitutionAssets,
     renderDailyRegisterToolbar,
     renderIconBar,
     bindFinanceEnter,
+    bindFinancePanel,
+    reloadFinancePanel,
     bindLearnersRegister,
     bindAssetRowActions,
     bindStrategicUpload,
@@ -744,6 +1158,11 @@ const IMIS_NATIONAL_PANELS = (() => {
     bindBomPa,
     bindDiscipline,
     bindDailyRegister,
+    renderStaffClockRegister,
+    bindStaffClock,
+    reloadStaffClockPanel,
+    mountStaffClockPanel,
+    readClockToolbarValues,
     openAuthView,
     printAuthView,
     downloadAuthUrl,

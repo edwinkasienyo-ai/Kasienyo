@@ -212,12 +212,17 @@
       <div class="lh-qr-label">Scan to Verify — Original</div></div>`
       : "";
 
+    const printDate = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'Africa/Nairobi' });
+    const printTime = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Nairobi' });
+    const printMetaCenter = `<div class="lh-print-meta lh-print-meta--center"><span>Date: ${esc(printDate)}</span><span>Time: ${esc(printTime)}</span></div>`;
+
     return `<div class="letterhead">
-      ${logoBlock}
+      <div class="lh-left-stack">${logoBlock}</div>
       <div class="lh-center">
         <div class="lh-school">${esc(ctx.institution_name.toUpperCase())}</div>
         ${motto}
         <div class="lh-contacts"><span>${esc(contactLine)}</span></div>
+        ${printMetaCenter}
         ${showDocTitle ? `<div class="lh-doc-title"><div class="title-main">${esc(documentTitle)}</div></div>` : ""}
       </div>
       ${qrBlock}
@@ -245,7 +250,11 @@
       .iml-page{font-family:'Inter',sans-serif;background:#f0f2f5;color:#1a1a2e;font-size:11px;print-color-adjust:exact;-webkit-print-color-adjust:exact;}
       .iml-page .page{width:100%;max-width:1200px;background:#fff;margin:0 auto;box-shadow:none;}
       .iml-page .letterhead{background:linear-gradient(135deg,#0d1b2e 0%,#1a2a4a 60%,#0d1b2e 100%);padding:14px 20px 10px;display:flex;align-items:center;gap:16px;border-bottom:3px solid #ffa500;}
+      .iml-page .lh-left-stack{flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:72px;}
       .iml-page .lh-logo{width:72px;height:72px;background:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:2px solid #ffa500;overflow:hidden;padding:2px;}
+      .iml-page .lh-print-meta{font-size:7px;color:#aac;text-align:center;line-height:1.25;}
+      .iml-page .lh-print-meta--center{display:flex;justify-content:center;gap:12px;margin:4px 0 2px;font-size:8px;color:#aac;}
+      .iml-page .lh-print-meta--center span{white-space:nowrap;}
       .iml-page .lh-logo img{width:100%;height:100%;object-fit:contain;display:block;}
       .iml-page .lh-center{flex:1;text-align:center;min-width:0;}
       .iml-page .lh-school{font-family:'Rajdhani',sans-serif;font-size:24px;font-weight:700;color:#ffa500;letter-spacing:1px;text-transform:uppercase;}

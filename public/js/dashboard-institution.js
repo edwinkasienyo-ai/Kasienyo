@@ -468,7 +468,7 @@ const INSTITUTION_DASHBOARD = {
           </div>
           <div class="moe-la-bom-split">
             <div class="imis-card imis-v2-card" style="background:${card};">
-              <div class="imis-card-title" style="color:${accent};">Teacher Learning Area Ratio <span class="imis-source-tag">Teacher Profiles</span></div>
+              <div class="imis-card-title" style="color:${accent};">Teacher Learning Area Ratio <span class="imis-source-tag imis-source-tag--inline">Teacher Profiles</span></div>
               <div id="inst-la-ratio-grid" class="moe-h-grid-wrap"></div>
             </div>
             <div class="imis-card imis-v2-card" style="background:${card};">
@@ -492,6 +492,14 @@ const INSTITUTION_DASHBOARD = {
           </div>
         </div>
 
+        ${IMIS_V2.sectionHeader('inst-staff-clock', 'fa-clock', 'Teaching Staff Clock-In / Clock-Out', '#ffbb45', true)}
+        <div id="section-body-inst-staff-clock" class="imis-v2-section-body">
+          <div class="imis-card imis-v2-card" style="background:${card};">
+            <div class="imis-card-title" style="color:${accent};">Teachers Daily Clock-In / Clock-Out Register</div>
+            <div id="inst-staff-clock-rows"></div>
+          </div>
+        </div>
+
         ${IMIS_V2.sectionHeader('inst-discipline', 'fa-gavel', 'Learners Discipline Records', '#ff7070', true)}
         <div id="section-body-inst-discipline" class="imis-v2-section-body">
           <div class="imis-card imis-v2-card" style="background:${card};">
@@ -512,7 +520,10 @@ const INSTITUTION_DASHBOARD = {
         <div id="section-body-inst-lesson-coverage" class="imis-v2-section-body">
           <div class="imis-card imis-v2-card" style="background:${card};margin-bottom:8px;">
             <div class="imis-card-title" style="color:${accent};">Select TSC Teacher (TSC Number Required)</div>
-            <select id="inst-teacher-select" class="imis-select" style="max-width:480px;"><option value="">— Select teacher with TSC number —</option></select>
+            <div class="moe-teacher-select-row">
+              <select id="inst-teacher-select" class="imis-select moe-teacher-select-input"><option value="">— Select teacher with TSC number —</option></select>
+              <button type="button" class="moe-icon-btn moe-icon-btn--sm moe-process-btn" id="inst-teacher-process" title="Load teacher timetable and records"><i class="fa fa-gears"></i> Process</button>
+            </div>
             <div id="inst-teacher-select-note" class="moe-source-note"></div>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;" class="imis-mid-row">
@@ -534,31 +545,6 @@ const INSTITUTION_DASHBOARD = {
         ${IMIS_V2.sectionHeader('inst-leave', 'fa-plane-departure', 'Teachers on Leave (Leave Management)', '#74b9ff', true)}
         <div id="section-body-inst-leave" class="imis-v2-section-body">
           <div id="inst-leave-rows" class="imis-card imis-v2-card" style="background:${card};padding:10px;"></div>
-        </div>
-
-        ${IMIS_V2.sectionHeader('inst-bom-governance', 'fa-landmark', 'BoM &amp; Financial Governance', '#74b9ff', true)}
-        <div id="section-body-inst-bom-governance" class="imis-v2-section-body">
-          <div class="imis-v2-kpi-row-7 imis-v2-kpi-row-compact" style="margin-bottom:8px;">
-            ${IMIS_V2.kpiCard({ id: 'inst-bom-mean', label: 'Institution Mean Score', shortLabel: 'Mean Score', icon: 'fa-chart-line', border: IMIS_V2.BORDER.blue, bg: card })}
-            ${IMIS_V2.kpiCard({ id: 'inst-bom-enrollment', label: 'Enrollment Total', shortLabel: 'Enrollment', icon: 'fa-users', border: IMIS_V2.BORDER.teal, bg: card })}
-            ${IMIS_V2.kpiCard({ id: 'inst-bom-fee-pct', label: 'Fee Collection %', shortLabel: 'Fee %', icon: 'fa-percent', border: IMIS_V2.BORDER.green, bg: card })}
-            ${IMIS_V2.kpiCard({ id: 'inst-bom-collected', label: 'Fees Collected (Year)', shortLabel: 'Collected', icon: 'fa-coins', border: IMIS_V2.BORDER.gold, bg: card })}
-            ${IMIS_V2.kpiCard({ id: 'inst-bom-expected', label: 'Expected Fees (Year)', shortLabel: 'Expected', icon: 'fa-file-invoice', border: IMIS_V2.BORDER.orange, bg: card })}
-            ${IMIS_V2.kpiCard({ id: 'inst-bom-outstanding', label: 'Outstanding Balance', shortLabel: 'Outstanding', icon: 'fa-circle-exclamation', border: IMIS_V2.BORDER.red, bg: card })}
-            ${IMIS_V2.kpiCard({ id: 'inst-bom-level', label: 'Institution Level', shortLabel: 'Level', icon: 'fa-school', border: IMIS_V2.BORDER.blue, bg: card })}
-          </div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;" class="imis-mid-row">
-            <div class="imis-card imis-v2-card" style="background:${card};">
-              <div class="imis-card-title" style="color:${accent};">Performance by Subject</div>
-              <div class="imis-chart-wrap" style="height:130px;"><canvas id="chart-inst-bom-perf" role="img"></canvas></div>
-              <div id="inst-bom-perf-rows"></div>
-            </div>
-            <div class="imis-card imis-v2-card" style="background:${card};">
-              <div class="imis-card-title" style="color:${accent};">Financial Oversight</div>
-              <div id="inst-bom-finance-rows"></div>
-              <div class="imis-chart-wrap" style="height:90px;margin-top:8px;"><canvas id="chart-inst-bom-fees" role="img"></canvas></div>
-            </div>
-          </div>
         </div>
 
         ${IMIS_V2.sectionHeader('academic-performance', 'fa-chart-bar', 'Academic Performance', '#f5d060', true)}
@@ -857,6 +843,37 @@ const INSTITUTION_DASHBOARD = {
       finance = val(11);
     }
 
+    const yearOk = window.IMIS_NATIONAL_FILTERS?.academicYearHasDashboardData
+      ? window.IMIS_NATIONAL_FILTERS.academicYearHasDashboardData(cal.academic_year)
+      : true;
+    const emptyMsg = window.IMIS_NATIONAL_FILTERS?.emptyYearMessage?.(cal.academic_year, cal.term_name, IMIS_DATA.getInstitutionDisplayName?.() || '')
+      || `No data available for ${cal.academic_year || 'selected year'}. Records begin from 2026/2027.`;
+    const emptyPanel = window.IMIS_NATIONAL_PANELS?.renderEmptyYearState?.(emptyMsg)
+      || `<div class="imis-loading">${emptyMsg}</div>`;
+
+    if (!yearOk) {
+      ['inst-moe-total-learners', 'inst-moe-disability', 'inst-moe-male', 'inst-moe-female', 'inst-moe-enroll-term',
+        'inst-moe-enroll-yoy', 'inst-moe-enroll-trend', 'inst-moe-gpi', 'inst-moe-att', 'inst-moe-absent',
+        'inst-teacher-present', 'inst-teacher-awop', 'inst-moe-institutions', 'inst-moe-not-reporting', 'inst-moe-dropout',
+        'kpi-total-teachers', 'inst-tsc-male', 'inst-tsc-female', 'inst-tsc-on-leave', 'inst-tsc-tlr',
+        'inst-tsc-missing-tsc', 'inst-tsc-vacancies'
+      ].forEach((id) => V.setKPI(id, '—', 'No data for selected academic year'));
+      ['inst-capitation-finance-rows', 'inst-learners-register-mount', 'inst-bom-grid',
+        'inst-att-grid', 'inst-discipline-rows',
+        'inst-assets-rows', 'inst-leave-rows'
+      ].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = emptyPanel;
+      });
+      const attToolbarEmpty = document.getElementById('inst-att-toolbar');
+      if (attToolbarEmpty) attToolbarEmpty.innerHTML = '';
+      const teacherSel = document.getElementById('inst-teacher-select');
+      if (teacherSel) teacherSel.innerHTML = '<option value="">— Select teacher with TSC number —</option>';
+      const teacherNote = document.getElementById('inst-teacher-select-note');
+      if (teacherNote) teacherNote.textContent = '';
+      return;
+    }
+
     if (moeStats) {
       const total = IMIS_DATA.safe(moeStats.totalLearners ?? moeStats.learners?.total, 0);
       const male = IMIS_DATA.safe(moeStats.male ?? moeStats.learners?.boys, 0);
@@ -898,7 +915,7 @@ const INSTITUTION_DASHBOARD = {
       const filters = { institution_id: instId, academic_year: finance?.academic_year_label || cal.academic_year, term_name: finance?.term_name || cal.term_name };
       financeEl.innerHTML = window.IMIS_NATIONAL_PANELS?.renderFinanceRecords(finance, filters, { prefix: 'inst' })
         || '<div class="imis-loading">Finance data unavailable</div>';
-      window.IMIS_NATIONAL_PANELS?.bindFinanceEnter?.(financeEl);
+      window.IMIS_NATIONAL_PANELS?.bindFinancePanel?.(financeEl, { prefix: 'inst', params: { institution_id: instId } });
     }
     const lrMount = document.getElementById('inst-learners-register-mount');
     if (lrMount) {
@@ -915,7 +932,9 @@ const INSTITUTION_DASHBOARD = {
           enrollment = tscEnroll;
         }
       }
-      if (gridRows.length && window.TSC_DASHBOARD?.renderGradeStreamGrid) {
+      if (gridRows.length && window.IMIS_DASH_SHARED?.renderGradeStreamGrid) {
+        gridEl.innerHTML = IMIS_DASH_SHARED.renderGradeStreamGrid(gridRows);
+      } else if (gridRows.length && window.TSC_DASHBOARD?.renderGradeStreamGrid) {
         gridEl.innerHTML = TSC_DASHBOARD.renderGradeStreamGrid(gridRows);
       } else if (moeStats?.totalLearners > 0) {
         gridEl.innerHTML = `<div class="imis-loading" style="color:#ffbb45;">Enrollment breakdown unavailable — ${Number(moeStats.totalLearners).toLocaleString()} learners registered. Check grade/stream in Admission Register.</div>`;
@@ -952,6 +971,28 @@ const INSTITUTION_DASHBOARD = {
         srcEl.innerHTML = `<span class="moe-source-note">Feed: <strong>${attGrid.source}</strong></span>`;
       }
     }
+    let staffClock = null;
+    try {
+      const savedClock = window.IMIS_NATIONAL_PANELS?.readClockToolbarValues?.('inst')
+        || window.IMIS_CLOCK_PANEL_STATE?.inst
+        || {};
+      staffClock = await IMIS_DATA.getTSCStaffClockRegister?.({
+        institution_id: instId,
+        period_type: savedClock.periodType || 'day',
+        start_date: savedClock.startDate || new Date().toISOString().slice(0, 10),
+        end_date: savedClock.endDate || savedClock.startDate || new Date().toISOString().slice(0, 10),
+        _: Date.now()
+      });
+    } catch (_) { /* optional */ }
+    if (window.IMIS_NATIONAL_PANELS?.mountStaffClockPanel) {
+      await IMIS_NATIONAL_PANELS.mountStaffClockPanel('inst', { institution_id: instId }, staffClock);
+    } else {
+      const clockEl = document.getElementById('inst-staff-clock-rows');
+      if (clockEl && window.IMIS_NATIONAL_PANELS?.renderStaffClockRegister) {
+        clockEl.innerHTML = IMIS_NATIONAL_PANELS.renderStaffClockRegister(staffClock, 'inst');
+        IMIS_NATIONAL_PANELS.bindStaffClock?.(clockEl, { prefix: 'inst', params: { institution_id: instId } });
+      }
+    }
     const discEl = document.getElementById('inst-discipline-rows');
     if (discEl) {
       discEl.innerHTML = window.IMIS_NATIONAL_PANELS?.renderDisciplineOffences(discipline, { institution_id: instId }, { prefix: 'inst' })
@@ -982,16 +1023,28 @@ const INSTITUTION_DASHBOARD = {
         selectId: 'inst-teacher-select',
         noteId: 'inst-teacher-select-note',
         selectedId: TSC_DASHBOARD?.selectedTeacherId,
-        institutionScoped: true
+        institutionScoped: true,
+        relaxTsc: true
       });
       if (!sel._instBound) {
         sel._instBound = true;
-        sel.addEventListener('change', () => {
-          const tid = Number(sel.value || 0) || null;
+        document.getElementById('inst-teacher-process')?.addEventListener('click', () => {
+          const tid = sel.value || null;
+          if (!tid) {
+            const note = document.getElementById('inst-teacher-select-note');
+            if (note) note.textContent = 'Select a teacher with a TSC number, then click Process.';
+            return;
+          }
           if (window.TSC_DASHBOARD) TSC_DASHBOARD.selectedTeacherId = tid;
           void this.loadInstTeacherDetail(tid);
         });
       }
+      if (sel.value) void this.loadInstTeacherDetail(sel.value);
+    } else if (sel && window.IMIS_DASH_SHARED?.populateTeacherSelect) {
+      IMIS_DASH_SHARED.populateTeacherSelect([], {
+        selectId: 'inst-teacher-select',
+        noteId: 'inst-teacher-select-note'
+      });
     }
 
     const [bomSummary, financeRaw, performance] = await Promise.all([
@@ -999,7 +1052,7 @@ const INSTITUTION_DASHBOARD = {
       IMIS_DATA.getFinanceSummary().catch(() => null),
       IMIS_DATA.getExamPerformance().catch(() => null)
     ]);
-    this.paintBomGovernance(bomSummary, financeRaw, performance, V);
+    /* BoM & Financial Governance section removed — capitation/finance panels cover institution finance. */
   },
 
   _fmtKes(v) {
@@ -1069,8 +1122,8 @@ const INSTITUTION_DASHBOARD = {
       laRatio = await IMIS_DATA.getTSCLaRatio({ institution_id: instId, _: Date.now() });
     }
     const laEl = document.getElementById('inst-la-ratio-grid');
-    if (laEl && window.TSC_DASHBOARD?.renderLaRatioGrid) {
-      laEl.innerHTML = TSC_DASHBOARD.renderLaRatioGrid(laRatio);
+    if (laEl && window.IMIS_DASH_SHARED?.renderLaRatioGrid) {
+      laEl.innerHTML = IMIS_DASH_SHARED.renderLaRatioGrid(laRatio, { prefix: 'inst' });
     }
   },
 

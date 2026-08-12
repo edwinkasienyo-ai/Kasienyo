@@ -942,7 +942,7 @@ const SYSTEM_DEVELOPER_MAX_ACCOUNTS = Number(process.env.SYSTEM_DEVELOPER_MAX_AC
 const SUPER_SYSTEM_DEVELOPER_MAX_ACCOUNTS = Number(process.env.SUPER_SYSTEM_DEVELOPER_MAX_ACCOUNTS || 3);
 const SUPER_SYSTEM_DEVELOPER_USERNAMES = Array.from(
   new Set(
-    cleanValue(process.env.SUPER_SYSTEM_DEVELOPER_USERNAMES || "952252")
+    cleanValue(process.env.SUPER_SYSTEM_DEVELOPER_USERNAMES || "ANYAMA254")
       .split(",")
       .map((item) => cleanValue(item))
       .filter(Boolean)
@@ -1187,6 +1187,30 @@ function enforceAccountMutationCooldown() {
 
 // Login/OTP must never return 429 from per-route buckets — global limiter already skips /api/auth/*.
 const authLoginRateLimit = skipRateLimit;
+const loginIpLimiter = (req, res, next) => {
+  const bucket = "auth-login-ip";
+  const windowMs = 15 * 60 * 1000;
+  const maxRequests = Number(process.env.RATE_LIMIT_LOGIN_IP_MAX || 30);
+  const key = `${bucket}:${getClientIp(req)}`;
+  const now = Date.now();
+  const windowStart = now - windowMs;
+  if (!REQUEST_RATE_TRACKER.has(key)) REQUEST_RATE_TRACKER.set(key, []);
+  res.on("finish", () => {
+    if (res.statusCode >= 400) {
+      const history = REQUEST_RATE_TRACKER.get(key) || [];
+      history.push(Date.now());
+      REQUEST_RATE_TRACKER.set(key, history.filter((stamp) => stamp > windowStart));
+    }
+  });
+  const history = (REQUEST_RATE_TRACKER.get(key) || []).filter((stamp) => stamp > windowStart);
+  if (history.length >= maxRequests) {
+    return res.status(429).json({
+      error: "Too many login attempts from this network. Try again shortly.",
+      retry_after_seconds: Math.ceil((windowMs - (now - history[0])) / 1000)
+    });
+  }
+  return next();
+};
 const otpVerifyRateLimit = skipRateLimit;
 const publicWriteRateLimit = enforceRateLimit({
   bucket: "public-write",
@@ -1951,7 +1975,8 @@ function applyRegisterLetterheadContactDefaults(meta = {}) {
       po_box: "PO BOX 4286-40100",
       town: "KISUMU",
       institution_code: cleanValue(meta.institution_code) || "042/CS/001",
-      principal_hoi_name: cleanValue(meta.principal_hoi_name) || "Mrs. Veronica Otieno"
+      principal_hoi_name: cleanValue(meta.principal_hoi_name) || "Mrs. Veronica Otieno",
+      letterhead_file_path: cleanValue(meta.letterhead_file_path) || "/images/joel-omino-logo.png"
     };
   }
   if (isWanyamaInstitutionRecord(meta)) {
@@ -2297,7 +2322,7 @@ function canRegisterInstitution(user) {
   if (role === ROLES.SUPER_SYSTEM_DEVELOPER) return true;
   if (!isAnySystemDeveloperRole(role)) return false;
   const username = cleanValue(user?.username || "");
-  return username === "952252" || isRegisteredSuperSystemDeveloperUser(user) || isSuperSystemDeveloperUsername(username);
+  return username === "ANYAMA254" || isRegisteredSuperSystemDeveloperUser(user) || isSuperSystemDeveloperUsername(username);
 }
 
 function canRegisterPrivilegedUsers(user) {
@@ -3863,6 +3888,7 @@ module.exports = {
   augmentAuthAuditDetailsWithInstitution,
   auth,
   authLoginRateLimit,
+  loginIpLimiter,
   buildAdmissionRegisterExportFilter,
   buildAdmissionRegisterGroupedSections,
   buildAdmissionRegisterScopedDocumentTitle,

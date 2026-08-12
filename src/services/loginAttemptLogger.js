@@ -184,7 +184,6 @@ async function linkRecentFailuresToIncident({ incidentId, windowMinutes = 15 }) 
 async function listAttemptsByIncident(incidentId, { limit = 200 } = {}) {
   if (!incidentId) return [];
   await ensureLoginAttemptsTable();
-  const where = clauses.length ? `WHERE ${clauses.join(" AND ")}` : "";
   const safeLimit = Math.min(Math.max(Number(limit) || 200, 1), 500);
   const rows = await query(
     `SELECT username, attempted_role, institution_code, ip_address, country, city,

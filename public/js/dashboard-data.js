@@ -1081,6 +1081,9 @@ const IMIS_DATA = (() => {
   const getMoEAttendanceGrid = (params = {}) =>
     get('/api/moe/dashboard/attendance-grid', params, { skipScope: true });
 
+  const getTSCStaffClockRegister = (params = {}) =>
+    get('/api/tsc/dashboard/staff-clock-register', params, { skipScope: true });
+
   const getMoEDiscipline = (params = {}) =>
     get('/api/moe/dashboard/discipline', params, { skipScope: true });
 
@@ -1440,6 +1443,7 @@ const IMIS_DATA = (() => {
     getMoEPerformanceByCounty,
     getMoEBomCompliance,
     getMoEAttendanceGrid,
+    getTSCStaffClockRegister,
     getMoEDiscipline,
     getMoEAssets,
     getMoEFinanceRecords,

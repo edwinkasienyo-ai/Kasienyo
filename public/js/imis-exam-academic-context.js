@@ -1154,7 +1154,8 @@
     setContext({ ...manual, ...buildApplyCalendarPatch(manual) }, true);
     sessionStorage.setItem('imis_calendar_saved', '1');
     sessionStorage.setItem('imis_calendar_saved_at', new Date().toISOString());
-    if (typeof global.imisNotify === 'function') global.imisNotify('Saved successfully', 'success');
+    if (typeof global.imisNotify === 'function') global.imisNotify('Saved successfully.', 'success');
+    else alert('Saved successfully.');
     window.dispatchEvent(new CustomEvent('imis-calendar-saved', { detail: manual }));
     if (window.IMIS_NATIONAL_FILTERS?.syncFromCalendarContext) {
       window.IMIS_NATIONAL_FILTERS.syncFromCalendarContext();

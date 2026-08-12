@@ -94,6 +94,7 @@ function mountSecurityModuleV527(app, deps = {}) {
   );
 
   app.get(
+    "/api/security/v527/intrusion",
     auth,
     enforceRole?.(emergencyRoles),
     asyncHandler(async (_req, res) => {

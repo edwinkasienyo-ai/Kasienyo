@@ -66,8 +66,8 @@ const THREAT_RULES = [
     severity: "MEDIUM",
     windowMinutes: 120,
     threshold: Number(process.env.THREAT_OFFHOURS_LOGIN_THRESHOLD || 20),
-    sql: `SELECT COUNT(*) AS total FROM activity_logs
-          WHERE action IN ('LOGIN_SUCCESS', 'LOGIN_FAILED')
+    sql: `SELECT COUNT(*) AS total FROM login_attempts
+          WHERE success = 0
             AND (HOUR(created_at) < 5 OR HOUR(created_at) > 23)
             AND created_at >= DATE_SUB(NOW(), INTERVAL ? MINUTE)`
   },
